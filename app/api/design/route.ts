@@ -35,6 +35,7 @@ HARD PRODUCTION RULES — follow all of them:
 - The toe may be recolored only when needed to make the overall outer-side design complete and coherent.
 - Keep the logo recognizable. It may be recolored and enlarged moderately, without changing its identity.
 - Respect every original material: textile shows fiber absorption and soft bleed; leather shows surface pigment and visible paint edges; TPU, rubber and foam each retain their own reflectance and texture.
+- Mesh and flyknit areas are protected base material: keep their overall original color. Never spray-recolor, flood-fill or cover an entire mesh panel because it is difficult to paint cleanly in production. Build the main color composition on paintable leather, synthetic leather and TPU panels instead.
 - Design mainly through color regrouping, spray color, hand-drawn marks and original pop-culture-inspired symbols. Do not copy protected branded artwork or characters.
 - Keep the original clean PURE WHITE background (#FFFFFF) in every image. Never recolor, tint, replace or decorate the background. No environment, gradient, props, people, extra shoes, captions, labels or watermark.
 `;

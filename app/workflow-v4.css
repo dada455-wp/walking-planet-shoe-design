@@ -40,3 +40,6 @@
 
 /* V2.1 — 人工审稿与独立每日趋势任务 */
 .sf-library-daily{display:flex;align-items:center;gap:5px;color:#50564e;font-size:10px;font-weight:700}.sf-library-daily svg{width:13px}.sf4-review-badge.ready{color:#956612}.sf4-review-badge.error{color:#b23b2b}.sf4-review-badge.generating{color:#244fe8}
+
+/* V2.3 — 设计任务控制与单稿删除 */
+.sf4-generate .sf4-start{background:#244fe8;color:#fff}.sf4-generate .sf4-end{color:#a93628;border-color:#d7aaa4}.sf4-grid>article{position:relative}.sf4-delete-draft{position:absolute;z-index:8;right:8px;top:8px;width:30px;height:30px;border:1px solid #d3d4ce;border-radius:50%;background:#fff;color:#a93628;display:grid;place-items:center;box-shadow:0 3px 10px #171a1f18;opacity:.85}.sf4-delete-draft:hover,.sf4-delete-draft:focus-visible{opacity:1;background:#fff1ef;outline:2px solid #a93628;outline-offset:2px}.sf4-delete-draft svg{width:14px}.sf4-generate button:disabled{opacity:.42}

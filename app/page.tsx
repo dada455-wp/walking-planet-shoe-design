@@ -15,11 +15,15 @@ import {
   LoaderCircle,
   Maximize2,
   MessageSquareText,
+  Pause,
+  Play,
   Plus,
   RefreshCw,
   Settings2,
   ShieldCheck,
   Sparkles,
+  Square,
+  Trash2,
   UploadCloud,
   X,
 } from 'lucide-react';
@@ -46,6 +50,7 @@ import type { LibraryEntry } from '@/lib/library-db';
 
 type Upload = { file: File; url: string; name: string };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
+type RunState = 'idle' | 'running' | 'paused' | 'ended';
 type Draft = {
   id: string;
   name: string;
@@ -176,6 +181,17 @@ const toeTreatments = [
   '鞋头使用强调色小面积收口',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.3',
+    date: '2026-09-03',
+    title: '设计任务控制与网面保护',
+    items: [
+      '上传完成后由设计师点击开始设计，不再自动启动生成任务',
+      '新增暂停、继续和结束控制；暂停后已发出的单张任务完成，其余队列停止等待',
+      '中间每款设计稿可独立删除，删除不会打断其他设计稿的生成进度',
+      '设计库新增网面保护硬规则：网布与飞织保持原色，禁止整面喷色或大面积覆盖',
+    ],
+  },
   {
     version: 'V2.2',
     date: '2026-09-03',
@@ -490,13 +506,16 @@ export default function Home() {
   const [zoom, setZoom] = useState<{ src: string; label: string } | null>(null);
   const [prompt, setPrompt] = useState(''),
     [serviceReady, setServiceReady] = useState<boolean | null>(null),
-    [message, setMessage] = useState('');
+    [message, setMessage] = useState(''),
+    [runState, setRunState] = useState<RunState>('idle');
   const [relayBaseUrl, setRelayBaseUrl] = useState(''),
     [relayApiKey, setRelayApiKey] = useState(''),
     [relayModel, setRelayModel] = useState('gpt-image-2');
   const [libraryEntries, setLibraryEntries] = useState<LibraryEntry[]>([]),
     [librarySaving, setLibrarySaving] = useState(false);
   const generationStarted = useRef(false),
+    runStateRef = useRef<RunState>('idle'),
+    deletedDraftIds = useRef(new Set<string>()),
     imageSignatures = useRef(new Set<string>()),
     input = useRef<HTMLInputElement>(null);
   const d = drafts.find((item) => item.id === activeId) || drafts[0];
@@ -541,16 +560,15 @@ export default function Home() {
     void loadLibrary();
   }, []);
   useEffect(() => {
-    if (uploads.length !== 5 || generationStarted.current) return;
-    setReady(true);
+    const complete = uploads.length === 5;
+    setReady(complete);
+    if (!complete) return;
     if (serviceReady === false) {
-      setMessage('请在后台配置中转站 Base URL 和 API Key，随后即可自动生成。');
+      setMessage('请配置中转站 Base URL 和 API Key，随后点击开始设计。');
       return;
     }
-    if (serviceReady === true) {
-      generationStarted.current = true;
-      void generateBatch(amount, uploads);
-    }
+    if (serviceReady === true && !generationStarted.current)
+      setMessage('五张照片已就绪，请选择数量并点击开始设计。');
   }, [uploads, serviceReady]);
   useEffect(() => {
     type ToolContext = {
@@ -584,7 +602,7 @@ export default function Home() {
             if (uploads.length !== 5)
               throw new Error('请先在页面左侧上传完整五张原鞋照片。');
             setAmount(count);
-            await generateBatch(count);
+            await startDesign(count);
             return { started: true, count, batch: batch + 1 };
           },
         },
@@ -619,6 +637,7 @@ export default function Home() {
     });
     setReady(false);
     generationStarted.current = false;
+    setWorkflowState('idle');
   }
   function updateDraft(id: string, updater: (draft: Draft) => Draft) {
     setDrafts((current) =>
@@ -634,6 +653,58 @@ export default function Home() {
       setMessage('设计库暂时无法读取，基础随机设计仍可继续使用。');
     }
   }
+
+  function setWorkflowState(state: RunState) {
+    runStateRef.current = state;
+    setRunState(state);
+  }
+
+  async function waitWhilePaused() {
+    while (runStateRef.current === 'paused')
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    return runStateRef.current === 'running';
+  }
+
+  async function startDesign(count = amount) {
+    if (!ready || uploads.length !== 5) {
+      setMessage('请先上传完整的五张原鞋照片。');
+      return;
+    }
+    if (serviceReady !== true) {
+      setMessage('请先配置并连接中转站。');
+      setSettingsDialog(true);
+      return;
+    }
+    if (runStateRef.current === 'paused') {
+      setWorkflowState('running');
+      setMessage('设计任务已继续，等待队列正在恢复。');
+      return;
+    }
+    if (runStateRef.current === 'running') return;
+    generationStarted.current = true;
+    setWorkflowState('running');
+    await generateBatch(count);
+  }
+
+  function pauseDesign() {
+    if (runStateRef.current !== 'running') return;
+    setWorkflowState('paused');
+    setMessage('设计任务已暂停；正在生成的单张完成后，其余队列继续等待。');
+  }
+
+  function endDesign() {
+    if (!generationStarted.current) return;
+    setWorkflowState('ended');
+    generationStarted.current = false;
+    setDrafts((current) =>
+      current.filter(
+        (item) =>
+          item.imageUrl || !['waiting', 'generating'].includes(item.status),
+      ),
+    );
+    setMessage('本轮设计任务已结束，已完成的设计稿继续保留。');
+  }
+
   async function generateBatch(count: number, sourceUploads = uploads) {
     if (sourceUploads.length !== 5) return;
     if (serviceReady === false) {
@@ -659,7 +730,9 @@ export default function Home() {
     let cursor = 0;
     async function worker() {
       while (cursor < seeds.length) {
+        if (!(await waitWhilePaused())) return;
         const seed = seeds[cursor++];
+        if (deletedDraftIds.current.has(seed.id)) continue;
         updateDraft(seed.id, (item) => ({ ...item, status: 'generating' }));
         try {
           let image = '';
@@ -683,6 +756,11 @@ export default function Home() {
             if (attempt === 2)
               throw new Error('生成结果与旧稿完全重复，请再次发布任务。');
           }
+          if (
+            deletedDraftIds.current.has(seed.id) ||
+            runStateRef.current === 'ended'
+          )
+            continue;
           updateDraft(seed.id, (item) => {
             const views = [...item.views],
               viewStatus = [...item.viewStatus];
@@ -705,9 +783,13 @@ export default function Home() {
       }
     }
     await Promise.all([worker(), worker()]);
-    setMessage((current) =>
-      /密钥|配置/.test(current) ? current : '本批主图已生成完成。',
-    );
+    generationStarted.current = false;
+    if (runStateRef.current !== 'ended') {
+      setWorkflowState('idle');
+      setMessage((current) =>
+        /密钥|配置/.test(current) ? current : '本批主图已生成完成。',
+      );
+    }
   }
 
   async function ensureViews(draft: Draft) {
@@ -776,6 +858,13 @@ export default function Home() {
     setPicks([]);
     const selected = drafts.find((item) => item.id === id);
     if (selected?.status === 'ready') void ensureViews(selected);
+  }
+  function deleteDraft(id: string) {
+    deletedDraftIds.current.add(id);
+    setDrafts((current) => current.filter((item) => item.id !== id));
+    if (activeId === id) setActiveId('');
+    setPicks([]);
+    setMessage('该设计稿已单独删除，其他任务继续生成。');
   }
   function toggle(index: number) {
     setPicks((current) =>
@@ -974,6 +1063,8 @@ export default function Home() {
     setPicks([]);
     setMessage('');
     generationStarted.current = false;
+    deletedDraftIds.current.clear();
+    setWorkflowState('idle');
   }
   function saveRelaySettings() {
     const baseUrl = relayBaseUrl.trim().replace(/\/+$/, '');
@@ -1035,7 +1126,7 @@ export default function Home() {
           onClick={() => setLogDialog(true)}
         >
           <BookOpen />
-          开发日志 <span>V2.2</span>
+          开发日志 <span>V2.3</span>
         </Button>
         <Button
           className="sf4-config-button"
@@ -1055,7 +1146,7 @@ export default function Home() {
           <div className="sf4-panel-title">
             <span>01 · 原鞋照片</span>
             <h2>上传 5 个视角</h2>
-            <p>满 5 张后自动调用 GPT 创作</p>
+            <p>满 5 张后点击“开始设计”</p>
           </div>
           <input
             ref={input}
@@ -1119,7 +1210,7 @@ export default function Home() {
               <CheckCircle2 />
               <p>
                 <b>5/5 上传成功</b>
-                <span>已自动开始设计</span>
+                <span>可以点击开始设计</span>
               </p>
             </div>
           ) : (
@@ -1166,10 +1257,29 @@ export default function Home() {
                 </SelectContent>
               </Select>
               <Button
-                disabled={!ready}
-                onClick={() => void generateBatch(amount)}
+                className="sf4-start"
+                disabled={!ready || runState === 'running'}
+                onClick={() => void startDesign(amount)}
               >
-                <RefreshCw />按 {amount} 款随机设计
+                <Play />
+                {runState === 'paused' ? '继续设计' : `开始设计 ${amount} 款`}
+              </Button>
+              <Button
+                variant="outline"
+                disabled={runState !== 'running'}
+                onClick={pauseDesign}
+              >
+                <Pause />
+                暂停
+              </Button>
+              <Button
+                className="sf4-end"
+                variant="outline"
+                disabled={!generationStarted.current}
+                onClick={endDesign}
+              >
+                <Square />
+                结束
               </Button>
             </div>
           </div>
@@ -1178,8 +1288,8 @@ export default function Home() {
               <i>
                 <Sparkles />
               </i>
-              <h2>第 5 张上传后自动开始</h2>
-              <p>系统内部完成材质和结构分析，按上方数量直接生成白底设计图。</p>
+              <h2>上传五张照片后开始设计</h2>
+              <p>系统内部完成材质和结构分析；确认数量后点击“开始设计”。</p>
             </div>
           ) : (
             <>
@@ -1200,6 +1310,18 @@ export default function Home() {
                     onClick={() => selectDraft(item.id)}
                     key={item.id}
                   >
+                    <button
+                      className="sf4-delete-draft"
+                      type="button"
+                      aria-label={`删除设计稿 ${item.name}`}
+                      title="只删除这一款，不影响其他任务"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        deleteDraft(item.id);
+                      }}
+                    >
+                      <Trash2 />
+                    </button>
                     <GeneratedImage
                       src={item.imageUrl}
                       label={`${item.name}左鞋外侧主图`}
