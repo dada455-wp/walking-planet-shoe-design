@@ -27,9 +27,10 @@ HARD PRODUCTION RULES — follow all of them:
 - Keep the original clean PURE WHITE background (#FFFFFF) in every image. Never recolor, tint, replace or decorate the background. No environment, gradient, props, people, extra shoes, captions, labels or watermark.
 `;
 
-function buildPrompt(mode: string, theme: string, dna: string, angle: string, instruction: string) {
-  const identity = `Independent design theme: "${theme}". Design DNA: ${dna}.`;
-  if (mode === 'master') return `${identity}\nCreate one finished ${angle} product-design image using all five uploaded photos as references for the same original shoe. Show one LEFT shoe with its OUTER side as the dominant large product view. The result becomes the immutable Design Master for all later views. Make the outer-side theme visually distinctive and production-feasible while preserving protected areas.\n${hardRules}`;
+function buildPrompt(mode: string, theme: string, dna: string, angle: string, instruction: string, nonce: string, avoid: string) {
+  const identity = `Independent design theme: "${theme}". Design DNA: ${dna}. Creative randomness token: ${nonce || 'fresh-request'}. The token is not visible content and must never appear as text in the image.`;
+  const exclusions = avoid ? `\nPrevious designs to avoid repeating: ${avoid}. Do not reuse their palette placement, composition, marks or overall visual solution.` : '';
+  if (mode === 'master') return `${identity}${exclusions}\nFRESH IDEATION MANDATE: treat this as a completely new creative task even when the uploaded shoe is identical to an earlier request. Invent a new composition inside the supplied randomized DNA; do not fall back to a standard template, previous output, familiar color layout or repeated motif. High visual diversity is required, but every production rule remains mandatory.\nCreate one finished ${angle} product-design image using all five uploaded photos as references for the same original shoe. Show one LEFT shoe with its OUTER side as the dominant large product view. The result becomes the immutable Design Master for all later views. Make the outer-side theme visually distinctive and production-feasible while preserving protected areas.\n${hardRules}`;
   if (mode === 'view') return `${identity}\nThe FIRST input is the approved Design Master. The SECOND input is the original shoe photographed closest to the requested target angle. Create exactly the ${angle} view of the same approved design. Transfer the identical outer-side color boundaries, logo treatment, symbols, hand-drawn marks and material response from the Design Master. For an inner-side view, keep all non-toe inner areas exactly original. This is a camera-angle translation, not a new design.\n${hardRules}`;
   return `${identity}\nThe FIRST input is the current approved design at the ${angle} angle. Modify ONLY this selected-angle image according to the designer's request: ${instruction}. Keep the same pure white background. Keep every unrequested color, material, logo, boundary and design element unchanged. Do not add or remove design elements unless the instruction explicitly asks for it. Other angles and the overall design state must not change.\n${hardRules}`;
 }
@@ -55,9 +56,11 @@ export async function POST(request: Request) {
     const dna = String(incoming.get('dna') || '').slice(0, 500);
     const angle = String(incoming.get('angle') || '右外侧').slice(0, 40);
     const instruction = String(incoming.get('instruction') || '').slice(0, 1200);
+    const nonce = String(incoming.get('nonce') || '').slice(0, 160);
+    const avoid = String(incoming.get('avoid') || '').slice(0, 1800);
     const outbound = new FormData();
     outbound.append('model', config.model);
-    outbound.append('prompt', buildPrompt(mode, theme, dna, angle, instruction));
+    outbound.append('prompt', buildPrompt(mode, theme, dna, angle, instruction, nonce, avoid));
     outbound.append('quality', 'medium');
     outbound.append('size', '1536x1024');
     outbound.append('output_format', 'png');

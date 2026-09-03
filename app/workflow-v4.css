@@ -10,3 +10,20 @@
 @media(max-width:1280px){.sf4-layout{grid-template-columns:205px minmax(560px,1fr) 315px}.sf4-center{padding:18px}.sf4-shoe{height:300px}}
 @media(max-width:980px){.sf4-layout{display:block}.sf4-upload,.sf4-review{position:static;height:auto;border:0}.sf4-slots{grid-template-columns:repeat(5,1fr)}.sf4-grid{grid-template-columns:repeat(2,1fr)}.sf4-shoe{height:320px}}
 @media(max-width:640px){.sf4-brand>img{width:38px;height:38px}.sf4-grid{grid-template-columns:1fr}.sf4-shoe{height:310px}.sf4-generate{align-items:stretch;flex-wrap:wrap}.sf4-generate label{width:100%}.sf4-generate .inline-flex{flex:1}.sf4-center-head{display:block}.sf4-center-head .sf4-generate{margin-top:10px}}
+
+/* V1.7 — 随机创作、紧凑下拉菜单与显式返修角度 */
+.sf4-generate [data-slot=select-trigger]{width:76px!important;min-width:76px!important;height:32px!important;padding:0 8px!important;font-size:12px!important;border-radius:6px!important;overflow:hidden}
+.sf4-generate [data-slot=select-trigger] svg{width:13px!important;height:13px!important}
+.sf4-count-menu{width:84px!important;min-width:84px!important;max-height:216px!important;padding:4px!important;overflow-x:hidden!important;overflow-y:auto!important;border-radius:7px!important;animation-duration:90ms!important}
+.sf4-count-menu [data-slot=select-scroll-up-button],.sf4-count-menu [data-slot=select-scroll-down-button]{display:none!important}
+.sf4-count-item{height:31px!important;min-height:31px!important;padding:0 22px 0 8px!important;font-size:12px!important;border-radius:5px!important}
+.sf4-count-item svg{width:12px!important;height:12px!important}
+.sf4-angle-section{margin-top:14px;padding:10px;background:#f5f5f0;border:1px solid #cfd0ca;border-radius:8px}
+.sf4-angle-section>b{display:block;margin-bottom:7px;font-size:11px;color:#4f534f}
+.sf4-angle-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.sf4-angle-menu button{height:32px;border:1px solid #c7c9c3;background:#fff;border-radius:6px;color:#313531;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:3px;transition:background .12s,border-color .12s,color .12s}
+.sf4-angle-menu button:hover{border-color:#7c817a;background:#eceee8}
+.sf4-angle-menu button.on{border-color:#244fe8;background:#244fe8;color:#fff}
+.sf4-angle-menu button svg{width:12px;height:12px}
+.sf4-review-list{margin-top:9px}
+@media(max-width:1280px){.sf4-angle-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
