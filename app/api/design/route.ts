@@ -15,20 +15,23 @@ function getCompatibleConfig(overrides?: { baseUrl?: string; apiKey?: string; mo
 const hardRules = `
 HARD PRODUCTION RULES — follow all of them:
 - Preserve the exact shoe silhouette, sole, panels, seams, proportions and construction. Never redesign or deconstruct the shoe.
-- Do not design, recolor or decorate the tongue, shoe interior or outsole.
+- Apply new colors, spray paint, drawings and symbols ONLY to the left and right OUTER side panels.
+- The INNER side must retain the original shoe colors and appearance, except that a toe color visible from that view may continue naturally for design completeness. Do not place artwork, symbols, spray patterns or new panel colors on the inner side.
+- The tongue and all shoe interior/lining colors must remain exactly identical to the uploaded original shoe. Never recolor, decorate or restyle them.
+- Do not design, recolor or decorate the outsole. Preserve every protected area exactly.
 - Left and right outer-side designs must be symmetrical mappings of the same design state.
-- The toe may be recolored.
+- The toe may be recolored only when needed to make the overall outer-side design complete and coherent.
 - Keep the logo recognizable. It may be recolored and enlarged moderately, without changing its identity.
 - Respect every original material: textile shows fiber absorption and soft bleed; leather shows surface pigment and visible paint edges; TPU, rubber and foam each retain their own reflectance and texture.
 - Design mainly through color regrouping, spray color, hand-drawn marks and original pop-culture-inspired symbols. Do not copy protected branded artwork or characters.
-- Photorealistic studio product visualization, neutral dark-gray background, no people, no extra shoes, no captions, no labels, no watermark.
+- Keep the original clean PURE WHITE background (#FFFFFF) in every image. Never recolor, tint, replace or decorate the background. No environment, gradient, props, people, extra shoes, captions, labels or watermark.
 `;
 
 function buildPrompt(mode: string, theme: string, dna: string, angle: string, instruction: string) {
   const identity = `Independent design theme: "${theme}". Design DNA: ${dna}.`;
-  if (mode === 'master') return `${identity}\nCreate one finished ${angle} product-design image using all five uploaded photos as references for the same original shoe. The output must clearly show the chosen outer side and become the immutable Design Master for all later views. Make the theme visually distinctive and production-feasible.\n${hardRules}`;
-  if (mode === 'view') return `${identity}\nThe FIRST input is the approved Design Master. The SECOND input is the original shoe photographed from the requested target angle. Create exactly the ${angle} view of the same approved design. Transfer the identical color boundaries, logo treatment, symbols, hand-drawn marks and material response from the Design Master. This is a camera-angle translation, not a new design.\n${hardRules}`;
-  return `${identity}\nThe FIRST input is the current approved design at the ${angle} angle. Modify only this image according to the designer's request: ${instruction}. Keep everything not explicitly requested unchanged.\n${hardRules}`;
+  if (mode === 'master') return `${identity}\nCreate one finished ${angle} product-design image using all five uploaded photos as references for the same original shoe. Show one LEFT shoe with its OUTER side as the dominant large product view. The result becomes the immutable Design Master for all later views. Make the outer-side theme visually distinctive and production-feasible while preserving protected areas.\n${hardRules}`;
+  if (mode === 'view') return `${identity}\nThe FIRST input is the approved Design Master. The SECOND input is the original shoe photographed closest to the requested target angle. Create exactly the ${angle} view of the same approved design. Transfer the identical outer-side color boundaries, logo treatment, symbols, hand-drawn marks and material response from the Design Master. For an inner-side view, keep all non-toe inner areas exactly original. This is a camera-angle translation, not a new design.\n${hardRules}`;
+  return `${identity}\nThe FIRST input is the current approved design at the ${angle} angle. Modify ONLY this selected-angle image according to the designer's request: ${instruction}. Keep the same pure white background. Keep every unrequested color, material, logo, boundary and design element unchanged. Do not add or remove design elements unless the instruction explicitly asks for it. Other angles and the overall design state must not change.\n${hardRules}`;
 }
 
 export async function GET() {
