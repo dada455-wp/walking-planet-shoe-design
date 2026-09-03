@@ -46,12 +46,6 @@ import type { LibraryEntry } from '@/lib/library-db';
 
 type Upload = { file: File; url: string; name: string };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
-type ReviewResult = {
-  status: 'waiting' | 'reviewing' | 'passed' | 'failed' | 'unavailable';
-  score?: number;
-  issues: string[];
-  summary?: string;
-};
 type Draft = {
   id: string;
   name: string;
@@ -63,7 +57,6 @@ type Draft = {
   imageUrl?: string;
   views: Array<string | undefined>;
   viewStatus: Array<Status>;
-  reviews: ReviewResult[];
   revised?: boolean;
 };
 
@@ -183,6 +176,18 @@ const toeTreatments = [
   '鞋头使用强调色小面积收口',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.1',
+    date: '2026-09-03',
+    title: '人工审稿与独立每日趋势任务',
+    items: [
+      '移除视觉模型自动审稿与自动纠错，不再要求中转站支持图片理解或 chat/completions',
+      '五张设计图继续支持点击放大，由设计师在同一工作台中人工检查',
+      '中转站只负责图片设计和返修，设置中移除趋势/视觉审稿模型',
+      '每日趋势更新移出网站生成链路，改为独立工作任务研究、整理并上传到网页设计库',
+      '趋势资料先以待采用状态进入设计库，设计师启用后才参与鞋款随机生成',
+    ],
+  },
   {
     version: 'V2.0',
     date: '2026-09-03',
@@ -357,10 +362,6 @@ function draftSeed(
     status: 'waiting',
     views: Array(5),
     viewStatus: Array(5).fill('waiting'),
-    reviews: Array.from({ length: 5 }, () => ({
-      status: 'waiting',
-      issues: [],
-    })),
   };
 }
 
@@ -410,87 +411,6 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
   if (!response.ok || !result.image)
     throw new Error(result.error || 'GPT 图片生成失败');
   return result.image;
-}
-
-async function callReviewApi(
-  angle: string,
-  files: File[],
-): Promise<ReviewResult> {
-  try {
-    const savedRelay = localStorage.getItem('soleform-relay');
-    if (!savedRelay)
-      return { status: 'unavailable', issues: ['未配置视觉审稿模型'] };
-    const relay = JSON.parse(savedRelay) as {
-      baseUrl?: string;
-      apiKey?: string;
-      textModel?: string;
-    };
-    const form = new FormData();
-    if (relay.baseUrl) form.append('relayBaseUrl', relay.baseUrl);
-    if (relay.apiKey) form.append('relayApiKey', relay.apiKey);
-    if (relay.textModel) form.append('relayReviewModel', relay.textModel);
-    form.append('angle', angle);
-    files.slice(0, 4).forEach((file) => form.append('images', file, file.name));
-    const response = await fetch('/api/review', { method: 'POST', body: form });
-    const result = (await response.json()) as {
-      passed?: boolean;
-      score?: number;
-      issues?: string[];
-      summary?: string;
-      error?: string;
-    };
-    if (!response.ok)
-      return {
-        status: 'unavailable',
-        issues: [result.error || '视觉审稿服务不可用'],
-      };
-    return {
-      status: result.passed ? 'passed' : 'failed',
-      score: result.score,
-      issues: result.issues || [],
-      summary: result.summary,
-    };
-  } catch (error) {
-    return {
-      status: 'unavailable',
-      issues: [error instanceof Error ? error.message : '视觉审稿服务不可用'],
-    };
-  }
-}
-
-async function reviewAndCorrect({
-  image,
-  angle,
-  theme,
-  dna,
-  target,
-  siblings = [],
-}: {
-  image: string;
-  angle: string;
-  theme: string;
-  dna: string;
-  target: File;
-  siblings?: File[];
-}) {
-  let candidate = image;
-  let candidateFile = await dataUrlToFile(candidate, `${angle}-candidate.png`);
-  let review = await callReviewApi(angle, [candidateFile, target, ...siblings]);
-  if (review.status === 'failed') {
-    candidate = await callDesignApi(
-      {
-        mode: 'repair',
-        theme,
-        dna,
-        angle,
-        instruction: `视觉审稿发现以下硬规则问题，请逐项修复：${review.issues.join('；')}`,
-      },
-      [candidateFile, target, ...siblings].slice(0, 6),
-    );
-    candidateFile = await dataUrlToFile(candidate, `${angle}-corrected.png`);
-    review = await callReviewApi(angle, [candidateFile, target, ...siblings]);
-  }
-  return { image: candidate, review };
 }
 
 function GeneratedImage({
@@ -556,22 +476,16 @@ export default function Home() {
     [logDialog, setLogDialog] = useState(false),
     [libraryOpen, setLibraryOpen] = useState(false),
     [showKey, setShowKey] = useState(false);
-  const [zoom, setZoom] = useState<{
-    src: string;
-    label: string;
-    review?: ReviewResult;
-  } | null>(null);
+  const [zoom, setZoom] = useState<{ src: string; label: string } | null>(null);
   const [prompt, setPrompt] = useState(''),
     [serviceReady, setServiceReady] = useState<boolean | null>(null),
     [message, setMessage] = useState('');
   const [relayBaseUrl, setRelayBaseUrl] = useState(''),
     [relayApiKey, setRelayApiKey] = useState(''),
-    [relayModel, setRelayModel] = useState('gpt-image-2'),
-    [relayTextModel, setRelayTextModel] = useState('gpt-4.1-mini');
+    [relayModel, setRelayModel] = useState('gpt-image-2');
   const [libraryEntries, setLibraryEntries] = useState<LibraryEntry[]>([]),
     [librarySaving, setLibrarySaving] = useState(false);
   const generationStarted = useRef(false),
-    trendStarted = useRef(false),
     imageSignatures = useRef(new Set<string>()),
     input = useRef<HTMLInputElement>(null);
   const d = drafts.find((item) => item.id === activeId) || drafts[0];
@@ -588,13 +502,11 @@ export default function Home() {
           baseUrl?: string;
           apiKey?: string;
           model?: string;
-          textModel?: string;
         };
         if (relay.baseUrl && relay.apiKey) {
           setRelayBaseUrl(relay.baseUrl);
           setRelayApiKey(relay.apiKey);
           setRelayModel(relay.model || 'gpt-image-2');
-          setRelayTextModel(relay.textModel || 'gpt-4.1-mini');
           setServiceReady(true);
           return;
         }
@@ -617,13 +529,6 @@ export default function Home() {
   useEffect(() => {
     void loadLibrary();
   }, []);
-  useEffect(() => {
-    if (serviceReady !== true || trendStarted.current) return;
-    const today = new Date().toISOString().slice(0, 10);
-    if (localStorage.getItem('soleform-trend-refresh') === today) return;
-    trendStarted.current = true;
-    void refreshDailyTrends(false);
-  }, [serviceReady]);
   useEffect(() => {
     if (uploads.length !== 5 || generationStarted.current) return;
     setReady(true);
@@ -718,37 +623,6 @@ export default function Home() {
       setMessage('设计库暂时无法读取，基础随机设计仍可继续使用。');
     }
   }
-  async function refreshDailyTrends(force: boolean) {
-    try {
-      const saved = localStorage.getItem('soleform-relay');
-      if (!saved) return;
-      const relay = JSON.parse(saved) as {
-        baseUrl?: string;
-        apiKey?: string;
-        textModel?: string;
-      };
-      const response = await fetch('/api/trends', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          baseUrl: relay.baseUrl,
-          apiKey: relay.apiKey,
-          textModel: relay.textModel || 'gpt-4.1-mini',
-          force,
-        }),
-      });
-      if (response.ok) {
-        localStorage.setItem(
-          'soleform-trend-refresh',
-          new Date().toISOString().slice(0, 10),
-        );
-        await loadLibrary();
-      }
-    } catch {
-      /* manual refresh remains available in the design library */
-    }
-  }
-
   async function generateBatch(count: number, sourceUploads = uploads) {
     if (sourceUploads.length !== 5) return;
     if (serviceReady === false) {
@@ -799,31 +673,15 @@ export default function Home() {
               throw new Error('生成结果与旧稿完全重复，请再次发布任务。');
           }
           updateDraft(seed.id, (item) => {
-            const reviews = [...item.reviews];
-            reviews[0] = { status: 'reviewing', issues: [] };
-            return { ...item, reviews };
-          });
-          const checked = await reviewAndCorrect({
-            image,
-            angle: designAngles[0],
-            theme: seed.name,
-            dna: seed.dna,
-            target: sourceUploads[0].file,
-          });
-          image = checked.image;
-          updateDraft(seed.id, (item) => {
             const views = [...item.views],
-              viewStatus = [...item.viewStatus],
-              reviews = [...item.reviews];
+              viewStatus = [...item.viewStatus];
             views[0] = image;
             viewStatus[0] = 'ready';
-            reviews[0] = checked.review;
             return {
               ...item,
               imageUrl: image,
               views,
               viewStatus,
-              reviews,
               status: 'ready',
             };
           });
@@ -855,11 +713,9 @@ export default function Home() {
     const workingViews = [...draft.views];
     for (const index of missing) {
       updateDraft(draft.id, (item) => {
-        const state = [...item.viewStatus],
-          reviews = [...item.reviews];
+        const state = [...item.viewStatus];
         state[index] = 'generating';
-        reviews[index] = { status: 'reviewing', issues: [] };
-        return { ...item, viewStatus: state, reviews };
+        return { ...item, viewStatus: state };
       });
       try {
         const sourceIndex = designSourceIndexes[index];
@@ -877,7 +733,7 @@ export default function Home() {
               ),
             );
         }
-        let image = await callDesignApi(
+        const image = await callDesignApi(
           {
             mode: 'view',
             theme: draft.name,
@@ -886,33 +742,20 @@ export default function Home() {
           },
           [masterFile, uploads[sourceIndex].file, ...siblingFiles],
         );
-        const checked = await reviewAndCorrect({
-          image,
-          angle: designAngles[index],
-          theme: draft.name,
-          dna: draft.dna,
-          target: uploads[sourceIndex].file,
-          siblings: [masterFile, ...siblingFiles].slice(0, 2),
-        });
-        image = checked.image;
         workingViews[index] = image;
         updateDraft(draft.id, (item) => {
           const views = [...item.views],
-            state = [...item.viewStatus],
-            reviews = [...item.reviews];
+            state = [...item.viewStatus];
           views[index] = image;
           state[index] = 'ready';
-          reviews[index] = checked.review;
-          return { ...item, views, viewStatus: state, reviews };
+          return { ...item, views, viewStatus: state };
         });
       } catch (error) {
         setMessage(error instanceof Error ? error.message : '五视角生成失败');
         updateDraft(draft.id, (item) => {
-          const state = [...item.viewStatus],
-            reviews = [...item.reviews];
+          const state = [...item.viewStatus];
           state[index] = 'error';
-          reviews[index] = { status: 'failed', issues: ['图片生成或审稿失败'] };
-          return { ...item, viewStatus: state, reviews };
+          return { ...item, viewStatus: state };
         });
       }
     }
@@ -1040,13 +883,11 @@ export default function Home() {
     const selected = [...picks];
     const instruction = prompt.trim();
     updateDraft(d.id, (item) => {
-      const state = [...item.viewStatus],
-        reviews = [...item.reviews];
+      const state = [...item.viewStatus];
       selected.forEach((index) => {
         state[index] = 'generating';
-        reviews[index] = { status: 'reviewing', issues: [] };
       });
-      return { ...item, viewStatus: state, reviews };
+      return { ...item, viewStatus: state };
     });
     setMessage(
       `GPT 正在原位返修 ${selected.length} 张图片，并与其他角度校对。`,
@@ -1071,7 +912,7 @@ export default function Home() {
               ),
             );
         }
-        let image = await callDesignApi(
+        const image = await callDesignApi(
           {
             mode: 'modify',
             theme: d.name,
@@ -1085,46 +926,32 @@ export default function Home() {
             ...siblingFiles,
           ].slice(0, 6),
         );
-        const checked = await reviewAndCorrect({
-          image,
-          angle: designAngles[index],
-          theme: d.name,
-          dna: d.dna,
-          target: uploads[designSourceIndexes[index]].file,
-          siblings: siblingFiles.slice(0, 2),
-        });
-        image = checked.image;
         workingViews[index] = image;
         updateDraft(d.id, (item) => {
           const views = [...item.views],
-            state = [...item.viewStatus],
-            reviews = [...item.reviews];
+            state = [...item.viewStatus];
           views[index] = image;
           state[index] = 'ready';
-          reviews[index] = checked.review;
           return {
             ...item,
             imageUrl: index === 0 ? image : item.imageUrl,
             views,
             viewStatus: state,
-            reviews,
             status: 'ready',
           };
         });
       } catch (error) {
         setMessage(error instanceof Error ? error.message : '修改失败');
         updateDraft(d.id, (item) => {
-          const state = [...item.viewStatus],
-            reviews = [...item.reviews];
+          const state = [...item.viewStatus];
           state[index] = 'error';
-          reviews[index] = { status: 'failed', issues: ['返修失败'] };
-          return { ...item, viewStatus: state, reviews };
+          return { ...item, viewStatus: state };
         });
       }
     }
     setPrompt('');
     setPicks([]);
-    setMessage('所选角度已在原位置完成返修，并结合其他视角重新审稿。');
+    setMessage('所选角度已在原位置完成返修，并参考其他视角保持一致。');
   }
   function resetProject() {
     uploads.forEach((item) => URL.revokeObjectURL(item.url));
@@ -1149,10 +976,9 @@ export default function Home() {
       setMessage('线上中转站 Base URL 必须使用 https:// 地址。');
       return;
     }
-    const textModel = relayTextModel.trim() || 'gpt-4.1-mini';
     localStorage.setItem(
       'soleform-relay',
-      JSON.stringify({ baseUrl, apiKey, model, textModel }),
+      JSON.stringify({ baseUrl, apiKey, model }),
     );
     setRelayBaseUrl(baseUrl);
     setRelayModel(model);
@@ -1163,9 +989,6 @@ export default function Home() {
   }
 
   const completeViews = d ? d.views.filter(Boolean).length : 0;
-  const passedViews = d
-    ? d.reviews.filter((review) => review.status === 'passed').length
-    : 0;
   return (
     <main className="sf4">
       <header>
@@ -1201,7 +1024,7 @@ export default function Home() {
           onClick={() => setLogDialog(true)}
         >
           <BookOpen />
-          开发日志 <span>V2.0</span>
+          开发日志 <span>V2.1</span>
         </Button>
         <Button
           className="sf4-config-button"
@@ -1376,7 +1199,6 @@ export default function Home() {
                               setZoom({
                                 src: item.imageUrl!,
                                 label: `${item.name} · 左外侧`,
-                                review: item.reviews[0],
                               });
                             }
                           : undefined
@@ -1399,14 +1221,7 @@ export default function Home() {
                         </b>
                         {item.status === 'ready' && (
                           <em>
-                            <ShieldCheck />
-                            {item.reviews[0]?.status === 'passed'
-                              ? '自动审稿通过'
-                              : item.reviews[0]?.status === 'failed'
-                                ? '需要人工复核'
-                                : item.reviews[0]?.status === 'unavailable'
-                                  ? '审稿模型待配置'
-                                  : '内部审稿中'}
+                            <Maximize2 /> 点击放大人工检查
                           </em>
                         )}
                       </div>
@@ -1473,7 +1288,6 @@ export default function Home() {
                               setZoom({
                                 src: d.views[index]!,
                                 label: `${d.name} · ${angle}`,
-                                review: d.reviews[index],
                               })
                           : undefined
                       }
@@ -1483,17 +1297,15 @@ export default function Home() {
                       <b>
                         {angle}
                         <small
-                          className={`sf4-review-badge ${d.reviews[index]?.status || 'waiting'}`}
+                          className={`sf4-review-badge ${d.viewStatus[index]}`}
                         >
-                          {d.reviews[index]?.status === 'passed'
-                            ? `审稿通过 ${d.reviews[index].score || ''}`
-                            : d.reviews[index]?.status === 'failed'
-                              ? '审稿未通过'
-                              : d.reviews[index]?.status === 'unavailable'
-                                ? '需人工复核'
-                                : d.reviews[index]?.status === 'reviewing'
-                                  ? '内部审稿中'
-                                  : '等待生成'}
+                          {d.viewStatus[index] === 'ready'
+                            ? '待人工检查'
+                            : d.viewStatus[index] === 'error'
+                              ? '生成失败'
+                              : d.viewStatus[index] === 'generating'
+                                ? '生成中'
+                                : '等待生成'}
                         </small>
                       </b>
                     </div>
@@ -1515,7 +1327,7 @@ export default function Home() {
                 <p>
                   <b>
                     {completeViews === 5
-                      ? `全套 5 张已生成 · 自动审稿通过 ${passedViews}/5`
+                      ? '全套 5 张已生成 · 请点击放大人工检查'
                       : `正在建立一致视角 ${completeViews}/5`}
                   </b>
                   <span>左右外侧方向相反；设计状态镜像对应，鞋体不复制</span>
@@ -1581,13 +1393,7 @@ export default function Home() {
           <DialogHeader>
             <DialogTitle>{zoom?.label}</DialogTitle>
             <DialogDescription>
-              {zoom?.review?.status === 'passed'
-                ? `内部审稿通过 · ${zoom.review.score || 90} 分`
-                : zoom?.review?.status === 'failed'
-                  ? `内部审稿未通过：${zoom.review.issues.join('；')}`
-                  : zoom?.review?.status === 'unavailable'
-                    ? '视觉审稿模型不可用，请人工复核'
-                    : '查看原尺寸设计图'}
+              点击放大检查左右方向、设计一致性、原鞋材质、保护区域和纯白背景。
             </DialogDescription>
           </DialogHeader>
           {zoom && <img src={zoom.src} alt={zoom.label} />}
@@ -1643,26 +1449,12 @@ export default function Home() {
               />
               <small>填写中转站实际支持的图片编辑模型。</small>
             </label>
-            <label>
-              <b>趋势分析 / 视觉审稿模型</b>
-              <input
-                value={relayTextModel}
-                onChange={(event) => setRelayTextModel(event.target.value)}
-                placeholder="gpt-4.1-mini"
-              />
-              <small>
-                用于趋势解构和五视角内部审稿，需兼容 /chat/completions
-                与图片输入。
-              </small>
-            </label>
           </div>
           <div className="sf4-settings-note">
             <ShieldCheck />
             <p>
               <b>已启用本设备记忆</b>
-              <span>
-                图片模型负责设计，文本模型负责趋势解构，两者共用中转站。
-              </span>
+              <span>中转站只用于图片设计和所选角度返修。</span>
             </p>
           </div>
           <DialogFooter>
