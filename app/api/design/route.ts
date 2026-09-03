@@ -1,9 +1,9 @@
 const DEFAULT_MODEL = 'gpt-image-2';
 
-function getCompatibleConfig() {
-  const baseUrl = process.env.OPENAI_BASE_URL?.trim().replace(/\/+$/, '') || '';
-  const apiKey = process.env.OPENAI_API_KEY?.trim() || '';
-  const model = process.env.OPENAI_IMAGE_MODEL?.trim() || DEFAULT_MODEL;
+function getCompatibleConfig(overrides?: { baseUrl?: string; apiKey?: string; model?: string }) {
+  const baseUrl = (overrides?.baseUrl || process.env.OPENAI_BASE_URL || '').trim().replace(/\/+$/, '');
+  const apiKey = (overrides?.apiKey || process.env.OPENAI_API_KEY || '').trim();
+  const model = (overrides?.model || process.env.OPENAI_IMAGE_MODEL || DEFAULT_MODEL).trim();
   const endpoint = /\/images\/edits$/i.test(baseUrl)
     ? baseUrl
     : /\/v1$/i.test(baseUrl)
@@ -37,12 +37,13 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const config = getCompatibleConfig();
-  if (!config.baseUrl || !config.apiKey) return Response.json({ error: '请在网站后台配置 OPENAI_BASE_URL 和 OPENAI_API_KEY。' }, { status: 503 });
-  if (!/^https?:\/\//i.test(config.baseUrl)) return Response.json({ error: 'OPENAI_BASE_URL 必须是完整的 http 或 https 地址。' }, { status: 500 });
-
   try {
     const incoming = await request.formData();
+    const config = getCompatibleConfig({ baseUrl: String(incoming.get('relayBaseUrl') || ''), apiKey: String(incoming.get('relayApiKey') || ''), model: String(incoming.get('relayModel') || '') });
+    if (!config.baseUrl || !config.apiKey) return Response.json({ error: '请先打开网站顶部的“中转站设置”。' }, { status: 503 });
+    if (!/^https:\/\//i.test(config.baseUrl)) return Response.json({ error: '线上中转站必须使用完整的 https 地址。' }, { status: 400 });
+    const relayUrl = new URL(config.endpoint);
+    if (relayUrl.username || relayUrl.password || /^(localhost|127\.|0\.|10\.|192\.168\.|169\.254\.|\[?::1\]?)/i.test(relayUrl.hostname)) return Response.json({ error: '该中转站地址不能从线上网站访问。' }, { status: 400 });
     const images = incoming.getAll('images').filter((value): value is File => value instanceof File);
     if (!images.length) return Response.json({ error: '没有收到参考图片。' }, { status: 400 });
 
