@@ -1,5 +1,16 @@
-const MODEL = 'gpt-image-2';
-const OPENAI_URL = 'https://api.openai.com/v1/images/edits';
+const DEFAULT_MODEL = 'gpt-image-2';
+
+function getCompatibleConfig() {
+  const baseUrl = process.env.OPENAI_BASE_URL?.trim().replace(/\/+$/, '') || '';
+  const apiKey = process.env.OPENAI_API_KEY?.trim() || '';
+  const model = process.env.OPENAI_IMAGE_MODEL?.trim() || DEFAULT_MODEL;
+  const endpoint = /\/images\/edits$/i.test(baseUrl)
+    ? baseUrl
+    : /\/v1$/i.test(baseUrl)
+      ? `${baseUrl}/images/edits`
+      : `${baseUrl}/v1/images/edits`;
+  return { baseUrl, apiKey, model, endpoint };
+}
 
 const hardRules = `
 HARD PRODUCTION RULES — follow all of them:
@@ -21,12 +32,14 @@ function buildPrompt(mode: string, theme: string, dna: string, angle: string, in
 }
 
 export async function GET() {
-  return Response.json({ configured: Boolean(process.env.OPENAI_API_KEY), model: MODEL });
+  const config = getCompatibleConfig();
+  return Response.json({ configured: Boolean(config.baseUrl && config.apiKey), mode: 'openai-compatible', model: config.model });
 }
 
 export async function POST(request: Request) {
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) return Response.json({ error: '网站尚未配置 OpenAI API 密钥，GPT 生成暂不可用。' }, { status: 503 });
+  const config = getCompatibleConfig();
+  if (!config.baseUrl || !config.apiKey) return Response.json({ error: '请在网站后台配置 OPENAI_BASE_URL 和 OPENAI_API_KEY。' }, { status: 503 });
+  if (!/^https?:\/\//i.test(config.baseUrl)) return Response.json({ error: 'OPENAI_BASE_URL 必须是完整的 http 或 https 地址。' }, { status: 500 });
 
   try {
     const incoming = await request.formData();
@@ -39,19 +52,19 @@ export async function POST(request: Request) {
     const angle = String(incoming.get('angle') || '右外侧').slice(0, 40);
     const instruction = String(incoming.get('instruction') || '').slice(0, 1200);
     const outbound = new FormData();
-    outbound.append('model', MODEL);
+    outbound.append('model', config.model);
     outbound.append('prompt', buildPrompt(mode, theme, dna, angle, instruction));
     outbound.append('quality', 'medium');
     outbound.append('size', '1536x1024');
     outbound.append('output_format', 'png');
     images.slice(0, 6).forEach((file) => outbound.append('image[]', file, file.name || 'reference.jpg'));
 
-    const response = await fetch(OPENAI_URL, { method: 'POST', headers: { Authorization: `Bearer ${apiKey}` }, body: outbound });
+    const response = await fetch(config.endpoint, { method: 'POST', headers: { Authorization: `Bearer ${config.apiKey}` }, body: outbound });
     const result = await response.json() as { data?: Array<{ b64_json?: string; url?: string }>; error?: { message?: string } };
     if (!response.ok) return Response.json({ error: result.error?.message || 'OpenAI 图片生成失败。', requestId: response.headers.get('x-request-id') || undefined }, { status: response.status });
     const first = result.data?.[0];
     if (!first?.b64_json && !first?.url) return Response.json({ error: 'OpenAI 没有返回图片。' }, { status: 502 });
-    return Response.json({ image: first.b64_json ? `data:image/png;base64,${first.b64_json}` : first.url, model: MODEL });
+    return Response.json({ image: first.b64_json ? `data:image/png;base64,${first.b64_json}` : first.url, model: config.model, mode: 'openai-compatible' });
   } catch (error) {
     return Response.json({ error: error instanceof Error ? error.message : '生成请求处理失败。' }, { status: 500 });
   }

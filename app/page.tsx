@@ -73,7 +73,7 @@ export default function Home() {
   useEffect(() => {
     if (uploads.length !== 5 || generationStarted.current) return;
     setReady(true);
-    if (serviceReady === false) { setMessage('网站生成服务尚未配置，完成密钥设置后即可直接调用 GPT。'); return; }
+    if (serviceReady === false) { setMessage('请在后台配置中转站 Base URL 和 API Key，随后即可自动生成。'); return; }
     if (serviceReady === true) { generationStarted.current = true; void generateBatch(amount, uploads); }
   }, [uploads, serviceReady]);
   useEffect(() => {
@@ -109,7 +109,7 @@ export default function Home() {
 
   async function generateBatch(count: number, sourceUploads = uploads) {
     if (sourceUploads.length !== 5) return;
-    if (serviceReady === false) { setMessage('网站生成服务尚未配置，完成密钥设置后即可直接调用 GPT。'); return; }
+    if (serviceReady === false) { setMessage('请在后台配置中转站 Base URL 和 API Key，随后即可自动生成。'); return; }
     const nextBatch = batch + 1; setBatch(nextBatch);
     const seeds = Array.from({ length: count }, (_, index) => draftSeed(index, nextBatch));
     setDrafts((current) => [...seeds, ...current]); setActiveId(seeds[0].id); setMessage(`GPT 正在创作 ${count} 款独立主题，可先查看已完成的设计。`);
@@ -163,7 +163,7 @@ export default function Home() {
   function resetProject() { uploads.forEach((item) => URL.revokeObjectURL(item.url)); setUploads([]); setDrafts([]); setReady(false); setActiveId(''); setBatch(0); setPicks([]); setMessage(''); generationStarted.current = false; }
 
   const completeViews = d ? d.views.filter(Boolean).length : 0;
-  return <main className="sf4"><header><button className="sf4-brand"><i><CircleDot /></i><strong>SOLE/FORM<small>鞋类定制设计工作台</small></strong></button><div><span>PROJECT / 025</span><b>GPT 鞋款重构实验</b></div><p className={serviceReady ? '' : 'offline'}><i />{serviceReady === null ? '检查生成服务' : serviceReady ? 'GPT Image 2 已连接' : '生成服务待配置'}</p><Button onClick={resetProject}><Plus />新建项目</Button></header>
+  return <main className="sf4"><header><button className="sf4-brand"><i><CircleDot /></i><strong>SOLE/FORM<small>鞋类定制设计工作台</small></strong></button><div><span>PROJECT / 025</span><b>GPT 鞋款重构实验</b></div><p className={serviceReady ? '' : 'offline'}><i />{serviceReady === null ? '检查生成服务' : serviceReady ? 'OpenAI 兼容中转已连接' : '中转服务待配置'}</p><Button onClick={resetProject}><Plus />新建项目</Button></header>
     <div className="sf4-layout"><aside className="sf4-upload"><div className="sf4-panel-title"><span>01 · 原鞋照片</span><h2>上传 5 个视角</h2><p>满 5 张后自动调用 GPT 创作</p></div><input ref={input} hidden multiple type="file" accept="image/*" onChange={(event) => void add(event.target.files)} /><button className="sf4-drop" onClick={() => input.current?.click()}>{uploads.length === 0 ? <><i><UploadCloud /></i><b>选择或拖入照片</b><span>按下方顺序一次选择 5 张</span></> : <><i><ImagePlus /></i><b>补充原鞋照片</b><span>{uploads.length}/5 已上传</span></>}</button>
       <div className="sf4-slots">{angles.map((angle, index) => <article className={uploads[index] ? 'filled' : ''} key={angle} onClick={() => !uploads[index] && input.current?.click()}>{uploads[index] ? <img src={uploads[index].url} alt={angle} /> : <FileImage />}<div><span>0{index + 1}</span><b>{angle}</b><small>{uploads[index] ? '已就绪' : '待上传'}</small></div>{uploads[index] && <button onClick={(event) => { event.stopPropagation(); remove(index); }}><X /></button>}</article>)}</div>
       {ready ? <div className="sf4-success"><CheckCircle2 /><p><b>自动解析已在后台完成</b><span>GPT 正在生成设计，不需人工确认</span></p></div> : <div className="sf4-pending"><span>{uploads.length}/5</span><p>{message || '上传完成后，中间自动显示设计主图。'}</p></div>}<div className="sf4-rules"><strong><ShieldCheck />生成硬规则</strong><p><LockKeyhole />鞋型与解构禁止改变</p><p>鞋舌、鞋内、鞋底不设计</p><p>布面保留纤维吸收，皮面保留颜料边缘</p><p>TPU、橡胶、泡棉分别表现</p><p>左右外侧对称；Logo 可改色和适度放大</p></div></aside>
