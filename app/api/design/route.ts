@@ -1,9 +1,19 @@
 const DEFAULT_MODEL = 'gpt-image-2';
 
-function getCompatibleConfig(overrides?: { baseUrl?: string; apiKey?: string; model?: string }) {
-  const baseUrl = (overrides?.baseUrl || process.env.OPENAI_BASE_URL || '').trim().replace(/\/+$/, '');
+function getCompatibleConfig(overrides?: {
+  baseUrl?: string;
+  apiKey?: string;
+  model?: string;
+}) {
+  const baseUrl = (overrides?.baseUrl || process.env.OPENAI_BASE_URL || '')
+    .trim()
+    .replace(/\/+$/, '');
   const apiKey = (overrides?.apiKey || process.env.OPENAI_API_KEY || '').trim();
-  const model = (overrides?.model || process.env.OPENAI_IMAGE_MODEL || DEFAULT_MODEL).trim();
+  const model = (
+    overrides?.model ||
+    process.env.OPENAI_IMAGE_MODEL ||
+    DEFAULT_MODEL
+  ).trim();
   const endpoint = /\/images\/edits$/i.test(baseUrl)
     ? baseUrl
     : /\/v1$/i.test(baseUrl)
@@ -14,7 +24,7 @@ function getCompatibleConfig(overrides?: { baseUrl?: string; apiKey?: string; mo
 
 const hardRules = `
 HARD PRODUCTION RULES — follow all of them:
-- Preserve the exact shoe silhouette, sole, panels, seams, proportions and construction. Never redesign or deconstruct the shoe.
+- This is a controlled paint-over of the uploaded original product photos, not a new shoe render. Preserve the exact shoe silhouette, camera angle, crop, perspective, shoe count, sole, panels, seams, proportions, construction, material texture and lighting from the authoritative target photo.
 - Apply new colors, spray paint, drawings and symbols ONLY to the left and right OUTER side panels.
 - The INNER side must retain the original shoe colors and appearance, except that a toe color visible from that view may continue naturally for design completeness. Do not place artwork, symbols, spray patterns or new panel colors on the inner side.
 - The tongue and all shoe interior/lining colors must remain exactly identical to the uploaded original shoe. Never recolor, decorate or restyle them.
@@ -29,52 +39,157 @@ HARD PRODUCTION RULES — follow all of them:
 - Keep the original clean PURE WHITE background (#FFFFFF) in every image. Never recolor, tint, replace or decorate the background. No environment, gradient, props, people, extra shoes, captions, labels or watermark.
 `;
 
-function buildPrompt(mode: string, theme: string, dna: string, angle: string, instruction: string, nonce: string, avoid: string) {
+function angleContract(angle: string) {
+  if (/右外侧/.test(angle))
+    return `TARGET VIEW CONTRACT — RIGHT OUTER / RIGHT LATERAL:
+- Output exactly the physical RIGHT shoe shown in the SECOND input, at the same direction, camera angle, crop and scale.
+- The visible dominant side must be the RIGHT shoe's OUTER/LATERAL side (the little-toe side), never its inner/medial arch side. Do not label or reinterpret an inner-side view as outer-side.
+- Transfer the LEFT master design as an exact bilateral mirror mapping: identical palette, color percentages, panel boundaries, mark count, symbol scale, logo treatment and material-specific finish. It must be the same design state, not a variation.
+- Preserve the right shoe's real handed construction and correctly oriented recognizable logo. Never output another left shoe and never change leather into textile, textile into leather, or alter any material.`;
+  if (/45/.test(angle))
+    return `TARGET VIEW CONTRACT — TWO-SHOE 45-DEGREE PAIR:
+- Output exactly TWO individual shoes forming one pair, arranged at the same 45-degree pose, overlap, crop and scale as the SECOND input. Never output one shoe, four shoes, or two pairs.
+- The composition must clearly show the designed OUTER/LATERAL side of the RIGHT shoe and the protected INNER/MEDIAL side of the LEFT shoe.
+- The visible right outer side carries the exact approved mirrored design. The visible left inner side remains identical to the uploaded original, except a necessary toe-color continuation. No artwork or new side-panel color may appear on the left inner side.
+- Preserve both shoes' handedness, materials, tongue, lining, sole, construction, lighting and pure white background from the pair reference.`;
+  if (/俯视/.test(angle))
+    return `TARGET VIEW CONTRACT — TOP VIEW:
+- Reproduce the exact top-view arrangement, shoe count, direction, crop and perspective of the SECOND input.
+- Tongues and all visible lining/interior must remain pixel-faithful in color and material. Only portions of the approved outer-side design naturally visible from above may appear.`;
+  if (/后跟/.test(angle))
+    return `TARGET VIEW CONTRACT — HEEL VIEW:
+- Reproduce the exact heel-view arrangement, shoe count, direction, crop and perspective of the SECOND input.
+- Preserve heel construction, seams, sole, materials and branding. Show only the natural edge continuation of the approved outer-side design; do not invent a separate heel graphic.`;
+  return `TARGET VIEW CONTRACT — LEFT OUTER MASTER:
+- Output exactly the physical LEFT shoe shown in the FIRST input, preserving its direction, camera, crop, structure and materials.
+- The visible dominant side is the LEFT shoe's OUTER/LATERAL side (little-toe side). This is the single authoritative design master.`;
+}
+
+function buildPrompt(
+  mode: string,
+  theme: string,
+  dna: string,
+  angle: string,
+  instruction: string,
+  nonce: string,
+  avoid: string,
+) {
   const identity = `Independent design theme: "${theme}". Design DNA: ${dna}. Creative randomness token: ${nonce || 'fresh-request'}. The token is not visible content and must never appear as text in the image.`;
-  const exclusions = avoid ? `\nPrevious designs to avoid repeating: ${avoid}. Do not reuse their palette placement, composition, marks or overall visual solution.` : '';
-  if (mode === 'master') return `${identity}${exclusions}\nFRESH IDEATION MANDATE: treat this as a completely new creative task even when the uploaded shoe is identical to an earlier request. Invent a new composition inside the supplied randomized DNA; do not fall back to a standard template, previous output, familiar color layout or repeated motif. High visual diversity is required, but every production rule remains mandatory.\nCreate one finished ${angle} product-design image using all five uploaded photos as references for the same original shoe. The FIRST input is the authoritative uploaded LEFT OUTER reference. Show that physical LEFT shoe with its OUTER side as the dominant large product view and preserve its original orientation. The result becomes the immutable Design Master for all later views. Make the outer-side theme visually distinctive and production-feasible while preserving protected areas.\n${hardRules}`;
-  if (mode === 'view') return `${identity}\nThe FIRST input is the approved LEFT OUTER Design Master. The SECOND input is the uploaded original shoe photographed at the requested target angle and is authoritative for shoe identity and camera orientation. Create exactly the ${angle} view of the same approved design. For RIGHT OUTER, the result must visibly be the physical right shoe facing in the opposite direction from the left-outer master; rebuild the same design as a bilateral mirrored mapping on that right shoe, not as another left shoe and not as an unchanged duplicate. Transfer matching color boundaries, logo treatment, symbols, hand-drawn marks and material response while respecting the target shoe's handedness and keeping the logo correctly oriented and recognizable. This is an angle/handedness translation, not a new design.\n${hardRules}`;
-  return `${identity}\nThe FIRST input is the current approved design at the ${angle} angle. Modify ONLY this selected-angle image according to the designer's request: ${instruction}. Keep the same pure white background. Keep every unrequested color, material, logo, boundary and design element unchanged. Do not add or remove design elements unless the instruction explicitly asks for it. Other angles and the overall design state must not change.\n${hardRules}`;
+  const exclusions = avoid
+    ? `\nPrevious designs to avoid repeating: ${avoid}. Do not reuse their palette placement, composition, marks or overall visual solution.`
+    : '';
+  if (mode === 'master')
+    return `${identity}${exclusions}\nFRESH IDEATION MANDATE: treat this as a completely new creative task even when the uploaded shoe is identical to an earlier request. Invent a new composition inside the supplied randomized DNA; do not fall back to a standard template, previous output, familiar color layout or repeated motif. High visual diversity is required, but every production rule remains mandatory.\nCreate one finished ${angle} product-design image using all five uploaded photos as references for the same original shoe. The FIRST input is the authoritative uploaded LEFT OUTER reference. The other four inputs are identity and material references only. Make the outer-side theme visually distinctive and production-feasible while preserving protected areas. Before returning, self-check handedness, lateral side, materials, protected areas and white background.\n${angleContract(angle)}\n${hardRules}`;
+  if (mode === 'view')
+    return `${identity}\nThe FIRST input is the approved LEFT OUTER Design Master. The SECOND input is the uploaded ORIGINAL photo at the requested target angle and is authoritative for the entire base image: shoe identity, shoe count, handedness, materials, camera, pose, crop, lighting and white background. Inputs after the second are approved sibling design views used only to enforce cross-view consistency. Paint the same immutable design state onto this target view; never independently redesign it. Before returning, compare against every reference and self-check the target-view contract.\n${angleContract(angle)}\n${hardRules}`;
+  const repairLead =
+    mode === 'repair'
+      ? 'This is an automatic hard-rule correction after visual review. Correct every listed defect.'
+      : 'This is an in-place designer revision.';
+  return `${identity}\n${repairLead} The FIRST input is the current image at the ${angle} angle. The SECOND input is the uploaded ORIGINAL target-angle photo and must control shoe shape, material, handedness, camera, layout and background. Remaining inputs are approved sibling views and must control the unchanged design state. Modify ONLY the selected-angle image according to: ${instruction}. Keep every unrequested element unchanged. Do not create a new design or change other angles. Before returning, compare the result against all references.\n${angleContract(angle)}\n${hardRules}`;
 }
 
 export async function GET() {
   const config = getCompatibleConfig();
-  return Response.json({ configured: Boolean(config.baseUrl && config.apiKey), mode: 'openai-compatible', model: config.model });
+  return Response.json({
+    configured: Boolean(config.baseUrl && config.apiKey),
+    mode: 'openai-compatible',
+    model: config.model,
+  });
 }
 
 export async function POST(request: Request) {
   try {
     const incoming = await request.formData();
-    const config = getCompatibleConfig({ baseUrl: String(incoming.get('relayBaseUrl') || ''), apiKey: String(incoming.get('relayApiKey') || ''), model: String(incoming.get('relayModel') || '') });
-    if (!config.baseUrl || !config.apiKey) return Response.json({ error: '请先打开网站顶部的“中转站设置”。' }, { status: 503 });
-    if (!/^https:\/\//i.test(config.baseUrl)) return Response.json({ error: '线上中转站必须使用完整的 https 地址。' }, { status: 400 });
+    const config = getCompatibleConfig({
+      baseUrl: String(incoming.get('relayBaseUrl') || ''),
+      apiKey: String(incoming.get('relayApiKey') || ''),
+      model: String(incoming.get('relayModel') || ''),
+    });
+    if (!config.baseUrl || !config.apiKey)
+      return Response.json(
+        { error: '请先打开网站顶部的“中转站设置”。' },
+        { status: 503 },
+      );
+    if (!/^https:\/\//i.test(config.baseUrl))
+      return Response.json(
+        { error: '线上中转站必须使用完整的 https 地址。' },
+        { status: 400 },
+      );
     const relayUrl = new URL(config.endpoint);
-    if (relayUrl.username || relayUrl.password || /^(localhost|127\.|0\.|10\.|192\.168\.|169\.254\.|\[?::1\]?)/i.test(relayUrl.hostname)) return Response.json({ error: '该中转站地址不能从线上网站访问。' }, { status: 400 });
-    const images = incoming.getAll('images').filter((value): value is File => value instanceof File);
-    if (!images.length) return Response.json({ error: '没有收到参考图片。' }, { status: 400 });
+    if (
+      relayUrl.username ||
+      relayUrl.password ||
+      /^(localhost|127\.|0\.|10\.|192\.168\.|169\.254\.|\[?::1\]?)/i.test(
+        relayUrl.hostname,
+      )
+    )
+      return Response.json(
+        { error: '该中转站地址不能从线上网站访问。' },
+        { status: 400 },
+      );
+    const images = incoming
+      .getAll('images')
+      .filter((value): value is File => value instanceof File);
+    if (!images.length)
+      return Response.json({ error: '没有收到参考图片。' }, { status: 400 });
 
     const mode = String(incoming.get('mode') || 'master');
     const theme = String(incoming.get('theme') || '未命名主题').slice(0, 80);
     const dna = String(incoming.get('dna') || '').slice(0, 1800);
     const angle = String(incoming.get('angle') || '右外侧').slice(0, 40);
-    const instruction = String(incoming.get('instruction') || '').slice(0, 1200);
+    const instruction = String(incoming.get('instruction') || '').slice(
+      0,
+      1200,
+    );
     const nonce = String(incoming.get('nonce') || '').slice(0, 160);
     const avoid = String(incoming.get('avoid') || '').slice(0, 1800);
     const outbound = new FormData();
     outbound.append('model', config.model);
-    outbound.append('prompt', buildPrompt(mode, theme, dna, angle, instruction, nonce, avoid));
+    outbound.append(
+      'prompt',
+      buildPrompt(mode, theme, dna, angle, instruction, nonce, avoid),
+    );
     outbound.append('quality', 'medium');
     outbound.append('size', '1536x1024');
     outbound.append('output_format', 'png');
-    images.slice(0, 6).forEach((file) => outbound.append('image[]', file, file.name || 'reference.jpg'));
+    images
+      .slice(0, 6)
+      .forEach((file) =>
+        outbound.append('image[]', file, file.name || 'reference.jpg'),
+      );
 
-    const response = await fetch(config.endpoint, { method: 'POST', headers: { Authorization: `Bearer ${config.apiKey}` }, body: outbound });
-    const result = await response.json() as { data?: Array<{ b64_json?: string; url?: string }>; error?: { message?: string } };
-    if (!response.ok) return Response.json({ error: result.error?.message || 'OpenAI 图片生成失败。', requestId: response.headers.get('x-request-id') || undefined }, { status: response.status });
+    const response = await fetch(config.endpoint, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${config.apiKey}` },
+      body: outbound,
+    });
+    const result = (await response.json()) as {
+      data?: Array<{ b64_json?: string; url?: string }>;
+      error?: { message?: string };
+    };
+    if (!response.ok)
+      return Response.json(
+        {
+          error: result.error?.message || 'OpenAI 图片生成失败。',
+          requestId: response.headers.get('x-request-id') || undefined,
+        },
+        { status: response.status },
+      );
     const first = result.data?.[0];
-    if (!first?.b64_json && !first?.url) return Response.json({ error: 'OpenAI 没有返回图片。' }, { status: 502 });
-    return Response.json({ image: first.b64_json ? `data:image/png;base64,${first.b64_json}` : first.url, model: config.model, mode: 'openai-compatible' });
+    if (!first?.b64_json && !first?.url)
+      return Response.json({ error: 'OpenAI 没有返回图片。' }, { status: 502 });
+    return Response.json({
+      image: first.b64_json
+        ? `data:image/png;base64,${first.b64_json}`
+        : first.url,
+      model: config.model,
+      mode: 'openai-compatible',
+    });
   } catch (error) {
-    return Response.json({ error: error instanceof Error ? error.message : '生成请求处理失败。' }, { status: 500 });
+    return Response.json(
+      { error: error instanceof Error ? error.message : '生成请求处理失败。' },
+      { status: 500 },
+    );
   }
 }
