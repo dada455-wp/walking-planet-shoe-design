@@ -44,6 +44,12 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/components/ui/tabs';
 import { zipSync } from 'fflate';
 import { DesignLibrary } from '@/components/design-library';
 import type { LibraryEntry } from '@/lib/library-db';
@@ -90,6 +96,72 @@ const uploadAngles = [
 const designAngles = ['左外侧', '右外侧', '45°', '俯视', '后跟'];
 const designSourceIndexes = [0, 1, 4, 2, 3];
 const generationCounts = [1, 3, 5, 10, 15, 20];
+const materialSystems = [
+  {
+    id: 'mesh',
+    name: 'Mesh 网布类',
+    examples: '工程网布、提花网布、三明治网、单层网布',
+    traits: '轻、透气、运动感强',
+    designLogic:
+      '网面整体保持原色且禁止整面喷色；把主配色和图形放在周边皮面、合成革或 TPU 裁片。',
+  },
+  {
+    id: 'knit',
+    name: 'Knit 针织类',
+    examples: 'Flyknit 类针织、经编、袜套针织',
+    traits: '柔软、连续、包裹感强',
+    designLogic:
+      '保留针织连续纹理，以低密度吸收式细节和周边硬质裁片形成层次，避免厚涂。',
+  },
+  {
+    id: 'woven',
+    name: 'Woven / Textile 织物类',
+    examples: 'Ripstop、尼龙、涤纶、Canvas、Cordura 类织物',
+    traits: '更平整、户外与机能感强',
+    designLogic:
+      '采用薄层柔边喷色、模板图形和结构线，保留织纹、折痕与纤维吸收感。',
+  },
+  {
+    id: 'synthetic',
+    name: 'Synthetic 合成革类',
+    examples: 'PU、超纤、Synthetic Leather',
+    traits: '表面完整、易做颜色与纹理、稳定性高',
+    designLogic:
+      '适合清晰硬边分色、渐变喷绘和可控手绘，突出裁片边界与颜料表面感。',
+  },
+  {
+    id: 'leather',
+    name: 'Natural Leather 天然皮革',
+    examples: '牛皮、Nappa、Nubuck、Suede 鹿皮 / 反绒',
+    traits: '自然、高级、有厚度与质感',
+    designLogic:
+      '顺应皮纹和绒面方向，控制颜料厚度；光面可做硬边，反绒以干刷和低覆盖率为主。',
+  },
+  {
+    id: 'film',
+    name: 'Film / TPU 薄膜类',
+    examples: 'TPU Film、PU Film、热熔膜、透明膜',
+    traits: '薄、现代、科技感，可做透明效果',
+    designLogic:
+      '利用透明度、反光和叠层关系做小面积高光，不改变薄膜厚度、边界和贴合结构。',
+  },
+  {
+    id: 'rubber',
+    name: 'Rubber / Silicone 橡胶覆盖类',
+    examples: 'Rubber Skin、Silicone Print、橡胶贴片',
+    traits: '防护、立体、耐磨、视觉冲击强',
+    designLogic:
+      '保留橡胶厚度和哑光弹性质感，以局部高对比改色为主，避免伪造新增结构。',
+  },
+  {
+    id: 'composite',
+    name: 'Composite 复合鞋面',
+    examples: '网布 + TPU、织物 + 热熔膜、皮革 + 网布、多层贴合',
+    traits: '按不同材料分区解决结构、颜色与支撑',
+    designLogic:
+      '逐裁片使用对应材料规则：网面保留原色，可喷绘硬质裁片承担主视觉，各层反光与边缘必须不同。',
+  },
+] as const;
 const nameStarts = [
   '脉冲',
   '星际',
@@ -196,6 +268,18 @@ const toeTreatments = [
   '鞋头使用强调色小面积收口',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.5',
+    date: '2026-09-03',
+    title: '材质驱动生成与中央分页工作台',
+    items: [
+      '依据八大鞋面材质体系新增可多选材质面板，流程调整为上传照片、选择材质、开始生成',
+      '材质选择写入每款 Design DNA，并按网布、针织、织物、合成革、天然皮革、薄膜 TPU、橡胶和复合鞋面分别制定设计策略',
+      '中间工作区调整为材质选项、设计稿、五角度成品三个页签，桌面端设计稿固定每行三款',
+      '五角度成品从右侧移动到中央页签，可点击放大、选择返修角度和单张下载',
+      '右侧只保留设计名称、返修角度、修改要求和提交操作',
+    ],
+  },
   {
     version: 'V2.4',
     date: '2026-09-03',
@@ -371,6 +455,7 @@ function draftSeed(
   batch: number,
   used: Set<string>,
   library: LibraryEntry[],
+  selectedMaterials: string[],
 ): Draft {
   let fingerprint = '',
     name = '',
@@ -387,6 +472,10 @@ function draftSeed(
       logo = randomPick(logoTreatments),
       toe = randomPick(toeTreatments);
     const reference = library.length ? randomPick(library) : undefined;
+    const materialBrief = materialSystems
+      .filter((item) => selectedMaterials.includes(item.id))
+      .map((item) => `${item.name}：${item.designLogic}`)
+      .join('；');
     const libraryIdea = reference
       ? `；设计库灵感：${reference.name}（${reference.summary}）；参考情绪：${reference.emotion.join('、')}；参考文化元素：${reference.cultureElements.join('、')}；参考构图：${reference.composition}；只提取视觉关系，不复制来源作品`
       : '';
@@ -401,9 +490,10 @@ function draftSeed(
       logo,
       toe,
       reference?.id || 'no-library',
+      materialBrief,
     ].join('|');
     name = `${randomPick(nameStarts)}${randomPick(nameEnds)} · ${String(randomIndex(900) + 100)}`;
-    dna = `情绪：${energy}；配色：${palette}；比例：${distribution}；构图：${composition}；工艺：${techniqueA} + ${techniqueB}；符号：${symbol}；${logo}；${toe}${libraryIdea}`;
+    dna = `鞋面材质策略：${materialBrief}；情绪：${energy}；配色：${palette}；比例：${distribution}；构图：${composition}；工艺：${techniqueA} + ${techniqueB}；符号：${symbol}；${logo}；${toe}${libraryIdea}`;
   } while (used.has(fingerprint));
   used.add(fingerprint);
   return {
@@ -525,7 +615,9 @@ export default function Home() {
   const [activeId, setActiveId] = useState(''),
     [batch, setBatch] = useState(0),
     [amount, setAmount] = useState(5),
-    [picks, setPicks] = useState<number[]>([]);
+    [picks, setPicks] = useState<number[]>([]),
+    [centerTab, setCenterTab] = useState('materials'),
+    [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
   const [settingsDialog, setSettingsDialog] = useState(false),
     [logDialog, setLogDialog] = useState(false),
     [libraryOpen, setLibraryOpen] = useState(false),
@@ -596,8 +688,10 @@ export default function Home() {
       setMessage('请配置中转站 Base URL 和 API Key，随后点击开始设计。');
       return;
     }
-    if (serviceReady === true && !generationStarted.current)
-      setMessage('五张照片已就绪，请选择数量并点击开始设计。');
+    if (serviceReady === true && !generationStarted.current) {
+      setCenterTab('materials');
+      setMessage('五张照片已就绪，请先选择鞋面材质，再点击开始设计。');
+    }
   }, [uploads, serviceReady]);
   useEffect(() => {
     type ToolContext = {
@@ -719,6 +813,11 @@ export default function Home() {
       setSettingsDialog(true);
       return;
     }
+    if (!selectedMaterials.length) {
+      setCenterTab('materials');
+      setMessage('请先根据原鞋照片选择至少一种鞋面材质。');
+      return;
+    }
     if (runStateRef.current === 'paused') {
       setWorkflowState('running');
       setMessage('设计任务已继续，等待队列正在恢复。');
@@ -727,6 +826,7 @@ export default function Home() {
     if (runStateRef.current === 'running') return;
     generationStarted.current = true;
     setWorkflowState('running');
+    setCenterTab('designs');
     await generateBatch(count);
   }
 
@@ -761,6 +861,7 @@ export default function Home() {
     setActiveId(draft.id);
     if (runStateRef.current === 'ended') setWorkflowState('idle');
     if (draft.status === 'ready') {
+      setCenterTab('views');
       setMessage(`“${draft.name}”正在继续生成尚未完成的角度。`);
       void ensureViews(draft);
     } else {
@@ -795,7 +896,7 @@ export default function Home() {
       (item) => item.status === 'active',
     );
     const seeds = Array.from({ length: count }, (_, index) =>
-      draftSeed(index, nextBatch, used, activeLibrary),
+      draftSeed(index, nextBatch, used, activeLibrary, selectedMaterials),
     );
     const avoid = drafts
       .slice(0, 12)
@@ -945,6 +1046,13 @@ export default function Home() {
   function selectDraft(id: string) {
     setActiveId(id);
     setPicks([]);
+  }
+  function toggleMaterial(id: string) {
+    setSelectedMaterials((current) =>
+      current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id],
+    );
   }
   function deleteDraft(id: string) {
     deletedDraftIds.current.add(id);
@@ -1239,6 +1347,8 @@ export default function Home() {
     setActiveId('');
     setBatch(0);
     setPicks([]);
+    setCenterTab('materials');
+    setSelectedMaterials([]);
     setMessage('');
     generationStarted.current = false;
     pausedDraftIdsRef.current.clear();
@@ -1306,7 +1416,7 @@ export default function Home() {
           onClick={() => setLogDialog(true)}
         >
           <BookOpen />
-          开发日志 <span>V2.4</span>
+          开发日志 <span>V2.5</span>
         </Button>
         <Button
           className="sf4-config-button"
@@ -1390,7 +1500,7 @@ export default function Home() {
               <CheckCircle2 />
               <p>
                 <b>5/5 上传成功</b>
-                <span>可以点击开始设计</span>
+                <span>下一步选择鞋面材质</span>
               </p>
             </div>
           ) : (
@@ -1403,11 +1513,11 @@ export default function Home() {
         <section className="sf4-center">
           <div className="sf4-center-head">
             <div>
-              <span>02 · GPT 设计主图</span>
-              <h1>{ready ? '左鞋外侧设计主图' : '等待原鞋照片'}</h1>
+              <span>02 · 材质与设计</span>
+              <h1>{ready ? '鞋款设计工作区' : '等待原鞋照片'}</h1>
               <p>
                 {ready
-                  ? '纯白背景大图；每次发布任务都会随机生成全新设计。'
+                  ? '先选择鞋面材质，再让 GPT 依据对应工艺边界创作。'
                   : '请先在左侧上传完整 5 张照片。'}
               </p>
             </div>
@@ -1426,11 +1536,7 @@ export default function Home() {
                   alignItemWithTrigger={false}
                 >
                   {generationCounts.map((count) => (
-                    <SelectItem
-                      className="sf4-count-item"
-                      value={String(count)}
-                      key={count}
-                    >
+                    <SelectItem className="sf4-count-item" value={String(count)} key={count}>
                       {count} 款
                     </SelectItem>
                   ))}
@@ -1461,284 +1567,237 @@ export default function Home() {
                 <Square />
                 结束全部
               </Button>
-              <Button
-                className="sf4-delete-all"
-                variant="outline"
-                disabled={!drafts.length}
-                onClick={deleteAllDrafts}
-              >
-                <Trash2 />
-                删除全部
-              </Button>
-              <Button
-                className="sf4-download-all"
-                variant="outline"
-                disabled={!drafts.some((draft) => draft.views.some(Boolean))}
-                onClick={() => void downloadAllGenerated()}
-              >
-                <FolderDown />
-                选择位置下载全部
-              </Button>
             </div>
           </div>
-          {!ready ? (
-            <div className="sf4-empty">
-              <i>
-                <Sparkles />
-              </i>
-              <h2>上传五张照片后开始设计</h2>
-              <p>系统内部完成材质和结构分析；确认数量后点击“开始设计”。</p>
-            </div>
-          ) : (
-            <>
-              <div className={`sf4-auto ${message ? 'busy' : ''}`}>
-                {message && !/完成|下载/.test(message) ? (
-                  <LoaderCircle />
-                ) : (
-                  <ShieldCheck />
-                )}
+          <Tabs value={centerTab} onValueChange={(value) => setCenterTab(String(value))}>
+            <TabsList variant="line" className="sf4-work-tabs">
+              <TabsTrigger value="materials">
+                材质选项 <span>{selectedMaterials.length}/8</span>
+              </TabsTrigger>
+              <TabsTrigger value="designs">
+                {drafts.length || amount} 款设计稿
+              </TabsTrigger>
+              <TabsTrigger value="views" disabled={!d?.imageUrl}>
+                五角度成品 <span>{completeViews}/5</span>
+              </TabsTrigger>
+            </TabsList>
+            <div className="sf4-selection-bar">
+              <div>
+                <b>
+                  {centerTab === 'materials'
+                    ? '鞋面材质分类'
+                    : centerTab === 'designs'
+                      ? '白底左外侧主图'
+                      : d?.name || '五角度成品'}
+                </b>
                 <span>
-                  {message || '外侧设计、鞋舌内里保护与纯白背景硬规则已启用。'}
+                  {centerTab === 'materials'
+                    ? `已选择 ${selectedMaterials.length} 项，可多选复合材质`
+                    : `${drafts.filter((item) => item.imageUrl).length}/${drafts.length || amount} 款已生成`}
                 </span>
               </div>
-              <div className="sf4-grid">
-                {drafts.map((item) => (
-                  <article
-                    className={`${item.id === d?.id ? 'active' : ''} ${item.status} ${pausedDraftIds.includes(item.id) ? 'paused' : ''}`}
-                    onClick={() => selectDraft(item.id)}
-                    key={item.id}
-                  >
-                    <GeneratedImage
-                      src={item.imageUrl}
-                      label={`${item.name}左鞋外侧主图`}
-                      onZoom={
-                        item.imageUrl
-                          ? () => {
-                              setActiveId(item.id);
-                              setZoom({
-                                src: item.imageUrl!,
-                                label: `${item.name} · 左外侧`,
-                              });
-                            }
-                          : undefined
-                      }
-                    />
-                    <div className="sf4-card-copy">
-                      <span>
-                        {item.id} · 第 {item.batch} 批
-                        {item.revised ? ' · 修改稿' : ''}
-                      </span>
-                      <h2>{item.name}</h2>
-                      <p>{item.dna}</p>
-                      <div>
-                        <b>
-                          {pausedDraftIds.includes(item.id)
-                            ? '该设计已暂停'
-                            : item.status === 'ready'
-                              ? 'GPT 原创白底主图'
-                              : item.status === 'error'
-                                ? '生成失败'
-                                : '正在生成'}
-                        </b>
-                        {item.status === 'ready' && (
-                          <em>
-                            <Maximize2 /> 点击放大人工检查
-                          </em>
-                        )}
-                      </div>
-                    </div>
-                    <div className="sf4-card-actions">
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          startDraft(item);
-                        }}
-                      >
-                        <Play />
-                        {pausedDraftIds.includes(item.id) ? '继续' : '开始'}
-                      </button>
-                      <button
-                        type="button"
-                        disabled={pausedDraftIds.includes(item.id)}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          pauseDraft(item.id);
-                        }}
-                      >
-                        <Pause />
-                        暂停
-                      </button>
-                      <button
-                        className="danger"
-                        type="button"
-                        aria-label={`删除设计稿 ${item.name}`}
-                        title="只删除这一款，不影响其他任务"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          deleteDraft(item.id);
-                        }}
-                      >
-                        <Trash2 />
-                        删除
-                      </button>
-                    </div>
-                  </article>
-                ))}
+              <div>
+                <Button
+                  className="sf4-download-all"
+                  variant="outline"
+                  disabled={!drafts.some((draft) => draft.views.some(Boolean))}
+                  onClick={() => void downloadAllGenerated()}
+                >
+                  <FolderDown />
+                  选择位置下载全部
+                </Button>
+                <Button
+                  className="sf4-delete-all"
+                  variant="outline"
+                  disabled={!drafts.length}
+                  onClick={deleteAllDrafts}
+                >
+                  <Trash2 />
+                  删除全部
+                </Button>
               </div>
-            </>
-          )}
+            </div>
+            <TabsContent value="materials" className="sf4-tab-content">
+              {!ready ? (
+                <div className="sf4-empty">
+                  <i><Sparkles /></i>
+                  <h2>上传五张照片后选择材质</h2>
+                  <p>上传完成后，这里会开放鞋面材质分类。</p>
+                </div>
+              ) : (
+                <div className="sf4-materials">
+                  <div className={`sf4-auto ${message ? 'busy' : ''}`}>
+                    <ShieldCheck />
+                    <span>{message || '可选择一种或多种实际鞋面材质，生成时自动应用对应设计规则。'}</span>
+                  </div>
+                  <div className="sf4-material-grid">
+                    {materialSystems.map((material, index) => {
+                      const selected = selectedMaterials.includes(material.id);
+                      return (
+                        <button
+                          type="button"
+                          className={selected ? 'selected' : ''}
+                          aria-pressed={selected}
+                          onClick={() => toggleMaterial(material.id)}
+                          key={material.id}
+                        >
+                          <span>0{index + 1}</span>
+                          <div>
+                            <h3>{material.name}</h3>
+                            <p>{material.examples}</p>
+                            <b>{material.traits}</b>
+                            <small>{material.designLogic}</small>
+                          </div>
+                          <i>{selected && <Check />}</i>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="sf4-material-next">
+                    <span>已选 {selectedMaterials.length} 类材质 · 设计数量 {amount} 款</span>
+                    <Button disabled={!selectedMaterials.length} onClick={() => void startDesign(amount)}>
+                      <Play /> 开始生成设计稿
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </TabsContent>
+            <TabsContent value="designs" className="sf4-tab-content">
+              {!ready || !selectedMaterials.length ? (
+                <div className="sf4-empty">
+                  <i><Sparkles /></i>
+                  <h2>{ready ? '请先选择鞋面材质' : '请先上传五张原鞋照片'}</h2>
+                  <p>完成材质选择后，GPT 才会依据正确的表面工艺边界开始设计。</p>
+                  {ready && <Button onClick={() => setCenterTab('materials')}>返回选择材质</Button>}
+                </div>
+              ) : (
+                <>
+                  <div className={`sf4-auto ${message ? 'busy' : ''}`}>
+                    {message && !/完成|下载/.test(message) ? <LoaderCircle /> : <ShieldCheck />}
+                    <span>{message || '材质、外侧设计、鞋舌内里保护与纯白背景硬规则已启用。'}</span>
+                  </div>
+                  <div className="sf4-grid">
+                    {drafts.map((item) => (
+                      <article
+                        className={`${item.id === d?.id ? 'active' : ''} ${item.status} ${pausedDraftIds.includes(item.id) ? 'paused' : ''}`}
+                        onClick={() => selectDraft(item.id)}
+                        key={item.id}
+                      >
+                        <GeneratedImage
+                          src={item.imageUrl}
+                          label={`${item.name}左鞋外侧主图`}
+                          onZoom={item.imageUrl ? () => {
+                            setActiveId(item.id);
+                            setZoom({ src: item.imageUrl!, label: `${item.name} · 左外侧` });
+                          } : undefined}
+                        />
+                        <div className="sf4-card-copy">
+                          <span>{item.id} · 第 {item.batch} 批{item.revised ? ' · 修改稿' : ''}</span>
+                          <h2>{item.name}</h2>
+                          <p>{item.dna}</p>
+                          <div>
+                            <b>
+                              {pausedDraftIds.includes(item.id)
+                                ? '该设计已暂停'
+                                : item.status === 'ready'
+                                  ? 'GPT 原创白底主图'
+                                  : item.status === 'error' ? '生成失败' : '正在生成'}
+                            </b>
+                            {item.status === 'ready' && <em><Maximize2 /> 点击放大人工检查</em>}
+                          </div>
+                        </div>
+                        <div className="sf4-card-actions">
+                          <button type="button" onClick={(event) => { event.stopPropagation(); startDraft(item); }}>
+                            <Play />{pausedDraftIds.includes(item.id) ? '继续' : '开始'}
+                          </button>
+                          <button type="button" disabled={pausedDraftIds.includes(item.id)} onClick={(event) => { event.stopPropagation(); pauseDraft(item.id); }}>
+                            <Pause />暂停
+                          </button>
+                          <button className="danger" type="button" aria-label={`删除设计稿 ${item.name}`} title="只删除这一款，不影响其他任务" onClick={(event) => { event.stopPropagation(); deleteDraft(item.id); }}>
+                            <Trash2 />删除
+                          </button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </>
+              )}
+            </TabsContent>
+            <TabsContent value="views" className="sf4-tab-content">
+              {d?.imageUrl ? (
+                <div className="sf4-finished">
+                  <div className="sf4-finished-head">
+                    <div>
+                      <b>{d.name}</b>
+                      <span>{completeViews === 5 ? '全套 5 张已生成，可点击放大人工检查' : `正在建立一致视角 ${completeViews}/5`}</span>
+                    </div>
+                    <div>
+                      <Button variant="outline" onClick={() => startDraft(d)}><Play />生成 / 继续五角度</Button>
+                      <Button variant="outline" disabled={librarySaving} onClick={() => void saveCurrentToLibrary()}><Database />{librarySaving ? '正在沉淀…' : '加入设计库'}</Button>
+                      <Button disabled={completeViews !== 5} onClick={() => void downloadSet()}><FolderDown />下载完整文件夹</Button>
+                    </div>
+                  </div>
+                  <div className="sf4-finished-grid">
+                    {designAngles.map((angle, index) => (
+                      <article className={picks.includes(index) ? 'picked' : ''} onClick={() => toggle(index)} key={angle}>
+                        <GeneratedImage
+                          src={d.views[index]}
+                          label={`${d.name}${angle}`}
+                          onZoom={d.views[index] ? () => setZoom({ src: d.views[index]!, label: `${d.name} · ${angle}` }) : undefined}
+                        />
+                        <div>
+                          <span className={picks.includes(index) ? 'on' : ''}>{picks.includes(index) && <Check />}</span>
+                          <b>{angle}</b>
+                          <small className={`sf4-review-badge ${d.viewStatus[index]}`}>
+                            {d.viewStatus[index] === 'ready' ? '待人工检查' : d.viewStatus[index] === 'error' ? '生成失败' : d.viewStatus[index] === 'generating' ? '生成中' : '等待生成'}
+                          </small>
+                          <button aria-label={`下载${angle}`} disabled={!d.views[index]} onClick={(event) => { event.stopPropagation(); downloadView(index); }}><Download /></button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="sf4-empty"><FileImage /><h2>请先选择一款已完成主图</h2><p>点击设计稿下方“开始”，即可在此生成和查看全套五角度成品。</p></div>
+              )}
+            </TabsContent>
+          </Tabs>
         </section>
         <aside className="sf4-review">
           <div className="sf4-panel-title">
-            <span>03 · 指定角度返修</span>
+            <span>03 · 设计调整</span>
             <h2>{d ? d.name : '选择设计稿'}</h2>
-            <p>
-              {d?.imageUrl
-                ? `${d.id} · 可一次选择多个角度`
-                : '点击中间已生成的主图'}
-            </p>
+            <p>{d?.imageUrl ? `${d.id} · 调整只作用于所选角度` : '请先在中间选择已生成的设计稿'}</p>
             {d && (
               <label className="sf4-name">
                 <span>最终设计名称</span>
-                <input
-                  value={d.name}
-                  onChange={(event) => renameActive(event.target.value)}
-                  placeholder="输入独立设计名称"
-                />
+                <input value={d.name} onChange={(event) => renameActive(event.target.value)} placeholder="输入独立设计名称" />
               </label>
             )}
           </div>
           {d?.imageUrl ? (
-            <>
+            <div className="sf4-review-actions sf4-adjust-only">
               <div className="sf4-angle-section">
                 <b>指定返修角度（可多选）</b>
                 <div className="sf4-angle-menu">
                   {designAngles.map((angle, index) => (
-                    <button
-                      type="button"
-                      aria-pressed={picks.includes(index)}
-                      className={picks.includes(index) ? 'on' : ''}
-                      onClick={() => toggle(index)}
-                      key={angle}
-                    >
-                      {picks.includes(index) && <Check />}
-                      {angle}
+                    <button type="button" aria-pressed={picks.includes(index)} className={picks.includes(index) ? 'on' : ''} onClick={() => toggle(index)} key={angle}>
+                      {picks.includes(index) && <Check />}{angle}
                     </button>
                   ))}
                 </div>
               </div>
-              <div className="sf4-review-list">
-                {designAngles.map((angle, index) => (
-                  <article
-                    className={picks.includes(index) ? 'picked' : ''}
-                    onClick={() => toggle(index)}
-                    key={angle}
-                  >
-                    <GeneratedImage
-                      src={d.views[index]}
-                      label={`${d.name}${angle}`}
-                      mini
-                      onZoom={
-                        d.views[index]
-                          ? () =>
-                              setZoom({
-                                src: d.views[index]!,
-                                label: `${d.name} · ${angle}`,
-                              })
-                          : undefined
-                      }
-                    />
-                    <div>
-                      <span>{picks.includes(index) ? <Check /> : <i />}</span>
-                      <b>
-                        {angle}
-                        <small
-                          className={`sf4-review-badge ${d.viewStatus[index]}`}
-                        >
-                          {d.viewStatus[index] === 'ready'
-                            ? '待人工检查'
-                            : d.viewStatus[index] === 'error'
-                              ? '生成失败'
-                              : d.viewStatus[index] === 'generating'
-                                ? '生成中'
-                                : '等待生成'}
-                        </small>
-                      </b>
-                    </div>
-                    <button
-                      aria-label={`下载${angle}`}
-                      disabled={!d.views[index]}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        downloadView(index);
-                      }}
-                    >
-                      <Download />
-                    </button>
-                  </article>
-                ))}
+              <span>{picks.length ? `已选择 ${picks.length} 个返修角度` : '请先选择需要返修的角度'}</span>
+              <div className="sf4-inline-revise">
+                <label htmlFor="inline-revision">返修要求</label>
+                <Textarea id="inline-revision" rows={6} value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="例如：把右外侧纠正为真实右鞋外侧；保持与左外侧完全相同的镜像设计和原材质。" />
+                <small>修改只替换所选角度，并同时参考对应原鞋图与其他已生成视角。</small>
+                <Button disabled={!picks.length || !prompt.trim()} onClick={() => void revise()}><MessageSquareText />提交原位返修</Button>
               </div>
-              <div className="sf4-review-state">
-                {completeViews === 5 ? <ShieldCheck /> : <LoaderCircle />}
-                <p>
-                  <b>
-                    {completeViews === 5
-                      ? '全套 5 张已生成 · 请点击放大人工检查'
-                      : `正在建立一致视角 ${completeViews}/5`}
-                  </b>
-                  <span>左右外侧方向相反；设计状态镜像对应，鞋体不复制</span>
-                </p>
-              </div>
-              <div className="sf4-review-actions">
-                <span>
-                  {picks.length
-                    ? `已选择 ${picks.length} 个返修角度`
-                    : '请在上方菜单选择需要返修的角度'}
-                </span>
-                <div className="sf4-inline-revise">
-                  <label htmlFor="inline-revision">返修要求</label>
-                  <Textarea
-                    id="inline-revision"
-                    rows={3}
-                    value={prompt}
-                    onChange={(event) => setPrompt(event.target.value)}
-                    placeholder="例如：把右外侧纠正为真实右鞋外侧；保持与左外侧完全相同的镜像设计和原材质。"
-                  />
-                  <small>
-                    修改只替换所选角度，并同时参考对应原鞋图与其他已生成视角。
-                  </small>
-                  <Button
-                    disabled={!picks.length || !prompt.trim()}
-                    onClick={() => void revise()}
-                  >
-                    <MessageSquareText />
-                    提交原位返修
-                  </Button>
-                </div>
-                <Button
-                  variant="outline"
-                  disabled={librarySaving}
-                  onClick={() => void saveCurrentToLibrary()}
-                >
-                  <Database />
-                  {librarySaving ? '正在沉淀…' : '加入设计库'}
-                </Button>
-                <Button
-                  variant="outline"
-                  disabled={completeViews !== 5}
-                  onClick={() => void downloadSet()}
-                >
-                  <FolderDown />
-                  下载完整文件夹
-                </Button>
-              </div>
-            </>
-          ) : (
-            <div className="sf4-review-empty">
-              <FileImage />
-              <p>主图生成完成后，点击它即可建立、返修并下载完整 5 张效果图。</p>
+              <Button variant="outline" onClick={() => setCenterTab('views')}><FileImage />查看五角度成品</Button>
             </div>
+          ) : (
+            <div className="sf4-review-empty"><MessageSquareText /><p>选中设计稿后，返修角度和修改对话框会显示在这里。</p></div>
           )}
         </aside>
       </div>
