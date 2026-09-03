@@ -1,0 +1,2 @@
+.angle-list.five { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 760px) { .angle-list.five { grid-template-columns: repeat(2, 1fr); } }
