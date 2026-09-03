@@ -51,6 +51,21 @@ import type { LibraryEntry } from '@/lib/library-db';
 type Upload = { file: File; url: string; name: string };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
 type RunState = 'idle' | 'running' | 'paused' | 'ended';
+type WritableImageFile = {
+  write: (data: Blob) => Promise<void>;
+  close: () => Promise<void>;
+};
+type ImageFileHandle = { createWritable: () => Promise<WritableImageFile> };
+type ImageDirectoryHandle = {
+  getDirectoryHandle: (
+    name: string,
+    options: { create: boolean },
+  ) => Promise<ImageDirectoryHandle>;
+  getFileHandle: (
+    name: string,
+    options: { create: boolean },
+  ) => Promise<ImageFileHandle>;
+};
 type Draft = {
   id: string;
   name: string;
@@ -181,6 +196,18 @@ const toeTreatments = [
   '鞋头使用强调色小面积收口',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.4',
+    date: '2026-09-03',
+    title: '单款控制与全部图片归档',
+    items: [
+      '每张设计主图下方新增单款开始、暂停和删除控制，单款状态互不影响',
+      '顶部增加开始全部、暂停全部、结束全部和删除全部，统一管理当前批次',
+      '新增一键下载全部已生成图片，并优先弹出本地保存位置选择',
+      '全部下载按设计名称建立独立文件夹，图片统一命名为设计名称加视角位置',
+      '浏览器不支持目录选择时自动下载保持相同文件夹结构的 ZIP 压缩包',
+    ],
+  },
   {
     version: 'V2.3',
     date: '2026-09-03',
@@ -507,7 +534,8 @@ export default function Home() {
   const [prompt, setPrompt] = useState(''),
     [serviceReady, setServiceReady] = useState<boolean | null>(null),
     [message, setMessage] = useState(''),
-    [runState, setRunState] = useState<RunState>('idle');
+    [runState, setRunState] = useState<RunState>('idle'),
+    [pausedDraftIds, setPausedDraftIds] = useState<string[]>([]);
   const [relayBaseUrl, setRelayBaseUrl] = useState(''),
     [relayApiKey, setRelayApiKey] = useState(''),
     [relayModel, setRelayModel] = useState('gpt-image-2');
@@ -515,6 +543,7 @@ export default function Home() {
     [librarySaving, setLibrarySaving] = useState(false);
   const generationStarted = useRef(false),
     runStateRef = useRef<RunState>('idle'),
+    pausedDraftIdsRef = useRef(new Set<string>()),
     deletedDraftIds = useRef(new Set<string>()),
     imageSignatures = useRef(new Set<string>()),
     input = useRef<HTMLInputElement>(null);
@@ -665,6 +694,21 @@ export default function Home() {
     return runStateRef.current === 'running';
   }
 
+  async function waitForDraft(id: string) {
+    while (
+      runStateRef.current === 'paused' ||
+      pausedDraftIdsRef.current.has(id)
+    )
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    return runStateRef.current !== 'ended' && !deletedDraftIds.current.has(id);
+  }
+
+  function setDraftPaused(id: string, paused: boolean) {
+    if (paused) pausedDraftIdsRef.current.add(id);
+    else pausedDraftIdsRef.current.delete(id);
+    setPausedDraftIds(Array.from(pausedDraftIdsRef.current));
+  }
+
   async function startDesign(count = amount) {
     if (!ready || uploads.length !== 5) {
       setMessage('请先上传完整的五张原鞋照片。');
@@ -687,15 +731,17 @@ export default function Home() {
   }
 
   function pauseDesign() {
-    if (runStateRef.current !== 'running') return;
+    if (runStateRef.current === 'ended' || !drafts.length) return;
     setWorkflowState('paused');
-    setMessage('设计任务已暂停；正在生成的单张完成后，其余队列继续等待。');
+    setMessage('全部设计已暂停；正在生成的单张完成后，其余任务继续等待。');
   }
 
   function endDesign() {
-    if (!generationStarted.current) return;
+    if (!drafts.length) return;
     setWorkflowState('ended');
     generationStarted.current = false;
+    pausedDraftIdsRef.current.clear();
+    setPausedDraftIds([]);
     setDrafts((current) =>
       current.filter(
         (item) =>
@@ -703,6 +749,37 @@ export default function Home() {
       ),
     );
     setMessage('本轮设计任务已结束，已完成的设计稿继续保留。');
+  }
+
+  function pauseDraft(id: string) {
+    setDraftPaused(id, true);
+    setMessage('该设计已单独暂停，其他设计任务继续。');
+  }
+
+  function startDraft(draft: Draft) {
+    setDraftPaused(draft.id, false);
+    setActiveId(draft.id);
+    if (runStateRef.current === 'ended') setWorkflowState('idle');
+    if (draft.status === 'ready') {
+      setMessage(`“${draft.name}”正在继续生成尚未完成的角度。`);
+      void ensureViews(draft);
+    } else {
+      setMessage(
+        runStateRef.current === 'paused'
+          ? `“${draft.name}”已开启，等待“继续全部”。`
+          : `“${draft.name}”已开启并加入生成队列。`,
+      );
+    }
+  }
+
+  function deleteAllDrafts() {
+    drafts.forEach((item) => deletedDraftIds.current.add(item.id));
+    pausedDraftIdsRef.current.clear();
+    setPausedDraftIds([]);
+    setDrafts([]);
+    setActiveId('');
+    setPicks([]);
+    setMessage('全部设计稿已删除，原鞋照片仍然保留。');
   }
 
   async function generateBatch(count: number, sourceUploads = uploads) {
@@ -727,12 +804,22 @@ export default function Home() {
     setDrafts((current) => [...seeds, ...current]);
     setActiveId(seeds[0].id);
     setMessage(`GPT 正在创作 ${count} 款独立主题，可先查看已完成的设计。`);
-    let cursor = 0;
+    const pending = [...seeds];
     async function worker() {
-      while (cursor < seeds.length) {
+      while (pending.length) {
         if (!(await waitWhilePaused())) return;
-        const seed = seeds[cursor++];
-        if (deletedDraftIds.current.has(seed.id)) continue;
+        for (let index = pending.length - 1; index >= 0; index--)
+          if (deletedDraftIds.current.has(pending[index].id))
+            pending.splice(index, 1);
+        if (!pending.length) return;
+        const availableIndex = pending.findIndex(
+          (item) => !pausedDraftIdsRef.current.has(item.id),
+        );
+        if (availableIndex < 0) {
+          await new Promise((resolve) => setTimeout(resolve, 250));
+          continue;
+        }
+        const [seed] = pending.splice(availableIndex, 1);
         updateDraft(seed.id, (item) => ({ ...item, status: 'generating' }));
         try {
           let image = '';
@@ -805,6 +892,7 @@ export default function Home() {
     );
     const workingViews = [...draft.views];
     for (const index of missing) {
+      if (!(await waitForDraft(draft.id))) return;
       updateDraft(draft.id, (item) => {
         const state = [...item.viewStatus];
         state[index] = 'generating';
@@ -835,6 +923,7 @@ export default function Home() {
           },
           [masterFile, uploads[sourceIndex].file, ...siblingFiles],
         );
+        if (!(await waitForDraft(draft.id))) return;
         workingViews[index] = image;
         updateDraft(draft.id, (item) => {
           const views = [...item.views],
@@ -856,11 +945,10 @@ export default function Home() {
   function selectDraft(id: string) {
     setActiveId(id);
     setPicks([]);
-    const selected = drafts.find((item) => item.id === id);
-    if (selected?.status === 'ready') void ensureViews(selected);
   }
   function deleteDraft(id: string) {
     deletedDraftIds.current.add(id);
+    setDraftPaused(id, false);
     setDrafts((current) => current.filter((item) => item.id !== id));
     if (activeId === id) setActiveId('');
     setPicks([]);
@@ -925,6 +1013,96 @@ export default function Home() {
       setMessage('文件夹打包失败，可先单张下载后重试。');
     }
   }
+
+  async function downloadAllAsZip(available: Draft[]) {
+    const files: Record<string, Uint8Array> = {};
+    for (const draft of available) {
+      const folder = safeDesignName(draft.name);
+      for (let index = 0; index < draft.views.length; index++) {
+        const source = draft.views[index];
+        if (!source) continue;
+        const response = await fetch(source);
+        if (!response.ok) throw new Error('图片读取失败');
+        files[`${folder}/${folder}-${designAngles[index]}.png`] =
+          new Uint8Array(await response.arrayBuffer());
+      }
+    }
+    const archive = zipSync(files, { level: 0 });
+    const blob = new Blob(
+      [
+        archive.buffer.slice(
+          archive.byteOffset,
+          archive.byteOffset + archive.byteLength,
+        ) as ArrayBuffer,
+      ],
+      { type: 'application/zip' },
+    );
+    const link = document.createElement('a');
+    link.download = `行走星球-全部设计-${new Date().toISOString().slice(0, 10)}.zip`;
+    link.href = URL.createObjectURL(blob);
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+
+  async function downloadAllGenerated() {
+    const available = drafts.filter((draft) => draft.views.some(Boolean));
+    if (!available.length) {
+      setMessage('当前还没有可下载的设计图片。');
+      return;
+    }
+    setMessage('请选择保存位置，正在按设计名称建立独立文件夹…');
+    try {
+      const picker = (
+        window as Window & {
+          showDirectoryPicker?: (options: {
+            mode: 'readwrite';
+          }) => Promise<ImageDirectoryHandle>;
+        }
+      ).showDirectoryPicker;
+      if (!picker) {
+        await downloadAllAsZip(available);
+        setMessage('浏览器不支持选择文件夹，已改为下载全部设计 ZIP。');
+        return;
+      }
+      const root = await picker({ mode: 'readwrite' });
+      let total = 0;
+      for (const draft of available) {
+        const folderName = safeDesignName(draft.name);
+        const folder = await root.getDirectoryHandle(folderName, {
+          create: true,
+        });
+        for (let index = 0; index < draft.views.length; index++) {
+          const source = draft.views[index];
+          if (!source) continue;
+          const response = await fetch(source);
+          if (!response.ok) throw new Error('图片读取失败');
+          const file = await folder.getFileHandle(
+            `${folderName}-${designAngles[index]}.png`,
+            { create: true },
+          );
+          const writable = await file.createWritable();
+          await writable.write(await response.blob());
+          await writable.close();
+          total++;
+        }
+      }
+      setMessage(
+        `已将 ${total} 张图片保存到您选择的位置，共 ${available.length} 个设计文件夹。`,
+      );
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        setMessage('已取消选择下载位置。');
+        return;
+      }
+      try {
+        await downloadAllAsZip(available);
+        setMessage('文件夹保存不可用，已改为下载全部设计 ZIP。');
+      } catch {
+        setMessage('全部图片下载失败，请稍后重试。');
+      }
+    }
+  }
+
   async function saveCurrentToLibrary() {
     if (!d?.imageUrl || librarySaving) return;
     setLibrarySaving(true);
@@ -1063,6 +1241,8 @@ export default function Home() {
     setPicks([]);
     setMessage('');
     generationStarted.current = false;
+    pausedDraftIdsRef.current.clear();
+    setPausedDraftIds([]);
     deletedDraftIds.current.clear();
     setWorkflowState('idle');
   }
@@ -1126,7 +1306,7 @@ export default function Home() {
           onClick={() => setLogDialog(true)}
         >
           <BookOpen />
-          开发日志 <span>V2.3</span>
+          开发日志 <span>V2.4</span>
         </Button>
         <Button
           className="sf4-config-button"
@@ -1262,24 +1442,42 @@ export default function Home() {
                 onClick={() => void startDesign(amount)}
               >
                 <Play />
-                {runState === 'paused' ? '继续设计' : `开始设计 ${amount} 款`}
+                {runState === 'paused' ? '继续全部' : `开始全部 ${amount} 款`}
               </Button>
               <Button
                 variant="outline"
-                disabled={runState !== 'running'}
+                disabled={!drafts.length || runState === 'paused'}
                 onClick={pauseDesign}
               >
                 <Pause />
-                暂停
+                暂停全部
               </Button>
               <Button
                 className="sf4-end"
                 variant="outline"
-                disabled={!generationStarted.current}
+                disabled={!drafts.length}
                 onClick={endDesign}
               >
                 <Square />
-                结束
+                结束全部
+              </Button>
+              <Button
+                className="sf4-delete-all"
+                variant="outline"
+                disabled={!drafts.length}
+                onClick={deleteAllDrafts}
+              >
+                <Trash2 />
+                删除全部
+              </Button>
+              <Button
+                className="sf4-download-all"
+                variant="outline"
+                disabled={!drafts.some((draft) => draft.views.some(Boolean))}
+                onClick={() => void downloadAllGenerated()}
+              >
+                <FolderDown />
+                选择位置下载全部
               </Button>
             </div>
           </div>
@@ -1306,22 +1504,10 @@ export default function Home() {
               <div className="sf4-grid">
                 {drafts.map((item) => (
                   <article
-                    className={`${item.id === d?.id ? 'active' : ''} ${item.status}`}
+                    className={`${item.id === d?.id ? 'active' : ''} ${item.status} ${pausedDraftIds.includes(item.id) ? 'paused' : ''}`}
                     onClick={() => selectDraft(item.id)}
                     key={item.id}
                   >
-                    <button
-                      className="sf4-delete-draft"
-                      type="button"
-                      aria-label={`删除设计稿 ${item.name}`}
-                      title="只删除这一款，不影响其他任务"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        deleteDraft(item.id);
-                      }}
-                    >
-                      <Trash2 />
-                    </button>
                     <GeneratedImage
                       src={item.imageUrl}
                       label={`${item.name}左鞋外侧主图`}
@@ -1346,11 +1532,13 @@ export default function Home() {
                       <p>{item.dna}</p>
                       <div>
                         <b>
-                          {item.status === 'ready'
-                            ? 'GPT 原创白底主图'
-                            : item.status === 'error'
-                              ? '生成失败'
-                              : '正在生成'}
+                          {pausedDraftIds.includes(item.id)
+                            ? '该设计已暂停'
+                            : item.status === 'ready'
+                              ? 'GPT 原创白底主图'
+                              : item.status === 'error'
+                                ? '生成失败'
+                                : '正在生成'}
                         </b>
                         {item.status === 'ready' && (
                           <em>
@@ -1358,6 +1546,42 @@ export default function Home() {
                           </em>
                         )}
                       </div>
+                    </div>
+                    <div className="sf4-card-actions">
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          startDraft(item);
+                        }}
+                      >
+                        <Play />
+                        {pausedDraftIds.includes(item.id) ? '继续' : '开始'}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={pausedDraftIds.includes(item.id)}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          pauseDraft(item.id);
+                        }}
+                      >
+                        <Pause />
+                        暂停
+                      </button>
+                      <button
+                        className="danger"
+                        type="button"
+                        aria-label={`删除设计稿 ${item.name}`}
+                        title="只删除这一款，不影响其他任务"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          deleteDraft(item.id);
+                        }}
+                      >
+                        <Trash2 />
+                        删除
+                      </button>
                     </div>
                   </article>
                 ))}
