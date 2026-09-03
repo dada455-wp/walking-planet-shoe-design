@@ -177,6 +177,17 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.2',
+    date: '2026-09-03',
+    title: '对话照片自动解构入库',
+    items: [
+      '指定“鞋类设计趋势参考库”对话作为设计参考照片投递入口',
+      '每日工作任务识别对话中的新照片并解构配色、情绪、构图、工艺、文化元素和材质适配',
+      '分析结果连同原参考图自动上传网页设计库，并统一以待采用状态保存',
+      '网页设计库明确展示照片入口和自动同步方式，设计师启用后才参与生成',
+    ],
+  },
+  {
     version: 'V2.1',
     date: '2026-09-03',
     title: '人工审稿与独立每日趋势任务',
@@ -1024,7 +1035,7 @@ export default function Home() {
           onClick={() => setLogDialog(true)}
         >
           <BookOpen />
-          开发日志 <span>V2.1</span>
+          开发日志 <span>V2.2</span>
         </Button>
         <Button
           className="sf4-config-button"

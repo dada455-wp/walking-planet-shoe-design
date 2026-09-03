@@ -228,7 +228,7 @@ export function DesignLibrary({
           <SheetHeader>
             <SheetTitle>鞋类设计趋势参考库</SheetTitle>
             <SheetDescription>
-              每日工作任务整理的新趋势以“待采用”状态进入；设计师启用后才参与生成。
+              在“鞋类设计趋势参考库”对话中上传参考照片；每日工作任务自动解构并同步为“待采用”内容，设计师启用后才参与生成。
             </SheetDescription>
           </SheetHeader>
           <div className="sf-library-toolbar">
@@ -249,7 +249,7 @@ export function DesignLibrary({
             <div>
               <span className="sf-library-daily">
                 <TrendingUp />
-                每日工作任务自动同步
+                对话照片与每日趋势自动同步
               </span>
               <Button
                 onClick={() => {
