@@ -55,7 +55,7 @@ export async function POST(request: Request) {
 
     const mode = String(incoming.get('mode') || 'master');
     const theme = String(incoming.get('theme') || '未命名主题').slice(0, 80);
-    const dna = String(incoming.get('dna') || '').slice(0, 500);
+    const dna = String(incoming.get('dna') || '').slice(0, 1800);
     const angle = String(incoming.get('angle') || '右外侧').slice(0, 40);
     const instruction = String(incoming.get('instruction') || '').slice(0, 1200);
     const nonce = String(incoming.get('nonce') || '').slice(0, 160);

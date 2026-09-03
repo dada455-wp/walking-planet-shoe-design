@@ -1,0 +1,41 @@
+import { env } from 'cloudflare:workers';
+
+export type LibraryEntry = {
+  id: string;
+  name: string;
+  category: 'theme' | 'trend' | 'culture' | 'material' | 'historical';
+  sourceType: string;
+  status: 'active' | 'draft' | 'archived';
+  summary: string;
+  emotion: string[];
+  palette: string[];
+  composition: string;
+  techniques: string[];
+  cultureElements: string[];
+  materialFit: string[];
+  creativeRisk: number;
+  trendScore: number;
+  sourceUrl?: string;
+  imageKey?: string;
+  observedAt?: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+type RuntimeEnv = { DB: D1Database; LIBRARY_ASSETS: R2Bucket };
+
+export function libraryDb() { return (env as unknown as RuntimeEnv).DB; }
+export function libraryAssets() { return (env as unknown as RuntimeEnv).LIBRARY_ASSETS; }
+export function parseList(value: unknown): string[] {
+  if (Array.isArray(value)) return value.map(String).map((item) => item.trim()).filter(Boolean).slice(0, 12);
+  if (typeof value !== 'string') return [];
+  try { const parsed = JSON.parse(value); if (Array.isArray(parsed)) return parseList(parsed); } catch { /* comma-separated input */ }
+  return value.split(/[,，、]/).map((item) => item.trim()).filter(Boolean).slice(0, 12);
+}
+export function rowToEntry(row: Record<string, unknown>): LibraryEntry {
+  return {
+    id: String(row.id), name: String(row.name), category: String(row.category) as LibraryEntry['category'], sourceType: String(row.source_type), status: String(row.status) as LibraryEntry['status'], summary: String(row.summary || ''),
+    emotion: parseList(row.emotion), palette: parseList(row.palette), composition: String(row.composition || ''), techniques: parseList(row.techniques), cultureElements: parseList(row.culture_elements), materialFit: parseList(row.material_fit),
+    creativeRisk: Number(row.creative_risk || 0.5), trendScore: Number(row.trend_score || 0), sourceUrl: row.source_url ? String(row.source_url) : undefined, imageKey: row.image_key ? String(row.image_key) : undefined, observedAt: row.observed_at ? String(row.observed_at) : undefined, createdAt: String(row.created_at), updatedAt: String(row.updated_at),
+  };
+}

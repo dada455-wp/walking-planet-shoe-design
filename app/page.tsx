@@ -1,12 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { BookOpen, Check, CheckCircle2, Download, Eye, EyeOff, FileImage, FolderDown, ImagePlus, LoaderCircle, MessageSquareText, Plus, RefreshCw, Settings2, ShieldCheck, Sparkles, UploadCloud, X } from 'lucide-react';
+import { BookOpen, Check, CheckCircle2, Database, Download, Eye, EyeOff, FileImage, FolderDown, ImagePlus, LoaderCircle, MessageSquareText, Plus, RefreshCw, Settings2, ShieldCheck, Sparkles, UploadCloud, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { zipSync } from 'fflate';
+import { DesignLibrary } from '@/components/design-library';
+import type { LibraryEntry } from '@/lib/library-db';
 
 type Upload = { file: File; url: string; name: string };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
@@ -27,6 +29,7 @@ const distributions = ['主色 55% / 辅色 30% / 强调色 15%', '主色 65% / 
 const logoTreatments = ['Logo 保持原比例，仅改变颜色形成清晰对比', 'Logo 适度放大 8%，颜色与强调色呼应', 'Logo 适度放大 12%，保留完整轮廓', 'Logo 低对比融入主色但仍清晰可识别'] as const;
 const toeTreatments = ['鞋头延续主色但不增加图案', '鞋头只做轻微渐变以连接外侧主题', '鞋头保留原色作为留白', '鞋头使用强调色小面积收口'] as const;
 const developmentLog = [
+  { version: 'V1.9', date: '2026-09-03', title: '可管理设计库与每日趋势引擎', items: ['网页顶部新增“设计库”入口，在侧边工作区中新增、编辑、启用、停用和删除设计 DNA', '设计库结构化保存情绪、配色、构图、工艺、文化元素、适用材质、风险、趋势分和来源', '参考图片保存至线上素材存储，设计库数据跨刷新和浏览器长期保留', '每日首次打开自动读取官方趋势来源，经文本模型解构后进入待采用区，人工启用后参与设计', '随机设计引擎自动抽取已启用的趋势、文化、材质和历史 DNA 作为灵感来源', '已生成设计可连同主图一键沉淀为历史 DNA，供其他鞋款重新映射'] },
   { version: 'V1.8', date: '2026-09-03', title: '左右鞋方向与镜像映射修正', items: ['五角度前两项明确为左外侧、右外侧', '左外侧母版固定建立在上传的左鞋外侧原图上', '右外侧必须使用上传的右鞋外侧原图建立真实右脚，禁止重复输出左鞋', '同一主题在左右外侧做物理镜像映射，但鞋体方向、左右鞋楦和 Logo 朝向以各自原图为准'] },
   { version: 'V1.7', date: '2026-09-03', title: '随机创作与操作修正', items: ['右侧新增清晰的“指定返修角度”多选菜单：内侧、外侧、45°、俯视、后跟', '中转站配置改为记住当前浏览器设备，下次打开自动连接', '缩小并约束设计数量下拉菜单，避免弹层超出选取范围', '移除固定主题轮换，改为每稿独立随机 DNA、唯一创意码、旧稿避重和重复结果自动重试'] },
   { version: 'V1.6', date: '2026-09-03', title: '行走星球设计工作台升级', items: ['品牌更换为行走星球 Logo，缩小左侧上传区域并放大白底设计主图', '生成数量改为 1、3、5、10、15、20 下拉选择，重新设计沿用当前数量', '强化外侧设计、内侧保护、鞋舌与内里原色、纯白背景硬规则', '支持多角度指定返修、独立命名和按设计名称下载完整文件夹'] },
@@ -43,15 +46,17 @@ function randomIndex(length: number) {
 }
 function randomPick<T>(items: readonly T[]) { return items[randomIndex(items.length)]; }
 function creativeNonce() { return `${Date.now().toString(36)}-${crypto.randomUUID()}`; }
-function draftSeed(index: number, batch: number, used: Set<string>): Draft {
+function draftSeed(index: number, batch: number, used: Set<string>, library: LibraryEntry[]): Draft {
   let fingerprint = '', name = '', dna = '';
   do {
     const palette = randomPick(palettes), composition = randomPick(compositions), techniqueA = randomPick(techniques);
     let techniqueB = randomPick(techniques); while (techniqueB === techniqueA) techniqueB = randomPick(techniques);
     const symbol = randomPick(symbols), energy = randomPick(energies), distribution = randomPick(distributions), logo = randomPick(logoTreatments), toe = randomPick(toeTreatments);
-    fingerprint = [palette, composition, techniqueA, techniqueB, symbol, energy, distribution, logo, toe].join('|');
+    const reference = library.length ? randomPick(library) : undefined;
+    const libraryIdea = reference ? `；设计库灵感：${reference.name}（${reference.summary}）；参考情绪：${reference.emotion.join('、')}；参考文化元素：${reference.cultureElements.join('、')}；参考构图：${reference.composition}；只提取视觉关系，不复制来源作品` : '';
+    fingerprint = [palette, composition, techniqueA, techniqueB, symbol, energy, distribution, logo, toe, reference?.id || 'no-library'].join('|');
     name = `${randomPick(nameStarts)}${randomPick(nameEnds)} · ${String(randomIndex(900) + 100)}`;
-    dna = `情绪：${energy}；配色：${palette}；比例：${distribution}；构图：${composition}；工艺：${techniqueA} + ${techniqueB}；符号：${symbol}；${logo}；${toe}`;
+    dna = `情绪：${energy}；配色：${palette}；比例：${distribution}；构图：${composition}；工艺：${techniqueA} + ${techniqueB}；符号：${symbol}；${logo}；${toe}${libraryIdea}`;
   } while (used.has(fingerprint));
   used.add(fingerprint);
   return { id: `B${String(batch).padStart(2, '0')}-${String(index + 1).padStart(2, '0')}`, name, dna, fingerprint, nonce: creativeNonce(), batch, status: 'waiting', views: Array(5), viewStatus: Array(5).fill('waiting') };
@@ -95,10 +100,11 @@ function GeneratedImage({ src, label, mini = false }: { src?: string; label: str
 export default function Home() {
   const [uploads, setUploads] = useState<Upload[]>([]), [ready, setReady] = useState(false), [drafts, setDrafts] = useState<Draft[]>([]);
   const [activeId, setActiveId] = useState(''), [batch, setBatch] = useState(0), [amount, setAmount] = useState(5), [picks, setPicks] = useState<number[]>([]);
-  const [dialog, setDialog] = useState(false), [settingsDialog, setSettingsDialog] = useState(false), [logDialog, setLogDialog] = useState(false), [showKey, setShowKey] = useState(false);
+  const [dialog, setDialog] = useState(false), [settingsDialog, setSettingsDialog] = useState(false), [logDialog, setLogDialog] = useState(false), [libraryOpen, setLibraryOpen] = useState(false), [showKey, setShowKey] = useState(false);
   const [prompt, setPrompt] = useState(''), [serviceReady, setServiceReady] = useState<boolean | null>(null), [message, setMessage] = useState('');
-  const [relayBaseUrl, setRelayBaseUrl] = useState(''), [relayApiKey, setRelayApiKey] = useState(''), [relayModel, setRelayModel] = useState('gpt-image-2');
-  const generationStarted = useRef(false), imageSignatures = useRef(new Set<string>()), input = useRef<HTMLInputElement>(null);
+  const [relayBaseUrl, setRelayBaseUrl] = useState(''), [relayApiKey, setRelayApiKey] = useState(''), [relayModel, setRelayModel] = useState('gpt-image-2'), [relayTextModel, setRelayTextModel] = useState('gpt-4.1-mini');
+  const [libraryEntries, setLibraryEntries] = useState<LibraryEntry[]>([]), [librarySaving, setLibrarySaving] = useState(false);
+  const generationStarted = useRef(false), trendStarted = useRef(false), imageSignatures = useRef(new Set<string>()), input = useRef<HTMLInputElement>(null);
   const d = drafts.find((item) => item.id === activeId) || drafts[0];
 
   useEffect(() => {
@@ -108,12 +114,19 @@ export default function Home() {
     const saved = localStorage.getItem('soleform-relay');
     if (saved) {
       try {
-        const relay = JSON.parse(saved) as { baseUrl?: string; apiKey?: string; model?: string };
-        if (relay.baseUrl && relay.apiKey) { setRelayBaseUrl(relay.baseUrl); setRelayApiKey(relay.apiKey); setRelayModel(relay.model || 'gpt-image-2'); setServiceReady(true); return; }
+        const relay = JSON.parse(saved) as { baseUrl?: string; apiKey?: string; model?: string; textModel?: string };
+        if (relay.baseUrl && relay.apiKey) { setRelayBaseUrl(relay.baseUrl); setRelayApiKey(relay.apiKey); setRelayModel(relay.model || 'gpt-image-2'); setRelayTextModel(relay.textModel || 'gpt-4.1-mini'); setServiceReady(true); return; }
       } catch { localStorage.removeItem('soleform-relay'); }
     }
-    fetch('/api/design').then((response) => response.json()).then((result) => { const configured = Boolean(result.configured); setServiceReady(configured); if (!configured) setSettingsDialog(true); }).catch(() => { setServiceReady(false); setSettingsDialog(true); });
+    fetch('/api/design').then((response) => response.json() as Promise<{ configured?: boolean }>).then((result) => { const configured = Boolean(result.configured); setServiceReady(configured); if (!configured) setSettingsDialog(true); }).catch(() => { setServiceReady(false); setSettingsDialog(true); });
   }, []);
+  useEffect(() => { void loadLibrary(); }, []);
+  useEffect(() => {
+    if (serviceReady !== true || trendStarted.current) return;
+    const today = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem('soleform-trend-refresh') === today) return;
+    trendStarted.current = true; void refreshDailyTrends(false);
+  }, [serviceReady]);
   useEffect(() => {
     if (uploads.length !== 5 || generationStarted.current) return;
     setReady(true);
@@ -150,13 +163,26 @@ export default function Home() {
   }
   function remove(index: number) { setUploads((current) => { const item = current[index]; if (item) URL.revokeObjectURL(item.url); return current.filter((_, itemIndex) => itemIndex !== index); }); setReady(false); generationStarted.current = false; }
   function updateDraft(id: string, updater: (draft: Draft) => Draft) { setDrafts((current) => current.map((item) => item.id === id ? updater(item) : item)); }
+  async function loadLibrary() {
+    try { const response = await fetch('/api/library'); const result = await response.json() as { entries?: LibraryEntry[] }; if (response.ok) setLibraryEntries(result.entries || []); }
+    catch { setMessage('设计库暂时无法读取，基础随机设计仍可继续使用。'); }
+  }
+  async function refreshDailyTrends(force: boolean) {
+    try {
+      const saved = localStorage.getItem('soleform-relay'); if (!saved) return;
+      const relay = JSON.parse(saved) as { baseUrl?: string; apiKey?: string; textModel?: string };
+      const response = await fetch('/api/trends', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ baseUrl: relay.baseUrl, apiKey: relay.apiKey, textModel: relay.textModel || 'gpt-4.1-mini', force }) });
+      if (response.ok) { localStorage.setItem('soleform-trend-refresh', new Date().toISOString().slice(0, 10)); await loadLibrary(); }
+    } catch { /* manual refresh remains available in the design library */ }
+  }
 
   async function generateBatch(count: number, sourceUploads = uploads) {
     if (sourceUploads.length !== 5) return;
     if (serviceReady === false) { setMessage('请在后台配置中转站 Base URL 和 API Key，随后即可自动生成。'); return; }
     const nextBatch = batch + 1; setBatch(nextBatch);
     const used = new Set(drafts.map((item) => item.fingerprint));
-    const seeds = Array.from({ length: count }, (_, index) => draftSeed(index, nextBatch, used));
+    const activeLibrary = libraryEntries.filter((item) => item.status === 'active');
+    const seeds = Array.from({ length: count }, (_, index) => draftSeed(index, nextBatch, used, activeLibrary));
     const avoid = drafts.slice(0, 12).map((item) => `${item.name}：${item.dna}`).join(' | ');
     setDrafts((current) => [...seeds, ...current]); setActiveId(seeds[0].id); setMessage(`GPT 正在创作 ${count} 款独立主题，可先查看已完成的设计。`);
     let cursor = 0;
@@ -208,6 +234,22 @@ export default function Home() {
       setMessage(`“${d.name}”完整设计文件夹已下载。`);
     } catch { setMessage('文件夹打包失败，可先单张下载后重试。'); }
   }
+  async function saveCurrentToLibrary() {
+    if (!d?.imageUrl || librarySaving) return;
+    setLibrarySaving(true); setMessage(`正在将“${d.name}”沉淀为历史设计 DNA…`);
+    try {
+      const imageFile = await dataUrlToFile(d.imageUrl, `${safeDesignName(d.name)}-主图.png`);
+      const assetData = new FormData(); assetData.append('file', imageFile);
+      const upload = await fetch('/api/library/assets', { method: 'POST', body: assetData });
+      const asset = await upload.json() as { key?: string; error?: string };
+      if (!upload.ok || !asset.key) throw new Error(asset.error || '设计主图保存失败');
+      const response = await fetch('/api/library', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: d.name, category: 'historical', sourceType: 'generated_design', status: 'active', summary: d.dna, emotion: [], palette: [], composition: '沿原鞋外侧裁片重新映射', techniques: ['颜色重组', '喷色', '手绘'], cultureElements: [], materialFit: ['按原鞋材质响应'], creativeRisk: 0.55, trendScore: 0, imageKey: asset.key, observedAt: new Date().toISOString().slice(0, 10) }) });
+      const result = await response.json() as { error?: string };
+      if (!response.ok) throw new Error(result.error || '历史 DNA 保存失败');
+      await loadLibrary(); setMessage(`“${d.name}”已加入设计库，其他鞋款可抽取并重新映射。`);
+    } catch (error) { setMessage(error instanceof Error ? error.message : '加入设计库失败'); }
+    finally { setLibrarySaving(false); }
+  }
   function renameActive(name: string) { if (d) updateDraft(d.id, (item) => ({ ...item, name })); }
 
   async function revise() {
@@ -231,20 +273,22 @@ export default function Home() {
     const apiKey = relayApiKey.trim(); const model = relayModel.trim() || 'gpt-image-2';
     if (!baseUrl || !apiKey) { setMessage('请完整填写中转站 Base URL 和 API Key。'); return; }
     if (!/^https:\/\//i.test(baseUrl)) { setMessage('线上中转站 Base URL 必须使用 https:// 地址。'); return; }
-    localStorage.setItem('soleform-relay', JSON.stringify({ baseUrl, apiKey, model }));
+    const textModel = relayTextModel.trim() || 'gpt-4.1-mini';
+    localStorage.setItem('soleform-relay', JSON.stringify({ baseUrl, apiKey, model, textModel }));
     setRelayBaseUrl(baseUrl); setRelayModel(model); setServiceReady(true); setSettingsDialog(false); setMessage('中转站已连接，可上传五张原鞋照片开始生成。'); generationStarted.current = false;
   }
 
   const completeViews = d ? d.views.filter(Boolean).length : 0;
-  return <main className="sf4"><header><button className="sf4-brand"><img src="/walking-planet-logo.png" alt="行走星球 Logo" /><strong>行走星球<small>鞋类定制设计工作台</small></strong></button><div><span>WALKING PLANET / DESIGN</span><b>GPT 鞋款重构实验</b></div><p className={serviceReady ? '' : 'offline'}><i />{serviceReady === null ? '检查生成服务' : serviceReady ? 'OpenAI 兼容中转已连接' : '中转服务待配置'}</p><Button className="sf4-log-button" variant="outline" onClick={() => setLogDialog(true)}><BookOpen />开发日志 <span>V1.8</span></Button><Button className="sf4-config-button" variant="outline" onClick={() => setSettingsDialog(true)}><Settings2 />中转站设置</Button><Button onClick={resetProject}><Plus />新建项目</Button></header>
+  return <main className="sf4"><header><button className="sf4-brand"><img src="/walking-planet-logo.png" alt="行走星球 Logo" /><strong>行走星球<small>鞋类定制设计工作台</small></strong></button><div><span>WALKING PLANET / DESIGN</span><b>GPT 鞋款重构实验</b></div><p className={serviceReady ? '' : 'offline'}><i />{serviceReady === null ? '检查生成服务' : serviceReady ? 'OpenAI 兼容中转已连接' : '中转服务待配置'}</p><Button className="sf4-library-button" variant="outline" onClick={() => setLibraryOpen(true)}><Database />设计库 <span>{libraryEntries.length}</span></Button><Button className="sf4-log-button" variant="outline" onClick={() => setLogDialog(true)}><BookOpen />开发日志 <span>V1.9</span></Button><Button className="sf4-config-button" variant="outline" onClick={() => setSettingsDialog(true)}><Settings2 />中转站设置</Button><Button onClick={resetProject}><Plus />新建项目</Button></header>
     <div className="sf4-layout"><aside className="sf4-upload"><div className="sf4-panel-title"><span>01 · 原鞋照片</span><h2>上传 5 个视角</h2><p>满 5 张后自动调用 GPT 创作</p></div><input ref={input} hidden multiple type="file" accept="image/*" onChange={(event) => void add(event.target.files)} /><button className="sf4-drop" onClick={() => input.current?.click()}>{uploads.length === 0 ? <><i><UploadCloud /></i><b>选择或拖入照片</b><span>按下方顺序一次选择 5 张</span></> : <><i><ImagePlus /></i><b>补充原鞋照片</b><span>{uploads.length}/5 已上传</span></>}</button>
       <div className="sf4-slots">{uploadAngles.map((angle, index) => <article className={uploads[index] ? 'filled' : ''} key={angle} onClick={() => !uploads[index] && input.current?.click()}>{uploads[index] ? <img src={uploads[index].url} alt={angle} /> : <FileImage />}<div><span>0{index + 1}</span><b>{angle}</b><small>{uploads[index] ? '上传成功' : '未上传'}</small></div>{uploads[index] && <button onClick={(event) => { event.stopPropagation(); remove(index); }}><X /></button>}</article>)}</div>
       {ready ? <div className="sf4-success"><CheckCircle2 /><p><b>5/5 上传成功</b><span>已自动开始设计</span></p></div> : <div className="sf4-pending"><span>{uploads.length}/5</span><p>{message || '等待上传完整照片'}</p></div>}</aside>
       <section className="sf4-center"><div className="sf4-center-head"><div><span>02 · GPT 设计主图</span><h1>{ready ? '左鞋外侧设计主图' : '等待原鞋照片'}</h1><p>{ready ? '纯白背景大图；每次发布任务都会随机生成全新设计。' : '请先在左侧上传完整 5 张照片。'}</p></div><div className="sf4-generate"><label>设计任务数量</label><Select value={String(amount)} onValueChange={(value) => value && setAmount(Number(value))}><SelectTrigger size="sm" aria-label="选择设计任务数量"><SelectValue /></SelectTrigger><SelectContent className="sf4-count-menu" align="start" alignItemWithTrigger={false}>{generationCounts.map((count) => <SelectItem className="sf4-count-item" value={String(count)} key={count}>{count} 款</SelectItem>)}</SelectContent></Select><Button disabled={!ready} onClick={() => void generateBatch(amount)}><RefreshCw />按 {amount} 款随机设计</Button></div></div>
       {!ready ? <div className="sf4-empty"><i><Sparkles /></i><h2>第 5 张上传后自动开始</h2><p>系统内部完成材质和结构分析，按上方数量直接生成白底设计图。</p></div> : <><div className={`sf4-auto ${message ? 'busy' : ''}`}>{message && !/完成|下载/.test(message) ? <LoaderCircle /> : <ShieldCheck />}<span>{message || '外侧设计、鞋舌内里保护与纯白背景硬规则已启用。'}</span></div><div className="sf4-grid">{drafts.map((item) => <article className={`${item.id === d?.id ? 'active' : ''} ${item.status}`} onClick={() => selectDraft(item.id)} key={item.id}><GeneratedImage src={item.imageUrl} label={`${item.name}左鞋外侧主图`} /><div className="sf4-card-copy"><span>{item.id} · 第 {item.batch} 批{item.revised ? ' · 修改稿' : ''}</span><h2>{item.name}</h2><p>{item.dna}</p><div><b>{item.status === 'ready' ? 'GPT 原创白底主图' : item.status === 'error' ? '生成失败' : '正在生成'}</b>{item.status === 'ready' && <em><ShieldCheck />外侧母版</em>}</div></div></article>)}</div></>}</section>
-      <aside className="sf4-review"><div className="sf4-panel-title"><span>03 · 指定角度返修</span><h2>{d ? d.name : '选择设计稿'}</h2><p>{d?.imageUrl ? `${d.id} · 可一次选择多个角度` : '点击中间已生成的主图'}</p>{d && <label className="sf4-name"><span>最终设计名称</span><input value={d.name} onChange={(event) => renameActive(event.target.value)} placeholder="输入独立设计名称" /></label>}</div>{d?.imageUrl ? <><div className="sf4-angle-section"><b>指定返修角度（可多选）</b><div className="sf4-angle-menu">{designAngles.map((angle, index) => <button type="button" aria-pressed={picks.includes(index)} className={picks.includes(index) ? 'on' : ''} onClick={() => toggle(index)} key={angle}>{picks.includes(index) && <Check />}{angle}</button>)}</div></div><div className="sf4-review-list">{designAngles.map((angle, index) => <article className={picks.includes(index) ? 'picked' : ''} onClick={() => toggle(index)} key={angle}><GeneratedImage src={d.views[index]} label={`${d.name}${angle}`} mini /><div><span>{picks.includes(index) ? <Check /> : <i />}</span><b>{angle}</b></div><button aria-label={`下载${angle}`} disabled={!d.views[index]} onClick={(event) => { event.stopPropagation(); downloadView(index); }}><Download /></button></article>)}</div><div className="sf4-review-state">{completeViews === 5 ? <ShieldCheck /> : <LoaderCircle />}<p><b>{completeViews === 5 ? '全套 5 张已生成' : `正在建立一致视角 ${completeViews}/5`}</b><span>左右外侧方向相反；设计状态镜像对应，鞋体不复制</span></p></div><div className="sf4-review-actions"><span>{picks.length ? `已选择 ${picks.length} 个返修角度` : '请在上方菜单选择需要返修的角度'}</span><Button variant="outline" disabled={completeViews !== 5} onClick={() => void downloadSet()}><FolderDown />下载完整文件夹</Button><Button disabled={!picks.length} onClick={() => setDialog(true)}><MessageSquareText />修改所选角度</Button></div></> : <div className="sf4-review-empty"><FileImage /><p>主图生成完成后，点击它即可建立、返修并下载完整 5 张效果图。</p></div>}</aside></div>
+      <aside className="sf4-review"><div className="sf4-panel-title"><span>03 · 指定角度返修</span><h2>{d ? d.name : '选择设计稿'}</h2><p>{d?.imageUrl ? `${d.id} · 可一次选择多个角度` : '点击中间已生成的主图'}</p>{d && <label className="sf4-name"><span>最终设计名称</span><input value={d.name} onChange={(event) => renameActive(event.target.value)} placeholder="输入独立设计名称" /></label>}</div>{d?.imageUrl ? <><div className="sf4-angle-section"><b>指定返修角度（可多选）</b><div className="sf4-angle-menu">{designAngles.map((angle, index) => <button type="button" aria-pressed={picks.includes(index)} className={picks.includes(index) ? 'on' : ''} onClick={() => toggle(index)} key={angle}>{picks.includes(index) && <Check />}{angle}</button>)}</div></div><div className="sf4-review-list">{designAngles.map((angle, index) => <article className={picks.includes(index) ? 'picked' : ''} onClick={() => toggle(index)} key={angle}><GeneratedImage src={d.views[index]} label={`${d.name}${angle}`} mini /><div><span>{picks.includes(index) ? <Check /> : <i />}</span><b>{angle}</b></div><button aria-label={`下载${angle}`} disabled={!d.views[index]} onClick={(event) => { event.stopPropagation(); downloadView(index); }}><Download /></button></article>)}</div><div className="sf4-review-state">{completeViews === 5 ? <ShieldCheck /> : <LoaderCircle />}<p><b>{completeViews === 5 ? '全套 5 张已生成' : `正在建立一致视角 ${completeViews}/5`}</b><span>左右外侧方向相反；设计状态镜像对应，鞋体不复制</span></p></div><div className="sf4-review-actions"><span>{picks.length ? `已选择 ${picks.length} 个返修角度` : '请在上方菜单选择需要返修的角度'}</span><Button variant="outline" disabled={librarySaving} onClick={() => void saveCurrentToLibrary()}><Database />{librarySaving ? '正在沉淀…' : '加入设计库'}</Button><Button variant="outline" disabled={completeViews !== 5} onClick={() => void downloadSet()}><FolderDown />下载完整文件夹</Button><Button disabled={!picks.length} onClick={() => setDialog(true)}><MessageSquareText />修改所选角度</Button></div></> : <div className="sf4-review-empty"><FileImage /><p>主图生成完成后，点击它即可建立、返修并下载完整 5 张效果图。</p></div>}</aside></div>
     <Dialog open={dialog} onOpenChange={setDialog}><DialogContent className="sf4-dialog"><DialogHeader><DialogTitle>指定角度返修</DialogTitle><DialogDescription>只修改所选照片；未选角度、现有设计元素与纯白背景保持不变。</DialogDescription></DialogHeader><div className="sf4-dialog-main"><GeneratedImage src={d?.views[picks[0]] || d?.imageUrl} label={d?.name || '设计稿'} mini /><div><span>{d?.id}</span><h3>{d?.name}</h3><p>返修角度：{picks.map((index) => designAngles[index]).join('、') || '尚未选择'}</p></div></div><div className="sf4-dialog-picks">{designAngles.map((angle, index) => <button className={picks.includes(index) ? 'on' : ''} onClick={() => toggle(index)} key={angle}>{picks.includes(index) && <Check />}{angle}</button>)}</div><label><b>输入修改问题与要求</b><Textarea rows={4} value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="例如：仅将所选外侧图的蓝色改为深紫色；Logo 放大 10%；其余设计与白底不变。" /><small>修改只作用于所选照片；鞋型、材质、内侧、鞋舌、内里和纯白背景硬规则始终生效。</small></label><DialogFooter><Button variant="outline" onClick={() => setDialog(false)}>取消</Button><Button disabled={!prompt.trim() || !picks.length} onClick={() => void revise()}><Sparkles />提交修改</Button></DialogFooter></DialogContent></Dialog>
-    <Dialog open={settingsDialog} onOpenChange={setSettingsDialog}><DialogContent className="sf4-dialog sf4-settings"><DialogHeader><DialogTitle>配置 OpenAI 兼容中转站</DialogTitle><DialogDescription>保存一次后会记住当前浏览器设备，下次打开网站自动连接；只有清除网站数据后才需重填。</DialogDescription></DialogHeader><div className="sf4-settings-fields"><label><b>Base URL</b><input value={relayBaseUrl} onChange={(event) => setRelayBaseUrl(event.target.value)} placeholder="https://your-relay.example.com/v1" autoComplete="url" /><small>可填写到 /v1，或填写完整的 /images/edits 地址。</small></label><label><b>API Key</b><div className="sf4-secret"><input value={relayApiKey} onChange={(event) => setRelayApiKey(event.target.value)} type={showKey ? 'text' : 'password'} placeholder="填写中转站 API Key" autoComplete="off" /><button type="button" aria-label={showKey ? '隐藏 API Key' : '显示 API Key'} onClick={() => setShowKey((value) => !value)}>{showKey ? <EyeOff /> : <Eye />}</button></div><small>仅保存在当前浏览器设备，不写入网页代码、开发日志、设计稿或下载文件。</small></label><label><b>图片模型</b><input value={relayModel} onChange={(event) => setRelayModel(event.target.value)} placeholder="gpt-image-2" /><small>填写中转站实际支持的图片编辑模型名称。</small></label></div><div className="sf4-settings-note"><ShieldCheck /><p><b>已启用本设备记忆</b><span>中转站需支持 multipart 请求、/images/edits 和多个 image[] 输入。</span></p></div><DialogFooter><Button variant="outline" onClick={() => setSettingsDialog(false)}>稍后配置</Button><Button onClick={saveRelaySettings}><Settings2 />保存并记住</Button></DialogFooter></DialogContent></Dialog>
+    <Dialog open={settingsDialog} onOpenChange={setSettingsDialog}><DialogContent className="sf4-dialog sf4-settings"><DialogHeader><DialogTitle>配置 OpenAI 兼容中转站</DialogTitle><DialogDescription>保存一次后会记住当前浏览器设备，下次打开网站自动连接；只有清除网站数据后才需重填。</DialogDescription></DialogHeader><div className="sf4-settings-fields"><label><b>Base URL</b><input value={relayBaseUrl} onChange={(event) => setRelayBaseUrl(event.target.value)} placeholder="https://your-relay.example.com/v1" autoComplete="url" /><small>可填写到 /v1，或填写完整的 /images/edits 地址。</small></label><label><b>API Key</b><div className="sf4-secret"><input value={relayApiKey} onChange={(event) => setRelayApiKey(event.target.value)} type={showKey ? 'text' : 'password'} placeholder="填写中转站 API Key" autoComplete="off" /><button type="button" aria-label={showKey ? '隐藏 API Key' : '显示 API Key'} onClick={() => setShowKey((value) => !value)}>{showKey ? <EyeOff /> : <Eye />}</button></div><small>仅保存在当前浏览器设备，不写入网页代码、开发日志、设计稿或下载文件。</small></label><label><b>图片模型</b><input value={relayModel} onChange={(event) => setRelayModel(event.target.value)} placeholder="gpt-image-2" /><small>填写中转站实际支持的图片编辑模型。</small></label><label><b>趋势分析文本模型</b><input value={relayTextModel} onChange={(event) => setRelayTextModel(event.target.value)} placeholder="gpt-4.1-mini" /><small>用于每天把趋势来源解构为设计 DNA，需兼容 /chat/completions。</small></label></div><div className="sf4-settings-note"><ShieldCheck /><p><b>已启用本设备记忆</b><span>图片模型负责设计，文本模型负责趋势解构，两者共用中转站。</span></p></div><DialogFooter><Button variant="outline" onClick={() => setSettingsDialog(false)}>稍后配置</Button><Button onClick={saveRelaySettings}><Settings2 />保存并记住</Button></DialogFooter></DialogContent></Dialog>
     <Dialog open={logDialog} onOpenChange={setLogDialog}><DialogContent className="sf4-dialog sf4-devlog"><DialogHeader><DialogTitle>网站开发日志</DialogTitle><DialogDescription>每次功能、界面或接口更新都会新增版本并永久记录。</DialogDescription></DialogHeader><div className="sf4-devlog-list">{developmentLog.map((entry, index) => <article key={entry.version} className={index === 0 ? 'latest' : ''}><div><b>{entry.version}</b><span>{entry.date}</span>{index === 0 && <em>当前开发版</em>}</div><h3>{entry.title}</h3><ul>{entry.items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div><DialogFooter><Button onClick={() => setLogDialog(false)}>关闭日志</Button></DialogFooter></DialogContent></Dialog>
+    <DesignLibrary open={libraryOpen} onOpenChange={setLibraryOpen} entries={libraryEntries} onReload={loadLibrary} onNotice={setMessage} />
   </main>;
 }
