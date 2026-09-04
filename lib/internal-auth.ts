@@ -52,7 +52,7 @@ export async function hashPassword(password: string, salt?: string) {
       name: 'PBKDF2',
       hash: 'SHA-256',
       salt: new TextEncoder().encode(passwordSalt),
-      iterations: 120_000,
+      iterations: 100_000,
     },
     material,
     256,

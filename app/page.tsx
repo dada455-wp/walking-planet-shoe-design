@@ -301,6 +301,17 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.14',
+    date: '2026-09-04',
+    title: '首次管理员注册修复',
+    items: [
+      '修复线上密码加密迭代次数超过运行平台上限，导致首次管理员注册接口中断的问题',
+      '密码加密参数调整为平台支持的最高迭代次数，管理员账号可正常建立并登录',
+      '登录与注册接口即使遇到空响应，也会显示明确失败提示，不再出现 JSON 解析错误',
+      '失败发生在账号写入之前，不会产生残缺管理员记录，可直接重新提交注册',
+    ],
+  },
+  {
     version: 'V2.13',
     date: '2026-09-04',
     title: '内部账号、邀请码与用户管理',
@@ -1903,7 +1914,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.13</span>
+            开发日志 <span>V2.14</span>
           </Button>
         )}
         <Button

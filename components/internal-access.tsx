@@ -32,7 +32,13 @@ async function authRequest(body: Record<string, unknown>) {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
   });
-  const result = (await response.json()) as AuthState;
+  const raw = await response.text();
+  let result: AuthState = {};
+  try {
+    result = raw ? (JSON.parse(raw) as AuthState) : {};
+  } catch {
+    result = {};
+  }
   if (!response.ok) throw new Error(result.error || '操作失败，请重试。');
   return result;
 }
@@ -51,7 +57,8 @@ export function InternalAccessGate({ children }: { children: (account: AccountIn
   const load = useCallback(() => {
     fetch('/api/account', { cache: 'no-store' })
       .then(async (response) => {
-        const result = (await response.json()) as AuthState;
+        const raw = await response.text();
+        const result = raw ? (JSON.parse(raw) as AuthState) : {};
         if (!response.ok) throw new Error(result.error || '无法读取登录状态。');
         setState(result);
       })
