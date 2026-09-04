@@ -44,12 +44,6 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from '@/components/ui/tabs';
 import { zipSync } from 'fflate';
 import { DesignLibrary } from '@/components/design-library';
 import type { LibraryEntry } from '@/lib/library-db';
@@ -85,6 +79,13 @@ type Draft = {
   viewStatus: Array<Status>;
   revised?: boolean;
 };
+type MaterialSystem = {
+  id: string;
+  name: string;
+  examples: string;
+  traits: string;
+  designLogic: string;
+};
 
 const uploadAngles = [
   '左外侧',
@@ -96,7 +97,7 @@ const uploadAngles = [
 const designAngles = ['左外侧', '右外侧', '45°', '俯视', '后跟'];
 const designSourceIndexes = [0, 1, 4, 2, 3];
 const generationCounts = [1, 3, 5, 10, 15, 20];
-const materialSystems = [
+const materialSystems: MaterialSystem[] = [
   {
     id: 'mesh',
     name: 'Mesh 网布类',
@@ -161,7 +162,7 @@ const materialSystems = [
     designLogic:
       '逐裁片使用对应材料规则：网面保留原色，可喷绘硬质裁片承担主视觉，各层反光与边缘必须不同。',
   },
-] as const;
+];
 const nameStarts = [
   '脉冲',
   '星际',
@@ -268,6 +269,18 @@ const toeTreatments = [
   '鞋头使用强调色小面积收口',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.6',
+    date: '2026-09-04',
+    title: '三页面工作流与可维护材质库',
+    items: [
+      '把材质选项、设计稿和五角度成品从页签改为三个独立工作页面，并增加清晰的上一步、下一步导航',
+      '材质选择页面增加鞋类材质说明，可新增自定义材质或删除不需要的材质，修改保存在当前浏览器设备',
+      '设计稿页面每款只展示一张左外侧主图，继续保持桌面端一行三款供快速选择',
+      '五角度成品页面按当前设计稿集中展示五张图片，并支持悬停放大和点击全屏检查',
+      '提高页面标题、正文、按钮、状态和表单字号，改善长时间设计工作的可读性',
+    ],
+  },
   {
     version: 'V2.5',
     date: '2026-09-03',
@@ -456,6 +469,7 @@ function draftSeed(
   used: Set<string>,
   library: LibraryEntry[],
   selectedMaterials: string[],
+  materialCatalog: MaterialSystem[],
 ): Draft {
   let fingerprint = '',
     name = '',
@@ -472,7 +486,7 @@ function draftSeed(
       logo = randomPick(logoTreatments),
       toe = randomPick(toeTreatments);
     const reference = library.length ? randomPick(library) : undefined;
-    const materialBrief = materialSystems
+    const materialBrief = materialCatalog
       .filter((item) => selectedMaterials.includes(item.id))
       .map((item) => `${item.name}：${item.designLogic}`)
       .join('；');
@@ -621,7 +635,13 @@ export default function Home() {
   const [settingsDialog, setSettingsDialog] = useState(false),
     [logDialog, setLogDialog] = useState(false),
     [libraryOpen, setLibraryOpen] = useState(false),
+    [materialDialog, setMaterialDialog] = useState(false),
     [showKey, setShowKey] = useState(false);
+  const [materialCatalog, setMaterialCatalog] = useState<MaterialSystem[]>(materialSystems),
+    [materialName, setMaterialName] = useState(''),
+    [materialExamples, setMaterialExamples] = useState(''),
+    [materialTraits, setMaterialTraits] = useState(''),
+    [materialLogic, setMaterialLogic] = useState('');
   const [zoom, setZoom] = useState<{ src: string; label: string } | null>(null);
   const [prompt, setPrompt] = useState(''),
     [serviceReady, setServiceReady] = useState<boolean | null>(null),
@@ -676,6 +696,16 @@ export default function Home() {
         setServiceReady(false);
         setSettingsDialog(true);
       });
+  }, []);
+  useEffect(() => {
+    const saved = localStorage.getItem('walking-planet-materials');
+    if (!saved) return;
+    try {
+      const parsed = JSON.parse(saved) as MaterialSystem[];
+      if (Array.isArray(parsed)) setMaterialCatalog(parsed);
+    } catch {
+      localStorage.removeItem('walking-planet-materials');
+    }
   }, []);
   useEffect(() => {
     void loadLibrary();
@@ -896,7 +926,14 @@ export default function Home() {
       (item) => item.status === 'active',
     );
     const seeds = Array.from({ length: count }, (_, index) =>
-      draftSeed(index, nextBatch, used, activeLibrary, selectedMaterials),
+      draftSeed(
+        index,
+        nextBatch,
+        used,
+        activeLibrary,
+        selectedMaterials,
+        materialCatalog,
+      ),
     );
     const avoid = drafts
       .slice(0, 12)
@@ -1053,6 +1090,42 @@ export default function Home() {
         ? current.filter((item) => item !== id)
         : [...current, id],
     );
+  }
+  function addMaterial() {
+    const name = materialName.trim(),
+      examples = materialExamples.trim(),
+      traits = materialTraits.trim(),
+      designLogic = materialLogic.trim();
+    if (!name || !examples || !traits || !designLogic) {
+      setMessage('请完整填写材质名称、常见材料、视觉特点和设计规则。');
+      return;
+    }
+    const next = [
+      ...materialCatalog,
+      {
+        id: `custom-${crypto.randomUUID()}`,
+        name,
+        examples,
+        traits,
+        designLogic,
+      },
+    ];
+    setMaterialCatalog(next);
+    localStorage.setItem('walking-planet-materials', JSON.stringify(next));
+    setMaterialName('');
+    setMaterialExamples('');
+    setMaterialTraits('');
+    setMaterialLogic('');
+    setMaterialDialog(false);
+    setMessage(`已新增材质“${name}”，可立即用于设计生成。`);
+  }
+  function deleteMaterial(id: string) {
+    const target = materialCatalog.find((item) => item.id === id);
+    const next = materialCatalog.filter((item) => item.id !== id);
+    setMaterialCatalog(next);
+    setSelectedMaterials((current) => current.filter((item) => item !== id));
+    localStorage.setItem('walking-planet-materials', JSON.stringify(next));
+    setMessage(target ? `已删除材质“${target.name}”。` : '材质已删除。');
   }
   function deleteDraft(id: string) {
     deletedDraftIds.current.add(id);
@@ -1416,7 +1489,7 @@ export default function Home() {
           onClick={() => setLogDialog(true)}
         >
           <BookOpen />
-          开发日志 <span>V2.5</span>
+          开发日志 <span>V2.6</span>
         </Button>
         <Button
           className="sf4-config-button"
@@ -1569,18 +1642,40 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <Tabs value={centerTab} onValueChange={(value) => setCenterTab(String(value))}>
-            <TabsList variant="line" className="sf4-work-tabs">
-              <TabsTrigger value="materials">
-                材质选项 <span>{selectedMaterials.length}/8</span>
-              </TabsTrigger>
-              <TabsTrigger value="designs">
-                {drafts.length || amount} 款设计稿
-              </TabsTrigger>
-              <TabsTrigger value="views" disabled={!d?.imageUrl}>
-                五角度成品 <span>{completeViews}/5</span>
-              </TabsTrigger>
-            </TabsList>
+          <div className="sf4-page-workspace">
+            <nav className="sf4-page-navigation" aria-label="鞋类设计三个工作页面">
+              <button
+                type="button"
+                className={centerTab === 'materials' ? 'active' : ''}
+                onClick={() => setCenterTab('materials')}
+              >
+                <span>页面 01</span>
+                <b>材质选择</b>
+                <small>{selectedMaterials.length}/{materialCatalog.length} 已选</small>
+              </button>
+              <i />
+              <button
+                type="button"
+                className={centerTab === 'designs' ? 'active' : ''}
+                disabled={!ready || !selectedMaterials.length}
+                onClick={() => setCenterTab('designs')}
+              >
+                <span>页面 02</span>
+                <b>设计稿选择</b>
+                <small>{drafts.length || amount} 款单图设计</small>
+              </button>
+              <i />
+              <button
+                type="button"
+                className={centerTab === 'views' ? 'active' : ''}
+                disabled={!d?.imageUrl}
+                onClick={() => setCenterTab('views')}
+              >
+                <span>页面 03</span>
+                <b>五角度成品</b>
+                <small>{completeViews}/5 已生成</small>
+              </button>
+            </nav>
             <div className="sf4-selection-bar">
               <div>
                 <b>
@@ -1617,7 +1712,18 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-            <TabsContent value="materials" className="sf4-tab-content">
+            {centerTab === 'materials' && (
+            <section className="sf4-page-content" aria-labelledby="materials-page-title">
+              <div className="sf4-page-title">
+                <div>
+                  <span>页面 01 / 鞋面材质</span>
+                  <h2 id="materials-page-title">选择原鞋表面材质</h2>
+                  <p>可多选。材质规则将直接进入本批次每款 Design DNA 和 GPT 生成要求。</p>
+                </div>
+                <Button variant="outline" onClick={() => setMaterialDialog(true)}>
+                  <Plus />新增材质
+                </Button>
+              </div>
               {!ready ? (
                 <div className="sf4-empty">
                   <i><Sparkles /></i>
@@ -1631,7 +1737,7 @@ export default function Home() {
                     <span>{message || '可选择一种或多种实际鞋面材质，生成时自动应用对应设计规则。'}</span>
                   </div>
                   <div className="sf4-material-grid">
-                    {materialSystems.map((material, index) => {
+                    {materialCatalog.map((material, index) => {
                       const selected = selectedMaterials.includes(material.id);
                       return (
                         <button
@@ -1649,6 +1755,25 @@ export default function Home() {
                             <small>{material.designLogic}</small>
                           </div>
                           <i>{selected && <Check />}</i>
+                          <span
+                            className="sf4-material-delete"
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`删除材质 ${material.name}`}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              deleteMaterial(material.id);
+                            }}
+                            onKeyDown={(event) => {
+                              if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                event.stopPropagation();
+                                deleteMaterial(material.id);
+                              }
+                            }}
+                          >
+                            <Trash2 />
+                          </span>
                         </button>
                       );
                     })}
@@ -1661,8 +1786,18 @@ export default function Home() {
                   </div>
                 </div>
               )}
-            </TabsContent>
-            <TabsContent value="designs" className="sf4-tab-content">
+            </section>
+            )}
+            {centerTab === 'designs' && (
+            <section className="sf4-page-content" aria-labelledby="designs-page-title">
+              <div className="sf4-page-title">
+                <div>
+                  <span>页面 02 / 设计方案</span>
+                  <h2 id="designs-page-title">选择设计稿</h2>
+                  <p>每款只显示一张左鞋外侧白底主图；选中后可继续生成对应五角度成品。</p>
+                </div>
+                <Button variant="outline" onClick={() => setCenterTab('materials')}>返回材质选择</Button>
+              </div>
               {!ready || !selectedMaterials.length ? (
                 <div className="sf4-empty">
                   <i><Sparkles /></i>
@@ -1722,8 +1857,18 @@ export default function Home() {
                   </div>
                 </>
               )}
-            </TabsContent>
-            <TabsContent value="views" className="sf4-tab-content">
+            </section>
+            )}
+            {centerTab === 'views' && (
+            <section className="sf4-page-content" aria-labelledby="views-page-title">
+              <div className="sf4-page-title">
+                <div>
+                  <span>页面 03 / 全套成品</span>
+                  <h2 id="views-page-title">{d?.name || '五角度成品'}</h2>
+                  <p>五张图集中对应当前设计稿；鼠标悬停可放大细节，点击可进入全屏检查。</p>
+                </div>
+                <Button variant="outline" onClick={() => setCenterTab('designs')}>返回设计稿选择</Button>
+              </div>
               {d?.imageUrl ? (
                 <div className="sf4-finished">
                   <div className="sf4-finished-head">
@@ -1760,8 +1905,9 @@ export default function Home() {
               ) : (
                 <div className="sf4-empty"><FileImage /><h2>请先选择一款已完成主图</h2><p>点击设计稿下方“开始”，即可在此生成和查看全套五角度成品。</p></div>
               )}
-            </TabsContent>
-          </Tabs>
+            </section>
+            )}
+          </div>
         </section>
         <aside className="sf4-review">
           <div className="sf4-panel-title">
@@ -1813,6 +1959,38 @@ export default function Home() {
             </DialogDescription>
           </DialogHeader>
           {zoom && <img src={zoom.src} alt={zoom.label} />}
+        </DialogContent>
+      </Dialog>
+      <Dialog open={materialDialog} onOpenChange={setMaterialDialog}>
+        <DialogContent className="sf4-dialog sf4-material-dialog">
+          <DialogHeader>
+            <DialogTitle>新增鞋面材质</DialogTitle>
+            <DialogDescription>
+              新材质会保存在当前浏览器，并参与之后每款设计的 Design DNA 和生成要求。
+            </DialogDescription>
+          </DialogHeader>
+          <div className="sf4-material-form">
+            <label>
+              <b>材质名称</b>
+              <input value={materialName} onChange={(event) => setMaterialName(event.target.value)} placeholder="例如：漆皮 / Patent Leather" />
+            </label>
+            <label>
+              <b>常见具体材料</b>
+              <input value={materialExamples} onChange={(event) => setMaterialExamples(event.target.value)} placeholder="例如：高光 PU、镜面漆皮" />
+            </label>
+            <label>
+              <b>视觉与触感特点</b>
+              <input value={materialTraits} onChange={(event) => setMaterialTraits(event.target.value)} placeholder="例如：高反光、表面完整、边缘清晰" />
+            </label>
+            <label>
+              <b>设计与制作规则</b>
+              <Textarea rows={5} value={materialLogic} onChange={(event) => setMaterialLogic(event.target.value)} placeholder="说明适合的改色、喷绘、手绘方式，以及必须保留的材质表现。" />
+            </label>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setMaterialDialog(false)}>取消</Button>
+            <Button onClick={addMaterial}><Plus />保存材质</Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
       <Dialog open={settingsDialog} onOpenChange={setSettingsDialog}>
