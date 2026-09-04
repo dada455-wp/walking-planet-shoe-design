@@ -28,6 +28,7 @@ const hardRules = `
 HARD PRODUCTION RULES — follow all of them:
 - This is a controlled paint-over of the uploaded original product photos, not a new shoe render. Preserve the exact shoe silhouette, camera angle, crop, perspective, shoe count, sole, panels, seams, proportions, construction, material texture and lighting from the authoritative target photo.
 - Apply new colors, spray paint, drawings and symbols ONLY to the left and right OUTER side panels. The shoelaces are the only separate exception described below.
+- Numbers, letters, dates, model codes and typographic marks are not default decoration. Use them only when the Design DNA explicitly selects the “图形编码” symbol family. For every other symbol family, create non-numeric cultural abstractions and never add arbitrary text or numbers.
 - The INNER side must retain the original shoe colors and appearance, including the inner-side toe edge. Do not place artwork, symbols, spray patterns or new panel colors on the inner side.
 - The tongue and all shoe interior/lining colors must remain exactly identical to the uploaded original shoe. Never recolor, decorate or restyle them.
 - Do not design, recolor or decorate the outsole. Preserve every protected area exactly.

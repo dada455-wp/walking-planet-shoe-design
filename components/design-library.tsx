@@ -378,6 +378,18 @@ export function DesignLibrary({
                       {entry.composition || '未设置构图'} ·{' '}
                       {entry.techniques.join(' / ') || '未设置工艺'}
                     </small>
+                    {entry.sourceType === 'photo_intake' && entry.status === 'draft' && (
+                      <button
+                        className="sf-library-analysis-button"
+                        onClick={() => {
+                          setForm({ ...editState(entry), status: 'active' });
+                          setFile(null);
+                          setEditor(true);
+                        }}
+                      >
+                        <Pencil /> 填写解构结果并更新
+                      </button>
+                    )}
                   </div>
                   <div className="sf-library-actions">
                     <button
@@ -473,13 +485,13 @@ export function DesignLibrary({
             {intakeMode === 'paired' && (
               <label className="sf-intake-upload">
                 <b>原鞋照片</b>
-                <span><ImagePlus />{originalFiles.length ? `已选择 ${originalFiles.length}/5 张` : '选择 1–5 张原鞋照片'}<input type="file" accept="image/*" multiple onChange={(event) => setOriginalFiles(Array.from(event.target.files || []).slice(0, 5))} /></span>
+                <span><ImagePlus />{originalFiles.length ? `已选择 ${originalFiles.length}/5 张` : '选择 1–5 张原鞋照片'}<input type="file" accept="image/*" multiple onChange={(event) => { setOriginalFiles(Array.from(event.currentTarget.files || []).slice(0, 5)); event.currentTarget.value = ''; }} /></span>
                 <small>{originalFiles.map((item) => item.name).join('、') || '推荐从左外侧开始，完整组按五角度顺序选择。'}</small>
               </label>
             )}
             <label className="sf-intake-upload">
               <b>设计成品照片</b>
-              <span><Sparkles />{designFiles.length ? `已选择 ${designFiles.length}/5 张` : '选择 1–5 张设计成品'}<input type="file" accept="image/*" multiple onChange={(event) => setDesignFiles(Array.from(event.target.files || []).slice(0, 5))} /></span>
+              <span><Sparkles />{designFiles.length ? `已选择 ${designFiles.length}/5 张` : '选择 1–5 张设计成品'}<input type="file" accept="image/*" multiple onChange={(event) => { setDesignFiles(Array.from(event.currentTarget.files || []).slice(0, 5)); event.currentTarget.value = ''; }} /></span>
               <small>{designFiles.map((item) => item.name).join('、') || '与原鞋角度一一对应，第一张优先选择左外侧。'}</small>
             </label>
             <label className="wide">

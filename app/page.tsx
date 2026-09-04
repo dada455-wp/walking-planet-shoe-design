@@ -238,17 +238,19 @@ const techniques = [
   '低密度噪点过渡',
   '材料反光差异强化',
 ] as const;
-const symbols = [
-  '原创行星轨迹符号',
-  '抽象声波编码',
-  '无文字几何坐标',
-  '原创速度箭头组',
-  '拆解式星芒标记',
-  '非品牌化数字节奏',
-  '抽象磁力线',
-  '手绘能量节点',
-  '微型网格断片',
-  '无角色潮流图腾',
+const symbolFamilies = [
+  { name: '宇宙天象', motifs: ['原创行星轨迹与引力节点', '日食月相的抽象叠圆', '非星座原图的自创星点连线', '彗尾与空间尘埃路径'] },
+  { name: '自然地貌', motifs: ['地形等高线与断层纹', '水面涟漪与潮汐弧线', '矿物晶体裂隙', '沙丘风纹与沉积层'] },
+  { name: '植物生命', motifs: ['叶脉式分叉网络', '种子扩散与生长节点', '花瓣几何的抽象拆解', '藤蔓曲线与负空间'] },
+  { name: '声音音乐', motifs: ['无文字声波频谱', '鼓点强弱形成的点线节奏', '唱片沟槽式同心弧', '回声扩散与静音留白'] },
+  { name: '城市文化', motifs: ['原创街区路径与路口节点', '建筑窗格与天际线切片', '地铁换乘逻辑的抽象线路', '夜间霓虹反射条带'] },
+  { name: '运动动势', motifs: ['冲刺轨迹与制动切线', '球场边界的抽象重组', '空气流线与转向节点', '计时分段的无数字节奏'] },
+  { name: '科技科学', motifs: ['电路节点与断续连接', '磁力线和场强波纹', '分子拓扑的原创结构', '数据包脉冲与扫描断片'] },
+  { name: '手工艺术', motifs: ['自由手势笔触与干刷痕迹', '纸片拼贴的错位边缘', '缝线节奏与织补路径', '无文字印章块与拓印肌理'] },
+  { name: '东方抽象', motifs: ['非文字书写的墨迹节奏', '云气曲线与山形留白', '折扇放射结构的几何转译', '窗棂秩序的现代拆解'] },
+  { name: '情绪叙事', motifs: ['心跳式起伏路径', '记忆碎片与渐隐边界', '冲突色块之间的修复缝线', '聚散节点表达情绪转场'] },
+  { name: '节庆社群', motifs: ['原创彩带与飘带节奏', '灯光阵列的抽象光点', '纸屑爆发与大面积留白', '非宗教性的庆典几何图腾'] },
+  { name: '图形编码', motifs: ['非品牌化数字节奏', '无语义字母切片', '原创方向标与坐标刻度', '条码式疏密线组'] },
 ] as const;
 const energies = [
   '冷静克制',
@@ -300,6 +302,18 @@ const toeTreatments = [
   '鞋头正面保持原色，仅外侧小脚趾侧使用少量强调色，不得包裹到正面',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.15',
+    date: '2026-09-04',
+    title: '连续照片入库与文化符号扩展',
+    items: [
+      '修复原鞋＋设计成品上传成功后，同一批或同名照片无法再次触发选择的问题',
+      '每组照片保存后自动清空文件选择，可在左侧连续上传下一组而无需刷新页面',
+      '设计库待解构照片增加明确的“填写解构结果并更新”入口，保存时直接启用分析后的 DNA',
+      '符号体系扩展为宇宙、自然、植物、音乐、城市、运动、科技、手工、东方抽象、情绪与节庆等方向',
+      '数字与字母降为低频可选类别，未明确选择图形编码主题时禁止模型自行添加号码、日期或型号文字',
+    ],
+  },
   {
     version: 'V2.14',
     date: '2026-09-04',
@@ -610,7 +624,8 @@ function draftSeed(
       techniqueA = randomPick(techniques);
     let techniqueB = randomPick(techniques);
     while (techniqueB === techniqueA) techniqueB = randomPick(techniques);
-    const symbol = randomPick(symbols),
+    const symbolFamily = randomPick(symbolFamilies),
+      symbol = randomPick(symbolFamily.motifs),
       energy = randomPick(energies),
       distribution = randomPick(distributions),
       logo = randomPick(logoTreatments),
@@ -629,6 +644,7 @@ function draftSeed(
       composition,
       techniqueA,
       techniqueB,
+      symbolFamily.name,
       symbol,
       energy,
       distribution,
@@ -644,7 +660,7 @@ function draftSeed(
           .map((item) => `${item.name}：${item.summary}`)
           .join('；')}`
       : '';
-    dna = `风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；情绪：${energy}；配色：${palette}；比例：${distribution}；构图：${composition}；工艺：${techniqueA} + ${techniqueB}；符号：${symbol}；${logo}；鞋带必须整条统一改色或完整保留原色；${toe}${libraryIdea}${liveRuleText}`;
+    dna = `风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；情绪：${energy}；配色：${palette}；比例：${distribution}；构图：${composition}；工艺：${techniqueA} + ${techniqueB}；文化符号体系：${symbolFamily.name}；具体符号语言：${symbol}；只有“图形编码”体系允许出现少量原创数字或字母，其他体系严禁自行添加号码、日期、型号或文字；${logo}；鞋带必须整条统一改色或完整保留原色；${toe}${libraryIdea}${liveRuleText}`;
   } while (used.has(fingerprint));
   used.add(fingerprint);
   return {
@@ -1141,7 +1157,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       setLiveUpdateStatus(
         liveUpdateMode === 'rule'
           ? '规则已实时启用，将应用于下一次发布的每款设计。'
-          : '照片已进入设计库“待解构／待采用”。',
+          : '照片已进入设计库“待解构／待采用”；现在可立即继续上传下一组。',
       );
     } catch (error) {
       setLiveUpdateStatus(
@@ -1914,7 +1930,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.14</span>
+            开发日志 <span>V2.15</span>
           </Button>
         )}
         <Button
@@ -2030,13 +2046,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                   <label>
                     <UploadCloud />
                     <span>{liveOriginalFiles.length ? `原鞋 ${liveOriginalFiles.length}/5` : '上传原鞋 1–5 张'}</span>
-                    <input type="file" accept="image/*" multiple onChange={(event) => setLiveOriginalFiles(Array.from(event.target.files || []).slice(0, 5))} />
+                    <input type="file" accept="image/*" multiple onChange={(event) => { setLiveOriginalFiles(Array.from(event.currentTarget.files || []).slice(0, 5)); event.currentTarget.value = ''; }} />
                   </label>
                 )}
                 <label>
                   <ImagePlus />
                   <span>{liveDesignFiles.length ? `成品 ${liveDesignFiles.length}/5` : '上传成品 1–5 张'}</span>
-                  <input type="file" accept="image/*" multiple onChange={(event) => setLiveDesignFiles(Array.from(event.target.files || []).slice(0, 5))} />
+                  <input type="file" accept="image/*" multiple onChange={(event) => { setLiveDesignFiles(Array.from(event.currentTarget.files || []).slice(0, 5)); event.currentTarget.value = ''; }} />
                 </label>
               </div>
             )}
