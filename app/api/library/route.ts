@@ -262,10 +262,29 @@ export async function DELETE(request: Request) {
     .prepare('SELECT image_key FROM design_library_entries WHERE id = ?')
     .bind(id)
     .first<{ image_key?: string }>();
+  const intake = await libraryDb()
+    .prepare(
+      'SELECT original_keys, design_keys FROM design_reference_intakes WHERE entry_id = ?',
+    )
+    .bind(id)
+    .first<{ original_keys?: string; design_keys?: string }>();
   await libraryDb()
     .prepare('DELETE FROM design_library_entries WHERE id = ?')
     .bind(id)
     .run();
-  if (row?.image_key) await libraryAssets().delete(row.image_key);
+  if (intake) {
+    await libraryDb()
+      .prepare('DELETE FROM design_reference_intakes WHERE entry_id = ?')
+      .bind(id)
+      .run();
+    const keys = [intake.original_keys, intake.design_keys].flatMap((value) => {
+      try {
+        return JSON.parse(value || '[]') as string[];
+      } catch {
+        return [];
+      }
+    });
+    await Promise.all(keys.map((key) => libraryAssets().delete(key)));
+  } else if (row?.image_key) await libraryAssets().delete(row.image_key);
   return Response.json({ ok: true });
 }

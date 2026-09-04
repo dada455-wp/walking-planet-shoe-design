@@ -51,6 +51,7 @@ type FormState = {
   sourceUrl: string;
   imageKey?: string;
 };
+type IntakeMode = 'paired' | 'design_only';
 const blank: FormState = {
   name: '',
   category: 'theme',
@@ -123,10 +124,16 @@ export function DesignLibrary({
 }) {
   const [tab, setTab] = useState('all'),
     [editor, setEditor] = useState(false),
+    [intakeOpen, setIntakeOpen] = useState(false),
     [form, setForm] = useState<FormState>(blank),
     [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false),
     [deleting, setDeleting] = useState<LibraryEntry | null>(null);
+  const [intakeMode, setIntakeMode] = useState<IntakeMode>('paired'),
+    [intakeName, setIntakeName] = useState(''),
+    [intakeNote, setIntakeNote] = useState(''),
+    [originalFiles, setOriginalFiles] = useState<File[]>([]),
+    [designFiles, setDesignFiles] = useState<File[]>([]);
   const visible = useMemo(
     () => entries.filter((entry) => tab === 'all' || entry.category === tab),
     [entries, tab],
@@ -193,6 +200,51 @@ export function DesignLibrary({
     }
   }
 
+  async function submitIntake() {
+    if (!intakeName.trim()) {
+      onNotice('请填写这组参考照片的名称。');
+      return;
+    }
+    if (!designFiles.length) {
+      onNotice('请至少上传 1 张设计成品照片。');
+      return;
+    }
+    if (intakeMode === 'paired' && !originalFiles.length) {
+      onNotice('标准入库需要至少上传 1 张原鞋照片。');
+      return;
+    }
+    setBusy(true);
+    try {
+      const data = new FormData();
+      data.append('mode', intakeMode);
+      data.append('name', intakeName.trim());
+      data.append('note', intakeNote.trim());
+      originalFiles.slice(0, 5).forEach((item) => data.append('originals', item));
+      designFiles.slice(0, 5).forEach((item) => data.append('designs', item));
+      const response = await fetch('/api/library/intakes', {
+        method: 'POST',
+        body: data,
+      });
+      const result = (await response.json()) as { error?: string };
+      if (!response.ok) throw new Error(result.error || '照片入库失败');
+      await onReload();
+      setIntakeOpen(false);
+      setIntakeName('');
+      setIntakeNote('');
+      setOriginalFiles([]);
+      setDesignFiles([]);
+      onNotice(
+        intakeMode === 'paired'
+          ? '原鞋与设计成品已保存为待解构记录。'
+          : '设计成品已保存为视觉参考待解构记录。',
+      );
+    } catch (error) {
+      onNotice(error instanceof Error ? error.message : '照片入库失败');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function changeStatus(entry: LibraryEntry) {
     const status = entry.status === 'active' ? 'archived' : 'active';
     await fetch('/api/library', {
@@ -228,7 +280,7 @@ export function DesignLibrary({
           <SheetHeader>
             <SheetTitle>鞋类设计趋势参考库</SheetTitle>
             <SheetDescription>
-              在“鞋类设计趋势参考库”对话中上传参考照片；每日工作任务自动解构并同步为“待采用”内容，设计师启用后才参与生成。
+              可直接上传“原鞋＋设计成品”或仅上传设计成品。照片先保存为待解构记录，完成抽象分析并确认后才参与生成。
             </SheetDescription>
           </SheetHeader>
           <div className="sf-library-toolbar">
@@ -251,6 +303,13 @@ export function DesignLibrary({
                 <TrendingUp />
                 对话照片与每日趋势自动同步
               </span>
+              <Button
+                variant="outline"
+                onClick={() => setIntakeOpen(true)}
+              >
+                <ImagePlus />
+                照片解构入库
+              </Button>
               <Button
                 onClick={() => {
                   setForm(blank);
@@ -360,6 +419,82 @@ export function DesignLibrary({
           </div>
         </SheetContent>
       </Sheet>
+      <Dialog open={intakeOpen} onOpenChange={setIntakeOpen}>
+        <DialogContent className="sf-library-intake">
+          <DialogHeader>
+            <DialogTitle>照片解构入库</DialogTitle>
+            <DialogDescription>
+              原图只用于识别设计增量和边界；正式生成只读取解构后的 Design DNA，不直接模仿参考图。
+            </DialogDescription>
+          </DialogHeader>
+          <div className="sf-intake-modes">
+            <button
+              type="button"
+              className={intakeMode === 'paired' ? 'active' : ''}
+              onClick={() => setIntakeMode('paired')}
+            >
+              <span>推荐 · 边界最准确</span>
+              <b>原鞋＋设计成品</b>
+              <small>比较设计前后差异，准确提取改色区域、保留区域、材质边界与设计模式。</small>
+            </button>
+            <button
+              type="button"
+              className={intakeMode === 'design_only' ? 'active' : ''}
+              onClick={() => setIntakeMode('design_only')}
+            >
+              <span>快速 · 视觉参考</span>
+              <b>仅设计成品</b>
+              <small>只提取配色、构图、情绪和工艺倾向，不作为准确生产边界。</small>
+            </button>
+          </div>
+          <div className="sf-intake-guide">
+            <strong>{intakeMode === 'paired' ? '需要上传什么照片' : '快速模式照片要求'}</strong>
+            {intakeMode === 'paired' ? (
+              <ol>
+                <li><b>最低要求：</b>1 张原鞋左外侧＋1 张同角度设计成品。</li>
+                <li><b>推荐完整组：</b>原鞋和成品各 5 张——左外侧、右外侧、俯视、后跟、整双鞋 45°。</li>
+                <li><b>必须对应：</b>设计前后尽量保持相同角度、距离、构图与纯白背景，鞋体完整且不裁切。</li>
+              </ol>
+            ) : (
+              <ol>
+                <li>上传 1–5 张设计成品，至少包含一张清晰的左外侧。</li>
+                <li>优先纯白或干净背景，鞋体完整，没有人物、遮挡和强烈环境反光。</li>
+                <li>找不到原鞋图时使用；系统会把结果标记为“视觉参考 DNA”。</li>
+              </ol>
+            )}
+          </div>
+          <div className="sf-intake-form">
+            <label className="wide">
+              <b>参考组名称</b>
+              <input value={intakeName} onChange={(event) => setIntakeName(event.target.value)} placeholder="例如：红黑后跟动势设计参考" />
+            </label>
+            {intakeMode === 'paired' && (
+              <label className="sf-intake-upload">
+                <b>原鞋照片</b>
+                <span><ImagePlus />{originalFiles.length ? `已选择 ${originalFiles.length}/5 张` : '选择 1–5 张原鞋照片'}<input type="file" accept="image/*" multiple onChange={(event) => setOriginalFiles(Array.from(event.target.files || []).slice(0, 5))} /></span>
+                <small>{originalFiles.map((item) => item.name).join('、') || '推荐从左外侧开始，完整组按五角度顺序选择。'}</small>
+              </label>
+            )}
+            <label className="sf-intake-upload">
+              <b>设计成品照片</b>
+              <span><Sparkles />{designFiles.length ? `已选择 ${designFiles.length}/5 张` : '选择 1–5 张设计成品'}<input type="file" accept="image/*" multiple onChange={(event) => setDesignFiles(Array.from(event.target.files || []).slice(0, 5))} /></span>
+              <small>{designFiles.map((item) => item.name).join('、') || '与原鞋角度一一对应，第一张优先选择左外侧。'}</small>
+            </label>
+            <label className="wide">
+              <b>来源或补充说明（可选）</b>
+              <Textarea rows={3} value={intakeNote} onChange={(event) => setIntakeNote(event.target.value)} placeholder="例如：本工作室历史成品；重点分析鞋头和后跟的颜色呼应。" />
+            </label>
+          </div>
+          <div className="sf-intake-boundary">
+            <Check />
+            <p><b>保存后状态：待解构 / 待采用</b><span>不会立即参与生图；品牌图案、角色、商标和具体艺术作品会从可复用 DNA 中排除。</span></p>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIntakeOpen(false)}>取消</Button>
+            <Button disabled={busy} onClick={() => void submitIntake()}>{busy ? <RefreshCw /> : <ImagePlus />}保存为待解构</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       <Dialog open={editor} onOpenChange={setEditor}>
         <DialogContent className="sf-library-editor">
           <DialogHeader>

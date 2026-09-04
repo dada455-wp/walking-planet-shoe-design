@@ -270,6 +270,18 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.7',
+    date: '2026-09-04',
+    title: '照片解构入库',
+    items: [
+      '设计库新增照片解构入库入口，提供标准入库和快速入库两种模式',
+      '标准模式支持原鞋与设计成品各 1 至 5 张，推荐上传同角度五角度完整组',
+      '快速模式允许仅上传设计成品，并标记为视觉参考，不能作为准确生产边界',
+      '上传照片保存到线上素材库，元数据先进入待解构和待采用状态，不立即参与生成',
+      '删除待解构条目时同步清理对应的原鞋图和设计成品图',
+    ],
+  },
+  {
     version: 'V2.6',
     date: '2026-09-04',
     title: '三页面工作流与可维护材质库',
@@ -1489,7 +1501,7 @@ export default function Home() {
           onClick={() => setLogDialog(true)}
         >
           <BookOpen />
-          开发日志 <span>V2.6</span>
+          开发日志 <span>V2.7</span>
         </Button>
         <Button
           className="sf4-config-button"

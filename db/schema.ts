@@ -1,4 +1,4 @@
-import { index, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { index, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 
 export const designLibraryEntries = sqliteTable('design_library_entries', {
   id: text('id').primaryKey(),
@@ -30,3 +30,22 @@ export const libraryMeta = sqliteTable('library_meta', {
   value: text('value').notNull(),
   updatedAt: text('updated_at').notNull(),
 });
+
+export const designReferenceIntakes = sqliteTable('design_reference_intakes', {
+  id: text('id').primaryKey(),
+  entryId: text('entry_id').notNull(),
+  name: text('name').notNull(),
+  mode: text('mode').notNull(),
+  status: text('status').notNull().default('pending_analysis'),
+  originalKeys: text('original_keys').notNull().default('[]'),
+  designKeys: text('design_keys').notNull().default('[]'),
+  sourceNote: text('source_note').notNull().default(''),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull(),
+}, (table) => [
+  uniqueIndex('idx_design_reference_intakes_entry_id').on(table.entryId),
+  index('idx_design_reference_intakes_status_created').on(
+    table.status,
+    table.createdAt,
+  ),
+]);
