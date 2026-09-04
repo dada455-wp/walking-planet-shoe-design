@@ -26,13 +26,14 @@ const hardRules = `
 HARD PRODUCTION RULES — follow all of them:
 - This is a controlled paint-over of the uploaded original product photos, not a new shoe render. Preserve the exact shoe silhouette, camera angle, crop, perspective, shoe count, sole, panels, seams, proportions, construction, material texture and lighting from the authoritative target photo.
 - Apply new colors, spray paint, drawings and symbols ONLY to the left and right OUTER side panels.
-- The INNER side must retain the original shoe colors and appearance, except that a toe color visible from that view may continue naturally for design completeness. Do not place artwork, symbols, spray patterns or new panel colors on the inner side.
+- The INNER side must retain the original shoe colors and appearance, including the inner-side toe edge. Do not place artwork, symbols, spray patterns or new panel colors on the inner side.
 - The tongue and all shoe interior/lining colors must remain exactly identical to the uploaded original shoe. Never recolor, decorate or restyle them.
 - Do not design, recolor or decorate the outsole. Preserve every protected area exactly.
 - Left and right outer-side designs must be bilateral mirrored mappings of the same design state, but they are two different physical shoes with opposite handedness and viewing direction.
 - Never output the left shoe again when a RIGHT OUTER view is requested. Use the uploaded right-outer reference as the authoritative shoe body, silhouette, handedness, orientation and logo reference.
 - Do not create the right view by copying the left raster unchanged. Do not blindly flip the finished left image. Reconstruct the design on the actual right shoe so the design placement mirrors across the pair while logos, construction details and material behavior remain correct and recognizable.
-- The toe may be recolored only when needed to make the overall outer-side design complete and coherent.
+- The FRONT-FACING toe, front bumper and central/top toe box are protected wear zones and must keep the uploaded original color. They are frequently scuffed in use and must never be recolored, sprayed, drawn on or covered.
+- Only a narrow LATERAL edge of the toe panel visible from an outer-side view may receive color when required to complete the side composition. That color must stop before the front-facing and central/top toe areas; never wrap the design across the front of the shoe.
 - Keep the logo recognizable. It may be recolored and enlarged moderately, without changing its identity.
 - Respect every original material: textile shows fiber absorption and soft bleed; leather shows surface pigment and visible paint edges; TPU, rubber and foam each retain their own reflectance and texture.
 - Mesh and flyknit areas are protected base material: keep their overall original color. Never spray-recolor, flood-fill or cover an entire mesh panel because it is difficult to paint cleanly in production. Build the main color composition on paintable leather, synthetic leather and TPU panels instead.
@@ -51,12 +52,12 @@ function angleContract(angle: string) {
     return `TARGET VIEW CONTRACT — TWO-SHOE 45-DEGREE PAIR:
 - Output exactly TWO individual shoes forming one pair, arranged at the same 45-degree pose, overlap, crop and scale as the SECOND input. Never output one shoe, four shoes, or two pairs.
 - The composition must clearly show the designed OUTER/LATERAL side of the RIGHT shoe and the protected INNER/MEDIAL side of the LEFT shoe.
-- The visible right outer side carries the exact approved mirrored design. The visible left inner side remains identical to the uploaded original, except a necessary toe-color continuation. No artwork or new side-panel color may appear on the left inner side.
+- The visible right outer side carries the exact approved mirrored design. The visible left inner side, including its toe edge, remains identical to the uploaded original. No artwork or new side-panel color may appear on the left inner side.
 - Preserve both shoes' handedness, materials, tongue, lining, sole, construction, lighting and pure white background from the pair reference.`;
   if (/俯视/.test(angle))
     return `TARGET VIEW CONTRACT — TOP VIEW:
 - Reproduce the exact top-view arrangement, shoe count, direction, crop and perspective of the SECOND input.
-- Tongues and all visible lining/interior must remain pixel-faithful in color and material. Only portions of the approved outer-side design naturally visible from above may appear.`;
+- Tongues, all visible lining/interior, the central/top toe box and the front-facing toe must remain pixel-faithful in color and material. Only a narrow lateral edge of the approved outer-side design may naturally appear from above.`;
   if (/后跟/.test(angle))
     return `TARGET VIEW CONTRACT — HEEL VIEW:
 - Reproduce the exact heel-view arrangement, shoe count, direction, crop and perspective of the SECOND input.
@@ -177,7 +178,7 @@ export async function POST(request: Request) {
     const relayController = new AbortController();
     const relayTimeout = setTimeout(
       () => relayController.abort('relay_timeout'),
-      12 * 60 * 1000,
+      8 * 60 * 1000,
     );
     let response: Response;
     try {
@@ -254,7 +255,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         error: timedOut
-          ? `任务 ${requestTag} 等待中转站超过 12 分钟，已停止等待；请点击对应设计的“重试”或“生成／继续”。`
+          ? `任务 ${requestTag} 等待中转站超过 8 分钟，已停止等待；请点击对应设计的“重试”或“生成／继续”。`
           : error instanceof Error
             ? error.message
             : '生成请求处理失败。',

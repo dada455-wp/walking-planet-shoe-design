@@ -120,6 +120,7 @@
 .sf4-live-submit:disabled svg{animation:spin 1s linear infinite}
 .sf4-live-library>p{margin:0;font-size:11px;line-height:1.45;color:#687068}
 .sf4-live-library>p.error{color:#a93628}
+.sf4-material-recommended{position:absolute;right:9px;bottom:9px;padding:4px 7px;border-radius:12px;background:#d7ff43;color:#26301d;font-size:10px;font-style:normal;font-weight:850}
 
 /* V2.6 syntax repair and final overrides */
 .sf4-layout{grid-template-columns:250px minmax(760px,1fr) 360px}

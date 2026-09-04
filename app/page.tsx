@@ -264,12 +264,25 @@ const logoTreatments = [
   'Logo 低对比融入主色但仍清晰可识别',
 ] as const;
 const toeTreatments = [
-  '鞋头延续主色但不增加图案',
-  '鞋头只做轻微渐变以连接外侧主题',
-  '鞋头保留原色作为留白',
-  '鞋头使用强调色小面积收口',
+  '鞋头正面与正上方保持原色，仅外侧边缘用主色窄幅收口',
+  '鞋头正面保持原色，仅允许外侧边缘轻微渐变连接外侧主题',
+  '整个鞋头正面保持原色作为耐磨留白，设计在外侧到鞋头前停止',
+  '鞋头正面保持原色，仅外侧小脚趾侧使用少量强调色，不得包裹到正面',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.10',
+    date: '2026-09-04',
+    title: '批量队列修正、材质推荐与鞋头耐磨保护',
+    items: [
+      '修复 PNG 仅按长度和首尾片段判断重复导致正常设计稿被误判并重新提交的问题',
+      '改用整张图片 SHA-256 精确指纹，并把重复结果的自动重试限制为一次',
+      '区分等待队列和已发送中转站状态，批次结束显示完成数量，残留任务自动转为可重试',
+      '验证 5、10、15、20 款双并发任务全部领取、无遗漏、无重复和无队列残留',
+      '上传五张原鞋图后自动分析表面纹理并推荐材质，设计师仍可手动增减',
+      '鞋头正面、前包边和中央上方设为耐磨保护区；只允许外侧边缘窄幅延续配色',
+    ],
+  },
   {
     version: 'V2.9',
     date: '2026-09-04',
@@ -593,6 +606,74 @@ function dataUrlToFile(dataUrl: string, name: string) {
     .then((blob) => new File([blob], name, { type: blob.type || 'image/png' }));
 }
 
+async function exactImageSignature(image: string) {
+  const bytes = new TextEncoder().encode(image);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest))
+    .map((value) => value.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+async function recommendMaterialsFromPhotos(files: File[]) {
+  let edgeTotal = 0,
+    edgePairs = 0,
+    highlightPixels = 0,
+    shoePixels = 0;
+  for (const file of files.slice(0, 2)) {
+    const bitmap = await createImageBitmap(file);
+    const canvas = document.createElement('canvas');
+    canvas.width = 96;
+    canvas.height = 96;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) {
+      bitmap.close();
+      continue;
+    }
+    context.drawImage(bitmap, 0, 0, 96, 96);
+    bitmap.close();
+    const pixels = context.getImageData(0, 0, 96, 96).data;
+    const gray = new Float32Array(96 * 96).fill(-1);
+    for (let index = 0; index < 96 * 96; index++) {
+      const offset = index * 4,
+        red = pixels[offset],
+        green = pixels[offset + 1],
+        blue = pixels[offset + 2];
+      if (red > 242 && green > 242 && blue > 242) continue;
+      gray[index] = red * 0.299 + green * 0.587 + blue * 0.114;
+      shoePixels++;
+      const average = (red + green + blue) / 3;
+      if (average > 185 && Math.max(red, green, blue) - Math.min(red, green, blue) < 28)
+        highlightPixels++;
+    }
+    for (let y = 0; y < 95; y++) {
+      for (let x = 0; x < 95; x++) {
+        const index = y * 96 + x;
+        if (gray[index] < 0) continue;
+        const right = gray[index + 1],
+          down = gray[index + 96];
+        if (right >= 0) {
+          edgeTotal += Math.abs(gray[index] - right);
+          edgePairs++;
+        }
+        if (down >= 0) {
+          edgeTotal += Math.abs(gray[index] - down);
+          edgePairs++;
+        }
+      }
+    }
+  }
+  const textureScore = edgePairs ? edgeTotal / edgePairs : 0;
+  const highlightRatio = shoePixels ? highlightPixels / shoePixels : 0;
+  const recommendations =
+    textureScore > 22
+      ? ['mesh', 'woven', 'composite']
+      : textureScore > 13
+        ? ['woven', 'synthetic', 'composite']
+        : ['leather', 'synthetic', 'composite'];
+  if (highlightRatio > 0.22) recommendations.splice(1, 0, 'film');
+  return Array.from(new Set(recommendations)).slice(0, 3);
+}
+
 async function callDesignApi(fields: Record<string, string>, files: File[]) {
   const form = new FormData();
   Object.entries(fields).forEach(([key, value]) => form.append(key, value));
@@ -611,7 +692,7 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
   }
   files.forEach((file) => form.append('images', file, file.name));
   const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 13 * 60 * 1000);
+  const timeout = window.setTimeout(() => controller.abort(), 9 * 60 * 1000);
   try {
     const response = await fetch('/api/design', {
       method: 'POST',
@@ -631,7 +712,7 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
     return result.image;
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError')
-      throw new Error(`任务 ${requestTag} 已等待超过 13 分钟，已停止等待；请点击对应设计的“重试”或“生成／继续”。`);
+      throw new Error(`任务 ${requestTag} 已等待超过 9 分钟，已停止等待；请点击对应设计的“重试”或“生成／继续”。`);
     throw error;
   } finally {
     window.clearTimeout(timeout);
@@ -705,6 +786,7 @@ export default function Home() {
     [materialDialog, setMaterialDialog] = useState(false),
     [showKey, setShowKey] = useState(false);
   const [materialCatalog, setMaterialCatalog] = useState<MaterialSystem[]>(materialSystems),
+    [recommendedMaterials, setRecommendedMaterials] = useState<string[]>([]),
     [materialName, setMaterialName] = useState(''),
     [materialExamples, setMaterialExamples] = useState(''),
     [materialTraits, setMaterialTraits] = useState(''),
@@ -728,6 +810,7 @@ export default function Home() {
     [liveUpdateStatus, setLiveUpdateStatus] = useState(''),
     [liveUpdating, setLiveUpdating] = useState(false);
   const generationStarted = useRef(false),
+    materialRecommendationDone = useRef(false),
     runStateRef = useRef<RunState>('idle'),
     pausedDraftIdsRef = useRef(new Set<string>()),
     deletedDraftIds = useRef(new Set<string>()),
@@ -787,7 +870,30 @@ export default function Home() {
   useEffect(() => {
     const complete = uploads.length === 5;
     setReady(complete);
-    if (!complete) return;
+    if (!complete) {
+      materialRecommendationDone.current = false;
+      setRecommendedMaterials([]);
+      return;
+    }
+    if (!materialRecommendationDone.current) {
+      materialRecommendationDone.current = true;
+      setMessage('系统正在分析鞋面纹理并推荐材质…');
+      void recommendMaterialsFromPhotos(uploads.map((item) => item.file))
+        .then((recommendations) => {
+          setRecommendedMaterials(recommendations);
+          setSelectedMaterials(recommendations);
+          const names = materialCatalog
+            .filter((item) => recommendations.includes(item.id))
+            .map((item) => item.name)
+            .join('、');
+          setMessage(`系统初步推荐：${names || '复合鞋面'}。请核对后开始设计。`);
+        })
+        .catch(() => {
+          setRecommendedMaterials(['composite']);
+          setSelectedMaterials(['composite']);
+          setMessage('图像材质分析未完成，已默认推荐复合鞋面，请人工核对。');
+        });
+    }
     if (serviceReady === false) {
       setMessage('请配置中转站 Base URL 和 API Key，随后点击开始设计。');
       return;
@@ -796,7 +902,7 @@ export default function Home() {
       setCenterTab('materials');
       setMessage('五张照片已就绪，请先选择鞋面材质，再点击开始设计。');
     }
-  }, [uploads, serviceReady]);
+  }, [uploads, serviceReady, materialCatalog]);
   useEffect(() => {
     type ToolContext = {
       registerTool: (
@@ -1144,6 +1250,7 @@ export default function Home() {
     setActiveId(seeds[0].id);
     setMessage(`GPT 正在创作 ${count} 款独立主题，可先查看已完成的设计。`);
     const pending = [...seeds];
+    const outcomes = { completed: 0, failed: 0 };
     async function worker() {
       while (pending.length) {
         if (!(await waitWhilePaused())) return;
@@ -1162,7 +1269,7 @@ export default function Home() {
         updateDraft(seed.id, (item) => ({ ...item, status: 'generating' }));
         try {
           let image = '';
-          for (let attempt = 0; attempt < 3; attempt++) {
+          for (let attempt = 0; attempt < 2; attempt++) {
             image = await callDesignApi(
               {
                 mode: 'master',
@@ -1174,12 +1281,12 @@ export default function Home() {
               },
               sourceUploads.map((item) => item.file),
             );
-            const signature = `${image.length}:${image.slice(0, 80)}:${image.slice(-80)}`;
+            const signature = await exactImageSignature(image);
             if (!imageSignatures.current.has(signature)) {
               imageSignatures.current.add(signature);
               break;
             }
-            if (attempt === 2)
+            if (attempt === 1)
               throw new Error('生成结果与旧稿完全重复，请再次发布任务。');
           }
           if (
@@ -1200,20 +1307,33 @@ export default function Home() {
               status: 'ready',
             };
           });
+          outcomes.completed++;
         } catch (error) {
           const text = error instanceof Error ? error.message : '生成失败';
           setMessage(text);
           updateDraft(seed.id, (item) => ({ ...item, status: 'error' }));
+          outcomes.failed++;
           if (/密钥|API key|配置/.test(text)) return;
         }
       }
     }
     await Promise.all([worker(), worker()]);
+    const unfinishedIds = new Set(pending.map((item) => item.id));
+    if (unfinishedIds.size) {
+      outcomes.failed += unfinishedIds.size;
+      setDrafts((current) =>
+        current.map((item) =>
+          unfinishedIds.has(item.id) ? { ...item, status: 'error' } : item,
+        ),
+      );
+    }
     generationStarted.current = false;
     if (runStateRef.current !== 'ended') {
       setWorkflowState('idle');
-      setMessage((current) =>
-        /密钥|配置/.test(current) ? current : '本批主图已生成完成。',
+      setMessage(
+        outcomes.failed
+          ? `本批已完成 ${outcomes.completed}/${count} 款，${outcomes.failed} 款可单独点击“重试”。`
+          : `本批 ${outcomes.completed}/${count} 款主图已全部生成完成。`,
       );
     }
   }
@@ -1690,7 +1810,7 @@ export default function Home() {
           onClick={() => setLogDialog(true)}
         >
           <BookOpen />
-          开发日志 <span>V2.9</span>
+          开发日志 <span>V2.10</span>
         </Button>
         <Button
           className="sf4-config-button"
@@ -2005,6 +2125,9 @@ export default function Home() {
                             <small>{material.designLogic}</small>
                           </div>
                           <i>{selected && <Check />}</i>
+                          {recommendedMaterials.includes(material.id) && (
+                            <em className="sf4-material-recommended">系统推荐</em>
+                          )}
                           <span
                             className="sf4-material-delete"
                             role="button"
@@ -2086,7 +2209,11 @@ export default function Home() {
                                 ? '该设计已暂停'
                                 : item.status === 'ready'
                                   ? 'GPT 原创白底主图'
-                                  : item.status === 'error' ? '生成失败，可单独重试' : '正在生成，超时会自动结束'}
+                                  : item.status === 'error'
+                                    ? '生成失败，可单独重试'
+                                    : item.status === 'waiting'
+                                      ? '等待进入生成队列'
+                                      : '已发送中转站，正在接收结果'}
                             </b>
                             {item.status === 'ready' && <em><Maximize2 /> 点击放大人工检查</em>}
                           </div>
