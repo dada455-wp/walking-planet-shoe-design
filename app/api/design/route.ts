@@ -100,6 +100,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  let requestTag = 'unknown';
+  const startedAt = Date.now();
   try {
     const incoming = await request.formData();
     const config = getCompatibleConfig({
@@ -136,6 +138,9 @@ export async function POST(request: Request) {
       return Response.json({ error: '没有收到参考图片。' }, { status: 400 });
 
     const mode = String(incoming.get('mode') || 'master');
+    requestTag = String(incoming.get('requestTag') || crypto.randomUUID())
+      .replace(/[^a-zA-Z0-9_-]/g, '')
+      .slice(0, 80);
     const theme = String(incoming.get('theme') || '未命名主题').slice(0, 80);
     const dna = String(incoming.get('dna') || '').slice(0, 1800);
     const angle = String(incoming.get('angle') || '右外侧').slice(0, 40);
@@ -160,37 +165,102 @@ export async function POST(request: Request) {
         outbound.append('image[]', file, file.name || 'reference.jpg'),
       );
 
-    const response = await fetch(config.endpoint, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${config.apiKey}` },
-      body: outbound,
-    });
-    const result = (await response.json()) as {
+    console.log(
+      JSON.stringify({
+        event: 'design_request_started',
+        requestTag,
+        mode,
+        angle,
+        imageCount: Math.min(images.length, 6),
+      }),
+    );
+    const relayController = new AbortController();
+    const relayTimeout = setTimeout(
+      () => relayController.abort('relay_timeout'),
+      12 * 60 * 1000,
+    );
+    let response: Response;
+    try {
+      response = await fetch(config.endpoint, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${config.apiKey}` },
+        body: outbound,
+        signal: relayController.signal,
+      });
+    } finally {
+      clearTimeout(relayTimeout);
+    }
+    const raw = await response.text();
+    let result: {
       data?: Array<{ b64_json?: string; url?: string }>;
       error?: { message?: string };
-    };
+    } = {};
+    try {
+      result = JSON.parse(raw) as typeof result;
+    } catch {
+      if (!response.ok)
+        return Response.json(
+          {
+            error: `中转站返回了非标准响应（HTTP ${response.status}）。`,
+            requestTag,
+          },
+          { status: response.status },
+        );
+    }
     if (!response.ok)
       return Response.json(
         {
           error: result.error?.message || 'OpenAI 图片生成失败。',
           requestId: response.headers.get('x-request-id') || undefined,
+          requestTag,
         },
         { status: response.status },
       );
     const first = result.data?.[0];
     if (!first?.b64_json && !first?.url)
-      return Response.json({ error: 'OpenAI 没有返回图片。' }, { status: 502 });
+      return Response.json(
+        { error: 'OpenAI 没有返回图片。', requestTag },
+        { status: 502 },
+      );
+    console.log(
+      JSON.stringify({
+        event: 'design_request_completed',
+        requestTag,
+        mode,
+        angle,
+        elapsedMs: Date.now() - startedAt,
+      }),
+    );
     return Response.json({
       image: first.b64_json
         ? `data:image/png;base64,${first.b64_json}`
         : first.url,
       model: config.model,
       mode: 'openai-compatible',
+      requestTag,
     });
   } catch (error) {
+    const timedOut =
+      error instanceof Error &&
+      (error.name === 'AbortError' || /relay_timeout|aborted/i.test(error.message));
+    console.error(
+      JSON.stringify({
+        event: timedOut ? 'design_request_timeout' : 'design_request_failed',
+        requestTag,
+        elapsedMs: Date.now() - startedAt,
+        error: error instanceof Error ? error.message : 'unknown',
+      }),
+    );
     return Response.json(
-      { error: error instanceof Error ? error.message : '生成请求处理失败。' },
-      { status: 500 },
+      {
+        error: timedOut
+          ? `任务 ${requestTag} 等待中转站超过 12 分钟，已停止等待；请点击对应设计的“重试”或“生成／继续”。`
+          : error instanceof Error
+            ? error.message
+            : '生成请求处理失败。',
+        requestTag,
+      },
+      { status: timedOut ? 504 : 500 },
     );
   }
 }

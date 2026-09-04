@@ -270,6 +270,18 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.8',
+    date: '2026-09-04',
+    title: '生成任务防卡死与单稿重试',
+    items: [
+      '修复中转站或上游请求无响应时，单张设计图永久停留在生成中的问题',
+      '每个生图请求增加独立任务编号，线上日志可判断请求是否发出、完成、失败或超时',
+      '中转站等待超过 12 分钟自动结束并显示明确原因，不再无限占用任务队列',
+      '失败的设计稿可直接点击重试，只重新生成该稿，不影响其他已完成任务',
+      '中转站返回非标准错误页面时显示 HTTP 状态，方便继续定位线路问题',
+    ],
+  },
+  {
     version: 'V2.7',
     date: '2026-09-04',
     title: '照片解构入库',
@@ -564,6 +576,8 @@ function dataUrlToFile(dataUrl: string, name: string) {
 async function callDesignApi(fields: Record<string, string>, files: File[]) {
   const form = new FormData();
   Object.entries(fields).forEach(([key, value]) => form.append(key, value));
+  const requestTag = `${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}`;
+  form.append('requestTag', requestTag);
   const savedRelay = localStorage.getItem('soleform-relay');
   if (savedRelay) {
     const relay = JSON.parse(savedRelay) as {
@@ -576,11 +590,32 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
     if (relay.model) form.append('relayModel', relay.model);
   }
   files.forEach((file) => form.append('images', file, file.name));
-  const response = await fetch('/api/design', { method: 'POST', body: form });
-  const result = (await response.json()) as { image?: string; error?: string };
-  if (!response.ok || !result.image)
-    throw new Error(result.error || 'GPT 图片生成失败');
-  return result.image;
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 13 * 60 * 1000);
+  try {
+    const response = await fetch('/api/design', {
+      method: 'POST',
+      body: form,
+      signal: controller.signal,
+    });
+    const raw = await response.text();
+    let result: { image?: string; error?: string; requestTag?: string } = {};
+    try {
+      result = JSON.parse(raw) as typeof result;
+    } catch {
+      if (!response.ok)
+        throw new Error(`中转站请求失败（HTTP ${response.status}）`);
+    }
+    if (!response.ok || !result.image)
+      throw new Error(result.error || 'GPT 图片生成失败');
+    return result.image;
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError')
+      throw new Error(`任务 ${requestTag} 已等待超过 13 分钟，已停止等待；请点击对应设计的“重试”或“生成／继续”。`);
+    throw error;
+  } finally {
+    window.clearTimeout(timeout);
+  }
 }
 
 function GeneratedImage({
@@ -906,12 +941,54 @@ export default function Home() {
       setCenterTab('views');
       setMessage(`“${draft.name}”正在继续生成尚未完成的角度。`);
       void ensureViews(draft);
+    } else if (draft.status === 'error') {
+      setCenterTab('designs');
+      setMessage(`“${draft.name}”正在重新生成，其他设计稿不受影响。`);
+      void retryDraftMaster(draft);
     } else {
       setMessage(
         runStateRef.current === 'paused'
           ? `“${draft.name}”已开启，等待“继续全部”。`
           : `“${draft.name}”已开启并加入生成队列。`,
       );
+    }
+  }
+
+  async function retryDraftMaster(draft: Draft) {
+    if (uploads.length !== 5 || serviceReady !== true) {
+      setMessage('原鞋照片或中转站配置不完整，暂时不能重试。');
+      return;
+    }
+    updateDraft(draft.id, (item) => ({ ...item, status: 'generating' }));
+    try {
+      const image = await callDesignApi(
+        {
+          mode: 'master',
+          theme: draft.name,
+          dna: draft.dna,
+          angle: '左鞋外侧主图',
+          nonce: `${draft.nonce}-retry-${creativeNonce()}`,
+          avoid: drafts
+            .filter((item) => item.id !== draft.id)
+            .slice(0, 12)
+            .map((item) => `${item.name}：${item.dna}`)
+            .join(' | '),
+        },
+        uploads.map((item) => item.file),
+      );
+      if (deletedDraftIds.current.has(draft.id)) return;
+      updateDraft(draft.id, (item) => {
+        const views = [...item.views],
+          viewStatus = [...item.viewStatus];
+        views[0] = image;
+        viewStatus[0] = 'ready';
+        return { ...item, imageUrl: image, views, viewStatus, status: 'ready' };
+      });
+      setMessage(`“${draft.name}”重试成功。`);
+    } catch (error) {
+      const text = error instanceof Error ? error.message : '重新生成失败';
+      updateDraft(draft.id, (item) => ({ ...item, status: 'error' }));
+      setMessage(text);
     }
   }
 
@@ -1501,7 +1578,7 @@ export default function Home() {
           onClick={() => setLogDialog(true)}
         >
           <BookOpen />
-          开发日志 <span>V2.7</span>
+          开发日志 <span>V2.8</span>
         </Button>
         <Button
           className="sf4-config-button"
@@ -1848,14 +1925,14 @@ export default function Home() {
                                 ? '该设计已暂停'
                                 : item.status === 'ready'
                                   ? 'GPT 原创白底主图'
-                                  : item.status === 'error' ? '生成失败' : '正在生成'}
+                                  : item.status === 'error' ? '生成失败，可单独重试' : '正在生成，超时会自动结束'}
                             </b>
                             {item.status === 'ready' && <em><Maximize2 /> 点击放大人工检查</em>}
                           </div>
                         </div>
                         <div className="sf4-card-actions">
                           <button type="button" onClick={(event) => { event.stopPropagation(); startDraft(item); }}>
-                            <Play />{pausedDraftIds.includes(item.id) ? '继续' : '开始'}
+                            <Play />{item.status === 'error' ? '重试' : pausedDraftIds.includes(item.id) ? '继续' : '开始'}
                           </button>
                           <button type="button" disabled={pausedDraftIds.includes(item.id)} onClick={(event) => { event.stopPropagation(); pauseDraft(item.id); }}>
                             <Pause />暂停
