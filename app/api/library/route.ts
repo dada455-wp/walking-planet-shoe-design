@@ -211,6 +211,57 @@ const initialEntries = [
     sourceUrl: '',
   },
   {
+    id: 'theme-value-growth-exploration',
+    name: '成长、韧性与探索',
+    category: 'theme',
+    sourceType: 'system',
+    status: 'active',
+    summary: '通过向前生长、突破边界和从低到高的视觉节奏表达成长与探索；既可以使用有意义的抽象符号，也可以只靠颜色和构图完成。',
+    emotion: ['成长', '韧性', '探索'],
+    palette: ['向上提亮', '冷暖过渡', '原鞋留白'],
+    composition: '由稳定基底向外侧前方逐步展开，形成行动和突破感',
+    techniques: ['层次喷色', '方向性笔触', '克制留白'],
+    cultureElements: ['意义价值'],
+    materialFit: ['皮革', '合成革', 'TPU'],
+    creativeRisk: 0.52,
+    trendScore: 7.6,
+    sourceUrl: '',
+  },
+  {
+    id: 'theme-value-confidence-balance',
+    name: '自信、平衡与内在安定',
+    category: 'theme',
+    sourceType: 'system',
+    status: 'active',
+    summary: '用清楚的视觉重心、克制的高级配色与稳定留白表达自信和内在安定，不依赖文字解释或表面符号。',
+    emotion: ['自信', '平衡', '安定'],
+    palette: ['高级中性色', '单点强调色', '低饱和层次'],
+    composition: '稳定重心、明确比例和有节制的视觉焦点',
+    techniques: ['清晰分色', '微妙渐变', '材料反光层次'],
+    cultureElements: ['意义价值'],
+    materialFit: ['皮革', '合成革', 'TPU', '泡棉'],
+    creativeRisk: 0.4,
+    trendScore: 7.7,
+    sourceUrl: '',
+  },
+  {
+    id: 'theme-value-belonging-renewal',
+    name: '归属、连接与新生',
+    category: 'theme',
+    sourceType: 'system',
+    status: 'active',
+    summary: '以相互呼应的色块、连接路径、修复边缘或温暖层次表达人与社群的连接，以及经历变化后的新生。',
+    emotion: ['归属', '连接', '新生'],
+    palette: ['温暖主色', '关系色呼应', '修复强调色'],
+    composition: '分散元素在关键节点相遇，前后区域形成呼应但不过度铺满',
+    techniques: ['色块呼应', '修复式笔触', '柔边叠色'],
+    cultureElements: ['意义价值'],
+    materialFit: ['皮革', '合成革', '织物裁片'],
+    creativeRisk: 0.58,
+    trendScore: 7.8,
+    sourceUrl: '',
+  },
+  {
     id: 'material-surface-rules',
     name: '材料响应基础规则',
     category: 'material',
@@ -254,16 +305,23 @@ const requiredSystemEntryIds = new Set([
   'culture-symbol-craft-emotion',
   'culture-symbol-eastern-celebration',
   'culture-symbol-graphic-code',
+  'theme-value-growth-exploration',
+  'theme-value-confidence-balance',
+  'theme-value-belonging-renewal',
   'material-mesh-color-lock',
 ]);
 
 const insertSql = `INSERT INTO design_library_entries (id,name,category,source_type,status,summary,emotion,palette,composition,techniques,culture_elements,material_fit,creative_risk,trend_score,source_url,image_key,observed_at,created_at,updated_at)
 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
 ON CONFLICT(id) DO UPDATE SET name=excluded.name,category=excluded.category,source_type=excluded.source_type,status=excluded.status,summary=excluded.summary,emotion=excluded.emotion,palette=excluded.palette,composition=excluded.composition,techniques=excluded.techniques,culture_elements=excluded.culture_elements,material_fit=excluded.material_fit,creative_risk=excluded.creative_risk,trend_score=excluded.trend_score,source_url=excluded.source_url,image_key=excluded.image_key,observed_at=excluded.observed_at,updated_at=excluded.updated_at`;
+const insertMissingSql = `INSERT INTO design_library_entries (id,name,category,source_type,status,summary,emotion,palette,composition,techniques,culture_elements,material_fit,creative_risk,trend_score,source_url,image_key,observed_at,created_at,updated_at)
+VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+ON CONFLICT(id) DO NOTHING`;
 
 function boundInsert(
   entry: Partial<LibraryEntry> & { id: string; name: string },
   now: string,
+  sql = insertSql,
 ) {
   const db = libraryDb();
   const category = categories.has(String(entry.category))
@@ -273,7 +331,7 @@ function boundInsert(
     ? String(entry.status)
     : 'active';
   return db
-    .prepare(insertSql)
+    .prepare(sql)
     .bind(
       entry.id,
       entry.name.slice(0, 100),
@@ -303,8 +361,9 @@ async function seedIfEmpty() {
     .prepare('SELECT COUNT(*) AS count FROM design_library_entries')
     .first<{ count: number }>();
   const now = new Date().toISOString();
+  const hasEntries = Number(count?.count || 0) > 0;
   const entries =
-    Number(count?.count || 0) > 0
+    hasEntries
       ? initialEntries.filter((entry) => requiredSystemEntryIds.has(entry.id))
       : initialEntries;
   await db.batch(
@@ -315,6 +374,7 @@ async function seedIfEmpty() {
           name: string;
         },
         now,
+        hasEntries ? insertMissingSql : insertSql,
       ),
     ),
   );

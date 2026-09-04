@@ -239,19 +239,36 @@ const techniques = [
   '材料反光差异强化',
 ] as const;
 const symbolFamilies = [
-  { name: '宇宙天象', motifs: ['原创行星轨迹与引力节点', '日食月相的抽象叠圆', '非星座原图的自创星点连线', '彗尾与空间尘埃路径'] },
-  { name: '自然地貌', motifs: ['地形等高线与断层纹', '水面涟漪与潮汐弧线', '矿物晶体裂隙', '沙丘风纹与沉积层'] },
-  { name: '植物生命', motifs: ['叶脉式分叉网络', '种子扩散与生长节点', '花瓣几何的抽象拆解', '藤蔓曲线与负空间'] },
-  { name: '声音音乐', motifs: ['无文字声波频谱', '鼓点强弱形成的点线节奏', '唱片沟槽式同心弧', '回声扩散与静音留白'] },
-  { name: '城市文化', motifs: ['原创街区路径与路口节点', '建筑窗格与天际线切片', '地铁换乘逻辑的抽象线路', '夜间霓虹反射条带'] },
-  { name: '运动动势', motifs: ['冲刺轨迹与制动切线', '球场边界的抽象重组', '空气流线与转向节点', '计时分段的无数字节奏'] },
-  { name: '科技科学', motifs: ['电路节点与断续连接', '磁力线和场强波纹', '分子拓扑的原创结构', '数据包脉冲与扫描断片'] },
-  { name: '手工艺术', motifs: ['自由手势笔触与干刷痕迹', '纸片拼贴的错位边缘', '缝线节奏与织补路径', '无文字印章块与拓印肌理'] },
-  { name: '东方抽象', motifs: ['非文字书写的墨迹节奏', '云气曲线与山形留白', '折扇放射结构的几何转译', '窗棂秩序的现代拆解'] },
-  { name: '情绪叙事', motifs: ['心跳式起伏路径', '记忆碎片与渐隐边界', '冲突色块之间的修复缝线', '聚散节点表达情绪转场'] },
-  { name: '节庆社群', motifs: ['原创彩带与飘带节奏', '灯光阵列的抽象光点', '纸屑爆发与大面积留白', '非宗教性的庆典几何图腾'] },
-  { name: '图形编码', motifs: ['非品牌化数字节奏', '无语义字母切片', '原创方向标与坐标刻度', '条码式疏密线组'] },
+  { name: '宇宙天象', motifs: ['原创行星轨迹与引力节点', '日食月相的抽象叠圆', '非星座原图的自创星点连线', '彗尾与空间尘埃路径'], meanings: ['探索未知', '超越边界', '保持好奇'] },
+  { name: '自然地貌', motifs: ['地形等高线与断层纹', '水面涟漪与潮汐弧线', '矿物晶体裂隙', '沙丘风纹与沉积层'], meanings: ['人与自然的平衡', '适应变化', '时间沉淀'] },
+  { name: '植物生命', motifs: ['叶脉式分叉网络', '种子扩散与生长节点', '花瓣几何的抽象拆解', '藤蔓曲线与负空间'], meanings: ['成长与更新', '生命韧性', '温柔扩张'] },
+  { name: '声音音乐', motifs: ['无文字声波频谱', '鼓点强弱形成的点线节奏', '唱片沟槽式同心弧', '回声扩散与静音留白'], meanings: ['表达自我', '寻找同频', '节奏与释放'] },
+  { name: '城市文化', motifs: ['原创街区路径与路口节点', '建筑窗格与天际线切片', '地铁换乘逻辑的抽象线路', '夜间霓虹反射条带'], meanings: ['走自己的路径', '城市归属', '流动中的秩序'] },
+  { name: '运动动势', motifs: ['冲刺轨迹与制动切线', '球场边界的抽象重组', '空气流线与转向节点', '计时分段的无数字节奏'], meanings: ['坚持与突破', '行动力', '团队连接'] },
+  { name: '科技科学', motifs: ['电路节点与断续连接', '磁力线和场强波纹', '分子拓扑的原创结构', '数据包脉冲与扫描断片'], meanings: ['理性探索', '连接未来', '精密创造'] },
+  { name: '手工艺术', motifs: ['自由手势笔触与干刷痕迹', '纸片拼贴的错位边缘', '缝线节奏与织补路径', '无文字印章块与拓印肌理'], meanings: ['真实与独特', '修复与新生', '手作温度'] },
+  { name: '东方抽象', motifs: ['非文字书写的墨迹节奏', '云气曲线与山形留白', '折扇放射结构的几何转译', '窗棂秩序的现代拆解'], meanings: ['平衡与克制', '内在安定', '传统的当代表达'] },
+  { name: '情绪叙事', motifs: ['心跳式起伏路径', '记忆碎片与渐隐边界', '冲突色块之间的修复缝线', '聚散节点表达情绪转场'], meanings: ['接纳情绪', '记忆与成长', '从冲突走向和解'] },
+  { name: '节庆社群', motifs: ['原创彩带与飘带节奏', '灯光阵列的抽象光点', '纸屑爆发与大面积留白', '非宗教性的庆典几何图腾'], meanings: ['分享快乐', '社群归属', '共同庆祝'] },
+  { name: '图形编码', motifs: ['非品牌化数字节奏', '无语义字母切片', '原创方向标与坐标刻度', '条码式疏密线组'], meanings: ['个人坐标', '秩序与身份', '信息时代的节奏'] },
 ] as const;
+const conceptModes = [
+  { name: '纯配色与材质', useSymbol: false, brief: '只用颜色比例、材质边界、喷色层次与留白完成设计，不添加任何符号、文字或图腾' },
+  { name: '色彩情绪', useSymbol: false, brief: '通过冷暖、明暗、饱和度与色彩节奏传达情绪，不添加任何符号、文字或图腾' },
+  { name: '克制层次', useSymbol: false, brief: '以少量分色、微妙渐变和材料反光建立高级感，不添加任何符号、文字或图腾' },
+  { name: '文化叙事', useSymbol: true, brief: '先确定文化来源与意义，再把它抽象为服务于整体风格的原创符号' },
+  { name: '意义符号', useSymbol: true, brief: '符号必须表达明确价值，不可作为无意义的表面装饰或模板贴图' },
+  { name: '故事化手绘', useSymbol: true, brief: '用少量手绘符号形成叙事焦点，其余区域由配色和留白支撑' },
+] as const;
+const audienceProfiles = [
+  { name: '16–22 岁学生·男女通用', scene: '校园、社交与日常出行', direction: '年轻但不幼稚，具备辨识度和可分享性' },
+  { name: '18–28 岁年轻女性', scene: '校园、城市休闲与社交', direction: '可选择轻盈、精致或大胆表达，不用刻板女性化符号' },
+  { name: '18–30 岁年轻男性', scene: '校园、运动休闲与城市出行', direction: '可选择力量、速度或克制表达，不用刻板男性化符号' },
+  { name: '23–32 岁年轻白领·男女通用', scene: '通勤、工作与周末社交', direction: '兼顾质感、个性和多场景穿着' },
+  { name: '28–40 岁品质客群·男女通用', scene: '工作、旅行与品质生活', direction: '强调材料真实、克制细节和长期耐看' },
+  { name: '16–40 岁创意表达客群', scene: '艺术、音乐、潮流活动与日常收藏', direction: '允许更强叙事和视觉焦点，但保持原创与可制作' },
+] as const;
+const valueThemes = ['成长与韧性', '探索与自由', '自信与自我表达', '平衡与内在安定', '归属与连接', '行动与突破', '真实与独特', '记忆与新生'] as const;
 const energies = [
   '冷静克制',
   '高速强烈',
@@ -302,6 +319,19 @@ const toeTreatments = [
   '鞋头正面保持原色，仅外侧小脚趾侧使用少量强调色，不得包裹到正面',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.16',
+    date: '2026-09-04',
+    title: '非强制符号、意义价值与受众分层',
+    items: [
+      '设计主题分为纯配色与材质、色彩情绪、克制层次、文化叙事、意义符号和故事化手绘，符号不再是每款必选项',
+      '无符号主题明确禁止数字、文字与图腾，只用配色比例、喷色、材质边界和留白完成设计',
+      '使用符号时必须建立“文化来源＋风格体系＋原创符号＋意义价值”的完整关系，禁止无意义贴图',
+      '在情绪价值之外增加成长、探索、自信、平衡、归属、突破、真实与新生等意义价值',
+      '增加学生、年轻女性、年轻男性、年轻白领、品质客群和创意表达客群定位，覆盖 16–40 岁中产及以上定制受众',
+      '系统新增设计库条目只在缺失时补入，不再覆盖管理员后续修改、停用或调整过的内容',
+    ],
+  },
   {
     version: 'V2.15',
     date: '2026-09-04',
@@ -624,8 +654,11 @@ function draftSeed(
       techniqueA = randomPick(techniques);
     let techniqueB = randomPick(techniques);
     while (techniqueB === techniqueA) techniqueB = randomPick(techniques);
-    const symbolFamily = randomPick(symbolFamilies),
-      symbol = randomPick(symbolFamily.motifs),
+    const conceptMode = randomPick(conceptModes),
+      symbolFamily = conceptMode.useSymbol ? randomPick(symbolFamilies) : undefined,
+      symbol = symbolFamily ? randomPick(symbolFamily.motifs) : '无符号',
+      meaning = symbolFamily ? randomPick(symbolFamily.meanings) : randomPick(valueThemes),
+      audience = randomPick(audienceProfiles),
       energy = randomPick(energies),
       distribution = randomPick(distributions),
       logo = randomPick(logoTreatments),
@@ -644,8 +677,11 @@ function draftSeed(
       composition,
       techniqueA,
       techniqueB,
-      symbolFamily.name,
+      conceptMode.name,
+      symbolFamily?.name || 'no-symbol',
       symbol,
+      meaning,
+      audience.name,
       energy,
       distribution,
       logo,
@@ -660,7 +696,10 @@ function draftSeed(
           .map((item) => `${item.name}：${item.summary}`)
           .join('；')}`
       : '';
-    dna = `风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；情绪：${energy}；配色：${palette}；比例：${distribution}；构图：${composition}；工艺：${techniqueA} + ${techniqueB}；文化符号体系：${symbolFamily.name}；具体符号语言：${symbol}；只有“图形编码”体系允许出现少量原创数字或字母，其他体系严禁自行添加号码、日期、型号或文字；${logo}；鞋带必须整条统一改色或完整保留原色；${toe}${libraryIdea}${liveRuleText}`;
+    const symbolBrief = symbolFamily
+      ? `文化来源：${symbolFamily.name}；原创符号：${symbol}；符号意义：${meaning}；符号必须同时服务于“${symbolFamily.name}＋${styleSystem}＋${meaning}”，只作为必要的叙事组成，不能像贴纸一样强加；只有“图形编码”体系允许出现少量原创数字或字母，其他体系严禁号码、日期、型号或文字`
+      : `符号策略：本款不使用任何符号、数字、字母、日期、型号、文字或图腾；意义价值“${meaning}”只能通过配色、比例、材质、构图、喷色和留白表达`;
+    dna = `表达方式：${conceptMode.name}（${conceptMode.brief}）；市场定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；受众设计方向：${audience.direction}；意义价值：${meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；情绪：${energy}；配色：${palette}；比例：${distribution}；构图：${composition}；工艺：${techniqueA} + ${techniqueB}；${symbolBrief}；${logo}；鞋带必须整条统一改色或完整保留原色；${toe}${libraryIdea}${liveRuleText}`;
   } while (used.has(fingerprint));
   used.add(fingerprint);
   return {
@@ -1930,7 +1969,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.15</span>
+            开发日志 <span>V2.16</span>
           </Button>
         )}
         <Button
