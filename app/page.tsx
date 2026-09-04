@@ -90,13 +90,13 @@ type MaterialSystem = {
 
 const uploadAngles = [
   '左外侧',
-  '右外侧',
-  '俯视图',
-  '脚后跟图',
-  '整双鞋 45°（右外侧 + 左内侧）',
+  '左内侧',
+  '双脚后跟',
+  '整双鞋 45°',
+  '整双鞋俯视',
 ];
-const designAngles = ['左外侧', '右外侧', '45°', '俯视', '后跟'];
-const designSourceIndexes = [0, 1, 4, 2, 3];
+const designAngles = ['左外侧', '左内侧', '双脚后跟', '整双鞋 45°', '整双鞋俯视'];
+const designSourceIndexes = [0, 1, 2, 3, 4];
 const generationCounts = [1, 3, 5, 10, 15, 20];
 const materialSystems: MaterialSystem[] = [
   {
@@ -250,6 +250,28 @@ const energies = [
   '自然有机',
   '夜间机能',
 ] as const;
+const styleSystems = [
+  '动势速度带：长线条连续切过外侧裁片，强调向前运动和方向感',
+  '地形等高线：以原创连续轮廓线建立有机层级和局部密度变化',
+  '粗野主义模块：大体块、硬边切割和明显重量对比，画面直接有力',
+  '街头手写：使用原创手势笔触、涂写节奏和不规则留白，禁止复制现成字样',
+  '新装饰主义：精确几何、放射秩序和金属感细线构成克制华丽感',
+  '生物有机：细胞、液态边界和自然生长路径形成柔软流动构图',
+  '数字故障：错位色块、断续像素和扫描节奏形成数字破坏感',
+  '行星轨道：原创轨迹、引力节点和大留白构成空间叙事',
+  '工业警示：功能分区、方向标记和机械节奏形成机能语言',
+  '水墨晕染：控制喷色浓淡、干湿边界和呼吸留白，保持材料真实',
+  '极简色域：只用一个主形和大面积原鞋留白，以比例而不是装饰取胜',
+  '原创部落节奏：非文化挪用的抽象重复线、刻痕和方向图腾',
+  '声波频谱：波形、脉冲间隔和强弱节奏转化为外侧视觉路径',
+  '彩窗分割：不规则透明色域以细边界连接，形成光学层次',
+  '工程蓝图：结构线、节点、测量节奏和材料分区形成理性技术感',
+  '复古竞速：号码节奏、斜向条带和包边结构形成赛事速度感，不复制品牌',
+  '宇宙雾化：颗粒喷色、深浅云团和单点高光形成纵深',
+  '纸片拼贴：不同尺度的硬边形块叠压，保留清晰层级和手工错位感',
+  '视觉波纹：原创光学条纹、疏密变化和弧线干涉形成动感',
+  '植物脉络：叶脉式分叉、微小节点和自然非对称构成生命感',
+] as const;
 const distributions = [
   '主色 55% / 辅色 30% / 强调色 15%',
   '主色 65% / 辅色 25% / 强调色 10%',
@@ -270,6 +292,19 @@ const toeTreatments = [
   '鞋头正面保持原色，仅外侧小脚趾侧使用少量强调色，不得包裹到正面',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.11',
+    date: '2026-09-04',
+    title: '五角度槽位锁定与风格体系扩展',
+    items: [
+      '五张原鞋照片改为逐角度独立上传槽位，不再依赖文件选择顺序，杜绝俯视与 45°互换',
+      '输入与成品顺序统一为左外侧、左内侧、双脚后跟、整双鞋 45°、整双鞋俯视并一一映射',
+      '左内侧完整保留原鞋外观，只允许同步整条鞋带颜色；外侧设计不得复制到内侧',
+      '鞋带允许配合主题改色，但必须从鞋孔交叉段到鞋带末端整体连续一致',
+      '建立 20 种独立风格体系，风格差异由构图、笔触、密度、节奏和情绪决定，不以换色代替换风格',
+      '五角度生成继续锁定各自上传原图的鞋数、方向、构图、材料和白色背景',
+    ],
+  },
   {
     version: 'V2.10',
     date: '2026-09-04',
@@ -526,7 +561,8 @@ function draftSeed(
     name = '',
     dna = '';
   do {
-    const palette = randomPick(palettes),
+    const styleSystem = styleSystems[(index + batch * 7) % styleSystems.length],
+      palette = randomPick(palettes),
       composition = randomPick(compositions),
       techniqueA = randomPick(techniques);
     let techniqueB = randomPick(techniques);
@@ -545,6 +581,7 @@ function draftSeed(
       ? `；设计库灵感：${reference.name}（${reference.summary}）；参考情绪：${reference.emotion.join('、')}；参考文化元素：${reference.cultureElements.join('、')}；参考构图：${reference.composition}；只提取视觉关系，不复制来源作品`
       : '';
     fingerprint = [
+      styleSystem,
       palette,
       composition,
       techniqueA,
@@ -564,7 +601,7 @@ function draftSeed(
           .map((item) => `${item.name}：${item.summary}`)
           .join('；')}`
       : '';
-    dna = `鞋面材质策略：${materialBrief}；情绪：${energy}；配色：${palette}；比例：${distribution}；构图：${composition}；工艺：${techniqueA} + ${techniqueB}；符号：${symbol}；${logo}；${toe}${libraryIdea}${liveRuleText}`;
+    dna = `风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；情绪：${energy}；配色：${palette}；比例：${distribution}；构图：${composition}；工艺：${techniqueA} + ${techniqueB}；符号：${symbol}；${logo}；鞋带必须整条统一改色或完整保留原色；${toe}${libraryIdea}${liveRuleText}`;
   } while (used.has(fingerprint));
   used.add(fingerprint);
   return {
@@ -771,7 +808,9 @@ function GeneratedImage({
 }
 
 export default function Home() {
-  const [uploads, setUploads] = useState<Upload[]>([]),
+  const [uploads, setUploads] = useState<Array<Upload | undefined>>(
+      Array.from({ length: 5 }),
+    ),
     [ready, setReady] = useState(false),
     [drafts, setDrafts] = useState<Draft[]>([]);
   const [activeId, setActiveId] = useState(''),
@@ -814,8 +853,7 @@ export default function Home() {
     runStateRef = useRef<RunState>('idle'),
     pausedDraftIdsRef = useRef(new Set<string>()),
     deletedDraftIds = useRef(new Set<string>()),
-    imageSignatures = useRef(new Set<string>()),
-    input = useRef<HTMLInputElement>(null);
+    imageSignatures = useRef(new Set<string>());
   const d = drafts.find((item) => item.id === activeId) || drafts[0];
 
   useEffect(() => {
@@ -868,7 +906,7 @@ export default function Home() {
     void loadLibrary();
   }, []);
   useEffect(() => {
-    const complete = uploads.length === 5;
+    const complete = uploads.every(Boolean);
     setReady(complete);
     if (!complete) {
       materialRecommendationDone.current = false;
@@ -878,7 +916,7 @@ export default function Home() {
     if (!materialRecommendationDone.current) {
       materialRecommendationDone.current = true;
       setMessage('系统正在分析鞋面纹理并推荐材质…');
-      void recommendMaterialsFromPhotos(uploads.map((item) => item.file))
+      void recommendMaterialsFromPhotos(uploads.map((item) => item!.file))
         .then((recommendations) => {
           setRecommendedMaterials(recommendations);
           setSelectedMaterials(recommendations);
@@ -932,7 +970,7 @@ export default function Home() {
             const count = Number((value as { count?: unknown })?.count);
             if (!generationCounts.includes(count))
               throw new Error('count 必须是 1、3、5、10、15 或 20。');
-            if (uploads.length !== 5)
+            if (!uploads.every(Boolean))
               throw new Error('请先在页面左侧上传完整五张原鞋照片。');
             setAmount(count);
             await startDesign(count);
@@ -945,28 +983,30 @@ export default function Home() {
     return () => lifecycle.abort();
   }, [uploads, batch]);
 
-  async function add(files: FileList | null) {
-    if (!files) return;
-    setMessage('正在整理上传照片…');
-    const selected = Array.from(files).slice(0, 5 - uploads.length);
-    const prepared = await Promise.all(
-      selected.map(async (file) => {
-        const compressed = await compressImage(file);
-        return {
-          file: compressed,
-          url: URL.createObjectURL(compressed),
-          name: file.name,
-        };
-      }),
-    );
-    setUploads((current) => [...current, ...prepared].slice(0, 5));
-    setMessage('');
+  async function setUploadAt(index: number, file?: File) {
+    if (!file) return;
+    setMessage(`正在整理“${uploadAngles[index]}”照片…`);
+    const compressed = await compressImage(file);
+    const prepared = {
+      file: compressed,
+      url: URL.createObjectURL(compressed),
+      name: file.name,
+    };
+    setUploads((current) => {
+      const next = [...current];
+      if (next[index]) URL.revokeObjectURL(next[index]!.url);
+      next[index] = prepared;
+      return next;
+    });
+    setMessage(`“${uploadAngles[index]}”已放入正确位置。`);
   }
   function remove(index: number) {
     setUploads((current) => {
       const item = current[index];
       if (item) URL.revokeObjectURL(item.url);
-      return current.filter((_, itemIndex) => itemIndex !== index);
+      const next = [...current];
+      next[index] = undefined;
+      return next;
     });
     setReady(false);
     generationStarted.current = false;
@@ -1094,7 +1134,7 @@ export default function Home() {
   }
 
   async function startDesign(count = amount) {
-    if (!ready || uploads.length !== 5) {
+    if (!ready || !uploads.every(Boolean)) {
       setMessage('请先上传完整的五张原鞋照片。');
       return;
     }
@@ -1168,7 +1208,7 @@ export default function Home() {
   }
 
   async function retryDraftMaster(draft: Draft) {
-    if (uploads.length !== 5 || serviceReady !== true) {
+    if (!uploads.every(Boolean) || serviceReady !== true) {
       setMessage('原鞋照片或中转站配置不完整，暂时不能重试。');
       return;
     }
@@ -1187,7 +1227,7 @@ export default function Home() {
             .map((item) => `${item.name}：${item.dna}`)
             .join(' | '),
         },
-        uploads.map((item) => item.file),
+        uploads.map((item) => item!.file),
       );
       if (deletedDraftIds.current.has(draft.id)) return;
       updateDraft(draft.id, (item) => {
@@ -1215,8 +1255,11 @@ export default function Home() {
     setMessage('全部设计稿已删除，原鞋照片仍然保留。');
   }
 
-  async function generateBatch(count: number, sourceUploads = uploads) {
-    if (sourceUploads.length !== 5) return;
+  async function generateBatch(
+    count: number,
+    sourceUploads: Array<Upload | undefined> = uploads,
+  ) {
+    if (!sourceUploads.every(Boolean)) return;
     if (serviceReady === false) {
       setMessage('请在后台配置中转站 Base URL 和 API Key，随后即可自动生成。');
       return;
@@ -1279,7 +1322,7 @@ export default function Home() {
                 nonce: `${seed.nonce}-${attempt}-${creativeNonce()}`,
                 avoid,
               },
-              sourceUploads.map((item) => item.file),
+              sourceUploads.map((item) => item!.file),
             );
             const signature = await exactImageSignature(image);
             if (!imageSignatures.current.has(signature)) {
@@ -1380,7 +1423,7 @@ export default function Home() {
             dna: draft.dna,
             angle: designAngles[index],
           },
-          [masterFile, uploads[sourceIndex].file, ...siblingFiles],
+          [masterFile, uploads[sourceIndex]!.file, ...siblingFiles],
         );
         if (!(await waitForDraft(draft.id))) return;
         workingViews[index] = image;
@@ -1702,7 +1745,7 @@ export default function Home() {
           },
           [
             designFile,
-            uploads[designSourceIndexes[index]].file,
+            uploads[designSourceIndexes[index]]!.file,
             ...siblingFiles,
           ].slice(0, 6),
         );
@@ -1734,8 +1777,8 @@ export default function Home() {
     setMessage('所选角度已在原位置完成返修，并参考其他视角保持一致。');
   }
   function resetProject() {
-    uploads.forEach((item) => URL.revokeObjectURL(item.url));
-    setUploads([]);
+    uploads.forEach((item) => item && URL.revokeObjectURL(item.url));
+    setUploads(Array.from({ length: 5 }));
     setDrafts([]);
     setReady(false);
     setActiveId('');
@@ -1775,6 +1818,7 @@ export default function Home() {
   }
 
   const completeViews = d ? d.views.filter(Boolean).length : 0;
+  const uploadedCount = uploads.filter(Boolean).length;
   return (
     <main className="sf4">
       <header>
@@ -1810,7 +1854,7 @@ export default function Home() {
           onClick={() => setLogDialog(true)}
         >
           <BookOpen />
-          开发日志 <span>V2.10</span>
+          开发日志 <span>V2.11</span>
         </Button>
         <Button
           className="sf4-config-button"
@@ -1832,40 +1876,28 @@ export default function Home() {
             <h2>上传 5 个视角</h2>
             <p>满 5 张后点击“开始设计”</p>
           </div>
-          <input
-            ref={input}
-            hidden
-            multiple
-            type="file"
-            accept="image/*"
-            onChange={(event) => void add(event.target.files)}
-          />
-          <button className="sf4-drop" onClick={() => input.current?.click()}>
-            {uploads.length === 0 ? (
-              <>
-                <i>
-                  <UploadCloud />
-                </i>
-                <b>选择或拖入照片</b>
-                <span>按下方顺序一次选择 5 张</span>
-              </>
-            ) : (
-              <>
-                <i>
-                  <ImagePlus />
-                </i>
-                <b>补充原鞋照片</b>
-                <span>{uploads.length}/5 已上传</span>
-              </>
-            )}
-          </button>
+          <div className="sf4-drop sf4-drop-guide">
+            <i><UploadCloud /></i>
+            <b>按角度逐张上传</b>
+            <span>点击对应位置选择照片，系统不再按文件名或选择顺序猜测</span>
+          </div>
           <div className="sf4-slots">
             {uploadAngles.map((angle, index) => (
               <article
                 className={uploads[index] ? 'filled' : ''}
                 key={angle}
-                onClick={() => !uploads[index] && input.current?.click()}
+                onClick={(event) => {
+                  if ((event.target as HTMLElement).closest('button')) return;
+                  document.getElementById(`shoe-angle-${index}`)?.click();
+                }}
               >
+                <input
+                  id={`shoe-angle-${index}`}
+                  hidden
+                  type="file"
+                  accept="image/*"
+                  onChange={(event) => void setUploadAt(index, event.target.files?.[0])}
+                />
                 {uploads[index] ? (
                   <img src={uploads[index].url} alt={angle} />
                 ) : (
@@ -1874,7 +1906,7 @@ export default function Home() {
                 <div>
                   <span>0{index + 1}</span>
                   <b>{angle}</b>
-                  <small>{uploads[index] ? '上传成功' : '未上传'}</small>
+                  <small>{uploads[index] ? '位置已锁定 · 点击更换' : '点击上传此角度'}</small>
                 </div>
                 {uploads[index] && (
                   <button
@@ -1899,7 +1931,7 @@ export default function Home() {
             </div>
           ) : (
             <div className="sf4-pending">
-              <span>{uploads.length}/5</span>
+              <span>{uploadedCount}/5</span>
               <p>{message || '等待上传完整照片'}</p>
             </div>
           )}

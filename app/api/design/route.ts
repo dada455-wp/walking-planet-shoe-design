@@ -25,7 +25,7 @@ function getCompatibleConfig(overrides?: {
 const hardRules = `
 HARD PRODUCTION RULES — follow all of them:
 - This is a controlled paint-over of the uploaded original product photos, not a new shoe render. Preserve the exact shoe silhouette, camera angle, crop, perspective, shoe count, sole, panels, seams, proportions, construction, material texture and lighting from the authoritative target photo.
-- Apply new colors, spray paint, drawings and symbols ONLY to the left and right OUTER side panels.
+- Apply new colors, spray paint, drawings and symbols ONLY to the left and right OUTER side panels. The shoelaces are the only separate exception described below.
 - The INNER side must retain the original shoe colors and appearance, including the inner-side toe edge. Do not place artwork, symbols, spray patterns or new panel colors on the inner side.
 - The tongue and all shoe interior/lining colors must remain exactly identical to the uploaded original shoe. Never recolor, decorate or restyle them.
 - Do not design, recolor or decorate the outsole. Preserve every protected area exactly.
@@ -34,6 +34,7 @@ HARD PRODUCTION RULES — follow all of them:
 - Do not create the right view by copying the left raster unchanged. Do not blindly flip the finished left image. Reconstruct the design on the actual right shoe so the design placement mirrors across the pair while logos, construction details and material behavior remain correct and recognizable.
 - The FRONT-FACING toe, front bumper and central/top toe box are protected wear zones and must keep the uploaded original color. They are frequently scuffed in use and must never be recolored, sprayed, drawn on or covered.
 - Only a narrow LATERAL edge of the toe panel visible from an outer-side view may receive color when required to complete the side composition. That color must stop before the front-facing and central/top toe areas; never wrap the design across the front of the shoe.
+- Shoelaces may be recolored to support the design, but every visible part of the same lace must use one continuous, complete and consistent treatment from the first eyelet through all crossings to both lace ends. Never recolor only some lace segments. Preserve the original lace construction, weave, thickness and routing, and use the same approved lace color in every view.
 - Keep the logo recognizable. It may be recolored and enlarged moderately, without changing its identity.
 - Respect every original material: textile shows fiber absorption and soft bleed; leather shows surface pigment and visible paint edges; TPU, rubber and foam each retain their own reflectance and texture.
 - Mesh and flyknit areas are protected base material: keep their overall original color. Never spray-recolor, flood-fill or cover an entire mesh panel because it is difficult to paint cleanly in production. Build the main color composition on paintable leather, synthetic leather and TPU panels instead.
@@ -42,6 +43,11 @@ HARD PRODUCTION RULES — follow all of them:
 `;
 
 function angleContract(angle: string) {
+  if (/左内侧/.test(angle))
+    return `TARGET VIEW CONTRACT — LEFT INNER / LEFT MEDIAL:
+- Output exactly the physical LEFT shoe inner/medial view shown in the SECOND input, preserving direction, crop, structure, materials and lighting.
+- Do NOT transfer outer-side panels, artwork, symbols, spray patterns or new side-panel colors onto this inner side. The inner side must remain the uploaded original shoe.
+- Only the globally approved full-shoelace color may change. If a narrow already-approved outer lateral toe edge is genuinely visible, preserve only that natural edge; never invent an inner-side design.`;
   if (/右外侧/.test(angle))
     return `TARGET VIEW CONTRACT — RIGHT OUTER / RIGHT LATERAL:
 - Output exactly the physical RIGHT shoe shown in the SECOND input, at the same direction, camera angle, crop and scale.
@@ -53,15 +59,16 @@ function angleContract(angle: string) {
 - Output exactly TWO individual shoes forming one pair, arranged at the same 45-degree pose, overlap, crop and scale as the SECOND input. Never output one shoe, four shoes, or two pairs.
 - The composition must clearly show the designed OUTER/LATERAL side of the RIGHT shoe and the protected INNER/MEDIAL side of the LEFT shoe.
 - The visible right outer side carries the exact approved mirrored design. The visible left inner side, including its toe edge, remains identical to the uploaded original. No artwork or new side-panel color may appear on the left inner side.
-- Preserve both shoes' handedness, materials, tongue, lining, sole, construction, lighting and pure white background from the pair reference.`;
+- Preserve both shoes' handedness, materials, tongue, lining, sole, construction, lighting and pure white background from the pair reference. Apply the approved shoelace color completely and consistently to both shoes.`;
   if (/俯视/.test(angle))
-    return `TARGET VIEW CONTRACT — TOP VIEW:
-- Reproduce the exact top-view arrangement, shoe count, direction, crop and perspective of the SECOND input.
-- Tongues, all visible lining/interior, the central/top toe box and the front-facing toe must remain pixel-faithful in color and material. Only a narrow lateral edge of the approved outer-side design may naturally appear from above.`;
+    return `TARGET VIEW CONTRACT — TWO-SHOE TOP VIEW:
+- Reproduce exactly TWO shoes in the uploaded top-view arrangement, direction, crop and perspective of the SECOND input.
+- Tongues, all visible lining/interior, inner-side panels, the central/top toe box and the front-facing toe must remain pixel-faithful in color and material. Only narrow lateral edges of the approved outer-side design may naturally appear from above.
+- Apply the approved shoelace color to the complete visible length of both shoes' laces; never leave alternating original-color segments.`;
   if (/后跟/.test(angle))
-    return `TARGET VIEW CONTRACT — HEEL VIEW:
-- Reproduce the exact heel-view arrangement, shoe count, direction, crop and perspective of the SECOND input.
-- Preserve heel construction, seams, sole, materials and branding. Show only the natural edge continuation of the approved outer-side design; do not invent a separate heel graphic.`;
+    return `TARGET VIEW CONTRACT — TWO-SHOE HEEL VIEW:
+- Reproduce exactly TWO shoes in the uploaded heel-view arrangement, shoe count, direction, crop and perspective of the SECOND input.
+- Preserve both heel constructions, seams, soles, materials and branding exactly. Show only a natural narrow edge of the approved outer-side design when it is genuinely visible; do not invent a heel graphic or recolor the heel center.`;
   return `TARGET VIEW CONTRACT — LEFT OUTER MASTER:
 - Output exactly the physical LEFT shoe shown in the FIRST input, preserving its direction, camera, crop, structure and materials.
 - The visible dominant side is the LEFT shoe's OUTER/LATERAL side (little-toe side). This is the single authoritative design master.`;
@@ -81,7 +88,7 @@ function buildPrompt(
     ? `\nPrevious designs to avoid repeating: ${avoid}. Do not reuse their palette placement, composition, marks or overall visual solution.`
     : '';
   if (mode === 'master')
-    return `${identity}${exclusions}\nFRESH IDEATION MANDATE: treat this as a completely new creative task even when the uploaded shoe is identical to an earlier request. Invent a new composition inside the supplied randomized DNA; do not fall back to a standard template, previous output, familiar color layout or repeated motif. High visual diversity is required, but every production rule remains mandatory.\nCreate one finished ${angle} product-design image using all five uploaded photos as references for the same original shoe. The FIRST input is the authoritative uploaded LEFT OUTER reference. The other four inputs are identity and material references only. Make the outer-side theme visually distinctive and production-feasible while preserving protected areas. Before returning, self-check handedness, lateral side, materials, protected areas and white background.\n${angleContract(angle)}\n${hardRules}`;
+    return `${identity}${exclusions}\nFRESH IDEATION MANDATE: treat this as a completely new creative task even when the uploaded shoe is identical to an earlier request. The requested style system must control composition language, mark behavior, density, rhythm and visual emotion—not merely palette. A different colorway alone is NOT a different style. Invent a new composition inside the supplied randomized DNA; do not fall back to a standard template, previous output, familiar color layout or repeated motif. High visual diversity is required, but every production rule remains mandatory.\nCreate one finished ${angle} product-design image using all five uploaded photos as references for the same original shoe. The FIRST input is the authoritative uploaded LEFT OUTER reference. The other four inputs are identity and material references only. Make the outer-side theme visually distinctive and production-feasible while preserving protected areas. Before returning, self-check handedness, lateral side, materials, protected areas and white background.\n${angleContract(angle)}\n${hardRules}`;
   if (mode === 'view')
     return `${identity}\nThe FIRST input is the approved LEFT OUTER Design Master. The SECOND input is the uploaded ORIGINAL photo at the requested target angle and is authoritative for the entire base image: shoe identity, shoe count, handedness, materials, camera, pose, crop, lighting and white background. Inputs after the second are approved sibling design views used only to enforce cross-view consistency. Paint the same immutable design state onto this target view; never independently redesign it. Before returning, compare against every reference and self-check the target-view contract.\n${angleContract(angle)}\n${hardRules}`;
   const repairLead =
