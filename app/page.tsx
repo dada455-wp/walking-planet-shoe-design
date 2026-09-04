@@ -25,6 +25,7 @@ import {
   Square,
   Trash2,
   UploadCloud,
+  UserRoundCheck,
   X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -86,6 +87,12 @@ type MaterialSystem = {
   examples: string;
   traits: string;
   designLogic: string;
+};
+type AccountInfo = {
+  id: string;
+  email: string;
+  name: string;
+  role: 'admin' | 'designer';
 };
 
 const uploadAngles = [
@@ -292,6 +299,18 @@ const toeTreatments = [
   '鞋头正面保持原色，仅外侧小脚趾侧使用少量强调色，不得包裹到正面',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.12',
+    date: '2026-09-04',
+    title: '多账户角色权限与任务隔离',
+    items: [
+      '接入网站登录身份，支持 2 个主管理员账号与 8 个普通设计账号并行使用',
+      '主管理员拥有设计库实时更新、照片入库、条目修改删除和材质库维护权限',
+      '普通设计账号仅显示上传、生成、暂停、修改、查看和下载工作区',
+      '设计库写入、状态修改、照片入库、素材上传与删除全部增加后台管理员校验',
+      '每个浏览器登录会话独立维护上传照片、设计队列、返修选择和下载任务，互不覆盖',
+    ],
+  },
   {
     version: 'V2.11',
     date: '2026-09-04',
@@ -841,6 +860,7 @@ export default function Home() {
     [relayModel, setRelayModel] = useState('gpt-image-2');
   const [libraryEntries, setLibraryEntries] = useState<LibraryEntry[]>([]),
     [librarySaving, setLibrarySaving] = useState(false);
+  const [account, setAccount] = useState<AccountInfo | null>(null);
   const [liveUpdateMode, setLiveUpdateMode] = useState<LiveUpdateMode>('rule'),
     [liveUpdateName, setLiveUpdateName] = useState(''),
     [liveUpdateText, setLiveUpdateText] = useState(''),
@@ -855,6 +875,14 @@ export default function Home() {
     deletedDraftIds = useRef(new Set<string>()),
     imageSignatures = useRef(new Set<string>());
   const d = drafts.find((item) => item.id === activeId) || drafts[0];
+  const isAdmin = account?.role === 'admin';
+
+  useEffect(() => {
+    fetch('/api/account', { cache: 'no-store' })
+      .then((response) => response.json() as Promise<{ user?: AccountInfo }>)
+      .then((result) => setAccount(result.user || null))
+      .catch(() => setAccount(null));
+  }, []);
 
   useEffect(() => {
     const previousSession = sessionStorage.getItem('soleform-relay');
@@ -1840,22 +1868,33 @@ export default function Home() {
               ? 'OpenAI 兼容中转已连接'
               : '中转服务待配置'}
         </p>
-        <Button
-          className="sf4-library-button"
-          variant="outline"
-          onClick={() => setLibraryOpen(true)}
-        >
-          <Database />
-          设计库 <span>{libraryEntries.length}</span>
-        </Button>
-        <Button
-          className="sf4-log-button"
-          variant="outline"
-          onClick={() => setLogDialog(true)}
-        >
-          <BookOpen />
-          开发日志 <span>V2.11</span>
-        </Button>
+        <div className="sf4-account" title={account?.email || '正在读取登录账号'}>
+          <UserRoundCheck />
+          <span>
+            <b>{account?.role === 'admin' ? '主管理员' : account ? '设计账号' : '登录中'}</b>
+            <small>{account?.name || '验证账号权限'}</small>
+          </span>
+        </div>
+        {isAdmin && (
+          <Button
+            className="sf4-library-button"
+            variant="outline"
+            onClick={() => setLibraryOpen(true)}
+          >
+            <Database />
+            设计库 <span>{libraryEntries.length}</span>
+          </Button>
+        )}
+        {isAdmin && (
+          <Button
+            className="sf4-log-button"
+            variant="outline"
+            onClick={() => setLogDialog(true)}
+          >
+            <BookOpen />
+            开发日志 <span>V2.12</span>
+          </Button>
+        )}
         <Button
           className="sf4-config-button"
           variant="outline"
@@ -1935,7 +1974,7 @@ export default function Home() {
               <p>{message || '等待上传完整照片'}</p>
             </div>
           )}
-          <section className="sf4-live-library" aria-labelledby="live-library-title">
+          {isAdmin && <section className="sf4-live-library" aria-labelledby="live-library-title">
             <div className="sf4-live-library-head">
               <Database />
               <div>
@@ -1983,7 +2022,7 @@ export default function Home() {
             <p className={/失败|请先|需要/.test(liveUpdateStatus) ? 'error' : ''}>
               {liveUpdateStatus || (liveUpdateMode === 'rule' ? '新规则会应用于之后生成的每一款设计。' : '照片先进入待解构，确认后再参与生图。')}
             </p>
-          </section>
+          </section>}
         </aside>
         <section className="sf4-center">
           <div className="sf4-center-head">
@@ -2122,9 +2161,11 @@ export default function Home() {
                   <h2 id="materials-page-title">选择原鞋表面材质</h2>
                   <p>可多选。材质规则将直接进入本批次每款 Design DNA 和 GPT 生成要求。</p>
                 </div>
-                <Button variant="outline" onClick={() => setMaterialDialog(true)}>
-                  <Plus />新增材质
-                </Button>
+                {isAdmin && (
+                  <Button variant="outline" onClick={() => setMaterialDialog(true)}>
+                    <Plus />新增材质
+                  </Button>
+                )}
               </div>
               {!ready ? (
                 <div className="sf4-empty">
@@ -2160,7 +2201,7 @@ export default function Home() {
                           {recommendedMaterials.includes(material.id) && (
                             <em className="sf4-material-recommended">系统推荐</em>
                           )}
-                          <span
+                          {isAdmin && <span
                             className="sf4-material-delete"
                             role="button"
                             tabIndex={0}
@@ -2178,7 +2219,7 @@ export default function Home() {
                             }}
                           >
                             <Trash2 />
-                          </span>
+                          </span>}
                         </button>
                       );
                     })}
@@ -2287,7 +2328,7 @@ export default function Home() {
                     </div>
                     <div>
                       <Button variant="outline" onClick={() => startDraft(d)}><Play />生成 / 继续五角度</Button>
-                      <Button variant="outline" disabled={librarySaving} onClick={() => void saveCurrentToLibrary()}><Database />{librarySaving ? '正在沉淀…' : '加入设计库'}</Button>
+                      {isAdmin && <Button variant="outline" disabled={librarySaving} onClick={() => void saveCurrentToLibrary()}><Database />{librarySaving ? '正在沉淀…' : '加入设计库'}</Button>}
                       <Button disabled={completeViews !== 5} onClick={() => void downloadSet()}><FolderDown />下载完整文件夹</Button>
                     </div>
                   </div>
@@ -2504,13 +2545,13 @@ export default function Home() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-      <DesignLibrary
-        open={libraryOpen}
-        onOpenChange={setLibraryOpen}
-        entries={libraryEntries}
-        onReload={loadLibrary}
-        onNotice={setMessage}
-      />
+      {isAdmin && <DesignLibrary
+          open={libraryOpen}
+          onOpenChange={setLibraryOpen}
+          entries={libraryEntries}
+          onReload={loadLibrary}
+          onNotice={setMessage}
+        />}
     </main>
   );
 }

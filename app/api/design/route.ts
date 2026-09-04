@@ -1,3 +1,5 @@
+import { requireSiteUser } from '@/lib/site-auth';
+
 const DEFAULT_MODEL = 'gpt-image-2';
 
 function getCompatibleConfig(overrides?: {
@@ -98,7 +100,9 @@ function buildPrompt(
   return `${identity}\n${repairLead} The FIRST input is the current image at the ${angle} angle. The SECOND input is the uploaded ORIGINAL target-angle photo and must control shoe shape, material, handedness, camera, layout and background. Remaining inputs are approved sibling views and must control the unchanged design state. Modify ONLY the selected-angle image according to: ${instruction}. Keep every unrequested element unchanged. Do not create a new design or change other angles. Before returning, compare the result against all references.\n${angleContract(angle)}\n${hardRules}`;
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const auth = requireSiteUser(request);
+  if (auth.response) return auth.response;
   const config = getCompatibleConfig();
   return Response.json({
     configured: Boolean(config.baseUrl && config.apiKey),
@@ -108,6 +112,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const auth = requireSiteUser(request);
+  if (auth.response) return auth.response;
   let requestTag = 'unknown';
   const startedAt = Date.now();
   try {

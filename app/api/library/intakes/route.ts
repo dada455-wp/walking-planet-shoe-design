@@ -1,4 +1,5 @@
 import { libraryAssets, libraryDb } from '@/lib/library-db';
+import { requireSiteAdmin } from '@/lib/site-auth';
 
 const MAX_IMAGES = 5;
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
@@ -26,6 +27,8 @@ async function storeImages(files: File[], intakeId: string, kind: string) {
 }
 
 export async function POST(request: Request) {
+  const auth = requireSiteAdmin(request);
+  if (auth.response) return auth.response;
   const form = await request.formData();
   const mode = String(form.get('mode') || 'paired');
   const name = String(form.get('name') || '').trim().slice(0, 100);

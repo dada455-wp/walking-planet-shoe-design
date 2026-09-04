@@ -5,6 +5,7 @@ import {
   rowToEntry,
   type LibraryEntry,
 } from '@/lib/library-db';
+import { requireSiteAdmin, requireSiteUser } from '@/lib/site-auth';
 
 const categories = new Set([
   'theme',
@@ -210,6 +211,8 @@ async function seedIfEmpty() {
 }
 
 export async function GET(request: Request) {
+  const auth = requireSiteUser(request);
+  if (auth.response) return auth.response;
   await seedIfEmpty();
   const url = new URL(request.url),
     status = url.searchParams.get('status');
@@ -228,6 +231,8 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const auth = requireSiteAdmin(request);
+  if (auth.response) return auth.response;
   const body = (await request.json()) as Partial<LibraryEntry>;
   const name = String(body.name || '').trim();
   if (!name)
@@ -243,6 +248,8 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const auth = requireSiteAdmin(request);
+  if (auth.response) return auth.response;
   const body = (await request.json()) as { id?: string; status?: string };
   if (!body.id || !body.status || !statuses.has(body.status))
     return Response.json({ error: '状态更新参数不完整。' }, { status: 400 });
@@ -256,6 +263,8 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const auth = requireSiteAdmin(request);
+  if (auth.response) return auth.response;
   const id = new URL(request.url).searchParams.get('id');
   if (!id)
     return Response.json({ error: '缺少设计库条目 ID。' }, { status: 400 });

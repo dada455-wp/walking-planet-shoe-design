@@ -1,6 +1,9 @@
 import { libraryAssets } from '@/lib/library-db';
+import { requireSiteAdmin, requireSiteUser } from '@/lib/site-auth';
 
 export async function GET(request: Request) {
+  const auth = requireSiteUser(request);
+  if (auth.response) return auth.response;
   const key = new URL(request.url).searchParams.get('key');
   if (!key) return new Response('Missing key', { status: 400 });
   const object = await libraryAssets().get(key);
@@ -11,6 +14,8 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const auth = requireSiteAdmin(request);
+  if (auth.response) return auth.response;
   const form = await request.formData(), file = form.get('file');
   if (!(file instanceof File)) return Response.json({ error: '请选择参考图片。' }, { status: 400 });
   if (!file.type.startsWith('image/') || file.size > 10 * 1024 * 1024) return Response.json({ error: '仅支持 10MB 以内的图片。' }, { status: 400 });
