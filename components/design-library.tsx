@@ -74,6 +74,7 @@ const tabs = [
   ['culture', '文化'],
   ['material', '材质'],
   ['historical', '历史'],
+  ['rule', '规则'],
 ] as const;
 const categoryNames: Record<string, string> = {
   theme: '设计主题',
@@ -81,6 +82,7 @@ const categoryNames: Record<string, string> = {
   culture: '文化元素',
   material: '材质规则',
   historical: '历史 DNA',
+  rule: '实时规则',
 };
 
 function csv(value: string) {

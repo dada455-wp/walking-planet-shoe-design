@@ -75,7 +75,7 @@ function buildPrompt(
   nonce: string,
   avoid: string,
 ) {
-  const identity = `Independent design theme: "${theme}". Design DNA: ${dna}. Creative randomness token: ${nonce || 'fresh-request'}. The token is not visible content and must never appear as text in the image.`;
+  const identity = `Independent design theme: "${theme}". Design DNA: ${dna}. Any content labeled "实时规则" inside the Design DNA is mandatory for this generation and overrides optional style choices, but never overrides the production hard rules below. Creative randomness token: ${nonce || 'fresh-request'}. The token is not visible content and must never appear as text in the image.`;
   const exclusions = avoid
     ? `\nPrevious designs to avoid repeating: ${avoid}. Do not reuse their palette placement, composition, marks or overall visual solution.`
     : '';

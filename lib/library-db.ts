@@ -3,7 +3,7 @@ import { env } from 'cloudflare:workers';
 export type LibraryEntry = {
   id: string;
   name: string;
-  category: 'theme' | 'trend' | 'culture' | 'material' | 'historical';
+  category: 'theme' | 'trend' | 'culture' | 'material' | 'historical' | 'rule';
   sourceType: string;
   status: 'active' | 'draft' | 'archived';
   summary: string;

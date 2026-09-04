@@ -51,6 +51,7 @@ import type { LibraryEntry } from '@/lib/library-db';
 type Upload = { file: File; url: string; name: string };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
 type RunState = 'idle' | 'running' | 'paused' | 'ended';
+type LiveUpdateMode = 'rule' | 'paired' | 'design_only';
 type WritableImageFile = {
   write: (data: Blob) => Promise<void>;
   close: () => Promise<void>;
@@ -269,6 +270,18 @@ const toeTreatments = [
   '鞋头使用强调色小面积收口',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.9',
+    date: '2026-09-04',
+    title: '左侧设计库实时更新',
+    items: [
+      '在网站左侧固定增加设计库实时更新对话窗口，不需要离开当前设计工作区',
+      '支持直接输入设计要求或硬规则，提交后立即启用并同步到线上设计库',
+      '所有已启用的实时规则都会写入下一批每款 Design DNA，不再随机漏用',
+      '支持原鞋加设计成品、仅设计成品两种照片上传方式，照片实时进入待解构区',
+      '提交后自动刷新设计库数量和状态，照片未经确认不会直接污染正式生成规则',
+    ],
+  },
   {
     version: 'V2.8',
     date: '2026-09-04',
@@ -494,6 +507,7 @@ function draftSeed(
   library: LibraryEntry[],
   selectedMaterials: string[],
   materialCatalog: MaterialSystem[],
+  liveRules: LibraryEntry[],
 ): Draft {
   let fingerprint = '',
     name = '',
@@ -531,7 +545,13 @@ function draftSeed(
       materialBrief,
     ].join('|');
     name = `${randomPick(nameStarts)}${randomPick(nameEnds)} · ${String(randomIndex(900) + 100)}`;
-    dna = `鞋面材质策略：${materialBrief}；情绪：${energy}；配色：${palette}；比例：${distribution}；构图：${composition}；工艺：${techniqueA} + ${techniqueB}；符号：${symbol}；${logo}；${toe}${libraryIdea}`;
+    const liveRuleText = liveRules.length
+      ? `；实时规则（每款必须遵守）：${liveRules
+          .slice(0, 20)
+          .map((item) => `${item.name}：${item.summary}`)
+          .join('；')}`
+      : '';
+    dna = `鞋面材质策略：${materialBrief}；情绪：${energy}；配色：${palette}；比例：${distribution}；构图：${composition}；工艺：${techniqueA} + ${techniqueB}；符号：${symbol}；${logo}；${toe}${libraryIdea}${liveRuleText}`;
   } while (used.has(fingerprint));
   used.add(fingerprint);
   return {
@@ -700,6 +720,13 @@ export default function Home() {
     [relayModel, setRelayModel] = useState('gpt-image-2');
   const [libraryEntries, setLibraryEntries] = useState<LibraryEntry[]>([]),
     [librarySaving, setLibrarySaving] = useState(false);
+  const [liveUpdateMode, setLiveUpdateMode] = useState<LiveUpdateMode>('rule'),
+    [liveUpdateName, setLiveUpdateName] = useState(''),
+    [liveUpdateText, setLiveUpdateText] = useState(''),
+    [liveOriginalFiles, setLiveOriginalFiles] = useState<File[]>([]),
+    [liveDesignFiles, setLiveDesignFiles] = useState<File[]>([]),
+    [liveUpdateStatus, setLiveUpdateStatus] = useState(''),
+    [liveUpdating, setLiveUpdating] = useState(false);
   const generationStarted = useRef(false),
     runStateRef = useRef<RunState>('idle'),
     pausedDraftIdsRef = useRef(new Set<string>()),
@@ -851,6 +878,86 @@ export default function Home() {
       if (response.ok) setLibraryEntries(result.entries || []);
     } catch {
       setMessage('设计库暂时无法读取，基础随机设计仍可继续使用。');
+    }
+  }
+
+  async function submitLiveLibraryUpdate() {
+    const text = liveUpdateText.trim();
+    const name =
+      liveUpdateName.trim() ||
+      (liveUpdateMode === 'rule'
+        ? `实时设计规则 ${new Date().toLocaleString('zh-CN', { hour12: false })}`
+        : `照片设计参考 ${new Date().toLocaleString('zh-CN', { hour12: false })}`);
+    if (liveUpdateMode === 'rule' && !text) {
+      setLiveUpdateStatus('请先输入要新增的设计要求或硬规则。');
+      return;
+    }
+    if (liveUpdateMode !== 'rule' && !liveDesignFiles.length) {
+      setLiveUpdateStatus('照片入库至少需要 1 张设计成品图。');
+      return;
+    }
+    if (liveUpdateMode === 'paired' && !liveOriginalFiles.length) {
+      setLiveUpdateStatus('标准照片入库还需要至少 1 张原鞋图。');
+      return;
+    }
+    setLiveUpdating(true);
+    setLiveUpdateStatus('正在写入线上设计库…');
+    try {
+      let response: Response;
+      if (liveUpdateMode === 'rule') {
+        response = await fetch('/api/library', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            category: 'rule',
+            sourceType: 'live_rule',
+            status: 'active',
+            summary: text,
+            composition: '全局实时设计要求，每款新设计都必须遵守',
+            techniques: [],
+            emotion: [],
+            palette: [],
+            cultureElements: [],
+            materialFit: [],
+            creativeRisk: 0.1,
+            trendScore: 0,
+          }),
+        });
+      } else {
+        const data = new FormData();
+        data.append('mode', liveUpdateMode);
+        data.append('name', name);
+        data.append('note', text);
+        liveOriginalFiles
+          .slice(0, 5)
+          .forEach((file) => data.append('originals', file, file.name));
+        liveDesignFiles
+          .slice(0, 5)
+          .forEach((file) => data.append('designs', file, file.name));
+        response = await fetch('/api/library/intakes', {
+          method: 'POST',
+          body: data,
+        });
+      }
+      const result = (await response.json()) as { error?: string };
+      if (!response.ok) throw new Error(result.error || '更新设计库失败');
+      await loadLibrary();
+      setLiveUpdateName('');
+      setLiveUpdateText('');
+      setLiveOriginalFiles([]);
+      setLiveDesignFiles([]);
+      setLiveUpdateStatus(
+        liveUpdateMode === 'rule'
+          ? '规则已实时启用，将应用于下一次发布的每款设计。'
+          : '照片已进入设计库“待解构／待采用”。',
+      );
+    } catch (error) {
+      setLiveUpdateStatus(
+        error instanceof Error ? error.message : '更新设计库失败，请重试。',
+      );
+    } finally {
+      setLiveUpdating(false);
     }
   }
 
@@ -1014,14 +1121,19 @@ export default function Home() {
     const activeLibrary = libraryEntries.filter(
       (item) => item.status === 'active',
     );
+    const liveRules = activeLibrary.filter((item) => item.category === 'rule');
+    const inspirationLibrary = activeLibrary.filter(
+      (item) => item.category !== 'rule',
+    );
     const seeds = Array.from({ length: count }, (_, index) =>
       draftSeed(
         index,
         nextBatch,
         used,
-        activeLibrary,
+        inspirationLibrary,
         selectedMaterials,
         materialCatalog,
+        liveRules,
       ),
     );
     const avoid = drafts
@@ -1578,7 +1690,7 @@ export default function Home() {
           onClick={() => setLogDialog(true)}
         >
           <BookOpen />
-          开发日志 <span>V2.8</span>
+          开发日志 <span>V2.9</span>
         </Button>
         <Button
           className="sf4-config-button"
@@ -1671,6 +1783,55 @@ export default function Home() {
               <p>{message || '等待上传完整照片'}</p>
             </div>
           )}
+          <section className="sf4-live-library" aria-labelledby="live-library-title">
+            <div className="sf4-live-library-head">
+              <Database />
+              <div>
+                <b id="live-library-title">设计库实时更新</b>
+                <span>{libraryEntries.length} 条资料已同步</span>
+              </div>
+            </div>
+            <div className="sf4-live-modes" aria-label="选择更新方式">
+              <button type="button" className={liveUpdateMode === 'rule' ? 'on' : ''} onClick={() => setLiveUpdateMode('rule')}>要求／规则</button>
+              <button type="button" className={liveUpdateMode === 'paired' ? 'on' : ''} onClick={() => setLiveUpdateMode('paired')}>原鞋＋成品</button>
+              <button type="button" className={liveUpdateMode === 'design_only' ? 'on' : ''} onClick={() => setLiveUpdateMode('design_only')}>仅成品</button>
+            </div>
+            <input
+              className="sf4-live-name"
+              value={liveUpdateName}
+              onChange={(event) => setLiveUpdateName(event.target.value)}
+              placeholder={liveUpdateMode === 'rule' ? '规则名称（可自动命名）' : '参考组名称（可自动命名）'}
+            />
+            <Textarea
+              rows={4}
+              value={liveUpdateText}
+              onChange={(event) => setLiveUpdateText(event.target.value)}
+              placeholder={liveUpdateMode === 'rule' ? '直接输入新的设计要求，例如：鞋头只允许使用一种强调色，禁止大面积覆盖网面。' : '说明希望解构的颜色比例、构图、情绪、材质边界或重点位置。'}
+            />
+            {liveUpdateMode !== 'rule' && (
+              <div className="sf4-live-files">
+                {liveUpdateMode === 'paired' && (
+                  <label>
+                    <UploadCloud />
+                    <span>{liveOriginalFiles.length ? `原鞋 ${liveOriginalFiles.length}/5` : '上传原鞋 1–5 张'}</span>
+                    <input type="file" accept="image/*" multiple onChange={(event) => setLiveOriginalFiles(Array.from(event.target.files || []).slice(0, 5))} />
+                  </label>
+                )}
+                <label>
+                  <ImagePlus />
+                  <span>{liveDesignFiles.length ? `成品 ${liveDesignFiles.length}/5` : '上传成品 1–5 张'}</span>
+                  <input type="file" accept="image/*" multiple onChange={(event) => setLiveDesignFiles(Array.from(event.target.files || []).slice(0, 5))} />
+                </label>
+              </div>
+            )}
+            <button className="sf4-live-submit" type="button" disabled={liveUpdating} onClick={() => void submitLiveLibraryUpdate()}>
+              {liveUpdating ? <LoaderCircle /> : <Sparkles />}
+              {liveUpdating ? '正在同步…' : liveUpdateMode === 'rule' ? '立即启用规则' : '上传并更新设计库'}
+            </button>
+            <p className={/失败|请先|需要/.test(liveUpdateStatus) ? 'error' : ''}>
+              {liveUpdateStatus || (liveUpdateMode === 'rule' ? '新规则会应用于之后生成的每一款设计。' : '照片先进入待解构，确认后再参与生图。')}
+            </p>
+          </section>
         </aside>
         <section className="sf4-center">
           <div className="sf4-center-head">

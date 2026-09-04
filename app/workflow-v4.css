@@ -95,6 +95,32 @@
 .sf-intake-boundary span{font-size:12px;line-height:1.5;color:#56714f}
 @media(max-width:700px){.sf-intake-modes,.sf-intake-form{grid-template-columns:1fr}.sf-intake-form label.wide{grid-column:auto}.sf-library-intake{padding:18px!important}}
 
+/* V2.9 — 左侧设计库实时更新对话窗 */
+.sf4-live-library{margin-top:14px;padding-top:13px;border-top:1px solid #c7c9c3;display:grid;gap:8px}
+.sf4-live-library-head{display:flex;align-items:center;gap:8px}
+.sf4-live-library-head>svg{width:20px;color:#244fe8}
+.sf4-live-library-head>div{display:grid;gap:1px}
+.sf4-live-library-head b{font-size:14px}
+.sf4-live-library-head span{font-size:11px;color:#6d726c}
+.sf4-live-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.sf4-live-modes button{min-height:34px;padding:4px;border:1px solid #c8cac4;border-radius:6px;background:#f7f7f3;font-size:10px;font-weight:750;line-height:1.2}
+.sf4-live-modes button.on{border-color:#244fe8;background:#244fe8;color:#fff}
+.sf4-live-name{width:100%;height:38px;border:1px solid #c5c8c1;border-radius:7px;background:#fff;padding:0 9px;font-size:13px;outline:none}
+.sf4-live-library textarea{min-height:90px;background:#fff;font-size:13px;line-height:1.5;resize:vertical}
+.sf4-live-name:focus,.sf4-live-library textarea:focus{border-color:#244fe8;box-shadow:0 0 0 3px #244fe817}
+.sf4-live-files{display:grid;gap:5px}
+.sf4-live-files label{min-height:38px;border:1px dashed #9ea39b;border-radius:7px;background:#f8f8f4;display:flex;align-items:center;justify-content:center;gap:6px;position:relative;overflow:hidden;font-size:11px;font-weight:750;color:#505650}
+.sf4-live-files label:hover{border-color:#244fe8;color:#244fe8;background:#f1f4ff}
+.sf4-live-files svg{width:15px;color:#244fe8}
+.sf4-live-files input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.sf4-live-submit{height:40px;border:0;border-radius:7px;background:#171a1f;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:800}
+.sf4-live-submit:hover{background:#244fe8}
+.sf4-live-submit:disabled{opacity:.55}
+.sf4-live-submit svg{width:16px}
+.sf4-live-submit:disabled svg{animation:spin 1s linear infinite}
+.sf4-live-library>p{margin:0;font-size:11px;line-height:1.45;color:#687068}
+.sf4-live-library>p.error{color:#a93628}
+
 /* V2.6 syntax repair and final overrides */
 .sf4-layout{grid-template-columns:250px minmax(760px,1fr) 360px}
 .sf4-panel-title>span,.sf4-center-head>div>span{font-size:12px}

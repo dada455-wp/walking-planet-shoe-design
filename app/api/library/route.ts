@@ -12,6 +12,7 @@ const categories = new Set([
   'culture',
   'material',
   'historical',
+  'rule',
 ]);
 const statuses = new Set(['active', 'draft', 'archived']);
 const initialEntries = [
