@@ -13,6 +13,7 @@ import {
   FolderDown,
   ImagePlus,
   LoaderCircle,
+  LogOut,
   Maximize2,
   MessageSquareText,
   Pause,
@@ -25,6 +26,8 @@ import {
   Square,
   Trash2,
   UploadCloud,
+  UserRoundCheck,
+  Users,
   X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -44,19 +47,20 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from '@/components/ui/tabs';
 import { zipSync } from 'fflate';
 import { DesignLibrary } from '@/components/design-library';
+import {
+  InternalAccessGate,
+  UserManagementDialog,
+  logoutInternalAccount,
+  type AccountInfo,
+} from '@/components/internal-access';
 import type { LibraryEntry } from '@/lib/library-db';
 
 type Upload = { file: File; url: string; name: string };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
 type RunState = 'idle' | 'running' | 'paused' | 'ended';
+type LiveUpdateMode = 'rule' | 'paired' | 'design_only';
 type WritableImageFile = {
   write: (data: Blob) => Promise<void>;
   close: () => Promise<void>;
@@ -85,18 +89,24 @@ type Draft = {
   viewStatus: Array<Status>;
   revised?: boolean;
 };
-
+type MaterialSystem = {
+  id: string;
+  name: string;
+  examples: string;
+  traits: string;
+  designLogic: string;
+};
 const uploadAngles = [
   '左外侧',
-  '右外侧',
-  '俯视图',
-  '脚后跟图',
-  '整双鞋 45°（右外侧 + 左内侧）',
+  '左内侧',
+  '双脚后跟',
+  '整双鞋 45°',
+  '整双鞋俯视',
 ];
-const designAngles = ['左外侧', '右外侧', '45°', '俯视', '后跟'];
-const designSourceIndexes = [0, 1, 4, 2, 3];
+const designAngles = ['左外侧', '左内侧', '双脚后跟', '整双鞋 45°', '整双鞋俯视'];
+const designSourceIndexes = [0, 1, 2, 3, 4];
 const generationCounts = [1, 3, 5, 10, 15, 20];
-const materialSystems = [
+const materialSystems: MaterialSystem[] = [
   {
     id: 'mesh',
     name: 'Mesh 网布类',
@@ -161,7 +171,7 @@ const materialSystems = [
     designLogic:
       '逐裁片使用对应材料规则：网面保留原色，可喷绘硬质裁片承担主视觉，各层反光与边缘必须不同。',
   },
-] as const;
+];
 const nameStarts = [
   '脉冲',
   '星际',
@@ -248,6 +258,28 @@ const energies = [
   '自然有机',
   '夜间机能',
 ] as const;
+const styleSystems = [
+  '动势速度带：长线条连续切过外侧裁片，强调向前运动和方向感',
+  '地形等高线：以原创连续轮廓线建立有机层级和局部密度变化',
+  '粗野主义模块：大体块、硬边切割和明显重量对比，画面直接有力',
+  '街头手写：使用原创手势笔触、涂写节奏和不规则留白，禁止复制现成字样',
+  '新装饰主义：精确几何、放射秩序和金属感细线构成克制华丽感',
+  '生物有机：细胞、液态边界和自然生长路径形成柔软流动构图',
+  '数字故障：错位色块、断续像素和扫描节奏形成数字破坏感',
+  '行星轨道：原创轨迹、引力节点和大留白构成空间叙事',
+  '工业警示：功能分区、方向标记和机械节奏形成机能语言',
+  '水墨晕染：控制喷色浓淡、干湿边界和呼吸留白，保持材料真实',
+  '极简色域：只用一个主形和大面积原鞋留白，以比例而不是装饰取胜',
+  '原创部落节奏：非文化挪用的抽象重复线、刻痕和方向图腾',
+  '声波频谱：波形、脉冲间隔和强弱节奏转化为外侧视觉路径',
+  '彩窗分割：不规则透明色域以细边界连接，形成光学层次',
+  '工程蓝图：结构线、节点、测量节奏和材料分区形成理性技术感',
+  '复古竞速：号码节奏、斜向条带和包边结构形成赛事速度感，不复制品牌',
+  '宇宙雾化：颗粒喷色、深浅云团和单点高光形成纵深',
+  '纸片拼贴：不同尺度的硬边形块叠压，保留清晰层级和手工错位感',
+  '视觉波纹：原创光学条纹、疏密变化和弧线干涉形成动感',
+  '植物脉络：叶脉式分叉、微小节点和自然非对称构成生命感',
+] as const;
 const distributions = [
   '主色 55% / 辅色 30% / 强调色 15%',
   '主色 65% / 辅色 25% / 强调色 10%',
@@ -262,12 +294,110 @@ const logoTreatments = [
   'Logo 低对比融入主色但仍清晰可识别',
 ] as const;
 const toeTreatments = [
-  '鞋头延续主色但不增加图案',
-  '鞋头只做轻微渐变以连接外侧主题',
-  '鞋头保留原色作为留白',
-  '鞋头使用强调色小面积收口',
+  '鞋头正面与正上方保持原色，仅外侧边缘用主色窄幅收口',
+  '鞋头正面保持原色，仅允许外侧边缘轻微渐变连接外侧主题',
+  '整个鞋头正面保持原色作为耐磨留白，设计在外侧到鞋头前停止',
+  '鞋头正面保持原色，仅外侧小脚趾侧使用少量强调色，不得包裹到正面',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.13',
+    date: '2026-09-04',
+    title: '内部账号、邀请码与用户管理',
+    items: [
+      '在网站外层身份验证之后增加内部登录页，使用独立登录名和密码区分不同使用者',
+      '首次访问由主管理员建立 xzxq1 账号并自行设置密码，登录状态可保留 30 天',
+      '管理员可以生成一次性邀请码，新用户凭邀请码自行设定登录名、显示名称和密码',
+      '增加内部用户管理，可查看账号、区分管理员与普通设计师、停用账号并重置密码',
+      '生成、设计库和图片接口统一校验内部账号，普通设计师不能绕过页面访问管理员功能',
+    ],
+  },
+  {
+    version: 'V2.12',
+    date: '2026-09-04',
+    title: '多账户角色权限与任务隔离',
+    items: [
+      '接入网站登录身份，支持 2 个主管理员账号与 8 个普通设计账号并行使用',
+      '主管理员拥有设计库实时更新、照片入库、条目修改删除和材质库维护权限',
+      '普通设计账号仅显示上传、生成、暂停、修改、查看和下载工作区',
+      '设计库写入、状态修改、照片入库、素材上传与删除全部增加后台管理员校验',
+      '每个浏览器登录会话独立维护上传照片、设计队列、返修选择和下载任务，互不覆盖',
+    ],
+  },
+  {
+    version: 'V2.11',
+    date: '2026-09-04',
+    title: '五角度槽位锁定与风格体系扩展',
+    items: [
+      '五张原鞋照片改为逐角度独立上传槽位，不再依赖文件选择顺序，杜绝俯视与 45°互换',
+      '输入与成品顺序统一为左外侧、左内侧、双脚后跟、整双鞋 45°、整双鞋俯视并一一映射',
+      '左内侧完整保留原鞋外观，只允许同步整条鞋带颜色；外侧设计不得复制到内侧',
+      '鞋带允许配合主题改色，但必须从鞋孔交叉段到鞋带末端整体连续一致',
+      '建立 20 种独立风格体系，风格差异由构图、笔触、密度、节奏和情绪决定，不以换色代替换风格',
+      '五角度生成继续锁定各自上传原图的鞋数、方向、构图、材料和白色背景',
+    ],
+  },
+  {
+    version: 'V2.10',
+    date: '2026-09-04',
+    title: '批量队列修正、材质推荐与鞋头耐磨保护',
+    items: [
+      '修复 PNG 仅按长度和首尾片段判断重复导致正常设计稿被误判并重新提交的问题',
+      '改用整张图片 SHA-256 精确指纹，并把重复结果的自动重试限制为一次',
+      '区分等待队列和已发送中转站状态，批次结束显示完成数量，残留任务自动转为可重试',
+      '验证 5、10、15、20 款双并发任务全部领取、无遗漏、无重复和无队列残留',
+      '上传五张原鞋图后自动分析表面纹理并推荐材质，设计师仍可手动增减',
+      '鞋头正面、前包边和中央上方设为耐磨保护区；只允许外侧边缘窄幅延续配色',
+    ],
+  },
+  {
+    version: 'V2.9',
+    date: '2026-09-04',
+    title: '左侧设计库实时更新',
+    items: [
+      '在网站左侧固定增加设计库实时更新对话窗口，不需要离开当前设计工作区',
+      '支持直接输入设计要求或硬规则，提交后立即启用并同步到线上设计库',
+      '所有已启用的实时规则都会写入下一批每款 Design DNA，不再随机漏用',
+      '支持原鞋加设计成品、仅设计成品两种照片上传方式，照片实时进入待解构区',
+      '提交后自动刷新设计库数量和状态，照片未经确认不会直接污染正式生成规则',
+    ],
+  },
+  {
+    version: 'V2.8',
+    date: '2026-09-04',
+    title: '生成任务防卡死与单稿重试',
+    items: [
+      '修复中转站或上游请求无响应时，单张设计图永久停留在生成中的问题',
+      '每个生图请求增加独立任务编号，线上日志可判断请求是否发出、完成、失败或超时',
+      '中转站等待超过 12 分钟自动结束并显示明确原因，不再无限占用任务队列',
+      '失败的设计稿可直接点击重试，只重新生成该稿，不影响其他已完成任务',
+      '中转站返回非标准错误页面时显示 HTTP 状态，方便继续定位线路问题',
+    ],
+  },
+  {
+    version: 'V2.7',
+    date: '2026-09-04',
+    title: '照片解构入库',
+    items: [
+      '设计库新增照片解构入库入口，提供标准入库和快速入库两种模式',
+      '标准模式支持原鞋与设计成品各 1 至 5 张，推荐上传同角度五角度完整组',
+      '快速模式允许仅上传设计成品，并标记为视觉参考，不能作为准确生产边界',
+      '上传照片保存到线上素材库，元数据先进入待解构和待采用状态，不立即参与生成',
+      '删除待解构条目时同步清理对应的原鞋图和设计成品图',
+    ],
+  },
+  {
+    version: 'V2.6',
+    date: '2026-09-04',
+    title: '三页面工作流与可维护材质库',
+    items: [
+      '把材质选项、设计稿和五角度成品从页签改为三个独立工作页面，并增加清晰的上一步、下一步导航',
+      '材质选择页面增加鞋类材质说明，可新增自定义材质或删除不需要的材质，修改保存在当前浏览器设备',
+      '设计稿页面每款只展示一张左外侧主图，继续保持桌面端一行三款供快速选择',
+      '五角度成品页面按当前设计稿集中展示五张图片，并支持悬停放大和点击全屏检查',
+      '提高页面标题、正文、按钮、状态和表单字号，改善长时间设计工作的可读性',
+    ],
+  },
   {
     version: 'V2.5',
     date: '2026-09-03',
@@ -456,12 +586,15 @@ function draftSeed(
   used: Set<string>,
   library: LibraryEntry[],
   selectedMaterials: string[],
+  materialCatalog: MaterialSystem[],
+  liveRules: LibraryEntry[],
 ): Draft {
   let fingerprint = '',
     name = '',
     dna = '';
   do {
-    const palette = randomPick(palettes),
+    const styleSystem = styleSystems[(index + batch * 7) % styleSystems.length],
+      palette = randomPick(palettes),
       composition = randomPick(compositions),
       techniqueA = randomPick(techniques);
     let techniqueB = randomPick(techniques);
@@ -472,7 +605,7 @@ function draftSeed(
       logo = randomPick(logoTreatments),
       toe = randomPick(toeTreatments);
     const reference = library.length ? randomPick(library) : undefined;
-    const materialBrief = materialSystems
+    const materialBrief = materialCatalog
       .filter((item) => selectedMaterials.includes(item.id))
       .map((item) => `${item.name}：${item.designLogic}`)
       .join('；');
@@ -480,6 +613,7 @@ function draftSeed(
       ? `；设计库灵感：${reference.name}（${reference.summary}）；参考情绪：${reference.emotion.join('、')}；参考文化元素：${reference.cultureElements.join('、')}；参考构图：${reference.composition}；只提取视觉关系，不复制来源作品`
       : '';
     fingerprint = [
+      styleSystem,
       palette,
       composition,
       techniqueA,
@@ -493,7 +627,13 @@ function draftSeed(
       materialBrief,
     ].join('|');
     name = `${randomPick(nameStarts)}${randomPick(nameEnds)} · ${String(randomIndex(900) + 100)}`;
-    dna = `鞋面材质策略：${materialBrief}；情绪：${energy}；配色：${palette}；比例：${distribution}；构图：${composition}；工艺：${techniqueA} + ${techniqueB}；符号：${symbol}；${logo}；${toe}${libraryIdea}`;
+    const liveRuleText = liveRules.length
+      ? `；实时规则（每款必须遵守）：${liveRules
+          .slice(0, 20)
+          .map((item) => `${item.name}：${item.summary}`)
+          .join('；')}`
+      : '';
+    dna = `风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；情绪：${energy}；配色：${palette}；比例：${distribution}；构图：${composition}；工艺：${techniqueA} + ${techniqueB}；符号：${symbol}；${logo}；鞋带必须整条统一改色或完整保留原色；${toe}${libraryIdea}${liveRuleText}`;
   } while (used.has(fingerprint));
   used.add(fingerprint);
   return {
@@ -535,9 +675,79 @@ function dataUrlToFile(dataUrl: string, name: string) {
     .then((blob) => new File([blob], name, { type: blob.type || 'image/png' }));
 }
 
+async function exactImageSignature(image: string) {
+  const bytes = new TextEncoder().encode(image);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest))
+    .map((value) => value.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+async function recommendMaterialsFromPhotos(files: File[]) {
+  let edgeTotal = 0,
+    edgePairs = 0,
+    highlightPixels = 0,
+    shoePixels = 0;
+  for (const file of files.slice(0, 2)) {
+    const bitmap = await createImageBitmap(file);
+    const canvas = document.createElement('canvas');
+    canvas.width = 96;
+    canvas.height = 96;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) {
+      bitmap.close();
+      continue;
+    }
+    context.drawImage(bitmap, 0, 0, 96, 96);
+    bitmap.close();
+    const pixels = context.getImageData(0, 0, 96, 96).data;
+    const gray = new Float32Array(96 * 96).fill(-1);
+    for (let index = 0; index < 96 * 96; index++) {
+      const offset = index * 4,
+        red = pixels[offset],
+        green = pixels[offset + 1],
+        blue = pixels[offset + 2];
+      if (red > 242 && green > 242 && blue > 242) continue;
+      gray[index] = red * 0.299 + green * 0.587 + blue * 0.114;
+      shoePixels++;
+      const average = (red + green + blue) / 3;
+      if (average > 185 && Math.max(red, green, blue) - Math.min(red, green, blue) < 28)
+        highlightPixels++;
+    }
+    for (let y = 0; y < 95; y++) {
+      for (let x = 0; x < 95; x++) {
+        const index = y * 96 + x;
+        if (gray[index] < 0) continue;
+        const right = gray[index + 1],
+          down = gray[index + 96];
+        if (right >= 0) {
+          edgeTotal += Math.abs(gray[index] - right);
+          edgePairs++;
+        }
+        if (down >= 0) {
+          edgeTotal += Math.abs(gray[index] - down);
+          edgePairs++;
+        }
+      }
+    }
+  }
+  const textureScore = edgePairs ? edgeTotal / edgePairs : 0;
+  const highlightRatio = shoePixels ? highlightPixels / shoePixels : 0;
+  const recommendations =
+    textureScore > 22
+      ? ['mesh', 'woven', 'composite']
+      : textureScore > 13
+        ? ['woven', 'synthetic', 'composite']
+        : ['leather', 'synthetic', 'composite'];
+  if (highlightRatio > 0.22) recommendations.splice(1, 0, 'film');
+  return Array.from(new Set(recommendations)).slice(0, 3);
+}
+
 async function callDesignApi(fields: Record<string, string>, files: File[]) {
   const form = new FormData();
   Object.entries(fields).forEach(([key, value]) => form.append(key, value));
+  const requestTag = `${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}`;
+  form.append('requestTag', requestTag);
   const savedRelay = localStorage.getItem('soleform-relay');
   if (savedRelay) {
     const relay = JSON.parse(savedRelay) as {
@@ -550,11 +760,32 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
     if (relay.model) form.append('relayModel', relay.model);
   }
   files.forEach((file) => form.append('images', file, file.name));
-  const response = await fetch('/api/design', { method: 'POST', body: form });
-  const result = (await response.json()) as { image?: string; error?: string };
-  if (!response.ok || !result.image)
-    throw new Error(result.error || 'GPT 图片生成失败');
-  return result.image;
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 9 * 60 * 1000);
+  try {
+    const response = await fetch('/api/design', {
+      method: 'POST',
+      body: form,
+      signal: controller.signal,
+    });
+    const raw = await response.text();
+    let result: { image?: string; error?: string; requestTag?: string } = {};
+    try {
+      result = JSON.parse(raw) as typeof result;
+    } catch {
+      if (!response.ok)
+        throw new Error(`中转站请求失败（HTTP ${response.status}）`);
+    }
+    if (!response.ok || !result.image)
+      throw new Error(result.error || 'GPT 图片生成失败');
+    return result.image;
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError')
+      throw new Error(`任务 ${requestTag} 已等待超过 9 分钟，已停止等待；请点击对应设计的“重试”或“生成／继续”。`);
+    throw error;
+  } finally {
+    window.clearTimeout(timeout);
+  }
 }
 
 function GeneratedImage({
@@ -608,8 +839,10 @@ function GeneratedImage({
   );
 }
 
-export default function Home() {
-  const [uploads, setUploads] = useState<Upload[]>([]),
+function ShoeWorkspace({ account }: { account: AccountInfo }) {
+  const [uploads, setUploads] = useState<Array<Upload | undefined>>(
+      Array.from({ length: 5 }),
+    ),
     [ready, setReady] = useState(false),
     [drafts, setDrafts] = useState<Draft[]>([]);
   const [activeId, setActiveId] = useState(''),
@@ -621,7 +854,14 @@ export default function Home() {
   const [settingsDialog, setSettingsDialog] = useState(false),
     [logDialog, setLogDialog] = useState(false),
     [libraryOpen, setLibraryOpen] = useState(false),
+    [materialDialog, setMaterialDialog] = useState(false),
     [showKey, setShowKey] = useState(false);
+  const [materialCatalog, setMaterialCatalog] = useState<MaterialSystem[]>(materialSystems),
+    [recommendedMaterials, setRecommendedMaterials] = useState<string[]>([]),
+    [materialName, setMaterialName] = useState(''),
+    [materialExamples, setMaterialExamples] = useState(''),
+    [materialTraits, setMaterialTraits] = useState(''),
+    [materialLogic, setMaterialLogic] = useState('');
   const [zoom, setZoom] = useState<{ src: string; label: string } | null>(null);
   const [prompt, setPrompt] = useState(''),
     [serviceReady, setServiceReady] = useState<boolean | null>(null),
@@ -633,13 +873,22 @@ export default function Home() {
     [relayModel, setRelayModel] = useState('gpt-image-2');
   const [libraryEntries, setLibraryEntries] = useState<LibraryEntry[]>([]),
     [librarySaving, setLibrarySaving] = useState(false);
+  const [userDialog, setUserDialog] = useState(false);
+  const [liveUpdateMode, setLiveUpdateMode] = useState<LiveUpdateMode>('rule'),
+    [liveUpdateName, setLiveUpdateName] = useState(''),
+    [liveUpdateText, setLiveUpdateText] = useState(''),
+    [liveOriginalFiles, setLiveOriginalFiles] = useState<File[]>([]),
+    [liveDesignFiles, setLiveDesignFiles] = useState<File[]>([]),
+    [liveUpdateStatus, setLiveUpdateStatus] = useState(''),
+    [liveUpdating, setLiveUpdating] = useState(false);
   const generationStarted = useRef(false),
+    materialRecommendationDone = useRef(false),
     runStateRef = useRef<RunState>('idle'),
     pausedDraftIdsRef = useRef(new Set<string>()),
     deletedDraftIds = useRef(new Set<string>()),
-    imageSignatures = useRef(new Set<string>()),
-    input = useRef<HTMLInputElement>(null);
+    imageSignatures = useRef(new Set<string>());
   const d = drafts.find((item) => item.id === activeId) || drafts[0];
+  const isAdmin = account?.role === 'admin';
 
   useEffect(() => {
     const previousSession = sessionStorage.getItem('soleform-relay');
@@ -678,12 +927,45 @@ export default function Home() {
       });
   }, []);
   useEffect(() => {
+    const saved = localStorage.getItem('walking-planet-materials');
+    if (!saved) return;
+    try {
+      const parsed = JSON.parse(saved) as MaterialSystem[];
+      if (Array.isArray(parsed)) setMaterialCatalog(parsed);
+    } catch {
+      localStorage.removeItem('walking-planet-materials');
+    }
+  }, []);
+  useEffect(() => {
     void loadLibrary();
   }, []);
   useEffect(() => {
-    const complete = uploads.length === 5;
+    const complete = uploads.every(Boolean);
     setReady(complete);
-    if (!complete) return;
+    if (!complete) {
+      materialRecommendationDone.current = false;
+      setRecommendedMaterials([]);
+      return;
+    }
+    if (!materialRecommendationDone.current) {
+      materialRecommendationDone.current = true;
+      setMessage('系统正在分析鞋面纹理并推荐材质…');
+      void recommendMaterialsFromPhotos(uploads.map((item) => item!.file))
+        .then((recommendations) => {
+          setRecommendedMaterials(recommendations);
+          setSelectedMaterials(recommendations);
+          const names = materialCatalog
+            .filter((item) => recommendations.includes(item.id))
+            .map((item) => item.name)
+            .join('、');
+          setMessage(`系统初步推荐：${names || '复合鞋面'}。请核对后开始设计。`);
+        })
+        .catch(() => {
+          setRecommendedMaterials(['composite']);
+          setSelectedMaterials(['composite']);
+          setMessage('图像材质分析未完成，已默认推荐复合鞋面，请人工核对。');
+        });
+    }
     if (serviceReady === false) {
       setMessage('请配置中转站 Base URL 和 API Key，随后点击开始设计。');
       return;
@@ -692,7 +974,7 @@ export default function Home() {
       setCenterTab('materials');
       setMessage('五张照片已就绪，请先选择鞋面材质，再点击开始设计。');
     }
-  }, [uploads, serviceReady]);
+  }, [uploads, serviceReady, materialCatalog]);
   useEffect(() => {
     type ToolContext = {
       registerTool: (
@@ -722,7 +1004,7 @@ export default function Home() {
             const count = Number((value as { count?: unknown })?.count);
             if (!generationCounts.includes(count))
               throw new Error('count 必须是 1、3、5、10、15 或 20。');
-            if (uploads.length !== 5)
+            if (!uploads.every(Boolean))
               throw new Error('请先在页面左侧上传完整五张原鞋照片。');
             setAmount(count);
             await startDesign(count);
@@ -735,28 +1017,30 @@ export default function Home() {
     return () => lifecycle.abort();
   }, [uploads, batch]);
 
-  async function add(files: FileList | null) {
-    if (!files) return;
-    setMessage('正在整理上传照片…');
-    const selected = Array.from(files).slice(0, 5 - uploads.length);
-    const prepared = await Promise.all(
-      selected.map(async (file) => {
-        const compressed = await compressImage(file);
-        return {
-          file: compressed,
-          url: URL.createObjectURL(compressed),
-          name: file.name,
-        };
-      }),
-    );
-    setUploads((current) => [...current, ...prepared].slice(0, 5));
-    setMessage('');
+  async function setUploadAt(index: number, file?: File) {
+    if (!file) return;
+    setMessage(`正在整理“${uploadAngles[index]}”照片…`);
+    const compressed = await compressImage(file);
+    const prepared = {
+      file: compressed,
+      url: URL.createObjectURL(compressed),
+      name: file.name,
+    };
+    setUploads((current) => {
+      const next = [...current];
+      if (next[index]) URL.revokeObjectURL(next[index]!.url);
+      next[index] = prepared;
+      return next;
+    });
+    setMessage(`“${uploadAngles[index]}”已放入正确位置。`);
   }
   function remove(index: number) {
     setUploads((current) => {
       const item = current[index];
       if (item) URL.revokeObjectURL(item.url);
-      return current.filter((_, itemIndex) => itemIndex !== index);
+      const next = [...current];
+      next[index] = undefined;
+      return next;
     });
     setReady(false);
     generationStarted.current = false;
@@ -774,6 +1058,86 @@ export default function Home() {
       if (response.ok) setLibraryEntries(result.entries || []);
     } catch {
       setMessage('设计库暂时无法读取，基础随机设计仍可继续使用。');
+    }
+  }
+
+  async function submitLiveLibraryUpdate() {
+    const text = liveUpdateText.trim();
+    const name =
+      liveUpdateName.trim() ||
+      (liveUpdateMode === 'rule'
+        ? `实时设计规则 ${new Date().toLocaleString('zh-CN', { hour12: false })}`
+        : `照片设计参考 ${new Date().toLocaleString('zh-CN', { hour12: false })}`);
+    if (liveUpdateMode === 'rule' && !text) {
+      setLiveUpdateStatus('请先输入要新增的设计要求或硬规则。');
+      return;
+    }
+    if (liveUpdateMode !== 'rule' && !liveDesignFiles.length) {
+      setLiveUpdateStatus('照片入库至少需要 1 张设计成品图。');
+      return;
+    }
+    if (liveUpdateMode === 'paired' && !liveOriginalFiles.length) {
+      setLiveUpdateStatus('标准照片入库还需要至少 1 张原鞋图。');
+      return;
+    }
+    setLiveUpdating(true);
+    setLiveUpdateStatus('正在写入线上设计库…');
+    try {
+      let response: Response;
+      if (liveUpdateMode === 'rule') {
+        response = await fetch('/api/library', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            category: 'rule',
+            sourceType: 'live_rule',
+            status: 'active',
+            summary: text,
+            composition: '全局实时设计要求，每款新设计都必须遵守',
+            techniques: [],
+            emotion: [],
+            palette: [],
+            cultureElements: [],
+            materialFit: [],
+            creativeRisk: 0.1,
+            trendScore: 0,
+          }),
+        });
+      } else {
+        const data = new FormData();
+        data.append('mode', liveUpdateMode);
+        data.append('name', name);
+        data.append('note', text);
+        liveOriginalFiles
+          .slice(0, 5)
+          .forEach((file) => data.append('originals', file, file.name));
+        liveDesignFiles
+          .slice(0, 5)
+          .forEach((file) => data.append('designs', file, file.name));
+        response = await fetch('/api/library/intakes', {
+          method: 'POST',
+          body: data,
+        });
+      }
+      const result = (await response.json()) as { error?: string };
+      if (!response.ok) throw new Error(result.error || '更新设计库失败');
+      await loadLibrary();
+      setLiveUpdateName('');
+      setLiveUpdateText('');
+      setLiveOriginalFiles([]);
+      setLiveDesignFiles([]);
+      setLiveUpdateStatus(
+        liveUpdateMode === 'rule'
+          ? '规则已实时启用，将应用于下一次发布的每款设计。'
+          : '照片已进入设计库“待解构／待采用”。',
+      );
+    } catch (error) {
+      setLiveUpdateStatus(
+        error instanceof Error ? error.message : '更新设计库失败，请重试。',
+      );
+    } finally {
+      setLiveUpdating(false);
     }
   }
 
@@ -804,7 +1168,7 @@ export default function Home() {
   }
 
   async function startDesign(count = amount) {
-    if (!ready || uploads.length !== 5) {
+    if (!ready || !uploads.every(Boolean)) {
       setMessage('请先上传完整的五张原鞋照片。');
       return;
     }
@@ -864,12 +1228,54 @@ export default function Home() {
       setCenterTab('views');
       setMessage(`“${draft.name}”正在继续生成尚未完成的角度。`);
       void ensureViews(draft);
+    } else if (draft.status === 'error') {
+      setCenterTab('designs');
+      setMessage(`“${draft.name}”正在重新生成，其他设计稿不受影响。`);
+      void retryDraftMaster(draft);
     } else {
       setMessage(
         runStateRef.current === 'paused'
           ? `“${draft.name}”已开启，等待“继续全部”。`
           : `“${draft.name}”已开启并加入生成队列。`,
       );
+    }
+  }
+
+  async function retryDraftMaster(draft: Draft) {
+    if (!uploads.every(Boolean) || serviceReady !== true) {
+      setMessage('原鞋照片或中转站配置不完整，暂时不能重试。');
+      return;
+    }
+    updateDraft(draft.id, (item) => ({ ...item, status: 'generating' }));
+    try {
+      const image = await callDesignApi(
+        {
+          mode: 'master',
+          theme: draft.name,
+          dna: draft.dna,
+          angle: '左鞋外侧主图',
+          nonce: `${draft.nonce}-retry-${creativeNonce()}`,
+          avoid: drafts
+            .filter((item) => item.id !== draft.id)
+            .slice(0, 12)
+            .map((item) => `${item.name}：${item.dna}`)
+            .join(' | '),
+        },
+        uploads.map((item) => item!.file),
+      );
+      if (deletedDraftIds.current.has(draft.id)) return;
+      updateDraft(draft.id, (item) => {
+        const views = [...item.views],
+          viewStatus = [...item.viewStatus];
+        views[0] = image;
+        viewStatus[0] = 'ready';
+        return { ...item, imageUrl: image, views, viewStatus, status: 'ready' };
+      });
+      setMessage(`“${draft.name}”重试成功。`);
+    } catch (error) {
+      const text = error instanceof Error ? error.message : '重新生成失败';
+      updateDraft(draft.id, (item) => ({ ...item, status: 'error' }));
+      setMessage(text);
     }
   }
 
@@ -883,8 +1289,11 @@ export default function Home() {
     setMessage('全部设计稿已删除，原鞋照片仍然保留。');
   }
 
-  async function generateBatch(count: number, sourceUploads = uploads) {
-    if (sourceUploads.length !== 5) return;
+  async function generateBatch(
+    count: number,
+    sourceUploads: Array<Upload | undefined> = uploads,
+  ) {
+    if (!sourceUploads.every(Boolean)) return;
     if (serviceReady === false) {
       setMessage('请在后台配置中转站 Base URL 和 API Key，随后即可自动生成。');
       return;
@@ -895,8 +1304,20 @@ export default function Home() {
     const activeLibrary = libraryEntries.filter(
       (item) => item.status === 'active',
     );
+    const liveRules = activeLibrary.filter((item) => item.category === 'rule');
+    const inspirationLibrary = activeLibrary.filter(
+      (item) => item.category !== 'rule',
+    );
     const seeds = Array.from({ length: count }, (_, index) =>
-      draftSeed(index, nextBatch, used, activeLibrary, selectedMaterials),
+      draftSeed(
+        index,
+        nextBatch,
+        used,
+        inspirationLibrary,
+        selectedMaterials,
+        materialCatalog,
+        liveRules,
+      ),
     );
     const avoid = drafts
       .slice(0, 12)
@@ -906,6 +1327,7 @@ export default function Home() {
     setActiveId(seeds[0].id);
     setMessage(`GPT 正在创作 ${count} 款独立主题，可先查看已完成的设计。`);
     const pending = [...seeds];
+    const outcomes = { completed: 0, failed: 0 };
     async function worker() {
       while (pending.length) {
         if (!(await waitWhilePaused())) return;
@@ -924,7 +1346,7 @@ export default function Home() {
         updateDraft(seed.id, (item) => ({ ...item, status: 'generating' }));
         try {
           let image = '';
-          for (let attempt = 0; attempt < 3; attempt++) {
+          for (let attempt = 0; attempt < 2; attempt++) {
             image = await callDesignApi(
               {
                 mode: 'master',
@@ -934,14 +1356,14 @@ export default function Home() {
                 nonce: `${seed.nonce}-${attempt}-${creativeNonce()}`,
                 avoid,
               },
-              sourceUploads.map((item) => item.file),
+              sourceUploads.map((item) => item!.file),
             );
-            const signature = `${image.length}:${image.slice(0, 80)}:${image.slice(-80)}`;
+            const signature = await exactImageSignature(image);
             if (!imageSignatures.current.has(signature)) {
               imageSignatures.current.add(signature);
               break;
             }
-            if (attempt === 2)
+            if (attempt === 1)
               throw new Error('生成结果与旧稿完全重复，请再次发布任务。');
           }
           if (
@@ -962,20 +1384,33 @@ export default function Home() {
               status: 'ready',
             };
           });
+          outcomes.completed++;
         } catch (error) {
           const text = error instanceof Error ? error.message : '生成失败';
           setMessage(text);
           updateDraft(seed.id, (item) => ({ ...item, status: 'error' }));
+          outcomes.failed++;
           if (/密钥|API key|配置/.test(text)) return;
         }
       }
     }
     await Promise.all([worker(), worker()]);
+    const unfinishedIds = new Set(pending.map((item) => item.id));
+    if (unfinishedIds.size) {
+      outcomes.failed += unfinishedIds.size;
+      setDrafts((current) =>
+        current.map((item) =>
+          unfinishedIds.has(item.id) ? { ...item, status: 'error' } : item,
+        ),
+      );
+    }
     generationStarted.current = false;
     if (runStateRef.current !== 'ended') {
       setWorkflowState('idle');
-      setMessage((current) =>
-        /密钥|配置/.test(current) ? current : '本批主图已生成完成。',
+      setMessage(
+        outcomes.failed
+          ? `本批已完成 ${outcomes.completed}/${count} 款，${outcomes.failed} 款可单独点击“重试”。`
+          : `本批 ${outcomes.completed}/${count} 款主图已全部生成完成。`,
       );
     }
   }
@@ -1022,7 +1457,7 @@ export default function Home() {
             dna: draft.dna,
             angle: designAngles[index],
           },
-          [masterFile, uploads[sourceIndex].file, ...siblingFiles],
+          [masterFile, uploads[sourceIndex]!.file, ...siblingFiles],
         );
         if (!(await waitForDraft(draft.id))) return;
         workingViews[index] = image;
@@ -1053,6 +1488,42 @@ export default function Home() {
         ? current.filter((item) => item !== id)
         : [...current, id],
     );
+  }
+  function addMaterial() {
+    const name = materialName.trim(),
+      examples = materialExamples.trim(),
+      traits = materialTraits.trim(),
+      designLogic = materialLogic.trim();
+    if (!name || !examples || !traits || !designLogic) {
+      setMessage('请完整填写材质名称、常见材料、视觉特点和设计规则。');
+      return;
+    }
+    const next = [
+      ...materialCatalog,
+      {
+        id: `custom-${crypto.randomUUID()}`,
+        name,
+        examples,
+        traits,
+        designLogic,
+      },
+    ];
+    setMaterialCatalog(next);
+    localStorage.setItem('walking-planet-materials', JSON.stringify(next));
+    setMaterialName('');
+    setMaterialExamples('');
+    setMaterialTraits('');
+    setMaterialLogic('');
+    setMaterialDialog(false);
+    setMessage(`已新增材质“${name}”，可立即用于设计生成。`);
+  }
+  function deleteMaterial(id: string) {
+    const target = materialCatalog.find((item) => item.id === id);
+    const next = materialCatalog.filter((item) => item.id !== id);
+    setMaterialCatalog(next);
+    setSelectedMaterials((current) => current.filter((item) => item !== id));
+    localStorage.setItem('walking-planet-materials', JSON.stringify(next));
+    setMessage(target ? `已删除材质“${target.name}”。` : '材质已删除。');
   }
   function deleteDraft(id: string) {
     deletedDraftIds.current.add(id);
@@ -1308,7 +1779,7 @@ export default function Home() {
           },
           [
             designFile,
-            uploads[designSourceIndexes[index]].file,
+            uploads[designSourceIndexes[index]]!.file,
             ...siblingFiles,
           ].slice(0, 6),
         );
@@ -1340,8 +1811,8 @@ export default function Home() {
     setMessage('所选角度已在原位置完成返修，并参考其他视角保持一致。');
   }
   function resetProject() {
-    uploads.forEach((item) => URL.revokeObjectURL(item.url));
-    setUploads([]);
+    uploads.forEach((item) => item && URL.revokeObjectURL(item.url));
+    setUploads(Array.from({ length: 5 }));
     setDrafts([]);
     setReady(false);
     setActiveId('');
@@ -1381,6 +1852,7 @@ export default function Home() {
   }
 
   const completeViews = d ? d.views.filter(Boolean).length : 0;
+  const uploadedCount = uploads.filter(Boolean).length;
   return (
     <main className="sf4">
       <header>
@@ -1402,22 +1874,38 @@ export default function Home() {
               ? 'OpenAI 兼容中转已连接'
               : '中转服务待配置'}
         </p>
-        <Button
-          className="sf4-library-button"
-          variant="outline"
-          onClick={() => setLibraryOpen(true)}
-        >
-          <Database />
-          设计库 <span>{libraryEntries.length}</span>
-        </Button>
-        <Button
-          className="sf4-log-button"
-          variant="outline"
-          onClick={() => setLogDialog(true)}
-        >
-          <BookOpen />
-          开发日志 <span>V2.5</span>
-        </Button>
+        <div className="sf4-account" title={`内部账号：${account.username}`}>
+          <UserRoundCheck />
+          <span>
+            <b>{account.role === 'admin' ? '主管理员' : '设计账号'}</b>
+            <small>{account.displayName || account.username} · @{account.username}</small>
+          </span>
+        </div>
+        {isAdmin && (
+          <Button className="sf4-user-button" variant="outline" onClick={() => setUserDialog(true)}>
+            <Users />用户管理
+          </Button>
+        )}
+        {isAdmin && (
+          <Button
+            className="sf4-library-button"
+            variant="outline"
+            onClick={() => setLibraryOpen(true)}
+          >
+            <Database />
+            设计库 <span>{libraryEntries.length}</span>
+          </Button>
+        )}
+        {isAdmin && (
+          <Button
+            className="sf4-log-button"
+            variant="outline"
+            onClick={() => setLogDialog(true)}
+          >
+            <BookOpen />
+            开发日志 <span>V2.13</span>
+          </Button>
+        )}
         <Button
           className="sf4-config-button"
           variant="outline"
@@ -1430,6 +1918,9 @@ export default function Home() {
           <Plus />
           新建项目
         </Button>
+        <Button className="sf4-logout-button" variant="outline" onClick={() => void logoutInternalAccount()} title="退出内部账号">
+          <LogOut />退出
+        </Button>
       </header>
       <div className="sf4-layout">
         <aside className="sf4-upload">
@@ -1438,40 +1929,28 @@ export default function Home() {
             <h2>上传 5 个视角</h2>
             <p>满 5 张后点击“开始设计”</p>
           </div>
-          <input
-            ref={input}
-            hidden
-            multiple
-            type="file"
-            accept="image/*"
-            onChange={(event) => void add(event.target.files)}
-          />
-          <button className="sf4-drop" onClick={() => input.current?.click()}>
-            {uploads.length === 0 ? (
-              <>
-                <i>
-                  <UploadCloud />
-                </i>
-                <b>选择或拖入照片</b>
-                <span>按下方顺序一次选择 5 张</span>
-              </>
-            ) : (
-              <>
-                <i>
-                  <ImagePlus />
-                </i>
-                <b>补充原鞋照片</b>
-                <span>{uploads.length}/5 已上传</span>
-              </>
-            )}
-          </button>
+          <div className="sf4-drop sf4-drop-guide">
+            <i><UploadCloud /></i>
+            <b>按角度逐张上传</b>
+            <span>点击对应位置选择照片，系统不再按文件名或选择顺序猜测</span>
+          </div>
           <div className="sf4-slots">
             {uploadAngles.map((angle, index) => (
               <article
                 className={uploads[index] ? 'filled' : ''}
                 key={angle}
-                onClick={() => !uploads[index] && input.current?.click()}
+                onClick={(event) => {
+                  if ((event.target as HTMLElement).closest('button')) return;
+                  document.getElementById(`shoe-angle-${index}`)?.click();
+                }}
               >
+                <input
+                  id={`shoe-angle-${index}`}
+                  hidden
+                  type="file"
+                  accept="image/*"
+                  onChange={(event) => void setUploadAt(index, event.target.files?.[0])}
+                />
                 {uploads[index] ? (
                   <img src={uploads[index].url} alt={angle} />
                 ) : (
@@ -1480,7 +1959,7 @@ export default function Home() {
                 <div>
                   <span>0{index + 1}</span>
                   <b>{angle}</b>
-                  <small>{uploads[index] ? '上传成功' : '未上传'}</small>
+                  <small>{uploads[index] ? '位置已锁定 · 点击更换' : '点击上传此角度'}</small>
                 </div>
                 {uploads[index] && (
                   <button
@@ -1505,10 +1984,59 @@ export default function Home() {
             </div>
           ) : (
             <div className="sf4-pending">
-              <span>{uploads.length}/5</span>
+              <span>{uploadedCount}/5</span>
               <p>{message || '等待上传完整照片'}</p>
             </div>
           )}
+          {isAdmin && <section className="sf4-live-library" aria-labelledby="live-library-title">
+            <div className="sf4-live-library-head">
+              <Database />
+              <div>
+                <b id="live-library-title">设计库实时更新</b>
+                <span>{libraryEntries.length} 条资料已同步</span>
+              </div>
+            </div>
+            <div className="sf4-live-modes" aria-label="选择更新方式">
+              <button type="button" className={liveUpdateMode === 'rule' ? 'on' : ''} onClick={() => setLiveUpdateMode('rule')}>要求／规则</button>
+              <button type="button" className={liveUpdateMode === 'paired' ? 'on' : ''} onClick={() => setLiveUpdateMode('paired')}>原鞋＋成品</button>
+              <button type="button" className={liveUpdateMode === 'design_only' ? 'on' : ''} onClick={() => setLiveUpdateMode('design_only')}>仅成品</button>
+            </div>
+            <input
+              className="sf4-live-name"
+              value={liveUpdateName}
+              onChange={(event) => setLiveUpdateName(event.target.value)}
+              placeholder={liveUpdateMode === 'rule' ? '规则名称（可自动命名）' : '参考组名称（可自动命名）'}
+            />
+            <Textarea
+              rows={4}
+              value={liveUpdateText}
+              onChange={(event) => setLiveUpdateText(event.target.value)}
+              placeholder={liveUpdateMode === 'rule' ? '直接输入新的设计要求，例如：鞋头只允许使用一种强调色，禁止大面积覆盖网面。' : '说明希望解构的颜色比例、构图、情绪、材质边界或重点位置。'}
+            />
+            {liveUpdateMode !== 'rule' && (
+              <div className="sf4-live-files">
+                {liveUpdateMode === 'paired' && (
+                  <label>
+                    <UploadCloud />
+                    <span>{liveOriginalFiles.length ? `原鞋 ${liveOriginalFiles.length}/5` : '上传原鞋 1–5 张'}</span>
+                    <input type="file" accept="image/*" multiple onChange={(event) => setLiveOriginalFiles(Array.from(event.target.files || []).slice(0, 5))} />
+                  </label>
+                )}
+                <label>
+                  <ImagePlus />
+                  <span>{liveDesignFiles.length ? `成品 ${liveDesignFiles.length}/5` : '上传成品 1–5 张'}</span>
+                  <input type="file" accept="image/*" multiple onChange={(event) => setLiveDesignFiles(Array.from(event.target.files || []).slice(0, 5))} />
+                </label>
+              </div>
+            )}
+            <button className="sf4-live-submit" type="button" disabled={liveUpdating} onClick={() => void submitLiveLibraryUpdate()}>
+              {liveUpdating ? <LoaderCircle /> : <Sparkles />}
+              {liveUpdating ? '正在同步…' : liveUpdateMode === 'rule' ? '立即启用规则' : '上传并更新设计库'}
+            </button>
+            <p className={/失败|请先|需要/.test(liveUpdateStatus) ? 'error' : ''}>
+              {liveUpdateStatus || (liveUpdateMode === 'rule' ? '新规则会应用于之后生成的每一款设计。' : '照片先进入待解构，确认后再参与生图。')}
+            </p>
+          </section>}
         </aside>
         <section className="sf4-center">
           <div className="sf4-center-head">
@@ -1569,18 +2097,40 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <Tabs value={centerTab} onValueChange={(value) => setCenterTab(String(value))}>
-            <TabsList variant="line" className="sf4-work-tabs">
-              <TabsTrigger value="materials">
-                材质选项 <span>{selectedMaterials.length}/8</span>
-              </TabsTrigger>
-              <TabsTrigger value="designs">
-                {drafts.length || amount} 款设计稿
-              </TabsTrigger>
-              <TabsTrigger value="views" disabled={!d?.imageUrl}>
-                五角度成品 <span>{completeViews}/5</span>
-              </TabsTrigger>
-            </TabsList>
+          <div className="sf4-page-workspace">
+            <nav className="sf4-page-navigation" aria-label="鞋类设计三个工作页面">
+              <button
+                type="button"
+                className={centerTab === 'materials' ? 'active' : ''}
+                onClick={() => setCenterTab('materials')}
+              >
+                <span>页面 01</span>
+                <b>材质选择</b>
+                <small>{selectedMaterials.length}/{materialCatalog.length} 已选</small>
+              </button>
+              <i />
+              <button
+                type="button"
+                className={centerTab === 'designs' ? 'active' : ''}
+                disabled={!ready || !selectedMaterials.length}
+                onClick={() => setCenterTab('designs')}
+              >
+                <span>页面 02</span>
+                <b>设计稿选择</b>
+                <small>{drafts.length || amount} 款单图设计</small>
+              </button>
+              <i />
+              <button
+                type="button"
+                className={centerTab === 'views' ? 'active' : ''}
+                disabled={!d?.imageUrl}
+                onClick={() => setCenterTab('views')}
+              >
+                <span>页面 03</span>
+                <b>五角度成品</b>
+                <small>{completeViews}/5 已生成</small>
+              </button>
+            </nav>
             <div className="sf4-selection-bar">
               <div>
                 <b>
@@ -1617,7 +2167,20 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-            <TabsContent value="materials" className="sf4-tab-content">
+            {centerTab === 'materials' && (
+            <section className="sf4-page-content" aria-labelledby="materials-page-title">
+              <div className="sf4-page-title">
+                <div>
+                  <span>页面 01 / 鞋面材质</span>
+                  <h2 id="materials-page-title">选择原鞋表面材质</h2>
+                  <p>可多选。材质规则将直接进入本批次每款 Design DNA 和 GPT 生成要求。</p>
+                </div>
+                {isAdmin && (
+                  <Button variant="outline" onClick={() => setMaterialDialog(true)}>
+                    <Plus />新增材质
+                  </Button>
+                )}
+              </div>
               {!ready ? (
                 <div className="sf4-empty">
                   <i><Sparkles /></i>
@@ -1631,7 +2194,7 @@ export default function Home() {
                     <span>{message || '可选择一种或多种实际鞋面材质，生成时自动应用对应设计规则。'}</span>
                   </div>
                   <div className="sf4-material-grid">
-                    {materialSystems.map((material, index) => {
+                    {materialCatalog.map((material, index) => {
                       const selected = selectedMaterials.includes(material.id);
                       return (
                         <button
@@ -1649,6 +2212,28 @@ export default function Home() {
                             <small>{material.designLogic}</small>
                           </div>
                           <i>{selected && <Check />}</i>
+                          {recommendedMaterials.includes(material.id) && (
+                            <em className="sf4-material-recommended">系统推荐</em>
+                          )}
+                          {isAdmin && <span
+                            className="sf4-material-delete"
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`删除材质 ${material.name}`}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              deleteMaterial(material.id);
+                            }}
+                            onKeyDown={(event) => {
+                              if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                event.stopPropagation();
+                                deleteMaterial(material.id);
+                              }
+                            }}
+                          >
+                            <Trash2 />
+                          </span>}
                         </button>
                       );
                     })}
@@ -1661,8 +2246,18 @@ export default function Home() {
                   </div>
                 </div>
               )}
-            </TabsContent>
-            <TabsContent value="designs" className="sf4-tab-content">
+            </section>
+            )}
+            {centerTab === 'designs' && (
+            <section className="sf4-page-content" aria-labelledby="designs-page-title">
+              <div className="sf4-page-title">
+                <div>
+                  <span>页面 02 / 设计方案</span>
+                  <h2 id="designs-page-title">选择设计稿</h2>
+                  <p>每款只显示一张左鞋外侧白底主图；选中后可继续生成对应五角度成品。</p>
+                </div>
+                <Button variant="outline" onClick={() => setCenterTab('materials')}>返回材质选择</Button>
+              </div>
               {!ready || !selectedMaterials.length ? (
                 <div className="sf4-empty">
                   <i><Sparkles /></i>
@@ -1701,14 +2296,18 @@ export default function Home() {
                                 ? '该设计已暂停'
                                 : item.status === 'ready'
                                   ? 'GPT 原创白底主图'
-                                  : item.status === 'error' ? '生成失败' : '正在生成'}
+                                  : item.status === 'error'
+                                    ? '生成失败，可单独重试'
+                                    : item.status === 'waiting'
+                                      ? '等待进入生成队列'
+                                      : '已发送中转站，正在接收结果'}
                             </b>
                             {item.status === 'ready' && <em><Maximize2 /> 点击放大人工检查</em>}
                           </div>
                         </div>
                         <div className="sf4-card-actions">
                           <button type="button" onClick={(event) => { event.stopPropagation(); startDraft(item); }}>
-                            <Play />{pausedDraftIds.includes(item.id) ? '继续' : '开始'}
+                            <Play />{item.status === 'error' ? '重试' : pausedDraftIds.includes(item.id) ? '继续' : '开始'}
                           </button>
                           <button type="button" disabled={pausedDraftIds.includes(item.id)} onClick={(event) => { event.stopPropagation(); pauseDraft(item.id); }}>
                             <Pause />暂停
@@ -1722,8 +2321,18 @@ export default function Home() {
                   </div>
                 </>
               )}
-            </TabsContent>
-            <TabsContent value="views" className="sf4-tab-content">
+            </section>
+            )}
+            {centerTab === 'views' && (
+            <section className="sf4-page-content" aria-labelledby="views-page-title">
+              <div className="sf4-page-title">
+                <div>
+                  <span>页面 03 / 全套成品</span>
+                  <h2 id="views-page-title">{d?.name || '五角度成品'}</h2>
+                  <p>五张图集中对应当前设计稿；鼠标悬停可放大细节，点击可进入全屏检查。</p>
+                </div>
+                <Button variant="outline" onClick={() => setCenterTab('designs')}>返回设计稿选择</Button>
+              </div>
               {d?.imageUrl ? (
                 <div className="sf4-finished">
                   <div className="sf4-finished-head">
@@ -1733,7 +2342,7 @@ export default function Home() {
                     </div>
                     <div>
                       <Button variant="outline" onClick={() => startDraft(d)}><Play />生成 / 继续五角度</Button>
-                      <Button variant="outline" disabled={librarySaving} onClick={() => void saveCurrentToLibrary()}><Database />{librarySaving ? '正在沉淀…' : '加入设计库'}</Button>
+                      {isAdmin && <Button variant="outline" disabled={librarySaving} onClick={() => void saveCurrentToLibrary()}><Database />{librarySaving ? '正在沉淀…' : '加入设计库'}</Button>}
                       <Button disabled={completeViews !== 5} onClick={() => void downloadSet()}><FolderDown />下载完整文件夹</Button>
                     </div>
                   </div>
@@ -1760,8 +2369,9 @@ export default function Home() {
               ) : (
                 <div className="sf4-empty"><FileImage /><h2>请先选择一款已完成主图</h2><p>点击设计稿下方“开始”，即可在此生成和查看全套五角度成品。</p></div>
               )}
-            </TabsContent>
-          </Tabs>
+            </section>
+            )}
+          </div>
         </section>
         <aside className="sf4-review">
           <div className="sf4-panel-title">
@@ -1813,6 +2423,38 @@ export default function Home() {
             </DialogDescription>
           </DialogHeader>
           {zoom && <img src={zoom.src} alt={zoom.label} />}
+        </DialogContent>
+      </Dialog>
+      <Dialog open={materialDialog} onOpenChange={setMaterialDialog}>
+        <DialogContent className="sf4-dialog sf4-material-dialog">
+          <DialogHeader>
+            <DialogTitle>新增鞋面材质</DialogTitle>
+            <DialogDescription>
+              新材质会保存在当前浏览器，并参与之后每款设计的 Design DNA 和生成要求。
+            </DialogDescription>
+          </DialogHeader>
+          <div className="sf4-material-form">
+            <label>
+              <b>材质名称</b>
+              <input value={materialName} onChange={(event) => setMaterialName(event.target.value)} placeholder="例如：漆皮 / Patent Leather" />
+            </label>
+            <label>
+              <b>常见具体材料</b>
+              <input value={materialExamples} onChange={(event) => setMaterialExamples(event.target.value)} placeholder="例如：高光 PU、镜面漆皮" />
+            </label>
+            <label>
+              <b>视觉与触感特点</b>
+              <input value={materialTraits} onChange={(event) => setMaterialTraits(event.target.value)} placeholder="例如：高反光、表面完整、边缘清晰" />
+            </label>
+            <label>
+              <b>设计与制作规则</b>
+              <Textarea rows={5} value={materialLogic} onChange={(event) => setMaterialLogic(event.target.value)} placeholder="说明适合的改色、喷绘、手绘方式，以及必须保留的材质表现。" />
+            </label>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setMaterialDialog(false)}>取消</Button>
+            <Button onClick={addMaterial}><Plus />保存材质</Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
       <Dialog open={settingsDialog} onOpenChange={setSettingsDialog}>
@@ -1917,13 +2559,18 @@ export default function Home() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-      <DesignLibrary
-        open={libraryOpen}
-        onOpenChange={setLibraryOpen}
-        entries={libraryEntries}
-        onReload={loadLibrary}
-        onNotice={setMessage}
-      />
+      {isAdmin && <DesignLibrary
+          open={libraryOpen}
+          onOpenChange={setLibraryOpen}
+          entries={libraryEntries}
+          onReload={loadLibrary}
+          onNotice={setMessage}
+        />}
+      {isAdmin && <UserManagementDialog open={userDialog} onOpenChange={setUserDialog} currentUserId={account.id} />}
     </main>
   );
+}
+
+export default function Home() {
+  return <InternalAccessGate>{(account) => <ShoeWorkspace account={account} />}</InternalAccessGate>;
 }
