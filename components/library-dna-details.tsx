@@ -5,6 +5,7 @@ import { libraryTiers, sourceCategories, transferBoundary, productionBoundary, t
 export function DnaDetails({ dna: d, observedAt }: { dna: DesignDna; observedAt?: string }) {
   return <section className="sf-dna" aria-label="Design DNA 详情">
     <div className="sf-dna-meta"><b>{libraryTiers[d.tier]}</b><span>{d.season} · 记录 {observedAt || '未注明'}</span></div>
+    <p><b>制作前置：待实鞋评估 / 试样</b> · 保留结构与材质，先确认喷涂、遮罩和绘画路径，再转译配色。</p>
     <p className="sf-dna-sources">{d.sourceCategories.join(' / ')}</p>
     <div className="sf-dna-color-bar" aria-label="建议配色比例">{d.colors.map((c,i) => <span key={i} style={{ background: c.hex, flex: c.percent }} title={`${c.role} ${c.name} ${c.percent}%`} />)}</div>
     <ul className="sf-dna-colors">{d.colors.map((c,i) => <li key={i}><i style={{ background: c.hex }} />{c.role} · {c.name} <b>{c.percent}%</b></li>)}</ul>

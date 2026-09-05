@@ -50,7 +50,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { zipSync } from 'fflate';
 import { DesignLibrary } from '@/components/design-library';
 import { DesignDirectionControls } from '@/components/design-direction';
-import { chooseDirectionReference, defaultDirection, directionPrompt, mutateColorRatios, type DesignDirection } from '@/lib/design-direction';
+import { chooseDirectionReference, defaultDirection, directionPrompt, mutateColorRatios, makeProductionPlan, productionPlanPrompt, type ProductionPlan, type DesignDirection } from '@/lib/design-direction';
 import {
   InternalAccessGate,
   UserManagementDialog,
@@ -95,6 +95,7 @@ type Draft = {
   revised?: boolean;
   designDna?: LibraryEntry['designDna'];
   sourceDnaIds?: string[];
+  productionPlan?: ProductionPlan;
   // In-memory original evidence is fixed per design; never borrow later uploads.
   originals?: OriginalPhoto<File>[];
 };
@@ -234,8 +235,8 @@ const techniques = [
   '干刷手绘笔触',
   '细颗粒空气喷绘',
   '局部滴落与飞溅',
-  '半透明色层叠印',
-  '极细手绘轮廓线',
+  '少量半透明笔绘色层（先试样）',
+  '可稳定复现的手绘轮廓线（线宽按实鞋试样）',
   '遮罩式硬边分色',
   '低密度噪点过渡',
   '材料反光差异强化',
@@ -321,6 +322,15 @@ const toeTreatments = [
   '鞋头可保留原色作为整体留白，由当前配色关系决定',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.19', date: '2026-09-05', title: '制作边界优先',
+    items: [
+      '原鞋保护与喷涂、绘画制作路径先于审美；所有风险等级排除明确超能力工艺，未知条件保持待评估',
+      '每款记录遮罩、曲面接缝、图形尺度、左右复现、工序和返工风险，随设计指令与入库摘要保留',
+      '候选标为待制作评估 / 试样；颜料适配、附着及耐折未验证时不得判为可投产；制作预案为文字规则推导，不替代实物评估',
+      '42 项测试及类型检查通过；保留原库和五视角协议；真实模型、遮挡区域与实际制作效果仍需人工检查',
+    ],
+  },
   {
     version: 'V2.18',
     date: '2026-09-05',
@@ -678,6 +688,7 @@ function draftSeed(
     name = '',
     dna = '';
   let savedDna: LibraryEntry['designDna'];
+  let productionPlan: ProductionPlan | undefined;
   let sourceDnaIds: string[] = [];
   do {
     const styleSystem = styleSystems[(index + batch * 7) % styleSystems.length],
@@ -750,6 +761,8 @@ function draftSeed(
       ? `文化来源：${symbolFamily.name}；原创符号：${symbol}；符号意义：${meaning}；符号必须同时服务于“${symbolFamily.name}＋${styleSystem}＋${meaning}”，只作为必要的叙事组成，不能像贴纸一样强加；只有“图形编码”体系允许出现少量原创数字或字母，其他体系严禁号码、日期、型号或文字`
       : `符号策略：本款不使用任何符号、数字、字母、日期、型号、文字或图腾；意义价值“${meaning}”只能通过配色、比例、材质、构图、喷色和留白表达`;
     dna = `${directionPrompt(direction)}；表达方式：${conceptMode.name}（${conceptMode.brief}）；市場定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；意义价值：${crossDna?.meaning || meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；情绪：${direction.emotion !== '自动' ? direction.emotion : crossDna ? reference!.emotion.join('、') : energy}；配色：${crossDna ? crossDna.colors.map(c => `${c.name} ${c.percent}%`).join(' / ') : palette}；比例：${crossDna ? '按本款已变异比例，原参考比例仅作来源证据' : distribution}；构图：${direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition}；工艺：${crossDna ? reference!.techniques.join(' + ') : `${techniqueA} + ${techniqueB}`}；${symbolBrief}；${direction.logo !== '自动' ? `Logo ${direction.logo}，保持原位、大小与基本形态` : crossDna?.logoStrategy || logo}；鞋带必须整条统一改色或完整保留原色；${toe}${libraryIdea}；DNA血缘：${sourceDnaIds.join(', ')}；${partner ? `跨品类表达来源：${partner.name}，只借其构图，不混入其配色、图形、Logo或工艺` : '使用单一参考关系'}；参考文字不覆盖本批方向；配色和表达以本款转译结果为准${liveRuleText}`;
+    productionPlan = makeProductionPlan({ expression: direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition, techniques: crossDna ? reference!.techniques : [techniqueA, techniqueB], materials: materialBrief, sourceProduction: crossDna?.production, rules: liveRules.map(rule => `${rule.name}：${rule.summary}`) });
+    dna = `${productionPlanPrompt(productionPlan)}；通过以上边界后才考虑以下视觉方向：${dna}`;
   } while (used.has(fingerprint));
   used.add(fingerprint);
   return {
@@ -758,6 +771,7 @@ function draftSeed(
     dna,
     fingerprint,
     designDna: savedDna,
+    productionPlan,
     sourceDnaIds,
     nonce: creativeNonce(),
     batch,
@@ -1848,7 +1862,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           emotion: [],
           palette: d.designDna?.colors.map(c => `${c.name} ${c.percent}%`) || [],
           composition: d.designDna?.expression || '沿原鞋外侧裁片重新映射',
-          designDna: d.designDna ? { ...d.designDna, tier: 'daily', season: '生成候选 / 待验证', sourceNote: `本工作台生成候选；来源 DNA：${d.sourceDnaIds?.join(' / ') || '未记录'}`, evidence: '生成参数记录，不代表图片实测结果，尚未确认制作与销售。', commercialEvidence: '生成候选，未验证制作、销售或转化率。', commercialTags: ['生成候选', '待制作验证', '待销售验证'] } : undefined,
+          designDna: d.designDna ? { ...d.designDna, tier: 'daily', production: d.productionPlan ? d.productionPlan.regions.map(r => `${r.region}：${r.method} ${r.check}`).join('；') + '；待制作评估 / 试样；颜料适配、附着与耐折未验证。' : d.designDna.production, season: '生成候选 / 待验证', sourceNote: `本工作台生成候选；来源 DNA：${d.sourceDnaIds?.join(' / ') || '未记录'}`, evidence: '生成参数记录，不代表图片实测结果，尚未确认制作与销售。', commercialEvidence: '生成候选，未验证制作、销售或转化率。', commercialTags: ['生成候选', '待制作验证', '待销售验证'] } : undefined,
           techniques: ['颜色重组', '喷色', '手绘'],
           cultureElements: [],
           materialFit: ['按原鞋材质响应'],
@@ -2035,7 +2049,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.18</span>
+            开发日志 <span>V2.19</span>
           </Button>
         )}
         <Button
@@ -2423,6 +2437,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                         <div className="sf4-card-copy">
                           <span>{item.id} · 第 {item.batch} 批{item.revised ? ' · 修改稿' : ''}</span>
                           <h2>{item.name}</h2>
+                          <strong>待制作评估 / 试样</strong>
+                          {item.productionPlan && <details onClick={event => event.stopPropagation()}><summary>查看本款制作预案</summary>{item.productionPlan.regions.map(region => <p key={region.region}><b>{region.region}</b>：{region.method} {region.check}</p>)}<ol>{item.productionPlan.sequence.map(step => <li key={step}>{step}</li>)}</ol>{item.productionPlan.risks.map((risk, i) => <p key={i}>{risk}</p>)}<p>{item.productionPlan.evidence}</p></details>}
                           <p>{item.dna}</p>
                           <div>
                             <b>

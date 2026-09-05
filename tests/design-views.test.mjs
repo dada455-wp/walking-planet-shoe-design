@@ -123,6 +123,9 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.equal(files.length, mode === 'view' ? 6 : 7);
         assert.deepEqual(files.slice(-5).map(f => f.name), views.originalViews.map(v => v.id + '.png'));
         assert.match(outbound.get('prompt'), /IMAGE ROLE MANIFEST/);
+        assert.match(outbound.get('prompt'), /Production is a prerequisite/);
+        assert.match(outbound.get('prompt'), /pending physical samples/);
+        assert.match(outbound.get('prompt'), /not proof of manufacturability/);
         assert.match(outbound.get('prompt'), /BOTH INNER\/MEDIAL main side panels/);
         if (target === 'left_inner') assert.match(outbound.get('prompt'), /NO direct ORIGINAL_LEFT_INNER/);
         if (mode === 'modify') assert.match(outbound.get('prompt'), /CURRENT_TARGET is the one selected/);

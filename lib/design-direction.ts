@@ -8,12 +8,39 @@ export const directionOptions = {
 } as const;
 export type DesignDirection = { [K in keyof typeof directionOptions]: (typeof directionOptions)[K][number] } & { trendWeight: number };
 export const defaultDirection: DesignDirection = { emotion: '自动', colorLanguage: '自动', composition: '自动', graphic: '自动', logo: '自动', risk: 'Fresh', trendWeight: 0.5 };
-type Candidate = { id: string; status: string; category: string; creativeRisk: number; trendScore: number; emotion: string[]; designDna?: { colorTension: number; colorRelation: string } };
+type Candidate = { id: string; status: string; category: string; creativeRisk: number; trendScore: number; emotion: string[]; techniques?: string[]; designDna?: { colorTension: number; colorRelation: string } };
+
+// This checks stated techniques, not physical feasibility or the contents of a photo.
+export function productionEligibility(entry: { techniques?: string[] }) {
+  const unsupported = (entry.techniques || []).filter(method => /换材|缝制|拆解|结构重构|刺绣|热转印|丝网印刷|数码印刷|电镀|注塑|贴膜|sewing|embroidery|printing|plating/i.test(method)
+    && !/^(禁止|不使用|无需|避免|不做|no\b|without\b)/i.test(method.trim()));
+  return { eligible: unsupported.length === 0, unsupported, status: unsupported.length ? '不纳入生成：工艺超出当前能力' : '待制作评估 / 试样' };
+}
+
+export type ProductionPlan = { status: '待制作评估 / 试样'; regions: { region: string; method: string; check: string }[]; sequence: string[]; risks: string[]; evidence: string };
+export function makeProductionPlan(input: { expression: string; techniques: string[]; materials: string; sourceProduction?: string; rules: string[] }): ProductionPlan {
+  const soft = /gradient|fade|spray|渐变|柔边|喷/i.test(input.expression);
+  return {
+    status: '待制作评估 / 试样',
+    regions: [
+      { region: '左右外侧现有裁片', method: soft ? '局部喷涂建立柔边过渡，分色区分别遮罩；不靠换材产生效果' : '按现有裁片分色遮罩改色，局部笔绘完成线面；保持原接缝', check: '先确认工具能到达且遮罩能贴合曲面；跨缝颜色分段对位，不填平或覆盖接缝。左右共用镜像定位模板，分别核对原鞋 Logo 方向。' },
+      { region: '图形与 Logo', method: '仅在方案需要时少量笔绘或遮罩改色；Logo 原位保留识别，仅按已有明确规则放大', check: '按实鞋尺寸确认最细线宽、最小留白和重复精度；密集微图形无法稳定复现时重排、放大或删去，不能依赖印刷效果。' },
+      { region: '鞋头与外后跟', method: '仅延续同一主稿的整体改色与小范围呼应', check: '确认曲面、折弯区和遮罩边缘；不扩展新图案，不跨入内侧主体、鞋舌、鞋内或鞋底。' },
+      { region: '内侧主体、鞋舌、鞋内、鞋底及无需改色区域', method: '保留原样并遮护', check: '喷涂前后检查过喷和渗色；保留所有网孔、绒面与纤维，不堵孔、不磨平、不换材。' },
+    ],
+    sequence: ['核对原鞋实物区域、当前用户限制和遮罩可达性；冲突方案先重做', '在同材质试样确认颜料适配、附着、耐折及纹理保留；未确认不得投产', '建立左右定位与分色模板，先做局部试色，确认主辅强调关系', '分区域遮护与改色，再完成必要笔绘和 Logo；按实际材料要求安排工序，不预设涂料或固化参数', '拆罩检查接缝、渗色、左右复现及保护区域，再决定返工或淘汰'],
+    risks: [`本款材料信息：${input.materials || '未明确，必须核对实物'}`, `参考工艺（仅线索）：${input.techniques.join(' / ') || '未注明'}`, `来源制作说明：${input.sourceProduction || '未注明，不视为已验证'}`, ...input.rules.map(rule => `必须遵守：${rule}`), '过喷、遮罩漏色、曲面翘边、接缝积色、多层涂覆与擦除返工可能损伤材料；先试样再决定面积、层次和细节', '撞色和复杂构图可以保留，但必须给出可遮罩、可绘制、可左右复现的路径；所有创造风险等级共用同一门槛'],
+    evidence: '依据文字与所选材料生成的制作预案；尚无实物区域测量、颜料试样、附着或耐折结果，不是 AI 已验证可制作。',
+  };
+}
+export function productionPlanPrompt(plan: ProductionPlan) {
+  return `制作前置门槛：原鞋保护与喷涂/绘画可执行性先于配色和审美；本款状态=${plan.status}。${plan.regions.map(r => `${r.region}：${r.method}；检查：${r.check}`).join('；')}；工序：${plan.sequence.join(' → ')}；风险与限制：${plan.risks.join('；')}；${plan.evidence}`;
+}
 const riskTargets = { Safe: 0.2, Fresh: 0.45, Bold: 0.7, Experimental: 0.9 };
 
 // All levels share the same production rules; this only changes inspiration preference.
 export function directionWeight(entry: Candidate, direction: DesignDirection) {
-  if (entry.status !== 'active' || entry.category === 'rule') return 0;
+  if (entry.status !== 'active' || entry.category === 'rule' || !productionEligibility(entry).eligible) return 0;
   const risk = Number.isFinite(entry.creativeRisk) ? Math.max(0, Math.min(1, entry.creativeRisk)) : 0.5;
   const score = Number.isFinite(entry.trendScore) ? Math.max(0, Math.min(10, entry.trendScore)) / 10 : 0;
   const trend = Math.max(0, Math.min(1, direction.trendWeight));
@@ -61,5 +88,5 @@ export function directionPrompt(direction: DesignDirection) {
   const graphics = { 自动: '图形可选且服务配色', 无图形: '禁止图形、符号、文字、数字和装饰手绘；仅用颜色与构图', 单一原创符号: '最多一个原创符号母题，左右外侧镜像使用；不复制IP', 抽象线面: '仅用原创抽象线面辅助构图，不添加文字数字或具象IP', 少量手绘: '仅少量原创手绘辅助，不能掩盖失败配色' };
   const logos = { 自动: '遵循参考Logo色彩关系及原鞋边界', 保留原色原形: 'Logo保持原颜色、位置、大小与形态', 同色调: 'Logo仅改为同色调，保持位置、大小、形态与识别性', 色彩突出: 'Logo仅通过强调色与背景色差突出，保持位置、大小、形态与识别性' };
   const risk = { Safe: '小幅变异，成熟比例，单一焦点', Fresh: '适度变异强调色位置或构图重心', Bold: '允许更强颜色反差与非惯常比例，但保持整体平衡', Experimental: '探索非惯常颜色关系与表达组合，所有制作及原鞋保护规则仍然有效' };
-  return `本批设计方向（控制抽象参考的转译，非额外装饰）：情绪=${direction.emotion}；颜色语言=${colors[direction.colorLanguage]}；构图=${direction.composition}；图形=${graphics[direction.graphic]}；Logo=${logos[direction.logo]}；创造风险=${direction.risk}：${risk[direction.risk]}。Color第一，Color Composition第二，再看整体平衡与Logo；Color Collision不等于Color Chaos。鞋头配色服务整体。自检尺度：3米看整体颜色，1米看构图，30厘米看细节；这只是生成自检要求，不代表通过独立视觉审稿。`;
+  return `本批设计方向（控制抽象参考的转译，非额外装饰）：情绪=${direction.emotion}；颜色语言=${colors[direction.colorLanguage]}；构图=${direction.composition}；图形=${graphics[direction.graphic]}；Logo=${logos[direction.logo]}；创造风险=${direction.risk}：${risk[direction.risk]}。原鞋保护边界与喷涂/绘画可制作性为前置硬门槛，通过后Color第一，Color Composition第二，再看整体平衡与Logo；Color Collision不等于Color Chaos。鞋头配色服务整体。自检尺度：3米看整体颜色，1米看构图，30厘米看细节；这只是生成自检要求，不代表通过独立视觉审稿。`;
 }

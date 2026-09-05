@@ -21,6 +21,6 @@ export function DesignDirectionControls({ value, onChange, disabled }: { value: 
         </Select>
       </div>
     </div>
-    <p style={{ fontSize: 14, marginTop: 12, marginBottom: 0, color: 'var(--muted-foreground)' }}>自动项采用设计库建议。改变方向只影响新批次；所有风险等级都保留原鞋结构与制作边界。</p>
+    <p style={{ fontSize: 14, marginTop: 12, marginBottom: 0, color: 'var(--muted-foreground)' }}>先满足原鞋保护与喷涂、绘画制作条件，再选配色和构图。所有风险等级共用制作门槛；生成结果均待制作评估及试样。改变方向只影响新批次。</p>
   </section>;
 }

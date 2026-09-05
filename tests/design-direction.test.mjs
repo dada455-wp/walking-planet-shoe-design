@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chooseDirectionReference, directionWeight, directionPrompt, defaultDirection, mutateColorRatios } from '../lib/design-direction.ts';
+import { chooseDirectionReference, directionWeight, directionPrompt, defaultDirection, mutateColorRatios, productionEligibility, makeProductionPlan, productionPlanPrompt } from '../lib/design-direction.ts';
 
 const entry = { id: 'dna', status: 'active', category: 'theme', creativeRisk: 0.45, trendScore: 5, emotion: ['自信'], designDna: { colorTension: 4, colorRelation: '低饱和底色，冷暖对比' } };
 test('draft, archived and rule entries never participate in inspiration selection', () => {
@@ -41,4 +41,23 @@ test('gene mutation changes proportions within risk budget, preserves total and 
   assert.equal(mutated.reduce((sum, color) => sum + color.percent, 0), 100);
   assert.ok(mutated.every((c, i) => c.percent >= 1 && Math.abs(c.percent - colors[i].percent) <= 5));
   assert.deepEqual(colors, [{ percent: 60 }, { percent: 30 }, { percent: 10 }]);
+});
+
+
+test('production exclusion precedes trend and creative risk, without excluding bold paint', () => {
+  for (const risk of ['Safe', 'Fresh', 'Bold', 'Experimental']) {
+    for (const technique of ['刺绣', '热转印', '缝制新裁片', '电镀']) assert.equal(directionWeight({ ...entry, trendScore: 10, techniques: [technique] }, { ...defaultDirection, risk }), 0);
+    assert.ok(directionWeight({ ...entry, techniques: ['遮罩撞色', '笔绘'] }, { ...defaultDirection, risk }) > 0);
+  }
+  assert.equal(productionEligibility({}).status, '待制作评估 / 试样');
+  assert.equal(productionEligibility({techniques: ['禁止换材']}).eligible, true);
+});
+
+test('per-design making plan retains rules and materials, distinguishes spray and mask paths, never certifies samples', () => {
+  const args = { expression: 'Gradient', techniques: ['喷色'], materials: '网布与麂皮', sourceProduction: '局部柔边', rules: ['麂皮不要大范围喷改色'] };
+  const plan = makeProductionPlan(args), text = productionPlanPrompt(plan);
+  assert.equal(plan.status, '待制作评估 / 试样');
+  assert.match(plan.regions[0].method, /局部喷涂/);
+  assert.match(makeProductionPlan({...args, expression: 'Block'}).regions[0].method, /分色遮罩/);
+  for (const word of ['麂皮不要大范围喷改色','网布与麂皮','左右','接缝','最细线宽','附着','耐折','不预设涂料','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
 });
