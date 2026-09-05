@@ -33,6 +33,7 @@ import {
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import type { LibraryEntry } from '@/lib/library-db';
+import { uploadLibraryPhotos, readJsonResponse } from '@/lib/library-client';
 
 type FormState = {
   id?: string;
@@ -117,12 +118,16 @@ export function DesignLibrary({
   entries,
   onReload,
   onNotice,
+  onAnalyze,
+  analyzingIds,
 }: {
   open: boolean;
   onOpenChange: (value: boolean) => void;
   entries: LibraryEntry[];
   onReload: () => Promise<void>;
   onNotice: (value: string) => void;
+  onAnalyze: (entryId: string) => Promise<void>;
+  analyzingIds: string[];
 }) {
   const [tab, setTab] = useState('all'),
     [editor, setEditor] = useState(false),
@@ -217,29 +222,15 @@ export function DesignLibrary({
     }
     setBusy(true);
     try {
-      const data = new FormData();
-      data.append('mode', intakeMode);
-      data.append('name', intakeName.trim());
-      data.append('note', intakeNote.trim());
-      originalFiles.slice(0, 5).forEach((item) => data.append('originals', item));
-      designFiles.slice(0, 5).forEach((item) => data.append('designs', item));
-      const response = await fetch('/api/library/intakes', {
-        method: 'POST',
-        body: data,
-      });
-      const result = (await response.json()) as { error?: string };
-      if (!response.ok) throw new Error(result.error || '照片入库失败');
+      const result = await uploadLibraryPhotos(intakeMode, intakeName.trim(), intakeNote.trim(), originalFiles, designFiles);
       await onReload();
       setIntakeOpen(false);
       setIntakeName('');
       setIntakeNote('');
       setOriginalFiles([]);
       setDesignFiles([]);
-      onNotice(
-        intakeMode === 'paired'
-          ? '原鞋与设计成品已保存为待解构记录。'
-          : '设计成品已保存为视觉参考待解构记录。',
-      );
+      onNotice('照片已保存，正在自动解构，可继续上传下一组。');
+      void onAnalyze(result.entryId);
     } catch (error) {
       onNotice(error instanceof Error ? error.message : '照片入库失败');
     } finally {
@@ -249,17 +240,19 @@ export function DesignLibrary({
 
   async function changeStatus(entry: LibraryEntry) {
     const status = entry.status === 'active' ? 'archived' : 'active';
-    await fetch('/api/library', {
+    try {
+    await readJsonResponse(await fetch('/api/library', {
       method: 'PATCH',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ id: entry.id, status }),
-    });
+    }));
     await onReload();
     onNotice(
       status === 'active'
         ? '条目已启用，将参与后续随机设计。'
         : '条目已停用，历史数据仍然保留。',
     );
+    } catch (error) { onNotice(error instanceof Error ? error.message : '状态更新失败'); }
   }
   async function remove() {
     if (!deleting) return;
@@ -282,7 +275,7 @@ export function DesignLibrary({
           <SheetHeader>
             <SheetTitle>鞋类设计趋势参考库</SheetTitle>
             <SheetDescription>
-              可直接上传“原鞋＋设计成品”或仅上传设计成品。照片先保存为待解构记录，完成抽象分析并确认后才参与生成。
+              上传“原鞋＋成品”或仅成品，自动分析设计边界和模式，成功后直接启用 DNA。可随时查看结果并调整。
             </SheetDescription>
           </SheetHeader>
           <div className="sf-library-toolbar">
@@ -303,7 +296,7 @@ export function DesignLibrary({
             <div>
               <span className="sf-library-daily">
                 <TrendingUp />
-                对话照片与每日趋势自动同步
+                照片解构成功即启用
               </span>
               <Button
                 variant="outline"
@@ -378,22 +371,42 @@ export function DesignLibrary({
                       {entry.composition || '未设置构图'} ·{' '}
                       {entry.techniques.join(' / ') || '未设置工艺'}
                     </small>
-                    {entry.sourceType === 'photo_intake' && entry.status === 'draft' && (
+                    {entry.sourceType === 'photo_intake' && entry.analysis?.status !== 'completed' && (
                       <button
                         className="sf-library-analysis-button"
-                        onClick={() => {
-                          setForm({ ...editState(entry), status: 'active' });
-                          setFile(null);
-                          setEditor(true);
-                        }}
+                        disabled={analyzingIds.includes(entry.id) || entry.analysis?.status === 'analyzing'}
+                        onClick={() => void onAnalyze(entry.id)}
                       >
-                        <Pencil /> 填写解构结果并更新
+                        <Sparkles /> {analyzingIds.includes(entry.id) || entry.analysis?.status === 'analyzing' ? '正在自动解构…' : entry.analysis?.status === 'failed' || entry.analysis?.status === 'interrupted' ? '重试解构' : '自动解构并启用'}
                       </button>
                     )}
+                    {entry.analysis?.error && <p className="sf-dna-error" role="status">{entry.analysis.error}</p>}
+                    {entry.analysis && <details className="sf-dna-details">
+                      <summary>{entry.analysis.dna ? '查看解构结果与参考照片' : '查看已保存的参考照片'}</summary>
+                      <div className="sf-dna-photos">
+                        {([['原鞋', entry.analysis.originalKeys], ['成品', entry.analysis.designKeys]] as const).map(([label, keys]) => <section key={label}><b>{label} · {keys.length} 张</b><div>{keys.map((key, i) => <a key={key} href={`/api/library/assets?key=${encodeURIComponent(key)}`} target="_blank" rel="noreferrer"><img src={`/api/library/assets?key=${encodeURIComponent(key)}`} alt={`${label} ${i + 1}`} loading="lazy" /></a>)}</div></section>)}
+                      </div>
+                      {entry.analysis.dna && <div className="sf-dna-report">
+                        <p>{entry.analysis.dna.mode === 'paired' ? '原鞋与成品对比' : '仅成品视觉参考'} · 分析把握：{({ high: '较高', medium: '中等', low: '有限' })[entry.analysis.dna.confidence]}</p>
+                        {[
+                          ['观察到的设计变化', entry.analysis.dna.observedChanges],
+                          ['设计边界', entry.analysis.dna.boundaries],
+                          ['配色与比例', entry.palette],
+                          ['构图', [entry.composition]],
+                          ['工艺与材质', [...entry.techniques, ...entry.materialFit]],
+                          ['情绪与文化', [...entry.emotion, ...entry.cultureElements]],
+                          ['意义价值', [entry.analysis.dna.meaning]],
+                          ['可复用设计模式', entry.analysis.dna.reusablePatterns],
+                          ['不可直接搬用', entry.analysis.dna.avoidCopying],
+                          ['不确定的部分', entry.analysis.dna.uncertainties],
+                        ].map(([title, values]) => <section key={title as string}><b>{title}</b><ul>{(values as string[]).filter(Boolean).map((value, i) => <li key={i}>{value}</li>)}</ul></section>)}
+                      </div>}
+                    </details>}
                   </div>
                   <div className="sf-library-actions">
                     <button
                       title="编辑"
+                      disabled={entry.sourceType === 'photo_intake' && entry.analysis?.status !== 'completed'}
                       onClick={() => {
                         setForm(editState(entry));
                         setFile(null);
@@ -404,6 +417,7 @@ export function DesignLibrary({
                     </button>
                     <button
                       title={entry.status === 'active' ? '停用' : '启用'}
+                      disabled={analyzingIds.includes(entry.id) || entry.analysis?.status === 'analyzing' || (entry.sourceType === 'photo_intake' && !entry.analysis?.dna)}
                       onClick={() => void changeStatus(entry)}
                     >
                       {entry.status === 'active' ? <Archive /> : <Check />}
@@ -501,11 +515,11 @@ export function DesignLibrary({
           </div>
           <div className="sf-intake-boundary">
             <Check />
-            <p><b>保存后状态：待解构 / 待采用</b><span>不会立即参与生图；品牌图案、角色、商标和具体艺术作品会从可复用 DNA 中排除。</span></p>
+            <p><b>提交后自动解构，成功即启用 DNA</b><span>请保持页面打开直到显示成功。无需手工填写；失败可重试，已上传照片保留。分析专用副本会自动压缩。</span></p>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setIntakeOpen(false)}>取消</Button>
-            <Button disabled={busy} onClick={() => void submitIntake()}>{busy ? <RefreshCw /> : <ImagePlus />}保存为待解构</Button>
+            <Button disabled={busy} onClick={() => void submitIntake()}>{busy ? <RefreshCw /> : <ImagePlus />}{busy ? '正在上传…' : '上传并自动解构'}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

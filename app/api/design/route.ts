@@ -160,7 +160,8 @@ export async function POST(request: Request) {
       .replace(/[^a-zA-Z0-9_-]/g, '')
       .slice(0, 80);
     const theme = String(incoming.get('theme') || '未命名主题').slice(0, 80);
-    const dna = String(incoming.get('dna') || '').slice(0, 1800);
+    const dna = String(incoming.get('dna') || '');
+    if (dna.length > 48000) return Response.json({ error: '当前启用的设计规则过多，请合并重复规则后重新设计。' }, { status: 400 });
     const angle = String(incoming.get('angle') || '右外侧').slice(0, 40);
     const instruction = String(incoming.get('instruction') || '').slice(
       0,

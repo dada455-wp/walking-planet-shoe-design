@@ -1,4 +1,5 @@
 import { env } from 'cloudflare:workers';
+import type { DesignDNA } from './design-dna';
 
 export type LibraryEntry = {
   id: string;
@@ -20,6 +21,7 @@ export type LibraryEntry = {
   observedAt?: string;
   createdAt: string;
   updatedAt: string;
+  analysis?: { status: string; error: string; updatedAt: string; originalKeys: string[]; designKeys: string[]; dna?: DesignDNA };
 };
 
 type RuntimeEnv = { DB: D1Database; LIBRARY_ASSETS: R2Bucket };

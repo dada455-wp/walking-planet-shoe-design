@@ -1,0 +1,170 @@
+import { test, beforeEach, afterEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import ts from 'typescript';
+
+async function load(path, replacements = {}) {
+  let source = readFileSync(new URL('../' + path, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+  for (const [from, to] of Object.entries(replacements)) source = source.replace(from, to);
+  const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
+  return import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
+}
+const core = await load('lib/design-dna.ts');
+const client = await load('lib/library-client.ts');
+globalThis.__dnaCore = core;
+let fixture;
+const dbModule = await load('lib/library-db.ts', { "import { env } from 'cloudflare:workers';": 'const env = new Proxy({}, { get: (_, key) => globalThis.__dnaFixture[key] });' });
+globalThis.__dnaDb = dbModule;
+const fakeImports = {
+  "import { libraryDb, libraryAssets, parseList } from '@/lib/library-db';": 'const {libraryDb,libraryAssets,parseList}=globalThis.__dnaDb;',
+  "import { requireInternalAdmin } from '@/lib/internal-auth';": 'const requireInternalAdmin = async () => globalThis.__dnaFixture.denied ? {response: Response.json({error:"denied"},{status:403})} : {};',
+  "import { analysisConfig, analysisPrompt, requestDesignDNA } from '@/lib/design-dna';": 'const {analysisConfig,analysisPrompt,requestDesignDNA}=globalThis.__dnaCore;',
+  'const TIMEOUT_MS = 150_000;': 'const TIMEOUT_MS = 80;',
+};
+const analyze = await load('app/api/library/analyze/route.ts', fakeImports);
+const intake = await load('app/api/library/intakes/route.ts', { ...fakeImports, "import { libraryAssets, libraryDb } from '@/lib/library-db';": 'const {libraryDb,libraryAssets}=globalThis.__dnaDb;' });
+const library = await load('app/api/library/route.ts', {
+  "import {\n  libraryAssets,\n  libraryDb,\n  parseList,\n  rowToEntry,\n  type LibraryEntry,\n} from '@/lib/library-db';": 'const {libraryAssets,libraryDb,parseList,rowToEntry}=globalThis.__dnaDb;',
+  "import { requireInternalAdmin, requireInternalUser } from '@/lib/internal-auth';": 'const requireInternalAdmin = async () => ({}); const requireInternalUser = requireInternalAdmin;',
+});
+const upstreamDNA = { isShoe: true, summary: '冷暖分区与后跟焦点', confidence: 'high', observedChanges: ['外侧后跟增加橙色'], boundaries: ['原图观察：外侧皮面分色', '网站可用范围：仅外侧，保留鞋舌内里网面'], palette: ['灰蓝主色约70%', '橙色强调约10%'], composition: '后重前轻，原鞋留白', techniques: ['推断：皮面遮罩喷色'], materialFit: ['皮革'], emotion: ['推断：活力'], cultureElements: [], meaning: '未发现明确文化意义', reusablePatterns: ['暖色焦点与冷色基底形成比例关系'], avoidCopying: ['不复制品牌标识', '不改变鞋头正面'], uncertainties: ['光照可能影响色相判断'] };
+const request = (entryId, extra = {}) => new Request('https://site.test/api/library/analyze', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ entryId, relayBaseUrl: 'https://relay.example/v1/images/edits', relayApiKey: 'fixture-key', analysisModel: 'fixture-vision', ...extra }) });
+const events = async (response) => (await response.text()).trim().split('\n').map(JSON.parse);
+const savedFetch = globalThis.fetch;
+
+beforeEach(() => {
+  const sqlite = new DatabaseSync(':memory:');
+  for (const name of readdirSync(new URL('../drizzle/', import.meta.url)).filter((x) => x.endsWith('.sql')).sort()) sqlite.exec(readFileSync(new URL('../drizzle/' + name, import.meta.url), 'utf8').replaceAll('--> statement-breakpoint', ''));
+  const db = { prepare(sql) {
+    const operation = (params = []) => ({
+      bind(...args) { return operation(args); },
+      async first() { return sqlite.prepare(sql).get(...params) || null; },
+      async all() { return { results: sqlite.prepare(sql).all(...params) }; },
+      async run() { const result = sqlite.prepare(sql).run(...params); return { meta: { changes: Number(result.changes) } }; },
+    }); return operation();
+  }, async batch(ops) { sqlite.exec('BEGIN'); try { const results = []; for (const op of ops) results.push(await op.run()); sqlite.exec('COMMIT'); return results; } catch (e) { sqlite.exec('ROLLBACK'); throw e; } } };
+  const assets = new Map();
+  const bucket = { async put(key, body, options) { const bytes = await new Response(body).arrayBuffer(); assets.set(key, { size: bytes.byteLength, httpMetadata: options.httpMetadata, arrayBuffer: async () => bytes }); }, async get(key) { return assets.get(key); }, async delete(key) { assets.delete(key); } };
+  fixture = { DB: db, LIBRARY_ASSETS: bucket, sqlite, assets, denied: false, calls: [] };
+  globalThis.__dnaFixture = fixture;
+  globalThis.fetch = async (url, init) => { fixture.calls.push({ url, init, body: JSON.parse(init.body) }); return Response.json({ choices: [{ message: { content: JSON.stringify(upstreamDNA) } }] }); };
+});
+afterEach(() => { globalThis.fetch = savedFetch; fixture.sqlite.close(); });
+
+async function upload(mode = 'paired') {
+  const form = new FormData(); form.set('mode', mode); form.set('name', '测试参考'); form.set('note', '分析重点：保留网面');
+  const photo = () => new File([Uint8Array.from([137,80,78,71])], 'test.png', { type: 'image/png' });
+  if (mode === 'paired') form.append('originals', photo()); form.append('designs', photo());
+  const response = await intake.POST(new Request('https://site.test/api/library/intakes', { method: 'POST', body: form }));
+  assert.equal(response.status, 200); return (await response.json()).entryId;
+}
+test('paired upload → real route sends labeled images → atomically activates structured DNA → fresh library reads it', async () => {
+  const id = await upload();
+  fixture.sqlite.prepare("INSERT INTO design_library_entries (id,name,category,status,summary,created_at,updated_at) VALUES ('test-rule','规则','rule','active','网面不改色','now','now')").run();
+  const stream = await events(await analyze.POST(request(id)));
+  assert.equal(stream.at(-1).ok, true);
+  const call = fixture.calls[0]; assert.equal(call.url, 'https://relay.example/v1/chat/completions');
+  const content = call.body.messages[0].content;
+  assert.equal(content.filter((x) => x.type === 'image_url').length, 2);
+  assert.ok(content.some((x) => x.text?.includes('原鞋照片 1')));
+  assert.ok(content.some((x) => x.text?.includes('设计成品照片 1')));
+  assert.match(content[0].text, /网面不改色/);
+  const result = await (await library.GET(new Request('https://site.test/api/library'))).json();
+  const entry = result.entries.find((x) => x.id === id);
+  assert.equal(entry.status, 'active'); assert.deepEqual(entry.analysis.dna.reusablePatterns, upstreamDNA.reusablePatterns);
+  assert.deepEqual(entry.analysis.dna.cultureElements, []); assert.equal(entry.analysis.status, 'completed');
+  assert.equal(JSON.stringify(result).includes('fixture-key'), false);
+});
+test('design-only does not invent before/after certainty', async () => {
+  const id = await upload('design_only'); await events(await analyze.POST(request(id)));
+  const row = fixture.sqlite.prepare('SELECT analysis_json FROM design_reference_intakes WHERE entry_id=?').get(id);
+  const dna = JSON.parse(row.analysis_json); assert.equal(dna.mode, 'design_only'); assert.equal(dna.confidence, 'medium');
+  assert.match(dna.uncertainties[0], /无法确认/); assert.equal(fixture.calls[0].body.messages[0].content.filter((x) => x.type === 'image_url').length, 1);
+});
+test('missing vision model retains uploaded assets, marks failure and makes zero upstream calls', async () => {
+  const id = await upload(); const response = await analyze.POST(request(id, { analysisModel: '' }));
+  assert.equal(response.status, 400); assert.equal(fixture.calls.length, 0); assert.equal(fixture.assets.size, 2);
+  const row = fixture.sqlite.prepare('SELECT status FROM design_reference_intakes WHERE entry_id=?').get(id); assert.equal(row.status, 'failed');
+  assert.equal(fixture.sqlite.prepare('SELECT status FROM design_library_entries WHERE id=?').get(id).status, 'draft');
+});
+test('empty response does not activate DNA; retry uses saved photos and succeeds', async () => {
+  const id = await upload(); globalThis.fetch = async () => new Response('');
+  assert.match((await events(await analyze.POST(request(id)))).at(-1).error, /空内容|非标准/);
+  assert.equal(fixture.sqlite.prepare('SELECT status FROM design_library_entries WHERE id=?').get(id).status, 'draft');
+  globalThis.fetch = async () => Response.json({ choices: [{ message: { content: JSON.stringify(upstreamDNA) } }] });
+  assert.equal((await events(await analyze.POST(request(id)))).at(-1).ok, true);
+  assert.equal(fixture.assets.size, 2);
+});
+test('concurrent clicks for same record issue one request; completed record never incurs a duplicate analysis', async () => {
+  const id = await upload(); let resolve;
+  globalThis.fetch = () => new Promise((r) => { resolve = r; });
+  const first = await analyze.POST(request(id));
+  const second = await analyze.POST(request(id)); assert.equal(second.status, 409);
+  resolve(Response.json({ choices: [{ message: { content: JSON.stringify(upstreamDNA) } }] }));
+  await events(first); const third = await analyze.POST(request(id)); assert.equal((await third.json()).alreadyCompleted, true);
+});
+test('unsupported model HTTP errors are actionable and do not expose relay response secrets', async () => {
+  const id = await upload(); globalThis.fetch = async () => new Response('secret diagnostic fixture-key', { status: 404 });
+  const result = (await events(await analyze.POST(request(id)))).at(-1);
+  assert.match(result.error, /HTTP 404/); assert.equal(result.error.includes('fixture-key'), false);
+});
+test('bounded timeout returns failure and leaves original images available for retry', async () => {
+  const id = await upload(); globalThis.fetch = async (_, init) => new Promise((_, reject) => init.signal.addEventListener('abort', () => reject(new Error('aborted'))));
+  const result = (await events(await analyze.POST(request(id)))).at(-1);
+  assert.match(result.error, /超|中断/); assert.equal(fixture.assets.size, 2);
+  assert.equal(fixture.sqlite.prepare('SELECT status FROM design_reference_intakes WHERE entry_id=?').get(id).status, 'failed');
+});
+test('non-admin cannot submit analysis', async () => { fixture.denied = true; assert.equal((await analyze.POST(request('any'))).status, 403); });
+test('malformed body and missing reference fail without calls', async () => {
+  assert.equal((await analyze.POST(new Request('https://site.test', { method: 'POST', body: 'null' }))).status, 400);
+  assert.equal((await analyze.POST(request('missing'))).status, 404); assert.equal(fixture.calls.length, 0);
+});
+test('incomplete JSON/non-shoe result is rejected; no placeholder is labeled analyzed', () => {
+  assert.throws(() => core.parseDesignDNA('{}', 'paired'));
+  assert.throws(() => core.parseDesignDNA(JSON.stringify({ ...upstreamDNA, boundaries: [] }), 'paired'));
+  assert.throws(() => core.parseDesignDNA('not-json', 'paired'));
+});
+test('endpoint resolution supports existing image URLs, host roots, and full chat URLs', () => {
+  for (const baseUrl of ['https://relay.example', 'https://relay.example/v1', 'https://relay.example/v1/images/edits', 'https://relay.example/v1/chat/completions'])
+    assert.equal(core.analysisConfig({ baseUrl, apiKey: 'key', model: 'vision' }).endpoint, 'https://relay.example/v1/chat/completions');
+  for (const baseUrl of ['http://relay.example', 'https://localhost', 'https://127.0.0.1', 'https://user:pass@relay.example'])
+    assert.throws(() => core.analysisConfig({ baseUrl, apiKey: 'key', model: 'vision' }));
+});
+test('separate uploads of the same photos are independent, including the next upload while one is being analyzed', async () => {
+  const one = await upload(), two = await upload(); assert.notEqual(one, two); assert.equal(fixture.assets.size, 4);
+  await events(await analyze.POST(request(one))); await events(await analyze.POST(request(two)));
+  assert.equal(fixture.sqlite.prepare("SELECT count(*) as n FROM design_reference_intakes WHERE status='completed'").get().n, 2);
+});
+test('interrupted lease can be retried; deleted entries are never recreated by late results', async () => {
+  const id = await upload();
+  fixture.sqlite.prepare("UPDATE design_reference_intakes SET status='analyzing', updated_at='2000-01-01T00:00:00.000Z' WHERE entry_id=?").run(id);
+  assert.equal((await events(await analyze.POST(request(id)))).at(-1).ok, true);
+  const deleted = await upload();
+  globalThis.fetch = async () => { fixture.sqlite.prepare('DELETE FROM design_library_entries WHERE id=?').run(deleted); fixture.sqlite.prepare('DELETE FROM design_reference_intakes WHERE entry_id=?').run(deleted); return Response.json({ choices: [{ message: { content: JSON.stringify(upstreamDNA) } }] }); };
+  assert.match((await events(await analyze.POST(request(deleted)))).at(-1).error, /删除|接管/);
+  assert.equal(fixture.sqlite.prepare('SELECT id FROM design_library_entries WHERE id=?').get(deleted), undefined);
+});
+test('unanalysed uploads cannot be enabled through status or editor endpoints', async () => {
+  const id = await upload();
+  const patch = await library.PATCH(new Request('https://site.test', { method: 'PATCH', body: JSON.stringify({ id, status: 'active' }) }));
+  assert.equal(patch.status, 409);
+  const edit = await library.POST(new Request('https://site.test', { method: 'POST', body: JSON.stringify({ id, name: '草稿', status: 'active' }) }));
+  assert.equal(edit.status, 409);
+});
+test('client handles split stream messages and only reports completed on explicit success', async () => {
+  globalThis.localStorage = { getItem: () => '{}' };
+  const chunks = ['{"stage":"ana', 'lyzing","message":"分析中"}\n{"ok":true,', '"message":"已启用"}\n'];
+  globalThis.fetch = async () => new Response(new ReadableStream({ start(c) { for (const chunk of chunks) c.enqueue(new TextEncoder().encode(chunk)); c.close(); } }), { headers: { 'content-type': 'application/x-ndjson' } });
+  const progress = []; await client.analyzeLibraryPhotos('id', (message) => progress.push(message));
+  assert.deepEqual(progress, ['分析中', '已启用']);
+  delete globalThis.localStorage;
+});
+test('client rejects truncated stream and empty success JSON instead of claiming DNA was activated', async () => {
+  globalThis.localStorage = { getItem: () => '{}' };
+  globalThis.fetch = async () => new Response('{"message":"处理中"}\n', { headers: { 'content-type': 'application/x-ndjson' } });
+  await assert.rejects(client.analyzeLibraryPhotos('id', () => {}), /中断/);
+  globalThis.fetch = async () => Response.json({});
+  await assert.rejects(client.analyzeLibraryPhotos('id', () => {}), /未收到/);
+  delete globalThis.localStorage;
+});

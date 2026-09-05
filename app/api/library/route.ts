@@ -397,7 +397,19 @@ export async function GET(request: Request) {
           "SELECT * FROM design_library_entries ORDER BY CASE status WHEN 'active' THEN 0 WHEN 'draft' THEN 1 ELSE 2 END, trend_score DESC, updated_at DESC",
         );
   const result = await query.all<Record<string, unknown>>();
-  return Response.json({ entries: result.results.map(rowToEntry) });
+  const intakes = await libraryDb().prepare('SELECT entry_id, status, analysis_json, analysis_error, original_keys, design_keys, updated_at FROM design_reference_intakes').all<Record<string, unknown>>();
+  const intakeById = new Map(intakes.results.map((row) => [String(row.entry_id), row]));
+  const entries = result.results.map((row) => {
+    const entry = rowToEntry(row), intake = intakeById.get(entry.id);
+    if (intake) {
+      let dna;
+      try { const parsed = JSON.parse(String(intake.analysis_json || '{}')); if (parsed.version === 1) dna = parsed; } catch { /* old entry without analysis */ }
+      const stale = intake.status === 'analyzing' && Date.now() - Date.parse(String(intake.updated_at)) > 180_000;
+      entry.analysis = { status: stale ? 'interrupted' : String(intake.status), error: stale ? '上次解构连接已中断，可点击重试解构。' : String(intake.analysis_error || ''), updatedAt: String(intake.updated_at), originalKeys: parseList(intake.original_keys), designKeys: parseList(intake.design_keys), dna };
+    }
+    return entry;
+  });
+  return Response.json({ entries }, { headers: { 'cache-control': 'no-store' } });
 }
 
 export async function POST(request: Request) {
@@ -407,6 +419,10 @@ export async function POST(request: Request) {
   const name = String(body.name || '').trim();
   if (!name)
     return Response.json({ error: '请填写设计库名称。' }, { status: 400 });
+  if (body.id) {
+    const intake = await libraryDb().prepare('SELECT status FROM design_reference_intakes WHERE entry_id=?').bind(body.id).first<{ status: string }>();
+    if (intake && intake.status !== 'completed') return Response.json({ error: '请先完成照片自动解构，再编辑或启用这条 DNA。' }, { status: 409 });
+  }
   const now = new Date().toISOString(),
     id = String(body.id || crypto.randomUUID());
   await boundInsert({ ...body, id, name }, now).run();
@@ -423,6 +439,8 @@ export async function PATCH(request: Request) {
   const body = (await request.json()) as { id?: string; status?: string };
   if (!body.id || !body.status || !statuses.has(body.status))
     return Response.json({ error: '状态更新参数不完整。' }, { status: 400 });
+  const intake = await libraryDb().prepare('SELECT status FROM design_reference_intakes WHERE entry_id=?').bind(body.id).first<{ status: string }>();
+  if (intake && intake.status !== 'completed') return Response.json({ error: '照片尚未完成解构，暂不能启用。请先自动解构或重试。' }, { status: 409 });
   await libraryDb()
     .prepare(
       'UPDATE design_library_entries SET status = ?, updated_at = ? WHERE id = ?',

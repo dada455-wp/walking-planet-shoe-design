@@ -40,6 +40,9 @@ export const designReferenceIntakes = sqliteTable('design_reference_intakes', {
   originalKeys: text('original_keys').notNull().default('[]'),
   designKeys: text('design_keys').notNull().default('[]'),
   sourceNote: text('source_note').notNull().default(''),
+  analysisJson: text('analysis_json').notNull().default('{}'),
+  analysisError: text('analysis_error').notNull().default(''),
+  analysisToken: text('analysis_token').notNull().default(''),
   createdAt: text('created_at').notNull(),
   updatedAt: text('updated_at').notNull(),
 }, (table) => [

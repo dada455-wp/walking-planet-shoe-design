@@ -56,6 +56,7 @@ import {
   type AccountInfo,
 } from '@/components/internal-access';
 import type { LibraryEntry } from '@/lib/library-db';
+import { uploadLibraryPhotos, analyzeLibraryPhotos, readJsonResponse } from '@/lib/library-client';
 
 type Upload = { file: File; url: string; name: string };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
@@ -319,6 +320,19 @@ const toeTreatments = [
   '鞋头正面保持原色，仅外侧小脚趾侧使用少量强调色，不得包裹到正面',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.17',
+    date: '2026-09-05',
+    title: '照片自动解构与实时 DNA 入库',
+    items: [
+      '上传原鞋＋成品或仅成品后自动调用中转站看图模型，分析成功即保存并启用设计 DNA',
+      '新增解构报告和参考照片查看，包含设计边界、配色比例、构图、工艺、可复用模式与不确定项',
+      '失败保留照片并提供重试；历史待解构记录无需重传，可直接自动解构',
+      '每个新设计批次先读取最新库，解构边界和模式进入设计指令；其他页面定时同步库状态',
+      '中转站设置增加照片解构模型，沿用已有地址和 Key；需中转站开通图片输入与文字分析能力',
+      '已通过上传、启用、重试、超时、重复请求及权限的模拟联调；真实模型开通后需验证其照片识别效果',
+    ],
+  },
   {
     version: 'V2.16',
     date: '2026-09-04',
@@ -669,7 +683,7 @@ function draftSeed(
       .map((item) => `${item.name}：${item.designLogic}`)
       .join('；');
     const libraryIdea = reference
-      ? `；设计库灵感：${reference.name}（${reference.summary}）；参考情绪：${reference.emotion.join('、')}；参考文化元素：${reference.cultureElements.join('、')}；参考构图：${reference.composition}；只提取视觉关系，不复制来源作品`
+      ? `；设计库灵感：${reference.name}（${reference.summary}）；参考情绪：${reference.emotion.join('、')}；参考配色关系：${reference.palette.join('、')}；参考文化元素：${reference.cultureElements.join('、')}；参考构图：${reference.composition}；参考工艺：${reference.techniques.join('、')}；材质适配：${reference.materialFit.join('、')}；只提取视觉关系，不复制来源作品，不得推翻本款无符号策略或原鞋保护规则${reference.analysis?.dna ? `；照片解构的可复用模式：${reference.analysis.dna.reusablePatterns.join('；')}；设计边界：${reference.analysis.dna.boundaries.join('；')}；禁止搬用：${reference.analysis.dna.avoidCopying.join('；')}；不确定项（不可当事实）：${reference.analysis.dna.uncertainties.join('；')}` : ''}`
       : '';
     fingerprint = [
       styleSystem,
@@ -692,7 +706,6 @@ function draftSeed(
     name = `${randomPick(nameStarts)}${randomPick(nameEnds)} · ${String(randomIndex(900) + 100)}`;
     const liveRuleText = liveRules.length
       ? `；实时规则（每款必须遵守）：${liveRules
-          .slice(0, 20)
           .map((item) => `${item.name}：${item.summary}`)
           .join('；')}`
       : '';
@@ -936,7 +949,10 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     [pausedDraftIds, setPausedDraftIds] = useState<string[]>([]);
   const [relayBaseUrl, setRelayBaseUrl] = useState(''),
     [relayApiKey, setRelayApiKey] = useState(''),
-    [relayModel, setRelayModel] = useState('gpt-image-2');
+    [relayModel, setRelayModel] = useState('gpt-image-2'),
+    [analysisModel, setAnalysisModel] = useState('');
+  const analyzingRef = useRef(new Set<string>());
+  const [analyzingIds, setAnalyzingIds] = useState<string[]>([]);
   const [libraryEntries, setLibraryEntries] = useState<LibraryEntry[]>([]),
     [librarySaving, setLibrarySaving] = useState(false);
   const [userDialog, setUserDialog] = useState(false);
@@ -968,11 +984,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           baseUrl?: string;
           apiKey?: string;
           model?: string;
+          analysisModel?: string;
         };
         if (relay.baseUrl && relay.apiKey) {
           setRelayBaseUrl(relay.baseUrl);
           setRelayApiKey(relay.apiKey);
           setRelayModel(relay.model || 'gpt-image-2');
+          setAnalysisModel(relay.analysisModel || '');
           setServiceReady(true);
           return;
         }
@@ -1004,6 +1022,11 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   }, []);
   useEffect(() => {
     void loadLibrary();
+    const timer = setInterval(() => { if (!document.hidden) void loadLibrary(); }, 15_000);
+    const refresh = () => { if (!document.hidden) void loadLibrary(); };
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => { clearInterval(timer); window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); };
   }, []);
   useEffect(() => {
     const complete = uploads.every(Boolean);
@@ -1117,13 +1140,31 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       current.map((item) => (item.id === id ? updater(item) : item)),
     );
   }
-  async function loadLibrary() {
+  async function loadLibrary(strict = false): Promise<LibraryEntry[]> {
     try {
-      const response = await fetch('/api/library');
-      const result = (await response.json()) as { entries?: LibraryEntry[] };
-      if (response.ok) setLibraryEntries(result.entries || []);
-    } catch {
-      setMessage('设计库暂时无法读取，基础随机设计仍可继续使用。');
+      const result = await readJsonResponse<{ entries: LibraryEntry[] }>(await fetch('/api/library', { cache: 'no-store' }));
+      if (!Array.isArray(result.entries)) throw new Error('设计库内容不完整');
+      setLibraryEntries(result.entries);
+      return result.entries;
+    } catch (error) {
+      if (strict) throw new Error('最新设计库暂时无法读取，请稍后重新开始设计。');
+      return [];
+    }
+  }
+
+  async function runLibraryAnalysis(entryId: string) {
+    if (analyzingRef.current.has(entryId)) return;
+    analyzingRef.current.add(entryId); setAnalyzingIds([...analyzingRef.current]);
+    setLiveUpdateStatus('照片已保存，正在自动解构；可继续上传下一组。');
+    try {
+      await analyzeLibraryPhotos(entryId, setLiveUpdateStatus);
+      setMessage('照片解构成功，设计 DNA 已入库并启用，下一次设计会读取最新库。');
+    } catch (error) {
+      const text = error instanceof Error ? error.message : '解构失败，请在设计库重试。';
+      setLiveUpdateStatus(text); setMessage(text);
+    } finally {
+      analyzingRef.current.delete(entryId); setAnalyzingIds([...analyzingRef.current]);
+      await loadLibrary();
     }
   }
 
@@ -1149,9 +1190,14 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     setLiveUpdating(true);
     setLiveUpdateStatus('正在写入线上设计库…');
     try {
-      let response: Response;
-      if (liveUpdateMode === 'rule') {
-        response = await fetch('/api/library', {
+      if (liveUpdateMode !== 'rule') {
+        const result = await uploadLibraryPhotos(liveUpdateMode, name, text, liveOriginalFiles, liveDesignFiles);
+        setLiveUpdateName(''); setLiveUpdateText(''); setLiveOriginalFiles([]); setLiveDesignFiles([]);
+        await loadLibrary();
+        void runLibraryAnalysis(result.entryId);
+        return;
+      }
+      const response = await fetch('/api/library', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
@@ -1170,34 +1216,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             trendScore: 0,
           }),
         });
-      } else {
-        const data = new FormData();
-        data.append('mode', liveUpdateMode);
-        data.append('name', name);
-        data.append('note', text);
-        liveOriginalFiles
-          .slice(0, 5)
-          .forEach((file) => data.append('originals', file, file.name));
-        liveDesignFiles
-          .slice(0, 5)
-          .forEach((file) => data.append('designs', file, file.name));
-        response = await fetch('/api/library/intakes', {
-          method: 'POST',
-          body: data,
-        });
-      }
-      const result = (await response.json()) as { error?: string };
-      if (!response.ok) throw new Error(result.error || '更新设计库失败');
+      await readJsonResponse(response);
       await loadLibrary();
       setLiveUpdateName('');
       setLiveUpdateText('');
       setLiveOriginalFiles([]);
       setLiveDesignFiles([]);
-      setLiveUpdateStatus(
-        liveUpdateMode === 'rule'
-          ? '规则已实时启用，将应用于下一次发布的每款设计。'
-          : '照片已进入设计库“待解构／待采用”；现在可立即继续上传下一组。',
-      );
+      setLiveUpdateStatus('规则已实时启用，将应用于下一次发布的每款设计。');
     } catch (error) {
       setLiveUpdateStatus(
         error instanceof Error ? error.message : '更新设计库失败，请重试。',
@@ -1367,7 +1392,11 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     const nextBatch = batch + 1;
     setBatch(nextBatch);
     const used = new Set(drafts.map((item) => item.fingerprint));
-    const activeLibrary = libraryEntries.filter(
+    let freshLibrary: LibraryEntry[];
+    try { freshLibrary = await loadLibrary(true); } catch (error) {
+      setMessage(error instanceof Error ? error.message : '设计库读取失败'); setWorkflowState('idle'); return;
+    }
+    const activeLibrary = freshLibrary.filter(
       (item) => item.status === 'active',
     );
     const liveRules = activeLibrary.filter((item) => item.category === 'rule');
@@ -1907,7 +1936,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     }
     localStorage.setItem(
       'soleform-relay',
-      JSON.stringify({ baseUrl, apiKey, model }),
+      JSON.stringify({ baseUrl, apiKey, model, analysisModel: analysisModel.trim() }),
     );
     setRelayBaseUrl(baseUrl);
     setRelayModel(model);
@@ -1969,7 +1998,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.16</span>
+            开发日志 <span>V2.17</span>
           </Button>
         )}
         <Button
@@ -2100,7 +2129,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               {liveUpdating ? '正在同步…' : liveUpdateMode === 'rule' ? '立即启用规则' : '上传并更新设计库'}
             </button>
             <p className={/失败|请先|需要/.test(liveUpdateStatus) ? 'error' : ''}>
-              {liveUpdateStatus || (liveUpdateMode === 'rule' ? '新规则会应用于之后生成的每一款设计。' : '照片先进入待解构，确认后再参与生图。')}
+              {liveUpdateStatus || (liveUpdateMode === 'rule' ? '新规则会应用于之后生成的每一款设计。' : '提交后自动解构，成功即启用 DNA；分析期间可继续上传，请保持页面打开。')}
             </p>
           </section>}
         </aside>
@@ -2573,12 +2602,17 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               />
               <small>填写中转站实际支持的图片编辑模型。</small>
             </label>
+            {isAdmin && <label>
+              <b>照片解构模型</b>
+              <input value={analysisModel} onChange={(event) => setAnalysisModel(event.target.value)} placeholder="填写中转站支持的看图分析模型名称" />
+              <small>上传设计参考照片时使用，需要支持图片输入和 /chat/completions。沿用上方地址和 Key，保存一次即可。</small>
+            </label>}
           </div>
           <div className="sf4-settings-note">
             <ShieldCheck />
             <p>
               <b>已启用本设备记忆</b>
-              <span>中转站只用于图片设计和所选角度返修。</span>
+              <span>用于图片设计、角度返修和设计参考照片自动解构。</span>
             </p>
           </div>
           <DialogFooter>
@@ -2629,7 +2663,9 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           open={libraryOpen}
           onOpenChange={setLibraryOpen}
           entries={libraryEntries}
-          onReload={loadLibrary}
+          onReload={async () => { await loadLibrary(); }}
+          onAnalyze={runLibraryAnalysis}
+          analyzingIds={analyzingIds}
           onNotice={setMessage}
         />}
       {isAdmin && <UserManagementDialog open={userDialog} onOpenChange={setUserDialog} currentUserId={account.id} />}
