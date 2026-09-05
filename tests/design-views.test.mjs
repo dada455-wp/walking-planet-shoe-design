@@ -42,19 +42,20 @@ test('each draft snapshot survives later upload replacement/removal', () => {
   assert.equal(views.validOriginalSet(snapshot), true);
 });
 
-test('all originals are retained in master, derived views and selected-image repairs', () => {
-  for (const mode of ['master', 'view', 'modify', 'repair']) {
+test('all originals are retained in master, derived views, repairs and master redesigns', () => {
+  for (const mode of ['master', 'view', 'modify', 'repair', 'redesign']) {
     const plan = views.planDesignImages(mode, originals(), 'master', 'current');
     assert.deepEqual(plan.files.filter(f => f.startsWith('file:')).sort(), originals().map(v => v.file).sort());
     const roles = JSON.parse(plan.fields.imageRoles);
     assert.equal(roles.length, plan.files.length);
-    assert.equal(plan.files.length, mode === 'master' ? 5 : mode === 'view' ? 6 : 7);
+    assert.equal(plan.files.length, mode === 'master' ? 5 : mode === 'view' || mode === 'redesign' ? 6 : 7);
     assert.match(views.validateViewRequest(plan.fields.referenceVersion, mode, 'left_outer', plan.fields.imageRoles, plan.files.length), /ORIGINAL_RIGHT_OUTER/);
   }
 });
 
 test('missing current image cannot be replaced by an outer master during repair', () => {
   assert.throws(() => views.planDesignImages('modify', originals(), 'master'), /尚未生成/);
+  assert.throws(() => views.planDesignImages('redesign', originals()), /尚未生成/);
   assert.throws(() => views.planDesignImages('view', originals()), /缺少本款/);
 });
 
@@ -73,10 +74,11 @@ test('legacy draft labels remain inner and all current views lock protected regi
   assert.equal(views.draftViewLabels('outer-pair-v2')[1], '左内侧（旧稿）');
   assert.equal(views.draftViewLabels(views.VIEW_CONTRACT_VERSION)[1], '右外侧');
   assert.equal(views.isCurrentDraft(), false);
-  for (const view of views.finishedViews) for (const mode of ['view', 'modify', 'repair']) {
+  for (const view of views.finishedViews) for (const mode of ['view', 'modify', 'repair', 'redesign']) {
     const prompt = views.targetViewContract(view.id, mode);
     assert.match(prompt, /HARD LOCK/);
-    assert.match(prompt, /tongues, interior\/lining, soles and medial main panels unchanged/);
+    assert.match(prompt, /entire tongue including its label, trim and edges/);
+    assert.match(prompt, /complete collar\/foot-opening binding, piping and top rim nearest the lining/);
     assert.ok(prompt.includes(`ORIGINAL_${view.id.toUpperCase()}`));
     assert.match(prompt, /No pixel mask or automated boundary inspection/);
   }
@@ -155,6 +157,16 @@ test('actual route forwards every original with explicit roles for all output vi
     }
     assert.equal((await route.POST(makeRequest('master', 'left_outer'))).status, 200);
     assert.equal(sent.at(-1).getAll('image[]').length, 5);
+    assert.equal((await route.POST(makeRequest('redesign', 'left_outer', { instruction: '减少外侧线条，锁定鞋舌与鞋口包边' }))).status, 200);
+    const redesign = sent.at(-1);
+    assert.equal(redesign.getAll('image[]').length, 6);
+    assert.equal(redesign.getAll('image[]')[0].name, 'current.png');
+    assert.equal(redesign.getAll('image[]')[1].name, 'left_outer.png');
+    assert.equal(redesign.getAll('image[]').some(file => file.name === 'master.png'), false);
+    assert.match(redesign.get('prompt'), /CREATE A NEW MASTER DRAFT FROM CURRENT_TARGET/);
+    assert.match(redesign.get('prompt'), /ENTIRE tongue/);
+    assert.match(redesign.get('prompt'), /collar\/foot-opening binding, piping, top rim/);
+    assert.match(redesign.get('prompt'), /separate new draft, not an overwrite/);
   } finally { globalThis.fetch = saved; }
 });
 
@@ -166,6 +178,7 @@ test('route rejects stale/unlabeled clients before contacting the image relay an
     assert.equal((await route.POST(makeRequest('view', 'left_inner', { referenceVersion: '' }))).status, 409);
     assert.equal((await route.POST(makeRequest('view', 'left_inner', { imageRoles: '[]' }))).status, 409);
     assert.equal((await route.POST(makeRequest('view', 'right_outer', { referenceVersion: 'outer-pair-v2' }))).status, 409);
+    assert.equal((await route.POST(makeRequest('redesign', 'left_outer', { instruction: '' }))).status, 400);
     globalThis.__shoeAuthDenied = true;
     assert.equal((await route.POST(makeRequest('view', 'left_inner'))).status, 403);
     assert.equal(calls, 0);

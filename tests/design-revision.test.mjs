@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../app/design-revision.css', import.meta.url), 'utf8');
+const log = readFileSync(new URL('../DEVELOPMENT_LOG.md', import.meta.url), 'utf8');
+
+test('right panel offers a separate master-draft revision before angle repair', () => {
+  assert.match(page, /修改当前设计稿/);
+  assert.match(page, /生成新的设计稿/);
+  assert.ok(page.indexOf('修改当前设计稿') < page.indexOf('五角度成品返修'));
+  assert.match(page, /planDesignImages\('redesign', source\.originals, undefined, currentFile, 'left_outer'\)/);
+});
+
+test('master revision preserves its source and initializes a fresh five-view branch', () => {
+  assert.match(page, /setDrafts\(current => \[nextDraft, \.\.\.current\]\)/);
+  assert.match(page, /views: \[image, \.\.\.Array\(4\)\]/);
+  assert.match(page, /viewStatus: \['ready', \.\.\.Array\(4\)\.fill\('waiting'\)\]/);
+  assert.match(page, /boundaryChecks: Array\(5\)\.fill\('pending'\)/);
+  assert.match(page, /原稿未覆盖/);
+});
+
+test('visible recovery preset and release log name every newly protected edge', () => {
+  for (const text of ['整片鞋舌', '鞋口包边/滚边', '靠近内里的上沿']) {
+    assert.match(page, new RegExp(text.replace('/', '\\/')));
+    assert.match(log, new RegExp(text.replace('/', '\\/')));
+  }
+  assert.match(css, /\.sf4-master-revision/);
+  assert.match(css, /font-size:14px/);
+});

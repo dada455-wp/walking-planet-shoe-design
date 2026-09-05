@@ -1,0 +1,13 @@
+.sf4-master-revision{display:grid;gap:10px;padding:14px;border:1px solid #b9c5ad;border-radius:10px;background:#f8fbf3}
+.sf4-master-revision>div{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.sf4-master-revision>div b{font-size:16px;line-height:1.4;color:#1d2b1f}
+.sf4-master-revision>div span{padding:3px 7px;border-radius:999px;background:#e4efce;color:#445a32;font-size:12px;white-space:nowrap}
+.sf4-master-revision label{font-size:14px;font-weight:700;color:#384437}
+.sf4-master-revision textarea{min-height:112px;background:#fff;border-color:#bac4b7;font-size:14px;line-height:1.55}
+.sf4-master-revision small{font-size:12px;line-height:1.55;color:#687066}
+.sf4-master-revision .inline-flex{min-height:40px;height:auto;white-space:normal;font-size:13px;line-height:1.35}
+.sf4-adjust-divider{display:flex;align-items:center;gap:8px;margin:2px 0;color:#697068}
+.sf4-adjust-divider:before,.sf4-adjust-divider:after{content:"";height:1px;flex:1;background:#d8dbd3}
+.sf4-adjust-divider span{font-size:12px;font-weight:700;white-space:nowrap}
+@media(max-width:1100px){.sf4-master-revision>div{align-items:center}}
+@media(max-width:420px){.sf4-master-revision>div{display:grid}.sf4-master-revision>div span{width:max-content;white-space:normal}}

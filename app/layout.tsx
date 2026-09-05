@@ -7,6 +7,7 @@ import './workflow-v3.css';
 import './workflow-v4.css';
 import './library-dna.css';
 import './upload-direction.css';
+import './design-revision.css';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -20,7 +21,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'SOLE/FORM · 鞋类定制设计工作台',
-  description: 'V2.21 · 五角度原图画布、制作边界与逐角度人工检查',
+  description: 'V2.22 · 设计稿修改分支与鞋舌、鞋口边缘硬锁定',
 };
 
 export default function RootLayout({

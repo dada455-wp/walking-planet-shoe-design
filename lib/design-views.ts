@@ -16,7 +16,7 @@ export const finishedViews = [
 ] as const;
 export type OriginalViewId = typeof originalViews[number]['id'];
 export type FinishedViewId = typeof finishedViews[number]['id'];
-export type ImageMode = 'master' | 'view' | 'modify' | 'repair';
+export type ImageMode = 'master' | 'view' | 'modify' | 'repair' | 'redesign';
 export type OriginalPhoto<T> = { viewId: OriginalViewId; file: T };
 export function planBatchUploads<T extends { name: string }>(files: T[]) {
   if (files.length !== 5) throw new Error('批量上传请一次选择 5 张照片；单张补传或替换请点击对应角度。');
@@ -41,7 +41,7 @@ export function planBatchUploads<T extends { name: string }>(files: T[]) {
   const empty = originalViews.map((_, index) => index).filter(index => !assigned.has(index));
   return pending.map(item => item.index >= 0 ? item : { ...item, index: empty.shift()! });
 }
-export const boundaryNotice = '每个成品角度使用对应原鞋基准。鞋舌、鞋内/内里、鞋底与内侧主体必须保持原图；当前没有像素遮罩或自动视觉验收，所有成图待逐角度人工检查。';
+export const boundaryNotice = '每个成品角度使用对应原鞋基准。整片鞋舌、鞋舌标签与边缘、鞋口包边/滚边、靠近内里的上沿、鞋内/内里、鞋底与内侧主体必须保持原图；当前没有像素遮罩或自动视觉验收，所有成图待逐角度人工检查。';
 export type BoundaryCheck = 'pending' | 'passed' | 'failed';
 export function draftViewLabels(version?: string) { return version === VIEW_CONTRACT_VERSION ? finishedViews.map(v => v.label) : ['左外侧', '左内侧（旧稿）', '双脚后跟', '整双鞋 45°', '整双鞋俯视']; }
 export function isCurrentDraft(version?: string) { return version === VIEW_CONTRACT_VERSION; }
@@ -64,13 +64,14 @@ export function expectedImageRoles(mode: ImageMode, target: FinishedViewId = 'le
   const others = originalViews.filter(view => view.id !== target).map(view => `ORIGINAL_${view.id.toUpperCase()}`);
   return mode === 'master' ? [targetRole, ...others]
     : mode === 'view' ? [targetRole, 'DESIGN_MASTER', ...others]
+    : mode === 'redesign' ? ['CURRENT_TARGET', targetRole, ...others]
     : ['CURRENT_TARGET', targetRole, 'DESIGN_MASTER', ...others];
 }
 export function planDesignImages<T>(mode: ImageMode, photos: OriginalPhoto<T>[], master?: T, current?: T, target: FinishedViewId = 'left_outer') {
   if (!validOriginalSet(photos)) throw new Error('该设计缺少已确认角度的原鞋照片，请新建一批；旧设计仍可查看下载。');
-  if (!finishedViews.some(view => view.id === target) || (mode === 'master' && target !== 'left_outer')) throw new Error('成品角度无效。');
-  if (mode !== 'master' && master == null) throw new Error('缺少本款左外侧主设计。');
-  if ((mode === 'modify' || mode === 'repair') && current == null) throw new Error('所选角度尚未生成，请先生成该角度再返修。');
+  if (!finishedViews.some(view => view.id === target) || ((mode === 'master' || mode === 'redesign') && target !== 'left_outer')) throw new Error('成品角度无效。');
+  if ((mode === 'view' || mode === 'modify' || mode === 'repair') && master == null) throw new Error('缺少本款左外侧主设计。');
+  if ((mode === 'modify' || mode === 'repair' || mode === 'redesign') && current == null) throw new Error('所选角度尚未生成，请先生成该角度再返修。');
   const filesByRole = new Map(photos.map(photo => [`ORIGINAL_${photo.viewId.toUpperCase()}`, photo.file]));
   if (master != null) filesByRole.set('DESIGN_MASTER', master);
   if (current != null) filesByRole.set('CURRENT_TARGET', current);
@@ -79,8 +80,8 @@ export function planDesignImages<T>(mode: ImageMode, photos: OriginalPhoto<T>[],
 }
 export function validateViewRequest(version: string, mode: string, target: string, rawRoles: string, imageCount: number) {
   if (version !== VIEW_CONTRACT_VERSION) throw new Error('此页面使用旧版角度协议，请先保存或下载当前成果，再刷新页面重新上传五张原鞋照片。');
-  if (!['master', 'view', 'modify', 'repair'].includes(mode)) throw new Error('不支持的设计操作。');
-  if (!finishedViews.some(view => view.id === target) || (mode === 'master' && target !== 'left_outer')) throw new Error('成品角度无效；本组五个成品必须各有对应原鞋基准。');
+  if (!['master', 'view', 'modify', 'repair', 'redesign'].includes(mode)) throw new Error('不支持的设计操作。');
+  if (!finishedViews.some(view => view.id === target) || ((mode === 'master' || mode === 'redesign') && target !== 'left_outer')) throw new Error('成品角度无效；本组五个成品必须各有对应原鞋基准。');
   let roles: unknown;
   try { roles = JSON.parse(rawRoles); } catch { throw new Error('参考图片角度信息不完整。'); }
   const expected = expectedImageRoles(mode as ImageMode, target as FinishedViewId);
@@ -89,7 +90,8 @@ export function validateViewRequest(version: string, mode: string, target: strin
 }
 
 export function targetViewContract(target: FinishedViewId, mode: ImageMode) {
-  const common = `FIRST INPUT IS THE EDIT CANVAS: ${mode === 'modify' || mode === 'repair' ? 'CURRENT_TARGET; retain its pose and edit in place' : 'the named TARGET ORIGINAL; preserve its exact layout'}. DESIGN_MASTER is only a design-state reference, NEVER the camera or canvas for a different angle. HARD LOCK: copy tongues, interior/lining, soles and medial main panels unchanged from this target original; no theme color may spread into these areas. No pixel mask or automated boundary inspection is supplied. Use named image roles from the manifest, never infer a side from its list index. LEFT/RIGHT identify the wearer's physical shoes; OUTER/LATERAL is the little-toe side, INNER/MEDIAL the arch side. A view does not authorize new artwork. Only show existing design on physically visible surfaces; occluded design stays occluded.\n`;
+  const masterRule = mode === 'redesign' ? 'There is no separate DESIGN_MASTER input: CURRENT_TARGET is the existing generated master to revise.' : 'DESIGN_MASTER is only a design-state reference, NEVER the camera or canvas for a different angle.';
+  const common = `FIRST INPUT IS THE EDIT CANVAS: ${mode === 'modify' || mode === 'repair' || mode === 'redesign' ? 'CURRENT_TARGET; retain its pose and edit in place' : 'the named TARGET ORIGINAL; preserve its exact layout'}. ${masterRule} HARD LOCK: copy the entire tongue including its label, trim and edges; the complete collar/foot-opening binding, piping and top rim nearest the lining; interior/lining; soles; and medial main panels unchanged from this target original. These locked areas are NOT outer-side design panels, even when visible beside an editable panel. No theme color, spray, drawing or symbol may touch, cross or tint them. No pixel mask or automated boundary inspection is supplied. Use named image roles from the manifest, never infer a side from its list index. LEFT/RIGHT identify the wearer's physical shoes; OUTER/LATERAL is the little-toe side, INNER/MEDIAL the arch side. A view does not authorize new artwork. Only show existing design on physically visible surfaces; occluded design stays occluded.\n`;
   const original = finishedViews.find(view => view.id === target)!.originalId!;
   const base = `TARGET ORIGINAL: ORIGINAL_${original.toUpperCase()}. Preserve this original's camera, crop, shoe count, exact pose, overlap, perspective, structure, seams, materials, lighting and white background. `;
   if (target === 'pair_45') return common + base + `Output exactly TWO shoes (one pair), not two left shoes or two pairs. Do NOT force a right-outer/left-inner arrangement, and do not rearrange shoes to expose more surfaces. If the uploaded pose shows LEFT OUTER, RIGHT INNER and a sliver of RIGHT OUTER, retain exactly those visible surfaces and occlusions. The left outer carries the master, every visible right outer portion carries its anatomical mirrored mapping, and both inner-side main panels retain the original appearance. Approved toe/heel color continuity may appear only where physically visible; no artwork leaks onto medial panels.`;

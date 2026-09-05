@@ -27,8 +27,8 @@ function getCompatibleConfig(overrides?: {
 
 const hardRules = `
 HARD PRODUCTION RULES — follow all of them:
-- Suede / 麂皮 / 反绒: NEVER recolor the entire suede region. ONLY small-area, low-coverage light spray or local brush drawing while retaining the nap. Color rendering, adhesion, flex resistance and nap recovery are ALL pending physical samples; never guarantee them. No invented coverage percentage, coatings, layer counts or temperatures. This applies in master, view, modify and repair, regardless of style or palette proportions.
-- HARD LOCK TO THE TARGET ORIGINAL: tongues, shoe interior/lining, soles and medial main panels keep that target original's colors, texture and structure unchanged. No theme palette may diffuse into them. The first image is the edit canvas, not an inspiration image. There is no segmentation mask or automated visual approval; output remains pending human boundary inspection.
+- Suede / 麂皮 / 反绒: NEVER recolor the entire suede region. ONLY small-area, low-coverage light spray or local brush drawing while retaining the nap. Color rendering, adhesion, flex resistance and nap recovery are ALL pending physical samples; never guarantee them. No invented coverage percentage, coatings, layer counts or temperatures. This applies in master, view, modify, repair and redesign, regardless of style or palette proportions.
+- HARD LOCK TO THE TARGET ORIGINAL: the ENTIRE tongue (fabric, padding, label/logo patch, trim, stitching and every tongue edge); the COMPLETE collar/foot-opening binding, piping, top rim and the narrow edge directly adjacent to the lining; shoe interior/lining; soles; and medial main panels keep that target original's colors, texture, wear marks and structure unchanged. These locked edge strips are not editable outer panels. No theme palette, overspray, drawing or symbol may touch, cross, cover or tint them. The first image is the edit canvas, not an inspiration image. There is no segmentation mask or automated visual approval; output remains pending human boundary inspection.
 - Production is a prerequisite, ahead of color, composition, beauty or trend scores at ALL risk levels. Resolve incompatible styling inside the permitted paint/spray/drawing process; never depict material replacement, sewing, structural reconstruction, printing, plating or applied-film fabrication as executable paint work.
 - Use the per-design production plan before any visual direction: verify masking accessibility, curved-surface adhesion of masks, seam continuity without filling seams, drawable motif scale and reproducible mirrored registration. Keep bold color relationships when feasible; this is not an instruction to make every design minimal.
 - Keep pores, nap and fibers intact. Unverified paint compatibility, adhesion and flex durability remain pending physical samples, never assumed proven from an image. Do not invent coatings, curing times, temperatures or layer counts. If a detail cannot be made reliably by spray or drawing, recompose within the same palette and protected boundaries.
@@ -73,6 +73,8 @@ function buildPrompt(
     return `${identity}${exclusions}\nFRESH IDEATION MANDATE: create a new composition inside this randomized DNA, not just another palette or template. Style must control composition, density, rhythm and emotion. All production rules remain mandatory. Create one ${angle} image based on ORIGINAL_LEFT_OUTER, using all FIVE named originals for the same shoe's geometry and materials. Establish one coherent design on the two true outer sides, with matching mirrored placement and restrained toe/heel continuity if needed; inner main panels remain original.\n${targetViewContract(target, mode)}\n${hardRules}`;
   if (mode === 'view')
     return `${identity}\nDESIGN_MASTER is the approved LEFT OUTER design, not an original reference for inner panels. The FIVE ORIGINAL inputs establish shoe identity, material, handedness and protected areas. Use the target-specific original for layout when one exists; Every output must use its matching original as its first canvas input. Translate the SAME master palette, boundaries, marks, logo, lace and toe/heel treatment onto visible allowed surfaces; never independently redesign, wrap artwork onto inner panels or change original pose to expose artwork.\n${targetViewContract(target, mode)}\n${hardRules}`;
+  if (mode === 'redesign')
+    return `${identity}\nCREATE A NEW MASTER DRAFT FROM CURRENT_TARGET according to this designer feedback: ${instruction}. CURRENT_TARGET is the generated LEFT OUTER draft to revise; ORIGINAL_LEFT_OUTER and the other named originals provide authoritative construction, material and protected-area evidence. Keep the exact current photo pose, shoe silhouette, pure white background and every unmentioned successful design feature. Change only what the feedback requests. This result is a separate new draft, not an overwrite of the old draft.\n${targetViewContract(target, mode)}\n${hardRules}`;
   const repairLead =
     mode === 'repair'
       ? 'This is a requested boundary correction. Correct the listed defects; no automatic visual review is implied.'
@@ -150,6 +152,8 @@ export async function POST(request: Request) {
       0,
       1200,
     );
+    if (mode === 'redesign' && !instruction.trim())
+      return Response.json({ error: '请先填写设计稿修改意见。', requestTag }, { status: 400 });
     const nonce = String(incoming.get('nonce') || '').slice(0, 160);
     const avoid = String(incoming.get('avoid') || '').slice(0, 1800);
     const outbound = new FormData();
