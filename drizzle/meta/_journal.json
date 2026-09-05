@@ -29,6 +29,13 @@
       "when": 1788568846264,
       "tag": "0003_photo_dna_analysis",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1788569931205,
+      "tag": "0004_cross_category_design_dna",
+      "breakpoints": true
     }
   ]
 }

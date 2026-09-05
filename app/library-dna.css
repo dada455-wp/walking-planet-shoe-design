@@ -1,0 +1,33 @@
+.sf-dna-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 14px 0; }
+.sf-dna-filters label { display: grid; gap: 5px; font-size: 14px; color: #49565b; flex: 1 1 150px; }
+.sf-dna-filters input,.sf-dna-filters select,.sf-dna-editor input,.sf-dna-editor select,.sf-dna-editor textarea { width: 100%; min-width: 0; border: 1px solid #49586a; background: #17212c; color: #f2f5f8; padding: 9px 10px; border-radius: 7px; font-size: 14px; }
+.sf-dna-filters button { color: #195176; font-size: 14px; padding: 8px; }
+.sf-dna-filters [role=status] { font-size: 14px; color: #49565b; }
+.sf-library-copy .sf-dna { padding: 12px 0; color: #34434d; font-size: 14px; }
+.sf-dna-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.sf-dna-meta b { color: #195176; }
+.sf-dna-meta span { font-size: 13px; }
+.sf-library-copy .sf-dna-sources { margin: 8px 0; font-size: 14px; }
+.sf-dna-color-bar { display: flex; height: 26px; width: 100%; border-radius: 5px; overflow: hidden; border: 1px solid #566270; }
+.sf-library-copy .sf-dna-colors { display: flex; flex-wrap: wrap; margin: 9px 0; padding: 0; gap: 8px 15px; }
+.sf-library .sf-library-copy .sf-dna-colors li { display: flex; align-items: center; gap: 5px; background: transparent; padding: 0; border: 0; color: #34434d; font-size: 14px; }
+.sf-dna-colors i { width: 12px; height: 12px; border: 1px solid #87929e; border-radius: 2px; }
+.sf-library-copy .sf-dna-relation { font-size: 14px; line-height: 1.65; }
+.sf-dna summary { color: #195176; cursor: pointer; padding: 10px 0; font-size: 14px; }
+.sf-dna dl { margin: 0; display: grid; grid-template-columns: 160px minmax(0,1fr); gap: 9px 12px; }
+.sf-dna dt { color: #52616b; }
+.sf-dna dd { margin: 0; line-height: 1.65; overflow-wrap: anywhere; }
+.sf-library-copy .sf-dna dd p { font-size: 14px; margin: 4px 0; }
+.sf-library-copy .sf-dna small { display: block; margin-top: 8px; font-size: 13px; color: #52616b; }
+.sf-dna-editor { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 15px; border: 1px solid #49586a; border-radius: 8px; }
+.sf-dna-editor legend { color: #195176; font-size: 16px; padding: 0 8px; }
+.sf-dna-editor label { display: grid; gap: 6px; }
+.sf-dna-editor label b,.sf-dna-source-options>b,.sf-dna-color-editor>b { font-size: 14px; }
+.sf-dna-source-options,.sf-dna-color-editor { grid-column: 1/-1; }
+.sf-dna-source-options { display: flex; flex-wrap: wrap; gap: 8px 15px; }
+.sf-dna-source-options>b { flex-basis: 100%; }
+.sf-dna-source-options label { display: flex; align-items: center; gap: 5px; font-size: 14px; }
+.sf-dna-source-options input { width: 16px; height: 16px; }
+.sf-dna-color-editor>div { display: grid; grid-template-columns: 60px 1fr 52px 80px 16px; gap: 7px; align-items: center; margin-top: 8px; }
+.sf-dna-color-editor input[type=color] { height: 40px; padding: 4px; }
+@media(max-width:600px) { .sf-dna dl,.sf-dna-editor { grid-template-columns: 1fr; } .sf-dna dd { margin-bottom: 7px; } .sf-dna-color-editor>div { grid-template-columns: 42px 1fr 42px 56px 12px; gap: 4px; } }

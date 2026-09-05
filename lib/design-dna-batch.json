@@ -1,0 +1,2623 @@
+[
+  {
+    "id": "dna-terracotta-heat",
+    "name": "TERRACOTTA HEAT｜陶土橙红",
+    "category": "trend",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "暖色主导；中高明度陶土与较深高饱和红碰撞，深灰压重、奶白提亮；Flow / 有机分界；前部陶土，中段红，后部深色",
+    "emotion": [
+      "热烈",
+      "能量",
+      "有机运动"
+    ],
+    "palette": [
+      "陶土 45%",
+      "红 30%",
+      "深灰 15%",
+      "奶白 10%"
+    ],
+    "composition": "Flow / 有机分界；前部陶土，中段红，后部深色",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "热烈",
+      "能量",
+      "有机运动"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.8,
+    "trendScore": 0,
+    "sourceUrl": "https://id.puma.com/in/koleksi/collaborations/puma-x-salehe-bembury",
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "daily",
+      "aliases": [
+        "D0904-01"
+      ],
+      "sourceCategories": [
+        "运动",
+        "鞋类"
+      ],
+      "season": "2026 FW",
+      "sourceNote": "PUMA × Salehe Bembury Velum 2；对话记录 2026-09-03 发布",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "陶土",
+          "hex": "#C87550",
+          "percent": 45
+        },
+        {
+          "role": "辅色",
+          "name": "红",
+          "hex": "#CF343B",
+          "percent": 30
+        },
+        {
+          "role": "强调色",
+          "name": "深灰",
+          "hex": "#343439",
+          "percent": 15
+        },
+        {
+          "role": "高光",
+          "name": "奶白",
+          "hex": "#F4E8D4",
+          "percent": 10
+        }
+      ],
+      "colorRelation": "暖色主导；中高明度陶土与较深高饱和红碰撞，深灰压重、奶白提亮",
+      "colorTension": 4,
+      "expression": "Flow / 有机分界；前部陶土，中段红，后部深色",
+      "logoStrategy": "奶白高对比；不额外添加图形",
+      "meaning": "热烈、能量、有机运动",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；有机分界；前部陶土，中段红，后部深色。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "年轻表达",
+        "运动联名",
+        "同色系冲撞"
+      ],
+      "commercialEvidence": "沿用对话趋势观察；话题性不等于销量，尚无本店销售验证。"
+    }
+  },
+  {
+    "id": "dna-alloy-flash",
+    "name": "ALLOY FLASH｜银灰柔黄",
+    "category": "trend",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "冷中性灰占主导，暖浅黄作温度冲突；整体低饱和，黑白拉开明暗；Edge / 大面积冷灰，边缘黄与后侧焦点呼应",
+    "emotion": [
+      "技术",
+      "轻快",
+      "金属反光"
+    ],
+    "palette": [
+      "银灰 55%",
+      "柔黄 20%",
+      "黑 18%",
+      "白 7%"
+    ],
+    "composition": "Edge / 大面积冷灰，边缘黄与后侧焦点呼应",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "技术",
+      "轻快",
+      "金属反光"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.7,
+    "trendScore": 0,
+    "sourceUrl": "https://id.puma.com/in/koleksi/collaborations/puma-x-salehe-bembury",
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "daily",
+      "aliases": [
+        "ALLOY ACID",
+        "D0904-02"
+      ],
+      "sourceCategories": [
+        "运动",
+        "汽车",
+        "鞋类"
+      ],
+      "season": "2026 FW",
+      "sourceNote": "PUMA × Salehe Bembury Velum 2 Alloy；汽车为跨品类转译方向",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "银灰",
+          "hex": "#A6ADB4",
+          "percent": 55
+        },
+        {
+          "role": "辅色",
+          "name": "柔黄",
+          "hex": "#E6E598",
+          "percent": 20
+        },
+        {
+          "role": "强调色",
+          "name": "黑",
+          "hex": "#202124",
+          "percent": 18
+        },
+        {
+          "role": "高光",
+          "name": "白",
+          "hex": "#F4F4EE",
+          "percent": 7
+        }
+      ],
+      "colorRelation": "冷中性灰占主导，暖浅黄作温度冲突；整体低饱和，黑白拉开明暗",
+      "colorTension": 3.5,
+      "expression": "Edge / 大面积冷灰，边缘黄与后侧焦点呼应",
+      "logoStrategy": "黑色稳定识别，或柔黄强调；二者择一",
+      "meaning": "技术、轻快、金属反光",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；大面积冷灰，边缘黄与后侧焦点呼应。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "金属视觉",
+        "柔黄点睛",
+        "运动技术"
+      ],
+      "commercialEvidence": "沿用对话趋势观察；话题性不等于销量，尚无本店销售验证。"
+    }
+  },
+  {
+    "id": "dna-grey-violet-haze",
+    "name": "GREY VIOLET HAZE｜灰紫雾",
+    "category": "trend",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "冷灰紫与暖灰低饱和并置；中明度主体、黑色压深、奶油提亮；Tonal / 分区色阶，保留原材料纹理",
+    "emotion": [
+      "柔和",
+      "克制",
+      "秋日记忆"
+    ],
+    "palette": [
+      "灰紫 50%",
+      "暖灰 25%",
+      "黑 15%",
+      "奶油 10%"
+    ],
+    "composition": "Tonal / 分区色阶，保留原材料纹理",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "柔和",
+      "克制",
+      "秋日记忆"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "https://www.newbalance.com/nb-launches/",
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "daily",
+      "aliases": [],
+      "sourceCategories": [
+        "运动",
+        "鞋类"
+      ],
+      "season": "2026 FW",
+      "sourceNote": "New Balance Made in USA FW26；对话记录 2026-09-03 开始上市",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "灰紫",
+          "hex": "#9893A5",
+          "percent": 50
+        },
+        {
+          "role": "辅色",
+          "name": "暖灰",
+          "hex": "#B3AC9F",
+          "percent": 25
+        },
+        {
+          "role": "强调色",
+          "name": "黑",
+          "hex": "#252329",
+          "percent": 15
+        },
+        {
+          "role": "高光",
+          "name": "奶油",
+          "hex": "#F0E7D7",
+          "percent": 10
+        }
+      ],
+      "colorRelation": "冷灰紫与暖灰低饱和并置；中明度主体、黑色压深、奶油提亮",
+      "colorTension": 2,
+      "expression": "Tonal / 分区色阶，保留原材料纹理",
+      "logoStrategy": "奶油提亮或深梅低对比，不扩大视觉重心",
+      "meaning": "柔和、克制、秋日记忆",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；分区色阶，保留原材料纹理。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "低饱和",
+        "跨季",
+        "日常穿搭"
+      ],
+      "commercialEvidence": "沿用对话趋势观察；话题性不等于销量，尚无本店销售验证。"
+    }
+  },
+  {
+    "id": "dna-fossil-plum",
+    "name": "FOSSIL PLUM｜化石深梅",
+    "category": "trend",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "暖浅石色主体与冷深梅对照；低饱和基底、深浅层级清晰；Panel / 鞋头小面积梅色与后部呼应",
+    "emotion": [
+      "沉静",
+      "复古",
+      "成熟"
+    ],
+    "palette": [
+      "化石 55%",
+      "深梅 25%",
+      "深棕 12%",
+      "奶油 8%"
+    ],
+    "composition": "Panel / 鞋头小面积梅色与后部呼应",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "沉静",
+      "复古",
+      "成熟"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.6,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "daily",
+      "aliases": [
+        "D0904-06"
+      ],
+      "sourceCategories": [
+        "运动",
+        "鞋类"
+      ],
+      "season": "2026-09",
+      "sourceNote": "Nike Mind 002 Fossil Stone × Plum Eclipse；对话周扫描记录",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "化石",
+          "hex": "#BEB39E",
+          "percent": 55
+        },
+        {
+          "role": "辅色",
+          "name": "深梅",
+          "hex": "#52394D",
+          "percent": 25
+        },
+        {
+          "role": "强调色",
+          "name": "深棕",
+          "hex": "#443730",
+          "percent": 12
+        },
+        {
+          "role": "高光",
+          "name": "奶油",
+          "hex": "#EEE5D5",
+          "percent": 8
+        }
+      ],
+      "colorRelation": "暖浅石色主体与冷深梅对照；低饱和基底、深浅层级清晰",
+      "colorTension": 3,
+      "expression": "Panel / 鞋头小面积梅色与后部呼应",
+      "logoStrategy": "深梅 Logo 建立情绪中心",
+      "meaning": "沉静、复古、成熟",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；鞋头小面积梅色与后部呼应。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "矿物综合色",
+        "暗色强调",
+        "成熟穿搭"
+      ],
+      "commercialEvidence": "沿用对话趋势观察；话题性不等于销量，尚无本店销售验证。"
+    }
+  },
+  {
+    "id": "dna-gothic-tonal",
+    "name": "GOTHIC TONAL｜暗黑综合色",
+    "category": "trend",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "全深色低饱和层次；旧银仅作最高明度小点；Tonal / 大色域与材质明暗差",
+    "emotion": [
+      "暗黑",
+      "神秘",
+      "克制"
+    ],
+    "palette": [
+      "黑 60%",
+      "炭灰 25%",
+      "深紫灰 10%",
+      "旧银 5%"
+    ],
+    "composition": "Tonal / 大色域与材质明暗差",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "暗黑",
+      "神秘",
+      "克制"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "daily",
+      "aliases": [],
+      "sourceCategories": [
+        "运动",
+        "潮牌",
+        "鞋类"
+      ],
+      "season": "2026-09",
+      "sourceNote": "Salomon Gothic Black；对话周扫描记录；比例为本次整理建议",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "黑",
+          "hex": "#17171C",
+          "percent": 60
+        },
+        {
+          "role": "辅色",
+          "name": "炭灰",
+          "hex": "#35343C",
+          "percent": 25
+        },
+        {
+          "role": "强调色",
+          "name": "深紫灰",
+          "hex": "#504853",
+          "percent": 10
+        },
+        {
+          "role": "高光",
+          "name": "旧银",
+          "hex": "#A8A7AD",
+          "percent": 5
+        }
+      ],
+      "colorRelation": "全深色低饱和层次；旧银仅作最高明度小点",
+      "colorTension": 2,
+      "expression": "Tonal / 大色域与材质明暗差",
+      "logoStrategy": "旧银或相邻深灰，保持轮廓可辨",
+      "meaning": "暗黑、神秘、克制",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；大色域与材质明暗差。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "暗黑",
+        "低色数",
+        "亚文化"
+      ],
+      "commercialEvidence": "沿用对话趋势观察；话题性不等于销量，尚无本店销售验证。"
+    }
+  },
+  {
+    "id": "dna-retro-aqua-purple",
+    "name": "RETRO AQUA PURPLE｜复古水蓝紫",
+    "category": "trend",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "冷色为主但蓝绿与紫形成色相张力；中高饱和，灰白缓冲；Block / 两个完整色区，鞋头与后段呼应",
+    "emotion": [
+      "复古",
+      "玩味",
+      "运动记忆"
+    ],
+    "palette": [
+      "水蓝 50%",
+      "紫 25%",
+      "灰 18%",
+      "白 7%"
+    ],
+    "composition": "Block / 两个完整色区，鞋头与后段呼应",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "复古",
+      "玩味",
+      "运动记忆"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.8,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "daily",
+      "aliases": [],
+      "sourceCategories": [
+        "运动",
+        "历史爆品",
+        "鞋类"
+      ],
+      "season": "2026-09 / 复古回归",
+      "sourceNote": "adidas ZX 8000 Aqua × Purple；对话周扫描记录；比例为本次整理建议",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "水蓝",
+          "hex": "#52BFC2",
+          "percent": 50
+        },
+        {
+          "role": "辅色",
+          "name": "紫",
+          "hex": "#725298",
+          "percent": 25
+        },
+        {
+          "role": "强调色",
+          "name": "灰",
+          "hex": "#B2B4B2",
+          "percent": 18
+        },
+        {
+          "role": "高光",
+          "name": "白",
+          "hex": "#F1F1E7",
+          "percent": 7
+        }
+      ],
+      "colorRelation": "冷色为主但蓝绿与紫形成色相张力；中高饱和，灰白缓冲",
+      "colorTension": 4,
+      "expression": "Block / 两个完整色区，鞋头与后段呼应",
+      "logoStrategy": "紫色对水蓝形成识别焦点",
+      "meaning": "复古、玩味、运动记忆",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；两个完整色区，鞋头与后段呼应。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "复古运动",
+        "高识别",
+        "历史配色再现"
+      ],
+      "commercialEvidence": "沿用对话趋势观察；话题性不等于销量，尚无本店销售验证。"
+    }
+  },
+  {
+    "id": "dna-carbon-burgundy",
+    "name": "CARBON BURGUNDY｜碳黑酒红",
+    "category": "trend",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "深中性色为主；暖酒红低饱和软碰撞，奶油形成少量高明度；Layer / 暗色块层叠，后侧酒红聚焦",
+    "emotion": [
+      "成熟",
+      "都市",
+      "安静的张力"
+    ],
+    "palette": [
+      "碳黑 50%",
+      "炭灰 25%",
+      "酒红 18%",
+      "奶油 7%"
+    ],
+    "composition": "Layer / 暗色块层叠，后侧酒红聚焦",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "成熟",
+      "都市",
+      "安静的张力"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.6,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "daily",
+      "aliases": [],
+      "sourceCategories": [
+        "包袋/配饰",
+        "设计师时装"
+      ],
+      "season": "2026 FW",
+      "sourceNote": "côte&ciel FW26；对话记录 2026-09-02 系列观察",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "碳黑",
+          "hex": "#1E2023",
+          "percent": 50
+        },
+        {
+          "role": "辅色",
+          "name": "炭灰",
+          "hex": "#484A4E",
+          "percent": 25
+        },
+        {
+          "role": "强调色",
+          "name": "酒红",
+          "hex": "#70323E",
+          "percent": 18
+        },
+        {
+          "role": "高光",
+          "name": "奶油",
+          "hex": "#EEE4D3",
+          "percent": 7
+        }
+      ],
+      "colorRelation": "深中性色为主；暖酒红低饱和软碰撞，奶油形成少量高明度",
+      "colorTension": 3,
+      "expression": "Layer / 暗色块层叠，后侧酒红聚焦",
+      "logoStrategy": "奶油高对比或酒红反向对比",
+      "meaning": "成熟、都市、安静的张力",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；暗色块层叠，后侧酒红聚焦。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "包袋转译",
+        "暗色层次",
+        "通勤"
+      ],
+      "commercialEvidence": "沿用对话趋势观察；话题性不等于销量，尚无本店销售验证。"
+    }
+  },
+  {
+    "id": "dna-ice-signal",
+    "name": "ICE SIGNAL｜冰蓝朱红",
+    "category": "trend",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "高明度低饱和冷蓝对高饱和暖红；棕色缓冲、奶油高光；Front–Rear Echo / 前后红色呼应，中段冰蓝留白",
+    "emotion": [
+      "冷静与热烈并存",
+      "自信"
+    ],
+    "palette": [
+      "冰蓝 48%",
+      "信号红 30%",
+      "棕 15%",
+      "奶油 7%"
+    ],
+    "composition": "Front–Rear Echo / 前后红色呼应，中段冰蓝留白",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "冷静与热烈并存",
+      "自信"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.92,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "ICE BLUE × SIGNAL RED",
+        "D0904-03"
+      ],
+      "sourceCategories": [
+        "奢侈品牌",
+        "设计师时装"
+      ],
+      "season": "2026 FW",
+      "sourceNote": "Prada FW26 冰蓝与亮红并置；对话季节归纳",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "冰蓝",
+          "hex": "#B7DDE8",
+          "percent": 48
+        },
+        {
+          "role": "辅色",
+          "name": "信号红",
+          "hex": "#E53937",
+          "percent": 30
+        },
+        {
+          "role": "强调色",
+          "name": "棕",
+          "hex": "#705044",
+          "percent": 15
+        },
+        {
+          "role": "高光",
+          "name": "奶油",
+          "hex": "#F2E8D7",
+          "percent": 7
+        }
+      ],
+      "colorRelation": "高明度低饱和冷蓝对高饱和暖红；棕色缓冲、奶油高光",
+      "colorTension": 4.6,
+      "expression": "Front–Rear Echo / 前后红色呼应，中段冰蓝留白",
+      "logoStrategy": "奶油色；避免再引入第五种强色",
+      "meaning": "冷静与热烈并存、自信",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；前后红色呼应，中段冰蓝留白。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "冷暖冲撞",
+        "时装转译",
+        "强情绪"
+      ],
+      "commercialEvidence": "沿用对话趋势观察；话题性不等于销量，尚无本店销售验证。"
+    }
+  },
+  {
+    "id": "dna-black-pink-break",
+    "name": "BLACK PINK BREAK｜黑粉中断",
+    "category": "trend",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "低明度无彩主体被高饱和暖粉打断；浅灰保留识别层；Interrupt / 只设一个粉色主区域，其他区域克制",
+    "emotion": [
+      "叛逆",
+      "直接",
+      "戏剧"
+    ],
+    "palette": [
+      "黑 72%",
+      "亮粉 20%",
+      "浅灰 8%"
+    ],
+    "composition": "Interrupt / 只设一个粉色主区域，其他区域克制",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "叛逆",
+      "直接",
+      "戏剧"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.9,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "BLACK × PINK BREAK",
+        "D0904-04"
+      ],
+      "sourceCategories": [
+        "设计师时装",
+        "潮牌"
+      ],
+      "season": "2026 FW",
+      "sourceNote": "COMME des GARÇONS FW26 黑色中插入亮粉；对话季节归纳",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "黑",
+          "hex": "#19191C",
+          "percent": 72
+        },
+        {
+          "role": "辅色",
+          "name": "亮粉",
+          "hex": "#ED389D",
+          "percent": 20
+        },
+        {
+          "role": "强调色",
+          "name": "浅灰",
+          "hex": "#CFCDD2",
+          "percent": 8
+        }
+      ],
+      "colorRelation": "低明度无彩主体被高饱和暖粉打断；浅灰保留识别层",
+      "colorTension": 4.5,
+      "expression": "Interrupt / 只设一个粉色主区域，其他区域克制",
+      "logoStrategy": "粉色或浅灰；与主焦点避免争抢",
+      "meaning": "叛逆、直接、戏剧",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；只设一个粉色主区域，其他区域克制。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "中断式撞色",
+        "青年情绪",
+        "少图形"
+      ],
+      "commercialEvidence": "沿用对话趋势观察；话题性不等于销量，尚无本店销售验证。"
+    }
+  },
+  {
+    "id": "dna-moss-metal",
+    "name": "MOSS METAL｜苔绿金属",
+    "category": "trend",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "低饱和暖绿与冷板岩对照；暗酒红增深，银色高明度点睛；Panel + 微 Flow / 按原裁片组织综合色",
+    "emotion": [
+      "户外",
+      "技术",
+      "沉着"
+    ],
+    "palette": [
+      "苔绿 42%",
+      "板岩 30%",
+      "酒红 18%",
+      "银 10%"
+    ],
+    "composition": "Panel + 微 Flow / 按原裁片组织综合色",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "户外",
+      "技术",
+      "沉着"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.7,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "MOSS / SLATE / BURGUNDY + METAL",
+        "D0904-05"
+      ],
+      "sourceCategories": [
+        "设计师时装",
+        "运动",
+        "包袋/配饰"
+      ],
+      "season": "2026 FW",
+      "sourceNote": "Kiko Kostadinov FW26 Moss / Slate / Burgundy + Metallic；对话季节归纳",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "苔绿",
+          "hex": "#737958",
+          "percent": 42
+        },
+        {
+          "role": "辅色",
+          "name": "板岩",
+          "hex": "#646C78",
+          "percent": 30
+        },
+        {
+          "role": "强调色",
+          "name": "酒红",
+          "hex": "#713D4A",
+          "percent": 18
+        },
+        {
+          "role": "高光",
+          "name": "银",
+          "hex": "#C4C7CB",
+          "percent": 10
+        }
+      ],
+      "colorRelation": "低饱和暖绿与冷板岩对照；暗酒红增深，银色高明度点睛",
+      "colorTension": 3.5,
+      "expression": "Panel + 微 Flow / 按原裁片组织综合色",
+      "logoStrategy": "银色 Logo，金属只作局部高光",
+      "meaning": "户外、技术、沉着",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；按原裁片组织综合色。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "机能",
+        "大地色",
+        "局部金属"
+      ],
+      "commercialEvidence": "沿用对话趋势观察；话题性不等于销量，尚无本店销售验证。"
+    }
+  },
+  {
+    "id": "dna-mono-material-contrast",
+    "name": "MONO MATERIAL CONTRAST｜同色材质对比",
+    "category": "historical",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "同一冷中性色相、低饱和；通过三至四级明度区分材料；Tonal / 同色不同明度，保留纹理与反光差",
+    "emotion": [
+      "克制",
+      "质感",
+      "秩序"
+    ],
+    "palette": [
+      "深灰 50%",
+      "中灰 28%",
+      "浅灰 17%",
+      "银白 5%"
+    ],
+    "composition": "Tonal / 同色不同明度，保留纹理与反光差",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "克制",
+      "质感",
+      "秩序"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.3,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "classic",
+      "aliases": [
+        "Monochrome + Material Color Difference"
+      ],
+      "sourceCategories": [
+        "奢侈品牌",
+        "包袋/配饰",
+        "运动"
+      ],
+      "season": "长期公式",
+      "sourceNote": "对话长期公式 Monochrome + Material Color Difference",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "深灰",
+          "hex": "#34383C",
+          "percent": 50
+        },
+        {
+          "role": "辅色",
+          "name": "中灰",
+          "hex": "#62676D",
+          "percent": 28
+        },
+        {
+          "role": "强调色",
+          "name": "浅灰",
+          "hex": "#969CA2",
+          "percent": 17
+        },
+        {
+          "role": "高光",
+          "name": "银白",
+          "hex": "#D1D5D8",
+          "percent": 5
+        }
+      ],
+      "colorRelation": "同一冷中性色相、低饱和；通过三至四级明度区分材料",
+      "colorTension": 1.5,
+      "expression": "Tonal / 同色不同明度，保留纹理与反光差",
+      "logoStrategy": "相邻色阶，靠边缘与明度保持识别",
+      "meaning": "克制、质感、秩序",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；同色不同明度，保留纹理与反光差。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "基础母体",
+        "跨季",
+        "材质综合色"
+      ],
+      "commercialEvidence": "设计适销方向，尚无本店销量、转化率或制作样品验证；Classic 表示长期公式，Proven 需另附实际验证证据。"
+    }
+  },
+  {
+    "id": "dna-brown-depth",
+    "name": "BROWN DEPTH｜棕色纵深",
+    "category": "historical",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "暖同类色、低中饱和；深棕到奶油建立纵深；Layer / 深色压后，中间色连接鞋头",
+    "emotion": [
+      "温暖",
+      "成熟",
+      "沉稳"
+    ],
+    "palette": [
+      "咖啡棕 50%",
+      "焦糖 27%",
+      "沙色 18%",
+      "奶油 5%"
+    ],
+    "composition": "Layer / 深色压后，中间色连接鞋头",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "温暖",
+      "成熟",
+      "沉稳"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-05",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "classic",
+      "aliases": [],
+      "sourceCategories": [
+        "奢侈品牌",
+        "包袋/配饰",
+        "历史爆品"
+      ],
+      "season": "长期公式",
+      "sourceNote": "用户确认名称；本次补充可制作的建议配色，未指定品牌或销量案例",
+      "evidence": "用户确认元素；具体配色与比例为本次补充建议",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "咖啡棕",
+          "hex": "#48332A",
+          "percent": 50
+        },
+        {
+          "role": "辅色",
+          "name": "焦糖",
+          "hex": "#9A6A45",
+          "percent": 27
+        },
+        {
+          "role": "强调色",
+          "name": "沙色",
+          "hex": "#C7AD89",
+          "percent": 18
+        },
+        {
+          "role": "高光",
+          "name": "奶油",
+          "hex": "#F1E4CE",
+          "percent": 5
+        }
+      ],
+      "colorRelation": "暖同类色、低中饱和；深棕到奶油建立纵深",
+      "colorTension": 2,
+      "expression": "Layer / 深色压后，中间色连接鞋头",
+      "logoStrategy": "奶油或焦糖提亮，不增加强色",
+      "meaning": "温暖、成熟、沉稳",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；深色压后，中间色连接鞋头。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "日常接受度待测",
+        "暖色层次",
+        "耐看"
+      ],
+      "commercialEvidence": "设计适销方向，尚无本店销量、转化率或制作样品验证；Classic 表示长期公式，Proven 需另附实际验证证据。"
+    }
+  },
+  {
+    "id": "dna-earth-double-accent",
+    "name": "EARTH DOUBLE ACCENT｜大地双强调",
+    "category": "historical",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "暖低饱和大地底与冷电蓝冲突；少量高饱和橙第二强调；Focal + Echo / 双强调集中在两个有联系的区域",
+    "emotion": [
+      "稳重中的竞争",
+      "速度与年轻能量"
+    ],
+    "palette": [
+      "泥棕 60%",
+      "炭灰 22%",
+      "电蓝 10%",
+      "橙 8%"
+    ],
+    "composition": "Focal + Echo / 双强调集中在两个有联系的区域",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "稳重中的竞争",
+      "速度与年轻能量"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.8,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-05",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "classic",
+      "aliases": [],
+      "sourceCategories": [
+        "汽车",
+        "赛车",
+        "潮牌"
+      ],
+      "season": "长期公式",
+      "sourceNote": "用户确认名称；基于大地底与双点强调的同构建议，不对应特定车型",
+      "evidence": "用户确认元素；具体配色与比例为本次补充建议",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "泥棕",
+          "hex": "#746052",
+          "percent": 60
+        },
+        {
+          "role": "辅色",
+          "name": "炭灰",
+          "hex": "#34373B",
+          "percent": 22
+        },
+        {
+          "role": "强调色",
+          "name": "电蓝",
+          "hex": "#2367D9",
+          "percent": 10
+        },
+        {
+          "role": "高光",
+          "name": "橙",
+          "hex": "#EF792C",
+          "percent": 8
+        }
+      ],
+      "colorRelation": "暖低饱和大地底与冷电蓝冲突；少量高饱和橙第二强调",
+      "colorTension": 4,
+      "expression": "Focal + Echo / 双强调集中在两个有联系的区域",
+      "logoStrategy": "优先电蓝；橙仅远端呼应",
+      "meaning": "稳重中的竞争、速度与年轻能量",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；双强调集中在两个有联系的区域。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "双强调",
+        "汽车转译",
+        "小面积高饱和"
+      ],
+      "commercialEvidence": "设计适销方向，尚无本店销量、转化率或制作样品验证；Classic 表示长期公式，Proven 需另附实际验证证据。"
+    }
+  },
+  {
+    "id": "dna-high-vis-mono",
+    "name": "HIGH-VIS MONO｜高可视单色",
+    "category": "historical",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "低明度中性底与高明度高饱和单强调色；其他颜色保持无彩；Edge + Focal / 性能区域聚焦，线条数量克制",
+    "emotion": [
+      "速度",
+      "警示",
+      "竞技",
+      "未来"
+    ],
+    "palette": [
+      "炭黑 70%",
+      "酸绿 20%",
+      "灰 7%",
+      "白 3%"
+    ],
+    "composition": "Edge + Focal / 性能区域聚焦，线条数量克制",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "速度",
+      "警示",
+      "竞技",
+      "未来"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.9,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-05",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "classic",
+      "aliases": [],
+      "sourceCategories": [
+        "汽车",
+        "赛车",
+        "运动",
+        "游戏/数字文化"
+      ],
+      "season": "长期公式",
+      "sourceNote": "用户确认名称；赛车及数字视觉关系的抽象公式，不声称反光功能",
+      "evidence": "用户确认元素；具体配色与比例为本次补充建议",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "炭黑",
+          "hex": "#23282A",
+          "percent": 70
+        },
+        {
+          "role": "辅色",
+          "name": "酸绿",
+          "hex": "#B6E52B",
+          "percent": 20
+        },
+        {
+          "role": "强调色",
+          "name": "灰",
+          "hex": "#777F82",
+          "percent": 7
+        },
+        {
+          "role": "高光",
+          "name": "白",
+          "hex": "#F0F2E9",
+          "percent": 3
+        }
+      ],
+      "colorRelation": "低明度中性底与高明度高饱和单强调色；其他颜色保持无彩",
+      "colorTension": 4.5,
+      "expression": "Edge + Focal / 性能区域聚焦，线条数量克制",
+      "logoStrategy": "酸绿参与焦点；不叠加赛事商标",
+      "meaning": "速度、警示、竞技、未来",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；性能区域聚焦，线条数量克制。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "赛车语言",
+        "数字文化",
+        "高辨识"
+      ],
+      "commercialEvidence": "设计适销方向，尚无本店销量、转化率或制作样品验证；Classic 表示长期公式，Proven 需另附实际验证证据。"
+    }
+  },
+  {
+    "id": "culture-symbol-urban-sound",
+    "name": "MUSIC CITY GRAPHIC｜音乐城市图形",
+    "category": "culture",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "冷暗底对蓝粉高饱和点；冷白少量标记节拍；Rhythm / 声波疏密、路径节点；大量留白",
+    "emotion": [
+      "都市夜行",
+      "律动",
+      "社群归属"
+    ],
+    "palette": [
+      "夜灰 65%",
+      "电蓝 20%",
+      "粉 10%",
+      "冷白 5%"
+    ],
+    "composition": "Rhythm / 声波疏密、路径节点；大量留白",
+    "techniques": [
+      "改色",
+      "喷色",
+      "少量手绘"
+    ],
+    "cultureElements": [
+      "都市夜行",
+      "律动",
+      "社群归属"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.8,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "classic",
+      "aliases": [],
+      "sourceCategories": [
+        "音乐",
+        "潮牌",
+        "艺术",
+        "游戏/数字文化"
+      ],
+      "season": "长期公式",
+      "sourceNote": "升级现有“城市与声音符号语言”；不复制专辑封面、歌词或艺人标识",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "夜灰",
+          "hex": "#30323E",
+          "percent": 65
+        },
+        {
+          "role": "辅色",
+          "name": "电蓝",
+          "hex": "#3C64DC",
+          "percent": 20
+        },
+        {
+          "role": "强调色",
+          "name": "粉",
+          "hex": "#E768AC",
+          "percent": 10
+        },
+        {
+          "role": "高光",
+          "name": "冷白",
+          "hex": "#E5E8F1",
+          "percent": 5
+        }
+      ],
+      "colorRelation": "冷暗底对蓝粉高饱和点；冷白少量标记节拍",
+      "colorTension": 4,
+      "expression": "Rhythm / 声波疏密、路径节点；大量留白",
+      "logoStrategy": "冷白或电蓝，图形不得遮挡 Logo",
+      "meaning": "都市夜行、律动、社群归属",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；声波疏密、路径节点；大量留白。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；只用少量原创线条或一处手绘，不做满版。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "音乐文化",
+        "城市情绪",
+        "低密度图形"
+      ],
+      "commercialEvidence": "设计适销方向，尚无本店销量、转化率或制作样品验证；Classic 表示长期公式，Proven 需另附实际验证证据。"
+    }
+  },
+  {
+    "id": "culture-symbol-natural-living",
+    "name": "TERRAIN FLOW｜地形流动",
+    "category": "culture",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "低饱和暖矿物底与冷河蓝对照；中明度为主；Flow / 地形曲线跨视觉区域延续，尊重原裁片",
+    "emotion": [
+      "探索",
+      "自然",
+      "生长与连接"
+    ],
+    "palette": [
+      "岩灰 55%",
+      "苔绿 25%",
+      "河蓝 15%",
+      "沙白 5%"
+    ],
+    "composition": "Flow / 地形曲线跨视觉区域延续，尊重原裁片",
+    "techniques": [
+      "改色",
+      "喷色",
+      "少量手绘"
+    ],
+    "cultureElements": [
+      "探索",
+      "自然",
+      "生长与连接"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.6,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "classic",
+      "aliases": [],
+      "sourceCategories": [
+        "艺术",
+        "运动",
+        "汽车"
+      ],
+      "season": "长期公式",
+      "sourceNote": "升级现有“自然与生命符号语言”；只提取地形与生长路径",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "岩灰",
+          "hex": "#88847A",
+          "percent": 55
+        },
+        {
+          "role": "辅色",
+          "name": "苔绿",
+          "hex": "#78866A",
+          "percent": 25
+        },
+        {
+          "role": "强调色",
+          "name": "河蓝",
+          "hex": "#49899E",
+          "percent": 15
+        },
+        {
+          "role": "高光",
+          "name": "沙白",
+          "hex": "#E4DCC9",
+          "percent": 5
+        }
+      ],
+      "colorRelation": "低饱和暖矿物底与冷河蓝对照；中明度为主",
+      "colorTension": 3,
+      "expression": "Flow / 地形曲线跨视觉区域延续，尊重原裁片",
+      "logoStrategy": "沙白局部提亮，与主流向保持间隔",
+      "meaning": "探索、自然、生长与连接",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；地形曲线跨视觉区域延续，尊重原裁片。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；只用少量原创线条或一处手绘，不做满版。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "户外情绪",
+        "有机流向",
+        "抽象艺术"
+      ],
+      "commercialEvidence": "设计适销方向，尚无本店销量、转化率或制作样品验证；Classic 表示长期公式，Proven 需另附实际验证证据。"
+    }
+  },
+  {
+    "id": "dna-soft-hard-collision",
+    "name": "SOFT HARD COLLISION｜柔硬碰撞",
+    "category": "historical",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "柔暖低饱和粉对冷黑银；明暗跨度大，色数克制；Fade + Hard Edge / 柔边喷色与硬边色块相邻",
+    "emotion": [
+      "柔软与力量",
+      "浪漫与技术"
+    ],
+    "palette": [
+      "雾粉 55%",
+      "炭黑 25%",
+      "银 15%",
+      "奶白 5%"
+    ],
+    "composition": "Fade + Hard Edge / 柔边喷色与硬边色块相邻",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "柔软与力量",
+      "浪漫与技术"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.7,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-05",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "classic",
+      "aliases": [],
+      "sourceCategories": [
+        "设计师时装",
+        "包袋/配饰",
+        "艺术"
+      ],
+      "season": "长期公式",
+      "sourceNote": "用户确认名称；本次整理的视觉柔硬关系，不更换实际材料",
+      "evidence": "用户确认元素；具体配色与比例为本次补充建议",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "雾粉",
+          "hex": "#C7A4B1",
+          "percent": 55
+        },
+        {
+          "role": "辅色",
+          "name": "炭黑",
+          "hex": "#303238",
+          "percent": 25
+        },
+        {
+          "role": "强调色",
+          "name": "银",
+          "hex": "#BBC3CB",
+          "percent": 15
+        },
+        {
+          "role": "高光",
+          "name": "奶白",
+          "hex": "#F0E5DD",
+          "percent": 5
+        }
+      ],
+      "colorRelation": "柔暖低饱和粉对冷黑银；明暗跨度大，色数克制",
+      "colorTension": 3.5,
+      "expression": "Fade + Hard Edge / 柔边喷色与硬边色块相邻",
+      "logoStrategy": "银或黑，作为硬边支点",
+      "meaning": "柔软与力量、浪漫与技术",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；柔边喷色与硬边色块相邻。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "反差质感",
+        "柔硬关系",
+        "设计师语言"
+      ],
+      "commercialEvidence": "设计适销方向，尚无本店销量、转化率或制作样品验证；Classic 表示长期公式，Proven 需另附实际验证证据。"
+    }
+  },
+  {
+    "id": "dna-tonal-logo",
+    "name": "TONAL LOGO｜同色标识",
+    "category": "historical",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "暖中性同色系低饱和；Logo 与底色保持一个可辨明度级差；Tonal / 主体统一、低对比识别",
+    "emotion": [
+      "克制",
+      "自信",
+      "内在安定"
+    ],
+    "palette": [
+      "深棕 65%",
+      "灰棕 25%",
+      "浅灰棕 10%"
+    ],
+    "composition": "Tonal / 主体统一、低对比识别",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "克制",
+      "自信",
+      "内在安定"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.3,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-05",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "classic",
+      "aliases": [],
+      "sourceCategories": [
+        "奢侈品牌",
+        "包袋/配饰",
+        "历史爆品"
+      ],
+      "season": "长期公式",
+      "sourceNote": "用户确认名称；标识与主体的长期设计关系，未声称销量验证",
+      "evidence": "用户确认元素；具体配色与比例为本次补充建议",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "深棕",
+          "hex": "#403B39",
+          "percent": 65
+        },
+        {
+          "role": "辅色",
+          "name": "灰棕",
+          "hex": "#68615D",
+          "percent": 25
+        },
+        {
+          "role": "强调色",
+          "name": "浅灰棕",
+          "hex": "#928882",
+          "percent": 10
+        }
+      ],
+      "colorRelation": "暖中性同色系低饱和；Logo 与底色保持一个可辨明度级差",
+      "colorTension": 1.5,
+      "expression": "Tonal / 主体统一、低对比识别",
+      "logoStrategy": "Logo 使用相邻色阶，保留原位置、轮廓和识别",
+      "meaning": "克制、自信、内在安定",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；主体统一、低对比识别。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "低对比Logo",
+        "安静表达",
+        "跨品类"
+      ],
+      "commercialEvidence": "设计适销方向，尚无本店销量、转化率或制作样品验证；Classic 表示长期公式，Proven 需另附实际验证证据。"
+    }
+  },
+  {
+    "id": "dna-logo-color-punch",
+    "name": "LOGO COLOR PUNCH｜标识撞色",
+    "category": "historical",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "暗无彩底对暖高饱和 Logo；强调仅占约一成；Focal / Logo 成为最高色彩对比点",
+    "emotion": [
+      "直接",
+      "自信",
+      "识别与身份"
+    ],
+    "palette": [
+      "黑 65%",
+      "炭灰 25%",
+      "信号橙 10%"
+    ],
+    "composition": "Focal / Logo 成为最高色彩对比点",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "直接",
+      "自信",
+      "识别与身份"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.8,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-05",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "classic",
+      "aliases": [
+        "BRIGHTEST LOGO",
+        "Dark Tonal + Bright Logo"
+      ],
+      "sourceCategories": [
+        "潮牌",
+        "奢侈品牌",
+        "包袋/配饰",
+        "运动"
+      ],
+      "season": "长期公式",
+      "sourceNote": "用户确认名称；合并 BRIGHTEST LOGO / Dark Tonal + Bright Logo",
+      "evidence": "用户确认元素；具体配色与比例为本次补充建议",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "黑",
+          "hex": "#232329",
+          "percent": 65
+        },
+        {
+          "role": "辅色",
+          "name": "炭灰",
+          "hex": "#4B4B56",
+          "percent": 25
+        },
+        {
+          "role": "强调色",
+          "name": "信号橙",
+          "hex": "#FF702A",
+          "percent": 10
+        }
+      ],
+      "colorRelation": "暗无彩底对暖高饱和 Logo；强调仅占约一成",
+      "colorTension": 4,
+      "expression": "Focal / Logo 成为最高色彩对比点",
+      "logoStrategy": "高亮橙 Logo；默认原尺寸，放大仅用既定模式",
+      "meaning": "直接、自信、识别与身份",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；Logo 成为最高色彩对比点。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "高对比Logo",
+        "少图形",
+        "识别记忆"
+      ],
+      "commercialEvidence": "设计适销方向，尚无本店销量、转化率或制作样品验证；Classic 表示长期公式，Proven 需另附实际验证证据。"
+    }
+  },
+  {
+    "id": "dna-one-symbol-only",
+    "name": "ONE SYMBOL ONLY｜单一符号",
+    "category": "historical",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "暗底与小面积高明度符号对照；不再加入额外高饱和色；Spot / 仅一个原创符号；两脚同位对称，留白优先",
+    "emotion": [
+      "个人身份",
+      "归属",
+      "单一明确意义"
+    ],
+    "palette": [
+      "黑 70%",
+      "灰 20%",
+      "冷白 10%"
+    ],
+    "composition": "Spot / 仅一个原创符号；两脚同位对称，留白优先",
+    "techniques": [
+      "改色",
+      "喷色",
+      "少量手绘"
+    ],
+    "cultureElements": [
+      "个人身份",
+      "归属",
+      "单一明确意义"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.6,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "classic",
+      "aliases": [],
+      "sourceCategories": [
+        "潮牌",
+        "音乐",
+        "艺术",
+        "游戏/数字文化"
+      ],
+      "season": "长期公式",
+      "sourceNote": "Supreme FW26 观察的纯色底＋强识别符号关系；不复制现成艺术图案",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "黑",
+          "hex": "#24242C",
+          "percent": 70
+        },
+        {
+          "role": "辅色",
+          "name": "灰",
+          "hex": "#767884",
+          "percent": 20
+        },
+        {
+          "role": "强调色",
+          "name": "冷白",
+          "hex": "#E5E7EF",
+          "percent": 10
+        }
+      ],
+      "colorRelation": "暗底与小面积高明度符号对照；不再加入额外高饱和色",
+      "colorTension": 3,
+      "expression": "Spot / 仅一个原创符号；两脚同位对称，留白优先",
+      "logoStrategy": "灰色稳定识别，让符号承担唯一叙事点",
+      "meaning": "个人身份、归属、单一明确意义",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；仅一个原创符号；两脚同位对称，留白优先。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；只用少量原创线条或一处手绘，不做满版。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "单符号",
+        "街头表达",
+        "个性定制"
+      ],
+      "commercialEvidence": "设计适销方向，尚无本店销量、转化率或制作样品验证；Classic 表示长期公式，Proven 需另附实际验证证据。"
+    }
+  },
+  {
+    "id": "dna-narrative-gradient",
+    "name": "NARRATIVE GRADIENT｜叙事渐变",
+    "category": "trend",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "冷暗蓝向暖紫红递进；深浅与饱和度随叙事推进；Gradient / 一个故事可构成多个色彩世界，不画角色",
+    "emotion": [
+      "故事",
+      "成长",
+      "世界观与情绪递进"
+    ],
+    "palette": [
+      "深蓝 55%",
+      "紫 25%",
+      "红 15%",
+      "奶白 5%"
+    ],
+    "composition": "Gradient / 一个故事可构成多个色彩世界，不画角色",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "故事",
+      "成长",
+      "世界观与情绪递进"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.8,
+    "trendScore": 0,
+    "sourceUrl": "https://hypebeast.com/2026/8/nike-one-piece-footwear-apparel-air-max-plus-devil-fruits-collection-collaboration-release-info",
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "daily",
+      "aliases": [
+        "NARRATIVE COLOR FAMILY"
+      ],
+      "sourceCategories": [
+        "游戏/数字文化",
+        "运动",
+        "鞋类"
+      ],
+      "season": "2026-09",
+      "sourceNote": "Nike × ONE PIECE 视觉语言；对话记录东京活动 09-04、全球计划 09-25；日期未复核",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "深蓝",
+          "hex": "#303F72",
+          "percent": 55
+        },
+        {
+          "role": "辅色",
+          "name": "紫",
+          "hex": "#86538E",
+          "percent": 25
+        },
+        {
+          "role": "强调色",
+          "name": "红",
+          "hex": "#DE5E69",
+          "percent": 15
+        },
+        {
+          "role": "高光",
+          "name": "奶白",
+          "hex": "#F2E7E0",
+          "percent": 5
+        }
+      ],
+      "colorRelation": "冷暗蓝向暖紫红递进；深浅与饱和度随叙事推进",
+      "colorTension": 4,
+      "expression": "Gradient / 一个故事可构成多个色彩世界，不画角色",
+      "logoStrategy": "奶白，保留渐变之外的清晰识别点",
+      "meaning": "故事、成长、世界观与情绪递进",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；一个故事可构成多个色彩世界，不画角色。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "叙事色族",
+        "数字文化",
+        "渐变喷绘"
+      ],
+      "commercialEvidence": "沿用对话趋势观察；话题性不等于销量，尚无本店销售验证。"
+    }
+  },
+  {
+    "id": "dna-marigold-interruption",
+    "name": "MARIGOLD INTERRUPTION｜金盏黄中断",
+    "category": "trend",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "中性低饱和底与高饱和暖黄；局部高明度爆点；Interrupt / 黄只占 10–20%，单区域打断",
+    "emotion": [
+      "温暖",
+      "活力",
+      "直接"
+    ],
+    "palette": [
+      "深灰 60%",
+      "奶白 20%",
+      "金盏黄 15%",
+      "黑 5%"
+    ],
+    "composition": "Interrupt / 黄只占 10–20%，单区域打断",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "温暖",
+      "活力",
+      "直接"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.8,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "season",
+      "aliases": [],
+      "sourceCategories": [
+        "设计师时装",
+        "奢侈品牌"
+      ],
+      "season": "2026 FW",
+      "sourceNote": "对话米兰 FW26 色彩归纳；未指定单件产品",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "深灰",
+          "hex": "#4B4C52",
+          "percent": 60
+        },
+        {
+          "role": "辅色",
+          "name": "奶白",
+          "hex": "#EBE4D4",
+          "percent": 20
+        },
+        {
+          "role": "强调色",
+          "name": "金盏黄",
+          "hex": "#EAA82C",
+          "percent": 15
+        },
+        {
+          "role": "高光",
+          "name": "黑",
+          "hex": "#23242A",
+          "percent": 5
+        }
+      ],
+      "colorRelation": "中性低饱和底与高饱和暖黄；局部高明度爆点",
+      "colorTension": 4,
+      "expression": "Interrupt / 黄只占 10–20%，单区域打断",
+      "logoStrategy": "深色底上奶白，或金盏黄 Logo",
+      "meaning": "温暖、活力、直接",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；黄只占 10–20%，单区域打断。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "暖黄强调",
+        "季节色",
+        "中性底"
+      ],
+      "commercialEvidence": "沿用对话趋势观察；话题性不等于销量，尚无本店销售验证。"
+    }
+  },
+  {
+    "id": "dna-ink-peat-orange",
+    "name": "INK PEAT ORANGE｜墨蓝泥炭橙",
+    "category": "trend",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "深冷蓝与深暖泥炭低饱和对照；高饱和橙只作少量识别；Block + Spot / 深色主体，橙单点",
+    "emotion": [
+      "克制",
+      "品质",
+      "温暖能量"
+    ],
+    "palette": [
+      "墨蓝 55%",
+      "泥炭 30%",
+      "橙 10%",
+      "奶油 5%"
+    ],
+    "composition": "Block + Spot / 深色主体，橙单点",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "克制",
+      "品质",
+      "温暖能量"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.7,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "season",
+      "aliases": [],
+      "sourceCategories": [
+        "奢侈品牌",
+        "包袋/配饰"
+      ],
+      "season": "2026 FW",
+      "sourceNote": "Hermès FW26 墨蓝/泥炭/橙；对话季节归纳",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "墨蓝",
+          "hex": "#28394E",
+          "percent": 55
+        },
+        {
+          "role": "辅色",
+          "name": "泥炭",
+          "hex": "#66594A",
+          "percent": 30
+        },
+        {
+          "role": "强调色",
+          "name": "橙",
+          "hex": "#E78232",
+          "percent": 10
+        },
+        {
+          "role": "高光",
+          "name": "奶油",
+          "hex": "#EFE6D7",
+          "percent": 5
+        }
+      ],
+      "colorRelation": "深冷蓝与深暖泥炭低饱和对照；高饱和橙只作少量识别",
+      "colorTension": 3.5,
+      "expression": "Block + Spot / 深色主体，橙单点",
+      "logoStrategy": "橙或奶油；避免两个等强焦点",
+      "meaning": "克制、品质、温暖能量",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；深色主体，橙单点。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "奢侈品配色",
+        "小点强调",
+        "成熟客群"
+      ],
+      "commercialEvidence": "沿用对话趋势观察；话题性不等于销量，尚无本店销售验证。"
+    }
+  },
+  {
+    "id": "dna-hazy-memory",
+    "name": "HAZY MEMORY｜朦胧记忆",
+    "category": "trend",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "低饱和冷暖雾色叠深底；柔和明度过渡，无硬高光；Fade / 喷雾边缘与局部叠色",
+    "emotion": [
+      "怀旧",
+      "柔软",
+      "记忆与艺术"
+    ],
+    "palette": [
+      "炭灰 50%",
+      "淡紫 25%",
+      "旧粉 15%",
+      "褪蓝 10%"
+    ],
+    "composition": "Fade / 喷雾边缘与局部叠色",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "怀旧",
+      "柔软",
+      "记忆与艺术"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "season",
+      "aliases": [],
+      "sourceCategories": [
+        "设计师时装",
+        "艺术"
+      ],
+      "season": "2026 FW",
+      "sourceNote": "Maison MIHARA YASUHIRO FW26；对话季节归纳，比例为补充建议",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "炭灰",
+          "hex": "#474650",
+          "percent": 50
+        },
+        {
+          "role": "辅色",
+          "name": "淡紫",
+          "hex": "#B0A2C0",
+          "percent": 25
+        },
+        {
+          "role": "强调色",
+          "name": "旧粉",
+          "hex": "#C69CAB",
+          "percent": 15
+        },
+        {
+          "role": "高光",
+          "name": "褪蓝",
+          "hex": "#7E9EB3",
+          "percent": 10
+        }
+      ],
+      "colorRelation": "低饱和冷暖雾色叠深底；柔和明度过渡，无硬高光",
+      "colorTension": 2.5,
+      "expression": "Fade / 喷雾边缘与局部叠色",
+      "logoStrategy": "淡紫中等对比，避免锐利白点",
+      "meaning": "怀旧、柔软、记忆与艺术",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；喷雾边缘与局部叠色。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "褪色感",
+        "艺术客群",
+        "柔边"
+      ],
+      "commercialEvidence": "沿用对话趋势观察；话题性不等于销量，尚无本店销售验证。"
+    }
+  },
+  {
+    "id": "dna-toe-echo",
+    "name": "TOE ECHO｜鞋头呼应",
+    "category": "historical",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "中性暗底与冷蓝对照；奶白及银作小面积提亮；Front–Rear Echo / 从辅色总面积中分配约 10% 到鞋头，不新增颜色",
+    "emotion": [
+      "完整",
+      "节奏",
+      "整体统一"
+    ],
+    "palette": [
+      "深灰 60%",
+      "蓝 25%",
+      "奶白 10%",
+      "银 5%"
+    ],
+    "composition": "Front–Rear Echo / 从辅色总面积中分配约 10% 到鞋头，不新增颜色",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "完整",
+      "节奏",
+      "整体统一"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.6,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "classic",
+      "aliases": [
+        "Front–Rear Echo"
+      ],
+      "sourceCategories": [
+        "设计师时装",
+        "汽车",
+        "鞋类"
+      ],
+      "season": "长期公式",
+      "sourceNote": "对话长期公式 Front–Rear Echo；比例为示例",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "深灰",
+          "hex": "#42464D",
+          "percent": 60
+        },
+        {
+          "role": "辅色",
+          "name": "蓝",
+          "hex": "#427BA8",
+          "percent": 25
+        },
+        {
+          "role": "强调色",
+          "name": "奶白",
+          "hex": "#E9E2D6",
+          "percent": 10
+        },
+        {
+          "role": "高光",
+          "name": "银",
+          "hex": "#B7BCC2",
+          "percent": 5
+        }
+      ],
+      "colorRelation": "中性暗底与冷蓝对照；奶白及银作小面积提亮",
+      "colorTension": 3,
+      "expression": "Front–Rear Echo / 从辅色总面积中分配约 10% 到鞋头，不新增颜色",
+      "logoStrategy": "银或奶白，连接前后视觉",
+      "meaning": "完整、节奏、整体统一",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；从辅色总面积中分配约 10% 到鞋头，不新增颜色。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "整体配色",
+        "前后呼应",
+        "构图母体"
+      ],
+      "commercialEvidence": "设计适销方向，尚无本店销量、转化率或制作样品验证；Classic 表示长期公式，Proven 需另附实际验证证据。"
+    }
+  },
+  {
+    "id": "dna-neutral-buffer",
+    "name": "NEUTRAL BUFFER｜中性色缓冲",
+    "category": "historical",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "冷蓝和暖橙高饱和碰撞，由中明度低饱和灰分隔；Buffer / 两强色之间保留完整中性区域",
+    "emotion": [
+      "平衡",
+      "控制与自信"
+    ],
+    "palette": [
+      "灰 50%",
+      "蓝 25%",
+      "橙 15%",
+      "奶白 10%"
+    ],
+    "composition": "Buffer / 两强色之间保留完整中性区域",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "平衡",
+      "控制与自信"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.8,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "classic",
+      "aliases": [],
+      "sourceCategories": [
+        "奢侈品牌",
+        "汽车",
+        "赛车"
+      ],
+      "season": "长期公式",
+      "sourceNote": "对话确认可复用元素；比例为示例",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "灰",
+          "hex": "#858A8E",
+          "percent": 50
+        },
+        {
+          "role": "辅色",
+          "name": "蓝",
+          "hex": "#326BD1",
+          "percent": 25
+        },
+        {
+          "role": "强调色",
+          "name": "橙",
+          "hex": "#E87835",
+          "percent": 15
+        },
+        {
+          "role": "高光",
+          "name": "奶白",
+          "hex": "#EEE9DE",
+          "percent": 10
+        }
+      ],
+      "colorRelation": "冷蓝和暖橙高饱和碰撞，由中明度低饱和灰分隔",
+      "colorTension": 4,
+      "expression": "Buffer / 两强色之间保留完整中性区域",
+      "logoStrategy": "奶白或蓝，避免新的冲突色",
+      "meaning": "平衡、控制与自信",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；两强色之间保留完整中性区域。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "高撞色控制",
+        "留白",
+        "跨品类"
+      ],
+      "commercialEvidence": "设计适销方向，尚无本店销量、转化率或制作样品验证；Classic 表示长期公式，Proven 需另附实际验证证据。"
+    }
+  },
+  {
+    "id": "dna-color-interruption",
+    "name": "COLOR INTERRUPTION｜色彩中断",
+    "category": "historical",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "暗低饱和基底与暖高饱和红；明度和色相同时打断；Interrupt / 高饱和区只出现一次，鞋头少量同色呼应",
+    "emotion": [
+      "突破",
+      "叛逆",
+      "短促的爆发"
+    ],
+    "palette": [
+      "深灰 70%",
+      "亮红 20%",
+      "奶白 10%"
+    ],
+    "composition": "Interrupt / 高饱和区只出现一次，鞋头少量同色呼应",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "突破",
+      "叛逆",
+      "短促的爆发"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.8,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "classic",
+      "aliases": [
+        "Neutral + One Shock"
+      ],
+      "sourceCategories": [
+        "潮牌",
+        "设计师时装",
+        "游戏/数字文化"
+      ],
+      "season": "长期公式",
+      "sourceNote": "对话确认元素；区别于 BLACK PINK BREAK 的通用构图母体",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "深灰",
+          "hex": "#36383F",
+          "percent": 70
+        },
+        {
+          "role": "辅色",
+          "name": "亮红",
+          "hex": "#E13E42",
+          "percent": 20
+        },
+        {
+          "role": "强调色",
+          "name": "奶白",
+          "hex": "#EAE5D9",
+          "percent": 10
+        }
+      ],
+      "colorRelation": "暗低饱和基底与暖高饱和红；明度和色相同时打断",
+      "colorTension": 4,
+      "expression": "Interrupt / 高饱和区只出现一次，鞋头少量同色呼应",
+      "logoStrategy": "奶白或红；与主色块协调",
+      "meaning": "突破、叛逆、短促的爆发",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；高饱和区只出现一次，鞋头少量同色呼应。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "中断式构图",
+        "情绪爆点",
+        "母体"
+      ],
+      "commercialEvidence": "设计适销方向，尚无本店销量、转化率或制作样品验证；Classic 表示长期公式，Proven 需另附实际验证证据。"
+    }
+  },
+  {
+    "id": "dna-warm-earth-cold-accent",
+    "name": "WARM EARTH COLD ACCENT｜暖土冷强调",
+    "category": "historical",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "暖低中饱和大地主体对冷高饱和蓝；银作冷高光；Focal / 冷强调集中后侧，鞋头少量呼应",
+    "emotion": [
+      "成熟与探索",
+      "稳定与自由"
+    ],
+    "palette": [
+      "棕 55%",
+      "陶土 25%",
+      "电蓝 15%",
+      "银 5%"
+    ],
+    "composition": "Focal / 冷强调集中后侧，鞋头少量呼应",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "成熟与探索",
+      "稳定与自由"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 0.8,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "classic",
+      "aliases": [],
+      "sourceCategories": [
+        "奢侈品牌",
+        "汽车",
+        "艺术"
+      ],
+      "season": "长期公式",
+      "sourceNote": "对话长期公式 Warm Earth + Cold Accent",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "棕",
+          "hex": "#755140",
+          "percent": 55
+        },
+        {
+          "role": "辅色",
+          "name": "陶土",
+          "hex": "#AD7155",
+          "percent": 25
+        },
+        {
+          "role": "强调色",
+          "name": "电蓝",
+          "hex": "#3476D8",
+          "percent": 15
+        },
+        {
+          "role": "高光",
+          "name": "银",
+          "hex": "#C1C7CB",
+          "percent": 5
+        }
+      ],
+      "colorRelation": "暖低中饱和大地主体对冷高饱和蓝；银作冷高光",
+      "colorTension": 4,
+      "expression": "Focal / 冷强调集中后侧，鞋头少量呼应",
+      "logoStrategy": "电蓝或银，不增加暖强调色",
+      "meaning": "成熟与探索、稳定与自由",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；冷强调集中后侧，鞋头少量呼应。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "非传统冷暖",
+        "大地色",
+        "小面积冲撞"
+      ],
+      "commercialEvidence": "设计适销方向，尚无本店销量、转化率或制作样品验证；Classic 表示长期公式，Proven 需另附实际验证证据。"
+    }
+  },
+  {
+    "id": "dna-two-zone-collision",
+    "name": "TWO ZONE COLLISION｜双区撞色",
+    "category": "historical",
+    "sourceType": "conversation_dna",
+    "status": "active",
+    "summary": "两种中高饱和冷暖强色；灰与奶白隔开明度层；Two-Zone / 两个完整区域，禁止平均碎分",
+    "emotion": [
+      "张扬",
+      "对抗",
+      "竞技"
+    ],
+    "palette": [
+      "蓝 40%",
+      "红 35%",
+      "深灰 20%",
+      "奶白 5%"
+    ],
+    "composition": "Two-Zone / 两个完整区域，禁止平均碎分",
+    "techniques": [
+      "改色",
+      "喷色"
+    ],
+    "cultureElements": [
+      "张扬",
+      "对抗",
+      "竞技"
+    ],
+    "materialFit": [
+      "皮革",
+      "合成革",
+      "TPU"
+    ],
+    "creativeRisk": 1.0,
+    "trendScore": 0,
+    "sourceUrl": null,
+    "observedAt": "2026-09-04",
+    "createdAt": "2026-09-05T01:00:00.000Z",
+    "updatedAt": "2026-09-05T01:00:00.000Z",
+    "designDna": {
+      "tier": "classic",
+      "aliases": [],
+      "sourceCategories": [
+        "汽车",
+        "赛车",
+        "设计师时装"
+      ],
+      "season": "长期公式",
+      "sourceNote": "对话长期公式 Two-Zone Collision；比例为示例",
+      "evidence": "迁入 2026-09-04 对话整理；来源与发布日期未在本次独立复核。比例及屏幕色值是设计建议，不是品牌测量数据。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "蓝",
+          "hex": "#3C6CCC",
+          "percent": 40
+        },
+        {
+          "role": "辅色",
+          "name": "红",
+          "hex": "#D94742",
+          "percent": 35
+        },
+        {
+          "role": "强调色",
+          "name": "深灰",
+          "hex": "#42454A",
+          "percent": 20
+        },
+        {
+          "role": "高光",
+          "name": "奶白",
+          "hex": "#EAE7DE",
+          "percent": 5
+        }
+      ],
+      "colorRelation": "两种中高饱和冷暖强色；灰与奶白隔开明度层",
+      "colorTension": 5,
+      "expression": "Two-Zone / 两个完整区域，禁止平均碎分",
+      "logoStrategy": "奶白，维持单一识别色",
+      "meaning": "张扬、对抗、竞技",
+      "transferability": "优先按原鞋可改色裁片分配主辅色；两个完整区域，禁止平均碎分。整体比例可随可设计面积校准，不改变鞋型。",
+      "production": "以改色、遮罩喷色为主；图形可省略，手绘只在需要时作单点辅助。金属、柔硬与层叠均为表面视觉，不换材、不加零件。",
+      "commercialTags": [
+        "高张力",
+        "大色块",
+        "实验款"
+      ],
+      "commercialEvidence": "设计适销方向，尚无本店销量、转化率或制作样品验证；Classic 表示长期公式，Proven 需另附实际验证证据。"
+    }
+  }
+]

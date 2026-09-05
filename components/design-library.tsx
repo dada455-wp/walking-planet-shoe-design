@@ -33,6 +33,8 @@ import {
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import type { LibraryEntry } from '@/lib/library-db';
+import { libraryTiers, sourceCategories, matchesLibraryFilters, type DesignDna } from '@/lib/library-dna';
+import { DnaDetails, DnaEditor } from '@/components/library-dna-details';
 import { uploadLibraryPhotos, readJsonResponse } from '@/lib/library-client';
 
 type FormState = {
@@ -51,6 +53,9 @@ type FormState = {
   trendScore: string;
   sourceUrl: string;
   imageKey?: string;
+  observedAt?: string;
+  createdAt?: string;
+  designDna?: DesignDna;
 };
 type IntakeMode = 'paired' | 'design_only';
 const blank: FormState = {
@@ -109,6 +114,9 @@ function editState(entry: LibraryEntry): FormState {
     trendScore: String(entry.trendScore),
     sourceUrl: entry.sourceUrl || '',
     imageKey: entry.imageKey,
+    observedAt: entry.observedAt,
+    createdAt: entry.createdAt,
+    designDna: entry.designDna ? structuredClone(entry.designDna) : undefined,
   };
 }
 
@@ -141,9 +149,10 @@ export function DesignLibrary({
     [intakeNote, setIntakeNote] = useState(''),
     [originalFiles, setOriginalFiles] = useState<File[]>([]),
     [designFiles, setDesignFiles] = useState<File[]>([]);
+  const [query, setQuery] = useState(''), [tier, setTier] = useState('all'), [source, setSource] = useState('all'), [statusFilter, setStatusFilter] = useState('all');
   const visible = useMemo(
-    () => entries.filter((entry) => tab === 'all' || entry.category === tab),
-    [entries, tab],
+    () => entries.filter(entry => matchesLibraryFilters(entry, { category: tab, tier, source, query, status: statusFilter })),
+    [entries, tab, tier, source, query, statusFilter],
   );
   const activeCount = entries.filter(
       (entry) => entry.status === 'active',
@@ -273,9 +282,9 @@ export function DesignLibrary({
       <Sheet open={open} onOpenChange={onOpenChange}>
         <SheetContent className="sf-library" side="right">
           <SheetHeader>
-            <SheetTitle>鞋类设计趋势参考库</SheetTitle>
+            <SheetTitle>跨品类 Design DNA 设计库</SheetTitle>
             <SheetDescription>
-              上传“原鞋＋成品”或仅成品，自动分析设计边界和模式，成功后直接启用 DNA。可随时查看结果并调整。
+              先看颜色与比例，再看表达、文化和转译。来源覆盖汽车、时装、包袋、运动与流行文化；照片自动解构目前适用于鞋类参考。
             </SheetDescription>
           </SheetHeader>
           <div className="sf-library-toolbar">
@@ -326,6 +335,14 @@ export function DesignLibrary({
               ))}
             </TabsList>
           </Tabs>
+          <div className="sf-dna-filters">
+            <label>搜索<input aria-label="搜索设计 DNA" placeholder="名称、别名、颜色或文化" value={query} onChange={e => setQuery(e.target.value)} /></label>
+            <label>资料层级<select aria-label="资料层级" value={tier} onChange={e => setTier(e.target.value)}><option value="all">全部层级</option>{Object.entries(libraryTiers).map(([v,l]) => <option key={v} value={v}>{l}</option>)}<option value="unclassified">原有资料 / 未分层</option></select></label>
+            <label>来源类别<select aria-label="来源类别" value={source} onChange={e => setSource(e.target.value)}><option value="all">全部来源</option>{sourceCategories.map(v => <option key={v}>{v}</option>)}</select></label>
+            <label>状态<select aria-label="条目状态" value={statusFilter} onChange={e => setStatusFilter(e.target.value)}><option value="all">全部状态</option><option value="active">已启用</option><option value="draft">待采用</option><option value="archived">已停用</option></select></label>
+            <span role="status">显示 {visible.length} / {entries.length} 条</span>
+            <button type="button" onClick={() => { setQuery(''); setTier('all'); setSource('all'); setStatusFilter('all'); setTab('all'); }}>清除筛选</button>
+          </div>
           <div className="sf-library-list">
             {visible.length ? (
               visible.map((entry) => (
@@ -355,6 +372,7 @@ export function DesignLibrary({
                       )}
                     </div>
                     <h3>{entry.name}</h3>
+                    {entry.designDna && <DnaDetails dna={entry.designDna} observedAt={entry.observedAt} />}
                     <p>{entry.summary}</p>
                     <ul>
                       {[
@@ -441,7 +459,7 @@ export function DesignLibrary({
             ) : (
               <div className="sf-library-empty">
                 <Database />
-                <p>当前分类还没有内容。</p>
+                <p>没有符合当前筛选的资料，请调整条件或清除筛选。</p>
               </div>
             )}
           </div>
@@ -597,8 +615,9 @@ export function DesignLibrary({
               />
             </label>
             <label>
-              <b>配色（顿号分隔）</b>
+              <b>{form.designDna ? '配色摘要（由下方 DNA 色卡保存更新）' : '配色（顿号分隔）'}</b>
               <input
+                readOnly={Boolean(form.designDna)}
                 value={form.palette}
                 onChange={(event) =>
                   setForm({ ...form, palette: event.target.value })
@@ -606,8 +625,9 @@ export function DesignLibrary({
               />
             </label>
             <label className="wide">
-              <b>构图方式</b>
+              <b>{form.designDna ? '构图摘要（由下方 DNA 表达保存更新）' : '构图方式'}</b>
               <input
+                readOnly={Boolean(form.designDna)}
                 value={form.composition}
                 onChange={(event) =>
                   setForm({ ...form, composition: event.target.value })
@@ -676,6 +696,7 @@ export function DesignLibrary({
                 }
               />
             </label>
+            {form.designDna && <DnaEditor dna={form.designDna} onChange={designDna => setForm({ ...form, designDna })} />}
             <label className="wide sf-library-file">
               <b>参考图片（可选）</b>
               <span>

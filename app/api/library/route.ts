@@ -6,6 +6,7 @@ import {
   type LibraryEntry,
 } from '@/lib/library-db';
 import { requireInternalAdmin, requireInternalUser } from '@/lib/internal-auth';
+import { parseDesignDna } from '@/lib/library-dna';
 
 const categories = new Set([
   'theme',
@@ -280,16 +281,16 @@ const initialEntries = [
   },
   {
     id: 'material-mesh-color-lock',
-    name: '网面整体原色保护',
+    name: '网面区域与材料保真',
     category: 'material',
     sourceType: 'system',
     status: 'active',
     summary:
-      '网布、飞织和大面积纤维网面不好稳定喷改，必须保留原有整体颜色；禁止整面喷色、灌色或大面积覆盖，主要配色应落在可喷绘的皮面、合成革和 TPU 裁片。',
+      '保留网孔、纤维和原材料质感；按原鞋允许区域与具体工艺限制改色或局部绘制，不堵孔、不换材。材料名称不自动禁止改色，当前已启用的用户制作限制优先。',
     emotion: ['真实', '可制作', '材料克制'],
-    palette: ['保留网面原色'],
-    composition: '网面作为原色留白，设计重心转移至可喷绘裁片',
-    techniques: ['网面禁整面喷色', '皮面喷绘', 'TPU 局部改色'],
+    palette: ['按允许区域配色'],
+    composition: '按原鞋可设计区域分配色彩，保留材料质感和当前具体限制',
+    techniques: ['区域改色', '局部喷色', '保留网孔'],
     cultureElements: [],
     materialFit: ['网布', '飞织', '纤维网面'],
     creativeRisk: 0.05,
@@ -311,11 +312,11 @@ const requiredSystemEntryIds = new Set([
   'material-mesh-color-lock',
 ]);
 
-const insertSql = `INSERT INTO design_library_entries (id,name,category,source_type,status,summary,emotion,palette,composition,techniques,culture_elements,material_fit,creative_risk,trend_score,source_url,image_key,observed_at,created_at,updated_at)
-VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-ON CONFLICT(id) DO UPDATE SET name=excluded.name,category=excluded.category,source_type=excluded.source_type,status=excluded.status,summary=excluded.summary,emotion=excluded.emotion,palette=excluded.palette,composition=excluded.composition,techniques=excluded.techniques,culture_elements=excluded.culture_elements,material_fit=excluded.material_fit,creative_risk=excluded.creative_risk,trend_score=excluded.trend_score,source_url=excluded.source_url,image_key=excluded.image_key,observed_at=excluded.observed_at,updated_at=excluded.updated_at`;
-const insertMissingSql = `INSERT INTO design_library_entries (id,name,category,source_type,status,summary,emotion,palette,composition,techniques,culture_elements,material_fit,creative_risk,trend_score,source_url,image_key,observed_at,created_at,updated_at)
-VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+const insertSql = `INSERT INTO design_library_entries (id,name,category,source_type,status,summary,emotion,palette,composition,techniques,culture_elements,material_fit,creative_risk,trend_score,source_url,image_key,observed_at,created_at,updated_at,design_dna)
+VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+ON CONFLICT(id) DO UPDATE SET name=excluded.name,category=excluded.category,source_type=excluded.source_type,status=excluded.status,summary=excluded.summary,emotion=excluded.emotion,palette=excluded.palette,composition=excluded.composition,techniques=excluded.techniques,culture_elements=excluded.culture_elements,material_fit=excluded.material_fit,creative_risk=excluded.creative_risk,trend_score=excluded.trend_score,source_url=excluded.source_url,image_key=excluded.image_key,observed_at=excluded.observed_at,updated_at=excluded.updated_at,design_dna=COALESCE(excluded.design_dna,design_library_entries.design_dna)`;
+const insertMissingSql = `INSERT INTO design_library_entries (id,name,category,source_type,status,summary,emotion,palette,composition,techniques,culture_elements,material_fit,creative_risk,trend_score,source_url,image_key,observed_at,created_at,updated_at,design_dna)
+VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
 ON CONFLICT(id) DO NOTHING`;
 
 function boundInsert(
@@ -352,6 +353,7 @@ function boundInsert(
       entry.observedAt || now.slice(0, 10),
       entry.createdAt || now,
       now,
+      entry.designDna ? JSON.stringify(entry.designDna) : null,
     );
 }
 
@@ -416,6 +418,13 @@ export async function POST(request: Request) {
   const auth = await requireInternalAdmin(request);
   if (auth.response) return auth.response;
   const body = (await request.json()) as Partial<LibraryEntry>;
+  if (body.designDna !== undefined) {
+    const dna = parseDesignDna(body.designDna);
+    if (!dna) return Response.json({ error: 'DNA 信息不完整：配色比例须合计 100%，色值须为六位 HEX，张力须为 1–5。' }, { status: 400 });
+    body.designDna = dna;
+    body.palette = dna.colors.map(c => `${c.name} ${c.percent}%`);
+    body.composition = dna.expression;
+  }
   const name = String(body.name || '').trim();
   if (!name)
     return Response.json({ error: '请填写设计库名称。' }, { status: 400 });

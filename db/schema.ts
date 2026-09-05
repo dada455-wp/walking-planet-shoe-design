@@ -18,6 +18,7 @@ export const designLibraryEntries = sqliteTable('design_library_entries', {
   sourceUrl: text('source_url'),
   imageKey: text('image_key'),
   observedAt: text('observed_at'),
+  designDna: text('design_dna'),
   createdAt: text('created_at').notNull(),
   updatedAt: text('updated_at').notNull(),
 }, (table) => [

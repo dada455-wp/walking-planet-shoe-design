@@ -1,0 +1,65 @@
+export const libraryTiers = {
+  daily: 'Daily Pulse',
+  season: 'Season Library',
+  classic: 'Classic / Proven Library',
+} as const;
+
+export const sourceCategories = ['汽车', '奢侈品牌', '潮牌', '设计师时装', '包袋/配饰', '运动', '音乐', '赛车', '艺术', '游戏/数字文化', '历史爆品', '鞋类'] as const;
+export const transferBoundary = '原鞋结构、裁片与材料不变；左右外侧对称；鞋舌、鞋内、内侧与鞋底不设计；鞋头可参与整体改色与前后呼应，鞋跟可小范围延续同一主稿；内侧主体保持原鞋，不把外侧图案复制到内侧。Logo 保留识别、位置和轮廓比例，可改色强化对比；仅原有适度放大模式允许 8% 或 12%，不跨裁片、不遮挡结构、不改变标识。以改色、喷色、画图和少量手绘为主，不拆解、不缝制、不换材。';
+export const productionBoundary = '网布、麂皮、橡胶、织物等按当前原鞋区域与具体工艺规则处理，不因材料名称一律排除；遵守已启用的实时制作限制。建议比例按可设计区域重新映射，保留原材料质感。';
+
+export type DesignDna = {
+  tier: keyof typeof libraryTiers;
+  aliases: string[];
+  sourceCategories: string[];
+  season: string;
+  sourceNote: string;
+  evidence: string;
+  colors: { role: string; name: string; hex: string; percent: number }[];
+  colorRelation: string;
+  colorTension: number;
+  expression: string;
+  logoStrategy: string;
+  meaning: string;
+  transferability: string;
+  production: string;
+  commercialTags: string[];
+  commercialEvidence: string;
+};
+
+// Optional extension of the existing entry, not a separate library.
+export function parseDesignDna(value: unknown): DesignDna | undefined {
+  if (value == null || value === '') return undefined;
+  let parsed = value;
+  if (typeof value === 'string') {
+    try { parsed = JSON.parse(value); } catch { return undefined; }
+  }
+  if (!parsed || typeof parsed !== 'object') return undefined;
+  const d = parsed as DesignDna;
+  if (!Object.hasOwn(libraryTiers, d.tier) || !Array.isArray(d.colors) || !d.colors.length || d.colors.length > 8) return undefined;
+  if (!d.colors.every(c => c && typeof c.name === 'string' && typeof c.role === 'string' && /^#[\da-f]{6}$/i.test(c.hex) && Number.isFinite(c.percent) && c.percent > 0 && c.percent <= 100)) return undefined;
+  if (Math.abs(d.colors.reduce((sum, c) => sum + c.percent, 0) - 100) > 0.01) return undefined;
+  if (!Number.isFinite(d.colorTension) || d.colorTension < 1 || d.colorTension > 5) return undefined;
+  for (const key of ['aliases', 'sourceCategories', 'commercialTags'] as const) {
+    if (!Array.isArray(d[key]) || d[key].length > 20 || !d[key].every(s => typeof s === 'string' && s.length <= 200)) return undefined;
+  }
+  for (const key of ['season', 'sourceNote', 'evidence', 'colorRelation', 'expression', 'logoStrategy', 'meaning', 'transferability', 'production', 'commercialEvidence'] as const) {
+    if (typeof d[key] !== 'string' || d[key].length > 2000) return undefined;
+  }
+  return d;
+}
+
+type SearchEntry = { category: string; status: string; name: string; summary: string; palette: string[]; emotion: string[]; cultureElements: string[]; designDna?: DesignDna };
+export function matchesLibraryFilters(entry: SearchEntry, filters: { category: string; tier: string; source: string; query: string; status: string }) {
+  const d = entry.designDna;
+  const query = filters.query.trim().toLocaleLowerCase();
+  return (filters.category === 'all' || entry.category === filters.category)
+    && (filters.tier === 'all' || (filters.tier === 'unclassified' ? !d : d?.tier === filters.tier))
+    && (filters.source === 'all' || d?.sourceCategories.includes(filters.source))
+    && (filters.status === 'all' || entry.status === filters.status)
+    && (!query || [entry.name, entry.summary, ...entry.palette, ...entry.emotion, ...entry.cultureElements, d ? JSON.stringify(d) : ''].join(' ').toLocaleLowerCase().includes(query));
+}
+
+export function designDnaPrompt(d: DesignDna) {
+  return `Design DNA 优先顺序：Color → Expression → Culture/Meaning → Commercial/Transferability；配色与建议比例：${d.colors.map(c => `${c.role} ${c.name} ${c.percent}%`).join(' / ')}；明暗冷暖饱和：${d.colorRelation}；Color Tension ${d.colorTension}/5；表达：${d.expression}；Logo：${d.logoStrategy}；意义：${d.meaning}；转译：${d.transferability}；制作：${d.production}；${transferBoundary}；${productionBoundary}；比例为可设计鞋面建议，按原鞋允许区域校准；配色先成立，再决定是否需要图形，图形不用于填空。`;
+}

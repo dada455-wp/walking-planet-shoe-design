@@ -11,10 +11,11 @@ async function load(path, replacements = {}) {
   return import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 }
 const core = await load('lib/design-dna.ts');
+globalThis.__libraryDna = await load('lib/library-dna.ts');
 const client = await load('lib/library-client.ts');
 globalThis.__dnaCore = core;
 let fixture;
-const dbModule = await load('lib/library-db.ts', { "import { env } from 'cloudflare:workers';": 'const env = new Proxy({}, { get: (_, key) => globalThis.__dnaFixture[key] });' });
+const dbModule = await load('lib/library-db.ts', { "import { env } from 'cloudflare:workers';": 'const env = new Proxy({}, { get: (_, key) => globalThis.__dnaFixture[key] });', "import { parseDesignDna, type DesignDna } from './library-dna';": 'const {parseDesignDna}=globalThis.__libraryDna;' });
 globalThis.__dnaDb = dbModule;
 const fakeImports = {
   "import { libraryDb, libraryAssets, parseList } from '@/lib/library-db';": 'const {libraryDb,libraryAssets,parseList}=globalThis.__dnaDb;',
@@ -25,6 +26,7 @@ const fakeImports = {
 const analyze = await load('app/api/library/analyze/route.ts', fakeImports);
 const intake = await load('app/api/library/intakes/route.ts', { ...fakeImports, "import { libraryAssets, libraryDb } from '@/lib/library-db';": 'const {libraryDb,libraryAssets}=globalThis.__dnaDb;' });
 const library = await load('app/api/library/route.ts', {
+  "import { parseDesignDna } from '@/lib/library-dna';": 'const {parseDesignDna}=globalThis.__libraryDna;',
   "import {\n  libraryAssets,\n  libraryDb,\n  parseList,\n  rowToEntry,\n  type LibraryEntry,\n} from '@/lib/library-db';": 'const {libraryAssets,libraryDb,parseList,rowToEntry}=globalThis.__dnaDb;',
   "import { requireInternalAdmin, requireInternalUser } from '@/lib/internal-auth';": 'const requireInternalAdmin = async () => ({}); const requireInternalUser = requireInternalAdmin;',
 });
@@ -32,6 +34,22 @@ const upstreamDNA = { isShoe: true, summary: '冷暖分区与后跟焦点', conf
 const request = (entryId, extra = {}) => new Request('https://site.test/api/library/analyze', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ entryId, relayBaseUrl: 'https://relay.example/v1/images/edits', relayApiKey: 'fixture-key', analysisModel: 'fixture-vision', ...extra }) });
 const events = async (response) => (await response.text()).trim().split('\n').map(JSON.parse);
 const savedFetch = globalThis.fetch;
+
+test('cross-category editor saves structured DNA and projects palette; legacy edits preserve the extension', async () => {
+  const entries = JSON.parse(readFileSync(new URL('../lib/design-dna-batch.json',import.meta.url),'utf8'));
+  const current = {...entries[0], designDna: structuredClone(entries[0].designDna)};
+  current.designDna.colors[0].name = '编辑后的陶土';
+  const post = body => library.POST(new Request('https://site.test/api/library',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}));
+  const saved = await post(current); assert.equal(saved.status,200);
+  const savedEntry=(await saved.json()).entry;
+  assert.equal(savedEntry.designDna.colors[0].name,'编辑后的陶土');
+  assert.equal(savedEntry.palette[0],'编辑后的陶土 45%');
+  const {designDna: _dna,...legacy}=savedEntry;
+  const second=await post({...legacy,summary:'旧版编辑器变更'});
+  assert.equal((await second.json()).entry.designDna.colors[0].name,'编辑后的陶土');
+  current.designDna.colors[0].percent=40;
+  assert.equal((await post(current)).status,400);
+});
 
 beforeEach(() => {
   const sqlite = new DatabaseSync(':memory:');

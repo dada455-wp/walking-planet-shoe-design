@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:workers';
 import type { DesignDNA } from './design-dna';
+import { parseDesignDna, type DesignDna } from './library-dna';
 
 export type LibraryEntry = {
   id: string;
@@ -19,6 +20,7 @@ export type LibraryEntry = {
   sourceUrl?: string;
   imageKey?: string;
   observedAt?: string;
+  designDna?: DesignDna;
   createdAt: string;
   updatedAt: string;
   analysis?: { status: string; error: string; updatedAt: string; originalKeys: string[]; designKeys: string[]; dna?: DesignDNA };
@@ -36,6 +38,7 @@ export function parseList(value: unknown): string[] {
 }
 export function rowToEntry(row: Record<string, unknown>): LibraryEntry {
   return {
+    designDna: parseDesignDna(row.design_dna),
     id: String(row.id), name: String(row.name), category: String(row.category) as LibraryEntry['category'], sourceType: String(row.source_type), status: String(row.status) as LibraryEntry['status'], summary: String(row.summary || ''),
     emotion: parseList(row.emotion), palette: parseList(row.palette), composition: String(row.composition || ''), techniques: parseList(row.techniques), cultureElements: parseList(row.culture_elements), materialFit: parseList(row.material_fit),
     creativeRisk: Number(row.creative_risk || 0.5), trendScore: Number(row.trend_score || 0), sourceUrl: row.source_url ? String(row.source_url) : undefined, imageKey: row.image_key ? String(row.image_key) : undefined, observedAt: row.observed_at ? String(row.observed_at) : undefined, createdAt: String(row.created_at), updatedAt: String(row.updated_at),
