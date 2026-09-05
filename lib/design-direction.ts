@@ -1,3 +1,4 @@
+export const suedeRule = '麂皮禁止整体改色；仅允许小面积、低覆盖薄喷或局部笔绘，必须保留绒面。显色、附着、耐折与绒面恢复均待实物试样，不能保证效果；不预设百分比、涂料、层数或温度。';
 export const directionOptions = {
   emotion: ['自动', '自信', '冷静', '自由', '热烈', '疗愈', '神秘', '探索', '归属'],
   colorLanguage: ['自动', '同色层次', '低饱和', '高对比', '冷暖碰撞'],
@@ -30,6 +31,7 @@ export function makeProductionPlan(input: { expression: string; techniques: stri
   return {
     status: '待制作评估 / 试样',
     regions: [
+      ...(/麂皮|suede|反绒/i.test(input.materials) ? [{ region: '麂皮 / 反绒区域', method: suedeRule, check: '禁止将主辅色面积比例直接套成该区域整体改色；不确定材质先核对实物。' }] : []),
       { region: '左右外侧现有裁片', method: soft ? '局部喷涂建立柔边过渡，分色区分别遮罩；不靠换材产生效果' : '按现有裁片分色遮罩改色，局部笔绘完成线面；保持原接缝', check: '先确认工具能到达且遮罩能贴合曲面；跨缝颜色分段对位，不填平或覆盖接缝。左右共用镜像定位模板，分别核对原鞋 Logo 方向。' },
       { region: '图形与 Logo', method: '仅在方案需要时少量笔绘或遮罩改色；Logo 原位保留识别，仅按已有明确规则放大', check: '按实鞋尺寸确认最细线宽、最小留白和重复精度；密集微图形无法稳定复现时重排、放大或删去，不能依赖印刷效果。' },
       { region: '鞋头与外后跟', method: '仅延续同一主稿的整体改色与小范围呼应', check: '确认曲面、折弯区和遮罩边缘；不扩展新图案，不跨入内侧主体、鞋舌、鞋内或鞋底。' },

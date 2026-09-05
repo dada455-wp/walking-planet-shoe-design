@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'SOLE/FORM · 鞋类定制设计工作台',
-  description: '原鞋多角度解析、设计 DNA 生成、主题命名与多角度设计组管理原型',
+  description: 'V2.21 · 五角度原图画布、制作边界与逐角度人工检查',
 };
 
 export default function RootLayout({

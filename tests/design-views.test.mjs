@@ -6,10 +6,10 @@ import * as views from '../lib/design-views.ts';
 
 const originals = () => views.originalViews.map(view => ({ viewId: view.id, file: `file:${view.id}` }));
 
-test('five upload roles differ from five output roles and inner has no original target', () => {
+test('five outputs match five actual originals one to one', () => {
   assert.deepEqual(views.originalViews.map(v => v.id), ['left_outer', 'right_outer', 'pair_heels', 'pair_45', 'pair_top']);
-  assert.deepEqual(views.finishedViews.map(v => v.id), ['left_outer', 'left_inner', 'pair_heels', 'pair_45', 'pair_top']);
-  assert.equal(views.finishedViews[1].originalId, null);
+  assert.deepEqual(views.finishedViews.map(v => v.id), ['left_outer', 'right_outer', 'pair_heels', 'pair_45', 'pair_top']);
+  assert.equal(views.finishedViews[1].originalId, 'right_outer');
   assert.equal(views.finishedViews[3].originalId, 'pair_45');
   assert.equal(views.finishedViews[4].originalId, 'pair_top');
 });
@@ -45,7 +45,7 @@ test('each draft snapshot survives later upload replacement/removal', () => {
 test('all originals are retained in master, derived views and selected-image repairs', () => {
   for (const mode of ['master', 'view', 'modify', 'repair']) {
     const plan = views.planDesignImages(mode, originals(), 'master', 'current');
-    assert.deepEqual(plan.files.slice(-5), originals().map(v => v.file));
+    assert.deepEqual(plan.files.filter(f => f.startsWith('file:')).sort(), originals().map(v => v.file).sort());
     const roles = JSON.parse(plan.fields.imageRoles);
     assert.equal(roles.length, plan.files.length);
     assert.equal(plan.files.length, mode === 'master' ? 5 : mode === 'view' ? 6 : 7);
@@ -58,24 +58,41 @@ test('missing current image cannot be replaced by an outer master during repair'
   assert.throws(() => views.planDesignImages('view', originals()), /缺少本款/);
 });
 
-test('old clients, role mismatch, truncation and right-outer output fail closed', () => {
-  const plan = views.planDesignImages('view', originals(), 'master');
-  assert.throws(() => views.validateViewRequest('', 'view', 'left_inner', plan.fields.imageRoles, 6), /旧版角度协议/);
-  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'right_outer', plan.fields.imageRoles, 6), /不是本组/);
-  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'left_inner', plan.fields.imageRoles, 5), /不匹配/);
+test('old clients, stale master-first ordering and invalid targets fail closed', () => {
+  const plan = views.planDesignImages('view', originals(), 'master', undefined, 'right_outer');
+  assert.throws(() => views.validateViewRequest('outer-pair-v2', 'view', 'right_outer', plan.fields.imageRoles, 6), /旧版角度协议/);
+  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'left_inner', plan.fields.imageRoles, 6), /角度无效/);
+  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'right_outer', plan.fields.imageRoles, 5), /不匹配/);
   assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'master', 'pair_45', plan.fields.imageRoles, 6), /角度无效/);
-  const reversed = JSON.stringify(JSON.parse(plan.fields.imageRoles).reverse());
-  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'left_inner', reversed, 6), /不匹配/);
+  const stale = ['DESIGN_MASTER', ...views.originalViews.map(v => `ORIGINAL_${v.id.toUpperCase()}`)];
+  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'right_outer', JSON.stringify(stale), 6), /不匹配/);
 });
 
-test('inner contract honestly declares missing direct original and protects inner panels', () => {
-  const prompt = views.targetViewContract('left_inner', 'view');
-  assert.match(prompt, /NO direct ORIGINAL_LEFT_INNER/);
-  assert.match(prompt, /NEVER a left-inner base/);
-  assert.match(prompt, /ORIGINAL_PAIR_45, ORIGINAL_PAIR_TOP and ORIGINAL_PAIR_HEELS/);
-  assert.match(prompt, /Preserve original medial-side panel colors/);
-  assert.match(prompt, /toe\/heel continuity/);
-  assert.match(views.targetViewContract('left_inner', 'modify'), /Preserve CURRENT_TARGET framing/);
+test('legacy draft labels remain inner and all current views lock protected regions to original', () => {
+  assert.equal(views.draftViewLabels()[1], '左内侧（旧稿）');
+  assert.equal(views.draftViewLabels('outer-pair-v2')[1], '左内侧（旧稿）');
+  assert.equal(views.draftViewLabels(views.VIEW_CONTRACT_VERSION)[1], '右外侧');
+  assert.equal(views.isCurrentDraft(), false);
+  for (const view of views.finishedViews) for (const mode of ['view', 'modify', 'repair']) {
+    const prompt = views.targetViewContract(view.id, mode);
+    assert.match(prompt, /HARD LOCK/);
+    assert.match(prompt, /tongues, interior\/lining, soles and medial main panels unchanged/);
+    assert.ok(prompt.includes(`ORIGINAL_${view.id.toUpperCase()}`));
+    assert.match(prompt, /No pixel mask or automated boundary inspection/);
+  }
+});
+
+test('delivery requires every manual approval; missing or failed checks cannot pass', () => {
+  const images = Array(5).fill('image');
+  assert.equal(views.isDeliverable(images, Array(5).fill('passed')), true);
+  for (const state of ['failed','pending']) assert.equal(views.isDeliverable(images, ['passed', state, 'passed','passed','passed']), false);
+  assert.equal(views.isDeliverable(images), false);
+  const approved = Array(5).fill('passed');
+  assert.deepEqual(views.resetBoundaryChecks(approved, 2), ['passed','passed','pending','passed','passed']);
+  assert.deepEqual(views.resetBoundaryChecks(approved, 0), Array(5).fill('pending'));
+  assert.deepEqual(approved, Array(5).fill('passed'));
+  assert.equal(views.isDeliverable(images, views.resetBoundaryChecks(approved, 1)), false);
+  assert.equal(views.isDeliverable(['image'], ['passed']), false);
 });
 
 test('45 degree and top respect occlusion, original pair arrangement and visible outer mapping', () => {
@@ -99,7 +116,7 @@ const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.Modu
 const route = await import('data:text/javascript;base64,' + Buffer.from(compiled).toString('base64'));
 const makeRequest = (mode, target, override = {}) => {
   const photoFiles = views.originalViews.map(v => ({ viewId: v.id, file: new File([v.id], v.id + '.png', { type: 'image/png' }) }));
-  const plan = views.planDesignImages(mode, photoFiles, new File(['master'], 'master.png'), new File(['current'], 'current.png'));
+  const plan = views.planDesignImages(mode, photoFiles, new File(['master'], 'master.png'), new File(['current'], 'current.png'), views.finishedViews.some(v => v.id === target) ? target : 'left_outer');
   const body = new FormData();
   Object.entries({ ...plan.fields, mode, targetView: target, angle: views.finishedViews.find(v => v.id === target)?.label || target, theme: '测试主题', dna: '保持主稿', relayBaseUrl: 'https://relay.example/v1', relayApiKey: 'test-only', ...override }).forEach(([k,v]) => body.append(k, v));
   plan.files.forEach(file => body.append('images', file));
@@ -115,19 +132,24 @@ test('actual route forwards every original with explicit roles for all output vi
   };
   try {
     for (const target of views.finishedViews.map(v => v.id)) {
-      for (const mode of ['view', 'modify']) {
+      for (const mode of ['view', 'modify', 'repair']) {
         const response = await route.POST(makeRequest(mode, target));
         assert.equal(response.status, 200, await response.clone().text());
         const outbound = sent.at(-1);
         const files = outbound.getAll('image[]');
         assert.equal(files.length, mode === 'view' ? 6 : 7);
-        assert.deepEqual(files.slice(-5).map(f => f.name), views.originalViews.map(v => v.id + '.png'));
+        assert.deepEqual(files.filter(f => !['master.png','current.png'].includes(f.name)).map(f => f.name).sort(), views.originalViews.map(v => v.id + '.png').sort());
+        assert.equal(files[0].name, mode === 'view' ? target + '.png' : 'current.png');
+        assert.equal(files[mode === 'view' ? 1 : 2].name, 'master.png');
+        if (mode !== 'view') assert.equal(files[1].name, target + '.png');
         assert.match(outbound.get('prompt'), /IMAGE ROLE MANIFEST/);
         assert.match(outbound.get('prompt'), /Production is a prerequisite/);
         assert.match(outbound.get('prompt'), /pending physical samples/);
         assert.match(outbound.get('prompt'), /not proof of manufacturability/);
         assert.match(outbound.get('prompt'), /BOTH INNER\/MEDIAL main side panels/);
-        if (target === 'left_inner') assert.match(outbound.get('prompt'), /NO direct ORIGINAL_LEFT_INNER/);
+        assert.match(outbound.get('prompt'), /NEVER recolor the entire suede region/);
+        assert.match(outbound.get('prompt'), /nap recovery are ALL pending physical samples/);
+        assert.match(outbound.get('prompt'), /HARD LOCK TO THE TARGET ORIGINAL/);
         if (mode === 'modify') assert.match(outbound.get('prompt'), /CURRENT_TARGET is the one selected/);
       }
     }
@@ -143,7 +165,7 @@ test('route rejects stale/unlabeled clients before contacting the image relay an
   try {
     assert.equal((await route.POST(makeRequest('view', 'left_inner', { referenceVersion: '' }))).status, 409);
     assert.equal((await route.POST(makeRequest('view', 'left_inner', { imageRoles: '[]' }))).status, 409);
-    assert.equal((await route.POST(makeRequest('view', 'right_outer'))).status, 409);
+    assert.equal((await route.POST(makeRequest('view', 'right_outer', { referenceVersion: 'outer-pair-v2' }))).status, 409);
     globalThis.__shoeAuthDenied = true;
     assert.equal((await route.POST(makeRequest('view', 'left_inner'))).status, 403);
     assert.equal(calls, 0);

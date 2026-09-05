@@ -57,7 +57,14 @@ test('per-design making plan retains rules and materials, distinguishes spray an
   const args = { expression: 'Gradient', techniques: ['喷色'], materials: '网布与麂皮', sourceProduction: '局部柔边', rules: ['麂皮不要大范围喷改色'] };
   const plan = makeProductionPlan(args), text = productionPlanPrompt(plan);
   assert.equal(plan.status, '待制作评估 / 试样');
-  assert.match(plan.regions[0].method, /局部喷涂/);
-  assert.match(makeProductionPlan({...args, expression: 'Block'}).regions[0].method, /分色遮罩/);
+  assert.match(plan.regions.find(r => r.region === '左右外侧现有裁片').method, /局部喷涂/);
+  assert.match(makeProductionPlan({...args, expression: 'Block'}).regions.find(r => r.region === '左右外侧现有裁片').method, /分色遮罩/);
   for (const word of ['麂皮不要大范围喷改色','网布与麂皮','左右','接缝','最细线宽','附着','耐折','不预设涂料','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
+});
+
+test('selected suede has precise sample-only constraints in actual plan and DNA prompt', () => {
+ const plan = makeProductionPlan({expression:'Gradient', techniques:['喷涂'], materials:'麂皮 / Suede', rules:[]});
+ const text = productionPlanPrompt(plan);
+ for (const phrase of ['麂皮禁止整体改色','小面积、低覆盖薄喷或局部笔绘','显色、附着、耐折与绒面恢复均待实物试样','不预设百分比、涂料、层数或温度']) assert.ok(text.includes(phrase), phrase);
+ assert.ok(plan.regions.some(r => r.region === '麂皮 / 反绒区域'));
 });

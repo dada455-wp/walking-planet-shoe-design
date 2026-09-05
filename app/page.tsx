@@ -50,7 +50,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { zipSync } from 'fflate';
 import { DesignLibrary } from '@/components/design-library';
 import { DesignDirectionControls } from '@/components/design-direction';
-import { chooseDirectionReference, defaultDirection, directionPrompt, mutateColorRatios, makeProductionPlan, productionPlanPrompt, type ProductionPlan, type DesignDirection } from '@/lib/design-direction';
+import { chooseDirectionReference, defaultDirection, directionPrompt, mutateColorRatios, makeProductionPlan, productionPlanPrompt, suedeRule, type ProductionPlan, type DesignDirection } from '@/lib/design-direction';
 import {
   InternalAccessGate,
   UserManagementDialog,
@@ -60,7 +60,7 @@ import {
 import type { LibraryEntry } from '@/lib/library-db';
 import { designDnaPrompt } from '@/lib/library-dna';
 import { uploadLibraryPhotos, analyzeLibraryPhotos, readJsonResponse } from '@/lib/library-client';
-import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, innerViewNotice, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
+import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, boundaryNotice, VIEW_CONTRACT_VERSION, draftViewLabels, isCurrentDraft, isDeliverable, resetBoundaryChecks, type BoundaryCheck, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
 
 type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId; assignedBy?: 'name' | 'order' | 'manual' };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
@@ -92,6 +92,8 @@ type Draft = {
   imageUrl?: string;
   views: Array<string | undefined>;
   viewStatus: Array<Status>;
+  viewVersion?: string;
+  boundaryChecks?: BoundaryCheck[];
   revised?: boolean;
   designDna?: LibraryEntry['designDna'];
   sourceDnaIds?: string[];
@@ -107,7 +109,6 @@ type MaterialSystem = {
   designLogic: string;
 };
 const uploadAngles = originalViews.map(view => view.label);
-const designAngles = finishedViews.map(view => view.label);
 const generationCounts = [1, 3, 5, 10, 15, 20, 30];
 const materialSystems: MaterialSystem[] = [
   {
@@ -145,10 +146,13 @@ const materialSystems: MaterialSystem[] = [
   {
     id: 'leather',
     name: 'Natural Leather 天然皮革',
-    examples: '牛皮、Nappa、Nubuck、Suede 鹿皮 / 反绒',
+    examples: '光面牛皮、Nappa',
     traits: '自然、高级、有厚度与质感',
     designLogic:
-      '顺应皮纹和绒面方向，控制颜料厚度；光面可做硬边，反绒以干刷和低覆盖率为主。',
+      '顺应原皮纹，不换材；颜料适配、附着和耐折仍需实物试样。',
+  },
+  {
+    id: 'suede', name: '麂皮 / 反绒', examples: 'Suede、反绒皮', traits: '绒面必须保留；禁止整体改色', designLogic: suedeRule,
   },
   {
     id: 'film',
@@ -322,6 +326,16 @@ const toeTreatments = [
   '鞋头可保留原色作为整体留白，由当前配色关系决定',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.21', date: '2026-09-05', title: '原图画布与人工边界检查',
+    items: [
+      '五成品对应五原图：左外侧、右外侧、后跟、45°与俯视；旧稿内侧不静默重标，仍可查看和导出',
+      '派生角度以目标原鞋为第一画布，返修以当前图为第一画布、目标原鞋紧随；主稿仅参考设计状态，旧协议拒绝发送',
+      '麂皮禁止整体改色，仅小面积低覆盖薄喷或局部笔绘并保留绒面；显色、附着、耐折与绒面恢复待实物试样',
+      '逐角度人工标记边界，五张全部合格才可完整交付；生成或返修后重置检查，提供恢复锁定区预设',
+      '51 项测试通过；没有像素遮罩或自动视觉验收，真实模型与保护区域成图效果尚待人工实测',
+    ],
+  },
   {
     version: 'V2.20',
     date: '2026-09-05',
@@ -787,6 +801,8 @@ function draftSeed(
     nonce: creativeNonce(),
     batch,
     status: 'waiting',
+    viewVersion: VIEW_CONTRACT_VERSION,
+    boundaryChecks: Array(5).fill('pending'),
     views: Array(5),
     viewStatus: Array(5).fill('waiting'),
   };
@@ -1435,7 +1451,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   }
 
   async function retryDraftMaster(draft: Draft) {
-    if (!draft.originals || !validOriginalSet(draft.originals) || serviceReady !== true) {
+    if (!isCurrentDraft(draft.viewVersion) || !draft.originals || !validOriginalSet(draft.originals) || serviceReady !== true) {
       setMessage('该旧稿缺少已绑定的原鞋角度记录，或中转站未配置；旧图可继续下载，请使用新版五张原鞋新建一批。');
       return;
     }
@@ -1465,7 +1481,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           viewStatus = [...item.viewStatus];
         views[0] = image;
         viewStatus[0] = 'ready';
-        return { ...item, imageUrl: image, views, viewStatus, status: 'ready' };
+        const boundaryChecks: BoundaryCheck[] = Array(5).fill('pending');
+        return { ...item, imageUrl: image, views, viewStatus, boundaryChecks, status: 'ready' };
       });
       setMessage(`“${draft.name}”重试成功。`);
     } catch (error) {
@@ -1582,11 +1599,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               viewStatus = [...item.viewStatus];
             views[0] = image;
             viewStatus[0] = 'ready';
+        const boundaryChecks: BoundaryCheck[] = Array(5).fill('pending');
             return {
               ...item,
               imageUrl: image,
               views,
               viewStatus,
+              boundaryChecks,
               status: 'ready',
             };
           });
@@ -1623,7 +1642,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
 
   async function ensureViews(draft: Draft) {
     if (!draft.imageUrl) return;
-    if (!draft.originals || !validOriginalSet(draft.originals)) {
+    if (!isCurrentDraft(draft.viewVersion) || !draft.originals || !validOriginalSet(draft.originals)) {
       setMessage('该旧稿未记录原鞋角度依据，不能直接套用当前上传照片。已有图片仍可下载，请用新版五张原鞋新建一批。');
       return;
     }
@@ -1636,8 +1655,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       draft.imageUrl,
       `${draft.id}-master.png`,
     );
-    const plan = planDesignImages('view', draft.originals, masterFile);
     for (const index of missing) {
+      const plan = planDesignImages('view', draft.originals, masterFile, undefined, finishedViews[index].id);
       if (!(await waitForDraft(draft.id))) return;
       updateDraft(draft.id, (item) => {
         const state = [...item.viewStatus];
@@ -1651,7 +1670,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             mode: 'view',
             theme: draft.name,
             dna: draft.dna,
-            angle: designAngles[index],
+            angle: draftViewLabels(draft.viewVersion)[index],
             targetView: finishedViews[index].id,
           },
           plan.files,
@@ -1662,7 +1681,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             state = [...item.viewStatus];
           views[index] = image;
           state[index] = 'ready';
-          return { ...item, views, viewStatus: state };
+          const boundaryChecks = resetBoundaryChecks(item.boundaryChecks, index);
+          return { ...item, views, viewStatus: state, boundaryChecks };
         });
       } catch (error) {
         setMessage(error instanceof Error ? error.message : '五视角生成失败');
@@ -1747,11 +1767,12 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   function downloadView(index: number) {
     if (!d?.views[index]) return;
     const link = document.createElement('a');
-    link.download = `${safeDesignName(d.name)}-${designAngles[index]}.png`;
+    link.download = `${safeDesignName(d.name)}-${draftViewLabels(d?.viewVersion)[index]}.png`;
     link.href = d.views[index]!;
     link.click();
   }
   async function downloadSet() {
+    if (!d || !isDeliverable(d.views, d.boundaryChecks)) { setMessage('完整交付需五张图片均标记边界合格；未检查与旧稿仍可单张下载或全部草稿导出。'); return; }
     if (!d || d.views.some((view) => !view)) {
       setMessage('请等待本设计的 5 个角度全部生成后再下载文件夹。');
       return;
@@ -1764,7 +1785,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           const response = await fetch(source!);
           if (!response.ok) throw new Error('图片读取失败');
           files[
-            `${folder}/${String(index + 1).padStart(2, '0')}-${designAngles[index]}.png`
+            `${folder}/${String(index + 1).padStart(2, '0')}-${draftViewLabels(d?.viewVersion)[index]}.png`
           ] = new Uint8Array(await response.arrayBuffer());
         }),
       );
@@ -1798,7 +1819,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         if (!source) continue;
         const response = await fetch(source);
         if (!response.ok) throw new Error('图片读取失败');
-        files[`${folder}/${folder}-${designAngles[index]}.png`] =
+        files[`${folder}/${folder}-${draftViewLabels(draft.viewVersion)[index]}.png`] =
           new Uint8Array(await response.arrayBuffer());
       }
     }
@@ -1836,7 +1857,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       ).showDirectoryPicker;
       if (!picker) {
         await downloadAllAsZip(available);
-        setMessage('浏览器不支持选择文件夹，已改为下载全部设计 ZIP。');
+        setMessage('浏览器不支持选择文件夹，已改为导出全部草稿 ZIP。');
         return;
       }
       const root = await picker({ mode: 'readwrite' });
@@ -1852,7 +1873,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           const response = await fetch(source);
           if (!response.ok) throw new Error('图片读取失败');
           const file = await folder.getFileHandle(
-            `${folderName}-${designAngles[index]}.png`,
+            `${folderName}-${draftViewLabels(draft.viewVersion)[index]}.png`,
             { create: true },
           );
           const writable = await file.createWritable();
@@ -1871,7 +1892,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       }
       try {
         await downloadAllAsZip(available);
-        setMessage('文件夹保存不可用，已改为下载全部设计 ZIP。');
+        setMessage('文件夹保存不可用，已改为导出全部草稿 ZIP。');
       } catch {
         setMessage('全部图片下载失败，请稍后重试。');
       }
@@ -1934,7 +1955,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
 
   async function revise() {
     if (!d || !prompt.trim() || !picks.length) return;
-    if (!d.originals || !validOriginalSet(d.originals)) {
+    if (!isCurrentDraft(d.viewVersion) || !d.originals || !validOriginalSet(d.originals)) {
       setMessage('该旧稿未绑定原鞋角度记录，保留下载；请用新版原鞋照片新建一批后返修。');
       return;
     }
@@ -1952,7 +1973,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       return { ...item, viewStatus: state };
     });
     setMessage(
-      `GPT 正在原位返修 ${selected.length} 张图片，并与其他角度校对。`,
+      `GPT 正在原位返修 ${selected.length} 张图片，参考本款原鞋与主稿。`,
     );
     const workingViews = [...d.views];
     let failed = 0;
@@ -1962,14 +1983,14 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       try {
         const designFile = await dataUrlToFile(source, `${d.id}-${index}.png`);
         const masterFile = await dataUrlToFile(workingViews[0] || d.imageUrl!, `${d.id}-master.png`);
-        const plan = planDesignImages('modify', d.originals, masterFile, designFile);
+        const plan = planDesignImages('modify', d.originals, masterFile, designFile, finishedViews[index].id);
         const image = await callDesignApi(
           {
             ...plan.fields,
             mode: 'modify',
             theme: d.name,
             dna: d.dna,
-            angle: designAngles[index],
+            angle: draftViewLabels(d?.viewVersion)[index],
             targetView: finishedViews[index].id,
             instruction,
           },
@@ -1981,11 +2002,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             state = [...item.viewStatus];
           views[index] = image;
           state[index] = 'ready';
+          const boundaryChecks = resetBoundaryChecks(item.boundaryChecks, index);
           return {
             ...item,
             imageUrl: index === 0 ? image : item.imageUrl,
             views,
             viewStatus: state,
+            boundaryChecks,
             status: 'ready',
           };
         });
@@ -2097,7 +2120,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.20</span>
+            开发日志 <span>V2.21</span>
           </Button>
         )}
         <Button
@@ -2532,7 +2555,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                   <span>页面 03 / 全套成品</span>
                   <h2 id="views-page-title">{d?.name || '五角度成品'}</h2>
                   <p>五张图集中对应当前设计稿；鼠标悬停可放大细节，点击可进入全屏检查。</p>
-                  <p>{innerViewNotice}</p>
+                  <p>{boundaryNotice}</p>
                 </div>
                 <Button variant="outline" onClick={() => setCenterTab('designs')}>返回设计稿选择</Button>
               </div>
@@ -2541,16 +2564,16 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                   <div className="sf4-finished-head">
                     <div>
                       <b>{d.name}</b>
-                      <span>{completeViews === 5 ? '全套 5 张已生成，可点击放大人工检查' : `正在建立一致视角 ${completeViews}/5`}</span>
+                      <span>{completeViews === 5 ? '全套 5 张已生成；逐角度标记边界后才能完整交付' : `正在建立一致视角 ${completeViews}/5`}</span>
                     </div>
                     <div>
                       <Button variant="outline" onClick={() => startDraft(d)}><Play />生成 / 继续五角度</Button>
                       {isAdmin && <Button variant="outline" disabled={librarySaving} onClick={() => void saveCurrentToLibrary()}><Database />{librarySaving ? '正在沉淀…' : '加入设计库'}</Button>}
-                      <Button disabled={completeViews !== 5} onClick={() => void downloadSet()}><FolderDown />下载完整文件夹</Button>
+                      <Button disabled={!isDeliverable(d.views, d.boundaryChecks)} onClick={() => void downloadSet()}><FolderDown />下载完整文件夹</Button>
                     </div>
                   </div>
                   <div className="sf4-finished-grid">
-                    {designAngles.map((angle, index) => (
+                    {draftViewLabels(d?.viewVersion).map((angle, index) => (
                       <article className={picks.includes(index) ? 'picked' : ''} onClick={() => toggle(index)} key={angle}>
                         <GeneratedImage
                           src={d.views[index]}
@@ -2560,10 +2583,11 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                         <div>
                           <span className={picks.includes(index) ? 'on' : ''}>{picks.includes(index) && <Check />}</span>
                           <b>{angle}</b>
-                          {index === 1 && <small>推导视图 · 内侧主体不设计</small>}
+                          {!isCurrentDraft(d.viewVersion) && index === 1 && <small>旧稿内侧，不重标为右外侧；保留查看下载</small>}
                           <small className={`sf4-review-badge ${d.viewStatus[index]}`}>
-                            {d.viewStatus[index] === 'ready' ? '待人工检查' : d.viewStatus[index] === 'error' ? '生成失败' : d.viewStatus[index] === 'generating' ? '生成中' : '等待生成'}
+                            {d.viewStatus[index] === 'ready' ? d.boundaryChecks?.[index] === 'passed' ? '人工标记：边界合格' : d.boundaryChecks?.[index] === 'failed' ? '人工标记：边界不合格' : '待边界人工检查' : d.viewStatus[index] === 'error' ? '生成失败' : d.viewStatus[index] === 'generating' ? '生成中' : '等待生成'}
                           </small>
+                          {isCurrentDraft(d.viewVersion) && <select aria-label={`${angle}边界检查`} disabled={!d.views[index] || d.viewStatus[index] !== 'ready'} value={d.boundaryChecks?.[index] || 'pending'} onClick={event => event.stopPropagation()} onChange={event => { const value = event.target.value as BoundaryCheck; updateDraft(d.id, item => { const checks = [...(item.boundaryChecks || Array(5).fill('pending'))]; checks[index] = value; return { ...item, boundaryChecks: checks }; }); }}><option value="pending">待边界人工检查</option><option value="passed">边界合格（人工）</option><option value="failed">边界不合格（人工）</option></select>}
                           <button aria-label={`下载${angle}`} disabled={!d.views[index]} onClick={(event) => { event.stopPropagation(); downloadView(index); }}><Download /></button>
                         </div>
                       </article>
@@ -2594,7 +2618,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <div className="sf4-angle-section">
                 <b>指定返修角度（可多选）</b>
                 <div className="sf4-angle-menu">
-                  {designAngles.map((angle, index) => (
+                  {draftViewLabels(d?.viewVersion).map((angle, index) => (
                     <button type="button" disabled={!d.views[index] || d.viewStatus[index] === 'generating'} aria-pressed={picks.includes(index)} className={picks.includes(index) ? 'on' : ''} onClick={() => toggle(index)} key={angle}>
                       {picks.includes(index) && <Check />}{angle}
                     </button>
@@ -2604,8 +2628,9 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <span>{picks.length ? `已选择 ${picks.length} 个返修角度` : '请先选择需要返修的角度'}</span>
               <div className="sf4-inline-revise">
                 <label htmlFor="inline-revision">返修要求</label>
+                <Button variant="outline" onClick={() => setPrompt("恢复锁定区：鞋舌、鞋底、鞋内/内里、内侧主体按该角度原鞋恢复，去除主题色扩散；其余设计、构图和摆位不变。")}>恢复锁定区</Button>
                 <Textarea id="inline-revision" rows={6} value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="例如：45°图保留原鞋摆位，左外侧与可见右外侧延续主稿；右内侧恢复原鞋，鞋头鞋跟仅保留必要衔接。" />
-                <small>只替换所选照片；参考本款左外侧主稿与全部五张原鞋。左内侧无直拍，遮挡细节需人工检查。</small>
+                <small>当前照片作为返修画布，各自原鞋作为保护区基准；主稿只参考设计状态。没有像素锁定或自动视觉验收。</small>
                 <Button disabled={!picks.length || !prompt.trim()} onClick={() => void revise()}><MessageSquareText />提交原位返修</Button>
               </div>
               <Button variant="outline" onClick={() => setCenterTab('views')}><FileImage />查看五角度成品</Button>
