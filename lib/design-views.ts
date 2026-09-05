@@ -18,6 +18,29 @@ export type OriginalViewId = typeof originalViews[number]['id'];
 export type FinishedViewId = typeof finishedViews[number]['id'];
 export type ImageMode = 'master' | 'view' | 'modify' | 'repair';
 export type OriginalPhoto<T> = { viewId: OriginalViewId; file: T };
+export function planBatchUploads<T extends { name: string }>(files: T[]) {
+  if (files.length !== 5) throw new Error('批量上传请一次选择 5 张照片；单张补传或替换请点击对应角度。');
+  const assigned = new Set<number>();
+  const pending: { file: T; index: number; byName: boolean }[] = [];
+  const matchers = [
+    /左(?:脚|鞋)?外(?:侧|测)|left[ _-]?(?:outer|outside|lateral)/i,
+    /右(?:脚|鞋)?外(?:侧|测)|right[ _-]?(?:outer|outside|lateral)/i,
+    /后跟|鞋跟|heel/i,
+    /45\s*[°度]|(?:^|[ _-])45(?=[ _.-]|$)|pair[ _-]?45/i,
+    /俯视|顶视|鸟瞰|overhead|(?:^|[ _-])(?:pair[ _-]?)?top(?=[ _.-]|$)/i,
+  ];
+  for (const file of files) {
+    if (/[左右](?:脚|鞋)?内(?:侧|测)|(?:left|right)[ _-]?(?:inner|medial)/i.test(file.name)) throw new Error(`“${file.name}”标为内侧；本组原鞋需要左右外侧，请重新选择。`);
+    const matches = matchers.flatMap((pattern, index) => pattern.test(file.name) ? [index] : []);
+    if (matches.length > 1) throw new Error(`“${file.name}”含多个角度名称，请使用单一角度名称或逐张上传。`);
+    const index = matches[0] ?? -1;
+    if (assigned.has(index)) throw new Error(`多张照片都标为“${originalViews[index].label}”，请检查所选照片。`);
+    if (index >= 0) assigned.add(index);
+    pending.push({ file, index, byName: index >= 0 });
+  }
+  const empty = originalViews.map((_, index) => index).filter(index => !assigned.has(index));
+  return pending.map(item => item.index >= 0 ? item : { ...item, index: empty.shift()! });
+}
 export const innerViewNotice = '左内侧为推导视图：五张原图没有左内侧直拍，需参考 45°、俯视和后跟可见细节；被遮挡区域无法保证准确还原，请人工检查。';
 
 const legacyIds = ['left_outer', 'left_inner', 'pair_heels', 'pair_45', 'pair_top'];

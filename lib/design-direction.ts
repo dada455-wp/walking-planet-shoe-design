@@ -8,6 +8,13 @@ export const directionOptions = {
 } as const;
 export type DesignDirection = { [K in keyof typeof directionOptions]: (typeof directionOptions)[K][number] } & { trendWeight: number };
 export const defaultDirection: DesignDirection = { emotion: '自动', colorLanguage: '自动', composition: '自动', graphic: '自动', logo: '自动', risk: 'Fresh', trendWeight: 0.5 };
+// Keep persisted/internal values compatible; the interface only displays Chinese labels.
+export const directionLabels: Record<string, string> = {
+  Block: '色块分区', Flow: '流动线条', Gradient: '渐变过渡', Interrupt: '局部打断',
+  Fade: '柔和褪色', Edge: '边缘强调', Layer: '层叠构图', Spray: '喷色效果', 'Raw Paint': '手绘笔触',
+  Safe: '稳妥设计', Fresh: '适度创新', Bold: '大胆探索', Experimental: '实验创作',
+};
+export function directionLabel(value: string) { return directionLabels[value] || value; }
 type Candidate = { id: string; status: string; category: string; creativeRisk: number; trendScore: number; emotion: string[]; techniques?: string[]; designDna?: { colorTension: number; colorRelation: string } };
 
 // This checks stated techniques, not physical feasibility or the contents of a photo.

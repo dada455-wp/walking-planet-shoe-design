@@ -6,6 +6,7 @@ import './workflow-v2.css';
 import './workflow-v3.css';
 import './workflow-v4.css';
 import './library-dna.css';
+import './upload-direction.css';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',

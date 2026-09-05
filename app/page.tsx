@@ -60,9 +60,9 @@ import {
 import type { LibraryEntry } from '@/lib/library-db';
 import { designDnaPrompt } from '@/lib/library-dna';
 import { uploadLibraryPhotos, analyzeLibraryPhotos, readJsonResponse } from '@/lib/library-client';
-import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, innerViewNotice, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
+import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, innerViewNotice, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
 
-type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId };
+type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId; assignedBy?: 'name' | 'order' | 'manual' };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
 type RunState = 'idle' | 'running' | 'paused' | 'ended';
 type LiveUpdateMode = 'rule' | 'paired' | 'design_only';
@@ -322,6 +322,17 @@ const toeTreatments = [
   '鞋头可保留原色作为整体留白，由当前配色关系决定',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.20',
+    date: '2026-09-05',
+    title: '批量上传与中文设计方向菜单',
+    items: [
+      '原鞋支持一次选择五张，按明确角度文件名分配；无法识别时按文件列表顺序放入并提示核对，保留单张删除和替换',
+      '上传区改为紧凑缩略图列表，显示角度、文件名与上传反馈；整组处理失败保留原组，避免新旧鞋照片混用',
+      '设计方向菜单全部显示中文，使用不透明底色、清晰选中态、受限滚动高度和靠近控件的稳定展开位置',
+      '保留五视角协议、设计库和制作规则；49 项逻辑测试与类型检查通过，覆盖角度分配、菜单中文及既有功能；未调用付费生图，页面实际操作效果待使用者核对',
+    ],
+  },
   {
     version: 'V2.19', date: '2026-09-05', title: '制作边界优先',
     items: [
@@ -972,6 +983,9 @@ function GeneratedImage({
 }
 
 function ShoeWorkspace({ account }: { account: AccountInfo }) {
+  const [uploadBusy, setUploadBusy] = useState(false);
+  const uploadBusyRef = useRef(false);
+  const [uploadFeedback, setUploadFeedback] = useState<{ text: string; error?: boolean } | null>(null);
   const [direction, setDirection] = useState<DesignDirection>({ ...defaultDirection });
   const [uploads, setUploads] = useState<Array<Upload | undefined>>(
       Array.from({ length: 5 }),
@@ -1162,24 +1176,56 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   }, [uploads, batch, direction, selectedMaterials, materialCatalog, serviceReady]);
 
   async function setUploadAt(index: number, file?: File) {
-    if (!file) return;
-    setMessage(`正在整理“${uploadAngles[index]}”照片…`);
-    const compressed = await compressImage(file);
-    const prepared = {
-      file: compressed,
-      url: URL.createObjectURL(compressed),
-      name: file.name,
-      viewId: originalViews[index].id,
-    };
-    setUploads((current) => {
-      const next = [...current];
-      if (next[index]) URL.revokeObjectURL(next[index]!.url);
-      next[index] = prepared;
-      return next;
-    });
-    setMessage(`“${uploadAngles[index]}”已放入正确位置。`);
+    if (!file || uploadBusyRef.current) return;
+    uploadBusyRef.current = true; setUploadBusy(true);
+    setUploadFeedback({ text: `正在处理“${uploadAngles[index]}”…` });
+    try {
+      const compressed = await compressImage(file);
+      const prepared: Upload = { file: compressed, url: URL.createObjectURL(compressed), name: file.name, viewId: originalViews[index].id, assignedBy: 'manual' };
+      setUploads(current => {
+        const next = [...current];
+        if (next[index]) URL.revokeObjectURL(next[index]!.url);
+        next[index] = prepared;
+        return next;
+      });
+      materialRecommendationDone.current = false;
+      setUploadFeedback({ text: `“${uploadAngles[index]}”已上传。其他角度保持不变。` });
+    } catch {
+      setUploadFeedback({ text: `“${file.name}”无法读取，原照片未更改。请使用有效的 JPG、PNG 或 WebP 照片重试。`, error: true });
+    } finally { uploadBusyRef.current = false; setUploadBusy(false); }
+  }
+  async function setUploadBatch(files: File[]) {
+    if (!files.length || uploadBusyRef.current) return;
+    let plan: ReturnType<typeof planBatchUploads<File>>;
+    try { plan = planBatchUploads(files); } catch (error) {
+      setUploadFeedback({ text: error instanceof Error ? error.message : '请选择正确的五张原鞋照片。', error: true }); return;
+    }
+    uploadBusyRef.current = true; setUploadBusy(true);
+    const prepared: Upload[] = [];
+    let committed = false;
+    let currentName = '';
+    try {
+      for (const [step, item] of plan.entries()) {
+        currentName = item.file.name;
+        setUploadFeedback({ text: `正在整理照片 ${step + 1}/5…` });
+        const compressed = await compressImage(item.file);
+        prepared[item.index] = { file: compressed, url: URL.createObjectURL(compressed), name: item.file.name, viewId: originalViews[item.index].id, assignedBy: item.byName ? 'name' : 'order' };
+      }
+      // Commit the whole set only after every image decoded successfully.
+      setUploads(previous => { previous.forEach(item => item && URL.revokeObjectURL(item.url)); return prepared; });
+      committed = true;
+      materialRecommendationDone.current = false;
+      const guessed = plan.filter(item => !item.byName).length;
+      setUploadFeedback({ text: guessed ? `5 张已上传，其中 ${guessed} 张按文件列表顺序放入，请核对角度；错误的可单独删除或替换。` : '5 张已按角度文件名放入，请核对缩略图；需要调整的可单独删除或替换。' });
+    } catch {
+      setUploadFeedback({ text: `“${currentName}”无法读取，本次整组未替换，原照片仍保留。请检查图片格式后重新选择五张。`, error: true });
+    } finally {
+      if (!committed) prepared.forEach(item => item && URL.revokeObjectURL(item.url));
+      uploadBusyRef.current = false; setUploadBusy(false);
+    }
   }
   function remove(index: number) {
+    if (uploadBusyRef.current) return;
     setUploads((current) => {
       const item = current[index];
       if (item) URL.revokeObjectURL(item.url);
@@ -1188,8 +1234,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       return next;
     });
     setReady(false);
-    generationStarted.current = false;
-    setWorkflowState('idle');
+    setUploadFeedback({ text: `已移除“${uploadAngles[index]}”。点击该角度补传，其他照片保留。` });
   }
   function updateDraft(id: string, updater: (draft: Draft) => Draft) {
     setDrafts((current) =>
@@ -1315,6 +1360,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   }
 
   async function startDesign(count = amount) {
+    if (uploadBusyRef.current) { setMessage('照片正在处理，请完成后再开始设计。'); return; }
     if (!ready || !validOriginalSet(uploads)) {
       setMessage('请先上传完整的五张原鞋照片。');
       return;
@@ -1957,6 +2003,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     setMessage(failed ? `${selected.length - failed}/${selected.length} 张返修完成，${failed} 张失败，已保留原图和修改要求，可重试。` : '所选角度已原位返修，使用本款主稿与全部原鞋依据；请放大人工检查。');
   }
   function resetProject() {
+    if (uploadBusyRef.current) return;
+    setUploadFeedback(null);
     uploads.forEach((item) => item && URL.revokeObjectURL(item.url));
     setUploads(Array.from({ length: 5 }));
     setDrafts([]);
@@ -2049,7 +2097,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.19</span>
+            开发日志 <span>V2.20</span>
           </Button>
         )}
         <Button
@@ -2060,7 +2108,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           <Settings2 />
           中转站设置
         </Button>
-        <Button onClick={resetProject}>
+        <Button onClick={resetProject} disabled={uploadBusy}>
           <Plus />
           新建项目
         </Button>
@@ -2070,46 +2118,50 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       </header>
       <div className="sf4-layout">
         <aside className="sf4-upload">
-          <div className="sf4-panel-title">
+          <div className="sf4-panel-title sf-upload-intro">
             <span>01 · 原鞋照片</span>
             <h2>上传 5 个视角</h2>
             <p>满 5 张后点击“开始设计”</p>
           </div>
-          <div className="sf4-drop sf4-drop-guide">
-            <i><UploadCloud /></i>
-            <b>按角度逐张上传</b>
-            <span>点击对应位置选择照片，系统不再按文件名或选择顺序猜测</span>
-            <small>输入第二张为右外侧；成品第二张为左内侧推导图，不是一一同角度复制。</small>
+          <div className="sf-batch-upload">
+            <input id="shoe-batch-upload" type="file" accept="image/*" multiple hidden disabled={uploadBusy} onChange={event => { const files = Array.from(event.target.files || []); event.target.value = ''; void setUploadBatch(files); }} />
+            <button type="button" disabled={uploadBusy} onClick={() => document.getElementById('shoe-batch-upload')?.click()}>{uploadBusy ? <LoaderCircle /> : <UploadCloud />}{uploadBusy ? '正在处理照片…' : '一次选择 5 张照片'}</button>
+            <p>优先按角度文件名分配；未识别的按文件列表顺序放入。上传后可单张删除、替换。</p>
+            <p>左外侧 · 右外侧 · 双脚后跟 · 整双鞋45° · 整双鞋俯视</p>
           </div>
-          <div className="sf4-slots">
+          {uploadFeedback && <div className="sf-upload-feedback" role="status" aria-live="polite" data-error={Boolean(uploadFeedback.error)}>{uploadFeedback.text}</div>}
+          <div className="sf4-slots sf-upload-slots" aria-busy={uploadBusy}>
             {uploadAngles.map((angle, index) => (
               <article
                 className={uploads[index] ? 'filled' : ''}
                 key={angle}
-                onClick={(event) => {
-                  if ((event.target as HTMLElement).closest('button')) return;
-                  document.getElementById(`shoe-angle-${index}`)?.click();
-                }}
               >
                 <input
                   id={`shoe-angle-${index}`}
                   hidden
                   type="file"
                   accept="image/*"
+                  disabled={uploadBusy}
                   onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; void setUploadAt(index, file); }}
                 />
-                {uploads[index] ? (
+                <button type="button" className="sf-photo-pick" disabled={uploadBusy} aria-label={`${uploads[index] ? '替换' : '上传'}${angle}照片`} onClick={() => document.getElementById(`shoe-angle-${index}`)?.click()}>{uploads[index] ? (
                   <img src={uploads[index].url} alt={uploadedViewId(uploads[index], index) === 'left_inner' ? '旧版左内侧原图，尚未更换' : angle} />
                 ) : (
                   <FileImage />
-                )}
-                <div>
-                  <span>0{index + 1}</span>
-                  <b>{angle}</b>
-                  <small>{uploads[index] ? uploadedViewId(uploads[index], index) !== originalViews[index].id ? '保留的旧版左内侧 · 请更换为右外侧' : '位置已锁定 · 点击更换' : '点击上传此角度'}</small>
+                )}</button>
+                <div className="sf-photo-info">
+                  <b>{index + 1}. {angle}</b>
+                  {uploads[index] && <span className="sf-photo-name" title={uploads[index].name}>{uploads[index].name}</span>}
+                  <small>{uploads[index] ? uploadedViewId(uploads[index], index) !== originalViews[index].id ? '旧版左内侧 · 请更换右外侧' : uploads[index].assignedBy === 'order' ? '按列表顺序放入 · 请核对' : uploads[index].assignedBy === 'name' ? '按文件名分配 · 请核对' : '已上传' : '尚未上传'}</small>
+                  <button type="button" disabled={uploadBusy} onClick={() => document.getElementById(`shoe-angle-${index}`)?.click()}>{uploads[index] ? '替换照片' : '单张上传'}</button>
                 </div>
                 {uploads[index] && (
                   <button
+                    type="button"
+                    className="sf-remove-photo"
+                    aria-label={`删除${angle}照片`}
+                    title={`删除${angle}照片`}
+                    disabled={uploadBusy}
                     onClick={(event) => {
                       event.stopPropagation();
                       remove(index);
