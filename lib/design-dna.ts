@@ -23,6 +23,7 @@ export type DesignDNA = {
 
 const string = (v: unknown, max = 600) => typeof v === 'string' ? v.trim().slice(0, max) : '';
 const list = (v: unknown) => Array.isArray(v) ? v.map((x) => string(x, 240)).filter(Boolean).slice(0, 10) : [];
+export const DEFAULT_ANALYSIS_MODEL = 'gpt-5.6-sol';
 
 export function parseDesignDNA(content: string, mode: DesignDNA['mode']): DesignDNA {
   const unwrapped = content.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
@@ -79,8 +80,8 @@ designDna 必须是可直接入库的完整对象：tier:"daily"|"season"|"class
 export function analysisConfig(overrides: { baseUrl?: string; apiKey?: string; model?: string }, defaults: { baseUrl?: string; apiKey?: string; model?: string } = {}) {
   const baseUrl = (overrides.baseUrl || defaults.baseUrl || '').trim().replace(/\/+$/, '');
   const apiKey = (overrides.apiKey || defaults.apiKey || '').trim();
-  const model = (overrides.model || defaults.model || '').trim();
-  if (!baseUrl || !apiKey || !model) throw new Error('请在“中转站设置”保存地址、Key 和支持图片输入的“照片解构模型”，再点击自动解构。照片已保存，无需重传。');
+  const model = (overrides.model || defaults.model || DEFAULT_ANALYSIS_MODEL).trim();
+  if (!baseUrl || !apiKey) throw new Error('请在“中转站设置”保存地址和 Key，再点击自动解构。照片已保存，无需重传。');
   let url: URL;
   try { url = new URL(baseUrl); } catch { throw new Error('中转站地址格式不正确。'); }
   if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || /^(localhost|127\.|0\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|\[)/i.test(url.hostname))

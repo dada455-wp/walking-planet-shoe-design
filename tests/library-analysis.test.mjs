@@ -117,11 +117,17 @@ test('single-group cross-category photos are automatically structured and activa
   const saved = fixture.sqlite.prepare('SELECT status, design_dna FROM design_library_entries WHERE id=?').get(id);
   assert.equal(saved.status, 'active'); assert.deepEqual(JSON.parse(saved.design_dna).sourceCategories, ['汽车']);
 });
-test('missing vision model retains uploaded assets without turning a pending item into a failed analysis', async () => {
+test('blank analysis model automatically uses the library default and activates uploaded DNA', async () => {
   const id = await upload(); const response = await analyze.POST(request(id, { analysisModel: '' }));
+  assert.equal((await events(response)).at(-1).ok, true);
+  assert.equal(fixture.calls[0].body.model, 'gpt-5.6-sol');
+  assert.equal(fixture.sqlite.prepare('SELECT status FROM design_reference_intakes WHERE entry_id=?').get(id).status, 'completed');
+  assert.equal(fixture.sqlite.prepare('SELECT status FROM design_library_entries WHERE id=?').get(id).status, 'active');
+});
+test('missing relay credentials retains uploaded assets without turning a pending item into a failed analysis', async () => {
+  const id = await upload(); const response = await analyze.POST(request(id, { relayApiKey: '', analysisModel: '' }));
   assert.equal(response.status, 400); assert.equal(fixture.calls.length, 0); assert.equal(fixture.assets.size, 2);
-  const row = fixture.sqlite.prepare('SELECT status FROM design_reference_intakes WHERE entry_id=?').get(id); assert.equal(row.status, 'pending_analysis');
-  assert.equal(fixture.sqlite.prepare('SELECT status FROM design_library_entries WHERE id=?').get(id).status, 'draft');
+  assert.equal(fixture.sqlite.prepare('SELECT status FROM design_reference_intakes WHERE entry_id=?').get(id).status, 'pending_analysis');
 });
 test('empty response does not activate DNA; retry uses saved photos and succeeds', async () => {
   const id = await upload(); globalThis.fetch = async () => new Response('');

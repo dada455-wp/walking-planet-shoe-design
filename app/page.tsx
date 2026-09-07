@@ -329,6 +329,14 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.27', date: '2026-09-07', title: '上传即入库并自动解构',
+    items: [
+      '图片上传后直接进入鞋类设计趋势参考库，系统自动选择看图模型并开始解构',
+      '移除照片解构模型的手工配置，已有待采用照片可直接批量重试并更新 DNA 库',
+      '仅需保存中转站地址和 Key；照片、失败记录和重试能力继续保留',
+    ],
+  },
+  {
     version: 'V2.26', date: '2026-09-07', title: '中转站配置可见校验',
     items: [
       '修复设置未保存却显示“已启用”的误导状态，直接在设置窗口提示缺少或无效字段',
@@ -1083,7 +1091,6 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   const [relayBaseUrl, setRelayBaseUrl] = useState(''),
     [relayApiKey, setRelayApiKey] = useState(''),
     [relayModel, setRelayModel] = useState('gpt-image-2'),
-    [analysisModel, setAnalysisModel] = useState(''),
     [settingsError, setSettingsError] = useState('');
   const analyzingRef = useRef(new Set<string>());
   const [analyzingIds, setAnalyzingIds] = useState<string[]>([]),
@@ -1119,13 +1126,11 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           baseUrl?: string;
           apiKey?: string;
           model?: string;
-          analysisModel?: string;
         };
         if (relay.baseUrl && relay.apiKey) {
           setRelayBaseUrl(relay.baseUrl);
           setRelayApiKey(relay.apiKey);
           setRelayModel(relay.model || 'gpt-image-2');
-          setAnalysisModel(relay.analysisModel || '');
           setServiceReady(true);
           return;
         }
@@ -2188,7 +2193,6 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     const baseUrl = relayBaseUrl.trim().replace(/\/+$/, '');
     const apiKey = relayApiKey.trim();
     const model = relayModel.trim() || 'gpt-image-2';
-    const visionModel = analysisModel.trim();
     setSettingsError('');
     if (!baseUrl || !apiKey) {
       setSettingsError('请完整填写中转站 Base URL 和 API Key。');
@@ -2201,17 +2205,12 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       setSettingsError('Base URL 必须是完整的 HTTPS 地址，例如 https://example.com/v1。');
       return;
     }
-    if (isAdmin && !visionModel) {
-      setSettingsError('请填写支持图片输入和 /chat/completions 的“照片解构模型”。');
-      return;
-    }
     localStorage.setItem(
       'soleform-relay',
-      JSON.stringify({ baseUrl, apiKey, model, analysisModel: visionModel }),
+      JSON.stringify({ baseUrl, apiKey, model }),
     );
     setRelayBaseUrl(baseUrl);
     setRelayModel(model);
-    setAnalysisModel(visionModel);
     setServiceReady(true);
     setSettingsDialog(false);
     setMessage('中转站已连接，可上传五张原鞋照片开始生成。');
@@ -2270,7 +2269,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.26</span>
+            开发日志 <span>V2.27</span>
           </Button>
         )}
         <Button
@@ -2899,18 +2898,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               />
               <small>填写中转站实际支持的图片编辑模型。</small>
             </label>
-            {isAdmin && <label>
-              <b>照片解构模型</b>
-              <input value={analysisModel} onChange={(event) => setAnalysisModel(event.target.value)} placeholder="填写中转站支持的看图分析模型名称" />
-              <small>上传设计参考照片时使用，需要支持图片输入和 /chat/completions。沿用上方地址和 Key，保存一次即可。</small>
-            </label>}
           </div>
           {settingsError && <p className="sf4-settings-error" role="alert">{settingsError}</p>}
           <div className="sf4-settings-note">
             <ShieldCheck />
             <p>
-              <b>{serviceReady && (!isAdmin || analysisModel.trim()) ? '本设备配置已保存' : '尚未完成本设备配置'}</b>
-              <span>{isAdmin && !analysisModel.trim() ? '照片解构模型不能为空；填写完整后点击“保存并记住”。' : '用于图片设计、角度返修和设计参考照片自动解构。'}</span>
+              <b>{serviceReady ? '本设备配置已保存' : '尚未完成本设备配置'}</b>
+              <span>保存地址和 Key 后，参考图片会直接进入鞋类设计趋势参考库，由系统自动选择模型解构并更新 DNA 库。</span>
             </p>
           </div>
           <DialogFooter>

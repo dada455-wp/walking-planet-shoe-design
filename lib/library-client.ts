@@ -35,12 +35,12 @@ export async function uploadLibraryPhotos(mode: string, name: string, note: stri
 }
 
 export async function analyzeLibraryPhotos(entryId: string, onProgress: (message: string) => void) {
-  let relay: { baseUrl?: string; apiKey?: string; analysisModel?: string } = {};
+  let relay: { baseUrl?: string; apiKey?: string } = {};
   try { relay = JSON.parse(localStorage.getItem('soleform-relay') || '{}'); } catch { /* server config remains usable */ }
   const abort = new AbortController(), timeout = setTimeout(() => abort.abort(), 180_000);
   try {
     const response = await fetch('/api/library/analyze', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: abort.signal,
-      body: JSON.stringify({ entryId, relayBaseUrl: relay.baseUrl, relayApiKey: relay.apiKey, analysisModel: relay.analysisModel }) });
+      body: JSON.stringify({ entryId, relayBaseUrl: relay.baseUrl, relayApiKey: relay.apiKey }) });
     if (!response.ok || !response.headers.get('content-type')?.includes('application/x-ndjson')) {
       const result = await readJsonResponse<{ ok?: boolean; alreadyCompleted?: boolean }>(response);
       if (!result.ok || !result.alreadyCompleted) throw new Error('未收到已完成的解构结果，照片已保留，请查看设计库后重试。');

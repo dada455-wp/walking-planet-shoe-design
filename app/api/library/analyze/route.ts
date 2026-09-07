@@ -8,7 +8,7 @@ type Intake = { entry_id: string; mode: 'paired' | 'design_only'; original_keys:
 export async function POST(request: Request) {
   const auth = await requireInternalAdmin(request);
   if (auth.response) return auth.response;
-  let body: { entryId?: string; relayBaseUrl?: string; relayApiKey?: string; analysisModel?: string };
+  let body: { entryId?: string; relayBaseUrl?: string; relayApiKey?: string };
   try {
     const parsed = await request.json();
     if (!parsed || typeof parsed !== 'object' || Object.values(parsed).some((v) => typeof v !== 'string')) throw new Error('invalid');
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   if (intake.status === 'completed') return Response.json({ ok: true, entryId, alreadyCompleted: true });
   let config;
   try {
-    config = analysisConfig({ baseUrl: body.relayBaseUrl, apiKey: body.relayApiKey, model: body.analysisModel }, {
+    config = analysisConfig({ baseUrl: body.relayBaseUrl, apiKey: body.relayApiKey }, {
       baseUrl: process.env.OPENAI_BASE_URL, apiKey: process.env.OPENAI_API_KEY, model: process.env.OPENAI_ANALYSIS_MODEL,
     });
   } catch (error) {
