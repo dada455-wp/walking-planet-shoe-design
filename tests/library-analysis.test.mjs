@@ -10,8 +10,8 @@ async function load(path, replacements = {}) {
   const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
   return import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 }
-const core = await load('lib/design-dna.ts');
 globalThis.__libraryDna = await load('lib/library-dna.ts');
+const core = await load('lib/design-dna.ts', { "import { parseDesignDna, sourceCategories, type DesignDna } from './library-dna';": 'const {parseDesignDna,sourceCategories}=globalThis.__libraryDna;' });
 const client = await load('lib/library-client.ts');
 globalThis.__dnaCore = core;
 let fixture;
@@ -30,7 +30,17 @@ const library = await load('app/api/library/route.ts', {
   "import {\n  libraryAssets,\n  libraryDb,\n  parseList,\n  rowToEntry,\n  type LibraryEntry,\n} from '@/lib/library-db';": 'const {libraryAssets,libraryDb,parseList,rowToEntry}=globalThis.__dnaDb;',
   "import { requireInternalAdmin, requireInternalUser } from '@/lib/internal-auth';": 'const requireInternalAdmin = async () => ({}); const requireInternalUser = requireInternalAdmin;',
 });
-const upstreamDNA = { isShoe: true, summary: '冷暖分区与后跟焦点', confidence: 'high', observedChanges: ['外侧后跟增加橙色'], boundaries: ['原图观察：外侧皮面分色', '网站可用范围：仅外侧，保留鞋舌内里网面'], palette: ['灰蓝主色约70%', '橙色强调约10%'], composition: '后重前轻，原鞋留白', techniques: ['推断：皮面遮罩喷色'], materialFit: ['皮革'], emotion: ['推断：活力'], cultureElements: [], meaning: '未发现明确文化意义', reusablePatterns: ['暖色焦点与冷色基底形成比例关系'], avoidCopying: ['不复制品牌标识', '不改变鞋头正面'], uncertainties: ['光照可能影响色相判断'] };
+const structuredDna = {
+  tier: 'daily', aliases: [], sourceCategories: ['鞋类'], season: '照片入库',
+  sourceNote: '原鞋与成品照片对比', evidence: '照片视觉观察；无销售数据。',
+  colors: [{ role: '主色', name: '灰蓝', hex: '#667788', percent: 70 }, { role: '辅色', name: '原鞋留白', hex: '#EEEEEA', percent: 20 }, { role: '强调色', name: '橙色', hex: '#E66B2E', percent: 10 }],
+  colorRelation: '冷色主导，暖色小面积聚焦', colorTension: 4,
+  expression: '后重前轻，保留前部留白', logoStrategy: '保持位置和识别性，仅随主色调整对比',
+  meaning: '活力与稳定的平衡', transferability: '按其他鞋型的外侧可设计裁片重新分配冷暖比例，保护鞋舌、内侧、鞋口与鞋底。',
+  production: '皮面遮罩喷色；保留原材质，待实鞋评估附着与耐折并先做试样。',
+  commercialTags: ['冷暖对比'], commercialEvidence: '未验证销售表现。',
+};
+const upstreamDNA = { isUsableReference: true, isShoe: true, referenceType: 'shoe', summary: '冷暖分区与后跟焦点', confidence: 'high', observedChanges: ['外侧后跟增加橙色'], boundaries: ['原图观察：外侧皮面分色', '网站可用范围：仅外侧，保留鞋舌内里网面'], palette: ['灰蓝主色约70%', '橙色强调约10%'], composition: '后重前轻，原鞋留白', techniques: ['推断：皮面遮罩喷色'], materialFit: ['皮革'], emotion: ['推断：活力'], cultureElements: [], meaning: '未发现明确文化意义', reusablePatterns: ['暖色焦点与冷色基底形成比例关系'], avoidCopying: ['不复制品牌标识', '不改变鞋头正面'], uncertainties: ['光照可能影响色相判断'], designDna: structuredDna };
 const request = (entryId, extra = {}) => new Request('https://site.test/api/library/analyze', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ entryId, relayBaseUrl: 'https://relay.example/v1/images/edits', relayApiKey: 'fixture-key', analysisModel: 'fixture-vision', ...extra }) });
 const events = async (response) => (await response.text()).trim().split('\n').map(JSON.parse);
 const savedFetch = globalThis.fetch;
@@ -92,13 +102,20 @@ test('paired upload → real route sends labeled images → atomically activates
   const entry = result.entries.find((x) => x.id === id);
   assert.equal(entry.status, 'active'); assert.deepEqual(entry.analysis.dna.reusablePatterns, upstreamDNA.reusablePatterns);
   assert.deepEqual(entry.analysis.dna.cultureElements, []); assert.equal(entry.analysis.status, 'completed');
+  assert.equal(entry.designDna.colors.reduce((sum, color) => sum + color.percent, 0), 100);
+  assert.deepEqual(entry.designDna.sourceCategories, ['鞋类']);
   assert.equal(JSON.stringify(result).includes('fixture-key'), false);
 });
-test('design-only does not invent before/after certainty', async () => {
+test('single-group cross-category photos are automatically structured and activated without pretending before/after certainty', async () => {
+  const crossCategory = { ...upstreamDNA, isShoe: false, referenceType: 'cross_category',
+    summary: '汽车银灰与荧光黄速度层次', designDna: { ...structuredDna, sourceCategories: ['汽车'], sourceNote: '汽车灵感照片', colors: [{ role: '主色', name: '合金银', hex: '#A8ADB2', percent: 75 }, { role: '强调色', name: '荧光黄', hex: '#E5F14A', percent: 15 }, { role: '压重色', name: '炭黑', hex: '#24272A', percent: 10 }] } };
+  globalThis.fetch = async (url, init) => { fixture.calls.push({ url, init, body: JSON.parse(init.body) }); return Response.json({ choices: [{ message: { content: JSON.stringify(crossCategory) } }] }); };
   const id = await upload('design_only'); await events(await analyze.POST(request(id)));
   const row = fixture.sqlite.prepare('SELECT analysis_json FROM design_reference_intakes WHERE entry_id=?').get(id);
   const dna = JSON.parse(row.analysis_json); assert.equal(dna.mode, 'design_only'); assert.equal(dna.confidence, 'medium');
   assert.match(dna.uncertainties[0], /无法确认/); assert.equal(fixture.calls[0].body.messages[0].content.filter((x) => x.type === 'image_url').length, 1);
+  const saved = fixture.sqlite.prepare('SELECT status, design_dna FROM design_library_entries WHERE id=?').get(id);
+  assert.equal(saved.status, 'active'); assert.deepEqual(JSON.parse(saved.design_dna).sourceCategories, ['汽车']);
 });
 test('missing vision model retains uploaded assets, marks failure and makes zero upstream calls', async () => {
   const id = await upload(); const response = await analyze.POST(request(id, { analysisModel: '' }));
@@ -141,7 +158,22 @@ test('malformed body and missing reference fail without calls', async () => {
 test('incomplete JSON/non-shoe result is rejected; no placeholder is labeled analyzed', () => {
   assert.throws(() => core.parseDesignDNA('{}', 'paired'));
   assert.throws(() => core.parseDesignDNA(JSON.stringify({ ...upstreamDNA, boundaries: [] }), 'paired'));
+  assert.throws(() => core.parseDesignDNA(JSON.stringify({ ...upstreamDNA, designDna: { ...structuredDna, colors: structuredDna.colors.slice(0, 1) } }), 'paired'), /DNA 结构不完整/);
+  assert.doesNotThrow(() => core.parseDesignDNA(JSON.stringify({ ...upstreamDNA, isShoe: false, referenceType: 'cross_category', designDna: { ...structuredDna, sourceCategories: ['艺术'] } }), 'design_only'));
+  assert.throws(() => core.parseDesignDNA(JSON.stringify({ ...upstreamDNA, isShoe: false, referenceType: 'cross_category' }), 'paired'), /原鞋/);
   assert.throws(() => core.parseDesignDNA('not-json', 'paired'));
+});
+test('malformed structured DNA is automatically repaired once before activation', async () => {
+  const id = await upload(); let calls = 0;
+  globalThis.fetch = async (url, init) => {
+    fixture.calls.push({ url, init, body: JSON.parse(init.body) }); calls++;
+    const result = calls === 1 ? { ...upstreamDNA, designDna: { ...structuredDna, colors: structuredDna.colors.slice(0, 1) } } : upstreamDNA;
+    return Response.json({ choices: [{ message: { content: JSON.stringify(result) } }] });
+  };
+  const result = (await events(await analyze.POST(request(id)))).at(-1);
+  assert.equal(result.ok, true); assert.equal(calls, 2);
+  assert.equal(fixture.calls[1].body.messages.length, 3);
+  assert.equal(fixture.sqlite.prepare('SELECT status FROM design_library_entries WHERE id=?').get(id).status, 'active');
 });
 test('endpoint resolution supports existing image URLs, host roots, and full chat URLs', () => {
   for (const baseUrl of ['https://relay.example', 'https://relay.example/v1', 'https://relay.example/v1/images/edits', 'https://relay.example/v1/chat/completions'])

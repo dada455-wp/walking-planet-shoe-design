@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { originalViews, finishedViews, targetViewContract } from '../lib/design-views.ts';
 
 function exactSignature(image) {
   return createHash('sha256').update(image).digest('hex');
@@ -45,7 +46,7 @@ assert.notEqual(
 );
 
 const results = [];
-for (const count of [5, 10, 15, 20]) results.push(await runBatch(count));
+for (const count of [1, 3, 5, 10, 15, 20, 30]) results.push(await runBatch(count));
 
 const pageSource = readFileSync(
   fileURLToPath(new URL('../app/page.tsx', import.meta.url)),
@@ -55,10 +56,12 @@ const apiSource = readFileSync(
   fileURLToPath(new URL('../app/api/design/route.ts', import.meta.url)),
   'utf8',
 );
-for (const angle of ['左外侧', '左内侧', '双脚后跟', '整双鞋 45°', '整双鞋俯视'])
-  assert.ok(pageSource.includes(`'${angle}'`), `必须包含固定角度：${angle}`);
-assert.ok(
-  pageSource.includes('const designSourceIndexes = [0, 1, 2, 3, 4]'),
+assert.deepEqual(
+  finishedViews.map(view => view.label),
+  ['左外侧', '右外侧', '双脚后跟', '整双鞋 45°', '整双鞋俯视'],
+);
+assert.deepEqual(
+  finishedViews.map(view => view.originalId), originalViews.map(view => view.id),
   '五张成品必须与五个上传槽位一一对应',
 );
 const styleBlock = pageSource.match(/const styleSystems = \[([\s\S]*?)\] as const;/)?.[1] || '';
@@ -68,7 +71,9 @@ assert.equal(
   '20 款任务需要 20 种不同风格体系',
 );
 assert.ok(apiSource.includes('same lace must use one continuous'), '鞋带必须整体一致改色');
-assert.ok(apiSource.includes('LEFT INNER / LEFT MEDIAL'), '左内侧必须使用独立保护规则');
+for (const view of finishedViews) {
+  assert.ok(targetViewContract(view.id, 'view').includes('medial main panels unchanged'), '所有角度必须保留内侧保护规则');
+}
 
 console.log(
   JSON.stringify({

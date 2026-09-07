@@ -47,7 +47,7 @@ export async function POST(request: Request) {
         const ruleRows = await db.prepare("SELECT name, summary FROM design_library_entries WHERE category='rule' AND status='active' ORDER BY updated_at DESC").all<{ name: string; summary: string }>();
         const content: unknown[] = [{ type: 'text', text: analysisPrompt(intake.mode, intake.source_note, ruleRows.results.map((r) => `${r.name}：${r.summary}`)) }];
         let total = 0;
-        for (const [label, keys] of [['原鞋', parseList(intake.original_keys)], ['设计成品', parseList(intake.design_keys)]] as const) {
+        for (const [label, keys] of [['原鞋', parseList(intake.original_keys)], [intake.mode === 'paired' ? '设计成品' : '跨品类灵感', parseList(intake.design_keys)]] as const) {
           let index = 0;
           for (const key of keys) {
             if (abort.signal.aborted) throw new Error('analysis_timeout');
@@ -65,13 +65,13 @@ export async function POST(request: Request) {
         const finished = new Date().toISOString();
         // Both the usable entry and its analysis record commit together; a newer retry wins.
         const results = await db.batch([
-          db.prepare(`UPDATE design_library_entries SET status='active', summary=?, emotion=?, palette=?, composition=?, techniques=?, culture_elements=?, material_fit=?, updated_at=? WHERE id=? AND EXISTS (SELECT 1 FROM design_reference_intakes WHERE entry_id=? AND analysis_token=? AND status='analyzing')`)
-            .bind(dna.summary, JSON.stringify(dna.emotion), JSON.stringify(dna.palette), dna.composition, JSON.stringify(dna.techniques), JSON.stringify(dna.cultureElements), JSON.stringify(dna.materialFit), finished, entryId, entryId, token),
+          db.prepare(`UPDATE design_library_entries SET status='active', summary=?, emotion=?, palette=?, composition=?, techniques=?, culture_elements=?, material_fit=?, design_dna=?, updated_at=? WHERE id=? AND EXISTS (SELECT 1 FROM design_reference_intakes WHERE entry_id=? AND analysis_token=? AND status='analyzing')`)
+            .bind(dna.summary, JSON.stringify(dna.emotion), JSON.stringify(dna.designDna.colors.map(color => `${color.name} ${color.percent}%`)), dna.designDna.expression, JSON.stringify(dna.techniques), JSON.stringify(dna.cultureElements), JSON.stringify(dna.materialFit), JSON.stringify(dna.designDna), finished, entryId, entryId, token),
           db.prepare("UPDATE design_reference_intakes SET status='completed', analysis_json=?, analysis_error='', updated_at=? WHERE entry_id=? AND analysis_token=? AND status='analyzing'")
             .bind(JSON.stringify(dna), finished, entryId, token),
         ]);
         if (!results[0].meta.changes || !results[1].meta.changes) throw new Error('这组记录已被删除或由另一请求接管，请刷新设计库查看。');
-        send({ ok: true, stage: 'completed', entryId, message: '解构成功，DNA 已启用，下次新设计可使用。' });
+        send({ ok: true, stage: 'completed', entryId, message: '自动解构完成，完整跨品类 DNA 已写入并启用。' });
       } catch (error) {
         const message = abort.signal.aborted ? '照片解构超过 150 秒或连接已中断，照片已保留，请点击重试解构。' : error instanceof Error ? error.message : '照片解构失败，请重试。';
         try { await db.prepare("UPDATE design_reference_intakes SET status='failed', analysis_error=?, updated_at=? WHERE entry_id=? AND analysis_token=? AND status='analyzing'")

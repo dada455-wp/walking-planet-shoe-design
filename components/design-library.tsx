@@ -127,7 +127,9 @@ export function DesignLibrary({
   onReload,
   onNotice,
   onAnalyze,
+  onAnalyzeAll,
   analyzingIds,
+  batchAnalyzing,
 }: {
   open: boolean;
   onOpenChange: (value: boolean) => void;
@@ -135,7 +137,9 @@ export function DesignLibrary({
   onReload: () => Promise<void>;
   onNotice: (value: string) => void;
   onAnalyze: (entryId: string) => Promise<void>;
+  onAnalyzeAll: (entryIds: string[]) => Promise<void>;
   analyzingIds: string[];
+  batchAnalyzing: boolean;
 }) {
   const [tab, setTab] = useState('all'),
     [editor, setEditor] = useState(false),
@@ -158,6 +162,9 @@ export function DesignLibrary({
       (entry) => entry.status === 'active',
     ).length,
     draftCount = entries.filter((entry) => entry.status === 'draft').length;
+  const pendingPhotoEntries = entries.filter(
+    (entry) => entry.sourceType === 'photo_intake' && entry.analysis?.status !== 'completed',
+  );
 
   async function save() {
     if (!form.name.trim()) {
@@ -222,7 +229,7 @@ export function DesignLibrary({
       return;
     }
     if (!designFiles.length) {
-      onNotice('请至少上传 1 张设计成品照片。');
+      onNotice(intakeMode === 'design_only' ? '请至少上传 1 张跨品类灵感照片。' : '请至少上传 1 张设计成品照片。');
       return;
     }
     if (intakeMode === 'paired' && !originalFiles.length) {
@@ -284,7 +291,7 @@ export function DesignLibrary({
           <SheetHeader>
             <SheetTitle>跨品类 Design DNA 设计库</SheetTitle>
             <SheetDescription>
-              先看颜色与比例，再看表达、文化和转译。来源覆盖汽车、时装、包袋、运动与流行文化；照片自动解构目前适用于鞋类参考。
+              上传鞋类或跨品类灵感图后自动解构；颜色比例、表达、来源、转译和制作约束会直接写入 Design DNA。
             </SheetDescription>
           </SheetHeader>
           <div className="sf-library-toolbar">
@@ -307,6 +314,16 @@ export function DesignLibrary({
                 <TrendingUp />
                 照片解构成功即启用
               </span>
+              {pendingPhotoEntries.length > 0 && (
+                <Button
+                  variant="outline"
+                  disabled={batchAnalyzing || analyzingIds.length > 0}
+                  onClick={() => void onAnalyzeAll(pendingPhotoEntries.map((entry) => entry.id))}
+                >
+                  <RefreshCw className={batchAnalyzing ? 'animate-spin' : ''} />
+                  {batchAnalyzing ? '正在批量解构…' : `解构全部待采用（${pendingPhotoEntries.length}）`}
+                </Button>
+              )}
               <Button
                 variant="outline"
                 onClick={() => setIntakeOpen(true)}
@@ -405,7 +422,7 @@ export function DesignLibrary({
                         {([['原鞋', entry.analysis.originalKeys], ['成品', entry.analysis.designKeys]] as const).map(([label, keys]) => <section key={label}><b>{label} · {keys.length} 张</b><div>{keys.map((key, i) => <a key={key} href={`/api/library/assets?key=${encodeURIComponent(key)}`} target="_blank" rel="noreferrer"><img src={`/api/library/assets?key=${encodeURIComponent(key)}`} alt={`${label} ${i + 1}`} loading="lazy" /></a>)}</div></section>)}
                       </div>
                       {entry.analysis.dna && <div className="sf-dna-report">
-                        <p>{entry.analysis.dna.mode === 'paired' ? '原鞋与成品对比' : '仅成品视觉参考'} · 分析把握：{({ high: '较高', medium: '中等', low: '有限' })[entry.analysis.dna.confidence]}</p>
+                        <p>{entry.analysis.dna.mode === 'paired' ? '原鞋与成品对比' : entry.analysis.dna.referenceType === 'cross_category' ? '跨品类灵感解构' : '鞋类单组参考'} · 分析把握：{({ high: '较高', medium: '中等', low: '有限' })[entry.analysis.dna.confidence]}</p>
                         {[
                           ['观察到的设计变化', entry.analysis.dna.observedChanges],
                           ['设计边界', entry.analysis.dna.boundaries],
@@ -470,7 +487,7 @@ export function DesignLibrary({
           <DialogHeader>
             <DialogTitle>照片解构入库</DialogTitle>
             <DialogDescription>
-              原图只用于识别设计增量和边界；正式生成只读取解构后的 Design DNA，不直接模仿参考图。
+              原鞋＋成品用于识别设计增量；单组灵感图可来自鞋、汽车、服装、包袋、运动、艺术等品类。正式生成只读取解构后的 Design DNA。
             </DialogDescription>
           </DialogHeader>
           <div className="sf-intake-modes">
@@ -488,13 +505,13 @@ export function DesignLibrary({
               className={intakeMode === 'design_only' ? 'active' : ''}
               onClick={() => setIntakeMode('design_only')}
             >
-              <span>快速 · 视觉参考</span>
-              <b>仅设计成品</b>
-              <small>只提取配色、构图、情绪和工艺倾向，不作为准确生产边界。</small>
+              <span>跨品类 · 自动转译</span>
+              <b>单组灵感图</b>
+              <small>识别来源品类，提取颜色比例、构图和文化关系，再转译为鞋面 DNA。</small>
             </button>
           </div>
           <div className="sf-intake-guide">
-            <strong>{intakeMode === 'paired' ? '需要上传什么照片' : '快速模式照片要求'}</strong>
+            <strong>{intakeMode === 'paired' ? '需要上传什么照片' : '跨品类照片要求'}</strong>
             {intakeMode === 'paired' ? (
               <ol>
                 <li><b>最低要求：</b>1 张原鞋左外侧＋1 张同角度设计成品。</li>
@@ -503,9 +520,9 @@ export function DesignLibrary({
               </ol>
             ) : (
               <ol>
-                <li>上传 1–5 张设计成品，至少包含一张清晰的左外侧。</li>
-                <li>优先纯白或干净背景，鞋体完整，没有人物、遮挡和强烈环境反光。</li>
-                <li>找不到原鞋图时使用；系统会把结果标记为“视觉参考 DNA”。</li>
+                <li>上传 1–5 张同一主题的产品、服装、包袋、运动、艺术或鞋类灵感图。</li>
+                <li>主体清晰、颜色准确，避免把多个无关主题混在同一组。</li>
+                <li>系统自动识别来源类别，生成可用于鞋外侧的完整结构化 DNA。</li>
               </ol>
             )}
           </div>
@@ -522,9 +539,9 @@ export function DesignLibrary({
               </label>
             )}
             <label className="sf-intake-upload">
-              <b>设计成品照片</b>
-              <span><Sparkles />{designFiles.length ? `已选择 ${designFiles.length}/5 张` : '选择 1–5 张设计成品'}<input type="file" accept="image/*" multiple onChange={(event) => { setDesignFiles(Array.from(event.currentTarget.files || []).slice(0, 5)); event.currentTarget.value = ''; }} /></span>
-              <small>{designFiles.map((item) => item.name).join('、') || '与原鞋角度一一对应，第一张优先选择左外侧。'}</small>
+              <b>{intakeMode === 'paired' ? '设计成品照片' : '跨品类灵感照片'}</b>
+              <span><Sparkles />{designFiles.length ? `已选择 ${designFiles.length}/5 张` : intakeMode === 'paired' ? '选择 1–5 张设计成品' : '选择 1–5 张同主题灵感图'}<input type="file" accept="image/*" multiple onChange={(event) => { setDesignFiles(Array.from(event.currentTarget.files || []).slice(0, 5)); event.currentTarget.value = ''; }} /></span>
+              <small>{designFiles.map((item) => item.name).join('、') || (intakeMode === 'paired' ? '与原鞋角度一一对应，第一张优先选择左外侧。' : '可上传汽车、服装、包袋、运动、艺术、游戏视觉或鞋类参考。')}</small>
             </label>
             <label className="wide">
               <b>来源或补充说明（可选）</b>
@@ -533,7 +550,7 @@ export function DesignLibrary({
           </div>
           <div className="sf-intake-boundary">
             <Check />
-            <p><b>提交后自动解构，成功即启用 DNA</b><span>请保持页面打开直到显示成功。无需手工填写；失败可重试，已上传照片保留。分析专用副本会自动压缩。</span></p>
+            <p><b>上传后自动解构并更新 DNA 库</b><span>完整结构写入成功后自动启用；结构不完整不会污染设计库。失败可重试，已上传照片保留。</span></p>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setIntakeOpen(false)}>取消</Button>

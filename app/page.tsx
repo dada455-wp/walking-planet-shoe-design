@@ -1,5 +1,7 @@
 'use client';
 
+import { safeDesignName, planExportFolders, createExportDirectory } from '@/lib/design-export';
+
 import { useEffect, useRef, useState } from 'react';
 import {
   BookOpen,
@@ -326,6 +328,33 @@ const toeTreatments = [
   '鞋头可保留原色作为整体留白，由当前配色关系决定',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.25', date: '2026-09-07', title: '批量完成待采用照片 DNA',
+    items: [
+      '设计库新增“一次解构全部待采用”，按顺序处理未完成照片并实时显示进度',
+      '批量任务遇到缺少中转站照片模型配置时立即停止，避免 30 条记录重复失败',
+      '每条完整结构写入成功后立即启用并更新 DNA 库，失败照片继续保留以便重试',
+      '线上核对 32 组照片：2 组已完成、30 组待采用；60 项测试、30 款队列、类型检查与正式构建通过，静态检查仍为 86 项既有错误',
+    ],
+  },
+  {
+    version: 'V2.24', date: '2026-09-07', title: '照片自动解构并更新跨品类 DNA',
+    items: [
+      '单组灵感图支持汽车、服装、包袋、运动、艺术、游戏视觉和鞋类等来源，不再错误限定为鞋类成品',
+      '照片上传后自动生成颜色比例与 HEX、来源类别、表达、意义、转译、制作和证据等完整 Design DNA 结构',
+      '完整结构与照片分析结果一次写入并立即启用；结构不完整时保留照片、拒绝污染 DNA 库并支持重试',
+      '60 项逻辑测试、1–30 款队列检查、类型检查与正式构建通过；静态检查保持 86 项既有错误，无新增；由 V2.25 一并发布',
+    ],
+  },
+  {
+    version: 'V2.23', date: '2026-09-07', title: '设计导出防覆盖与换机接续',
+    items: [
+      '全部草稿导出时，同名及清理后重名的设计自动编号，每款图片独立保留',
+      '选择本地保存位置时避开已有同名文件和文件夹，并兼容 Windows 保留名称',
+      '同步项目上下文中的右外侧成品定义，保留旧稿角度名称和人工边界检查',
+      '59 项测试、1–30 款队列检查、类型检查与正式构建通过；静态检查仍有 86 项既有错误，无新增；尚未发布，未调用付费真实生图',
+    ],
+  },
   {
     version: 'V2.22', date: '2026-09-05', title: '设计稿修改分支与鞋口硬锁定',
     items: [
@@ -1047,7 +1076,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     [relayModel, setRelayModel] = useState('gpt-image-2'),
     [analysisModel, setAnalysisModel] = useState('');
   const analyzingRef = useRef(new Set<string>());
-  const [analyzingIds, setAnalyzingIds] = useState<string[]>([]);
+  const [analyzingIds, setAnalyzingIds] = useState<string[]>([]),
+    [batchAnalyzing, setBatchAnalyzing] = useState(false);
   const [libraryEntries, setLibraryEntries] = useState<LibraryEntry[]>([]),
     [librarySaving, setLibrarySaving] = useState(false);
   const [userDialog, setUserDialog] = useState(false);
@@ -1296,6 +1326,50 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     }
   }
 
+  async function runAllLibraryAnalysis(entryIds: string[]) {
+    const queue = entryIds.filter((entryId) => !analyzingRef.current.has(entryId));
+    if (!queue.length) return;
+    setBatchAnalyzing(true);
+    let completed = 0;
+    let failed = 0;
+    let configurationBlocked = false;
+    try {
+      for (let index = 0; index < queue.length; index += 1) {
+        const entryId = queue[index];
+        analyzingRef.current.add(entryId);
+        setAnalyzingIds([...analyzingRef.current]);
+        setLiveUpdateStatus(`正在解构第 ${index + 1}/${queue.length} 组照片，已完成 ${completed} 组。`);
+        try {
+          await analyzeLibraryPhotos(entryId, (message) =>
+            setLiveUpdateStatus(`第 ${index + 1}/${queue.length} 组：${message}`),
+          );
+          completed += 1;
+        } catch (error) {
+          failed += 1;
+          const text = error instanceof Error ? error.message : '照片解构失败。';
+          setLiveUpdateStatus(text);
+          if (/中转站设置|照片解构模型|地址、Key/.test(text)) {
+            configurationBlocked = true;
+            setMessage(`批量解构已暂停：${text}`);
+            break;
+          }
+        } finally {
+          analyzingRef.current.delete(entryId);
+          setAnalyzingIds([...analyzingRef.current]);
+        }
+      }
+      await loadLibrary();
+      if (!failed) {
+        setMessage(`批量解构完成：${completed} 组 Design DNA 已入库并启用。`);
+        setLiveUpdateStatus(`批量解构完成，共更新 ${completed} 组。`);
+      } else if (!configurationBlocked) {
+        setMessage(`批量解构已结束：完成 ${completed} 组，失败 ${failed} 组；失败照片已保留。`);
+      }
+    } finally {
+      setBatchAnalyzing(false);
+    }
+  }
+
   async function submitLiveLibraryUpdate() {
     const text = liveUpdateText.trim();
     const name =
@@ -1308,7 +1382,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       return;
     }
     if (liveUpdateMode !== 'rule' && !liveDesignFiles.length) {
-      setLiveUpdateStatus('照片入库至少需要 1 张设计成品图。');
+      setLiveUpdateStatus(liveUpdateMode === 'design_only' ? '跨品类入库至少需要 1 张灵感图。' : '照片入库至少需要 1 张设计成品图。');
       return;
     }
     if (liveUpdateMode === 'paired' && !liveOriginalFiles.length) {
@@ -1768,14 +1842,6 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         : [...current, index],
     );
   }
-  function safeDesignName(name: string) {
-    return (
-      name
-        .trim()
-        .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-')
-        .replace(/[. ]+$/g, '') || '未命名设计'
-    );
-  }
   function downloadView(index: number) {
     if (!d?.views[index]) return;
     const link = document.createElement('a');
@@ -1824,8 +1890,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
 
   async function downloadAllAsZip(available: Draft[]) {
     const files: Record<string, Uint8Array> = {};
-    for (const draft of available) {
-      const folder = safeDesignName(draft.name);
+    for (const { draft, folderName: folder } of planExportFolders(available)) {
       for (let index = 0; index < draft.views.length; index++) {
         const source = draft.views[index];
         if (!source) continue;
@@ -1874,11 +1939,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       }
       const root = await picker({ mode: 'readwrite' });
       let total = 0;
-      for (const draft of available) {
-        const folderName = safeDesignName(draft.name);
-        const folder = await root.getDirectoryHandle(folderName, {
-          create: true,
-        });
+      for (const { draft, folderName: plannedName } of planExportFolders(available)) {
+        const { folder, folderName } = await createExportDirectory(root, plannedName);
         for (let index = 0; index < draft.views.length; index++) {
           const source = draft.views[index];
           if (!source) continue;
@@ -2188,7 +2250,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.22</span>
+            开发日志 <span>V2.25</span>
           </Button>
         )}
         <Button
@@ -2289,7 +2351,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             <div className="sf4-live-modes" aria-label="选择更新方式">
               <button type="button" className={liveUpdateMode === 'rule' ? 'on' : ''} onClick={() => setLiveUpdateMode('rule')}>要求／规则</button>
               <button type="button" className={liveUpdateMode === 'paired' ? 'on' : ''} onClick={() => setLiveUpdateMode('paired')}>原鞋＋成品</button>
-              <button type="button" className={liveUpdateMode === 'design_only' ? 'on' : ''} onClick={() => setLiveUpdateMode('design_only')}>仅成品</button>
+              <button type="button" className={liveUpdateMode === 'design_only' ? 'on' : ''} onClick={() => setLiveUpdateMode('design_only')}>跨品类灵感</button>
             </div>
             <input
               className="sf4-live-name"
@@ -2301,7 +2363,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               rows={4}
               value={liveUpdateText}
               onChange={(event) => setLiveUpdateText(event.target.value)}
-              placeholder={liveUpdateMode === 'rule' ? '直接输入新的设计要求，例如：鞋头只允许使用一种强调色，禁止大面积覆盖网面。' : '说明希望解构的颜色比例、构图、情绪、材质边界或重点位置。'}
+              placeholder={liveUpdateMode === 'rule' ? '直接输入新的设计要求，例如：鞋头只允许使用一种强调色，禁止大面积覆盖网面。' : '说明照片来源、希望提取的颜色比例、构图、情绪、材质或重点位置。'}
             />
             {liveUpdateMode !== 'rule' && (
               <div className="sf4-live-files">
@@ -2314,7 +2376,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 )}
                 <label>
                   <ImagePlus />
-                  <span>{liveDesignFiles.length ? `成品 ${liveDesignFiles.length}/5` : '上传成品 1–5 张'}</span>
+                  <span>{liveDesignFiles.length ? `参考图 ${liveDesignFiles.length}/5` : liveUpdateMode === 'paired' ? '上传成品 1–5 张' : '上传跨品类灵感图 1–5 张'}</span>
                   <input type="file" accept="image/*" multiple onChange={(event) => { setLiveDesignFiles(Array.from(event.currentTarget.files || []).slice(0, 5)); event.currentTarget.value = ''; }} />
                 </label>
               </div>
@@ -2324,7 +2386,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               {liveUpdating ? '正在同步…' : liveUpdateMode === 'rule' ? '立即启用规则' : '上传并更新设计库'}
             </button>
             <p className={/失败|请先|需要/.test(liveUpdateStatus) ? 'error' : ''}>
-              {liveUpdateStatus || (liveUpdateMode === 'rule' ? '新规则会应用于之后生成的每一款设计。' : '提交后自动解构，成功即启用 DNA；分析期间可继续上传，请保持页面打开。')}
+              {liveUpdateStatus || (liveUpdateMode === 'rule' ? '新规则会应用于之后生成的每一款设计。' : '上传后自动解构并更新完整 DNA；成功后立即用于下一批设计。')}
             </p>
           </section>}
         </aside>
@@ -2879,7 +2941,9 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           entries={libraryEntries}
           onReload={async () => { await loadLibrary(); }}
           onAnalyze={runLibraryAnalysis}
+          onAnalyzeAll={runAllLibraryAnalysis}
           analyzingIds={analyzingIds}
+          batchAnalyzing={batchAnalyzing}
           onNotice={setMessage}
         />}
       {isAdmin && <UserManagementDialog open={userDialog} onOpenChange={setUserDialog} currentUserId={account.id} />}

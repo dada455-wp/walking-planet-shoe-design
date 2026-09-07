@@ -38,7 +38,7 @@ export async function POST(request: Request) {
   if (!name)
     return Response.json({ error: '请填写参考组名称。' }, { status: 400 });
   if (!designs.length)
-    return Response.json({ error: '请至少上传 1 张设计成品照片。' }, { status: 400 });
+    return Response.json({ error: mode === 'design_only' ? '请至少上传 1 张跨品类灵感照片。' : '请至少上传 1 张设计成品照片。' }, { status: 400 });
   if (mode === 'paired' && !originals.length)
     return Response.json({ error: '标准入库需要至少 1 张原鞋照片。' }, { status: 400 });
   if (!['paired', 'design_only'].includes(mode))
@@ -52,8 +52,8 @@ export async function POST(request: Request) {
   try {
     originalKeys.push(...(await storeImages(originals, intakeId, 'original')));
     designKeys.push(...(await storeImages(designs, intakeId, 'design')));
-    const modeLabel = mode === 'paired' ? '原鞋＋设计成品标准入库' : '仅设计成品快速入库';
-    const summary = `${modeLabel}；原鞋 ${originals.length} 张，设计成品 ${designs.length} 张。当前等待解构设计边界、配色关系、构图模式、材质工艺与不可复用元素。${note ? `补充说明：${note}` : ''}`;
+    const modeLabel = mode === 'paired' ? '原鞋＋设计成品标准入库' : '跨品类单组灵感入库';
+    const summary = `${modeLabel}；原鞋 ${originals.length} 张，${mode === 'paired' ? '设计成品' : '灵感参考'} ${designs.length} 张。当前等待自动解构颜色比例、来源类别、表达、鞋面转译、制作约束与不可复用元素。${note ? `补充说明：${note}` : ''}`;
     await libraryDb().batch([
       libraryDb()
         .prepare(
