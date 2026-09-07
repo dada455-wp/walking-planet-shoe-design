@@ -1,5 +1,12 @@
 # Project instructions
 
+## Required project context
+
+- Before changing this project, read `PROJECT_CONTEXT.md` completely.
+- Preserve the product boundaries, five-view definitions, access model, storage model, and unresolved limitations recorded there unless the user explicitly changes them.
+- When a product decision changes, update `PROJECT_CONTEXT.md` in the same change so another computer or a new Codex task can continue without relying on chat history.
+- For moving or synchronizing the project between computers, follow `SYNC_AND_TRANSFER.md` and never commit secrets.
+
 ## Development log and versioning
 
 - Every user-requested website change must increment the visible product version.
