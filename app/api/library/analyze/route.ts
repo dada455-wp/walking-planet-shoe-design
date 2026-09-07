@@ -19,11 +19,6 @@ export async function POST(request: Request) {
   const intake = await db.prepare('SELECT * FROM design_reference_intakes WHERE entry_id = ?').bind(entryId).first<Intake>();
   if (!intake) return Response.json({ error: '未找到照片记录，请先上传照片。' }, { status: 404 });
   if (intake.status === 'completed') return Response.json({ ok: true, entryId, alreadyCompleted: true });
-  const token = crypto.randomUUID(), now = new Date().toISOString();
-  const staleBefore = new Date(Date.now() - TIMEOUT_MS - 30_000).toISOString();
-  const claim = await db.prepare("UPDATE design_reference_intakes SET status='analyzing', analysis_token=?, analysis_error='', updated_at=? WHERE entry_id=? AND status!='completed' AND (status!='analyzing' OR updated_at<?)")
-    .bind(token, now, entryId, staleBefore).run();
-  if (!claim.meta.changes) return Response.json({ error: '这组照片正在解构，请稍后查看；超过 3 分钟未完成可重试。' }, { status: 409 });
   let config;
   try {
     config = analysisConfig({ baseUrl: body.relayBaseUrl, apiKey: body.relayApiKey, model: body.analysisModel }, {
@@ -31,9 +26,13 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : '照片解构配置不完整。';
-    await db.prepare("UPDATE design_reference_intakes SET status='failed', analysis_error=?, updated_at=? WHERE entry_id=? AND analysis_token=?").bind(message, now, entryId, token).run();
     return Response.json({ error: message }, { status: 400 });
   }
+  const token = crypto.randomUUID(), now = new Date().toISOString();
+  const staleBefore = new Date(Date.now() - TIMEOUT_MS - 30_000).toISOString();
+  const claim = await db.prepare("UPDATE design_reference_intakes SET status='analyzing', analysis_token=?, analysis_error='', updated_at=? WHERE entry_id=? AND status!='completed' AND (status!='analyzing' OR updated_at<?)")
+    .bind(token, now, entryId, staleBefore).run();
+  if (!claim.meta.changes) return Response.json({ error: '这组照片正在解构，请稍后查看；超过 3 分钟未完成可重试。' }, { status: 409 });
   // Keep the HTTP response alive while the relay processes images. No credentials are persisted.
   const abort = new AbortController();
   const stream = new ReadableStream<Uint8Array>({
