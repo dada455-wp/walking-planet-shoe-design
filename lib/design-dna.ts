@@ -94,7 +94,7 @@ export function analysisConfig(overrides: { baseUrl?: string; apiKey?: string; m
 export async function requestDesignDNA(config: ReturnType<typeof analysisConfig>, content: unknown[], mode: DesignDNA['mode'], signal: AbortSignal, fetcher: typeof fetch = fetch) {
   const request = async (messages: unknown[]) => {
     const response = await fetcher(config.endpoint, {
-      method: 'POST', redirect: 'error', signal,
+      method: 'POST', redirect: 'manual', signal,
       headers: { 'content-type': 'application/json', Authorization: `Bearer ${config.apiKey}` },
       body: JSON.stringify({ model: config.model, stream: false, messages }),
     });

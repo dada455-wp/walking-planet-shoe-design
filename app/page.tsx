@@ -329,6 +329,14 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.28', date: '2026-09-07', title: '修复正式环境解构请求',
+    items: [
+      '根据线上失败记录定位到边缘运行环境不支持解构请求使用 redirect:error',
+      '改用正式环境支持的安全重定向模式，照片分析请求现在可以实际发送到中转站',
+      '失败照片继续保留，可直接重新执行全部待采用任务',
+    ],
+  },
+  {
     version: 'V2.27', date: '2026-09-07', title: '上传即入库并自动解构',
     items: [
       '图片上传后直接进入鞋类设计趋势参考库，系统自动选择看图模型并开始解构',
@@ -2269,7 +2277,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.27</span>
+            开发日志 <span>V2.28</span>
           </Button>
         )}
         <Button

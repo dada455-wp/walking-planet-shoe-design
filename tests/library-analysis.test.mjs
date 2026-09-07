@@ -93,6 +93,7 @@ test('paired upload → real route sends labeled images → atomically activates
   const stream = await events(await analyze.POST(request(id)));
   assert.equal(stream.at(-1).ok, true);
   const call = fixture.calls[0]; assert.equal(call.url, 'https://relay.example/v1/chat/completions');
+  assert.equal(call.init.redirect, 'manual');
   const content = call.body.messages[0].content;
   assert.equal(content.filter((x) => x.type === 'image_url').length, 2);
   assert.ok(content.some((x) => x.text?.includes('原鞋照片 1')));
