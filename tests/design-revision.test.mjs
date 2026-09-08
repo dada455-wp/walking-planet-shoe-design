@@ -8,7 +8,8 @@ const log = readFileSync(new URL('../DEVELOPMENT_LOG.md', import.meta.url), 'utf
 
 test('right panel offers a separate master-draft revision before angle repair', () => {
   assert.match(page, /修改当前设计稿/);
-  assert.match(page, /生成新的设计稿/);
+  assert.match(page, /按修改要求重新生成/);
+  assert.match(page, /redesignMaster\(RESTORE_TONGUE_COLLAR_PROMPT\)/);
   assert.ok(page.indexOf('修改当前设计稿') < page.indexOf('五角度成品返修'));
   assert.match(page, /planDesignImages\('redesign', source\.originals, undefined, currentFile, 'left_outer'\)/);
 });
@@ -19,6 +20,12 @@ test('master revision preserves its source and initializes a fresh five-view bra
   assert.match(page, /viewStatus: \['ready', \.\.\.Array\(4\)\.fill\('waiting'\)\]/);
   assert.match(page, /boundaryChecks: Array\(5\)\.fill\('pending'\)/);
   assert.match(page, /原稿未覆盖/);
+});
+
+test('left-inner finished view uses the uploaded original and cannot enter revision', () => {
+  assert.match(page, /finishedViews\[index\]\.id === 'left_inner'/);
+  assert.match(page, /fileToDataUrl\(original\.file\)/);
+  assert.match(page, /index === 1 \|\| !d\.views\[index\]/);
 });
 
 test('visible recovery preset and release log name every newly protected edge', () => {

@@ -58,7 +58,7 @@ const apiSource = readFileSync(
 );
 assert.deepEqual(
   finishedViews.map(view => view.label),
-  ['左外侧', '右外侧', '双脚后跟', '整双鞋 45°', '整双鞋俯视'],
+  ['左外侧', '左内侧', '双脚后跟', '整双鞋 45°', '整双鞋俯视'],
 );
 assert.deepEqual(
   finishedViews.map(view => view.originalId), originalViews.map(view => view.id),

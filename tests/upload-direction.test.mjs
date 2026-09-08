@@ -5,7 +5,7 @@ import { planBatchUploads, originalViews, snapshotOriginals } from '../lib/desig
 import { directionOptions, directionLabel, defaultDirection, directionPrompt } from '../lib/design-direction.ts';
 
 const photos = names => names.map(name => ({ name }));
-const named = ['左外侧.jpg', '右外侧.jpg', '双脚后跟.jpg', '整双鞋45度.jpg', '整双鞋俯视.jpg'];
+const named = ['左外侧.jpg', '左内侧.jpg', '双脚后跟.jpg', '整双鞋45度.jpg', '整双鞋俯视.jpg'];
 
 test('batch reserves named angles regardless of file-list order', () => {
   const result = planBatchUploads(photos([named[4], named[1], named[3], named[0], named[2]]));
@@ -29,9 +29,9 @@ test('invalid counts, duplicate views, ambiguous views and inner shots are rejec
   assert.throws(() => planBatchUploads(photos(named.slice(0, 4))), /一次选择 5 张/);
   assert.throws(() => planBatchUploads(photos([...named, 'extra.jpg'])), /一次选择 5 张/);
   assert.throws(() => planBatchUploads(photos([named[0], '左外侧2.jpg', ...named.slice(2)])), /多张照片/);
-  assert.throws(() => planBatchUploads(photos(['左外侧_右外侧.jpg', ...named.slice(1)])), /多个角度/);
-  for (const name of ['左内侧.jpg', '右内侧.jpg', 'right_inner.jpg']) {
-    assert.throws(() => planBatchUploads(photos([name, ...named.slice(1)])), /需要左右外侧/);
+  assert.throws(() => planBatchUploads(photos(['左外侧_左内侧.jpg', ...named.slice(1)])), /多个角度/);
+  for (const name of ['右外侧.jpg', '右内侧.jpg', 'right_inner.jpg']) {
+    assert.throws(() => planBatchUploads(photos([name, ...named.slice(1)])), /不再需要右外侧|第二张必须是左内侧/);
   }
 });
 

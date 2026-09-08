@@ -7,19 +7,20 @@ import * as views from '../lib/design-views.ts';
 const originals = () => views.originalViews.map(view => ({ viewId: view.id, file: `file:${view.id}` }));
 
 test('five outputs match five actual originals one to one', () => {
-  assert.deepEqual(views.originalViews.map(v => v.id), ['left_outer', 'right_outer', 'pair_heels', 'pair_45', 'pair_top']);
-  assert.deepEqual(views.finishedViews.map(v => v.id), ['left_outer', 'right_outer', 'pair_heels', 'pair_45', 'pair_top']);
-  assert.equal(views.finishedViews[1].originalId, 'right_outer');
+  assert.deepEqual(views.originalViews.map(v => v.id), ['left_outer', 'left_inner', 'pair_heels', 'pair_45', 'pair_top']);
+  assert.deepEqual(views.finishedViews.map(v => v.id), ['left_outer', 'left_inner', 'pair_heels', 'pair_45', 'pair_top']);
+  assert.equal(views.finishedViews[1].originalId, 'left_inner');
   assert.equal(views.finishedViews[3].originalId, 'pair_45');
   assert.equal(views.finishedViews[4].originalId, 'pair_top');
 });
 
-test('legacy left-inner upload is preserved, not relabeled right-outer or accepted', () => {
-  const legacy = originals().map(({ file }) => ({ file }));
+test('legacy right-outer upload is preserved, not relabeled left-inner or accepted', () => {
+  const legacy = originals().map(({ file, viewId }) => ({ file, viewId }));
+  legacy[1] = { file: 'file:right_outer', viewId: 'right_outer' };
   const before = JSON.stringify(legacy);
-  assert.equal(views.uploadedViewId(legacy[1], 1), 'left_inner');
+  assert.equal(views.uploadedViewId(legacy[1], 1), 'right_outer');
   assert.equal(views.validOriginalSet(legacy), false);
-  assert.throws(() => views.snapshotOriginals(legacy), /旧版第二张为左内侧/);
+  assert.throws(() => views.snapshotOriginals(legacy), /第二张必须是左内侧/);
   assert.equal(JSON.stringify(legacy), before);
   legacy[1] = originals()[1];
   assert.equal(views.validOriginalSet(legacy), true);
@@ -38,7 +39,7 @@ test('each draft snapshot survives later upload replacement/removal', () => {
   uploaded[0].file = 'different-shoe';
   uploaded[1] = undefined;
   assert.equal(snapshot[0].file, 'file:left_outer');
-  assert.equal(snapshot[1].file, 'file:right_outer');
+  assert.equal(snapshot[1].file, 'file:left_inner');
   assert.equal(views.validOriginalSet(snapshot), true);
 });
 
@@ -49,7 +50,7 @@ test('all originals are retained in master, derived views, repairs and master re
     const roles = JSON.parse(plan.fields.imageRoles);
     assert.equal(roles.length, plan.files.length);
     assert.equal(plan.files.length, mode === 'master' ? 5 : mode === 'view' || mode === 'redesign' ? 6 : 7);
-    assert.match(views.validateViewRequest(plan.fields.referenceVersion, mode, 'left_outer', plan.fields.imageRoles, plan.files.length), /ORIGINAL_RIGHT_OUTER/);
+    assert.match(views.validateViewRequest(plan.fields.referenceVersion, mode, 'left_outer', plan.fields.imageRoles, plan.files.length), /ORIGINAL_LEFT_INNER/);
   }
 });
 
@@ -60,19 +61,19 @@ test('missing current image cannot be replaced by an outer master during repair'
 });
 
 test('old clients, stale master-first ordering and invalid targets fail closed', () => {
-  const plan = views.planDesignImages('view', originals(), 'master', undefined, 'right_outer');
-  assert.throws(() => views.validateViewRequest('outer-pair-v2', 'view', 'right_outer', plan.fields.imageRoles, 6), /旧版角度协议/);
-  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'left_inner', plan.fields.imageRoles, 6), /角度无效/);
-  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'right_outer', plan.fields.imageRoles, 5), /不匹配/);
+  const plan = views.planDesignImages('view', originals(), 'master', undefined, 'left_inner');
+  assert.throws(() => views.validateViewRequest('target-canvas-v3', 'view', 'left_inner', plan.fields.imageRoles, 6), /旧版角度协议/);
+  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'right_outer', plan.fields.imageRoles, 6), /角度无效/);
+  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'left_inner', plan.fields.imageRoles, 5), /不匹配/);
   assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'master', 'pair_45', plan.fields.imageRoles, 6), /角度无效/);
   const stale = ['DESIGN_MASTER', ...views.originalViews.map(v => `ORIGINAL_${v.id.toUpperCase()}`)];
-  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'right_outer', JSON.stringify(stale), 6), /不匹配/);
+  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'left_inner', JSON.stringify(stale), 6), /不匹配/);
 });
 
 test('legacy draft labels remain inner and all current views lock protected regions to original', () => {
   assert.equal(views.draftViewLabels()[1], '左内侧（旧稿）');
-  assert.equal(views.draftViewLabels('outer-pair-v2')[1], '左内侧（旧稿）');
-  assert.equal(views.draftViewLabels(views.VIEW_CONTRACT_VERSION)[1], '右外侧');
+  assert.equal(views.draftViewLabels('target-canvas-v3')[1], '右外侧（旧稿）');
+  assert.equal(views.draftViewLabels(views.VIEW_CONTRACT_VERSION)[1], '左内侧');
   assert.equal(views.isCurrentDraft(), false);
   for (const view of views.finishedViews) for (const mode of ['view', 'modify', 'repair', 'redesign']) {
     const prompt = views.targetViewContract(view.id, mode);
@@ -107,6 +108,13 @@ test('45 degree and top respect occlusion, original pair arrangement and visible
   assert.match(top, /ORIGINAL_PAIR_TOP/);
   assert.match(top, /BOTH medial-side main panels, tongues, lining and soles unchanged/);
   assert.match(top, /never flatten or wrap an outer graphic/);
+});
+
+test('left-inner output stays on its matching original and forbids outer design transfer', () => {
+  const inner = views.targetViewContract('left_inner', 'view');
+  assert.match(inner, /ORIGINAL_LEFT_INNER/);
+  assert.match(inner, /Do NOT transfer the outer design/);
+  assert.match(inner, /unchanged reference view/);
 });
 
 // Actual route transport with a fake relay: no production API calls or image fees.

@@ -111,6 +111,7 @@ type MaterialSystem = {
   designLogic: string;
 };
 const uploadAngles = originalViews.map(view => view.label);
+const RESTORE_TONGUE_COLLAR_PROMPT = '只修复当前左外侧主设计稿：严格恢复上传原鞋中的整片鞋舌（含标签、边缘与车线）、完整鞋口包边/滚边、靠近内里的上沿、鞋内/内里、鞋底与内侧主体。上述区域必须恢复为上传原图的颜色、纹理、结构和磨损状态；当前外侧设计的配色、图案、构图、Logo、材质表现、鞋带、鞋头鞋跟衔接、鞋型、角度、光线和纯白背景全部保持不变。';
 const generationCounts = [1, 3, 5, 10, 15, 20, 30];
 const materialSystems: MaterialSystem[] = [
   {
@@ -328,6 +329,15 @@ const toeTreatments = [
   '鞋头可保留原色作为整体留白，由当前配色关系决定',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.29', date: '2026-09-08', title: '左外侧主设计与左内侧五视角',
+    items: [
+      '五张上传与五张成品统一为左外侧、左内侧、双脚后跟、整双鞋45°和整双鞋俯视，移除右外侧单图',
+      '生成主设计稿严格使用左外侧原图；左内侧直接保留上传原图，不调用模型、不复制外侧图案或改色',
+      '修改区提供明确的重新生成按钮；恢复鞋舌与鞋口边缘可直接生成修复稿，并锁定其他设计不变',
+      '照片解构遇到中转站503或模型不可用时自动依次尝试兼容看图模型，再更新完整DNA',
+    ],
+  },
   {
     version: 'V2.28', date: '2026-09-07', title: '修复正式环境解构请求',
     items: [
@@ -896,6 +906,14 @@ function dataUrlToFile(dataUrl: string, name: string) {
     .then((response) => response.blob())
     .then((blob) => new File([blob], name, { type: blob.type || 'image/png' }));
 }
+function fileToDataUrl(file: File) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('左内侧原图读取失败。'));
+    reader.onerror = () => reject(new Error('左内侧原图读取失败。'));
+    reader.readAsDataURL(file);
+  });
+}
 
 async function exactImageSignature(image: string) {
   const bytes = new TextEncoder().encode(image);
@@ -1182,7 +1200,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     if (!complete) {
       materialRecommendationDone.current = false;
       setRecommendedMaterials([]);
-      if (uploads[1] && uploadedViewId(uploads[1], 1) !== 'right_outer') setMessage('旧版第二张为左内侧，照片仍保留；请在第二格更换为右外侧后再设计。');
+      if (uploads[1] && uploadedViewId(uploads[1], 1) !== 'left_inner') setMessage('旧批次第二张为右外侧，照片仍保留；新任务请在第二格上传左内侧。');
       return;
     }
     if (!materialRecommendationDone.current) {
@@ -1764,6 +1782,17 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       `${draft.id}-master.png`,
     );
     for (const index of missing) {
+      if (finishedViews[index].id === 'left_inner') {
+        const original = draft.originals.find(item => item.viewId === 'left_inner');
+        if (!original) { setMessage('缺少左内侧原图，无法完成五视角。'); return; }
+        const image = await fileToDataUrl(original.file);
+        updateDraft(draft.id, (item) => {
+          const views = [...item.views], state = [...item.viewStatus];
+          views[index] = image; state[index] = 'ready';
+          return { ...item, views, viewStatus: state, boundaryChecks: resetBoundaryChecks(item.boundaryChecks, index) };
+        });
+        continue;
+      }
       const plan = planDesignImages('view', draft.originals, masterFile, undefined, finishedViews[index].id);
       if (!(await waitForDraft(draft.id))) return;
       updateDraft(draft.id, (item) => {
@@ -2050,14 +2079,14 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     if (d) updateDraft(d.id, (item) => ({ ...item, name }));
   }
 
-  async function redesignMaster() {
-    if (!d?.imageUrl || !masterRevisionPrompt.trim() || redesigningId) return;
+  async function redesignMaster(instructionOverride?: string) {
+    const instruction = (instructionOverride || masterRevisionPrompt).trim();
+    if (!d?.imageUrl || !instruction || redesigningId) return;
     const source = d;
     if (!isCurrentDraft(source.viewVersion) || !source.originals || !validOriginalSet(source.originals)) {
       setMessage('该旧稿未绑定新版五角度原鞋记录，保留查看下载；请用新版原鞋重新生成后再修改设计稿。');
       return;
     }
-    const instruction = masterRevisionPrompt.trim();
     const revisionCount = drafts.filter(item => item.name.startsWith(`${source.name} · 修改稿`)).length + 1;
     const nextName = `${source.name} · 修改稿 ${revisionCount}`;
     setRedesigningId(source.id);
@@ -2206,6 +2235,10 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       setSettingsError('请完整填写中转站 Base URL 和 API Key。');
       return;
     }
+    if (picks.includes(1)) {
+      setMessage('左内侧为上传原鞋锁定视图，不参与设计或返修。');
+      return;
+    }
     try {
       const parsed = new URL(baseUrl);
       if (parsed.protocol !== 'https:' || !parsed.hostname) throw new Error('invalid');
@@ -2277,7 +2310,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.28</span>
+            开发日志 <span>V2.29</span>
           </Button>
         )}
         <Button
@@ -2307,7 +2340,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             <input id="shoe-batch-upload" type="file" accept="image/*" multiple hidden disabled={uploadBusy} onChange={event => { const files = Array.from(event.target.files || []); event.target.value = ''; void setUploadBatch(files); }} />
             <button type="button" disabled={uploadBusy} onClick={() => document.getElementById('shoe-batch-upload')?.click()}>{uploadBusy ? <LoaderCircle /> : <UploadCloud />}{uploadBusy ? '正在处理照片…' : '一次选择 5 张照片'}</button>
             <p>优先按角度文件名分配；未识别的按文件列表顺序放入。上传后可单张删除、替换。</p>
-            <p>左外侧 · 右外侧 · 双脚后跟 · 整双鞋45° · 整双鞋俯视</p>
+            <p>左外侧 · 左内侧 · 双脚后跟 · 整双鞋45° · 整双鞋俯视</p>
           </div>
           {uploadFeedback && <div className="sf-upload-feedback" role="status" aria-live="polite" data-error={Boolean(uploadFeedback.error)}>{uploadFeedback.text}</div>}
           <div className="sf4-slots sf-upload-slots" aria-busy={uploadBusy}>
@@ -2325,14 +2358,14 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                   onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; void setUploadAt(index, file); }}
                 />
                 <button type="button" className="sf-photo-pick" disabled={uploadBusy} aria-label={`${uploads[index] ? '替换' : '上传'}${angle}照片`} onClick={() => document.getElementById(`shoe-angle-${index}`)?.click()}>{uploads[index] ? (
-                  <img src={uploads[index].url} alt={uploadedViewId(uploads[index], index) === 'left_inner' ? '旧版左内侧原图，尚未更换' : angle} />
+                  <img src={uploads[index].url} alt={uploadedViewId(uploads[index], index) === 'right_outer' ? '旧版右外侧原图，尚未更换' : angle} />
                 ) : (
                   <FileImage />
                 )}</button>
                 <div className="sf-photo-info">
                   <b>{index + 1}. {angle}</b>
                   {uploads[index] && <span className="sf-photo-name" title={uploads[index].name}>{uploads[index].name}</span>}
-                  <small>{uploads[index] ? uploadedViewId(uploads[index], index) !== originalViews[index].id ? '旧版左内侧 · 请更换右外侧' : uploads[index].assignedBy === 'order' ? '按列表顺序放入 · 请核对' : uploads[index].assignedBy === 'name' ? '按文件名分配 · 请核对' : '已上传' : '尚未上传'}</small>
+                  <small>{uploads[index] ? uploadedViewId(uploads[index], index) !== originalViews[index].id ? '旧版右外侧 · 请更换左内侧' : uploads[index].assignedBy === 'order' ? '按列表顺序放入 · 请核对' : uploads[index].assignedBy === 'name' ? '按文件名分配 · 请核对' : '已上传' : '尚未上传'}</small>
                   <button type="button" disabled={uploadBusy} onClick={() => document.getElementById(`shoe-angle-${index}`)?.click()}>{uploads[index] ? '替换照片' : '单张上传'}</button>
                 </div>
                 {uploads[index] && (
@@ -2740,7 +2773,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                         <div>
                           <span className={picks.includes(index) ? 'on' : ''}>{picks.includes(index) && <Check />}</span>
                           <b>{angle}</b>
-                          {!isCurrentDraft(d.viewVersion) && index === 1 && <small>旧稿内侧，不重标为右外侧；保留查看下载</small>}
+                          {!isCurrentDraft(d.viewVersion) && index === 1 && <small>旧版第二视角保持原标签；保留查看下载</small>}
                           <small className={`sf4-review-badge ${d.viewStatus[index]}`}>
                             {d.viewStatus[index] === 'ready' ? d.boundaryChecks?.[index] === 'passed' ? '人工标记：边界合格' : d.boundaryChecks?.[index] === 'failed' ? '人工标记：边界不合格' : '待边界人工检查' : d.viewStatus[index] === 'error' ? '生成失败' : d.viewStatus[index] === 'generating' ? '生成中' : '等待生成'}
                           </small>
@@ -2779,16 +2812,16 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 </div>
                 <label htmlFor="master-revision">设计稿修改意见</label>
                 <Textarea id="master-revision" rows={5} value={masterRevisionPrompt} onChange={(event) => setMasterRevisionPrompt(event.target.value)} placeholder="例如：保留当前配色，把外侧粉色线条减少一半；整片鞋舌、鞋口包边和靠近内里的上沿恢复原鞋，不得改色。" />
-                <Button variant="outline" onClick={() => setMasterRevisionPrompt('恢复并严格锁定：整片鞋舌（含标签、边缘与车线）、鞋口包边/滚边、靠近内里的上沿、鞋内/内里、鞋底与内侧主体全部保持原鞋；其他已完成的外侧设计、构图、材质与白底不变。')}>恢复鞋舌与鞋口边缘</Button>
-                <small>系统会同时参考当前主图和本款五张原鞋，只按意见生成新的左外侧设计稿。没有像素遮罩，生成后仍需人工放大检查。</small>
-                <Button disabled={!masterRevisionPrompt.trim() || Boolean(redesigningId)} onClick={() => void redesignMaster()}><Sparkles />{redesigningId === d.id ? '正在生成新设计稿…' : '生成新的设计稿'}</Button>
+                <Button variant="outline" disabled={Boolean(redesigningId)} onClick={() => void redesignMaster(RESTORE_TONGUE_COLLAR_PROMPT)}>恢复鞋舌与鞋口边缘</Button>
+                <small>“恢复鞋舌与鞋口边缘”会直接重新生成修复稿，只恢复上传原鞋的锁定区，其他外侧设计保持不变。生成后仍需人工放大检查。</small>
+                <Button disabled={!masterRevisionPrompt.trim() || Boolean(redesigningId)} onClick={() => void redesignMaster()}><Sparkles />{redesigningId === d.id ? '正在重新生成…' : '按修改要求重新生成'}</Button>
               </section>
               <div className="sf4-adjust-divider"><span>五角度成品返修</span></div>
               <div className="sf4-angle-section">
                 <b>指定返修角度（可多选）</b>
                 <div className="sf4-angle-menu">
                   {draftViewLabels(d?.viewVersion).map((angle, index) => (
-                    <button type="button" disabled={!d.views[index] || d.viewStatus[index] === 'generating'} aria-pressed={picks.includes(index)} className={picks.includes(index) ? 'on' : ''} onClick={() => toggle(index)} key={angle}>
+                    <button type="button" disabled={index === 1 || !d.views[index] || d.viewStatus[index] === 'generating'} aria-pressed={picks.includes(index)} className={picks.includes(index) ? 'on' : ''} onClick={() => toggle(index)} key={angle}>
                       {picks.includes(index) && <Check />}{angle}
                     </button>
                   ))}

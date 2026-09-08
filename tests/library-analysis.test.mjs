@@ -170,6 +170,17 @@ test('incomplete JSON/non-shoe result is rejected; no placeholder is labeled ana
   assert.throws(() => core.parseDesignDNA(JSON.stringify({ ...upstreamDNA, isShoe: false, referenceType: 'cross_category' }), 'paired'), /原鞋/);
   assert.throws(() => core.parseDesignDNA('not-json', 'paired'));
 });
+test('temporary model failure automatically falls back to another compatible vision model', async () => {
+  const id = await upload();
+  globalThis.fetch = async (url, init) => {
+    const body = JSON.parse(init.body); fixture.calls.push({ url, init, body });
+    if (body.model === 'gpt-5.6-sol') return new Response('', { status: 503 });
+    return Response.json({ choices: [{ message: { content: JSON.stringify(upstreamDNA) } }] });
+  };
+  const result = (await events(await analyze.POST(request(id)))).at(-1);
+  assert.equal(result.ok, true);
+  assert.deepEqual(fixture.calls.slice(0, 2).map(call => call.body.model), ['gpt-5.6-sol', 'gpt-5.5']);
+});
 test('malformed structured DNA is automatically repaired once before activation', async () => {
   const id = await upload(); let calls = 0;
   globalThis.fetch = async (url, init) => {

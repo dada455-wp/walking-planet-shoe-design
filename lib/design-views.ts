@@ -1,15 +1,15 @@
 // Upload evidence and delivered images are different contracts. Never join by index.
-export const VIEW_CONTRACT_VERSION = 'target-canvas-v3';
+export const VIEW_CONTRACT_VERSION = 'target-canvas-v4';
 export const originalViews = [
   { id: 'left_outer', label: '左外侧' },
-  { id: 'right_outer', label: '右外侧' },
+  { id: 'left_inner', label: '左内侧' },
   { id: 'pair_heels', label: '双脚后跟' },
   { id: 'pair_45', label: '整双鞋 45°' },
   { id: 'pair_top', label: '整双鞋俯视' },
 ] as const;
 export const finishedViews = [
   { id: 'left_outer', label: '左外侧', originalId: 'left_outer' },
-  { id: 'right_outer', label: '右外侧', originalId: 'right_outer' },
+  { id: 'left_inner', label: '左内侧', originalId: 'left_inner' },
   { id: 'pair_heels', label: '双脚后跟', originalId: 'pair_heels' },
   { id: 'pair_45', label: '整双鞋 45°', originalId: 'pair_45' },
   { id: 'pair_top', label: '整双鞋俯视', originalId: 'pair_top' },
@@ -24,13 +24,14 @@ export function planBatchUploads<T extends { name: string }>(files: T[]) {
   const pending: { file: T; index: number; byName: boolean }[] = [];
   const matchers = [
     /左(?:脚|鞋)?外(?:侧|测)|left[ _-]?(?:outer|outside|lateral)/i,
-    /右(?:脚|鞋)?外(?:侧|测)|right[ _-]?(?:outer|outside|lateral)/i,
+    /左(?:脚|鞋)?内(?:侧|测)|left[ _-]?(?:inner|inside|medial)/i,
     /后跟|鞋跟|heel/i,
     /45\s*[°度]|(?:^|[ _-])45(?=[ _.-]|$)|pair[ _-]?45/i,
     /俯视|顶视|鸟瞰|overhead|(?:^|[ _-])(?:pair[ _-]?)?top(?=[ _.-]|$)/i,
   ];
   for (const file of files) {
-    if (/[左右](?:脚|鞋)?内(?:侧|测)|(?:left|right)[ _-]?(?:inner|medial)/i.test(file.name)) throw new Error(`“${file.name}”标为内侧；本组原鞋需要左右外侧，请重新选择。`);
+    if (/右(?:脚|鞋)?外(?:侧|测)|right[ _-]?(?:outer|outside|lateral)/i.test(file.name)) throw new Error(`“${file.name}”标为右外侧；新版五视角不再需要右外侧，请上传左内侧。`);
+    if (/右(?:脚|鞋)?内(?:侧|测)|right[ _-]?(?:inner|inside|medial)/i.test(file.name)) throw new Error(`“${file.name}”标为右内侧；第二张必须是左内侧，请重新选择。`);
     const matches = matchers.flatMap((pattern, index) => pattern.test(file.name) ? [index] : []);
     if (matches.length > 1) throw new Error(`“${file.name}”含多个角度名称，请使用单一角度名称或逐张上传。`);
     const index = matches[0] ?? -1;
@@ -43,7 +44,11 @@ export function planBatchUploads<T extends { name: string }>(files: T[]) {
 }
 export const boundaryNotice = '每个成品角度使用对应原鞋基准。整片鞋舌、鞋舌标签与边缘、鞋口包边/滚边、靠近内里的上沿、鞋内/内里、鞋底与内侧主体必须保持原图；当前没有像素遮罩或自动视觉验收，所有成图待逐角度人工检查。';
 export type BoundaryCheck = 'pending' | 'passed' | 'failed';
-export function draftViewLabels(version?: string) { return version === VIEW_CONTRACT_VERSION ? finishedViews.map(v => v.label) : ['左外侧', '左内侧（旧稿）', '双脚后跟', '整双鞋 45°', '整双鞋俯视']; }
+export function draftViewLabels(version?: string) {
+  if (version === VIEW_CONTRACT_VERSION) return finishedViews.map(v => v.label);
+  if (version === 'target-canvas-v3') return ['左外侧', '右外侧（旧稿）', '双脚后跟', '整双鞋 45°', '整双鞋俯视'];
+  return ['左外侧', '左内侧（旧稿）', '双脚后跟', '整双鞋 45°', '整双鞋俯视'];
+}
 export function isCurrentDraft(version?: string) { return version === VIEW_CONTRACT_VERSION; }
 export function resetBoundaryChecks(checks: BoundaryCheck[] | undefined, index: number): BoundaryCheck[] { const next: BoundaryCheck[] = index === 0 ? Array(5).fill('pending') : [...(checks || Array(5).fill('pending'))]; next[index] = 'pending'; return next; }
 export function isDeliverable(images: Array<unknown>, checks?: BoundaryCheck[]) { return images.length === 5 && images.every(Boolean) && checks?.length === 5 && checks.every(c => c === 'passed'); }
@@ -56,7 +61,7 @@ export function validOriginalSet(photos: Array<{ viewId?: string } | undefined>)
   return photos.length === 5 && originalViews.every((view, index) => uploadedViewId(photos[index], index) === view.id);
 }
 export function snapshotOriginals<T>(photos: Array<{ viewId?: string; file: T } | undefined>): OriginalPhoto<T>[] {
-  if (!validOriginalSet(photos)) throw new Error('请按新版五个槽位上传原鞋；旧版第二张为左内侧，不能当作右外侧使用。照片和旧设计仍保留。');
+  if (!validOriginalSet(photos)) throw new Error('请按新版五个槽位上传原鞋；第二张必须是左内侧，右外侧旧批次不能用于新任务。照片和旧设计仍保留。');
   return originalViews.map((view, index) => ({ viewId: view.id, file: photos[index]!.file }));
 }
 export function expectedImageRoles(mode: ImageMode, target: FinishedViewId = 'left_outer'): string[] {
@@ -97,6 +102,6 @@ export function targetViewContract(target: FinishedViewId, mode: ImageMode) {
   if (target === 'pair_45') return common + base + `Output exactly TWO shoes (one pair), not two left shoes or two pairs. Do NOT force a right-outer/left-inner arrangement, and do not rearrange shoes to expose more surfaces. If the uploaded pose shows LEFT OUTER, RIGHT INNER and a sliver of RIGHT OUTER, retain exactly those visible surfaces and occlusions. The left outer carries the master, every visible right outer portion carries its anatomical mirrored mapping, and both inner-side main panels retain the original appearance. Approved toe/heel color continuity may appear only where physically visible; no artwork leaks onto medial panels.`;
   if (target === 'pair_top') return common + base + `Output exactly TWO shoes in the original top arrangement. Keep BOTH medial-side main panels, tongues, lining and soles unchanged. Show the same outer design only at truly visible lateral surfaces and the same approved toe/heel continuity; never flatten or wrap an outer graphic over the whole upper. Keep the complete approved lace color consistent on both shoes.`;
   if (target === 'pair_heels') return common + base + `Output exactly TWO shoes in the original rear arrangement. Continue only the approved master palette/placement modestly across the exterior heel for continuity, identically across the pair; no new independent heel motif. Preserve heel shape, seams, sole, collar/lining and medial-side main panels.`;
-  if (target === 'right_outer') return common + base + `Output exactly ONE physical RIGHT shoe OUTER/LATERAL view. Preserve ORIGINAL_RIGHT_OUTER handedness, camera, shoe geometry and recognizable logo. Map the same outer design anatomically across the pair, never flip a left image or replace the right shoe with the master. Keep all protected areas from this right original unchanged.`;
-  return common + base + `Output exactly ONE physical LEFT shoe OUTER/LATERAL view. This is the design master. Use ORIGINAL_RIGHT_OUTER as evidence for the other shoe's construction, not as this target. Establish one shared outer-side design state, including explicit restrained toe/heel continuity if needed; never design the medial-side main panels.`;
+  if (target === 'left_inner') return common + base + `Output exactly ONE physical LEFT shoe INNER/MEDIAL view. Preserve ORIGINAL_LEFT_INNER pixel-faithfully as the authoritative canvas. Do NOT transfer the outer design, palette, artwork, spray, symbols or panel recoloring onto this view. The entire medial upper, tongue, collar, lining and sole remain the uploaded original; only an already approved full-lace color may stay consistent when the same lace is visibly continuous. This is an unchanged reference view, not a new design surface.`;
+  return common + base + `Output exactly ONE physical LEFT shoe OUTER/LATERAL view. This is the only master design surface and the generated design draft must visibly remain this left-outer view. Use ORIGINAL_LEFT_INNER only to verify construction and protected medial areas, never as a design source. Establish one outer-side design state with restrained toe/heel continuity if needed; never design the medial-side main panels.`;
 }

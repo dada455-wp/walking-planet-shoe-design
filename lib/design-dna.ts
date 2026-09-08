@@ -24,6 +24,7 @@ export type DesignDNA = {
 const string = (v: unknown, max = 600) => typeof v === 'string' ? v.trim().slice(0, max) : '';
 const list = (v: unknown) => Array.isArray(v) ? v.map((x) => string(x, 240)).filter(Boolean).slice(0, 10) : [];
 export const DEFAULT_ANALYSIS_MODEL = 'gpt-5.6-sol';
+const ANALYSIS_MODEL_FALLBACKS = ['gpt-5.5', 'gpt-5', 'gpt-4.1', 'gpt-4o', 'gpt-4o-mini'];
 
 export function parseDesignDNA(content: string, mode: DesignDNA['mode']): DesignDNA {
   const unwrapped = content.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
@@ -92,20 +93,31 @@ export function analysisConfig(overrides: { baseUrl?: string; apiKey?: string; m
 }
 
 export async function requestDesignDNA(config: ReturnType<typeof analysisConfig>, content: unknown[], mode: DesignDNA['mode'], signal: AbortSignal, fetcher: typeof fetch = fetch) {
+  let workingModel = config.model;
   const request = async (messages: unknown[]) => {
-    const response = await fetcher(config.endpoint, {
-      method: 'POST', redirect: 'manual', signal,
-      headers: { 'content-type': 'application/json', Authorization: `Bearer ${config.apiKey}` },
-      body: JSON.stringify({ model: config.model, stream: false, messages }),
-    });
-    if (!response.ok) throw new Error(`照片解构调用失败（HTTP ${response.status}）。请检查中转站额度及模型是否支持图片输入和 /chat/completions；照片已保留。`);
-    const raw = await response.text();
-    let data;
-    try { data = JSON.parse(raw); } catch { throw new Error('中转站返回空内容或非标准响应，解构未完成，照片已保留。'); }
-    const message = data.choices?.[0]?.message;
-    const text = typeof message?.content === 'string' ? message.content : Array.isArray(message?.content) ? message.content.map((x: { text?: string }) => x.text || '').join('') : '';
-    if (!text) throw new Error('中转站未返回照片分析文字，请确认使用的是支持看图的文字模型。');
-    return text;
+    const candidates = [...new Set([workingModel, ...ANALYSIS_MODEL_FALLBACKS])];
+    let lastStatus = 0;
+    for (const model of candidates) {
+      const response = await fetcher(config.endpoint, {
+        method: 'POST', redirect: 'manual', signal,
+        headers: { 'content-type': 'application/json', Authorization: `Bearer ${config.apiKey}` },
+        body: JSON.stringify({ model, stream: false, messages }),
+      });
+      if (!response.ok) {
+        lastStatus = response.status;
+        if ([400, 404, 429, 500, 502, 503, 504].includes(response.status)) continue;
+        throw new Error(`照片解构调用失败（HTTP ${response.status}）。请检查中转站地址、Key 和额度；照片已保留。`);
+      }
+      const raw = await response.text();
+      let data;
+      try { data = JSON.parse(raw); } catch { throw new Error('中转站返回空内容或非标准响应，解构未完成，照片已保留。'); }
+      const message = data.choices?.[0]?.message;
+      const text = typeof message?.content === 'string' ? message.content : Array.isArray(message?.content) ? message.content.map((x: { text?: string }) => x.text || '').join('') : '';
+      if (!text) continue;
+      workingModel = model;
+      return text;
+    }
+    throw new Error(`照片解构调用失败（HTTP ${lastStatus || 503}）。系统已自动尝试 ${candidates.length} 个看图模型；请检查中转站额度和模型服务状态，照片已保留。`);
   };
   const firstMessages = [{ role: 'user', content }];
   const first = await request(firstMessages);
