@@ -21,7 +21,6 @@ import {
   Pause,
   Play,
   Plus,
-  RefreshCw,
   Settings2,
   ShieldCheck,
   Sparkles,
@@ -330,12 +329,22 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.30', date: '2026-09-08', title: '项目内照片解构与 DNA 更新',
+    items: [
+      '设计库直接读取项目已保存的照片，在网页内提取主辅色、比例、明暗、饱和度和对比结构',
+      '项目接口根据照片结构生成完整 DNA，并与参考库启用状态一次写入；不读取或调用中转站',
+      '已有待采用照片无需重传，管理员刷新网页后自动顺序解构并逐条更新 DNA 库，也可手动重试',
+      '补充项目内解构、失败重试、旧照片复用和中转站隔离回归测试',
+      '57项逻辑测试、1–30条批量队列、类型检查和正式构建通过；静态检查仍为既有问题',
+    ],
+  },
+  {
     version: 'V2.29', date: '2026-09-08', title: '左外侧主设计与左内侧五视角',
     items: [
       '五张上传与五张成品统一为左外侧、左内侧、双脚后跟、整双鞋45°和整双鞋俯视，移除右外侧单图',
       '生成主设计稿严格使用左外侧原图；左内侧直接保留上传原图，不调用模型、不复制外侧图案或改色',
       '修改区提供明确的重新生成按钮；恢复鞋舌与鞋口边缘可直接生成修复稿，并锁定其他设计不变',
-      '照片解构遇到中转站503或模型不可用时自动依次尝试兼容看图模型，再更新完整DNA',
+      '线上确认原有中转站看图模型持续返回503，照片和待采用记录完整保留；V2.30 已改为项目内解构',
     ],
   },
   {
@@ -1119,6 +1128,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     [relayModel, setRelayModel] = useState('gpt-image-2'),
     [settingsError, setSettingsError] = useState('');
   const analyzingRef = useRef(new Set<string>());
+  const pendingAutoAnalysisStarted = useRef(false);
   const [analyzingIds, setAnalyzingIds] = useState<string[]>([]),
     [batchAnalyzing, setBatchAnalyzing] = useState(false);
   const [libraryEntries, setLibraryEntries] = useState<LibraryEntry[]>([]),
@@ -1187,7 +1197,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     }
   }, []);
   useEffect(() => {
-    void loadLibrary();
+    void loadLibrary().then((entries) => {
+      if (!isAdmin || pendingAutoAnalysisStarted.current) return;
+      const pending = entries.filter((entry) => entry.sourceType === 'photo_intake' && entry.analysis?.status !== 'completed');
+      if (!pending.length) return;
+      pendingAutoAnalysisStarted.current = true;
+      void runAllLibraryAnalysis(pending.map((entry) => entry.id));
+    });
     const timer = setInterval(() => { if (!document.hidden) void loadLibrary(); }, 15_000);
     const refresh = () => { if (!document.hidden) void loadLibrary(); };
     window.addEventListener('focus', refresh);
@@ -1345,7 +1361,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       if (!Array.isArray(result.entries)) throw new Error('设计库内容不完整');
       setLibraryEntries(result.entries);
       return result.entries;
-    } catch (error) {
+    } catch {
       if (strict) throw new Error('最新设计库暂时无法读取，请稍后重新开始设计。');
       return [];
     }
@@ -1373,7 +1389,6 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     setBatchAnalyzing(true);
     let completed = 0;
     let failed = 0;
-    let configurationBlocked = false;
     try {
       for (let index = 0; index < queue.length; index += 1) {
         const entryId = queue[index];
@@ -1389,11 +1404,6 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           failed += 1;
           const text = error instanceof Error ? error.message : '照片解构失败。';
           setLiveUpdateStatus(text);
-          if (/中转站设置|照片解构模型|地址、Key/.test(text)) {
-            configurationBlocked = true;
-            setMessage(`批量解构已暂停：${text}`);
-            break;
-          }
         } finally {
           analyzingRef.current.delete(entryId);
           setAnalyzingIds([...analyzingRef.current]);
@@ -1403,7 +1413,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       if (!failed) {
         setMessage(`批量解构完成：${completed} 组 Design DNA 已入库并启用。`);
         setLiveUpdateStatus(`批量解构完成，共更新 ${completed} 组。`);
-      } else if (!configurationBlocked) {
+      } else {
         setMessage(`批量解构已结束：完成 ${completed} 组，失败 ${failed} 组；失败照片已保留。`);
       }
     } finally {
@@ -2310,7 +2320,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.29</span>
+            开发日志 <span>V2.30</span>
           </Button>
         )}
         <Button
@@ -2945,7 +2955,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             <ShieldCheck />
             <p>
               <b>{serviceReady ? '本设备配置已保存' : '尚未完成本设备配置'}</b>
-              <span>保存地址和 Key 后，参考图片会直接进入鞋类设计趋势参考库，由系统自动选择模型解构并更新 DNA 库。</span>
+              <span>这里的地址、Key 和图片模型只用于鞋款设计与角度返修；设计库照片由本项目直接解构并更新 DNA，不使用中转站。</span>
             </p>
           </div>
           <DialogFooter>
