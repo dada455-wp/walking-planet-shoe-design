@@ -1,0 +1,75 @@
+import type { DesignStyleTheme } from './design-style-themes';
+
+export type ShoeBaseTone = 'black' | 'white' | 'other';
+export type ColorDna = {
+  name: string;
+  base: 'black' | 'white';
+  colors: string;
+  ratio: string;
+  placement: string;
+  finish: string;
+  styleAffinity: readonly string[];
+};
+
+const black = (name: string, colors: string, ratio: string, placement: string, finish: string, styleAffinity: readonly string[]): ColorDna =>
+  ({ name, base: 'black', colors, ratio, placement, finish, styleAffinity });
+const white = (name: string, colors: string, ratio: string, placement: string, finish: string, styleAffinity: readonly string[]): ColorDna =>
+  ({ name, base: 'white', colors, ratio, placement, finish, styleAffinity });
+
+export const colorDnaLibrary: readonly ColorDna[] = [
+  black('黑底珠宝盒蓝描边', '原黑＋Tiffany 蓝调灵感的珠宝盒蓝＋极少冷银', '黑 72% / 蓝 20% / 银 8%', '蓝用于 Logo 完整描边、外侧鞋帮一条主路径和鞋带；银只作细小节点', '哑光黑与清亮蓝形成光泽反差', ['甜酷','极简主义','简约','街头','法式']),
+  black('黑底电光蓝', '原黑＋电光蓝＋深钴蓝', '黑 68% / 电光蓝 20% / 深蓝 12%', '电光蓝建立外侧主图，深蓝做向后腰衰减的层次', '冷光渐变与清晰遮罩边缘', ['赛博','机能','暗黑','街头']),
+  black('黑底古金', '原黑＋香槟金＋古铜金', '黑 76% / 香槟金 16% / 古铜 8%', '金色集中在 Logo 描边、结构线或一个完整外侧裁片，避免满鞋金色', '金属色薄喷、哑亮对比与细边叠层', ['哥特','复古油滑风','法式','美式','暗黑']),
+  black('黑红旧银', '原黑＋深红＋旧银', '黑 65% / 深红 23% / 旧银 12%', '深红承担斜向主势，旧银用于断续轮廓和节点', '擦染、撕裂式遮罩与旧银干刷', ['朋克','哥特','废土','街头']),
+  black('黑紫洋红夜光', '原黑＋深紫＋洋红＋少量冷蓝', '黑 62% / 紫 20% / 洋红 12% / 蓝 6%', '紫洋红形成外侧纵深云团，冷蓝只在高光边缘出现', '多层透明色雾与密度渐变', ['赛博','暗黑','甜酷','二次元']),
+  black('黑底酸绿警示', '原黑＋酸性绿＋少量白', '黑 73% / 酸绿 20% / 白 7%', '酸绿用于一条功能路径、Logo 轮廓和两个小节点', '硬边遮罩与反光感描边', ['机能','朋克','军旅','工装']),
+  black('黑青紫渐变', '原黑＋青绿＋紫罗兰', '黑 65% / 青绿 20% / 紫 15%', '从外侧前掌青绿过渡至后腰紫色，Logo 保持清晰对比', '整片透明渐变与局部颗粒光晕', ['赛博','甜酷','暗黑']),
+  black('黑灰白单色层级', '原黑＋炭灰＋冷白', '黑 70% / 灰 22% / 白 8%', '依靠大留白切入、灰阶材质和一条白色边界建立层次', '哑光、半光与细线对比', ['极简主义','简约','日系','法式']),
+  black('黑底粉红关怀', '原黑＋关怀粉红＋柔白', '黑 68% / 粉红 24% / 白 8%', '粉红以抽象丝带曲线贯穿外侧，白色只提亮希望节点', '柔边渐变和连续高光描边', ['乳腺癌公益关怀','甜酷','街头']),
+  black('黑橄榄沙色装备', '原黑＋橄榄绿＋沙色', '黑 60% / 橄榄 25% / 沙色 15%', '橄榄形成模块主区，沙色标出路径与加固视觉', '哑光分色、模板喷绘和材料反差', ['军旅','机能','工装','山系']),
+  black('黑墨朱砂', '原黑＋墨灰＋朱砂红', '黑 70% / 墨灰 18% / 朱砂 12%', '墨灰形成流向，朱砂只落在主势终点和 Logo 对比边', '泼墨飞白、干湿边界与小面积印色感', ['国风','泼墨','暗黑']),
+  black('黑底彩虹折光', '原黑＋低面积光谱渐变', '黑 78% / 彩虹光谱 22%', '彩虹只形成一条连续折光带或 Logo 内渐变，其他区域保持黑色呼吸', '薄层虹彩渐变与光泽变化', ['甜酷','赛博','涂鸦','二次元']),
+  white('白底珠宝盒蓝银', '原白＋Tiffany 蓝调灵感的珠宝盒蓝＋冷银', '白 68% / 蓝 23% / 银 9%', '蓝用于 Logo 完整描边、外侧主裁片或连续线带；银做克制高光', '干净硬边、清亮喷色与银色细节', ['甜美','极简主义','简约','法式','日系']),
+  white('白底彩虹渐变', '原白＋完整光谱渐变', '白 62% / 彩虹光谱 38%', '彩虹跨一至两块完整外侧裁片连续过渡，或进入 Logo 内部；保留大面积白底', '透明叠色、柔顺全光谱渐变且不形成脏灰中间色', ['甜美','二次元','涂鸦','甜酷']),
+  white('白底钴蓝亮橙', '原白＋钴蓝＋亮橙', '白 58% / 蓝 28% / 橙 14%', '钴蓝做完整主形，亮橙只在鞋眼、Logo 边或后腰形成三点呼应', '硬边大色块与局部柔喷过渡', ['撞色','街头','美式','山系']),
+  white('白底海军蓝酒红', '原白＋海军蓝＋酒红', '白 60% / 海军蓝 27% / 酒红 13%', '海军蓝建立复古条带，酒红用于 Logo 或后腰收尾', '复古包边、细滚色与轻磨旧', ['美式','复古油滑风','法式']),
+  white('米白靛蓝', '米白／原白＋靛蓝＋少量炭灰', '白 68% / 靛蓝 25% / 灰 7%', '靛蓝顺真实裁片边界集中使用，灰色保持低调连接', '纤维吸收感、细边分色和克制层次', ['日系','工装','简约','国风']),
+  white('白底朱砂水墨', '原白＋墨灰＋朱砂', '白 65% / 墨灰 25% / 朱砂 10%', '墨色大势留出呼吸，朱砂作为单一焦点或 Logo 对比边', '水墨浓淡、飞白和受控晕染', ['国风','泼墨','极简主义']),
+  white('白底森林木色', '原白＋森林绿＋木棕＋苔绿', '白 55% / 森林绿 25% / 木棕 12% / 苔绿 8%', '绿色形成叶脉主区，木棕稳定后腰，苔绿做自然节点', '柔边地貌渐变与植物脉络', ['森系','山系','波西米亚风']),
+  white('奶油酒红香槟金', '奶油白＋酒红＋香槟金', '奶油白 64% / 酒红 25% / 金 11%', '酒红承担优雅主曲线，香槟金只描 Logo 或结构细边', '顺滑漆感、细边金色与柔和光泽', ['法式','复古油滑风','哥特']),
+  white('白底橄榄亮橙', '原白＋橄榄绿＋亮橙＋石灰灰', '白 52% / 橄榄 28% / 灰 12% / 橙 8%', '橄榄与灰构成户外分区，橙色只标出路径节点', '哑光模块、等高线和反光感强调', ['山系','军旅','工装','机能']),
+  white('白底粉红关怀', '原白＋关怀粉红＋暖灰', '白 66% / 粉红 27% / 灰 7%', '粉红抽象丝带作为主线，暖灰稳定背景层级并保持温和', '柔和渐变、连续曲线和克制高光', ['乳腺癌公益关怀','甜美','法式']),
+  white('白底天空蓝淡紫', '原白＋天空蓝＋淡紫＋少量粉色', '白 60% / 蓝 22% / 紫 12% / 粉 6%', '蓝紫在完整外侧裁片形成轻柔渐变，粉色只作微小呼应', '透明柔喷、珍珠感亮度与细腻过渡', ['甜美','甜酷','二次元']),
+  white('白底陶土绿松石', '暖白＋陶土橙＋绿松石＋靛蓝', '暖白 48% / 陶土 25% / 绿松石 17% / 靛蓝 10%', '自由曲线与重复节奏跨外侧展开，深靛蓝负责收束', '手绘线纹、晕染和原创重复节奏', ['波西米亚风','森系','涂鸦']),
+  white('白底黑金极简', '原白＋深黑＋香槟金', '白 70% / 黑 23% / 金 7%', '黑色建立唯一主形，金色仅用于 Logo 细描边或一个终止点', '精确遮罩、细金线与大留白', ['极简主义','简约','法式']),
+];
+
+export function buildBatchColorPlan(themes: readonly DesignStyleTheme[], baseTone: ShoeBaseTone, randomIndex: (length: number) => number) {
+  const preferred = baseTone === 'other' ? [...colorDnaLibrary] : colorDnaLibrary.filter(item => item.base === baseTone);
+  const result: ColorDna[] = [];
+  let available = [...preferred];
+  for (const theme of themes) {
+    if (!available.length) available = [...preferred];
+    const matching = available.filter(item => item.styleAffinity.includes(theme.name));
+    const candidates = matching.length ? matching : available;
+    const selected = candidates[Math.max(0, Math.min(candidates.length - 1, randomIndex(candidates.length)))];
+    result.push(selected);
+    available = available.filter(item => item.name !== selected.name);
+  }
+  return result;
+}
+
+export function colorDnaPrompt(color: ColorDna, detectedBase: ShoeBaseTone) {
+  return `色系DNA：${color.name}；检测底色=${detectedBase === 'black' ? '黑底' : detectedBase === 'white' ? '白底' : '非纯黑白底'}；色彩=${color.colors}；面积比例=${color.ratio}；落位=${color.placement}；表现=${color.finish}。保持原鞋底色作为主要呼吸区；Tiffany 蓝调仅指珠宝盒蓝的高级配色灵感，不复制 Tiffany 品牌文字、商标或专用色号。`;
+}
+
+export function colorDistributionSimilarity(left: ArrayLike<number>, right: ArrayLike<number>) {
+  if (left.length !== right.length || !left.length) return 0;
+  let dot = 0, leftNorm = 0, rightNorm = 0;
+  for (let index = 0; index < left.length; index++) {
+    dot += left[index] * right[index];
+    leftNorm += left[index] * left[index];
+    rightNorm += right[index] * right[index];
+  }
+  return leftNorm && rightNorm ? dot / Math.sqrt(leftNorm * rightNorm) : 0;
+}

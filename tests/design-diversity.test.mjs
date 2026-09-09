@@ -35,6 +35,6 @@ test('generation compares siblings and rejects a color-only layout repeat', () =
   assert.match(page, /const diversityPlan = buildBatchDiversityPlan\(count, randomIndex\)/);
   assert.match(page, /const siblingAvoid = seeds/);
   assert.match(page, /changeMaskSimilarity\(existing, changeMask\) >= 0\.88/);
-  assert.match(page, /构图区域过于相似，已拒收/);
+  assert.match(page, /构图区域或实际强调色过于相似，已拒收/);
   assert.match(route, /Changing only the colors is a failed distinction/);
 });
