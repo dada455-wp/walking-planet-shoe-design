@@ -112,11 +112,13 @@ test('45 degree and top respect occlusion, original pair arrangement and visible
   assert.match(top, /exact shoe lengths, widths, toe directions, rotations, left\/right spacing, crop, openings, lace geometry and asymmetry/);
 });
 
-test('left-inner output stays on its matching original and forbids outer design transfer', () => {
+test('left-inner stays on its matching original and permits only a qualified strap continuation', () => {
   const inner = views.targetViewContract('left_inner', 'view');
   assert.match(inner, /ORIGINAL_LEFT_INNER/);
-  assert.match(inner, /Do NOT transfer the outer design/);
-  assert.match(inner, /unchanged reference view/);
+  assert.match(inner, /Do NOT transfer the outer palette, artwork, spray, symbols or panel recoloring/);
+  assert.match(inner, /fully qualified whole-forefoot strap/);
+  assert.match(inner, /otherwise return the uploaded original unchanged/);
+  assert.match(inner, /protected reference view/);
 });
 
 // Actual route transport with a fake relay: no production API calls or image fees.
@@ -166,8 +168,11 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.match(outbound.get('prompt'), /Never move, rotate, widen, narrow, lengthen, shorten, reshape, crop, add or remove/);
         assert.match(outbound.get('prompt'), /editable OUTER UPPER/);
         assert.match(outbound.get('prompt'), /seam-following contrast outlines, masked negative space, localized gradients, sparse-to-dense speckle\/splatter, dry-brush, distressed wiping or new graphics/);
-        assert.match(outbound.get('prompt'), /may add one or two strap-style elements/);
-        assert.match(outbound.get('prompt'), /must not enter or wrap onto the medial side, tongue, collar\/foot opening, interior or sole/);
+        assert.match(outbound.get('prompt'), /STRAP MULTI-CONDITION GATE/);
+        assert.match(outbound.get('prompt'), /high-top.*sole is thick enough.*large\/deep tread.*continuous recessed groove or channel/);
+        assert.match(outbound.get('prompt'), /If any condition is absent, ambiguous, hidden or merely inferred, OMIT THE STRAP/);
+        assert.match(outbound.get('prompt'), /wrap around the WHOLE FRONT HALF/);
+        assert.match(outbound.get('prompt'), /never hang below or rub on the ground-contact surface/);
         assert.match(outbound.get('prompt'), /LOGO IDENTITY IS ABSOLUTE/);
         assert.match(outbound.get('prompt'), /uniformly enlarge the original logo from its original shape/);
         assert.match(outbound.get('prompt'), /naturally occlude a limited portion/);

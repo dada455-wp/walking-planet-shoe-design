@@ -22,8 +22,9 @@ test('master revision preserves its source and initializes a fresh five-view bra
   assert.match(page, /原稿未覆盖/);
 });
 
-test('left-inner finished view uses the uploaded original and cannot enter revision', () => {
-  assert.match(page, /finishedViews\[index\]\.id === 'left_inner'/);
+test('left-inner uses the upload unless a qualified whole-forefoot strap must continue', () => {
+  assert.match(page, /hasQualifiedStrap = !draft\.dna\.includes\('本款不增加绑带'\) && draft\.dna\.includes\('包绕鞋整体前半部分'\)/);
+  assert.match(page, /finishedViews\[index\]\.id === 'left_inner' && !hasQualifiedStrap/);
   assert.match(page, /fileToDataUrl\(original\.file\)/);
   assert.match(page, /index === 1 \|\| !d\.views\[index\]/);
 });

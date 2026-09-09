@@ -67,7 +67,7 @@ test('per-design making plan retains rules and materials, distinguishes spray an
   assert.equal(plan.status, '待制作评估 / 试样');
   assert.match(plan.regions.find(r => r.region === '左右外侧及外侧鞋帮').method, /局部喷涂/);
   assert.match(makeProductionPlan({...args, expression: 'Block'}).regions.find(r => r.region === '左右外侧及外侧鞋帮').method, /分色遮罩/);
-  for (const word of ['麂皮不要大范围喷改色','网布与麂皮','外侧鞋帮','外侧绑带风格','鞋头前包边减少设计','自然遮挡少量','接缝','附着','耐折','不预设涂料','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
+  for (const word of ['麂皮不要大范围喷改色','网布与麂皮','外侧鞋帮','条件式前掌整体绑带','高帮、厚底、鞋底大纹路','前掌连续凹槽','任一项缺失、遮挡或不确定就取消绑带','鞋头前包边减少设计','自然遮挡少量','接缝','附着','耐折','不预设涂料','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
 });
 
 test('selected suede has precise sample-only constraints in actual plan and DNA prompt', () => {

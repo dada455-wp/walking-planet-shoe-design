@@ -99,6 +99,22 @@ export function targetShoeStructurePrompt(signal: PhotoGroupSignal) {
   return `当前上传原鞋结构：${type}；轮廓高宽比 ${signal.silhouette?.aspectRatio.toFixed(2) || '未确认'}；主要可见部位：${regions.map(item => `${regionLabels[item.region]}约${Math.round(item.coverage)}%`).join('、') || '按左外侧原图裁片判断'}。必须先按当前鞋型的真实裁片、曲率、折弯、Logo 和材料边界重新分配历史部位基因；参考鞋型不同则保留关系、舍弃不匹配落位。`;
 }
 
+export function strapPhotoPrefilter(signal?: PhotoGroupSignal) {
+  const sole = signal?.regions?.find(item => item.region === 'sole');
+  const highTop = signal?.silhouette?.candidate === 'high_top';
+  const thickSole = Boolean(sole && sole.coverage >= 14);
+  const largeTread = Boolean(sole && sole.edgeDensity >= .18 && sole.contrast >= .3);
+  return {
+    eligible: highTop && thickSole && largeTread,
+    highTop,
+    thickSole,
+    largeTread,
+    note: highTop && thickSole && largeTread
+      ? '照片初筛同时符合高帮、厚底和大纹路；仍须从五视角确认鞋底前半部存在可嵌入绑带的连续凹槽，确认后才可加绑带'
+      : '照片未同时确认高帮、厚底和大纹路，本款禁止增加绑带',
+  };
+}
+
 const regionLabels: Record<ShoeRegionId, string> = {
   toe: '鞋头', forefoot: '前掌外侧', midfoot: '中腰／Logo 区', quarter: '后腰外侧', heel: '外后跟', sole: '鞋底候选区',
 };

@@ -127,12 +127,31 @@ afterEach(() => {
   fixture.sqlite.close();
 });
 
-test('V2.36 global rule updates the existing DNA library without deleting prior entries', () => {
-  const rule = fixture.sqlite.prepare("SELECT * FROM design_library_entries WHERE id='rule-v236-outer-upper-logo-toe'").get();
+test('V2.37 strap rule supersedes the permissive strap rule without deleting prior entries', () => {
+  const previous = fixture.sqlite.prepare("SELECT * FROM design_library_entries WHERE id='rule-v236-outer-upper-logo-toe'").get();
+  const rule = fixture.sqlite.prepare("SELECT * FROM design_library_entries WHERE id='rule-v237-strap-eligibility'").get();
+  assert.equal(previous.status, 'archived');
   assert.equal(rule.status, 'active');
   assert.equal(rule.category, 'rule');
-  for (const phrase of ['左右鞋外侧及外侧鞋帮', '受控绑带', '左内侧成品直接使用上传原图', 'Logo', '自然遮挡少量', '鞋头前包边', '独立大图案']) assert.ok(rule.summary.includes(phrase), phrase);
-  assert.ok(fixture.sqlite.prepare("SELECT count(*) AS count FROM design_library_entries WHERE id <> 'rule-v236-outer-upper-logo-toe'").get().count >= 29);
+  for (const phrase of ['高帮', '厚底', '鞋底大纹路', '连续深凹槽', '任一条件缺失', '包绕鞋整体前半部分', '不能悬空经过接地纹路', '内侧除同一绑带外保持上传原图']) assert.ok(rule.summary.includes(phrase), phrase);
+  assert.ok(fixture.sqlite.prepare("SELECT count(*) AS count FROM design_library_entries WHERE id <> 'rule-v237-strap-eligibility'").get().count >= 30);
+});
+
+test('strap photo prefilter requires high-top, thick sole and large tread together', () => {
+  const eligible = group([{ hex: '#334455', percent: 100 }], .4, .3, .5, 'high_top');
+  const sole = eligible.regions.find(item => item.region === 'sole');
+  sole.coverage = 16; sole.edgeDensity = .24; sole.contrast = .45;
+  assert.equal(core.strapPhotoPrefilter(eligible).eligible, true);
+  assert.match(core.strapPhotoPrefilter(eligible).note, /仍须从五视角确认.*连续凹槽/);
+  for (const change of [
+    signal => { signal.silhouette.candidate = 'balanced'; },
+    signal => { signal.regions.find(item => item.region === 'sole').coverage = 10; },
+    signal => { signal.regions.find(item => item.region === 'sole').edgeDensity = .08; },
+  ]) {
+    const rejected = structuredClone(eligible); change(rejected);
+    assert.equal(core.strapPhotoPrefilter(rejected).eligible, false);
+  }
+  assert.equal(core.strapPhotoPrefilter(undefined).eligible, false);
 });
 
 async function upload(mode = 'paired', name = '测试参考') {
