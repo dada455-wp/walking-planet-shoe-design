@@ -163,7 +163,7 @@ export function DesignLibrary({
     ).length,
     draftCount = entries.filter((entry) => entry.status === 'draft').length;
   const pendingPhotoEntries = entries.filter(
-    (entry) => entry.sourceType === 'photo_intake' && (entry.analysis?.status !== 'completed' || entry.analysis?.dna?.version !== 2),
+    (entry) => entry.sourceType === 'photo_intake' && (entry.analysis?.status !== 'completed' || entry.analysis?.dna?.version !== 3),
   );
 
   async function save() {
@@ -489,7 +489,7 @@ export function DesignLibrary({
           <DialogHeader>
             <DialogTitle>照片解构入库</DialogTitle>
             <DialogDescription>
-              原鞋＋成品用于识别鞋型、各部位设计增量与工艺候选；单组灵感图可来自鞋、汽车、服装、包袋、运动、艺术等品类。正式生成只读取解构后的 Design DNA。
+              原鞋＋成品用于识别鞋型、各部位设计增量，以及渐变、遮罩、做旧、喷点和笔触工艺；单组灵感图可来自鞋、汽车、服装、包袋、运动、艺术等品类。正式生成只读取解构后的 Design DNA。
             </DialogDescription>
           </DialogHeader>
           <div className="sf-intake-modes">

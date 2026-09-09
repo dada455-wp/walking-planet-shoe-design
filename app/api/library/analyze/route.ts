@@ -14,7 +14,9 @@ function validPhotoSignals(value: unknown): value is PhotoSignals {
       && typed.colors.every((color) => color && typeof color.hex === 'string' && Number.isFinite(color.percent))
       && Number.isFinite(typed.brightness) && Number.isFinite(typed.saturation) && Number.isFinite(typed.contrast)
       && Array.isArray(typed.regions) && typed.regions.length === 6
-      && typed.regions.every((region) => region && typeof region.region === 'string' && Array.isArray(region.colors) && Number.isFinite(region.coverage) && Number.isFinite(region.edgeDensity))
+      && typed.regions.every((region) => region && typeof region.region === 'string' && Array.isArray(region.colors) && Number.isFinite(region.coverage) && Number.isFinite(region.edgeDensity)
+        && region.technique && [region.technique.gradient, region.technique.hardMask, region.technique.distress, region.technique.speckle, region.technique.brush].every(score => Number.isFinite(score) && score >= 0 && score <= 1)
+        && ['horizontal', 'vertical', 'mixed'].includes(region.technique.direction))
       && Boolean(typed.silhouette && typeof typed.silhouette.candidate === 'string' && Number.isFinite(typed.silhouette.aspectRatio));
   };
   return validGroup(signals.design) && (signals.original === undefined || validGroup(signals.original));
@@ -37,7 +39,7 @@ export async function POST(request: Request) {
   if (!intake) return Response.json({ error: '未找到照片记录，请先上传照片。' }, { status: 404 });
   let existingVersion = 0;
   try { existingVersion = JSON.parse(intake.analysis_json || '{}').version || 0; } catch { /* upgrade malformed legacy analysis */ }
-  if (intake.status === 'completed' && existingVersion >= 2) return Response.json({ ok: true, entryId, alreadyCompleted: true });
+  if (intake.status === 'completed' && existingVersion >= 3) return Response.json({ ok: true, entryId, alreadyCompleted: true });
 
   const token = crypto.randomUUID(), now = new Date().toISOString();
   const staleBefore = new Date(Date.now() - 180_000).toISOString();
@@ -50,7 +52,7 @@ export async function POST(request: Request) {
       let closed = false;
       const send = (event: unknown) => { if (!closed) { try { controller.enqueue(new TextEncoder().encode(JSON.stringify(event) + '\n')); } catch { closed = true; } } };
       try {
-        send({ stage: 'analyzing', message: '照片已保存，正在项目内解构鞋型、部位、颜色与工艺并更新 DNA…' });
+        send({ stage: 'analyzing', message: '照片已保存，正在提炼渐变、做旧、喷点、笔触、遮罩和部位工艺 DNA…' });
         const ruleRows = await db.prepare("SELECT name, summary FROM design_library_entries WHERE category='rule' AND status='active' ORDER BY updated_at DESC").all<{ name: string; summary: string }>();
         const dna = projectDesignDNA({
           mode: intake.mode,

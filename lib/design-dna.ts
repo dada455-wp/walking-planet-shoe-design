@@ -1,7 +1,7 @@
 import { parseDesignDna, sourceCategories, type DesignDna, type RegionStrategy } from './library-dna';
 
 export type DesignDNA = {
-  version: 1 | 2;
+  version: 1 | 2 | 3;
   mode: 'paired' | 'design_only';
   referenceType: 'shoe' | 'cross_category';
   summary: string;
@@ -34,6 +34,14 @@ export type PhotoRegionSignal = {
   saturation: number;
   contrast: number;
   edgeDensity: number;
+  technique: {
+    gradient: number;
+    hardMask: number;
+    distress: number;
+    speckle: number;
+    brush: number;
+    direction: 'horizontal' | 'vertical' | 'mixed';
+  };
 };
 export type PhotoGroupSignal = {
   colors: PhotoColorSignal[];
@@ -95,6 +103,22 @@ const regionLabels: Record<ShoeRegionId, string> = {
   toe: '鞋头', forefoot: '前掌外侧', midfoot: '中腰／Logo 区', quarter: '后腰外侧', heel: '外后跟', sole: '鞋底候选区',
 };
 
+function visualTechniqueCandidates(item: PhotoRegionSignal, before?: PhotoRegionSignal) {
+  const changed = (key: keyof PhotoRegionSignal['technique'], minimum: number, delta: number) => {
+    if (key === 'direction') return false;
+    const value = item.technique[key] as number, previous = before?.technique?.[key] as number | undefined;
+    return value >= minimum && (previous === undefined || value - previous >= delta);
+  };
+  const direction = ({ horizontal: '沿鞋身前后方向', vertical: '沿鞋面上下方向', mixed: '混合方向' } as const)[item.technique.direction];
+  const candidates: string[] = [];
+  if (changed('gradient', .08, .025)) candidates.push(`${direction}的柔边渐变／晕染`);
+  if (changed('hardMask', .08, .025)) candidates.push('硬边遮罩分色');
+  if (changed('distress', .24, .04)) candidates.push('做旧擦染／斑驳层次');
+  if (changed('speckle', .05, .02)) candidates.push('喷点颗粒／局部飞溅');
+  if (changed('brush', .12, .035)) candidates.push(`${direction}的干刷／手绘笔触`);
+  return candidates;
+}
+
 function regionStrategies(signals: PhotoSignals, type: string): RegionStrategy[] {
   const original = new Map((signals.original?.regions || []).map(item => [item.region, item]));
   return (signals.design.regions || []).map((item) => {
@@ -102,12 +126,12 @@ function regionStrategies(signals: PhotoSignals, type: string): RegionStrategy[]
     const color = item.colors[0]?.hex || '未提取';
     const changed = before?.colors[0]?.hex && before.colors[0].hex !== color
       ? `原图主色 ${before.colors[0].hex} → 成品主色 ${color}` : `成品主色 ${color}`;
-    const observed = `${changed}；约占可见鞋体 ${Math.round(item.coverage)}%；${item.contrast > .48 ? '对比清晰' : '层次柔和'}，${item.edgeDensity > .28 ? '边缘／线条较密' : '大面或留白较多'}`;
+    const candidates = visualTechniqueCandidates(item, before);
+    const observed = `${changed}；约占可见鞋体 ${Math.round(item.coverage)}%；${item.contrast > .48 ? '对比清晰' : '层次柔和'}，${item.edgeDensity > .28 ? '边缘／线条较密' : '大面或留白较多'}；视觉工艺信号：渐变${Math.round(item.technique.gradient * 100)}、硬边${Math.round(item.technique.hardMask * 100)}、做旧${Math.round(item.technique.distress * 100)}、颗粒${Math.round(item.technique.speckle * 100)}、笔触${Math.round(item.technique.brush * 100)}`;
     const technique = item.region === 'sole' ? '保护并保持原样，不从成品提炼改色工艺'
-      : item.edgeDensity > .34 ? '细线笔绘或可复现的分段遮罩；先核对最小线宽与跨缝对位'
-      : item.contrast > .5 ? '硬边分区遮罩改色；保留裁片缝线并控制漏色'
-      : item.saturation > .5 ? '小面积强调喷色或局部笔绘；用面积比例控制饱和度'
-      : '低覆盖喷色或同色层次改色；保留原材质纹理';
+      : candidates.length ? `${candidates.join('＋')}；仅作为照片视觉候选，按实鞋材料试样确认`
+      : item.contrast > .5 ? '局部叠色或分区改色候选；照片未检出明确特殊表面手段，需人工核对'
+      : '低覆盖层次与留白候选；照片未检出明确特殊表面手段，需人工核对';
     const transfers: Record<ShoeRegionId, string> = {
       toe: `按${type}鞋头曲率和折弯区缩减为窄幅呼应，不设置独立主图形`,
       forefoot: `顺应${type}前掌弯折与裁片边缘，避免跨越高磨损正面`,
@@ -135,6 +159,7 @@ export function projectDesignDNA(input: { mode: DesignDNA['mode']; name: string;
   const observed = compared ? [`原鞋主色 ${input.signals.original!.colors[0].hex.toUpperCase()} 与成品主色 ${colors[0].hex} 存在可确认的颜色关系变化。`, `成品照片呈现${tone}、${intensity}的整体色彩状态。`] : [`照片采样确认主色为 ${colors[0].name} ${colors[0].hex}，占可见非白区域约 ${colors[0].percent}%。`, `照片呈现${tone}、${intensity}的整体色彩状态。`];
   const noteMeaning = input.note ? `用户说明：${input.note}` : '通过主辅色比例与对比关系表达清晰、可识别的视觉秩序。';
   const regions = regionStrategies(input.signals, type);
+  const detectedTechniques = [...new Set(regions.filter(item => item.region !== '鞋底候选区').flatMap(item => item.technique.split(/[＋；]/)).filter(item => /渐变|晕染|遮罩|做旧|斑驳|喷点|飞溅|干刷|笔触/.test(item)))].slice(0, 8);
   const innovations = [
     '可从历史部位基因中选择 1–3 项，改变尺度、密度、方向或主次后再组合，禁止整套照搬。',
     `优先把历史因素重新适配到当前${type}的真实裁片；不合适的部位关系应舍弃。`,
@@ -143,23 +168,23 @@ export function projectDesignDNA(input: { mode: DesignDNA['mode']; name: string;
   const structured: DesignDna = {
     tier: 'daily', aliases: [], sourceCategories: [source], season: '实时照片参考',
     sourceNote: `${input.mode === 'paired' ? '原鞋＋设计成品' : '单组灵感图'}；${input.note || '未补充说明'}`,
-    evidence: '由本项目直接读取已保存照片，采样非白区域颜色、比例、明暗、饱和度、边缘密度、鞋体纵向部位与轮廓比例；部位方向和鞋型为视觉启发式判断，文化、材料及实际工艺仍需人工核对。',
+    evidence: '由本项目直接读取已保存照片，采样非白区域颜色、比例、明暗、饱和度、软硬边变化、局部斑驳、方向差异、鞋体纵向部位与轮廓比例；渐变、遮罩、做旧、喷点和笔触均为视觉工艺候选，材料与实际制作步骤仍需人工核对。',
     colors, colorRelation: `${tone}、${intensity}；${colors.map(color => `${color.name}${color.percent}%`).join(' / ')}`,
     colorTension: input.signals.design.contrast > .62 ? 5 : input.signals.design.contrast > .42 ? 4 : input.signals.design.contrast > .25 ? 3 : 2,
     expression, logoStrategy: 'Logo 保持原位置、轮廓比例和识别性；仅按当前配色调整对比，不默认放大。',
     meaning: noteMeaning,
     transferability: '将采样所得主辅色比例重新映射到左外侧可设计裁片；左内侧、鞋舌、鞋口、内里、鞋底和原鞋结构保持不变，配对视角仅在真实可见外侧延续同一设计状态。',
-    production: '以分区遮罩改色、低覆盖喷色和局部笔绘为候选路径；先核对材料、曲面接缝、遮罩可达性及左右复现，颜料附着、耐折与耐磨必须实鞋试样。',
+    production: `${detectedTechniques.length ? `照片检出的视觉工艺候选：${detectedTechniques.join('、')}` : '照片未检出明确特殊表面手段，以低覆盖改色为候选'}；先核对材料、曲面接缝、遮罩可达性及左右复现，颜料附着、耐折与耐磨必须实鞋试样。`,
     commercialTags: ['项目内照片解构', source, type, tone, intensity], commercialEvidence: '未验证销售、转化或市场表现。',
     shoeType: type, regionStrategies: regions, innovationDirections: innovations,
   };
   return {
-    version: 2, mode: input.mode, referenceType: source === '鞋类' ? 'shoe' : 'cross_category',
+    version: 3, mode: input.mode, referenceType: source === '鞋类' ? 'shoe' : 'cross_category',
     summary: `${input.name}：识别为${type}；项目内照片采样得到${colors.map(color => `${color.name} ${color.percent}%`).join('、')}；完成 ${regions.length} 个鞋部位的视觉与工艺提炼。`,
     confidence: input.mode === 'paired' ? 'medium' : 'low', observedChanges: observed,
     boundaries: ['原图观察：仅记录照片中可计算的颜色、比例、明暗、饱和度和对比关系。', '网站可用范围：只转译到左外侧允许区域；左内侧和全部锁定区保持上传原鞋。'],
     palette: colors.map(color => `${color.name} ${color.hex} ${color.percent}%`), composition: expression,
-    techniques: ['分区改色', '低覆盖喷色', '局部笔绘'], materialFit: ['材料类型无法由颜色采样可靠确认，制作前需按实鞋分区试样。'],
+    techniques: detectedTechniques.length ? detectedTechniques : ['局部叠色', '低覆盖改色', '保留材质纹理'], materialFit: ['材料类型无法由照片视觉特征可靠确认，制作前需按实鞋分区试样。'],
     emotion: [tone, intensity], cultureElements: [], meaning: noteMeaning,
     reusablePatterns: [...regions.filter(item => item.region !== '鞋底候选区').slice(0, 5).map(item => `${item.region}：${item.transfer}`), '复用部位之间的主次、呼应、密度和工艺关系，不复制原作品具体图形。'],
     avoidCopying: ['不复制品牌、角色、文字、编号和具体作品图形。', '不把左外侧图案复制到左内侧。'],
@@ -186,7 +211,7 @@ export function parseDesignDNA(content: string, mode: DesignDNA['mode']): Design
   if (!structured || !structured.sourceCategories.length || structured.sourceCategories.some(category => !sourceCategories.includes(category as typeof sourceCategories[number])))
     throw new Error('解构结果的跨品类 DNA 结构不完整：颜色比例、HEX 色值、来源类别或转译信息有误，尚未更新设计库，请重试。');
   const dna: DesignDNA = {
-    version: value.version === 2 ? 2 : 1, mode, referenceType, summary: string(value.summary),
+    version: value.version === 3 ? 3 : value.version === 2 ? 2 : 1, mode, referenceType, summary: string(value.summary),
     confidence: value.confidence === 'high' ? 'high' : value.confidence === 'low' ? 'low' : 'medium',
     observedChanges: list(value.observedChanges), boundaries: list(value.boundaries),
     palette: list(value.palette), composition: string(value.composition),

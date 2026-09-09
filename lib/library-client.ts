@@ -36,9 +36,11 @@ export async function uploadLibraryPhotos(mode: string, name: string, note: stri
   return readJsonResponse<{ entryId: string }>(await fetch('/api/library/intakes', { method: 'POST', body: form }));
 }
 
-type PixelStats = { colors: Map<string, number>; count: number; light: number; light2: number; saturation: number; edges: number };
+type PixelStats = { colors: Map<string, number>; count: number; light: number; light2: number; saturation: number; edges: number; soft: number; speckles: number; horizontalDiff: number; verticalDiff: number; horizontalPairs: number; verticalPairs: number };
 const regionIds: ShoeRegionId[] = ['toe', 'forefoot', 'midfoot', 'quarter', 'heel', 'sole'];
-const stats = (): PixelStats => ({ colors: new Map(), count: 0, light: 0, light2: 0, saturation: 0, edges: 0 });
+const stats = (): PixelStats => ({ colors: new Map(), count: 0, light: 0, light2: 0, saturation: 0, edges: 0, soft: 0, speckles: 0, horizontalDiff: 0, verticalDiff: 0, horizontalPairs: 0, verticalPairs: 0 });
+const bounded = (value: number) => Math.max(0, Math.min(1, value));
+const rounded = (value: number) => Math.round(bounded(value) * 1000) / 1000;
 const quantizedHex = (r: number, g: number, b: number) => `#${[r, g, b].map(value => Math.min(255, Math.round(value / 32) * 32).toString(16).padStart(2, '0')).join('')}`.toUpperCase();
 function colorsOf(value: PixelStats): PhotoColorSignal[] {
   if (!value.count) return [{ hex: '#808080', percent: 100 }];
@@ -50,10 +52,31 @@ function colorsOf(value: PixelStats): PhotoColorSignal[] {
 }
 function signalOf(value: PixelStats) {
   const brightness = value.count ? value.light / value.count : .5;
-  return { colors: colorsOf(value), brightness, saturation: value.count ? value.saturation / value.count : 0, contrast: value.count ? Math.min(1, Math.sqrt(Math.max(0, value.light2 / value.count - brightness * brightness)) * 3) : 0, edgeDensity: value.count ? value.edges / value.count : 0 };
+  const contrast = value.count ? bounded(Math.sqrt(Math.max(0, value.light2 / value.count - brightness * brightness)) * 3) : 0;
+  const hardMask = value.count ? value.edges / value.count : 0, soft = value.count ? value.soft / value.count : 0;
+  const horizontal = value.horizontalPairs ? value.horizontalDiff / value.horizontalPairs : 0, vertical = value.verticalPairs ? value.verticalDiff / value.verticalPairs : 0;
+  const direction: PhotoRegionSignal['technique']['direction'] = horizontal > vertical * 1.35 ? 'horizontal' : vertical > horizontal * 1.35 ? 'vertical' : 'mixed';
+  const paletteDiversity = Math.min(1, value.colors.size / 12);
+  return {
+    colors: colorsOf(value), brightness, saturation: value.count ? value.saturation / value.count : 0, contrast, edgeDensity: hardMask,
+    technique: {
+      gradient: rounded(soft * (1 - Math.min(1, hardMask * 2.5)) * 3.2),
+      hardMask: rounded(hardMask * 3.5),
+      distress: rounded((value.count ? value.speckles / value.count : 0) * 2.2 + contrast * .25 + paletteDiversity * .15),
+      speckle: rounded((value.count ? value.speckles / value.count : 0) * 3),
+      brush: rounded(Math.abs(horizontal - vertical) * 5 + soft * .7),
+      direction,
+    },
+  };
 }
-function addPixel(value: PixelStats, hex: string, light: number, saturation: number, edge: boolean) {
-  value.colors.set(hex, (value.colors.get(hex) || 0) + 1); value.count += 1; value.light += light; value.light2 += light * light; value.saturation += saturation; if (edge) value.edges += 1;
+function addPixel(value: PixelStats, hex: string, light: number, saturation: number, horizontalDiff?: number, verticalDiff?: number) {
+  const differences = [horizontalDiff, verticalDiff].filter((item): item is number => item !== undefined), strongest = Math.max(0, ...differences);
+  value.colors.set(hex, (value.colors.get(hex) || 0) + 1); value.count += 1; value.light += light; value.light2 += light * light; value.saturation += saturation;
+  if (strongest > .28) value.edges += 1;
+  else if (strongest > .025) value.soft += 1;
+  if (horizontalDiff !== undefined) { value.horizontalDiff += horizontalDiff; value.horizontalPairs += 1; }
+  if (verticalDiff !== undefined) { value.verticalDiff += verticalDiff; value.verticalPairs += 1; }
+  if ((horizontalDiff || 0) > .12 && (verticalDiff || 0) > .12) value.speckles += 1;
 }
 
 export async function extractPhotoStructure(blobs: Blob[]): Promise<PhotoGroupSignal> {
@@ -94,11 +117,12 @@ export async function extractPhotoStructure(blobs: Blob[]): Promise<PhotoGroupSi
         const u = (x - minX) / Math.max(1, boxWidth - 1), longitudinal = toeAtLeft ? u : 1 - u, vertical = (y - minY) / Math.max(1, boxHeight - 1);
         const region: ShoeRegionId = vertical > .82 ? 'sole' : longitudinal < .2 ? 'toe' : longitudinal < .4 ? 'forefoot' : longitudinal < .65 ? 'midfoot' : longitudinal < .82 ? 'quarter' : 'heel';
         const light = (r + g + b) / 765, saturation = max ? (max - min) / max : 0, hex = quantizedHex(r, g, b);
-        const previous = index >= 16 && Math.floor((index - 16) / 4 / width) === y ? Math.abs(r - data[index - 16]) + Math.abs(g - data[index - 15]) + Math.abs(b - data[index - 14]) : 0;
-        const edge = previous > 90;
-        addPixel(overall, hex, light, saturation, edge);
+        const left = index >= 16 && Math.floor((index - 16) / 4 / width) === y && visible(index - 16) ? (Math.abs(r - data[index - 16]) + Math.abs(g - data[index - 15]) + Math.abs(b - data[index - 14])) / 765 : undefined;
+        const aboveIndex = index - width * 16;
+        const above = aboveIndex >= 0 && visible(aboveIndex) ? (Math.abs(r - data[aboveIndex]) + Math.abs(g - data[aboveIndex + 1]) + Math.abs(b - data[aboveIndex + 2])) / 765 : undefined;
+        addPixel(overall, hex, light, saturation, left, above);
         if (useForStructure) {
-          addPixel(structure, hex, light, saturation, edge); addPixel(regions.get(region)!, hex, light, saturation, edge);
+          addPixel(structure, hex, light, saturation, left, above); addPixel(regions.get(region)!, hex, light, saturation, left, above);
           if (vertical < .35) upperPixels += 1;
         }
       }
@@ -122,7 +146,7 @@ async function photoSignals(keys: string[]) {
 export async function analyzeTargetShoeStructure(files: File[]) { return extractPhotoStructure(files); }
 
 export async function analyzeLibraryPhotos(entryId: string, onProgress: (message: string) => void) {
-  onProgress('正在由项目读取设计库照片并提取颜色与部位结构…');
+  onProgress('正在读取照片并提炼渐变、做旧、喷点、笔触、遮罩与部位结构…');
   const library = await readJsonResponse<{ entries: Array<{ id: string; analysis?: { originalKeys: string[]; designKeys: string[] } }> }>(await fetch('/api/library', { cache: 'no-store' }));
   const entry = library.entries.find(item => item.id === entryId);
   if (!entry?.analysis?.designKeys.length) throw new Error('设计库没有找到这组参考照片。');

@@ -405,7 +405,7 @@ export async function GET(request: Request) {
     const entry = rowToEntry(row), intake = intakeById.get(entry.id);
     if (intake) {
       let dna;
-      try { const parsed = JSON.parse(typeof intake.analysis_json === 'string' ? intake.analysis_json : '{}'); if (parsed.version === 1 || parsed.version === 2) dna = parsed; } catch { /* old entry without analysis */ }
+      try { const parsed = JSON.parse(typeof intake.analysis_json === 'string' ? intake.analysis_json : '{}'); if ([1, 2, 3].includes(parsed.version)) dna = parsed; } catch { /* old entry without analysis */ }
       const stale = intake.status === 'analyzing' && Date.now() - Date.parse(String(intake.updated_at)) > 180_000;
       entry.analysis = { status: stale ? 'interrupted' : String(intake.status), error: stale ? '上次解构连接已中断，可点击重试解构。' : String(intake.analysis_error || ''), updatedAt: String(intake.updated_at), originalKeys: parseList(intake.original_keys), designKeys: parseList(intake.design_keys), dna };
     }
