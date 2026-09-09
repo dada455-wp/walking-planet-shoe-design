@@ -57,5 +57,5 @@ test('migration preserves existing records, status, images and creation dates; d
 test('prompt carries actual colors, proportions, expression and allowed boundaries', () => {
   const d=entries[0].designDna, text=designDnaPrompt(d);
   for (const c of d.colors) assert.ok(text.includes(`${c.name} ${c.percent}%`));
-  for (const part of ['Color → Expression',d.expression,d.logoStrategy,'主要设计区域是左右鞋外侧及外侧鞋帮','描边、遮罩留白、渐变、飞溅、干刷、擦染','高帮、厚底、鞋底大纹路','可嵌入绑带','任一条件缺失、遮挡或不明确都禁止加绑带','包绕鞋整体前半部分','内侧只允许出现同一条功能绑带','Logo 不改原形、比例、字形、方向和品牌识别','原位置扩展到其他外侧允许区域','自然遮挡少量','鞋头前包边属于高磨损保护区','鞋头鞋面可新增一个独立大图案']) assert.ok(text.includes(part),part);
+  for (const part of ['整体鞋帮骨架与部位关系','一个主视觉和至少两个跨部位次级呼应','不能以逐裁片换色代替设计',d.expression,d.logoStrategy,'主要设计区域是左右鞋外侧及外侧鞋帮','描边、遮罩留白、渐变、飞溅、干刷、擦染','高帮、厚底、鞋底大纹路','可嵌入绑带','任一条件缺失、遮挡或不明确都禁止加绑带','包绕鞋整体前半部分','内侧只允许出现同一条功能绑带','Logo 不改原形、比例、字形、方向和品牌识别','原位置扩展到其他外侧允许区域','自然遮挡少量','鞋头前包边属于高磨损保护区','鞋头鞋面可新增一个独立大图案']) assert.ok(text.includes(part),part);
 });

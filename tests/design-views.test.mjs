@@ -172,6 +172,10 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.match(outbound.get('prompt'), /controlled, pixel-registered edit/);
         assert.match(outbound.get('prompt'), /Never move, rotate, widen, narrow, lengthen, shorten, reshape, crop, add or remove/);
         assert.match(outbound.get('prompt'), /editable OUTER UPPER/);
+        assert.match(outbound.get('prompt'), /WHOLE-DESIGN COHERENCE IS MANDATORY/);
+        assert.match(outbound.get('prompt'), /one dominant outer-upper visual idea/);
+        assert.match(outbound.get('prompt'), /at least two secondary regions/);
+        assert.match(outbound.get('prompt'), /recoloring existing panels one by one is not a finished design/);
         assert.match(outbound.get('prompt'), /seam-following contrast outlines, masked negative space, localized gradients, sparse-to-dense speckle\/splatter, dry-brush, distressed wiping or new graphics/);
         assert.match(outbound.get('prompt'), /STRAP MULTI-CONDITION GATE/);
         assert.match(outbound.get('prompt'), /high-top.*sole is thick enough.*large\/deep tread.*continuous recessed groove or channel/);

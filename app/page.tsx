@@ -264,6 +264,16 @@ const outerUpperTreatments = [
   '用遮罩留白把外侧鞋帮分成主区、呼吸区和小面积强调区',
   '围绕原有 Logo 或结构线建立克制的轮廓色层，不复制参考品牌图形',
 ] as const;
+const holisticUpperSystems = [
+  '一体式外侧框架：以中腰为主视觉，把外侧鞋眼片、前掌外侧和后腰用同一组线宽、转折与留白连接；鞋头鞋面只做一个缩小呼应，形成清楚的一主两辅层级',
+  '大面积主形加局部回声：在外侧中腰建立一个占主导的大形，鞋眼片与外后跟各用同一形态语言的小面积回声；不能把三个区域做成互不相关的色块',
+  '顺裁片连续带：沿现有裁片和车线组织一条可分段对位的连续视觉带，从外侧前掌经过中腰到后腰；跨缝保持方向和节奏，鞋头鞋面延续同一终止方式',
+  '技术分区系统：把现有鞋眼、开孔、接缝与外侧裁片作为一个完整的信息层级，用统一描边、节点和疏密变化强化；只能做表面视觉处理，不能新增五金、开孔或物理裁片',
+  '主次材质感系统：利用原鞋已有材质和反光差异建立主区、缓冲区、强调区，再用同一种喷色边缘或笔触贯穿外侧鞋帮；不换材、不覆盖原纹理',
+  '负形切入系统：用一个大尺度留白切入外侧主视觉，并在鞋眼片、后腰或鞋头鞋面重复相同切角或曲率；每个小呼应都服务同一轮廓逻辑',
+  'Logo 中心系统：保持 Logo 原形和比例，以 Logo 为唯一品牌焦点，周围外侧鞋帮的色层、轮廓与颗粒方向共同把视线导向 Logo；鞋头鞋面和后腰只做克制回声',
+  '前后平衡系统：外侧前掌与后腰形成重量不同但语言相同的两端，中腰用连续线、渐变密度或留白把两端连接，避免只给每块裁片换一种颜色',
+] as const;
 const strapTreatments = [
   '增加一条包绕鞋整体前半部分的功能绑带；绑带从鞋底前半部可用凹槽嵌入并回到鞋面，不能悬空经过鞋底接地区',
   '增加两段组成同一闭合路径的前掌绑带；整体包绕鞋前半部分并嵌入鞋底大纹路凹槽，避免绑带接触地面磨损',
@@ -284,12 +294,13 @@ const symbolFamilies = [
   { name: '图形编码', motifs: ['非品牌化数字节奏', '无语义字母切片', '原创方向标与坐标刻度', '条码式疏密线组'], meanings: ['个人坐标', '秩序与身份', '信息时代的节奏'] },
 ] as const;
 const conceptModes = [
-  { name: '纯配色与材质', useSymbol: false, brief: '只用颜色比例、材质边界、喷色层次与留白完成设计，不添加任何符号、文字或图腾' },
-  { name: '色彩情绪', useSymbol: false, brief: '通过冷暖、明暗、饱和度与色彩节奏传达情绪，不添加任何符号、文字或图腾' },
-  { name: '克制层次', useSymbol: false, brief: '以少量分色、微妙渐变和材料反光建立高级感，不添加任何符号、文字或图腾' },
+  { name: '整体线面层级', useSymbol: false, brief: '不用符号，但必须通过一个主形、两个跨部位呼应和统一边界语言完成整鞋外侧构图；禁止把平涂换色当成完整设计' },
+  { name: '结构线视觉系统', useSymbol: false, brief: '沿原裁片、车线、鞋眼片和开孔建立连续视觉秩序，只做表面处理且不新增物理结构；至少连接三个外侧部位' },
+  { name: '材质与工艺层级', useSymbol: false, brief: '用原有材质反光、喷色边缘、纹理显隐和留白建立主次关系；颜色必须服从整体工艺骨架，不能只做不同配色' },
+  { name: '纯配色与材质', useSymbol: false, brief: '作为少量克制方案保留；即使不使用图形，也必须改变色域边界、面积层级和表面工艺节奏，禁止整片平涂换色' },
   { name: '文化叙事', useSymbol: true, brief: '先确定文化来源与意义，再把它抽象为服务于整体风格的原创符号' },
-  { name: '意义符号', useSymbol: true, brief: '符号必须表达明确价值，不可作为无意义的表面装饰或模板贴图' },
-  { name: '故事化手绘', useSymbol: true, brief: '用少量手绘符号形成叙事焦点，其余区域由配色和留白支撑' },
+  { name: '意义主形', useSymbol: true, brief: '用一个有明确意义的大尺度原创主形统领中腰，鞋眼片、鞋头鞋面或后腰以缩小、裁切或密度变化进行呼应，不贴散乱装饰' },
+  { name: '故事化手绘', useSymbol: true, brief: '用一组连续手绘语言形成主视觉和跨部位回声，线宽、方向与收尾方式统一，其余区域由留白支撑' },
 ] as const;
 const audienceProfiles = [
   { name: '16–22 岁学生·男女通用', scene: '校园、社交与日常出行', direction: '年轻但不幼稚，具备辨识度和可分享性' },
@@ -353,6 +364,17 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.39', date: '2026-09-09', title: '整体鞋帮设计骨架与跨部位呼应',
+    items: [
+      '降低纯配色方案出现比例；即使选择克制配色，也必须改变色域边界、面积层级和工艺节奏',
+      '每款随机选择独立的整体鞋帮设计骨架，先建立一个主视觉，再在至少两个不同部位形成统一的次级呼应',
+      '新增外侧框架、大面积主形、连续视觉带、技术分区、材质层级、负形切入、Logo 中心和前后平衡八类整体方法',
+      '生成规则明确禁止逐裁片平涂换色后结束，必须呈现遮罩留白、沿缝轮廓、密度变化、统一笔触或材质反光关系之一',
+      '继续锁定原鞋楦、鞋底、裁片、接缝、开孔、材质、内侧、鞋舌、鞋口与 Logo，不用新增物理结构冒充设计变化',
+      '69 项逻辑测试、1–30 条批量队列、类型检查和正式构建通过，并更新现有 Sites 站点',
+    ],
+  },
   {
     version: 'V2.38', date: '2026-09-09', title: '慢速生图延长等待与状态反馈',
     items: [
@@ -913,7 +935,8 @@ function draftSeed(
       palette = randomPick(palettes),
       composition = randomPick(compositions),
       techniqueA = randomPick(techniques),
-      outerUpperTreatment = randomPick(outerUpperTreatments);
+      outerUpperTreatment = randomPick(outerUpperTreatments),
+      holisticUpperSystem = randomPick(holisticUpperSystems);
     const strapFilter = strapPhotoPrefilter(targetStructure);
     const strapTreatment = strapFilter.eligible && randomIndex(4) === 0
       ? `${randomPick(strapTreatments)}；${strapFilter.note}；模型检查不到连续嵌入凹槽时必须取消绑带`
@@ -966,6 +989,7 @@ function draftSeed(
       techniqueA,
       techniqueB,
       outerUpperTreatment,
+      holisticUpperSystem,
       strapTreatment,
       conceptMode.name,
       symbolFamily?.name || 'no-symbol',
@@ -994,7 +1018,7 @@ function draftSeed(
       : symbolFamily
       ? `文化来源：${symbolFamily.name}；原创符号：${symbol}；符号意义：${meaning}；符号必须同时服务于“${symbolFamily.name}＋${styleSystem}＋${meaning}”，只作为必要的叙事组成，不能像贴纸一样强加；只有“图形编码”体系允许出现少量原创数字或字母，其他体系严禁号码、日期、型号或文字`
       : `符号策略：本款不使用任何符号、数字、字母、日期、型号、文字或图腾；意义价值“${meaning}”只能通过配色、比例、材质、构图、喷色和留白表达`;
-    dna = `${targetStructure ? targetShoeStructurePrompt(targetStructure) : '当前鞋型必须从上传左外侧原图重新判断'}；${directionPrompt(direction)}；表达方式：${conceptMode.name}（${conceptMode.brief}）；市場定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；意义价值：${crossDna?.meaning || meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；主要设计区域：左右外侧及外侧鞋帮；外侧鞋帮设计：${outerUpperTreatment}；绑带策略：${strapTreatment}；${innerViewRule}；情绪：${direction.emotion !== '自动' ? direction.emotion : crossDna ? reference!.emotion.join('、') : energy}；配色：${crossDna ? crossDna.colors.map(c => `${c.name} ${c.percent}%`).join(' / ') : palette}；比例：${crossDna ? '按本款已变异比例，原参考比例仅作来源证据' : distribution}；构图：${direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition}；工艺：${crossDna ? reference!.techniques.join(' + ') : `${techniqueA} + ${techniqueB}`}；${symbolBrief}；Logo策略：${logoStrategy}；鞋带必须整条统一改色或完整保留原色；鞋头策略：${toe}${libraryIdea}；DNA血缘：${sourceDnaIds.join(', ')}；${partner ? `跨品类表达来源：${partner.name}，只借其构图，不混入其配色、图形、Logo或工艺` : '使用单一参考关系'}；历史成品因素只作为可选基因，每款按当前鞋型选用、变异或舍弃，并加入新的构图、节奏、笔触或留白因素，不限于设计库已有做法；参考照片检测到渐变、做旧、喷点、笔触或遮罩候选时，在材料和保护边界允许的部位至少转译一种，不能只改变纯色搭配；参考文字不覆盖本批方向；配色和表达以本款转译结果为准${liveRuleText}`;
+    dna = `${targetStructure ? targetShoeStructurePrompt(targetStructure) : '当前鞋型必须从上传左外侧原图重新判断'}；${directionPrompt(direction)}；表达方式：${conceptMode.name}（${conceptMode.brief}）；整体鞋帮设计骨架：${holisticUpperSystem}；整体性硬要求：先确定一个主视觉和贯穿外侧鞋帮的统一语言，再让至少两个不同部位以相同线宽、边界、曲率、密度或收尾方式形成次级呼应；颜色只负责强化该骨架，不能把原鞋裁片分别换色后就结束；市場定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；意义价值：${crossDna?.meaning || meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；主要设计区域：左右外侧及外侧鞋帮；外侧鞋帮设计：${outerUpperTreatment}；绑带策略：${strapTreatment}；${innerViewRule}；情绪：${direction.emotion !== '自动' ? direction.emotion : crossDna ? reference!.emotion.join('、') : energy}；配色：${crossDna ? crossDna.colors.map(c => `${c.name} ${c.percent}%`).join(' / ') : palette}；比例：${crossDna ? '按本款已变异比例，原参考比例仅作来源证据' : distribution}；构图：${direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition}；工艺：${crossDna ? reference!.techniques.join(' + ') : `${techniqueA} + ${techniqueB}`}；${symbolBrief}；Logo策略：${logoStrategy}；鞋带必须整条统一改色或完整保留原色；鞋头策略：${toe}${libraryIdea}；DNA血缘：${sourceDnaIds.join(', ')}；${partner ? `跨品类表达来源：${partner.name}，只借其构图，不混入其配色、图形、Logo或工艺` : '使用单一参考关系'}；历史成品因素只作为可选基因，每款按当前鞋型选用、变异或舍弃，并加入新的构图、节奏、笔触或留白因素，不限于设计库已有做法；参考照片检测到渐变、做旧、喷点、笔触或遮罩候选时，在材料和保护边界允许的部位至少转译一种，不能只改变纯色搭配；参考文字不覆盖本批方向；整体设计骨架、构图和工艺变化优先于配色差异${liveRuleText}`;
     productionPlan = makeProductionPlan({ expression: direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition, techniques: crossDna ? reference!.techniques : [techniqueA, techniqueB], materials: materialBrief, sourceProduction: crossDna?.production, rules: liveRules.map(rule => `${rule.name}：${rule.summary}`) });
     dna = `${productionPlanPrompt(productionPlan)}；通过以上边界后才考虑以下视觉方向：${dna}`;
   } while (used.has(fingerprint));
@@ -2498,7 +2522,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.38</span>
+            开发日志 <span>V2.39</span>
           </Button>
         )}
         <Button
