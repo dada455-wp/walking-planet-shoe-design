@@ -127,6 +127,14 @@ afterEach(() => {
   fixture.sqlite.close();
 });
 
+test('V2.36 global rule updates the existing DNA library without deleting prior entries', () => {
+  const rule = fixture.sqlite.prepare("SELECT * FROM design_library_entries WHERE id='rule-v236-outer-upper-logo-toe'").get();
+  assert.equal(rule.status, 'active');
+  assert.equal(rule.category, 'rule');
+  for (const phrase of ['左右鞋外侧及外侧鞋帮', '受控绑带', '左内侧成品直接使用上传原图', 'Logo', '自然遮挡少量', '鞋头前包边', '独立大图案']) assert.ok(rule.summary.includes(phrase), phrase);
+  assert.ok(fixture.sqlite.prepare("SELECT count(*) AS count FROM design_library_entries WHERE id <> 'rule-v236-outer-upper-logo-toe'").get().count >= 29);
+});
+
 async function upload(mode = 'paired', name = '测试参考') {
   const form = new FormData(); form.set('mode', mode); form.set('name', name); form.set('note', '分析重点：保留网面');
   const photo = () => new File([Uint8Array.from([137, 80, 78, 71])], 'test.png', { type: 'image/png' });

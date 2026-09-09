@@ -33,13 +33,13 @@ test('no-graphic and logo choices become explicit generation instructions withou
   assert.match(prompt, /所有制作及原鞋保护规则仍然有效/);
   assert.match(prompt, /不代表通过独立视觉审稿/);
 });
-test('logo prominence may scale or recolor the complete original mark without distortion', () => {
+test('logo prominence may expand across permitted outer areas with recognizable structural occlusion', () => {
   const enlarged = directionPrompt({ ...defaultDirection, logo: '放大主视觉' });
-  assert.match(enlarged, /围绕原中心等比放大/);
-  for (const phrase of ['完整显示','不裁切','不拉伸','不压扁','不拆解','不删减','不能跨入保护区']) assert.ok(enlarged.includes(phrase), phrase);
+  assert.match(enlarged, /依原Logo形状等比放大/);
+  for (const phrase of ['其他外侧允许区域','自然遮挡少量','明确可识别','禁止变形','替换','主动删减','跨入保护区']) assert.ok(enlarged.includes(phrase), phrase);
   const color = directionPrompt({ ...defaultDirection, logo: '色彩突出' });
   assert.match(color, /强调色喷涂、对比描边或背景色差/);
-  assert.match(color, /完整轮廓、比例、字形和方向/);
+  assert.match(color, /原形、比例、字形和方向/);
 });
 test('gene mutation changes proportions within risk budget, preserves total and original entry', () => {
   const colors = [{ percent: 60 }, { percent: 30 }, { percent: 10 }];
@@ -65,9 +65,9 @@ test('per-design making plan retains rules and materials, distinguishes spray an
   const args = { expression: 'Gradient', techniques: ['喷色'], materials: '网布与麂皮', sourceProduction: '局部柔边', rules: ['麂皮不要大范围喷改色'] };
   const plan = makeProductionPlan(args), text = productionPlanPrompt(plan);
   assert.equal(plan.status, '待制作评估 / 试样');
-  assert.match(plan.regions.find(r => r.region === '左右外侧鞋帮现有裁片').method, /局部喷涂/);
-  assert.match(makeProductionPlan({...args, expression: 'Block'}).regions.find(r => r.region === '左右外侧鞋帮现有裁片').method, /分色遮罩/);
-  for (const word of ['麂皮不要大范围喷改色','网布与麂皮','外侧鞋帮','不新增裁片','接缝','最细线宽','附着','耐折','不预设涂料','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
+  assert.match(plan.regions.find(r => r.region === '左右外侧及外侧鞋帮').method, /局部喷涂/);
+  assert.match(makeProductionPlan({...args, expression: 'Block'}).regions.find(r => r.region === '左右外侧及外侧鞋帮').method, /分色遮罩/);
+  for (const word of ['麂皮不要大范围喷改色','网布与麂皮','外侧鞋帮','外侧绑带风格','鞋头前包边减少设计','自然遮挡少量','接缝','附着','耐折','不预设涂料','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
 });
 
 test('selected suede has precise sample-only constraints in actual plan and DNA prompt', () => {

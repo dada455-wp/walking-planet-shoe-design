@@ -162,14 +162,17 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.match(outbound.get('prompt'), /NEVER recolor the entire suede region/);
         assert.match(outbound.get('prompt'), /nap recovery are ALL pending physical samples/);
         assert.match(outbound.get('prompt'), /HARD LOCK TO THE TARGET ORIGINAL/);
-        assert.match(outbound.get('prompt'), /controlled, pixel-registered paint-over/);
+        assert.match(outbound.get('prompt'), /controlled, pixel-registered edit/);
         assert.match(outbound.get('prompt'), /Never move, rotate, widen, narrow, lengthen, shorten, reshape, crop, add or remove/);
         assert.match(outbound.get('prompt'), /editable OUTER UPPER/);
-        assert.match(outbound.get('prompt'), /seam-following contrast outlines, masked negative space, localized gradients, sparse-to-dense speckle\/splatter, dry-brush or distressed wiping/);
-        assert.match(outbound.get('prompt'), /Never invent overlays, straps, padding, panels, cutouts or new construction/);
-        assert.match(outbound.get('prompt'), /LOGO INTEGRITY IS ABSOLUTE/);
-        assert.match(outbound.get('prompt'), /never delete, omit, crop, simplify, fragment, redraw, substitute, stretch, squash or distort/);
-        assert.match(outbound.get('prompt'), /uniformly enlarge the complete original logo around its original center/);
+        assert.match(outbound.get('prompt'), /seam-following contrast outlines, masked negative space, localized gradients, sparse-to-dense speckle\/splatter, dry-brush, distressed wiping or new graphics/);
+        assert.match(outbound.get('prompt'), /may add one or two strap-style elements/);
+        assert.match(outbound.get('prompt'), /must not enter or wrap onto the medial side, tongue, collar\/foot opening, interior or sole/);
+        assert.match(outbound.get('prompt'), /LOGO IDENTITY IS ABSOLUTE/);
+        assert.match(outbound.get('prompt'), /uniformly enlarge the original logo from its original shape/);
+        assert.match(outbound.get('prompt'), /naturally occlude a limited portion/);
+        assert.match(outbound.get('prompt'), /front toe bumper is a high-wear protection zone/);
+        assert.match(outbound.get('prompt'), /TOE UPPER \/ vamp.*independent large graphic/);
         if (mode === 'modify') assert.match(outbound.get('prompt'), /CURRENT_TARGET is the one selected/);
       }
     }

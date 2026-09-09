@@ -133,11 +133,11 @@ function regionStrategies(signals: PhotoSignals, type: string): RegionStrategy[]
       : item.contrast > .5 ? '局部叠色或分区改色候选；照片未检出明确特殊表面手段，需人工核对'
       : '低覆盖层次与留白候选；照片未检出明确特殊表面手段，需人工核对';
     const transfers: Record<ShoeRegionId, string> = {
-      toe: `按${type}鞋头曲率和折弯区缩减为窄幅呼应，不设置独立主图形`,
+      toe: `保护${type}鞋头前包边并减少设计；鞋头鞋面可按曲率与折弯区转译为一个独立大图案，或延续外侧主设计的新图案`,
       forefoot: `顺应${type}前掌弯折与裁片边缘，避免跨越高磨损正面`,
       midfoot: `作为左外侧主设计区，按${type}真实裁片、Logo 和材料边界重排`,
       quarter: `连接中腰与后跟，按${type}后腰裁片控制密度和视觉重心`,
-      heel: `只延续同一主稿的小范围节奏，不改变后跟结构或增加独立图案`,
+      heel: `沿用同一主设计语言，可形成新的延续图案，但不改变后跟结构`,
       sole: '锁定鞋底形状、颜色、纹理和边缘，不把历史成品鞋底变化转译到新鞋',
     };
     return { region: regionLabels[item.region], observed, technique, transfer: transfers[item.region], confidence: item.region === 'sole' ? 'low' : 'medium' };
