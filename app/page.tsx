@@ -332,10 +332,12 @@ const distributions = [
   '低饱和底色 70% / 高亮信号色 30%',
 ] as const;
 const logoTreatments = [
-  'Logo 保持原比例，仅改变颜色形成清晰对比',
-  'Logo 适度放大 8%，颜色与强调色呼应',
-  'Logo 适度放大 12%，保留完整轮廓',
-  'Logo 低对比融入主色但仍清晰可识别',
+  'Logo 保持原尺寸和完整形态，仅用喷涂换色形成清晰对比',
+  'Logo 保持原尺寸和完整形态，增加一层克制的对比描边使品牌更显眼',
+  'Logo 围绕原中心等比放大约 15%，完整落在外侧鞋帮内并与强调色呼应',
+  'Logo 围绕原中心等比放大约 25%，作为外侧主视觉，完整保留全部轮廓与字形',
+  '原 Logo 较小时，可在外侧允许区域内等比放大到最大完整尺寸；不得裁切、拉伸、压扁、拆解或删减',
+  'Logo 用局部渐变或双色喷涂提升显眼度，完整形态、比例、方向和内容不变',
 ] as const;
 const toeTreatments = [
   '鞋头可参与整体改色，用主色连接外侧主题，原结构不变',
@@ -344,6 +346,16 @@ const toeTreatments = [
   '鞋头可保留原色作为整体留白，由当前配色关系决定',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.35', date: '2026-09-09', title: 'Logo 完整性与品牌主视觉',
+    items: [
+      'Logo 轮廓、比例、字形、方向和全部构成设为绝对保留，禁止删除、裁切、拆解、替换或变形',
+      '允许通过喷涂换色、对比描边、Logo 内渐变和背景色差提升品牌显眼度',
+      '新增 Logo 放大主视觉策略：小 Logo 可围绕原中心等比放大到外侧允许区域内的最大完整尺寸',
+      '随机设计会在参考 Logo 关系与新 Logo 策略之间变化，使部分款式以品牌识别为视觉重点',
+      '放大 Logo 不能跨入内侧、鞋舌、鞋口、鞋内或鞋底等保护区，也不能遮挡鞋体结构',
+    ],
+  },
   {
     version: 'V2.34', date: '2026-09-09', title: '外侧鞋帮设计语言扩展',
     items: [
@@ -877,6 +889,11 @@ function draftSeed(
       logo = randomPick(logoTreatments),
       toe = randomPick(toeTreatments);
     const reference = chooseDirectionReference(library, direction);
+    const logoStrategy = direction.logo === '自动'
+      ? (randomIndex(2) === 0 ? logo : reference?.designDna?.logoStrategy || logo)
+      : direction.logo === '放大主视觉'
+        ? 'Logo 围绕原中心等比放大为外侧主视觉，完整落在允许区域；不裁切、不变形、不拆解、不删减'
+        : `Logo ${direction.logo}，保持完整轮廓、比例、字形、方向和品牌识别`;
     const materialBrief = materialCatalog
       .filter((item) => selectedMaterials.includes(item.id))
       .map((item) => `${item.name}：${item.designLogic}`)
@@ -889,7 +906,7 @@ function draftSeed(
       ...reference.designDna,
       colors: mutateColorRatios(reference.designDna.colors, direction.risk),
       expression: direction.composition !== '自动' ? direction.composition : partner?.designDna?.expression || reference.designDna.expression,
-      logoStrategy: direction.logo === '自动' ? reference.designDna.logoStrategy : `Logo ${direction.logo}，保持原位、大小、基本形态和品牌识别`,
+      logoStrategy,
     } : undefined;
     savedDna = crossDna;
     sourceDnaIds = [reference?.id, partner?.id].filter((id): id is string => Boolean(id));
@@ -910,7 +927,7 @@ function draftSeed(
       audience.name,
       energy,
       distribution,
-      logo,
+      logoStrategy,
       toe,
       reference?.id || 'no-library',
       materialBrief,
@@ -930,7 +947,7 @@ function draftSeed(
       : symbolFamily
       ? `文化来源：${symbolFamily.name}；原创符号：${symbol}；符号意义：${meaning}；符号必须同时服务于“${symbolFamily.name}＋${styleSystem}＋${meaning}”，只作为必要的叙事组成，不能像贴纸一样强加；只有“图形编码”体系允许出现少量原创数字或字母，其他体系严禁号码、日期、型号或文字`
       : `符号策略：本款不使用任何符号、数字、字母、日期、型号、文字或图腾；意义价值“${meaning}”只能通过配色、比例、材质、构图、喷色和留白表达`;
-    dna = `${targetStructure ? targetShoeStructurePrompt(targetStructure) : '当前鞋型必须从上传左外侧原图重新判断'}；${directionPrompt(direction)}；表达方式：${conceptMode.name}（${conceptMode.brief}）；市場定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；意义价值：${crossDna?.meaning || meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；外侧鞋帮设计：${outerUpperTreatment}；情绪：${direction.emotion !== '自动' ? direction.emotion : crossDna ? reference!.emotion.join('、') : energy}；配色：${crossDna ? crossDna.colors.map(c => `${c.name} ${c.percent}%`).join(' / ') : palette}；比例：${crossDna ? '按本款已变异比例，原参考比例仅作来源证据' : distribution}；构图：${direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition}；工艺：${crossDna ? reference!.techniques.join(' + ') : `${techniqueA} + ${techniqueB}`}；${symbolBrief}；${direction.logo !== '自动' ? `Logo ${direction.logo}，保持原位、大小与基本形态` : crossDna?.logoStrategy || logo}；鞋带必须整条统一改色或完整保留原色；${toe}${libraryIdea}；DNA血缘：${sourceDnaIds.join(', ')}；${partner ? `跨品类表达来源：${partner.name}，只借其构图，不混入其配色、图形、Logo或工艺` : '使用单一参考关系'}；历史成品因素只作为可选基因，每款按当前鞋型选用、变异或舍弃，并加入新的构图、节奏、笔触或留白因素，不限于设计库已有做法；参考照片检测到渐变、做旧、喷点、笔触或遮罩候选时，在材料和保护边界允许的部位至少转译一种，不能只改变纯色搭配；参考文字不覆盖本批方向；配色和表达以本款转译结果为准${liveRuleText}`;
+    dna = `${targetStructure ? targetShoeStructurePrompt(targetStructure) : '当前鞋型必须从上传左外侧原图重新判断'}；${directionPrompt(direction)}；表达方式：${conceptMode.name}（${conceptMode.brief}）；市場定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；意义价值：${crossDna?.meaning || meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；外侧鞋帮设计：${outerUpperTreatment}；情绪：${direction.emotion !== '自动' ? direction.emotion : crossDna ? reference!.emotion.join('、') : energy}；配色：${crossDna ? crossDna.colors.map(c => `${c.name} ${c.percent}%`).join(' / ') : palette}；比例：${crossDna ? '按本款已变异比例，原参考比例仅作来源证据' : distribution}；构图：${direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition}；工艺：${crossDna ? reference!.techniques.join(' + ') : `${techniqueA} + ${techniqueB}`}；${symbolBrief}；Logo策略：${logoStrategy}；鞋带必须整条统一改色或完整保留原色；${toe}${libraryIdea}；DNA血缘：${sourceDnaIds.join(', ')}；${partner ? `跨品类表达来源：${partner.name}，只借其构图，不混入其配色、图形、Logo或工艺` : '使用单一参考关系'}；历史成品因素只作为可选基因，每款按当前鞋型选用、变异或舍弃，并加入新的构图、节奏、笔触或留白因素，不限于设计库已有做法；参考照片检测到渐变、做旧、喷点、笔触或遮罩候选时，在材料和保护边界允许的部位至少转译一种，不能只改变纯色搭配；参考文字不覆盖本批方向；配色和表达以本款转译结果为准${liveRuleText}`;
     productionPlan = makeProductionPlan({ expression: direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition, techniques: crossDna ? reference!.techniques : [techniqueA, techniqueB], materials: materialBrief, sourceProduction: crossDna?.production, rules: liveRules.map(rule => `${rule.name}：${rule.summary}`) });
     dna = `${productionPlanPrompt(productionPlan)}；通过以上边界后才考虑以下视觉方向：${dna}`;
   } while (used.has(fingerprint));
@@ -2433,7 +2450,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.34</span>
+            开发日志 <span>V2.35</span>
           </Button>
         )}
         <Button

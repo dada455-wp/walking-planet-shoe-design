@@ -4,7 +4,7 @@ export const directionOptions = {
   colorLanguage: ['自动', '同色层次', '低饱和', '高对比', '冷暖碰撞'],
   composition: ['自动', 'Block', 'Flow', 'Gradient', 'Interrupt', 'Fade', 'Edge', 'Layer', 'Spray', 'Raw Paint'],
   graphic: ['自动', '无图形', '单一原创符号', '抽象线面', '少量手绘'],
-  logo: ['自动', '保留原色原形', '同色调', '色彩突出'],
+  logo: ['自动', '保留原色原形', '同色调', '色彩突出', '放大主视觉'],
   risk: ['Safe', 'Fresh', 'Bold', 'Experimental'],
 } as const;
 export type DesignDirection = { [K in keyof typeof directionOptions]: (typeof directionOptions)[K][number] } & { trendWeight: number };
@@ -33,7 +33,7 @@ export function makeProductionPlan(input: { expression: string; techniques: stri
     regions: [
       ...(/麂皮|suede|反绒/i.test(input.materials) ? [{ region: '麂皮 / 反绒区域', method: suedeRule, check: '禁止将主辅色面积比例直接套成该区域整体改色；不确定材质先核对实物。' }] : []),
       { region: '左右外侧鞋帮现有裁片', method: soft ? '在外侧前掌、中腰、后腰现有鞋帮表面局部喷涂，建立柔边过渡、颗粒疏密或擦染层次；分色区分别遮罩，不靠换材产生效果' : '沿外侧鞋帮现有裁片分色遮罩改色，可用局部描边、留白、飞溅或笔绘完成线面；保持原接缝', check: '先确认工具能到达且遮罩能贴合曲面；跨缝颜色分段对位，不填平或覆盖接缝，不新增裁片、开孔、绑带或填充。左右共用镜像定位模板，分别核对原鞋 Logo 方向。' },
-      { region: '图形与 Logo', method: '仅在方案需要时少量笔绘或遮罩改色；Logo 原位保留识别，仅按已有明确规则放大', check: '按实鞋尺寸确认最细线宽、最小留白和重复精度；密集微图形无法稳定复现时重排、放大或删去，不能依赖印刷效果。' },
+      { region: '图形与 Logo', method: 'Logo 必须完整保留原轮廓、比例、字形、方向和全部构成；可遮罩喷涂换色、增加对比描边或按选定模式等比放大', check: '按实鞋确认最细线宽和最小留白；放大时围绕原 Logo 中心等比扩展并完整落在外侧可设计鞋帮内，不得裁切、拉伸、压扁、拆解、缺笔画或跨入保护区。其他装饰细节无法稳定复现时可重排或删去，Logo 本身不得删减。' },
       { region: '鞋头与外后跟', method: '仅延续同一主稿的整体改色与小范围呼应', check: '确认曲面、折弯区和遮罩边缘；不扩展新图案，不跨入内侧主体、鞋舌、鞋内或鞋底。' },
       { region: '内侧主体、鞋舌、鞋内、鞋底及无需改色区域', method: '保留原样并遮护', check: '喷涂前后检查过喷和渗色；保留所有网孔、绒面与纤维，不堵孔、不磨平、不换材。' },
     ],
@@ -95,7 +95,7 @@ export function directionPrompt(direction: DesignDirection) {
     冷暖碰撞: '保留参考色关系并建立一个冷暖对比焦点，用面积比例控制冲撞',
   };
   const graphics = { 自动: '图形可选且服务配色', 无图形: '禁止图形、符号、文字、数字和装饰手绘；仅用颜色与构图', 单一原创符号: '最多一个原创符号母题，左右外侧镜像使用；不复制IP', 抽象线面: '仅用原创抽象线面辅助构图，不添加文字数字或具象IP', 少量手绘: '仅少量原创手绘辅助，不能掩盖失败配色' };
-  const logos = { 自动: '遵循参考Logo色彩关系及原鞋边界', 保留原色原形: 'Logo保持原颜色、位置、大小与形态', 同色调: 'Logo仅改为同色调，保持位置、大小、形态与识别性', 色彩突出: 'Logo仅通过强调色与背景色差突出，保持位置、大小、形态与识别性' };
+  const logos = { 自动: '按本款随机策略或参考关系处理，但Logo必须完整且不变形', 保留原色原形: 'Logo保持原颜色、位置、大小、完整轮廓与比例', 同色调: 'Logo可喷涂为同色调，保持完整轮廓、比例、字形、方向与识别性', 色彩突出: 'Logo可用强调色喷涂、对比描边或背景色差突出，保持完整轮廓、比例、字形和方向', 放大主视觉: '将原小Logo围绕原中心等比放大为外侧主视觉；必须完整显示，不裁切、不拉伸、不压扁、不拆解、不删减，且不能跨入保护区' };
   const risk = { Safe: '小幅变异，成熟比例，单一焦点', Fresh: '适度变异强调色位置或构图重心', Bold: '允许更强颜色反差与非惯常比例，但保持整体平衡', Experimental: '探索非惯常颜色关系与表达组合，所有制作及原鞋保护规则仍然有效' };
   return `本批设计方向（控制抽象参考的转译，非额外装饰）：情绪=${direction.emotion}；颜色语言=${colors[direction.colorLanguage]}；构图=${direction.composition}；图形=${graphics[direction.graphic]}；Logo=${logos[direction.logo]}；创造风险=${direction.risk}：${risk[direction.risk]}。原鞋保护边界与喷涂/绘画可制作性为前置硬门槛，通过后Color第一，Color Composition第二，再看整体平衡与Logo；Color Collision不等于Color Chaos。鞋头配色服务整体。自检尺度：3米看整体颜色，1米看构图，30厘米看细节；这只是生成自检要求，不代表通过独立视觉审稿。`;
 }

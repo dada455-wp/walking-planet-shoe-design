@@ -167,6 +167,9 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.match(outbound.get('prompt'), /editable OUTER UPPER/);
         assert.match(outbound.get('prompt'), /seam-following contrast outlines, masked negative space, localized gradients, sparse-to-dense speckle\/splatter, dry-brush or distressed wiping/);
         assert.match(outbound.get('prompt'), /Never invent overlays, straps, padding, panels, cutouts or new construction/);
+        assert.match(outbound.get('prompt'), /LOGO INTEGRITY IS ABSOLUTE/);
+        assert.match(outbound.get('prompt'), /never delete, omit, crop, simplify, fragment, redraw, substitute, stretch, squash or distort/);
+        assert.match(outbound.get('prompt'), /uniformly enlarge the complete original logo around its original center/);
         if (mode === 'modify') assert.match(outbound.get('prompt'), /CURRENT_TARGET is the one selected/);
       }
     }

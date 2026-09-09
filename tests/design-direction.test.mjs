@@ -29,9 +29,17 @@ test('deterministic weighted selection preserves source records and accepts lega
 test('no-graphic and logo choices become explicit generation instructions without claiming visual review', () => {
   const prompt = directionPrompt({ ...defaultDirection, graphic: '无图形', logo: '保留原色原形', risk: 'Experimental' });
   assert.match(prompt, /禁止图形、符号/);
-  assert.match(prompt, /Logo保持原颜色、位置、大小与形态/);
+  assert.match(prompt, /Logo保持原颜色、位置、大小、完整轮廓与比例/);
   assert.match(prompt, /所有制作及原鞋保护规则仍然有效/);
   assert.match(prompt, /不代表通过独立视觉审稿/);
+});
+test('logo prominence may scale or recolor the complete original mark without distortion', () => {
+  const enlarged = directionPrompt({ ...defaultDirection, logo: '放大主视觉' });
+  assert.match(enlarged, /围绕原中心等比放大/);
+  for (const phrase of ['完整显示','不裁切','不拉伸','不压扁','不拆解','不删减','不能跨入保护区']) assert.ok(enlarged.includes(phrase), phrase);
+  const color = directionPrompt({ ...defaultDirection, logo: '色彩突出' });
+  assert.match(color, /强调色喷涂、对比描边或背景色差/);
+  assert.match(color, /完整轮廓、比例、字形和方向/);
 });
 test('gene mutation changes proportions within risk budget, preserves total and original entry', () => {
   const colors = [{ percent: 60 }, { percent: 30 }, { percent: 10 }];
