@@ -37,3 +37,9 @@ test('visible recovery preset and release log name every newly protected edge', 
   assert.match(css, /\.sf4-master-revision/);
   assert.match(css, /font-size:14px/);
 });
+
+test('slow image generation waits long enough and gives visible feedback', () => {
+  assert.match(page, /CLIENT_DESIGN_TIMEOUT_MS = 16 \* 60 \* 1000/);
+  for (const phrase of ['慢速模型可能需要 3–15 分钟', '请保持页面打开', '网站会持续等待最多 15 分钟', '生成中 · 最长等待 15 分钟']) assert.ok(page.includes(phrase), phrase);
+  assert.match(log, /慢速生图延长等待与状态反馈/);
+});

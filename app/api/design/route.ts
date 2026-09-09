@@ -2,6 +2,7 @@ import { requireInternalUser } from '@/lib/internal-auth';
 import { targetViewContract, validateViewRequest, type FinishedViewId, type ImageMode } from '@/lib/design-views';
 
 const DEFAULT_MODEL = 'gpt-image-2';
+const RELAY_TIMEOUT_MS = 15 * 60 * 1000;
 
 function getCompatibleConfig(overrides?: {
   baseUrl?: string;
@@ -183,7 +184,7 @@ export async function POST(request: Request) {
     const relayController = new AbortController();
     const relayTimeout = setTimeout(
       () => relayController.abort('relay_timeout'),
-      8 * 60 * 1000,
+      RELAY_TIMEOUT_MS,
     );
     let response: Response;
     try {
@@ -260,7 +261,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         error: timedOut
-          ? `任务 ${requestTag} 等待中转站超过 8 分钟，已停止等待；请点击对应设计的“重试”或“生成／继续”。`
+          ? `任务 ${requestTag} 等待中转站超过 15 分钟，已停止等待；请点击对应设计的“重试”或“生成／继续”。`
           : error instanceof Error
             ? error.message
             : '生成请求处理失败。',

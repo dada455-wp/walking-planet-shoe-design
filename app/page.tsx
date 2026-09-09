@@ -114,6 +114,7 @@ type MaterialSystem = {
 const uploadAngles = originalViews.map(view => view.label);
 const RESTORE_TONGUE_COLLAR_PROMPT = '只修复当前左外侧主设计稿：严格恢复上传原鞋中的整片鞋舌（含标签、边缘与车线）、完整鞋口包边/滚边、靠近内里的上沿、鞋内/内里、鞋底与内侧主体。上述区域必须恢复为上传原图的颜色、纹理、结构和磨损状态；当前外侧设计的配色、图案、构图、Logo、材质表现、鞋带、鞋头鞋跟衔接、鞋型、角度、光线和纯白背景全部保持不变。';
 const generationCounts = [1, 3, 5, 10, 15, 20, 30];
+const CLIENT_DESIGN_TIMEOUT_MS = 16 * 60 * 1000;
 const materialSystems: MaterialSystem[] = [
   {
     id: 'mesh',
@@ -352,6 +353,16 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.38', date: '2026-09-09', title: '慢速生图延长等待与状态反馈',
+    items: [
+      '中转站单张生图等待上限延长到 15 分钟，适配接近 3 分钟及更慢的图片模型',
+      '浏览器等待上限同步延长到 16 分钟，保证服务器仍有时间返回图片或明确错误',
+      '主图与五视角生成中明确提示慢速模型可能需要 3–15 分钟，并提醒保持页面打开',
+      '批量任务仍按完成顺序更新；单张慢图不会被提前判定失败，返回后自动进入下一张',
+      '67 项逻辑测试、1–30 条批量队列、类型检查和正式构建通过，并更新现有 Sites 站点',
+    ],
+  },
   {
     version: 'V2.37', date: '2026-09-09', title: '绑带多条件准入与前掌包绕',
     items: [
@@ -1126,7 +1137,7 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
   }
   files.forEach((file) => form.append('images', file, file.name));
   const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 9 * 60 * 1000);
+  const timeout = window.setTimeout(() => controller.abort(), CLIENT_DESIGN_TIMEOUT_MS);
   try {
     const response = await fetch('/api/design', {
       method: 'POST',
@@ -1146,7 +1157,7 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
     return result.image;
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError')
-      throw new Error(`任务 ${requestTag} 已等待超过 9 分钟，已停止等待；请点击对应设计的“重试”或“生成／继续”。`);
+      throw new Error(`任务 ${requestTag} 已等待超过 16 分钟，已停止等待；请点击对应设计的“重试”或“生成／继续”。`);
     throw error;
   } finally {
     window.clearTimeout(timeout);
@@ -1244,7 +1255,7 @@ function GeneratedImage({
       ) : (
         <div className="sf4-image-loading">
           <LoaderCircle />
-          <span>GPT 创作中</span>
+          <span>GPT 创作中 · 慢速模型可能需要 3–15 分钟，请保持页面打开</span>
         </div>
       )}
     </div>
@@ -1847,7 +1858,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       .join(' | ');
     setDrafts((current) => [...seeds, ...current]);
     setActiveId(seeds[0].id);
-    setMessage(`GPT 正在创作 ${count} 款独立主题，可先查看已完成的设计。`);
+    setMessage(`GPT 正在创作 ${count} 款独立主题；慢速模型单张可能需要 3–15 分钟，请保持页面打开，可先查看已完成的设计。`);
     const pending = [...seeds];
     const outcomes = { completed: 0, failed: 0 };
     async function worker() {
@@ -2487,7 +2498,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.37</span>
+            开发日志 <span>V2.38</span>
           </Button>
         )}
         <Button
@@ -2892,7 +2903,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                                     ? '生成失败，可单独重试'
                                     : item.status === 'waiting'
                                       ? '等待进入生成队列'
-                                      : '已发送中转站，正在接收结果'}
+                                      : '已发送中转站，网站会持续等待最多 15 分钟'}
                             </b>
                             {item.status === 'ready' && <em><Maximize2 /> 点击放大人工检查</em>}
                           </div>
@@ -2952,7 +2963,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                           <b>{angle}</b>
                           {!isCurrentDraft(d.viewVersion) && index === 1 && <small>旧版第二视角保持原标签；保留查看下载</small>}
                           <small className={`sf4-review-badge ${d.viewStatus[index]}`}>
-                            {d.viewStatus[index] === 'ready' ? d.boundaryChecks?.[index] === 'passed' ? '人工标记：边界合格' : d.boundaryChecks?.[index] === 'failed' ? '人工标记：边界不合格' : '待边界人工检查' : d.viewStatus[index] === 'error' ? '生成失败' : d.viewStatus[index] === 'generating' ? '生成中' : '等待生成'}
+                            {d.viewStatus[index] === 'ready' ? d.boundaryChecks?.[index] === 'passed' ? '人工标记：边界合格' : d.boundaryChecks?.[index] === 'failed' ? '人工标记：边界不合格' : '待边界人工检查' : d.viewStatus[index] === 'error' ? '生成失败' : d.viewStatus[index] === 'generating' ? '生成中 · 最长等待 15 分钟' : '等待生成'}
                           </small>
                           {isCurrentDraft(d.viewVersion) && <select aria-label={`${angle}边界检查`} disabled={!d.views[index] || d.viewStatus[index] !== 'ready'} value={d.boundaryChecks?.[index] || 'pending'} onClick={event => event.stopPropagation()} onChange={event => { const value = event.target.value as BoundaryCheck; updateDraft(d.id, item => { const checks = [...(item.boundaryChecks || Array(5).fill('pending'))]; checks[index] = value; return { ...item, boundaryChecks: checks }; }); }}><option value="pending">待边界人工检查</option><option value="passed">边界合格（人工）</option><option value="failed">边界不合格（人工）</option></select>}
                           <button aria-label={`下载${angle}`} disabled={!d.views[index]} onClick={(event) => { event.stopPropagation(); downloadView(index); }}><Download /></button>

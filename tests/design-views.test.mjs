@@ -128,6 +128,11 @@ source = source.replace("import { requireInternalUser } from '@/lib/internal-aut
 source = source.replace("import { targetViewContract, validateViewRequest, type FinishedViewId, type ImageMode } from '@/lib/design-views';", 'const {targetViewContract,validateViewRequest} = globalThis.__shoeViews;');
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
 const route = await import('data:text/javascript;base64,' + Buffer.from(compiled).toString('base64'));
+
+test('relay request allows fifteen minutes before returning a retryable timeout', () => {
+  assert.match(source, /RELAY_TIMEOUT_MS = 15 \* 60 \* 1000/);
+  assert.match(source, /等待中转站超过 15 分钟/);
+});
 const makeRequest = (mode, target, override = {}) => {
   const photoFiles = views.originalViews.map(v => ({ viewId: v.id, file: new File([v.id], v.id + '.png', { type: 'image/png' }) }));
   const plan = views.planDesignImages(mode, photoFiles, new File(['master'], 'master.png'), new File(['current'], 'current.png'), views.finishedViews.some(v => v.id === target) ? target : 'left_outer');
