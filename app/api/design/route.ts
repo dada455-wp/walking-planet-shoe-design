@@ -71,7 +71,7 @@ function buildPrompt(
 ) {
   const identity = `Independent design theme: "${theme}". Design DNA: ${dna}. Any content labeled "实时规则" inside the Design DNA overrides optional style choices but never overrides the production hard rules or current target-view contract below. Creative randomness token: ${nonce || 'fresh-request'}. The token is not visible content and must never appear as text in the image.\nIMAGE ROLE MANIFEST (exact attachment order):\n${manifest}`;
   const exclusions = avoid
-    ? `\nPrevious designs to avoid repeating: ${avoid}. Do not reuse their palette placement, composition, marks or overall visual solution.`
+    ? `\nOTHER DESIGNS AND RESERVED BATCH IDENTITIES TO KEEP DISTINCT FROM: ${avoid}. Do not reuse their dominant composition family, changed-region layout, coverage pattern, edge language, craft rhythm, marks or overall visual solution. Changing only the colors is a failed distinction.`
     : '';
   if (mode === 'master')
     return `${identity}${exclusions}\nFRESH IDEATION MANDATE: create a new holistic outer-upper design system inside this randomized DNA, not just another palette or template. Before choosing colors, define one dominant visual move and at least two coordinated secondary echoes across different allowed shoe regions. When the DNA selects 整片设计模式, make at least one complete existing outer panel a visibly bold, large-area primary field through full-panel recoloring, spray, gradient, masking or distressed treatment; do not shrink it into a local accent. Historical region and technique factors are optional reusable genes: select only those that fit the current shoe type, mutate their scale, density, direction or hierarchy, and add at least one new composition, rhythm, brushwork or negative-space factor beyond the reference. When the photo DNA identifies gradient, distressed patina, speckle, brushwork, wash or masking, visibly translate at least one compatible technique into an allowed region. A palette-only recolor is insufficient: complete-panel color is encouraged, but the panels must form a dominant/support/accent hierarchy and share one craft or boundary language rather than becoming unrelated flat fills. Never reproduce the whole historical solution. Style must control composition, density, rhythm and emotion. All production rules remain mandatory. Create exactly one LEFT OUTER master image based on ORIGINAL_LEFT_OUTER, using the other named originals only for the same shoe's geometry, materials and protected areas. The returned design draft must remain the uploaded left-outer camera view. Inner main panels remain original.\n${targetViewContract(target, mode)}\n${hardRules}`;
@@ -159,7 +159,7 @@ export async function POST(request: Request) {
     if (mode === 'redesign' && !instruction.trim())
       return Response.json({ error: '请先填写设计稿修改意见。', requestTag }, { status: 400 });
     const nonce = String(incoming.get('nonce') || '').slice(0, 160);
-    const avoid = String(incoming.get('avoid') || '').slice(0, 1800);
+    const avoid = String(incoming.get('avoid') || '').slice(0, 6000);
     const outbound = new FormData();
     outbound.append('model', config.model);
     outbound.append(

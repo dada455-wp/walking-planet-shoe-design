@@ -64,6 +64,7 @@ import { uploadLibraryPhotos, analyzeLibraryPhotos, analyzeTargetShoeStructure, 
 import { strapPhotoPrefilter, targetShoeStructurePrompt, type PhotoGroupSignal } from '@/lib/design-dna';
 import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, boundaryNotice, VIEW_CONTRACT_VERSION, draftViewLabels, isCurrentDraft, isDeliverable, resetBoundaryChecks, leftInnerNeedsRendering, type BoundaryCheck, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
 import { compareSilhouettes, foregroundSilhouette } from '@/lib/design-geometry';
+import { buildBatchDiversityPlan, changeMaskSimilarity, type DesignDiversityFamily } from '@/lib/design-diversity';
 
 type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId; assignedBy?: 'name' | 'order' | 'manual' };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
@@ -89,6 +90,7 @@ type Draft = {
   name: string;
   dna: string;
   fingerprint: string;
+  diversityKey?: string;
   nonce: string;
   batch: number;
   status: Status;
@@ -380,6 +382,17 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.43', date: '2026-09-09', title: '同批风格强制分流与相似构图拒收',
+    items: [
+      '修复同批随机参数独立抽取却可能落入相近高层风格的问题；五款任务现在先分配五个互不重复的风格身份',
+      '新增整片色域、雾化喷涂、硬边模块、整片渐变、Logo 主场、做旧擦染、速度线带、负形留白、有机网络、工程分区、手势笔触和光学波纹十二类分流',
+      '每款明确自己的必须特征与禁止退化方式，并收到同批其他款式的保留身份，禁止借用相同构图、覆盖区域、边缘和工艺节奏',
+      '生成后新增去色改动区域检查；同一构图只换颜色会被判为相似并自动重试一次，不再只检查文件是否完全相同',
+      '已核对线上 DNA 库；V2.36 因旧绑带规则被 V2.37 归档，V2.34–V2.36 其余有效规则由 V2.43 重新整合为启用中的全局规则',
+      '76 项逻辑测试、1–30 条批量队列、类型检查和正式构建通过，并更新现有 Sites 站点',
+    ],
+  },
   {
     version: 'V2.42', date: '2026-09-09', title: '大胆整片喷涂与整体裁片设计',
     items: [
@@ -970,6 +983,7 @@ function draftSeed(
   liveRules: LibraryEntry[],
   direction: DesignDirection = defaultDirection,
   targetStructure?: PhotoGroupSignal,
+  diversityFamily?: DesignDiversityFamily,
 ): Draft {
   let fingerprint = '',
     name = '',
@@ -977,12 +991,14 @@ function draftSeed(
   let savedDna: LibraryEntry['designDna'];
   let productionPlan: ProductionPlan | undefined;
   let sourceDnaIds: string[] = [];
+  let diversityKey = '';
   do {
-    const styleSystem = styleSystems[(index + batch * 7) % styleSystems.length],
+    const family = diversityFamily || buildBatchDiversityPlan(1, randomIndex)[0];
+    const styleSystem = family?.style || styleSystems[(index + batch * 7) % styleSystems.length],
       palette = randomPick(palettes),
       composition = randomPick(compositions),
       techniqueA = randomPick(techniques),
-      wholePanelMode = randomIndex(5) < 3,
+      wholePanelMode = family?.wholePanel ?? randomIndex(5) < 3,
       outerUpperTreatment = randomPick(wholePanelMode ? wholePanelUpperTreatments : outerUpperTreatments),
       holisticUpperSystem = randomPick(wholePanelMode ? wholePanelUpperSystems : holisticUpperSystems);
     const strapFilter = strapPhotoPrefilter(targetStructure);
@@ -1037,6 +1053,7 @@ function draftSeed(
       : '';
     fingerprint = [
       styleSystem,
+      family?.name || '未分配风格族',
       palette,
       composition,
       techniqueA,
@@ -1071,9 +1088,10 @@ function draftSeed(
       : symbolFamily
       ? `文化来源：${symbolFamily.name}；原创符号：${symbol}；符号意义：${meaning}；符号必须同时服务于“${symbolFamily.name}＋${styleSystem}＋${meaning}”，只作为必要的叙事组成，不能像贴纸一样强加；只有“图形编码”体系允许出现少量原创数字或字母，其他体系严禁号码、日期、型号或文字`
       : `符号策略：本款不使用任何符号、数字、字母、日期、型号、文字或图腾；意义价值“${meaning}”只能通过配色、比例、材质、构图、喷色和留白表达`;
-    dna = `${targetStructure ? targetShoeStructurePrompt(targetStructure) : '当前鞋型必须从上传左外侧原图重新判断'}；${directionPrompt(direction)}；表达方式：${conceptMode.name}（${conceptMode.brief}）；整体鞋帮设计骨架：${holisticUpperSystem}；整片设计模式：${wholePanelMode ? '本款必须采用明显的整片设计：至少一块完整现有外侧裁片承担大面积主色、整片喷涂、整片渐变或连续色场，不能把方案缩成局部点缀' : '本款可使用局部主形，但仍须形成完整外侧构图'}；整体性硬要求：先确定一个主视觉和贯穿外侧鞋帮的统一语言，再让至少两个不同部位以相同线宽、边界、曲率、密度或收尾方式形成次级呼应；允许对完整现有裁片大胆改色和喷涂，但不能平均逐片换色后就结束；${leftInnerContinuity}；市場定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；意义价值：${crossDna?.meaning || meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；主要设计区域：左右外侧及外侧鞋帮；外侧鞋帮设计：${outerUpperTreatment}；绑带策略：${strapTreatment}；${innerViewRule}；情绪：${direction.emotion !== '自动' ? direction.emotion : crossDna ? reference!.emotion.join('、') : energy}；配色：${crossDna ? crossDna.colors.map(c => `${c.name} ${c.percent}%`).join(' / ') : palette}；比例：${crossDna ? '按本款已变异比例，原参考比例仅作来源证据' : distribution}；构图：${direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition}；工艺：${crossDna ? reference!.techniques.join(' + ') : `${techniqueA} + ${techniqueB}`}；${symbolBrief}；Logo策略：${logoStrategy}；鞋带必须整条统一改色或完整保留原色；鞋头策略：${toe}${libraryIdea}；DNA血缘：${sourceDnaIds.join(', ')}；${partner ? `跨品类表达来源：${partner.name}，只借其构图，不混入其配色、图形、Logo或工艺` : '使用单一参考关系'}；历史成品因素只作为可选基因，每款按当前鞋型选用、变异或舍弃，并加入新的构图、节奏、笔触或留白因素，不限于设计库已有做法；参考照片检测到渐变、做旧、喷点、笔触或遮罩候选时，在材料和保护边界允许的部位至少转译一种，不能只改变纯色搭配；参考文字不覆盖本批方向；整体设计骨架、构图和工艺变化优先于配色差异${liveRuleText}`;
+    dna = `${targetStructure ? targetShoeStructurePrompt(targetStructure) : '当前鞋型必须从上传左外侧原图重新判断'}；同批风格身份（最高优先视觉方向）：${family?.name || '独立随机'}；必须特征：${family?.required || styleSystem}；禁止退化：${family?.forbidden || '不得只换颜色'}；同批其他设计会被分配不同风格身份，本款不得借用它们的构图、边缘、覆盖方式或工艺节奏；${directionPrompt(direction)}；表达方式：${conceptMode.name}（${conceptMode.brief}）；整体鞋帮设计骨架：${holisticUpperSystem}；整片设计模式：${wholePanelMode ? '本款必须采用明显的整片设计：至少一块完整现有外侧裁片承担大面积主色、整片喷涂、整片渐变或连续色场，不能把方案缩成局部点缀' : '本款可使用局部主形，但仍须形成完整外侧构图'}；整体性硬要求：先确定一个主视觉和贯穿外侧鞋帮的统一语言，再让至少两个不同部位以相同线宽、边界、曲率、密度或收尾方式形成次级呼应；允许对完整现有裁片大胆改色和喷涂，但不能平均逐片换色后就结束；${leftInnerContinuity}；市場定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；意义价值：${crossDna?.meaning || meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；主要设计区域：左右外侧及外侧鞋帮；外侧鞋帮设计：${outerUpperTreatment}；绑带策略：${strapTreatment}；${innerViewRule}；情绪：${direction.emotion !== '自动' ? direction.emotion : crossDna ? reference!.emotion.join('、') : energy}；配色：${crossDna ? crossDna.colors.map(c => `${c.name} ${c.percent}%`).join(' / ') : palette}；比例：${crossDna ? '按本款已变异比例，原参考比例仅作来源证据' : distribution}；构图：${direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition}；工艺：${crossDna ? reference!.techniques.join(' + ') : `${techniqueA} + ${techniqueB}`}；${symbolBrief}；Logo策略：${logoStrategy}；鞋带必须整条统一改色或完整保留原色；鞋头策略：${toe}${libraryIdea}；DNA血缘：${sourceDnaIds.join(', ')}；${partner ? `跨品类表达来源：${partner.name}，只借其构图，不混入其配色、图形、Logo或工艺` : '使用单一参考关系'}；历史成品因素只作为可选基因，每款按当前鞋型选用、变异或舍弃，并加入新的构图、节奏、笔触或留白因素，不限于设计库已有做法；参考照片检测到渐变、做旧、喷点、笔触或遮罩候选时，在材料和保护边界允许的部位至少转译一种，不能只改变纯色搭配；参考文字不覆盖本批方向；整体设计骨架、构图和工艺变化优先于配色差异${liveRuleText}`;
     productionPlan = makeProductionPlan({ expression: direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition, techniques: crossDna ? reference!.techniques : [techniqueA, techniqueB], materials: materialBrief, sourceProduction: crossDna?.production, rules: liveRules.map(rule => `${rule.name}：${rule.summary}`) });
     dna = `${productionPlanPrompt(productionPlan)}；通过以上边界后才考虑以下视觉方向：${dna}`;
+    diversityKey = `${family?.name || '独立随机'}｜${styleSystem}｜${holisticUpperSystem}｜${techniqueA}＋${techniqueB}`;
   } while (used.has(fingerprint));
   used.add(fingerprint);
   return {
@@ -1081,6 +1099,7 @@ function draftSeed(
     name,
     dna,
     fingerprint,
+    diversityKey,
     designDna: savedDna,
     productionPlan,
     sourceDnaIds,
@@ -1241,6 +1260,52 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
   }
 }
 
+async function designChangeMask(original: File, image: string) {
+  const response = await fetch(image);
+  if (!response.ok) throw new Error('无法读取生成图进行风格差异检查。');
+  const [source, candidate] = await Promise.all([
+    createImageBitmap(original),
+    createImageBitmap(await response.blob()),
+  ]);
+  const width = 64, height = 40, columns = 8, rows = 5;
+  const read = (bitmap: ImageBitmap) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = width; canvas.height = height;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) throw new Error('浏览器无法执行风格差异检查。');
+    context.fillStyle = '#fff'; context.fillRect(0, 0, width, height);
+    context.drawImage(bitmap, 0, 0, width, height);
+    return context.getImageData(0, 0, width, height).data;
+  };
+  const originalPixels = read(source), candidatePixels = read(candidate);
+  source.close(); candidate.close();
+  const mask = new Uint8Array(columns * rows);
+  const blockWidth = width / columns, blockHeight = height / rows;
+  for (let blockY = 0; blockY < rows; blockY++) {
+    for (let blockX = 0; blockX < columns; blockX++) {
+      let changed = 0, shoe = 0;
+      for (let y = blockY * blockHeight; y < (blockY + 1) * blockHeight; y++) {
+        for (let x = blockX * blockWidth; x < (blockX + 1) * blockWidth; x++) {
+          const offset = (y * width + x) * 4;
+          const originalWhite = originalPixels[offset] > 242 && originalPixels[offset + 1] > 242 && originalPixels[offset + 2] > 242;
+          if (originalWhite) continue;
+          shoe++;
+          const difference = Math.abs(originalPixels[offset] - candidatePixels[offset])
+            + Math.abs(originalPixels[offset + 1] - candidatePixels[offset + 1])
+            + Math.abs(originalPixels[offset + 2] - candidatePixels[offset + 2]);
+          if (difference > 150) changed++;
+        }
+      }
+      if (shoe && changed / shoe > 0.28) mask[blockY * columns + blockX] = 1;
+    }
+  }
+  return mask;
+}
+
+function draftAvoidanceSummary(draft: Draft) {
+  return `${draft.name}：${draft.diversityKey || draft.dna.slice(0, 180)}`;
+}
+
 async function readSilhouette(source: File | string) {
   const blob = source instanceof File ? source : await fetch(source).then(response => {
     if (!response.ok) throw new Error('无法读取生成图进行鞋型核验。');
@@ -1397,7 +1462,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     runStateRef = useRef<RunState>('idle'),
     pausedDraftIdsRef = useRef(new Set<string>()),
     deletedDraftIds = useRef(new Set<string>()),
-    imageSignatures = useRef(new Set<string>());
+    imageSignatures = useRef(new Set<string>()),
+    designChangeMasks = useRef<Uint8Array[]>([]);
   const d = drafts.find((item) => item.id === activeId) || drafts[0];
   const isAdmin = account?.role === 'admin';
 
@@ -1857,7 +1923,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           avoid: drafts
             .filter((item) => item.id !== draft.id)
             .slice(0, 12)
-            .map((item) => `${item.name}：${item.dna}`)
+            .map(draftAvoidanceSummary)
             .join(' | '),
         },
         plan.files,
@@ -1915,6 +1981,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     );
     let targetStructure: PhotoGroupSignal | undefined;
     try { targetStructure = await analyzeTargetShoeStructure(originals.map(item => item.file)); } catch { /* generation still reads the original images directly */ }
+    const diversityPlan = buildBatchDiversityPlan(count, randomIndex);
     const seeds = Array.from({ length: count }, (_, index) => ({
       ...draftSeed(
         index,
@@ -1926,12 +1993,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         liveRules,
         { ...direction },
         targetStructure,
+        diversityPlan[index],
       ),
       originals,
     }));
-    const avoid = drafts
+    const previousAvoid = drafts
       .slice(0, 12)
-      .map((item) => `${item.name}：${item.dna}`)
+      .map(draftAvoidanceSummary)
       .join(' | ');
     setDrafts((current) => [...seeds, ...current]);
     setActiveId(seeds[0].id);
@@ -1953,6 +2021,11 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           continue;
         }
         const [seed] = pending.splice(availableIndex, 1);
+        const siblingAvoid = seeds
+          .filter((item) => item.id !== seed.id)
+          .map(draftAvoidanceSummary)
+          .join(' | ');
+        const avoid = [previousAvoid, siblingAvoid].filter(Boolean).join(' | ');
         updateDraft(seed.id, (item) => ({ ...item, status: 'generating' }));
         try {
           let image = '';
@@ -1967,17 +2040,22 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 angle: '左鞋外侧主图',
                 targetView: 'left_outer',
                 nonce: `${seed.nonce}-${attempt}-${creativeNonce()}`,
-                avoid,
+                avoid: `${avoid}${attempt ? ' | PRIOR ATTEMPT REJECTED: its changed-region layout was too similar to another design; switch to this design identity\'s required geometry, coverage, edge language and craft rhythm.' : ''}`,
               },
               plan.files,
             );
-            const signature = await exactImageSignature(image);
-            if (!imageSignatures.current.has(signature)) {
+            const [signature, changeMask] = await Promise.all([
+              exactImageSignature(image),
+              designChangeMask(plan.files[0], image),
+            ]);
+            const visuallyRepeated = designChangeMasks.current.some(existing => changeMaskSimilarity(existing, changeMask) >= 0.88);
+            if (!imageSignatures.current.has(signature) && !visuallyRepeated) {
               imageSignatures.current.add(signature);
+              designChangeMasks.current.push(changeMask);
               break;
             }
             if (attempt === 1)
-              throw new Error('生成结果与旧稿完全重复，请再次发布任务。');
+              throw new Error('生成结果与本批其他款式的构图区域过于相似，已拒收；请单独重试该款。');
           }
           if (
             deletedDraftIds.current.has(seed.id) ||
@@ -2678,7 +2756,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.42</span>
+            开发日志 <span>V2.43</span>
           </Button>
         )}
         <Button
