@@ -163,7 +163,7 @@ export function DesignLibrary({
     ).length,
     draftCount = entries.filter((entry) => entry.status === 'draft').length;
   const pendingPhotoEntries = entries.filter(
-    (entry) => entry.sourceType === 'photo_intake' && entry.analysis?.status !== 'completed',
+    (entry) => entry.sourceType === 'photo_intake' && (entry.analysis?.status !== 'completed' || entry.analysis?.dna?.version !== 2),
   );
 
   async function save() {
@@ -422,9 +422,10 @@ export function DesignLibrary({
                         {([['原鞋', entry.analysis.originalKeys], ['成品', entry.analysis.designKeys]] as const).map(([label, keys]) => <section key={label}><b>{label} · {keys.length} 张</b><div>{keys.map((key, i) => <a key={key} href={`/api/library/assets?key=${encodeURIComponent(key)}`} target="_blank" rel="noreferrer"><img src={`/api/library/assets?key=${encodeURIComponent(key)}`} alt={`${label} ${i + 1}`} loading="lazy" /></a>)}</div></section>)}
                       </div>
                       {entry.analysis.dna && <div className="sf-dna-report">
-                        <p>{entry.analysis.dna.mode === 'paired' ? '原鞋与成品对比' : entry.analysis.dna.referenceType === 'cross_category' ? '跨品类灵感解构' : '鞋类单组参考'} · 分析把握：{({ high: '较高', medium: '中等', low: '有限' })[entry.analysis.dna.confidence]}</p>
+                        <p>{entry.analysis.dna.mode === 'paired' ? '原鞋与成品对比' : entry.analysis.dna.referenceType === 'cross_category' ? '跨品类灵感解构' : '鞋类单组参考'} · 鞋型：{entry.analysis.dna.shoeType || '待人工确认'} · 分析把握：{({ high: '较高', medium: '中等', low: '有限' })[entry.analysis.dna.confidence]}</p>
                         {[
                           ['观察到的设计变化', entry.analysis.dna.observedChanges],
+                          ['各部位设计与工艺', entry.analysis.dna.regionAnalysis?.map((item) => `${item.region}：${item.observed}；工艺候选=${item.technique}；新鞋转译=${item.transfer}`) || []],
                           ['设计边界', entry.analysis.dna.boundaries],
                           ['配色与比例', entry.palette],
                           ['构图', [entry.composition]],
@@ -432,6 +433,7 @@ export function DesignLibrary({
                           ['情绪与文化', [...entry.emotion, ...entry.cultureElements]],
                           ['意义价值', [entry.analysis.dna.meaning]],
                           ['可复用设计模式', entry.analysis.dna.reusablePatterns],
+                          ['可继续创新', entry.analysis.dna.innovationDirections || []],
                           ['不可直接搬用', entry.analysis.dna.avoidCopying],
                           ['不确定的部分', entry.analysis.dna.uncertainties],
                         ].map(([title, values]) => <section key={title as string}><b>{title}</b><ul>{(values as string[]).filter(Boolean).map((value, i) => <li key={i}>{value}</li>)}</ul></section>)}
@@ -487,7 +489,7 @@ export function DesignLibrary({
           <DialogHeader>
             <DialogTitle>照片解构入库</DialogTitle>
             <DialogDescription>
-              原鞋＋成品用于识别设计增量；单组灵感图可来自鞋、汽车、服装、包袋、运动、艺术等品类。正式生成只读取解构后的 Design DNA。
+              原鞋＋成品用于识别鞋型、各部位设计增量与工艺候选；单组灵感图可来自鞋、汽车、服装、包袋、运动、艺术等品类。正式生成只读取解构后的 Design DNA。
             </DialogDescription>
           </DialogHeader>
           <div className="sf-intake-modes">
@@ -498,7 +500,7 @@ export function DesignLibrary({
             >
               <span>推荐 · 边界最准确</span>
               <b>原鞋＋设计成品</b>
-              <small>比较设计前后差异，准确提取改色区域、保留区域、材质边界与设计模式。</small>
+              <small>比较设计前后差异，按鞋头、前掌、中腰、后腰、后跟和鞋底提取颜色、边界、工艺与可复用设计模式。</small>
             </button>
             <button
               type="button"

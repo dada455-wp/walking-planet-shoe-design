@@ -12,7 +12,7 @@ async function load(path, replacements = {}) {
 }
 
 globalThis.__libraryDna = await load('lib/library-dna.ts');
-const core = await load('lib/design-dna.ts', { "import { parseDesignDna, sourceCategories, type DesignDna } from './library-dna';": 'const {parseDesignDna,sourceCategories}=globalThis.__libraryDna;' });
+const core = await load('lib/design-dna.ts', { "import { parseDesignDna, sourceCategories, type DesignDna, type RegionStrategy } from './library-dna';": 'const {parseDesignDna,sourceCategories}=globalThis.__libraryDna;' });
 const client = await load('lib/library-client.ts');
 globalThis.__dnaCore = core;
 let fixture;
@@ -48,9 +48,23 @@ const structuredDna = {
   commercialTags: ['冷暖对比'], commercialEvidence: '未验证销售表现。',
 };
 const upstreamDNA = { isUsableReference: true, isShoe: true, referenceType: 'shoe', summary: '冷暖分区与后跟焦点', confidence: 'high', observedChanges: ['外侧后跟增加橙色'], boundaries: ['原图观察：外侧皮面分色', '网站可用范围：仅外侧，保留鞋舌内里网面'], palette: ['灰蓝主色约70%', '橙色强调约10%'], composition: '后重前轻，原鞋留白', techniques: ['推断：皮面遮罩喷色'], materialFit: ['皮革'], emotion: ['推断：活力'], cultureElements: [], meaning: '未发现明确文化意义', reusablePatterns: ['暖色焦点与冷色基底形成比例关系'], avoidCopying: ['不复制品牌标识', '不改变鞋头正面'], uncertainties: ['光照可能影响色相判断'], designDna: structuredDna };
+const regionIds = ['toe', 'forefoot', 'midfoot', 'quarter', 'heel', 'sole'];
+const group = (colors, brightness, saturation, contrast, candidate = 'balanced') => ({
+  colors, brightness, saturation, contrast,
+  regions: regionIds.map((region, index) => ({
+    region,
+    colors: [{ hex: colors[Math.min(index, colors.length - 1)].hex, percent: 100 }],
+    coverage: [13, 18, 25, 19, 15, 10][index],
+    brightness: Math.max(0, brightness - index * .025),
+    saturation,
+    contrast: Math.min(1, contrast + index * .025),
+    edgeDensity: index === 2 ? .38 : .16,
+  })),
+  silhouette: { aspectRatio: candidate === 'high_top' ? .72 : .44, upperCoverage: candidate === 'high_top' ? .28 : .1, edgeDensity: .18, candidate },
+});
 const signals = {
-  original: { colors: [{ hex: '#D0D0D0', percent: 80 }, { hex: '#303030', percent: 20 }], brightness: .68, saturation: .08, contrast: .24 },
-  design: { colors: [{ hex: '#607080', percent: 69 }, { hex: '#E06020', percent: 21 }, { hex: '#202020', percent: 10 }], brightness: .46, saturation: .52, contrast: .55 },
+  original: group([{ hex: '#D0D0D0', percent: 80 }, { hex: '#303030', percent: 20 }], .68, .08, .24),
+  design: group([{ hex: '#607080', percent: 69 }, { hex: '#E06020', percent: 21 }, { hex: '#202020', percent: 10 }], .46, .52, .55),
 };
 const request = (entryId, extra = {}) => new Request('https://site.test/api/library/analyze', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ entryId, photoSignals: signals, ...extra }) });
 const events = async (response) => (await response.text()).trim().split('\n').filter(Boolean).map(JSON.parse);
@@ -127,6 +141,9 @@ test('paired upload → project analysis → atomic activation → fresh library
   const entry = result.entries.find((value) => value.id === id);
   assert.equal(entry.status, 'active');
   assert.equal(entry.analysis.status, 'completed');
+  assert.equal(entry.analysis.dna.version, 2);
+  assert.equal(entry.analysis.dna.regionAnalysis.length, 6);
+  assert.equal(entry.designDna.regionStrategies.length, 6);
   assert.equal(entry.designDna.colors.reduce((sum, color) => sum + color.percent, 0), 100);
   assert.deepEqual(entry.designDna.sourceCategories, ['鞋类']);
   assert.match(entry.designDna.evidence, /本项目直接读取/);
@@ -141,7 +158,7 @@ test('single-group cross-category photo is structured and activated from its pro
   assert.equal(dna.mode, 'design_only');
   assert.equal(dna.confidence, 'low');
   assert.deepEqual(dna.designDna.sourceCategories, ['汽车']);
-  assert.match(dna.uncertainties[0], /像素采样/);
+  assert.match(dna.uncertainties.join(''), /像素采样/);
   assert.equal(fixture.sqlite.prepare('SELECT status FROM design_library_entries WHERE id=?').get(id).status, 'active');
 });
 
@@ -171,6 +188,16 @@ test('completed records are idempotent and do not generate a second DNA analysis
   assert.equal((await second.json()).alreadyCompleted, true);
 });
 
+test('completed V1 records are upgraded to shoe-type and region DNA', async () => {
+  const id = await upload();
+  assert.equal((await events(await analyze.POST(request(id)))).at(-1).ok, true);
+  fixture.sqlite.prepare("UPDATE design_reference_intakes SET status='completed', analysis_json='{\"version\":1}' WHERE entry_id=?").run(id);
+  assert.equal((await events(await analyze.POST(request(id)))).at(-1).ok, true);
+  const dna = JSON.parse(fixture.sqlite.prepare('SELECT analysis_json FROM design_reference_intakes WHERE entry_id=?').get(id).analysis_json);
+  assert.equal(dna.version, 2);
+  assert.equal(dna.regionAnalysis.length, 6);
+});
+
 test('non-admin, malformed body, and missing reference are rejected without project mutation', async () => {
   fixture.denied = true;
   assert.equal((await analyze.POST(request('any'))).status, 403);
@@ -183,6 +210,13 @@ test('project DNA generator validates colors and preserves legacy parser safegua
   const dna = core.projectDesignDNA({ mode: 'paired', name: '鞋类样本', note: '', rules: [], signals });
   assert.equal(dna.designDna.colors.reduce((sum, color) => sum + color.percent, 0), 100);
   assert.deepEqual(dna.designDna.sourceCategories, ['鞋类']);
+  assert.equal(dna.version, 2);
+  assert.equal(dna.regionAnalysis.length, 6);
+  assert.match(dna.regionAnalysis.find((item) => item.region === '中腰／Logo 区').technique, /笔绘|遮罩/);
+  assert.match(dna.innovationDirections.join(''), /历史记录之外的新因素/);
+  assert.match(core.targetShoeStructurePrompt(signals.design), /当前上传原鞋结构.*主要可见部位/);
+  const highTop = core.projectDesignDNA({ mode: 'paired', name: '高帮篮球鞋样本', note: '', rules: [], signals });
+  assert.equal(highTop.shoeType, '高帮／篮球鞋型');
   assert.throws(() => core.projectDesignDNA({ mode: 'paired', name: '', note: '', rules: [], signals: { design: { ...signals.design, colors: [] } } }));
   assert.throws(() => core.parseDesignDNA('{}', 'paired'));
   assert.throws(() => core.parseDesignDNA(JSON.stringify({ ...upstreamDNA, boundaries: [] }), 'paired'));
@@ -212,9 +246,15 @@ test('unanalysed uploads cannot be enabled through status or editor endpoints', 
 
 function installPhotoSamplingDom() {
   globalThis.createImageBitmap = async () => ({ width: 2, height: 2, close() {} });
+  const pixels = new Uint8ClampedArray(96 * 72 * 4);
+  for (let index = 0; index < pixels.length; index += 4) pixels.set([255, 255, 255, 255], index);
+  for (let y = 22; y <= 56; y++) for (let x = 8; x <= 87; x++) {
+    const index = (y * 96 + x) * 4;
+    pixels.set(x > 60 ? [224, 96, 32, 255] : [96, 112, 128, 255], index);
+  }
   globalThis.document = { ['createElement']: () => ({
     width: 0, height: 0,
-    getContext: () => ({ fillStyle: '', fillRect() {}, drawImage() {}, getImageData: () => ({ data: Uint8ClampedArray.from([96, 112, 128, 255]) }) }),
+    getContext: () => ({ fillStyle: '', fillRect() {}, drawImage() {}, getImageData: () => ({ data: pixels }) }),
   }) };
 }
 
@@ -225,12 +265,12 @@ test('client reads project photos, sends extracted signals, and handles split co
     const path = typeof url === 'string' ? url : url instanceof URL ? url.href : url.url;
     if (path === '/api/library') return Response.json({ entries: [{ id: 'id', analysis: { originalKeys: [], designKeys: ['saved-photo'] } }] });
     if (path.startsWith('/api/library/assets')) return new Response(new Blob(['photo']));
-    const posted = JSON.parse(init.body); assert.equal(posted.entryId, 'id'); assert.equal(posted.photoSignals.design.colors[0].percent, 100);
+    const posted = JSON.parse(init.body); assert.equal(posted.entryId, 'id'); assert.equal(posted.photoSignals.design.regions.length, 6); assert.equal(posted.photoSignals.design.silhouette.candidate, 'balanced');
     return new Response(new ReadableStream({ start(controller) { for (const chunk of chunks) controller.enqueue(new TextEncoder().encode(chunk)); controller.close(); } }), { headers: { 'content-type': 'application/x-ndjson' } });
   };
   const progress = [];
   await client.analyzeLibraryPhotos('id', (message) => progress.push(message));
-  assert.deepEqual(progress, ['正在由项目读取设计库照片并提取颜色结构…', '项目内分析中', '已启用']);
+  assert.deepEqual(progress, ['正在由项目读取设计库照片并提取颜色与部位结构…', '项目内分析中', '已启用']);
 });
 
 test('client keeps explicit success requirements for truncated streams and JSON responses', async () => {

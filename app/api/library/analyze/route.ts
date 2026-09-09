@@ -2,7 +2,7 @@ import { libraryDb } from '@/lib/library-db';
 import { requireInternalAdmin } from '@/lib/internal-auth';
 import { projectDesignDNA, type PhotoSignals } from '@/lib/design-dna';
 
-type Intake = { entry_id: string; name: string; mode: 'paired' | 'design_only'; source_note: string; status: string };
+type Intake = { entry_id: string; name: string; mode: 'paired' | 'design_only'; source_note: string; status: string; analysis_json: string };
 
 function validPhotoSignals(value: unknown): value is PhotoSignals {
   if (!value || typeof value !== 'object') return false;
@@ -12,7 +12,10 @@ function validPhotoSignals(value: unknown): value is PhotoSignals {
     const typed = group as PhotoSignals['design'];
     return Array.isArray(typed.colors) && typed.colors.length > 0
       && typed.colors.every((color) => color && typeof color.hex === 'string' && Number.isFinite(color.percent))
-      && Number.isFinite(typed.brightness) && Number.isFinite(typed.saturation) && Number.isFinite(typed.contrast);
+      && Number.isFinite(typed.brightness) && Number.isFinite(typed.saturation) && Number.isFinite(typed.contrast)
+      && Array.isArray(typed.regions) && typed.regions.length === 6
+      && typed.regions.every((region) => region && typeof region.region === 'string' && Array.isArray(region.colors) && Number.isFinite(region.coverage) && Number.isFinite(region.edgeDensity))
+      && Boolean(typed.silhouette && typeof typed.silhouette.candidate === 'string' && Number.isFinite(typed.silhouette.aspectRatio));
   };
   return validGroup(signals.design) && (signals.original === undefined || validGroup(signals.original));
 }
@@ -32,11 +35,13 @@ export async function POST(request: Request) {
   const db = libraryDb();
   const intake = await db.prepare('SELECT * FROM design_reference_intakes WHERE entry_id = ?').bind(entryId).first<Intake>();
   if (!intake) return Response.json({ error: '未找到照片记录，请先上传照片。' }, { status: 404 });
-  if (intake.status === 'completed') return Response.json({ ok: true, entryId, alreadyCompleted: true });
+  let existingVersion = 0;
+  try { existingVersion = JSON.parse(intake.analysis_json || '{}').version || 0; } catch { /* upgrade malformed legacy analysis */ }
+  if (intake.status === 'completed' && existingVersion >= 2) return Response.json({ ok: true, entryId, alreadyCompleted: true });
 
   const token = crypto.randomUUID(), now = new Date().toISOString();
   const staleBefore = new Date(Date.now() - 180_000).toISOString();
-  const claim = await db.prepare("UPDATE design_reference_intakes SET status='analyzing', analysis_token=?, analysis_error='', updated_at=? WHERE entry_id=? AND status!='completed' AND (status!='analyzing' OR updated_at<?)")
+  const claim = await db.prepare("UPDATE design_reference_intakes SET status='analyzing', analysis_token=?, analysis_error='', updated_at=? WHERE entry_id=? AND (status!='analyzing' OR updated_at<?)")
     .bind(token, now, entryId, staleBefore).run();
   if (!claim.meta.changes) return Response.json({ error: '这组照片正在解构，请稍后查看；超过 3 分钟未完成可重试。' }, { status: 409 });
 
@@ -45,7 +50,7 @@ export async function POST(request: Request) {
       let closed = false;
       const send = (event: unknown) => { if (!closed) { try { controller.enqueue(new TextEncoder().encode(JSON.stringify(event) + '\n')); } catch { closed = true; } } };
       try {
-        send({ stage: 'analyzing', message: '照片已保存，正在项目内解构颜色结构并更新 DNA…' });
+        send({ stage: 'analyzing', message: '照片已保存，正在项目内解构鞋型、部位、颜色与工艺并更新 DNA…' });
         const ruleRows = await db.prepare("SELECT name, summary FROM design_library_entries WHERE category='rule' AND status='active' ORDER BY updated_at DESC").all<{ name: string; summary: string }>();
         const dna = projectDesignDNA({
           mode: intake.mode,

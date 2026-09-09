@@ -60,7 +60,8 @@ import {
 } from '@/components/internal-access';
 import type { LibraryEntry } from '@/lib/library-db';
 import { designDnaPrompt } from '@/lib/library-dna';
-import { uploadLibraryPhotos, analyzeLibraryPhotos, readJsonResponse } from '@/lib/library-client';
+import { uploadLibraryPhotos, analyzeLibraryPhotos, analyzeTargetShoeStructure, readJsonResponse } from '@/lib/library-client';
+import { targetShoeStructurePrompt, type PhotoGroupSignal } from '@/lib/design-dna';
 import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, boundaryNotice, VIEW_CONTRACT_VERSION, draftViewLabels, isCurrentDraft, isDeliverable, resetBoundaryChecks, type BoundaryCheck, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
 
 type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId; assignedBy?: 'name' | 'order' | 'manual' };
@@ -328,6 +329,17 @@ const toeTreatments = [
   '鞋头可保留原色作为整体留白，由当前配色关系决定',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.31', date: '2026-09-09', title: '鞋型、部位与工艺 DNA',
+    items: [
+      '照片解构从整体配色扩展为鞋型轮廓，以及鞋头、前掌外侧、中腰／Logo 区、后腰外侧、外后跟和鞋底候选区六个部位',
+      '原鞋＋成品会逐部位比较主色、面积、对比和线条密度，并为每个部位形成工艺候选与新鞋转译规则',
+      '每次生成先读取当前上传原鞋的轮廓和可见部位，再选择、变异或舍弃历史成品因素，避免把不同鞋型生硬套用',
+      '每款只选1–3项适配的历史因素，并增加至少一个库外的新构图、节奏、笔触、留白或配色关系',
+      '已有V1照片分析在管理员刷新后自动升级为V2部位DNA，无需重新上传照片',
+      '58项逻辑测试、1–30条批量队列、类型检查和正式构建通过；静态检查仍为既有问题',
+    ],
+  },
   {
     version: 'V2.30', date: '2026-09-08', title: '项目内照片解构与 DNA 更新',
     items: [
@@ -790,6 +802,7 @@ function draftSeed(
   materialCatalog: MaterialSystem[],
   liveRules: LibraryEntry[],
   direction: DesignDirection = defaultDirection,
+  targetStructure?: PhotoGroupSignal,
 ): Draft {
   let fingerprint = '',
     name = '',
@@ -855,6 +868,7 @@ function draftSeed(
       JSON.stringify(direction),
       JSON.stringify(crossDna),
       partner?.id || 'no-mix',
+      targetStructure?.silhouette?.candidate || 'target-unclassified',
     ].join('|');
     name = `${randomPick(nameStarts)}${randomPick(nameEnds)} · ${String(randomIndex(900) + 100)}`;
     const liveRuleText = liveRules.length
@@ -867,7 +881,7 @@ function draftSeed(
       : symbolFamily
       ? `文化来源：${symbolFamily.name}；原创符号：${symbol}；符号意义：${meaning}；符号必须同时服务于“${symbolFamily.name}＋${styleSystem}＋${meaning}”，只作为必要的叙事组成，不能像贴纸一样强加；只有“图形编码”体系允许出现少量原创数字或字母，其他体系严禁号码、日期、型号或文字`
       : `符号策略：本款不使用任何符号、数字、字母、日期、型号、文字或图腾；意义价值“${meaning}”只能通过配色、比例、材质、构图、喷色和留白表达`;
-    dna = `${directionPrompt(direction)}；表达方式：${conceptMode.name}（${conceptMode.brief}）；市場定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；意义价值：${crossDna?.meaning || meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；情绪：${direction.emotion !== '自动' ? direction.emotion : crossDna ? reference!.emotion.join('、') : energy}；配色：${crossDna ? crossDna.colors.map(c => `${c.name} ${c.percent}%`).join(' / ') : palette}；比例：${crossDna ? '按本款已变异比例，原参考比例仅作来源证据' : distribution}；构图：${direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition}；工艺：${crossDna ? reference!.techniques.join(' + ') : `${techniqueA} + ${techniqueB}`}；${symbolBrief}；${direction.logo !== '自动' ? `Logo ${direction.logo}，保持原位、大小与基本形态` : crossDna?.logoStrategy || logo}；鞋带必须整条统一改色或完整保留原色；${toe}${libraryIdea}；DNA血缘：${sourceDnaIds.join(', ')}；${partner ? `跨品类表达来源：${partner.name}，只借其构图，不混入其配色、图形、Logo或工艺` : '使用单一参考关系'}；参考文字不覆盖本批方向；配色和表达以本款转译结果为准${liveRuleText}`;
+    dna = `${targetStructure ? targetShoeStructurePrompt(targetStructure) : '当前鞋型必须从上传左外侧原图重新判断'}；${directionPrompt(direction)}；表达方式：${conceptMode.name}（${conceptMode.brief}）；市場定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；意义价值：${crossDna?.meaning || meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；情绪：${direction.emotion !== '自动' ? direction.emotion : crossDna ? reference!.emotion.join('、') : energy}；配色：${crossDna ? crossDna.colors.map(c => `${c.name} ${c.percent}%`).join(' / ') : palette}；比例：${crossDna ? '按本款已变异比例，原参考比例仅作来源证据' : distribution}；构图：${direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition}；工艺：${crossDna ? reference!.techniques.join(' + ') : `${techniqueA} + ${techniqueB}`}；${symbolBrief}；${direction.logo !== '自动' ? `Logo ${direction.logo}，保持原位、大小与基本形态` : crossDna?.logoStrategy || logo}；鞋带必须整条统一改色或完整保留原色；${toe}${libraryIdea}；DNA血缘：${sourceDnaIds.join(', ')}；${partner ? `跨品类表达来源：${partner.name}，只借其构图，不混入其配色、图形、Logo或工艺` : '使用单一参考关系'}；历史成品因素只作为可选基因，每款按当前鞋型选用、变异或舍弃，并加入新的构图、节奏、笔触或留白因素，不限于设计库已有做法；参考文字不覆盖本批方向；配色和表达以本款转译结果为准${liveRuleText}`;
     productionPlan = makeProductionPlan({ expression: direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition, techniques: crossDna ? reference!.techniques : [techniqueA, techniqueB], materials: materialBrief, sourceProduction: crossDna?.production, rules: liveRules.map(rule => `${rule.name}：${rule.summary}`) });
     dna = `${productionPlanPrompt(productionPlan)}；通过以上边界后才考虑以下视觉方向：${dna}`;
   } while (used.has(fingerprint));
@@ -1199,7 +1213,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   useEffect(() => {
     void loadLibrary().then((entries) => {
       if (!isAdmin || pendingAutoAnalysisStarted.current) return;
-      const pending = entries.filter((entry) => entry.sourceType === 'photo_intake' && entry.analysis?.status !== 'completed');
+      const pending = entries.filter((entry) => entry.sourceType === 'photo_intake' && (entry.analysis?.status !== 'completed' || entry.analysis?.dna?.version !== 2));
       if (!pending.length) return;
       pendingAutoAnalysisStarted.current = true;
       void runAllLibraryAnalysis(pending.map((entry) => entry.id));
@@ -1209,7 +1223,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     window.addEventListener('focus', refresh);
     document.addEventListener('visibilitychange', refresh);
     return () => { clearInterval(timer); window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); };
-  }, []);
+  }, [isAdmin]);
   useEffect(() => {
     const complete = validOriginalSet(uploads);
     setReady(complete);
@@ -1662,6 +1676,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     const inspirationLibrary = activeLibrary.filter(
       (item) => item.category !== 'rule',
     );
+    let targetStructure: PhotoGroupSignal | undefined;
+    try { targetStructure = await analyzeTargetShoeStructure(originals.map(item => item.file)); } catch { /* generation still reads the original images directly */ }
     const seeds = Array.from({ length: count }, (_, index) => ({
       ...draftSeed(
         index,
@@ -1672,6 +1688,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         materialCatalog,
         liveRules,
         { ...direction },
+        targetStructure,
       ),
       originals,
     }));
@@ -2320,7 +2337,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.30</span>
+            开发日志 <span>V2.31</span>
           </Button>
         )}
         <Button

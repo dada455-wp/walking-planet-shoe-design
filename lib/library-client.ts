@@ -1,5 +1,7 @@
 'use client';
 
+import type { PhotoColorSignal, PhotoGroupSignal, PhotoRegionSignal, ShoeRegionId } from './design-dna';
+
 export async function readJsonResponse<T>(response: Response): Promise<T> {
   const raw = await response.text();
   let data;
@@ -34,41 +36,93 @@ export async function uploadLibraryPhotos(mode: string, name: string, note: stri
   return readJsonResponse<{ entryId: string }>(await fetch('/api/library/intakes', { method: 'POST', body: form }));
 }
 
-async function photoSignals(keys: string[]) {
-  const buckets = new Map<string, number>();
-  let pixels = 0, brightnessSum = 0, saturationSum = 0, brightnessSquared = 0;
-  for (const key of keys.slice(0, 5)) {
-    const response = await fetch(`/api/library/assets?key=${encodeURIComponent(key)}`, { cache: 'no-store' });
-    if (!response.ok) continue;
-    const bitmap = await createImageBitmap(await response.blob()).catch(() => undefined);
+type PixelStats = { colors: Map<string, number>; count: number; light: number; light2: number; saturation: number; edges: number };
+const regionIds: ShoeRegionId[] = ['toe', 'forefoot', 'midfoot', 'quarter', 'heel', 'sole'];
+const stats = (): PixelStats => ({ colors: new Map(), count: 0, light: 0, light2: 0, saturation: 0, edges: 0 });
+const quantizedHex = (r: number, g: number, b: number) => `#${[r, g, b].map(value => Math.min(255, Math.round(value / 32) * 32).toString(16).padStart(2, '0')).join('')}`.toUpperCase();
+function colorsOf(value: PixelStats): PhotoColorSignal[] {
+  if (!value.count) return [{ hex: '#808080', percent: 100 }];
+  const top = [...value.colors].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const total = top.reduce((sum, item) => sum + item[1], 0);
+  const colors = top.map(([hex, count]) => ({ hex, percent: Math.round(count / total * 100) }));
+  colors[0].percent += 100 - colors.reduce((sum, color) => sum + color.percent, 0);
+  return colors;
+}
+function signalOf(value: PixelStats) {
+  const brightness = value.count ? value.light / value.count : .5;
+  return { colors: colorsOf(value), brightness, saturation: value.count ? value.saturation / value.count : 0, contrast: value.count ? Math.min(1, Math.sqrt(Math.max(0, value.light2 / value.count - brightness * brightness)) * 3) : 0, edgeDensity: value.count ? value.edges / value.count : 0 };
+}
+function addPixel(value: PixelStats, hex: string, light: number, saturation: number, edge: boolean) {
+  value.colors.set(hex, (value.colors.get(hex) || 0) + 1); value.count += 1; value.light += light; value.light2 += light * light; value.saturation += saturation; if (edge) value.edges += 1;
+}
+
+export async function extractPhotoStructure(blobs: Blob[]): Promise<PhotoGroupSignal> {
+  const overall = stats(), structure = stats(), regions = new Map(regionIds.map(id => [id, stats()]));
+  let aspectRatio = .45, upperPixels = 0, structureFound = false;
+  for (const blob of blobs.slice(0, 5)) {
+    const bitmap = await createImageBitmap(blob).catch(() => undefined);
     if (!bitmap) continue;
     try {
-      const canvas = document.createElement('canvas'); canvas.width = 72; canvas.height = 72;
+      const width = 96, height = 72, canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
       const ctx = canvas.getContext('2d', { willReadFrequently: true }); if (!ctx) continue;
-      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 72, 72); ctx.drawImage(bitmap, 0, 0, 72, 72);
-      const data = ctx.getImageData(0, 0, 72, 72).data;
-      for (let i = 0; i < data.length; i += 16) {
-        const r = data[i], g = data[i + 1], b = data[i + 2], max = Math.max(r, g, b), min = Math.min(r, g, b);
-        if (data[i + 3] < 128 || (r > 242 && g > 242 && b > 242)) continue;
-        const qr = Math.min(255, Math.round(r / 32) * 32), qg = Math.min(255, Math.round(g / 32) * 32), qb = Math.min(255, Math.round(b / 32) * 32);
-        const hex = `#${[qr, qg, qb].map(value => value.toString(16).padStart(2, '0')).join('')}`.toUpperCase();
-        buckets.set(hex, (buckets.get(hex) || 0) + 1); pixels++;
-        const light = (r + g + b) / 765; brightnessSum += light; brightnessSquared += light * light;
-        saturationSum += max ? (max - min) / max : 0;
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, width, height); ctx.drawImage(bitmap, 0, 0, width, height);
+      const data = ctx.getImageData(0, 0, width, height).data;
+      let minX = width, maxX = -1, minY = height, maxY = -1;
+      const visible = (index: number) => data[index + 3] >= 128 && !(data[index] > 242 && data[index + 1] > 242 && data[index + 2] > 242);
+      for (let index = 0; index < data.length; index += 16) {
+        if (!visible(index)) continue;
+        const pixel = index / 4, x = pixel % width, y = Math.floor(pixel / width);
+        minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+      }
+      if (maxX <= minX || maxY <= minY) continue;
+      const boxWidth = maxX - minX + 1, boxHeight = maxY - minY + 1;
+      const useForStructure = !structureFound;
+      if (useForStructure) { aspectRatio = boxHeight / boxWidth; structureFound = true; }
+      let leftMin = height, leftMax = -1, rightMin = height, rightMax = -1;
+      for (let index = 0; index < data.length; index += 16) {
+        if (!visible(index)) continue;
+        const pixel = index / 4, x = pixel % width, y = Math.floor(pixel / width), u = (x - minX) / Math.max(1, boxWidth - 1);
+        if (u < .22) { leftMin = Math.min(leftMin, y); leftMax = Math.max(leftMax, y); }
+        if (u > .78) { rightMin = Math.min(rightMin, y); rightMax = Math.max(rightMax, y); }
+      }
+      const leftSpan = leftMax >= leftMin ? leftMax - leftMin : boxHeight, rightSpan = rightMax >= rightMin ? rightMax - rightMin : boxHeight;
+      const toeAtLeft = leftSpan <= rightSpan;
+      for (let index = 0; index < data.length; index += 16) {
+        if (!visible(index)) continue;
+        const r = data[index], g = data[index + 1], b = data[index + 2], max = Math.max(r, g, b), min = Math.min(r, g, b);
+        const pixel = index / 4, x = pixel % width, y = Math.floor(pixel / width);
+        const u = (x - minX) / Math.max(1, boxWidth - 1), longitudinal = toeAtLeft ? u : 1 - u, vertical = (y - minY) / Math.max(1, boxHeight - 1);
+        const region: ShoeRegionId = vertical > .82 ? 'sole' : longitudinal < .2 ? 'toe' : longitudinal < .4 ? 'forefoot' : longitudinal < .65 ? 'midfoot' : longitudinal < .82 ? 'quarter' : 'heel';
+        const light = (r + g + b) / 765, saturation = max ? (max - min) / max : 0, hex = quantizedHex(r, g, b);
+        const previous = index >= 16 && Math.floor((index - 16) / 4 / width) === y ? Math.abs(r - data[index - 16]) + Math.abs(g - data[index - 15]) + Math.abs(b - data[index - 14]) : 0;
+        const edge = previous > 90;
+        addPixel(overall, hex, light, saturation, edge);
+        if (useForStructure) {
+          addPixel(structure, hex, light, saturation, edge); addPixel(regions.get(region)!, hex, light, saturation, edge);
+          if (vertical < .35) upperPixels += 1;
+        }
       }
     } finally { bitmap.close(); }
   }
-  if (!pixels) return { colors: [{ hex: '#808080', percent: 100 }], brightness: .5, saturation: 0, contrast: 0 };
-  const top = [...buckets].sort((a, b) => b[1] - a[1]).slice(0, 6);
-  const topTotal = top.reduce((sum, item) => sum + item[1], 0);
-  const colors = top.map(([hex, count]) => ({ hex, percent: Math.round(count / topTotal * 100) }));
-  colors[0].percent += 100 - colors.reduce((sum, color) => sum + color.percent, 0);
-  const brightness = brightnessSum / pixels;
-  return { colors, brightness, saturation: saturationSum / pixels, contrast: Math.min(1, Math.sqrt(Math.max(0, brightnessSquared / pixels - brightness * brightness)) * 3) };
+  const base = signalOf(overall), structureBase = signalOf(structure);
+  const candidate = aspectRatio > .62 && upperPixels / Math.max(1, structure.count) > .18 ? 'high_top' : structureBase.edgeDensity > .24 ? 'technical_layered' : aspectRatio < .4 ? 'low_profile' : 'balanced';
+  const regionSignals: PhotoRegionSignal[] = regionIds.map(region => ({ region, ...signalOf(regions.get(region)!), coverage: structure.count ? regions.get(region)!.count / structure.count * 100 : 0 }));
+  return { colors: base.colors, brightness: base.brightness, saturation: base.saturation, contrast: base.contrast, regions: regionSignals, silhouette: { aspectRatio, upperCoverage: upperPixels / Math.max(1, structure.count), edgeDensity: structureBase.edgeDensity, candidate } };
 }
 
+async function photoSignals(keys: string[]) {
+  const blobs: Blob[] = [];
+  for (const key of keys.slice(0, 5)) {
+    const response = await fetch(`/api/library/assets?key=${encodeURIComponent(key)}`, { cache: 'no-store' });
+    if (response.ok) blobs.push(await response.blob());
+  }
+  return extractPhotoStructure(blobs);
+}
+
+export async function analyzeTargetShoeStructure(files: File[]) { return extractPhotoStructure(files); }
+
 export async function analyzeLibraryPhotos(entryId: string, onProgress: (message: string) => void) {
-  onProgress('正在由项目读取设计库照片并提取颜色结构…');
+  onProgress('正在由项目读取设计库照片并提取颜色与部位结构…');
   const library = await readJsonResponse<{ entries: Array<{ id: string; analysis?: { originalKeys: string[]; designKeys: string[] } }> }>(await fetch('/api/library', { cache: 'no-store' }));
   const entry = library.entries.find(item => item.id === entryId);
   if (!entry?.analysis?.designKeys.length) throw new Error('设计库没有找到这组参考照片。');

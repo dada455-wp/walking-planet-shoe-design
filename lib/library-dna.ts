@@ -8,6 +8,14 @@ export const sourceCategories = ['汽车', '奢侈品牌', '潮牌', '设计师�
 export const transferBoundary = '原鞋结构、裁片与材料不变；左右外侧对称；鞋舌、鞋内、内侧与鞋底不设计；鞋头可参与整体改色与前后呼应，鞋跟可小范围延续同一主稿；内侧主体保持原鞋，不把外侧图案复制到内侧。Logo 保留识别、位置和轮廓比例，可改色强化对比；仅原有适度放大模式允许 8% 或 12%，不跨裁片、不遮挡结构、不改变标识。以改色、喷色、画图和少量手绘为主，不拆解、不缝制、不换材。';
 export const productionBoundary = '网布、麂皮、橡胶、织物等按当前原鞋区域与具体工艺规则处理，不因材料名称一律排除；遵守已启用的实时制作限制。建议比例按可设计区域重新映射，保留原材料质感。制作说明是待验证预案；遮罩可达性、曲面接缝、图形尺度和左右复现须检查；颜料适配、附着及耐折未知时必须待试样，不视为可投产。';
 
+export type RegionStrategy = {
+  region: string;
+  observed: string;
+  technique: string;
+  transfer: string;
+  confidence: 'high' | 'medium' | 'low';
+};
+
 export type DesignDna = {
   tier: keyof typeof libraryTiers;
   aliases: string[];
@@ -25,6 +33,9 @@ export type DesignDna = {
   production: string;
   commercialTags: string[];
   commercialEvidence: string;
+  shoeType?: string;
+  regionStrategies?: RegionStrategy[];
+  innovationDirections?: string[];
 };
 
 // Optional extension of the existing entry, not a separate library.
@@ -46,6 +57,9 @@ export function parseDesignDna(value: unknown): DesignDna | undefined {
   for (const key of ['season', 'sourceNote', 'evidence', 'colorRelation', 'expression', 'logoStrategy', 'meaning', 'transferability', 'production', 'commercialEvidence'] as const) {
     if (typeof d[key] !== 'string' || d[key].length > 2000) return undefined;
   }
+  if (d.shoeType !== undefined && (typeof d.shoeType !== 'string' || d.shoeType.length > 200)) return undefined;
+  if (d.innovationDirections !== undefined && (!Array.isArray(d.innovationDirections) || d.innovationDirections.length > 12 || !d.innovationDirections.every(item => typeof item === 'string' && item.length <= 300))) return undefined;
+  if (d.regionStrategies !== undefined && (!Array.isArray(d.regionStrategies) || d.regionStrategies.length > 8 || !d.regionStrategies.every(item => item && typeof item.region === 'string' && typeof item.observed === 'string' && typeof item.technique === 'string' && typeof item.transfer === 'string' && ['high', 'medium', 'low'].includes(item.confidence)))) return undefined;
   return d;
 }
 
@@ -61,5 +75,7 @@ export function matchesLibraryFilters(entry: SearchEntry, filters: { category: s
 }
 
 export function designDnaPrompt(d: DesignDna) {
-  return `Design DNA 优先顺序：先满足原鞋保护与喷涂/绘画制作门槛，再评估 Color → Expression → Culture/Meaning → Commercial/Transferability；配色与建议比例：${d.colors.map(c => `${c.role} ${c.name} ${c.percent}%`).join(' / ')}；明暗冷暖饱和：${d.colorRelation}；Color Tension ${d.colorTension}/5；表达：${d.expression}；Logo：${d.logoStrategy}；意义：${d.meaning}；转译：${d.transferability}；制作：${d.production}；${transferBoundary}；${productionBoundary}；比例为可设计鞋面建议，按原鞋允许区域校准；配色先成立，再决定是否需要图形，图形不用于填空。`;
+  const regions = d.regionStrategies?.length ? `；历史成品的部位工艺基因：${d.regionStrategies.map(item => `${item.region}[${item.confidence}] 观察=${item.observed}，工艺候选=${item.technique}，新鞋转译=${item.transfer}`).join('；')}` : '';
+  const innovation = d.innovationDirections?.length ? `；可继续变异的方向：${d.innovationDirections.join('；')}` : '';
+  return `Design DNA 优先顺序：先匹配当前原鞋鞋型与可设计裁片，再满足保护区和喷涂/绘画制作门槛，然后评估部位关系 → Color → Expression → Culture/Meaning → Commercial/Transferability；参考鞋型：${d.shoeType || '未分类，按当前原鞋重新判断'}；配色与建议比例：${d.colors.map(c => `${c.role} ${c.name} ${c.percent}%`).join(' / ')}；明暗冷暖饱和：${d.colorRelation}；Color Tension ${d.colorTension}/5；表达：${d.expression}；Logo：${d.logoStrategy}；意义：${d.meaning}；转译：${d.transferability}；制作：${d.production}${regions}${innovation}；历史部位因素是可选择、拆分和变异的基因，不是必须全部复刻的模板；每款只选与当前鞋型适配的因素，并至少加入一个未被参考限定的新构图、节奏、笔触或留白变化。${transferBoundary}；${productionBoundary}；比例为可设计鞋面建议，按原鞋允许区域校准；配色先成立，再决定是否需要图形，图形不用于填空。`;
 }
