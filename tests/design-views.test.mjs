@@ -112,13 +112,21 @@ test('45 degree and top respect occlusion, original pair arrangement and visible
   assert.match(top, /exact shoe lengths, widths, toe directions, rotations, left\/right spacing, crop, openings, lace geometry and asymmetry/);
 });
 
-test('left-inner stays on its matching original and permits only a qualified strap continuation', () => {
+test('left-inner stays on its matching original and permits only approved toe, heel or strap continuity', () => {
   const inner = views.targetViewContract('left_inner', 'view');
   assert.match(inner, /ORIGINAL_LEFT_INNER/);
-  assert.match(inner, /Do NOT transfer the outer palette, artwork, spray, symbols or panel recoloring/);
+  assert.match(inner, /Do NOT transfer the outer-side palette, artwork, spray, symbols or panel recoloring/);
+  assert.match(inner, /左内侧可见延续/);
+  assert.match(inner, /toe upper and\/or exterior heel/);
+  assert.match(inner, /view continuity, not medial-panel design/);
   assert.match(inner, /fully qualified whole-forefoot strap/);
-  assert.match(inner, /otherwise return the uploaded original unchanged/);
+  assert.match(inner, /neither approved toe\/heel continuity nor a qualified strap exists/);
   assert.match(inner, /protected reference view/);
+  assert.equal(views.leftInnerNeedsRendering('本款不增加绑带；左内侧可见延续：无需生成；鞋头策略：鞋头鞋面保留原色作为整体留白'), false);
+  assert.equal(views.leftInnerNeedsRendering('本款不增加绑带；左内侧可见延续：需要生成；只延续主稿已经设计的鞋头鞋面'), true);
+  assert.equal(views.leftInnerNeedsRendering('增加绑带；包绕鞋整体前半部分'), true);
+  assert.equal(views.leftInnerNeedsRendering('旧稿；鞋头策略：鞋头鞋面延续主设计的新图案'), true);
+  assert.equal(views.leftInnerNeedsRendering('旧稿；整体鞋帮设计骨架：外侧后腰到前掌连续'), true);
 });
 
 // Actual route transport with a fake relay: no production API calls or image fees.

@@ -22,11 +22,21 @@ test('master revision preserves its source and initializes a fresh five-view bra
   assert.match(page, /原稿未覆盖/);
 });
 
-test('left-inner uses the upload unless a qualified whole-forefoot strap must continue', () => {
-  assert.match(page, /hasQualifiedStrap = !draft\.dna\.includes\('本款不增加绑带'\) && draft\.dna\.includes\('包绕鞋整体前半部分'\)/);
-  assert.match(page, /finishedViews\[index\]\.id === 'left_inner' && !hasQualifiedStrap/);
+test('left-inner uses the upload unless approved toe, heel or strap continuity must continue', () => {
+  assert.match(page, /needsLeftInner = leftInnerNeedsRendering\(draft\.dna\)/);
+  assert.match(page, /finishedViews\[index\]\.id === 'left_inner' && !needsLeftInner/);
   assert.match(page, /fileToDataUrl\(original\.file\)/);
-  assert.match(page, /index === 1 \|\| !d\.views\[index\]/);
+  assert.match(page, /leftInnerMode: 'original'/);
+  assert.match(page, /leftInnerMode: index === 1 \? 'generated'/);
+  assert.match(page, /index === 1 && d\.leftInnerMode !== 'generated'/);
+});
+
+test('top view runs before heel and 45 degree views and retries one temporary failure', () => {
+  assert.match(page, /const missing = \[1, 4, 2, 3\]\.filter/);
+  assert.match(page, /const attempts = index === 4 \? 2 : 1/);
+  assert.match(page, /俯视图第一次未完成，正在自动重试/);
+  assert.match(page, /index === 4 && attempt === 0/);
+  assert.match(page, /超过 15 分钟\|已停止等待/);
 });
 
 test('visible recovery preset and release log name every newly protected edge', () => {

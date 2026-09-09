@@ -62,7 +62,7 @@ import type { LibraryEntry } from '@/lib/library-db';
 import { designDnaPrompt } from '@/lib/library-dna';
 import { uploadLibraryPhotos, analyzeLibraryPhotos, analyzeTargetShoeStructure, readJsonResponse } from '@/lib/library-client';
 import { strapPhotoPrefilter, targetShoeStructurePrompt, type PhotoGroupSignal } from '@/lib/design-dna';
-import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, boundaryNotice, VIEW_CONTRACT_VERSION, draftViewLabels, isCurrentDraft, isDeliverable, resetBoundaryChecks, type BoundaryCheck, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
+import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, boundaryNotice, VIEW_CONTRACT_VERSION, draftViewLabels, isCurrentDraft, isDeliverable, resetBoundaryChecks, leftInnerNeedsRendering, type BoundaryCheck, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
 import { compareSilhouettes, foregroundSilhouette } from '@/lib/design-geometry';
 
 type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId; assignedBy?: 'name' | 'order' | 'manual' };
@@ -97,6 +97,7 @@ type Draft = {
   viewStatus: Array<Status>;
   viewVersion?: string;
   boundaryChecks?: BoundaryCheck[];
+  leftInnerMode?: 'original' | 'generated';
   revised?: boolean;
   designDna?: LibraryEntry['designDna'];
   sourceDnaIds?: string[];
@@ -364,6 +365,17 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.40', date: '2026-09-09', title: '鞋头鞋跟跨角度延续与俯视图恢复',
+    items: [
+      '左内侧继续禁止独立设计；主稿若设计鞋头鞋面或外后跟，只在左内侧真实可见的同一部位延续，其他内侧鞋帮保持上传原图',
+      '主稿没有设计鞋头鞋面、外后跟且没有合格绑带时，左内侧直接使用上传原图，不额外调用生图',
+      '兼容夜航切片等已经生成的 V2.39 设计：再次点击开始／继续时会识别旧 DNA 中的鞋头、后腰设计并补生成左内侧',
+      '俯视图由最后一张提前到左内侧之后生成，临时失败会自动重试一次；15 分钟超时不会自动重复消耗等待时间',
+      '俯视图严格使用上传的整双鞋俯视原图，只延续真实可见的外侧、鞋头鞋面和外后跟设计，保持鞋数、方向、间距、鞋舌与鞋带',
+      '70 项逻辑测试、1–30 条批量队列、类型检查和正式构建通过，并更新现有 Sites 站点',
+    ],
+  },
   {
     version: 'V2.39', date: '2026-09-09', title: '整体鞋帮设计骨架与跨部位呼应',
     items: [
@@ -942,8 +954,8 @@ function draftSeed(
       ? `${randomPick(strapTreatments)}；${strapFilter.note}；模型检查不到连续嵌入凹槽时必须取消绑带`
       : `本款不增加绑带；${strapFilter.note}`;
     const innerViewRule = strapTreatment.startsWith('本款不增加绑带')
-      ? '左右内侧不设计，左内侧成品直接使用上传原图'
-      : '左右内侧鞋面不设计；左内侧只生成包绕前掌的同一条功能绑带，绑带下方颜色、图案、材质和结构保持上传原图';
+      ? '左右内侧主体不设计；左内侧仅按“左内侧可见延续”处理鞋头鞋面或外后跟，其余区域直接使用上传原图'
+      : '左右内侧主体不设计；左内侧只生成包绕前掌的同一条功能绑带及“左内侧可见延续”指定的鞋头鞋面或外后跟，其他颜色、图案、材质和结构保持上传原图';
     let techniqueB = randomPick(techniques);
     while (techniqueB === techniqueA) techniqueB = randomPick(techniques);
     const conceptMode = direction.graphic === '自动' ? randomPick(conceptModes)
@@ -957,6 +969,11 @@ function draftSeed(
       distribution = randomPick(distributions),
       logo = randomPick(logoTreatments),
       toe = randomPick(toeTreatments);
+    const toeDesigned = !toe.includes('保留原色作为整体留白');
+    const heelDesigned = /后腰|外后跟|前后平衡/.test(holisticUpperSystem);
+    const leftInnerContinuity = toeDesigned || heelDesigned
+      ? `左内侧可见延续：需要生成；只延续${toeDesigned ? '主稿已经设计的鞋头鞋面' : ''}${toeDesigned && heelDesigned ? '与' : ''}${heelDesigned ? '主稿已经设计的外后跟' : ''}，其他左内侧鞋帮保持上传原图`
+      : '左内侧可见延续：无需生成；鞋头鞋面、鞋跟及其他左内侧区域全部保持上传原图';
     const reference = chooseDirectionReference(library, direction);
     const logoStrategy = direction.logo === '自动'
       ? (randomIndex(2) === 0 ? logo : reference?.designDna?.logoStrategy || logo)
@@ -1018,7 +1035,7 @@ function draftSeed(
       : symbolFamily
       ? `文化来源：${symbolFamily.name}；原创符号：${symbol}；符号意义：${meaning}；符号必须同时服务于“${symbolFamily.name}＋${styleSystem}＋${meaning}”，只作为必要的叙事组成，不能像贴纸一样强加；只有“图形编码”体系允许出现少量原创数字或字母，其他体系严禁号码、日期、型号或文字`
       : `符号策略：本款不使用任何符号、数字、字母、日期、型号、文字或图腾；意义价值“${meaning}”只能通过配色、比例、材质、构图、喷色和留白表达`;
-    dna = `${targetStructure ? targetShoeStructurePrompt(targetStructure) : '当前鞋型必须从上传左外侧原图重新判断'}；${directionPrompt(direction)}；表达方式：${conceptMode.name}（${conceptMode.brief}）；整体鞋帮设计骨架：${holisticUpperSystem}；整体性硬要求：先确定一个主视觉和贯穿外侧鞋帮的统一语言，再让至少两个不同部位以相同线宽、边界、曲率、密度或收尾方式形成次级呼应；颜色只负责强化该骨架，不能把原鞋裁片分别换色后就结束；市場定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；意义价值：${crossDna?.meaning || meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；主要设计区域：左右外侧及外侧鞋帮；外侧鞋帮设计：${outerUpperTreatment}；绑带策略：${strapTreatment}；${innerViewRule}；情绪：${direction.emotion !== '自动' ? direction.emotion : crossDna ? reference!.emotion.join('、') : energy}；配色：${crossDna ? crossDna.colors.map(c => `${c.name} ${c.percent}%`).join(' / ') : palette}；比例：${crossDna ? '按本款已变异比例，原参考比例仅作来源证据' : distribution}；构图：${direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition}；工艺：${crossDna ? reference!.techniques.join(' + ') : `${techniqueA} + ${techniqueB}`}；${symbolBrief}；Logo策略：${logoStrategy}；鞋带必须整条统一改色或完整保留原色；鞋头策略：${toe}${libraryIdea}；DNA血缘：${sourceDnaIds.join(', ')}；${partner ? `跨品类表达来源：${partner.name}，只借其构图，不混入其配色、图形、Logo或工艺` : '使用单一参考关系'}；历史成品因素只作为可选基因，每款按当前鞋型选用、变异或舍弃，并加入新的构图、节奏、笔触或留白因素，不限于设计库已有做法；参考照片检测到渐变、做旧、喷点、笔触或遮罩候选时，在材料和保护边界允许的部位至少转译一种，不能只改变纯色搭配；参考文字不覆盖本批方向；整体设计骨架、构图和工艺变化优先于配色差异${liveRuleText}`;
+    dna = `${targetStructure ? targetShoeStructurePrompt(targetStructure) : '当前鞋型必须从上传左外侧原图重新判断'}；${directionPrompt(direction)}；表达方式：${conceptMode.name}（${conceptMode.brief}）；整体鞋帮设计骨架：${holisticUpperSystem}；整体性硬要求：先确定一个主视觉和贯穿外侧鞋帮的统一语言，再让至少两个不同部位以相同线宽、边界、曲率、密度或收尾方式形成次级呼应；颜色只负责强化该骨架，不能把原鞋裁片分别换色后就结束；${leftInnerContinuity}；市場定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；意义价值：${crossDna?.meaning || meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；主要设计区域：左右外侧及外侧鞋帮；外侧鞋帮设计：${outerUpperTreatment}；绑带策略：${strapTreatment}；${innerViewRule}；情绪：${direction.emotion !== '自动' ? direction.emotion : crossDna ? reference!.emotion.join('、') : energy}；配色：${crossDna ? crossDna.colors.map(c => `${c.name} ${c.percent}%`).join(' / ') : palette}；比例：${crossDna ? '按本款已变异比例，原参考比例仅作来源证据' : distribution}；构图：${direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition}；工艺：${crossDna ? reference!.techniques.join(' + ') : `${techniqueA} + ${techniqueB}`}；${symbolBrief}；Logo策略：${logoStrategy}；鞋带必须整条统一改色或完整保留原色；鞋头策略：${toe}${libraryIdea}；DNA血缘：${sourceDnaIds.join(', ')}；${partner ? `跨品类表达来源：${partner.name}，只借其构图，不混入其配色、图形、Logo或工艺` : '使用单一参考关系'}；历史成品因素只作为可选基因，每款按当前鞋型选用、变异或舍弃，并加入新的构图、节奏、笔触或留白因素，不限于设计库已有做法；参考照片检测到渐变、做旧、喷点、笔触或遮罩候选时，在材料和保护边界允许的部位至少转译一种，不能只改变纯色搭配；参考文字不覆盖本批方向；整体设计骨架、构图和工艺变化优先于配色差异${liveRuleText}`;
     productionPlan = makeProductionPlan({ expression: direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition, techniques: crossDna ? reference!.techniques : [techniqueA, techniqueB], materials: materialBrief, sourceProduction: crossDna?.production, rules: liveRules.map(rule => `${rule.name}：${rule.summary}`) });
     dna = `${productionPlanPrompt(productionPlan)}；通过以上边界后才考虑以下视觉方向：${dna}`;
   } while (used.has(fingerprint));
@@ -1983,9 +2000,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       setMessage('该旧稿未记录原鞋角度依据，不能直接套用当前上传照片。已有图片仍可下载，请用新版五张原鞋新建一批。');
       return;
     }
-    const missing = [1, 2, 3, 4].filter(
-      (index) =>
-        !draft.views[index] && draft.viewStatus[index] !== 'generating',
+    const needsLeftInner = leftInnerNeedsRendering(draft.dna);
+    const missing = [1, 4, 2, 3].filter(
+      (index) => draft.viewStatus[index] !== 'generating' && (
+        !draft.views[index]
+        || draft.viewStatus[index] === 'error'
+        || (index === 1 && needsLeftInner && draft.leftInnerMode !== 'generated')
+      ),
     );
     if (!missing.length) return;
     const masterFile = await dataUrlToFile(
@@ -1993,15 +2014,14 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       `${draft.id}-master.png`,
     );
     for (const index of missing) {
-      const hasQualifiedStrap = !draft.dna.includes('本款不增加绑带') && draft.dna.includes('包绕鞋整体前半部分');
-      if (finishedViews[index].id === 'left_inner' && !hasQualifiedStrap) {
+      if (finishedViews[index].id === 'left_inner' && !needsLeftInner) {
         const original = draft.originals.find(item => item.viewId === 'left_inner');
         if (!original) { setMessage('缺少左内侧原图，无法完成五视角。'); return; }
         const image = await fileToDataUrl(original.file);
         updateDraft(draft.id, (item) => {
           const views = [...item.views], state = [...item.viewStatus];
           views[index] = image; state[index] = 'ready';
-          return { ...item, views, viewStatus: state, boundaryChecks: resetBoundaryChecks(item.boundaryChecks, index) };
+          return { ...item, views, viewStatus: state, leftInnerMode: 'original', boundaryChecks: resetBoundaryChecks(item.boundaryChecks, index) };
         });
         continue;
       }
@@ -2013,17 +2033,31 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         return { ...item, viewStatus: state };
       });
       try {
-        const image = await callDesignApiWithGeometry(
-          {
-            ...plan.fields,
-            mode: 'view',
-            theme: draft.name,
-            dna: draft.dna,
-            angle: draftViewLabels(draft.viewVersion)[index],
-            targetView: finishedViews[index].id,
-          },
-          plan.files,
-        );
+        if (index === 4) setMessage(`“${draft.name}”正在优先生成整双鞋俯视图；失败时会自动重试一次。`);
+        let image = '';
+        const attempts = index === 4 ? 2 : 1;
+        for (let attempt = 0; attempt < attempts; attempt++) {
+          try {
+            image = await callDesignApiWithGeometry(
+              {
+                ...plan.fields,
+                mode: 'view',
+                theme: draft.name,
+                dna: draft.dna,
+                angle: draftViewLabels(draft.viewVersion)[index],
+                targetView: finishedViews[index].id,
+                nonce: `${draft.nonce}-${finishedViews[index].id}-${attempt}-${creativeNonce()}`,
+              },
+              plan.files,
+            );
+            break;
+          } catch (error) {
+            const retryable = index === 4 && attempt === 0 && !/超过 15 分钟|已停止等待/.test(error instanceof Error ? error.message : '');
+            if (!retryable) throw error;
+            setMessage(`“${draft.name}”俯视图第一次未完成，正在自动重试。`);
+          }
+        }
+        if (!image) throw new Error('整双鞋俯视图未返回图片。');
         if (!(await waitForDraft(draft.id))) return;
         updateDraft(draft.id, (item) => {
           const views = [...item.views],
@@ -2031,7 +2065,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           views[index] = image;
           state[index] = 'ready';
           const boundaryChecks = resetBoundaryChecks(item.boundaryChecks, index);
-          return { ...item, views, viewStatus: state, boundaryChecks };
+          return { ...item, views, viewStatus: state, leftInnerMode: index === 1 ? 'generated' : item.leftInnerMode, boundaryChecks };
         });
       } catch (error) {
         setMessage(error instanceof Error ? error.message : '五视角生成失败');
@@ -2522,7 +2556,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.39</span>
+            开发日志 <span>V2.40</span>
           </Button>
         )}
         <Button
@@ -3033,7 +3067,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 <b>指定返修角度（可多选）</b>
                 <div className="sf4-angle-menu">
                   {draftViewLabels(d?.viewVersion).map((angle, index) => (
-                    <button type="button" disabled={index === 1 || !d.views[index] || d.viewStatus[index] === 'generating'} aria-pressed={picks.includes(index)} className={picks.includes(index) ? 'on' : ''} onClick={() => toggle(index)} key={angle}>
+                    <button type="button" disabled={(index === 1 && d.leftInnerMode !== 'generated') || !d.views[index] || d.viewStatus[index] === 'generating'} aria-pressed={picks.includes(index)} className={picks.includes(index) ? 'on' : ''} onClick={() => toggle(index)} key={angle}>
                       {picks.includes(index) && <Check />}{angle}
                     </button>
                   ))}
