@@ -164,6 +164,9 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.match(outbound.get('prompt'), /HARD LOCK TO THE TARGET ORIGINAL/);
         assert.match(outbound.get('prompt'), /controlled, pixel-registered paint-over/);
         assert.match(outbound.get('prompt'), /Never move, rotate, widen, narrow, lengthen, shorten, reshape, crop, add or remove/);
+        assert.match(outbound.get('prompt'), /editable OUTER UPPER/);
+        assert.match(outbound.get('prompt'), /seam-following contrast outlines, masked negative space, localized gradients, sparse-to-dense speckle\/splatter, dry-brush or distressed wiping/);
+        assert.match(outbound.get('prompt'), /Never invent overlays, straps, padding, panels, cutouts or new construction/);
         if (mode === 'modify') assert.match(outbound.get('prompt'), /CURRENT_TARGET is the one selected/);
       }
     }

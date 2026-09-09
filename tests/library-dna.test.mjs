@@ -57,5 +57,5 @@ test('migration preserves existing records, status, images and creation dates; d
 test('prompt carries actual colors, proportions, expression and allowed boundaries', () => {
   const d=entries[0].designDna, text=designDnaPrompt(d);
   for (const c of d.colors) assert.ok(text.includes(`${c.name} ${c.percent}%`));
-  for (const part of ['Color → Expression',d.expression,d.logoStrategy,'鞋头可参与整体改色','8% 或 12%','鞋舌、鞋内、内侧与鞋底不设计']) assert.ok(text.includes(part),part);
+  for (const part of ['Color → Expression',d.expression,d.logoStrategy,'外侧前掌、中腰、后腰','描边、遮罩留白、局部渐变、飞溅、干刷或擦染','鞋头可参与整体改色','8% 或 12%','鞋舌、鞋内、内侧与鞋底不设计']) assert.ok(text.includes(part),part);
 });
