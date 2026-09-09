@@ -81,7 +81,8 @@ test('legacy draft labels remain inner and all current views lock protected regi
     assert.match(prompt, /entire tongue including its label, trim and edges/);
     assert.match(prompt, /complete collar\/foot-opening binding, piping and top rim nearest the lining/);
     assert.ok(prompt.includes(`ORIGINAL_${view.id.toUpperCase()}`));
-    assert.match(prompt, /No pixel mask or automated boundary inspection/);
+    assert.match(prompt, /PIXEL-REGISTRATION LOCK/);
+    assert.match(prompt, /Do not move, rotate, widen, narrow, lengthen, shorten, reshape, crop, add or remove/);
   }
 });
 
@@ -108,6 +109,7 @@ test('45 degree and top respect occlusion, original pair arrangement and visible
   assert.match(top, /ORIGINAL_PAIR_TOP/);
   assert.match(top, /BOTH medial-side main panels, tongues, lining and soles unchanged/);
   assert.match(top, /never flatten or wrap an outer graphic/);
+  assert.match(top, /exact shoe lengths, widths, toe directions, rotations, left\/right spacing, crop, openings, lace geometry and asymmetry/);
 });
 
 test('left-inner output stays on its matching original and forbids outer design transfer', () => {
@@ -160,6 +162,8 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.match(outbound.get('prompt'), /NEVER recolor the entire suede region/);
         assert.match(outbound.get('prompt'), /nap recovery are ALL pending physical samples/);
         assert.match(outbound.get('prompt'), /HARD LOCK TO THE TARGET ORIGINAL/);
+        assert.match(outbound.get('prompt'), /controlled, pixel-registered paint-over/);
+        assert.match(outbound.get('prompt'), /Never move, rotate, widen, narrow, lengthen, shorten, reshape, crop, add or remove/);
         if (mode === 'modify') assert.match(outbound.get('prompt'), /CURRENT_TARGET is the one selected/);
       }
     }

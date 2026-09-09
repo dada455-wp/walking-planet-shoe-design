@@ -63,6 +63,7 @@ import { designDnaPrompt } from '@/lib/library-dna';
 import { uploadLibraryPhotos, analyzeLibraryPhotos, analyzeTargetShoeStructure, readJsonResponse } from '@/lib/library-client';
 import { targetShoeStructurePrompt, type PhotoGroupSignal } from '@/lib/design-dna';
 import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, boundaryNotice, VIEW_CONTRACT_VERSION, draftViewLabels, isCurrentDraft, isDeliverable, resetBoundaryChecks, type BoundaryCheck, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
+import { compareSilhouettes, foregroundSilhouette } from '@/lib/design-geometry';
 
 type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId; assignedBy?: 'name' | 'order' | 'manual' };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
@@ -335,6 +336,16 @@ const toeTreatments = [
   '鞋头可保留原色作为整体留白，由当前配色关系决定',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.33', date: '2026-09-09', title: '外侧限定与五视图鞋型锁定',
+    items: [
+      '设计范围固定为左右外侧；左内侧成品继续直接使用上传原图，内侧主体不进入模型设计',
+      '鞋头与外后跟只允许延续同一外侧设计以保持完整性，不得新增独立图案或改变结构',
+      '五视图继续固定为左外侧、左内侧、双脚后跟、整双鞋45°和整双鞋俯视，并逐张使用对应上传照片作为画布',
+      '新增像素配准提示与生成后轮廓核验，检测鞋型、摆位、画幅或长宽比例变化；不合格结果自动再生成一次，连续失败则拒收',
+      '俯视图额外锁定两鞋长度、宽度、鞋头方向、旋转、间距、鞋口、鞋带路径和左右差异',
+    ],
+  },
   {
     version: 'V2.32', date: '2026-09-09', title: '照片视觉工艺 DNA 重提炼',
     items: [
@@ -1069,6 +1080,53 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
   }
 }
 
+async function readSilhouette(source: File | string) {
+  const blob = source instanceof File ? source : await fetch(source).then(response => {
+    if (!response.ok) throw new Error('无法读取生成图进行鞋型核验。');
+    return response.blob();
+  });
+  const bitmap = await createImageBitmap(blob);
+  const width = 192, height = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = width; canvas.height = height;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  if (!context) { bitmap.close(); throw new Error('浏览器无法执行鞋型轮廓核验。'); }
+  context.fillStyle = '#fff'; context.fillRect(0, 0, width, height);
+  context.drawImage(bitmap, 0, 0, width, height);
+  const aspectRatio = bitmap.width / bitmap.height;
+  bitmap.close();
+  return { mask: foregroundSilhouette(context.getImageData(0, 0, width, height).data, width, height), width, height, aspectRatio };
+}
+
+class GeometryMismatchError extends Error {}
+
+async function assertGeneratedGeometry(original: File, generated: string, angle: string) {
+  const [reference, candidate] = await Promise.all([readSilhouette(original), readSilhouette(generated)]);
+  const strict = ['pair_heels', 'pair_45', 'pair_top'].includes(angle);
+  const check = compareSilhouettes(reference.mask, candidate.mask, reference.width, reference.height, strict);
+  const aspectShift = Math.abs(Math.log(candidate.aspectRatio / reference.aspectRatio));
+  if (!check.ok || aspectShift > 0.08) {
+    throw new GeometryMismatchError(`“${finishedViews.find(view => view.id === angle)?.label || angle}”与上传原图的鞋型、摆位或完整画幅不一致。`);
+  }
+}
+
+async function callDesignApiWithGeometry(fields: Record<string, string>, files: File[]) {
+  const originalIndex = fields.mode === 'master' || fields.mode === 'view' ? 0 : 1;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const image = await callDesignApi({ ...fields, nonce: `${fields.nonce || 'view'}-shape-${attempt}` }, files);
+    try {
+      await assertGeneratedGeometry(files[originalIndex], image, fields.targetView);
+      return image;
+    } catch (error) {
+      if (!(error instanceof GeometryMismatchError) || attempt === 1) {
+        if (error instanceof GeometryMismatchError) throw new Error(`${error.message} 系统连续两次核验未通过，已拒收结果，请重试该设计。`);
+        throw error;
+      }
+    }
+  }
+  throw new Error('生成图鞋型核验失败。');
+}
+
 function GeneratedImage({
   src,
   label,
@@ -1626,7 +1684,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     updateDraft(draft.id, (item) => ({ ...item, status: 'generating' }));
     try {
       const plan = planDesignImages('master', draft.originals);
-      const image = await callDesignApi(
+      const image = await callDesignApiWithGeometry(
         {
           ...plan.fields,
           mode: 'master',
@@ -1739,7 +1797,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           let image = '';
           const plan = planDesignImages('master', seed.originals);
           for (let attempt = 0; attempt < 2; attempt++) {
-            image = await callDesignApi(
+            image = await callDesignApiWithGeometry(
               {
                 ...plan.fields,
                 mode: 'master',
@@ -1846,7 +1904,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         return { ...item, viewStatus: state };
       });
       try {
-        const image = await callDesignApi(
+        const image = await callDesignApiWithGeometry(
           {
             ...plan.fields,
             mode: 'view',
@@ -2139,7 +2197,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     try {
       const currentFile = await dataUrlToFile(source.imageUrl!, `${source.id}-current-master.png`);
       const plan = planDesignImages('redesign', source.originals, undefined, currentFile, 'left_outer');
-      const image = await callDesignApi({
+      const image = await callDesignApiWithGeometry({
         ...plan.fields,
         mode: 'redesign',
         theme: nextName,
@@ -2209,7 +2267,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         const designFile = await dataUrlToFile(source, `${d.id}-${index}.png`);
         const masterFile = await dataUrlToFile(workingViews[0] || d.imageUrl!, `${d.id}-master.png`);
         const plan = planDesignImages('modify', d.originals, masterFile, designFile, finishedViews[index].id);
-        const image = await callDesignApi(
+        const image = await callDesignApiWithGeometry(
           {
             ...plan.fields,
             mode: 'modify',
@@ -2355,7 +2413,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.32</span>
+            开发日志 <span>V2.33</span>
           </Button>
         )}
         <Button
@@ -2877,7 +2935,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 <label htmlFor="inline-revision">返修要求</label>
                 <Button variant="outline" onClick={() => setPrompt("恢复锁定区：整片鞋舌（含标签、边缘与车线）、鞋口包边/滚边、靠近内里的上沿、鞋底、鞋内/内里和内侧主体按该角度原鞋恢复，去除主题色扩散；其余设计、构图和摆位不变。")}>恢复锁定区</Button>
                 <Textarea id="inline-revision" rows={6} value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="例如：45°图保留原鞋摆位，左外侧与可见右外侧延续主稿；右内侧恢复原鞋，鞋头鞋跟仅保留必要衔接。" />
-                <small>当前照片作为返修画布，各自原鞋作为保护区基准；主稿只参考设计状态。没有像素锁定或自动视觉验收。</small>
+                <small>当前照片作为返修画布，各自原鞋作为保护区基准；主稿只参考设计状态。系统自动核验整体轮廓和画幅，部位边界仍需人工放大检查。</small>
                 <Button disabled={!picks.length || !prompt.trim()} onClick={() => void revise()}><MessageSquareText />提交原位返修</Button>
               </div>
               <Button variant="outline" onClick={() => setCenterTab('views')}><FileImage />查看五角度成品</Button>
