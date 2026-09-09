@@ -10,7 +10,7 @@ test('right panel offers a separate master-draft revision before angle repair', 
   assert.match(page, /修改当前设计稿/);
   assert.match(page, /按修改要求重新生成/);
   assert.match(page, /redesignMaster\(RESTORE_TONGUE_COLLAR_PROMPT\)/);
-  assert.ok(page.indexOf('修改当前设计稿') < page.indexOf('五角度成品返修'));
+  assert.ok(page.indexOf('修改当前设计稿') < page.indexOf('五角度成品重新生成与返修'));
   assert.match(page, /planDesignImages\('redesign', source\.originals, undefined, currentFile, 'left_outer'\)/);
 });
 
@@ -52,4 +52,16 @@ test('slow image generation waits long enough and gives visible feedback', () =>
   assert.match(page, /CLIENT_DESIGN_TIMEOUT_MS = 16 \* 60 \* 1000/);
   for (const phrase of ['慢速模型可能需要 3–15 分钟', '请保持页面打开', '网站会持续等待最多 15 分钟', '生成中 · 最长等待 15 分钟']) assert.ok(page.includes(phrase), phrase);
   assert.match(log, /慢速生图延长等待与状态反馈/);
+});
+
+test('finished views can regenerate selected derived angles without a repair prompt', () => {
+  assert.match(page, /async function regenerateViews\(indices: number\[\] = picks\)/);
+  assert.match(page, /index > 0/);
+  assert.match(page, /index !== 1 \|\| d\.leftInnerMode === 'generated'/);
+  assert.match(page, /planDesignImages\('view', d\.originals, masterFile, undefined, target\)/);
+  assert.match(page, /regenerate-\$\{target\}-\$\{attempt\}-\$\{creativeNonce\(\)\}/);
+  assert.match(page, /boundaryChecks: resetBoundaryChecks\(item\.boundaryChecks, index\)/);
+  assert.match(page, /重新生成所选角度/);
+  assert.match(page, /无需填写返修要求/);
+  assert.match(page, /未选角度保持不变/);
 });

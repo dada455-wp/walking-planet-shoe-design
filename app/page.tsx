@@ -366,6 +366,16 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.41', date: '2026-09-09', title: '五视图可直接重新生成',
+    items: [
+      '新增“重新生成所选角度”，无需填写返修要求；从对应角度原鞋和当前左外侧主设计重新出图',
+      '一次可选择一个或多个衍生角度，只替换所选图片，未选角度和左外侧主设计保持不变',
+      '左内侧仅在已有鞋头、鞋跟或合格绑带延续设计时允许重新生成；使用原图的左内侧继续保持原图',
+      '重新生成后的角度恢复为待人工边界检查；俯视图临时失败仍自动重试一次并最长等待 15 分钟',
+      '71 项逻辑测试、1–30 条批量队列、类型检查和正式构建通过，并更新现有 Sites 站点',
+    ],
+  },
+  {
     version: 'V2.40', date: '2026-09-09', title: '鞋头鞋跟跨角度延续与俯视图恢复',
     items: [
       '左内侧继续禁止独立设计；主稿若设计鞋头鞋面或外后跟，只在左内侧真实可见的同一部位延续，其他内侧鞋帮保持上传原图',
@@ -2451,6 +2461,91 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     if (!failed) { setPrompt(''); setPicks([]); }
     setMessage(failed ? `${selected.length - failed}/${selected.length} 张返修完成，${failed} 张失败，已保留原图和修改要求，可重试。` : '所选角度已原位返修，使用本款主稿与全部原鞋依据；请放大人工检查。');
   }
+
+  async function regenerateViews(indices: number[] = picks) {
+    if (!d?.imageUrl) return;
+    if (serviceReady !== true) {
+      setMessage('请先完成本设备的中转站配置，再重新生成五视图。');
+      return;
+    }
+    if (!isCurrentDraft(d.viewVersion) || !d.originals || !validOriginalSet(d.originals)) {
+      setMessage('该旧稿未绑定新版五角度原鞋记录，不能重新生成；已有图片仍可下载。');
+      return;
+    }
+    const selected = [...new Set(indices)].filter(index =>
+      index > 0
+      && index < finishedViews.length
+      && d.viewStatus[index] !== 'generating'
+      && (index !== 1 || d.leftInnerMode === 'generated'),
+    );
+    if (!selected.length) {
+      setMessage('左外侧是当前主设计，请在“修改当前设计稿”中重新生成；没有延续设计的左内侧继续使用上传原图。');
+      return;
+    }
+    const masterFile = await dataUrlToFile(d.imageUrl, `${d.id}-master.png`);
+    updateDraft(d.id, (item) => {
+      const state = [...item.viewStatus];
+      selected.forEach(index => { state[index] = 'generating'; });
+      return { ...item, viewStatus: state };
+    });
+    setMessage(`正在重新生成 ${selected.length} 个所选角度；未选图片保持不变，慢速模型最长等待 15 分钟。`);
+    const failedIndices: number[] = [];
+    for (const index of selected) {
+      const target = finishedViews[index].id;
+      const plan = planDesignImages('view', d.originals, masterFile, undefined, target);
+      try {
+        let image = '';
+        const attempts = index === 4 ? 2 : 1;
+        for (let attempt = 0; attempt < attempts; attempt++) {
+          try {
+            image = await callDesignApiWithGeometry(
+              {
+                ...plan.fields,
+                mode: 'view',
+                theme: d.name,
+                dna: d.dna,
+                angle: draftViewLabels(d.viewVersion)[index],
+                targetView: target,
+                nonce: `${d.nonce}-regenerate-${target}-${attempt}-${creativeNonce()}`,
+              },
+              plan.files,
+            );
+            break;
+          } catch (error) {
+            const retryable = index === 4 && attempt === 0 && !/超过 15 分钟|已停止等待/.test(error instanceof Error ? error.message : '');
+            if (!retryable) throw error;
+            setMessage(`“${d.name}”俯视图第一次未完成，正在自动重试；其他角度不受影响。`);
+          }
+        }
+        if (!image) throw new Error('所选角度未返回图片。');
+        updateDraft(d.id, (item) => {
+          const views = [...item.views], state = [...item.viewStatus];
+          views[index] = image;
+          state[index] = 'ready';
+          return {
+            ...item,
+            views,
+            viewStatus: state,
+            leftInnerMode: index === 1 ? 'generated' : item.leftInnerMode,
+            boundaryChecks: resetBoundaryChecks(item.boundaryChecks, index),
+          };
+        });
+      } catch (error) {
+        failedIndices.push(index);
+        updateDraft(d.id, (item) => {
+          const state = [...item.viewStatus];
+          state[index] = 'error';
+          return { ...item, viewStatus: state };
+        });
+        setMessage(error instanceof Error ? error.message : '五视图重新生成失败，原图片仍保留。');
+      }
+    }
+    setPicks(failedIndices);
+    const completed = selected.length - failedIndices.length;
+    setMessage(failedIndices.length
+      ? `${completed}/${selected.length} 个所选角度已重新生成，${failedIndices.length} 个失败并已保留原图片，可再次重试。`
+      : `${completed} 个所选角度已重新生成；未选角度保持不变，请重新进行边界检查。`);
+  }
   function resetProject() {
     if (uploadBusyRef.current) return;
     setUploadFeedback(null);
@@ -2505,6 +2600,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   }
 
   const completeViews = d ? d.views.filter(Boolean).length : 0;
+  const regenerativePicks = d ? picks.filter(index => index > 0 && index < finishedViews.length && d.viewStatus[index] !== 'generating' && (index !== 1 || d.leftInnerMode === 'generated')) : [];
   const uploadedCount = uploads.filter((photo, index) => uploadedViewId(photo, index) === originalViews[index].id).length;
   return (
     <main className="sf4">
@@ -2556,7 +2652,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.40</span>
+            开发日志 <span>V2.41</span>
           </Button>
         )}
         <Button
@@ -3062,9 +3158,9 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 <small>“恢复鞋舌与鞋口边缘”会直接重新生成修复稿，只恢复上传原鞋的锁定区，其他外侧设计保持不变。生成后仍需人工放大检查。</small>
                 <Button disabled={!masterRevisionPrompt.trim() || Boolean(redesigningId)} onClick={() => void redesignMaster()}><Sparkles />{redesigningId === d.id ? '正在重新生成…' : '按修改要求重新生成'}</Button>
               </section>
-              <div className="sf4-adjust-divider"><span>五角度成品返修</span></div>
+              <div className="sf4-adjust-divider"><span>五角度成品重新生成与返修</span></div>
               <div className="sf4-angle-section">
-                <b>指定返修角度（可多选）</b>
+                <b>选择五视图角度（可多选）</b>
                 <div className="sf4-angle-menu">
                   {draftViewLabels(d?.viewVersion).map((angle, index) => (
                     <button type="button" disabled={(index === 1 && d.leftInnerMode !== 'generated') || !d.views[index] || d.viewStatus[index] === 'generating'} aria-pressed={picks.includes(index)} className={picks.includes(index) ? 'on' : ''} onClick={() => toggle(index)} key={angle}>
@@ -3073,7 +3169,9 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                   ))}
                 </div>
               </div>
-              <span>{picks.length ? `已选择 ${picks.length} 个返修角度` : '请先选择需要返修的角度'}</span>
+              <span>{picks.length ? `已选择 ${picks.length} 个角度` : '请先选择需要处理的角度'}</span>
+              <Button disabled={!regenerativePicks.length} onClick={() => void regenerateViews()}><Sparkles />重新生成所选角度</Button>
+              <small>无需填写返修要求。系统以对应角度的上传原图为画布，延续当前左外侧主设计，只替换所选衍生角度。左外侧主稿请在上方修改；未设计的左内侧继续使用原图。</small>
               <div className="sf4-inline-revise">
                 <label htmlFor="inline-revision">返修要求</label>
                 <Button variant="outline" onClick={() => setPrompt("恢复锁定区：整片鞋舌（含标签、边缘与车线）、鞋口包边/滚边、靠近内里的上沿、鞋底、鞋内/内里和内侧主体按该角度原鞋恢复，去除主题色扩散；其余设计、构图和摆位不变。")}>恢复锁定区</Button>
