@@ -385,6 +385,16 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.46', date: '2026-09-10', title: 'Tiffany 蓝正式进入配色 DNA',
+    items: [
+      '根据已取得的颜色使用许可，将 Tiffany 蓝作为明确颜色名称直接写入配色 DNA，不再改称珠宝盒蓝灵感',
+      '黑底可用 Tiffany 蓝进行 Logo 完整描边、外侧鞋帮主路径、局部整片喷色或完整鞋带配色',
+      '白底可用 Tiffany 蓝作为外侧主色，与冷银或原白建立清亮、高级的主辅关系',
+      '颜色许可只用于配色；原鞋 Logo 继续保持原形、比例、方向与品牌身份，不增加 Tiffany 文字或商标',
+      '80 项逻辑测试、1–30 条批量队列、类型检查和正式构建通过，并更新现有 Sites 站点',
+    ],
+  },
+  {
     version: 'V2.45', date: '2026-09-09', title: '黑白底高级色系 DNA 与十款色彩分流',
     items: [
       '新增黑白底检测，并建立二十五组可制作的色系 DNA；黑底与白底分别使用对应色池，其他底色按色彩关系转译',
@@ -2872,7 +2882,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.45</span>
+            开发日志 <span>V2.46</span>
           </Button>
         )}
         <Button

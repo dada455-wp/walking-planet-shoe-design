@@ -17,7 +17,7 @@ const white = (name: string, colors: string, ratio: string, placement: string, f
   ({ name, base: 'white', colors, ratio, placement, finish, styleAffinity });
 
 export const colorDnaLibrary: readonly ColorDna[] = [
-  black('黑底珠宝盒蓝描边', '原黑＋Tiffany 蓝调灵感的珠宝盒蓝＋极少冷银', '黑 72% / 蓝 20% / 银 8%', '蓝用于 Logo 完整描边、外侧鞋帮一条主路径和鞋带；银只作细小节点', '哑光黑与清亮蓝形成光泽反差', ['甜酷','极简主义','简约','街头','法式']),
+  black('黑底Tiffany蓝描边', '原黑＋Tiffany蓝＋极少冷银', '黑 72% / Tiffany蓝 20% / 银 8%', 'Tiffany蓝用于 Logo 完整描边、外侧鞋帮一条主路径和鞋带；银只作细小节点', '哑光黑与清亮Tiffany蓝形成光泽反差', ['甜酷','极简主义','简约','街头','法式']),
   black('黑底电光蓝', '原黑＋电光蓝＋深钴蓝', '黑 68% / 电光蓝 20% / 深蓝 12%', '电光蓝建立外侧主图，深蓝做向后腰衰减的层次', '冷光渐变与清晰遮罩边缘', ['赛博','机能','暗黑','街头']),
   black('黑底古金', '原黑＋香槟金＋古铜金', '黑 76% / 香槟金 16% / 古铜 8%', '金色集中在 Logo 描边、结构线或一个完整外侧裁片，避免满鞋金色', '金属色薄喷、哑亮对比与细边叠层', ['哥特','复古油滑风','法式','美式','暗黑']),
   black('黑红旧银', '原黑＋深红＋旧银', '黑 65% / 深红 23% / 旧银 12%', '深红承担斜向主势，旧银用于断续轮廓和节点', '擦染、撕裂式遮罩与旧银干刷', ['朋克','哥特','废土','街头']),
@@ -29,7 +29,7 @@ export const colorDnaLibrary: readonly ColorDna[] = [
   black('黑橄榄沙色装备', '原黑＋橄榄绿＋沙色', '黑 60% / 橄榄 25% / 沙色 15%', '橄榄形成模块主区，沙色标出路径与加固视觉', '哑光分色、模板喷绘和材料反差', ['军旅','机能','工装','山系']),
   black('黑墨朱砂', '原黑＋墨灰＋朱砂红', '黑 70% / 墨灰 18% / 朱砂 12%', '墨灰形成流向，朱砂只落在主势终点和 Logo 对比边', '泼墨飞白、干湿边界与小面积印色感', ['国风','泼墨','暗黑']),
   black('黑底彩虹折光', '原黑＋低面积光谱渐变', '黑 78% / 彩虹光谱 22%', '彩虹只形成一条连续折光带或 Logo 内渐变，其他区域保持黑色呼吸', '薄层虹彩渐变与光泽变化', ['甜酷','赛博','涂鸦','二次元']),
-  white('白底珠宝盒蓝银', '原白＋Tiffany 蓝调灵感的珠宝盒蓝＋冷银', '白 68% / 蓝 23% / 银 9%', '蓝用于 Logo 完整描边、外侧主裁片或连续线带；银做克制高光', '干净硬边、清亮喷色与银色细节', ['甜美','极简主义','简约','法式','日系']),
+  white('白底Tiffany蓝银', '原白＋Tiffany蓝＋冷银', '白 68% / Tiffany蓝 23% / 银 9%', 'Tiffany蓝用于 Logo 完整描边、外侧主裁片或连续线带；银做克制高光', '干净硬边、清亮Tiffany蓝喷色与银色细节', ['甜美','极简主义','简约','法式','日系']),
   white('白底彩虹渐变', '原白＋完整光谱渐变', '白 62% / 彩虹光谱 38%', '彩虹跨一至两块完整外侧裁片连续过渡，或进入 Logo 内部；保留大面积白底', '透明叠色、柔顺全光谱渐变且不形成脏灰中间色', ['甜美','二次元','涂鸦','甜酷']),
   white('白底钴蓝亮橙', '原白＋钴蓝＋亮橙', '白 58% / 蓝 28% / 橙 14%', '钴蓝做完整主形，亮橙只在鞋眼、Logo 边或后腰形成三点呼应', '硬边大色块与局部柔喷过渡', ['撞色','街头','美式','山系']),
   white('白底海军蓝酒红', '原白＋海军蓝＋酒红', '白 60% / 海军蓝 27% / 酒红 13%', '海军蓝建立复古条带，酒红用于 Logo 或后腰收尾', '复古包边、细滚色与轻磨旧', ['美式','复古油滑风','法式']),
@@ -60,7 +60,7 @@ export function buildBatchColorPlan(themes: readonly DesignStyleTheme[], baseTon
 }
 
 export function colorDnaPrompt(color: ColorDna, detectedBase: ShoeBaseTone) {
-  return `色系DNA：${color.name}；检测底色=${detectedBase === 'black' ? '黑底' : detectedBase === 'white' ? '白底' : '非纯黑白底'}；色彩=${color.colors}；面积比例=${color.ratio}；落位=${color.placement}；表现=${color.finish}。保持原鞋底色作为主要呼吸区；Tiffany 蓝调仅指珠宝盒蓝的高级配色灵感，不复制 Tiffany 品牌文字、商标或专用色号。`;
+  return `色系DNA：${color.name}；检测底色=${detectedBase === 'black' ? '黑底' : detectedBase === 'white' ? '白底' : '非纯黑白底'}；色彩=${color.colors}；面积比例=${color.ratio}；落位=${color.placement}；表现=${color.finish}。保持原鞋底色作为主要呼吸区；项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
 }
 
 export function colorDistributionSimilarity(left: ArrayLike<number>, right: ArrayLike<number>) {

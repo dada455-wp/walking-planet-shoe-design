@@ -17,9 +17,10 @@ test('black and white shoes each receive ten distinct premium color DNAs', () =>
     assert.equal(new Set(plan.map(item => item.name)).size, 10);
     assert.ok(plan.every(item => item.base === base));
   }
-  for (const name of ['黑底珠宝盒蓝描边','黑底电光蓝','黑底古金','白底珠宝盒蓝银','白底彩虹渐变'])
+  for (const name of ['黑底Tiffany蓝描边','黑底电光蓝','黑底古金','白底Tiffany蓝银','白底彩虹渐变'])
     assert.ok(colorDnaLibrary.some(item => item.name === name), name);
-  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /不复制 Tiffany 品牌文字、商标或专用色号/);
+  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /已取得Tiffany蓝颜色使用许可/);
+  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /颜色许可不等于品牌标识许可/);
   assert.equal(colorDistributionSimilarity([1, 0, 0], [1, 0, 0]), 1);
   assert.equal(colorDistributionSimilarity([1, 0, 0], [0, 1, 0]), 0);
 });
