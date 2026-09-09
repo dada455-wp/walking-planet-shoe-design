@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { chooseDirectionReference, directionWeight, directionPrompt, defaultDirection, mutateColorRatios, productionEligibility, makeProductionPlan, productionPlanPrompt } from '../lib/design-direction.ts';
 
 const entry = { id: 'dna', status: 'active', category: 'theme', creativeRisk: 0.45, trendScore: 5, emotion: ['自信'], designDna: { colorTension: 4, colorRelation: '低饱和底色，冷暖对比' } };
@@ -32,7 +33,8 @@ test('no-graphic and logo choices become explicit generation instructions withou
   assert.match(prompt, /Logo保持原颜色、位置、大小、完整轮廓与比例/);
   assert.match(prompt, /所有制作及原鞋保护规则仍然有效/);
   assert.match(prompt, /一个主视觉、两个次级呼应/);
-  assert.match(prompt, /禁止仅更换颜色或逐裁片平涂/);
+  assert.match(prompt, /完整现有外侧裁片整片改色、整片喷涂或整片渐变/);
+  assert.match(prompt, /不能把所有裁片平均平涂成互不相关的颜色/);
   assert.match(prompt, /不代表通过独立视觉审稿/);
 });
 test('logo prominence may expand across permitted outer areas with recognizable structural occlusion', () => {
@@ -67,9 +69,19 @@ test('per-design making plan retains rules and materials, distinguishes spray an
   const args = { expression: 'Gradient', techniques: ['喷色'], materials: '网布与麂皮', sourceProduction: '局部柔边', rules: ['麂皮不要大范围喷改色'] };
   const plan = makeProductionPlan(args), text = productionPlanPrompt(plan);
   assert.equal(plan.status, '待制作评估 / 试样');
-  assert.match(plan.regions.find(r => r.region === '左右外侧及外侧鞋帮').method, /局部喷涂/);
+  assert.match(plan.regions.find(r => r.region === '左右外侧及外侧鞋帮').method, /完整现有外侧裁片做整片喷涂/);
   assert.match(makeProductionPlan({...args, expression: 'Block'}).regions.find(r => r.region === '左右外侧及外侧鞋帮').method, /分色遮罩/);
   for (const word of ['麂皮不要大范围喷改色','网布与麂皮','外侧鞋帮','条件式前掌整体绑带','高帮、厚底、鞋底大纹路','前掌连续凹槽','任一项缺失、遮挡或不确定就取消绑带','鞋头前包边减少设计','自然遮挡少量','接缝','附着','耐折','不预设涂料','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
+});
+
+test('bold whole-panel design is frequent, explicit and still preserves real construction', () => {
+  const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
+  const route = readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8');
+  const migration = readFileSync(new URL('../drizzle/0009_v242_bold_whole_panel_design.sql', import.meta.url), 'utf8');
+  assert.match(page, /wholePanelMode = randomIndex\(5\) < 3/);
+  for (const phrase of ['整片主场系统', '多裁片整体色域', '连续整片喷绘系统', '整片渐变系统', '主辅整片对撞系统', '不能把方案缩成局部点缀']) assert.ok(page.includes(phrase), phrase);
+  for (const phrase of ['COMPLETE EXISTING outer panel', 'full-panel spray', 'Do not reduce a DNA-selected whole-panel concept to a small local accent', 'Preserve every original panel boundary']) assert.ok(route.includes(phrase), phrase);
+  for (const phrase of ['整片改色', '整片喷涂', '整片渐变', '跨裁片连续色场', '不能新增、删除或抹平结构']) assert.ok(migration.includes(phrase), phrase);
 });
 
 test('selected suede has precise sample-only constraints in actual plan and DNA prompt', () => {

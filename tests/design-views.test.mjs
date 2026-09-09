@@ -183,8 +183,9 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.match(outbound.get('prompt'), /WHOLE-DESIGN COHERENCE IS MANDATORY/);
         assert.match(outbound.get('prompt'), /one dominant outer-upper visual idea/);
         assert.match(outbound.get('prompt'), /at least two secondary regions/);
-        assert.match(outbound.get('prompt'), /recoloring existing panels one by one is not a finished design/);
-        assert.match(outbound.get('prompt'), /seam-following contrast outlines, masked negative space, localized gradients, sparse-to-dense speckle\/splatter, dry-brush, distressed wiping or new graphics/);
+        assert.match(outbound.get('prompt'), /Bold, high-coverage color and complete-panel treatment are valid design methods/);
+        assert.match(outbound.get('prompt'), /flat-filling every panel with unrelated colors is not a finished design/);
+        assert.match(outbound.get('prompt'), /full-panel spray density, a whole-panel gradient, masking\/negative space, seam-following contour, density transition/);
         assert.match(outbound.get('prompt'), /STRAP MULTI-CONDITION GATE/);
         assert.match(outbound.get('prompt'), /high-top.*sole is thick enough.*large\/deep tread.*continuous recessed groove or channel/);
         assert.match(outbound.get('prompt'), /If any condition is absent, ambiguous, hidden or merely inferred, OMIT THE STRAP/);
