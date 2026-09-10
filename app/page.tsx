@@ -65,7 +65,7 @@ import { strapPhotoPrefilter, targetShoeStructurePrompt, type PhotoGroupSignal }
 import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, boundaryNotice, VIEW_CONTRACT_VERSION, draftViewLabels, isCurrentDraft, isDeliverable, resetBoundaryChecks, leftInnerNeedsRendering, type BoundaryCheck, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
 import { compareSilhouettes, foregroundSilhouette } from '@/lib/design-geometry';
 import { buildBatchDiversityPlan, changeMaskSimilarity, type DesignDiversityFamily } from '@/lib/design-diversity';
-import { buildBatchStylePlan, type DesignStyleTheme } from '@/lib/design-style-themes';
+import { buildBatchStylePlan, styleReferenceDna, type DesignStyleTheme } from '@/lib/design-style-themes';
 import { buildBatchColorPlan, colorDnaPrompt, colorDistributionSimilarity, type ColorDna, type ShoeBaseTone } from '@/lib/color-dna';
 
 type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId; assignedBy?: 'name' | 'order' | 'manual' };
@@ -387,6 +387,17 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.48', date: '2026-09-10', title: '五十一组风格参考提炼与 DNA 扩充',
+    items: [
+      '人工核对 51 组原鞋、设计成品与风格标注，提炼九组可复用的构图、配色和表面工艺 DNA',
+      '新增高街、户外、硬核、幻彩、多巴胺、千禧、浪漫和繁花八种风格，风格池由 28 种扩展到 36 种',
+      '每种有参考证据的风格新增具体主场、覆盖区域、边缘、密度与工艺说明，并进入独立风格强指令',
+      '金银与电镀观感只转译为表面金属漆视觉；包绕线默认是表面路径，实体绑带继续执行四条件准入',
+      '参考图中的鞋型、鞋底、裁片或保护区变化全部舍弃，只迁移可在原鞋上实现的视觉关系',
+      '80 项逻辑测试、1–30 条批量队列、数据库迁移校验、类型检查和正式构建通过，并更新现有 Sites 站点',
+    ],
+  },
   {
     version: 'V2.47', date: '2026-09-10', title: '风格身份独立执行与批次多样性可核对',
     items: [
@@ -1049,6 +1060,7 @@ function draftSeed(
   do {
     const family = diversityFamily || buildBatchDiversityPlan(1, randomIndex)[0];
     const theme = styleTheme || buildBatchStylePlan(1, randomIndex)[0];
+    const referenceStyleDna = styleReferenceDna(theme?.name || '');
     const color = colorDna || buildBatchColorPlan(theme ? [theme] : [], baseTone, randomIndex)[0];
     const styleSystem = `${theme?.name || '自由风格'}：${theme?.visualLanguage || styleSystems[(index + batch * 7) % styleSystems.length]}；构图分流：${family?.style || styleSystems[(index + batch * 7) % styleSystems.length]}`,
       palette = randomPick(palettes),
@@ -1138,7 +1150,7 @@ function draftSeed(
     name = `${randomPick(nameStarts)}${randomPick(nameEnds)} · ${String(randomIndex(900) + 100)}`;
     designStyle = `${theme?.name || '自由风格'} · ${family?.name || '独立随机构图'}`;
     designPalette = color?.name || '自由色系';
-    styleDirective = `本款唯一风格身份：${designStyle}。审美语言：${theme?.visualLanguage || styleSystem}。主构图必须符合：${family?.required || styleSystem}。表面工艺必须符合：${theme?.craftDirection || `${techniqueA}＋${techniqueB}`}。配色采用：${designPalette}，${color ? colorDnaPrompt(color, baseTone) : theme?.paletteDirection || palette}。禁止：${theme?.forbidden || '只换颜色'}；${family?.forbidden || '不得沿用同批其他款的构图'}。即使把成图转为灰度，也必须能从主形、覆盖区域、边缘语言、细节密度与工艺节奏辨认出本款风格；只改变颜色、Logo 颜色或渐变颜色均判定失败。`;
+    styleDirective = `本款唯一风格身份：${designStyle}。审美语言：${theme?.visualLanguage || styleSystem}。主构图必须符合：${family?.required || styleSystem}。表面工艺必须符合：${theme?.craftDirection || `${techniqueA}＋${techniqueB}`}。已确认参考图提炼：${referenceStyleDna || '按本款审美风格建立独立主形和工艺层级'}。配色采用：${designPalette}，${color ? colorDnaPrompt(color, baseTone) : theme?.paletteDirection || palette}。禁止：${theme?.forbidden || '只换颜色'}；${family?.forbidden || '不得沿用同批其他款的构图'}。即使把成图转为灰度，也必须能从主形、覆盖区域、边缘语言、细节密度与工艺节奏辨认出本款风格；只改变颜色、Logo 颜色或渐变颜色均判定失败。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（每款必须遵守）：${liveRules
           .map((item) => `${item.name}：${item.summary}`)
@@ -2912,7 +2924,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.47</span>
+            开发日志 <span>V2.48</span>
           </Button>
         )}
         <Button
