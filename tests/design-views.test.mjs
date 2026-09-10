@@ -228,6 +228,20 @@ test('selected-angle modification is an in-place replacement without independent
   assert.doesNotMatch(result.prompt, /CREATE A NEW MASTER DRAFT/);
 });
 
+test('logo restoration uses the original only as a tight logo donor and freezes the current design elsewhere', async () => {
+  const request = makeRequest('modify', 'left_outer', {
+    transport: 'prepare-direct', imageCount: '7', instruction: 'Logo部分还原成原鞋，其他不变',
+  });
+  const response = await route.POST(request);
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.match(result.prompt, /LOGO-ONLY ORIGINAL RESTORE — FINAL EDIT MASK/);
+  assert.match(result.prompt, /Use the matching TARGET ORIGINAL only as a donor reference/);
+  assert.match(result.prompt, /Outside this tight Logo mask/);
+  assert.match(result.prompt, /Do not restore the whole shoe/);
+  assert.match(result.prompt, /“还原”.*only to the named Logo region/);
+});
+
 test('actual route forwards every original with explicit roles for all output views and repairs', async () => {
   const saved = globalThis.fetch;
   const sent = [];

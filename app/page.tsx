@@ -420,6 +420,16 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.55', date: '2026-09-10', title: '局部还原严格锁定修改区域',
+    items: [
+      '修复“Logo 部分还原成原鞋”被模型误解为整鞋还原的问题',
+      'Logo 还原时只把对应角度原鞋作为 Logo 原形、原色和边缘细节的参考，不再把原鞋作为整张替换图',
+      '修改范围限制在当前 Logo 所在的紧密区域，区域外以当前设计稿为唯一准则，喷涂、渐变、图案和其他设计必须保持不变',
+      '所有局部还原要求统一增加区域遮罩规则，“还原原鞋”只作用于用户明确点名的部位',
+      '89 项逻辑测试、1–30 条批量队列、类型检查和正式构建通过',
+    ],
+  },
+  {
     version: 'V2.54', date: '2026-09-10', title: '单款修改与按需下载',
     items: [
       '删除右上角“新建项目”，避免误清空当前照片和设计成果；保留逐张删除与删除全部设计稿能力',
@@ -3100,7 +3110,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.54</span>
+            开发日志 <span>V2.55</span>
           </Button>
         )}
         <Button
