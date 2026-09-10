@@ -59,8 +59,11 @@ export function buildBatchColorPlan(themes: readonly DesignStyleTheme[], baseTon
   return result;
 }
 
-export function colorDnaPrompt(color: ColorDna, detectedBase: ShoeBaseTone) {
-  return `色系DNA：${color.name}；检测底色=${detectedBase === 'black' ? '黑底' : detectedBase === 'white' ? '白底' : '非纯黑白底'}；色彩=${color.colors}；面积比例=${color.ratio}；落位=${color.placement}；表现=${color.finish}。保持原鞋底色作为主要呼吸区；项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
+export function colorDnaPrompt(color: ColorDna, detectedBase: ShoeBaseTone, wholePanel = false) {
+  const coverageRule = wholePanel
+    ? '本款为整片改色主模式：上述比例按整双鞋画面面积理解，主色和辅色必须落在指定的完整现有裁片并从边界覆盖到边界；原黑／原白只保留为有意安排的辅色或留白，不得强制占据大多数鞋帮。不得把强调色缩成线条、Logo描边、喷点、手绘或小面积渐变。'
+    : '保持原鞋底色作为主要呼吸区。';
+  return `色系DNA：${color.name}；检测底色=${detectedBase === 'black' ? '黑底' : detectedBase === 'white' ? '白底' : '非纯黑白底'}；色彩=${color.colors}；面积比例=${color.ratio}；落位=${color.placement}；表现=${color.finish}。${coverageRule}项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
 }
 
 export function colorDistributionSimilarity(left: ArrayLike<number>, right: ArrayLike<number>) {

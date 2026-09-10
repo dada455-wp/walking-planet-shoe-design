@@ -250,7 +250,7 @@ test('project DNA generator validates colors and preserves legacy parser safegua
   assert.match(dna.regionAnalysis.find((item) => item.region === '后腰外侧').technique, /做旧|喷点/);
   assert.match(dna.innovationDirections.join(''), /历史记录之外的新因素/);
   assert.match(globalThis.__libraryDna.designDnaPrompt(dna.designDna), /渐变、做旧、喷点、笔触或遮罩.*不能退化为只换纯色/);
-  assert.match(readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8'), /palette-only recolor is insufficient/);
+  assert.match(readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8'), /Follow the assigned diversity family before optional historical technique factors/);
   assert.match(core.targetShoeStructurePrompt(signals.design), /当前上传原鞋结构.*主要可见部位/);
   const highTop = core.projectDesignDNA({ mode: 'paired', name: '高帮篮球鞋样本', note: '', rules: [], signals });
   assert.equal(highTop.shoeType, '高帮／篮球鞋型');

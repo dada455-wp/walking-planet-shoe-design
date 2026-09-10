@@ -201,6 +201,21 @@ test('route prepares a browser-direct request without starting the image relay',
   } finally { globalThis.fetch = saved; }
 });
 
+test('full-panel master prompt overrides spray and drawing with two to four complete recolored surfaces', async () => {
+  const request = makeRequest('master', 'left_outer', {
+    transport: 'prepare-direct', imageCount: '5',
+    styleDirective: '整片改色执行级别：主模式。中腰主片整色。',
+    dna: '整片改色执行级别：主模式。选择皮革、TPU和橡胶完整裁片。',
+  });
+  const response = await route.POST(request);
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.match(result.prompt, /FULL-PANEL SURFACE RECOLOR — FINAL CREATIVE PRIORITY/);
+  assert.match(result.prompt, /TWO TO FOUR suitable COMPLETE EXISTING panels/);
+  assert.match(result.prompt, /MUST NOT become the main visual language/);
+  assert.match(result.prompt, /suppress that conflicting instruction/);
+});
+
 test('derived-view geometry retry returns an explicit original-canvas correction prompt', async () => {
   const request = makeRequest('view', 'pair_45', {
     transport: 'prepare-direct', imageCount: '6',
@@ -275,9 +290,9 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.match(outbound.get('prompt'), /WHOLE-DESIGN COHERENCE IS MANDATORY/);
         assert.match(outbound.get('prompt'), /one dominant outer-upper visual idea/);
         assert.match(outbound.get('prompt'), /at least two secondary regions/);
-        assert.match(outbound.get('prompt'), /Bold, high-coverage color and complete-panel treatment are valid design methods/);
-        assert.match(outbound.get('prompt'), /flat-filling every panel with unrelated colors is not a finished design/);
-        assert.match(outbound.get('prompt'), /full-panel spray density, a whole-panel gradient, masking\/negative space, seam-following contour, density transition/);
+        assert.match(outbound.get('prompt'), /complete-panel dominant\/support\/accent colors/);
+        assert.match(outbound.get('prompt'), /a coherent set of large existing color surfaces is the intended finished design/);
+        assert.match(outbound.get('prompt'), /do not force linework, spray, drawing, symbols, distressing or extra visual effects/);
         assert.match(outbound.get('prompt'), /STRAP MULTI-CONDITION GATE/);
         assert.match(outbound.get('prompt'), /high-top.*sole is thick enough.*large\/deep tread.*continuous recessed groove or channel/);
         assert.match(outbound.get('prompt'), /If any condition is absent, ambiguous, hidden or merely inferred, OMIT THE STRAP/);

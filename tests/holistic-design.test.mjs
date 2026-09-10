@@ -8,11 +8,16 @@ test('draft DNA selects a distinct holistic upper system and makes it part of du
   const page = read('app/page.tsx');
   assert.match(page, /const holisticUpperSystems = \[/);
   assert.match(page, /const wholePanelUpperSystems = \[/);
+  assert.match(page, /const wholePanelTechniques = \[/);
+  assert.match(page, /techniquePool = wholePanelMode \? wholePanelTechniques : techniques/);
   assert.match(page, /holisticUpperSystem = randomPick\(wholePanelMode \? wholePanelUpperSystems : holisticUpperSystems\)/);
   assert.match(page, /整体鞋帮设计骨架：\$\{holisticUpperSystem\}/);
   assert.match(page, /整体性硬要求：先确定一个主视觉/);
   assert.match(page, /holisticUpperSystem,\s*\n/);
-  assert.match(page, /允许对完整现有裁片大胆改色和喷涂/);
+  assert.match(page, /整片改色执行级别：主模式/);
+  assert.match(page, /皮革、合成革、TPU／塑料与非接地橡胶外覆件均可整件改色/);
+  assert.match(page, /线条、描边、喷点、喷绘、飞溅、手画、笔触、做旧和 Logo 换色最多只能作为极少辅助/);
+  assert.match(page, /wholePanelMode \? \[techniqueA, techniqueB\]/);
 });
 
 test('restrained color-only concepts are reduced and still require boundary and craft changes', () => {

@@ -8,18 +8,20 @@ const cyclingRandom = () => {
   return length => value++ % length;
 };
 
-test('a five-design batch receives five distinct families with a whole-panel majority', () => {
+test('a five-design batch assigns four true full-panel recolor families', () => {
   const plan = buildBatchDiversityPlan(5, cyclingRandom());
   assert.equal(plan.length, 5);
   assert.equal(new Set(plan.map(item => item.name)).size, 5);
-  assert.equal(plan.filter(item => item.wholePanel).length, 3);
+  assert.equal(plan.filter(item => item.wholePanel).length, 4);
+  assert.ok(plan.filter(item => item.wholePanel).every(item => /完整|整片/.test(item.required)));
+  assert.ok(plan.filter(item => item.wholePanel).every(item => /线|描|喷|飞溅|手绘|图案/.test(item.forbidden)));
 });
 
 test('the thirty-design option cycles through every diverse family without missing assignments', () => {
   const plan = buildBatchDiversityPlan(30, cyclingRandom());
   assert.equal(plan.length, 30);
   assert.ok(plan.every(item => item.name && item.required && item.forbidden));
-  assert.equal(plan.filter(item => item.wholePanel).length, 18);
+  assert.equal(plan.filter(item => item.wholePanel).length, 24);
   assert.ok(new Set(plan.map(item => item.name)).size >= 12);
 });
 
