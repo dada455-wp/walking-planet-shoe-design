@@ -7,13 +7,30 @@ const css = readFileSync(new URL('../app/design-revision.css', import.meta.url),
 const log = readFileSync(new URL('../DEVELOPMENT_LOG.md', import.meta.url), 'utf8');
 
 test('every selected five-view revision replaces the image in its existing draft and slot', () => {
-  assert.match(page, /async function revise\(indices: number\[\] = picks, instructionOverride: string = prompt\)/);
+  assert.match(page, /async function revise\([\s\S]*targetDraft: Draft \| undefined = d/);
   assert.match(page, /workingViews\[index\] = image/);
   assert.match(page, /views\[index\] = image/);
   assert.match(page, /imageUrl: index === 0 \? image : item\.imageUrl/);
   assert.match(page, /所选图片已在原位置更新并替换修改前图片，没有新增设计稿/);
   assert.match(page, /按修改要求重新生成并原位替换/);
   assert.doesNotMatch(page, /setDrafts\(current => \[nextDraft, \.\.\.current\]\)/);
+});
+
+test('each design card can revise only its own left-outer master in place', () => {
+  assert.match(page, /修改本款设计稿/);
+  assert.match(page, /draftRevisionPrompts\[item\.id\]/);
+  assert.match(page, /revise\(\[0\], draftRevisionPrompts\[item\.id\], item, 'card'\)/);
+  assert.match(page, /只修改这款左外侧主图并在原位置替换/);
+});
+
+test('finished images support visible single and selected-only downloads', () => {
+  assert.match(page, /下载此图/);
+  assert.match(page, /async function downloadSelectedViews\(\)/);
+  assert.match(page, /selected\.map\(async \(index\)/);
+  assert.match(page, /下载所选图片/);
+  assert.doesNotMatch(page, /选择位置下载全部/);
+  assert.doesNotMatch(page, /onClick=\{\(\) => void downloadSet\(\)\}/);
+  assert.doesNotMatch(page, />\s*新建项目\s*</);
 });
 
 test('tongue and collar recovery also updates the current left-outer slot in place', () => {

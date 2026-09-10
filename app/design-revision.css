@@ -11,3 +11,18 @@
 .sf4-adjust-divider span{font-size:12px;font-weight:700;white-space:nowrap}
 @media(max-width:1100px){.sf4-master-revision>div{align-items:center}}
 @media(max-width:420px){.sf4-master-revision>div{display:grid}.sf4-master-revision>div span{width:max-content;white-space:normal}}
+
+.sf4-card-revise{margin:0 12px 12px;border:1px solid #c9cec4;border-radius:8px;background:#f8faf5;overflow:hidden}
+.sf4-card-revise summary{min-height:40px;padding:9px 11px;display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;font-weight:800;color:#293328;list-style:none}
+.sf4-card-revise summary::-webkit-details-marker{display:none}
+.sf4-card-revise summary svg{width:15px;color:#244fe8}
+.sf4-card-revise[open]{padding:0 10px 10px}
+.sf4-card-revise[open] summary{margin:0 -10px 9px;border-bottom:1px solid #d9ddd4;background:#eef3e7}
+.sf4-card-revise textarea{min-height:88px;background:#fff;font-size:13px;line-height:1.5}
+.sf4-card-revise small{display:block;margin:7px 0;color:#676f65;font-size:12px;line-height:1.45}
+.sf4-card-revise .inline-flex{width:100%;min-height:38px;height:auto;white-space:normal;font-size:13px}
+
+.sf4-finished-grid>article>div:last-child{grid-template-columns:20px minmax(90px,1fr) auto auto}
+.sf4-finished-grid>article>div:last-child>button.sf4-view-download{width:auto;min-width:92px;height:32px;padding:0 10px;border-radius:7px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:800}
+.sf4-finished-grid>article>div:last-child>button.sf4-view-download span{display:inline}
+@media(max-width:520px){.sf4-finished-grid>article>div:last-child{grid-template-columns:20px 1fr}.sf4-finished-grid>article>div:last-child>.sf4-review-badge,.sf4-finished-grid>article>div:last-child>select{grid-column:2}.sf4-finished-grid>article>div:last-child>button.sf4-view-download{grid-column:2;width:100%}}
