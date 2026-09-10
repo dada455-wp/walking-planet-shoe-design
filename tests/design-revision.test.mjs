@@ -6,20 +6,20 @@ const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
 const css = readFileSync(new URL('../app/design-revision.css', import.meta.url), 'utf8');
 const log = readFileSync(new URL('../DEVELOPMENT_LOG.md', import.meta.url), 'utf8');
 
-test('right panel offers a separate master-draft revision before angle repair', () => {
-  assert.match(page, /修改当前设计稿/);
-  assert.match(page, /按修改要求重新生成/);
-  assert.match(page, /redesignMaster\(RESTORE_TONGUE_COLLAR_PROMPT\)/);
-  assert.ok(page.indexOf('修改当前设计稿') < page.indexOf('五角度成品重新生成与返修'));
-  assert.match(page, /planDesignImages\('redesign', source\.originals, undefined, currentFile, 'left_outer'\)/);
+test('every selected five-view revision replaces the image in its existing draft and slot', () => {
+  assert.match(page, /async function revise\(indices: number\[\] = picks, instructionOverride: string = prompt\)/);
+  assert.match(page, /workingViews\[index\] = image/);
+  assert.match(page, /views\[index\] = image/);
+  assert.match(page, /imageUrl: index === 0 \? image : item\.imageUrl/);
+  assert.match(page, /所选图片已在原位置更新并替换修改前图片，没有新增设计稿/);
+  assert.match(page, /按修改要求重新生成并原位替换/);
+  assert.doesNotMatch(page, /setDrafts\(current => \[nextDraft, \.\.\.current\]\)/);
 });
 
-test('master revision preserves its source and initializes a fresh five-view branch', () => {
-  assert.match(page, /setDrafts\(current => \[nextDraft, \.\.\.current\]\)/);
-  assert.match(page, /views: \[image, \.\.\.Array\(4\)\]/);
-  assert.match(page, /viewStatus: \['ready', \.\.\.Array\(4\)\.fill\('waiting'\)\]/);
-  assert.match(page, /boundaryChecks: Array\(5\)\.fill\('pending'\)/);
-  assert.match(page, /原稿未覆盖/);
+test('tongue and collar recovery also updates the current left-outer slot in place', () => {
+  assert.match(page, /revise\(\[0\], RESTORE_TONGUE_COLLAR_PROMPT\)/);
+  assert.match(page, /不会新增修改稿/);
+  assert.match(page, /只更新当前稿的左外侧原位置/);
 });
 
 test('left-inner uses the upload unless approved toe, heel or strap continuity must continue', () => {

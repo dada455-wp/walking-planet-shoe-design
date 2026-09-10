@@ -214,6 +214,20 @@ test('derived-view geometry retry returns an explicit original-canvas correction
   assert.match(result.prompt, /restart from the FIRST INPUT target original/);
 });
 
+test('selected-angle modification is an in-place replacement without independent redesign', async () => {
+  const request = makeRequest('modify', 'pair_45', {
+    transport: 'prepare-direct', imageCount: '7', instruction: '只恢复右内侧原鞋颜色',
+  });
+  const response = await route.POST(request);
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.match(result.prompt, /IN-PLACE SELECTED-IMAGE REVISION — HIGHEST PRIORITY/);
+  assert.match(result.prompt, /return exactly one replacement image for that same selected slot/);
+  assert.match(result.prompt, /只恢复右内侧原鞋颜色/);
+  assert.doesNotMatch(result.prompt, /INDEPENDENT STYLE IDENTITY/);
+  assert.doesNotMatch(result.prompt, /CREATE A NEW MASTER DRAFT/);
+});
+
 test('actual route forwards every original with explicit roles for all output views and repairs', async () => {
   const saved = globalThis.fetch;
   const sent = [];

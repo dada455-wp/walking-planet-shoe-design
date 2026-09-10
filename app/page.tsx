@@ -435,6 +435,15 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.53', date: '2026-09-10', title: '五视图按要求原位替换',
+    items: [
+      '取消设计调整区默认新建“修改稿”的流程，选择哪张五视图就只重新生成并替换原稿中的对应位置',
+      '左外侧主图也纳入同一套原位修改流程；恢复鞋舌与鞋口边缘直接更新当前左外侧，不再另存一份新设计稿',
+      '五视图修改提示改为最高优先级的单图原位修改，DNA 和主稿只用于核对一致性，不得借机重新设计未要求内容',
+      '界面明确标注“原位置替换”，成功后清除本次选择，未选图片、设计名称和当前设计稿均保持不变',
+    ],
+  },
+  {
     version: 'V2.52', date: '2026-09-10', title: '五视图主稿映射与原图纠偏',
     items: [
       '俯视、45°、后跟和左内侧改为只映射已通过的左外侧主稿，不再把风格 DNA 当成新一轮独立创作要求',
@@ -1797,8 +1806,6 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     [materialLogic, setMaterialLogic] = useState('');
   const [zoom, setZoom] = useState<{ src: string; label: string } | null>(null);
   const [prompt, setPrompt] = useState(''),
-    [masterRevisionPrompt, setMasterRevisionPrompt] = useState(''),
-    [redesigningId, setRedesigningId] = useState(''),
     [serviceReady, setServiceReady] = useState<boolean | null>(null),
     [message, setMessage] = useState(''),
     [runState, setRunState] = useState<RunState>('idle'),
@@ -2678,7 +2685,6 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   function selectDraft(id: string) {
     setActiveId(id);
     setPicks([]);
-    setMasterRevisionPrompt('');
   }
   function toggleMaterial(id: string) {
     setSelectedMaterials((current) =>
@@ -2923,73 +2929,18 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     if (d) updateDraft(d.id, (item) => ({ ...item, name }));
   }
 
-  async function redesignMaster(instructionOverride?: string) {
-    const instruction = (instructionOverride || masterRevisionPrompt).trim();
-    if (!d?.imageUrl || !instruction || redesigningId) return;
-    const source = d;
-    if (!isCurrentDraft(source.viewVersion) || !source.originals || !validOriginalSet(source.originals)) {
-      setMessage('该旧稿未绑定新版五角度原鞋记录，保留查看下载；请用新版原鞋重新生成后再修改设计稿。');
-      return;
-    }
-    const revisionCount = drafts.filter(item => item.name.startsWith(`${source.name} · 修改稿`)).length + 1;
-    const nextName = `${source.name} · 修改稿 ${revisionCount}`;
-    setRedesigningId(source.id);
-    setMessage(`GPT 正在根据修改意见生成“${nextName}”，原设计稿继续保留。`);
-    try {
-      const currentFile = await dataUrlToFile(source.imageUrl!, `${source.id}-current-master.png`);
-      const plan = planDesignImages('redesign', source.originals, undefined, currentFile, 'left_outer');
-      const image = await callDesignApiWithGeometry({
-        ...plan.fields,
-        mode: 'redesign',
-        theme: nextName,
-        styleDirective: draftStyleDirective(source),
-        dna: source.dna,
-        angle: '左鞋外侧主设计稿',
-        targetView: 'left_outer',
-        instruction,
-        nonce: `${source.nonce}-redesign-${creativeNonce()}`,
-      }, plan.files);
-      const nextId = `R-${crypto.randomUUID().slice(0, 8)}`;
-      const nextDraft: Draft = {
-        ...source,
-        id: nextId,
-        name: nextName,
-        dna: `${source.dna}；设计师修改要求：${instruction}`,
-        fingerprint: `${source.fingerprint}|redesign|${creativeNonce()}`,
-        nonce: creativeNonce(),
-        status: 'ready',
-        imageUrl: image,
-        views: [image, ...Array(4)],
-        viewStatus: ['ready', ...Array(4).fill('waiting')],
-        boundaryChecks: Array(5).fill('pending'),
-        revised: true,
-        originals: source.originals.map(item => ({ ...item })),
-      };
-      setDrafts(current => [nextDraft, ...current]);
-      setActiveId(nextId);
-      setCenterTab('designs');
-      setPicks([]);
-      setMasterRevisionPrompt('');
-      setMessage(`“${nextName}”已生成并作为新设计稿保留；原稿未覆盖。请先检查鞋舌与鞋口边缘。`);
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : '设计稿修改失败，原稿保持不变。');
-    } finally {
-      setRedesigningId('');
-    }
-  }
-
-  async function revise() {
-    if (!d || !prompt.trim() || !picks.length) return;
+  async function revise(indices: number[] = picks, instructionOverride: string = prompt) {
+    const instruction = instructionOverride.trim();
+    const selected = [...new Set(indices)].filter(index => index >= 0 && index < finishedViews.length);
+    if (!d || !instruction || !selected.length) return;
     if (!isCurrentDraft(d.viewVersion) || !d.originals || !validOriginalSet(d.originals)) {
       setMessage('该旧稿未绑定原鞋角度记录，保留下载；请用新版原鞋照片新建一批后返修。');
       return;
     }
-    if (picks.some(index => !d.views[index] || d.viewStatus[index] === 'generating')) {
+    if (selected.some(index => !d.views[index] || d.viewStatus[index] === 'generating')) {
       setMessage('请选择已经生成完成的照片返修；不能用外侧主图冒充尚未生成的其他角度。');
       return;
     }
-    const selected = [...picks];
-    const instruction = prompt.trim();
     updateDraft(d.id, (item) => {
       const state = [...item.viewStatus];
       selected.forEach((index) => {
@@ -3049,7 +3000,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       }
     }
     if (!failed) { setPrompt(''); setPicks([]); }
-    setMessage(failed ? `${selected.length - failed}/${selected.length} 张返修完成，${failed} 张失败，已保留原图和修改要求，可重试。` : '所选角度已原位返修，使用本款主稿与全部原鞋依据；请放大人工检查。');
+    setMessage(failed ? `${selected.length - failed}/${selected.length} 张修改完成，${failed} 张失败；失败位置仍保留修改前图片和修改要求，可重试。` : '所选图片已在原位置更新并替换修改前图片，没有新增设计稿；请放大人工检查。');
   }
 
   async function regenerateViews(indices: number[] = picks) {
@@ -3147,8 +3098,6 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     setActiveId('');
     setBatch(0);
     setPicks([]);
-    setMasterRevisionPrompt('');
-    setRedesigningId('');
     setCenterTab('materials');
     setSelectedMaterials([]);
     setMessage('');
@@ -3243,7 +3192,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.52</span>
+            开发日志 <span>V2.53</span>
           </Button>
         )}
         <Button
@@ -3732,7 +3681,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           <div className="sf4-panel-title">
             <span>03 · 设计调整</span>
             <h2>{d ? d.name : '选择设计稿'}</h2>
-            <p>{d?.imageUrl ? `${d.id} · 可生成新设计稿，也可返修成品角度` : '请先在中间选择已生成的设计稿'}</p>
+            <p>{d?.imageUrl ? `${d.id} · 选择哪张就原位修改并替换哪张` : '请先在中间选择已生成的设计稿'}</p>
             {d && (
               <label className="sf4-name">
                 <span>最终设计名称</span>
@@ -3744,16 +3693,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             <div className="sf4-review-actions sf4-adjust-only">
               <section className="sf4-master-revision">
                 <div>
-                  <b>修改当前设计稿</b>
-                  <span>生成一张新主稿，旧稿不覆盖</span>
+                  <b>左外侧锁定区快速恢复</b>
+                  <span>只更新当前稿的左外侧原位置</span>
                 </div>
-                <label htmlFor="master-revision">设计稿修改意见</label>
-                <Textarea id="master-revision" rows={5} value={masterRevisionPrompt} onChange={(event) => setMasterRevisionPrompt(event.target.value)} placeholder="例如：保留当前配色，把外侧粉色线条减少一半；整片鞋舌、鞋口包边和靠近内里的上沿恢复原鞋，不得改色。" />
-                <Button variant="outline" disabled={Boolean(redesigningId)} onClick={() => void redesignMaster(RESTORE_TONGUE_COLLAR_PROMPT)}>恢复鞋舌与鞋口边缘</Button>
-                <small>“恢复鞋舌与鞋口边缘”会直接重新生成修复稿，只恢复上传原鞋的锁定区，其他外侧设计保持不变。生成后仍需人工放大检查。</small>
-                <Button disabled={!masterRevisionPrompt.trim() || Boolean(redesigningId)} onClick={() => void redesignMaster()}><Sparkles />{redesigningId === d.id ? '正在重新生成…' : '按修改要求重新生成'}</Button>
+                <Button variant="outline" disabled={d.viewStatus[0] === 'generating'} onClick={() => void revise([0], RESTORE_TONGUE_COLLAR_PROMPT)}>恢复鞋舌与鞋口边缘</Button>
+                <small>直接替换当前稿的左外侧图片，只恢复上传原鞋的鞋舌、鞋口边缘等锁定区，其他设计保持不变，不会新增修改稿。</small>
               </section>
-              <div className="sf4-adjust-divider"><span>五角度成品重新生成与返修</span></div>
+              <div className="sf4-adjust-divider"><span>五视图原位修改</span></div>
               <div className="sf4-angle-section">
                 <b>选择五视图角度（可多选）</b>
                 <div className="sf4-angle-menu">
@@ -3768,16 +3714,16 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <Button disabled={!regenerativePicks.length} onClick={() => void regenerateViews()}><Sparkles />重新生成所选角度</Button>
               <small>无需填写返修要求。系统以对应角度的上传原图为画布，延续当前左外侧主设计，只替换所选衍生角度。左外侧主稿请在上方修改；未设计的左内侧继续使用原图。</small>
               <div className="sf4-inline-revise">
-                <label htmlFor="inline-revision">返修要求</label>
+                <label htmlFor="inline-revision">修改要求（原位置替换）</label>
                 <Button variant="outline" onClick={() => setPrompt("恢复锁定区：整片鞋舌（含标签、边缘与车线）、鞋口包边/滚边、靠近内里的上沿、鞋底、鞋内/内里和内侧主体按该角度原鞋恢复，去除主题色扩散；其余设计、构图和摆位不变。")}>恢复锁定区</Button>
                 <Textarea id="inline-revision" rows={6} value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="例如：45°图保留原鞋摆位，左外侧与可见右外侧延续主稿；右内侧恢复原鞋，鞋头鞋跟仅保留必要衔接。" />
-                <small>当前照片作为返修画布，各自原鞋作为保护区基准；主稿只参考设计状态。系统自动核验整体轮廓和画幅，部位边界仍需人工放大检查。</small>
-                <Button disabled={!picks.length || !prompt.trim()} onClick={() => void revise()}><MessageSquareText />提交原位返修</Button>
+                <small>当前所选图片就是修改画布。生成成功后直接在原位置替换，只改所选图片，不新增设计稿，也不改变未选图片。</small>
+                <Button disabled={!picks.length || !prompt.trim() || picks.some(index => d.viewStatus[index] === 'generating')} onClick={() => void revise()}><MessageSquareText />按修改要求重新生成并原位替换</Button>
               </div>
               <Button variant="outline" onClick={() => setCenterTab('views')}><FileImage />查看五角度成品</Button>
             </div>
           ) : (
-            <div className="sf4-review-empty"><MessageSquareText /><p>选中设计稿后，可在这里生成修改稿或返修五角度成品。</p></div>
+            <div className="sf4-review-empty"><MessageSquareText /><p>选中设计稿后，可在这里选择角度并在原位置修改对应图片。</p></div>
           )}
         </aside>
       </div>
