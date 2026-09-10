@@ -388,6 +388,15 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.49', date: '2026-09-10', title: '慢速生图不断线与缺图自动续跑',
+    items: [
+      '根据正式站点日志定位：超过约 125 秒仍未返回首个响应体时，站点网关会返回 524，造成批次少图与五视图失败',
+      '生图接口改为立即确认接收并每 15 秒反馈等待状态，允许中转站用 2–15 分钟完成图片后再返回结果',
+      '临时网络错误、限流、服务错误及长耗时后返回的 400 会自动续跑一次，减少单张主图或单个角度缺失',
+      '继续执行逐角度原图画布与鞋型核验；未降低鞋型、鞋底、摆位、角度或完整画幅的验收标准',
+    ],
+  },
+  {
     version: 'V2.48', date: '2026-09-10', title: '五十一组风格参考提炼与 DNA 扩充',
     items: [
       '人工核对 51 组原鞋、设计成品与风格标注，提炼九组可复用的构图、配色和表面工艺 DNA',
@@ -1326,48 +1335,70 @@ async function recommendMaterialsFromPhotos(files: File[]) {
 }
 
 async function callDesignApi(fields: Record<string, string>, files: File[]) {
-  const form = new FormData();
-  Object.entries(fields).forEach(([key, value]) => form.append(key, value));
-  const requestTag = `${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}`;
-  form.append('requestTag', requestTag);
-  const savedRelay = localStorage.getItem('soleform-relay');
-  if (savedRelay) {
-    const relay = JSON.parse(savedRelay) as {
-      baseUrl?: string;
-      apiKey?: string;
-      model?: string;
-    };
-    if (relay.baseUrl) form.append('relayBaseUrl', relay.baseUrl);
-    if (relay.apiKey) form.append('relayApiKey', relay.apiKey);
-    if (relay.model) form.append('relayModel', relay.model);
+  type DesignResponse = { type?: string; image?: string; error?: string; requestTag?: string; retryable?: boolean; status?: number };
+  class RelayGenerationError extends Error {
+    retryable: boolean;
+    constructor(message: string, retryable = false) { super(message); this.retryable = retryable; }
   }
-  files.forEach((file) => form.append('images', file, file.name));
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), CLIENT_DESIGN_TIMEOUT_MS);
-  try {
-    const response = await fetch('/api/design', {
-      method: 'POST',
-      body: form,
-      signal: controller.signal,
-    });
-    const raw = await response.text();
-    let result: { image?: string; error?: string; requestTag?: string } = {};
-    try {
-      result = JSON.parse(raw) as typeof result;
-    } catch {
-      if (!response.ok)
-        throw new Error(`中转站请求失败（HTTP ${response.status}）`);
+  async function requestOnce(attempt: number) {
+    const form = new FormData();
+    Object.entries(fields).forEach(([key, value]) => form.append(key, value));
+    const requestTag = `${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}-${attempt}`;
+    form.append('requestTag', requestTag);
+    const savedRelay = localStorage.getItem('soleform-relay');
+    if (savedRelay) {
+      const relay = JSON.parse(savedRelay) as { baseUrl?: string; apiKey?: string; model?: string };
+      if (relay.baseUrl) form.append('relayBaseUrl', relay.baseUrl);
+      if (relay.apiKey) form.append('relayApiKey', relay.apiKey);
+      if (relay.model) form.append('relayModel', relay.model);
     }
-    if (!response.ok || !result.image)
-      throw new Error(result.error || 'GPT 图片生成失败');
-    return result.image;
-  } catch (error) {
-    if (error instanceof DOMException && error.name === 'AbortError')
-      throw new Error(`任务 ${requestTag} 已等待超过 16 分钟，已停止等待；请点击对应设计的“重试”或“生成／继续”。`);
-    throw error;
-  } finally {
-    window.clearTimeout(timeout);
+    files.forEach((file) => form.append('images', file, file.name));
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), CLIENT_DESIGN_TIMEOUT_MS);
+    try {
+      const response = await fetch('/api/design', { method: 'POST', body: form, signal: controller.signal });
+      let result: DesignResponse = {};
+      if (response.headers.get('content-type')?.includes('application/x-ndjson') && response.body) {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        while (true) {
+          const { done, value } = await reader.read();
+          buffer += decoder.decode(value, { stream: !done });
+          const lines = buffer.split('\n');
+          buffer = done ? '' : lines.pop() || '';
+          for (const line of lines) {
+            if (!line.trim()) continue;
+            const record = JSON.parse(line) as DesignResponse;
+            if (record.type === 'result' || record.type === 'error') result = record;
+          }
+          if (done) break;
+        }
+      } else {
+        const raw = await response.text();
+        try { result = JSON.parse(raw) as DesignResponse; } catch { /* converted below */ }
+      }
+      if (!response.ok || !result.image)
+        throw new RelayGenerationError(
+          result.error || `中转站请求失败（HTTP ${response.status}）`,
+          Boolean(result.retryable) || (response.ok && !result.error) || response.status === 408 || response.status === 425 || response.status === 429 || response.status >= 500,
+        );
+      return result.image;
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError')
+        throw new RelayGenerationError(`任务 ${requestTag} 已等待超过 16 分钟，已停止等待；系统已保留该设计，可点击“重试”或“生成／继续”。`);
+      throw error;
+    } finally {
+      window.clearTimeout(timeout);
+    }
   }
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try { return await requestOnce(attempt); }
+    catch (error) {
+      if (!(error instanceof RelayGenerationError) || !error.retryable || attempt === 1) throw error;
+    }
+  }
+  throw new Error('图片生成未返回结果。');
 }
 
 async function designChangeMask(original: File, image: string) {
@@ -2924,7 +2955,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.48</span>
+            开发日志 <span>V2.49</span>
           </Button>
         )}
         <Button

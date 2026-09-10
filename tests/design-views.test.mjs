@@ -140,6 +140,8 @@ const route = await import('data:text/javascript;base64,' + Buffer.from(compiled
 test('relay request allows fifteen minutes before returning a retryable timeout', () => {
   assert.match(source, /RELAY_TIMEOUT_MS = 15 \* 60 \* 1000/);
   assert.match(source, /等待中转站超过 15 分钟/);
+  assert.match(source, /application\/x-ndjson/);
+  assert.match(source, /STREAM_HEARTBEAT_MS = 15 \* 1000/);
 });
 const makeRequest = (mode, target, override = {}) => {
   const photoFiles = views.originalViews.map(v => ({ viewId: v.id, file: new File([v.id], v.id + '.png', { type: 'image/png' }) }));
@@ -149,6 +151,31 @@ const makeRequest = (mode, target, override = {}) => {
   plan.files.forEach(file => body.append('images', file));
   return new Request('https://site.test/api/design', { method: 'POST', body });
 };
+
+test('route flushes an accepted event before a slow image relay finishes', async () => {
+  const saved = globalThis.fetch;
+  let finishRelay;
+  globalThis.fetch = async () => new Promise(resolve => { finishRelay = resolve; });
+  try {
+    const response = await route.POST(makeRequest('master', 'left_outer'));
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /application\/x-ndjson/);
+    const reader = response.body.getReader();
+    const first = await reader.read();
+    const accepted = JSON.parse(new TextDecoder().decode(first.value).trim());
+    assert.equal(accepted.type, 'accepted');
+    assert.ok(accepted.padding.length >= 2048);
+    finishRelay(Response.json({ data: [{ b64_json: 'slow-fixture' }] }));
+    let remainder = '';
+    while (true) {
+      const chunk = await reader.read();
+      if (chunk.done) break;
+      remainder += new TextDecoder().decode(chunk.value);
+    }
+    assert.match(remainder, /"type":"result"/);
+    assert.match(remainder, /slow-fixture/);
+  } finally { globalThis.fetch = saved; }
+});
 
 test('actual route forwards every original with explicit roles for all output views and repairs', async () => {
   const saved = globalThis.fetch;

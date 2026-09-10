@@ -3,6 +3,7 @@ import { targetViewContract, validateViewRequest, type FinishedViewId, type Imag
 
 const DEFAULT_MODEL = 'gpt-image-2';
 const RELAY_TIMEOUT_MS = 15 * 60 * 1000;
+const STREAM_HEARTBEAT_MS = 15 * 1000;
 
 function getCompatibleConfig(overrides?: {
   baseUrl?: string;
@@ -176,79 +177,87 @@ export async function POST(request: Request) {
         outbound.append('image[]', file, file.name || 'reference.jpg'),
       );
 
-    console.log(
-      JSON.stringify({
-        event: 'design_request_started',
-        requestTag,
-        mode,
-        angle,
-        imageCount: images.length,
-      }),
-    );
-    const relayController = new AbortController();
-    const relayTimeout = setTimeout(
-      () => relayController.abort('relay_timeout'),
-      RELAY_TIMEOUT_MS,
-    );
-    let response: Response;
-    try {
-      response = await fetch(config.endpoint, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${config.apiKey}` },
-        body: outbound,
-        signal: relayController.signal,
-      });
-    } finally {
-      clearTimeout(relayTimeout);
-    }
-    const raw = await response.text();
-    let result: {
-      data?: Array<{ b64_json?: string; url?: string }>;
-      error?: { message?: string };
-    } = {};
-    try {
-      result = JSON.parse(raw) as typeof result;
-    } catch {
-      if (!response.ok)
-        return Response.json(
-          {
-            error: `中转站返回了非标准响应（HTTP ${response.status}）。`,
-            requestTag,
-          },
-          { status: response.status },
+    const encoder = new TextEncoder();
+    const stream = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        let closed = false;
+        const send = (record: Record<string, unknown>) => {
+          if (!closed) controller.enqueue(encoder.encode(`${JSON.stringify(record)}\n`));
+        };
+        // Send headers and a first body chunk immediately. Sites' front proxy otherwise
+        // treats a valid 2–3 minute image edit as an idle request and cuts it off near 125s.
+        send({ type: 'accepted', requestTag, padding: ' '.repeat(2048) });
+        const heartbeat = setInterval(
+          () => send({ type: 'heartbeat', requestTag, elapsedMs: Date.now() - startedAt }),
+          STREAM_HEARTBEAT_MS,
         );
-    }
-    if (!response.ok)
-      return Response.json(
-        {
-          error: result.error?.message || 'OpenAI 图片生成失败。',
-          requestId: response.headers.get('x-request-id') || undefined,
-          requestTag,
-        },
-        { status: response.status },
-      );
-    const first = result.data?.[0];
-    if (!first?.b64_json && !first?.url)
-      return Response.json(
-        { error: 'OpenAI 没有返回图片。', requestTag },
-        { status: 502 },
-      );
-    console.log(
-      JSON.stringify({
-        event: 'design_request_completed',
-        requestTag,
-        mode,
-        angle,
-        elapsedMs: Date.now() - startedAt,
-      }),
-    );
-    return Response.json({
-      image: first.b64_json
-        ? `data:image/png;base64,${first.b64_json}`
-        : first.url,
-      model: config.model,
-      mode: 'openai-compatible',
-      requestTag,
+        console.log(JSON.stringify({ event: 'design_request_started', requestTag, mode, angle, imageCount: images.length }));
+        const relayController = new AbortController();
+        const relayTimeout = setTimeout(() => relayController.abort('relay_timeout'), RELAY_TIMEOUT_MS);
+        try {
+          const response = await fetch(config.endpoint, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${config.apiKey}` },
+            body: outbound,
+            signal: relayController.signal,
+          });
+          const raw = await response.text();
+          let result: { data?: Array<{ b64_json?: string; url?: string }>; error?: { message?: string } } = {};
+          try { result = JSON.parse(raw) as typeof result; } catch { /* handled below */ }
+          if (!response.ok) {
+            const elapsedMs = Date.now() - startedAt;
+            const retryable = response.status === 408 || response.status === 425 || response.status === 429 || response.status >= 500 || (response.status === 400 && elapsedMs > 30_000);
+            console.error(JSON.stringify({ event: 'design_relay_failed', requestTag, mode, angle, status: response.status, elapsedMs, retryable }));
+            send({
+              type: 'error',
+              error: result.error?.message || `中转站返回了非标准响应（HTTP ${response.status}）。`,
+              requestId: response.headers.get('x-request-id') || undefined,
+              requestTag,
+              status: response.status,
+              retryable,
+            });
+            return;
+          }
+          const first = result.data?.[0];
+          if (!first?.b64_json && !first?.url) {
+            send({ type: 'error', error: 'OpenAI 没有返回图片。', requestTag, status: 502, retryable: true });
+            return;
+          }
+          console.log(JSON.stringify({ event: 'design_request_completed', requestTag, mode, angle, elapsedMs: Date.now() - startedAt }));
+          send({
+            type: 'result',
+            image: first.b64_json ? `data:image/png;base64,${first.b64_json}` : first.url,
+            model: config.model,
+            mode: 'openai-compatible',
+            requestTag,
+          });
+        } catch (error) {
+          const timedOut = error instanceof Error && (error.name === 'AbortError' || /relay_timeout|aborted/i.test(error.message));
+          console.error(JSON.stringify({ event: timedOut ? 'design_request_timeout' : 'design_request_failed', requestTag, mode, angle, elapsedMs: Date.now() - startedAt, error: error instanceof Error ? error.message : 'unknown' }));
+          send({
+            type: 'error',
+            error: timedOut
+              ? `任务 ${requestTag} 等待中转站超过 15 分钟，已停止等待；系统会保留该设计，可重新续跑。`
+              : error instanceof Error ? error.message : '生成请求处理失败。',
+            requestTag,
+            status: timedOut ? 504 : 500,
+            retryable: true,
+          });
+        } finally {
+          clearTimeout(relayTimeout);
+          clearInterval(heartbeat);
+          closed = true;
+          controller.close();
+        }
+      },
+    });
+    return new Response(stream, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/x-ndjson; charset=utf-8',
+        'Cache-Control': 'no-cache, no-transform',
+        'X-Accel-Buffering': 'no',
+      },
     });
   } catch (error) {
     const timedOut =
