@@ -133,10 +133,14 @@ export async function POST(request: Request) {
         { error: '该中转站地址不能从线上网站访问。' },
         { status: 400 },
       );
+    const transport = String(incoming.get('transport') || 'relay');
     const images = incoming
       .getAll('images')
       .filter((value): value is File => value instanceof File);
-    if (!images.length)
+    const imageCount = transport === 'prepare-direct'
+      ? Number(incoming.get('imageCount') || 0)
+      : images.length;
+    if (!Number.isInteger(imageCount) || imageCount < 1)
       return Response.json({ error: '没有收到参考图片。' }, { status: 400 });
 
     const mode = String(incoming.get('mode') || 'master');
@@ -152,7 +156,7 @@ export async function POST(request: Request) {
     const target = String(incoming.get('targetView') || '');
     let manifest: string;
     try {
-      manifest = validateViewRequest(String(incoming.get('referenceVersion') || ''), mode, target, String(incoming.get('imageRoles') || ''), images.length);
+      manifest = validateViewRequest(String(incoming.get('referenceVersion') || ''), mode, target, String(incoming.get('imageRoles') || ''), imageCount);
     } catch (error) {
       return Response.json({ error: error instanceof Error ? error.message : '角度协议不完整。', requestTag }, { status: 409 });
     }
@@ -164,11 +168,19 @@ export async function POST(request: Request) {
       return Response.json({ error: '请先填写设计稿修改意见。', requestTag }, { status: 400 });
     const nonce = String(incoming.get('nonce') || '').slice(0, 160);
     const avoid = String(incoming.get('avoid') || '').slice(0, 6000);
+    const prompt = buildPrompt(mode as ImageMode, theme, styleDirective, dna, angle, instruction, nonce, avoid, target as FinishedViewId, manifest);
+    if (transport === 'prepare-direct')
+      return Response.json({
+        endpoint: config.endpoint,
+        model: config.model,
+        prompt,
+        requestTag,
+      });
     const outbound = new FormData();
     outbound.append('model', config.model);
     outbound.append(
       'prompt',
-      buildPrompt(mode as ImageMode, theme, styleDirective, dna, angle, instruction, nonce, avoid, target as FinishedViewId, manifest),
+      prompt,
     );
     outbound.append('quality', 'medium');
     outbound.append('size', '1536x1024');

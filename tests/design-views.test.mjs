@@ -177,6 +177,22 @@ test('route flushes an accepted event before a slow image relay finishes', async
   } finally { globalThis.fetch = saved; }
 });
 
+test('route prepares a browser-direct request without starting the image relay', async () => {
+  const saved = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; throw new Error('must not relay during preparation'); };
+  try {
+    const request = makeRequest('view', 'pair_top', { transport: 'prepare-direct', imageCount: '6' });
+    const response = await route.POST(request);
+    assert.equal(response.status, 200);
+    const result = await response.json();
+    assert.equal(result.endpoint, 'https://relay.example/v1/images/edits');
+    assert.equal(result.model, 'gpt-image-2');
+    assert.match(result.prompt, /ORIGINAL_PAIR_TOP/);
+    assert.equal(calls, 0);
+  } finally { globalThis.fetch = saved; }
+});
+
 test('actual route forwards every original with explicit roles for all output views and repairs', async () => {
   const saved = globalThis.fetch;
   const sent = [];

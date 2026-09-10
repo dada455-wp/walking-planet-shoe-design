@@ -388,6 +388,15 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.50', date: '2026-09-10', title: '浏览器直连生图与逐十五秒进度反馈',
+    items: [
+      'V2.49 上线实测确认 Sites 服务器执行仍会在约 125 秒结束，页面随后静默重试，导致等待很久却看不到反馈',
+      '生成时优先由浏览器直接连接已配置的图片服务，绕开 Sites 服务器的 125 秒执行上限；服务未开放跨域时自动回退网站转发',
+      '主图和五视图每 15 秒显示当前设计、角度、等待秒数和尝试次数；自动续跑与直连回退均给出明确状态',
+      '提示词仍由站点按五张原图角色和完整生产规则生成，浏览器直连只改变传输路径，不改变设计规则与鞋型核验',
+    ],
+  },
+  {
     version: 'V2.49', date: '2026-09-10', title: '慢速生图不断线与缺图自动续跑',
     items: [
       '根据正式站点日志定位：超过约 125 秒仍未返回首个响应体时，站点网关会返回 524，造成批次少图与五视图失败',
@@ -1334,24 +1343,95 @@ async function recommendMaterialsFromPhotos(files: File[]) {
   return Array.from(new Set(recommendations)).slice(0, 3);
 }
 
+function reportDesignProgress(fields: Record<string, string>, message: string) {
+  window.dispatchEvent(new CustomEvent('soleform-design-progress', {
+    detail: `“${fields.theme || '当前设计'}”${fields.angle ? ` ${fields.angle}` : ''}：${message}`,
+  }));
+}
+
 async function callDesignApi(fields: Record<string, string>, files: File[]) {
-  type DesignResponse = { type?: string; image?: string; error?: string; requestTag?: string; retryable?: boolean; status?: number };
+  type DesignResponse = { type?: string; image?: string; error?: string; requestTag?: string; retryable?: boolean; status?: number; elapsedMs?: number };
   class RelayGenerationError extends Error {
     retryable: boolean;
     constructor(message: string, retryable = false) { super(message); this.retryable = retryable; }
   }
-  async function requestOnce(attempt: number) {
+  class DirectConnectionUnavailable extends Error {}
+  const savedRelay = localStorage.getItem('soleform-relay');
+  const relay = savedRelay
+    ? JSON.parse(savedRelay) as { baseUrl?: string; apiKey?: string; model?: string }
+    : {};
+  const appendRelay = (form: FormData) => {
+    if (relay.baseUrl) form.append('relayBaseUrl', relay.baseUrl);
+    if (relay.apiKey) form.append('relayApiKey', relay.apiKey);
+    if (relay.model) form.append('relayModel', relay.model);
+  };
+  async function prepareDirect(requestTag: string) {
+    const form = new FormData();
+    Object.entries(fields).forEach(([key, value]) => form.append(key, value));
+    form.append('requestTag', requestTag);
+    form.append('transport', 'prepare-direct');
+    form.append('imageCount', String(files.length));
+    appendRelay(form);
+    const response = await fetch('/api/design', { method: 'POST', body: form });
+    const result = await response.json() as { endpoint?: string; model?: string; prompt?: string; error?: string };
+    if (!response.ok || !result.endpoint || !result.model || !result.prompt)
+      throw new RelayGenerationError(result.error || '无法准备图片生成任务。');
+    return result as { endpoint: string; model: string; prompt: string };
+  }
+  async function requestDirect(attempt: number) {
+    const requestTag = `${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}-direct-${attempt}`;
+    const prepared = await prepareDirect(requestTag);
+    const outbound = new FormData();
+    outbound.append('model', prepared.model);
+    outbound.append('prompt', prepared.prompt);
+    outbound.append('quality', 'medium');
+    outbound.append('size', '1536x1024');
+    outbound.append('output_format', 'png');
+    files.forEach((file) => outbound.append('image[]', file, file.name));
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), CLIENT_DESIGN_TIMEOUT_MS);
+    const startedAt = Date.now();
+    reportDesignProgress(fields, `正在直接等待图片服务，第 ${attempt + 1} 次尝试，已等待 0 秒`);
+    const progress = window.setInterval(() => {
+      reportDesignProgress(fields, `正在直接等待图片服务，第 ${attempt + 1} 次尝试，已等待 ${Math.floor((Date.now() - startedAt) / 1000)} 秒`);
+    }, 15_000);
+    try {
+      let response: Response;
+      try {
+        response = await fetch(prepared.endpoint, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${relay.apiKey || ''}` },
+          body: outbound,
+          signal: controller.signal,
+        });
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError')
+          throw new RelayGenerationError(`任务 ${requestTag} 已等待超过 16 分钟，已停止等待；系统已保留该设计。`);
+        throw new DirectConnectionUnavailable(error instanceof Error ? error.message : '浏览器无法直连图片服务');
+      }
+      const raw = await response.text();
+      let result: { data?: Array<{ b64_json?: string; url?: string }>; error?: { message?: string } } = {};
+      try { result = JSON.parse(raw) as typeof result; } catch { /* converted below */ }
+      if (!response.ok)
+        throw new RelayGenerationError(
+          result.error?.message || `图片服务返回 HTTP ${response.status}。`,
+          response.status === 408 || response.status === 425 || response.status === 429 || response.status >= 500,
+        );
+      const first = result.data?.[0];
+      if (!first?.b64_json && !first?.url)
+        throw new RelayGenerationError('图片服务没有返回图片。', true);
+      return first.b64_json ? `data:image/png;base64,${first.b64_json}` : first.url!;
+    } finally {
+      window.clearTimeout(timeout);
+      window.clearInterval(progress);
+    }
+  }
+  async function requestThroughSite(attempt: number) {
     const form = new FormData();
     Object.entries(fields).forEach(([key, value]) => form.append(key, value));
     const requestTag = `${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}-${attempt}`;
     form.append('requestTag', requestTag);
-    const savedRelay = localStorage.getItem('soleform-relay');
-    if (savedRelay) {
-      const relay = JSON.parse(savedRelay) as { baseUrl?: string; apiKey?: string; model?: string };
-      if (relay.baseUrl) form.append('relayBaseUrl', relay.baseUrl);
-      if (relay.apiKey) form.append('relayApiKey', relay.apiKey);
-      if (relay.model) form.append('relayModel', relay.model);
-    }
+    appendRelay(form);
     files.forEach((file) => form.append('images', file, file.name));
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), CLIENT_DESIGN_TIMEOUT_MS);
@@ -1370,6 +1450,10 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
           for (const line of lines) {
             if (!line.trim()) continue;
             const record = JSON.parse(line) as DesignResponse;
+            if (record.type === 'accepted')
+              reportDesignProgress(fields, `已由网站转发，第 ${attempt + 1} 次尝试，正在等待图片服务`);
+            if (record.type === 'heartbeat')
+              reportDesignProgress(fields, `网站正在等待图片服务，第 ${attempt + 1} 次尝试，已等待 ${Math.floor(Number(record.elapsedMs || 0) / 1000)} 秒`);
             if (record.type === 'result' || record.type === 'error') result = record;
           }
           if (done) break;
@@ -1392,10 +1476,22 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
       window.clearTimeout(timeout);
     }
   }
+  let directAvailable = Boolean(relay.baseUrl && relay.apiKey);
   for (let attempt = 0; attempt < 2; attempt++) {
-    try { return await requestOnce(attempt); }
+    try {
+      if (directAvailable) {
+        try { return await requestDirect(attempt); }
+        catch (error) {
+          if (!(error instanceof DirectConnectionUnavailable)) throw error;
+          directAvailable = false;
+          reportDesignProgress(fields, '图片服务未开放浏览器直连，已切换网站转发');
+        }
+      }
+      return await requestThroughSite(attempt);
+    }
     catch (error) {
       if (!(error instanceof RelayGenerationError) || !error.retryable || attempt === 1) throw error;
+      reportDesignProgress(fields, `第 ${attempt + 1} 次未完成，正在自动续跑`);
     }
   }
   throw new Error('图片生成未返回结果。');
@@ -1647,6 +1743,15 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     designColorSignatures = useRef<Float32Array[]>([]);
   const d = drafts.find((item) => item.id === activeId) || drafts[0];
   const isAdmin = account?.role === 'admin';
+
+  useEffect(() => {
+    const showProgress = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      if (detail) setMessage(detail);
+    };
+    window.addEventListener('soleform-design-progress', showProgress);
+    return () => window.removeEventListener('soleform-design-progress', showProgress);
+  }, []);
 
   useEffect(() => {
     const previousSession = sessionStorage.getItem('soleform-relay');
@@ -2955,7 +3060,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.49</span>
+            开发日志 <span>V2.50</span>
           </Button>
         )}
         <Button

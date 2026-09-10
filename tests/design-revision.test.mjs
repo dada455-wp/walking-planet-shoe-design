@@ -54,6 +54,15 @@ test('slow image generation waits long enough and gives visible feedback', () =>
   assert.match(log, /慢速生图延长等待与状态反馈/);
 });
 
+test('slow generation bypasses the Sites request limit and reports elapsed time', () => {
+  assert.match(page, /transport', 'prepare-direct'/);
+  assert.match(page, /await fetch\(prepared\.endpoint/);
+  assert.match(page, /soleform-design-progress/);
+  assert.match(page, /已等待 \$\{Math\.floor\(\(Date\.now\(\) - startedAt\) \/ 1000\)\} 秒/);
+  assert.match(page, /图片服务未开放浏览器直连，已切换网站转发/);
+  assert.match(page, /第 \$\{attempt \+ 1\} 次未完成，正在自动续跑/);
+});
+
 test('finished views can regenerate selected derived angles without a repair prompt', () => {
   assert.match(page, /async function regenerateViews\(indices: number\[\] = picks\)/);
   assert.match(page, /index > 0/);
