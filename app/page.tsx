@@ -435,6 +435,15 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.52', date: '2026-09-10', title: '五视图主稿映射与原图纠偏',
+    items: [
+      '俯视、45°、后跟和左内侧改为只映射已通过的左外侧主稿，不再把风格 DNA 当成新一轮独立创作要求',
+      '整双鞋俯视图强制识别左右鞋与内外侧，将主稿已出现的外侧鞋帮、鞋头鞋面、外后跟和整条鞋带同步到所有真实可见部位',
+      '整双鞋 45° 逐块判断左右鞋的外侧与内侧，右脚外侧按解剖方向镜像主稿，所有可见内侧主体继续使用对应原图',
+      '左内侧明确写了无需生成时直接采用上传原图；鞋型核验失败会显示原因，并把偏移数据送入第二次自动纠正提示',
+    ],
+  },
+  {
     version: 'V2.51', date: '2026-09-10', title: '设计保险箱与关闭断网恢复',
     items: [
       '每次上传、任务状态变化以及主图或五视图返回后，自动把设计稿、生成图片、五张原鞋和材质选择保存到浏览器持久存储',
@@ -1663,7 +1672,13 @@ async function readSilhouette(source: File | string) {
   return { mask: foregroundSilhouette(context.getImageData(0, 0, width, height).data, width, height), width, height, aspectRatio };
 }
 
-class GeometryMismatchError extends Error {}
+class GeometryMismatchError extends Error {
+  correction: string;
+  constructor(message: string, correction: string) {
+    super(message);
+    this.correction = correction;
+  }
+}
 
 async function assertGeneratedGeometry(original: File, generated: string, angle: string) {
   const [reference, candidate] = await Promise.all([readSilhouette(original), readSilhouette(generated)]);
@@ -1671,14 +1686,22 @@ async function assertGeneratedGeometry(original: File, generated: string, angle:
   const check = compareSilhouettes(reference.mask, candidate.mask, reference.width, reference.height, strict);
   const aspectShift = Math.abs(Math.log(candidate.aspectRatio / reference.aspectRatio));
   if (!check.ok || aspectShift > 0.08) {
-    throw new GeometryMismatchError(`“${finishedViews.find(view => view.id === angle)?.label || angle}”与上传原图的鞋型、摆位或完整画幅不一致。`);
+    const label = finishedViews.find(view => view.id === angle)?.label || angle;
+    const overlap = Math.round(check.intersectionOverUnion * 100);
+    const shift = Math.round(check.maxBoundsShift * 1000) / 10;
+    const size = Math.round(check.areaRatio * 100);
+    throw new GeometryMismatchError(
+      `“${label}”与上传原图的鞋型、摆位或完整画幅不一致（轮廓重合 ${overlap}%、边界偏移 ${shift}%、画面占比 ${size}%）。`,
+      `The previous ${label} result failed registration: silhouette overlap ${overlap}%, maximum boundary shift ${shift}%, relative foreground area ${size}%, and aspect-ratio shift ${Math.round(aspectShift * 1000) / 10}%. Preserve the target original's two-dimensional shoe outlines, count, positions, scale, crop, spacing, overlap, rotations and canvas aspect exactly.`,
+    );
   }
 }
 
 async function callDesignApiWithGeometry(fields: Record<string, string>, files: File[]) {
   const originalIndex = fields.mode === 'master' || fields.mode === 'view' ? 0 : 1;
+  let geometryCorrection = fields.geometryCorrection || '';
   for (let attempt = 0; attempt < 2; attempt++) {
-    const image = await callDesignApi({ ...fields, nonce: `${fields.nonce || 'view'}-shape-${attempt}` }, files);
+    const image = await callDesignApi({ ...fields, geometryCorrection, nonce: `${fields.nonce || 'view'}-shape-${attempt}` }, files);
     try {
       await assertGeneratedGeometry(files[originalIndex], image, fields.targetView);
       return image;
@@ -1687,6 +1710,8 @@ async function callDesignApiWithGeometry(fields: Record<string, string>, files: 
         if (error instanceof GeometryMismatchError) throw new Error(`${error.message} 系统连续两次核验未通过，已拒收结果，请重试该设计。`);
         throw error;
       }
+      geometryCorrection = error.correction;
+      reportDesignProgress(fields, `第一次结果与上传原图的鞋型或摆位不一致，已拒收；正在按原图画布自动纠正`);
     }
   }
   throw new Error('生成图鞋型核验失败。');
@@ -3218,7 +3243,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.51</span>
+            开发日志 <span>V2.52</span>
           </Button>
         )}
         <Button

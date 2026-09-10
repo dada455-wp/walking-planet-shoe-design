@@ -87,4 +87,7 @@ test('finished views can regenerate selected derived angles without a repair pro
   assert.match(page, /重新生成所选角度/);
   assert.match(page, /无需填写返修要求/);
   assert.match(page, /未选角度保持不变/);
+  assert.match(page, /geometryCorrection = error\.correction/);
+  assert.match(page, /正在按原图画布自动纠正/);
+  assert.match(page, /轮廓重合 \$\{overlap\}%/);
 });

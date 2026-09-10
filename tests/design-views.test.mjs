@@ -102,14 +102,19 @@ test('delivery requires every manual approval; missing or failed checks cannot p
 test('45 degree and top respect occlusion, original pair arrangement and visible outer mapping', () => {
   const pair = views.targetViewContract('pair_45', 'view');
   assert.match(pair, /ORIGINAL_PAIR_45/);
-  assert.match(pair, /Do NOT force a right-outer\/left-inner arrangement/);
-  assert.match(pair, /LEFT OUTER, RIGHT INNER and a sliver of RIGHT OUTER/);
+  assert.match(pair, /one physical left shoe and one physical right shoe/);
+  assert.match(pair, /identify each visible patch as LEFT\/RIGHT plus OUTER\/LATERAL or INNER\/MEDIAL/);
+  assert.match(pair, /EVERY truly visible OUTER\/LATERAL patch/);
+  assert.match(pair, /Preserve EVERY visible INNER\/MEDIAL main panel/);
   assert.match(pair, /occluded design stays occluded/);
   const top = views.targetViewContract('pair_top', 'modify');
   assert.match(top, /ORIGINAL_PAIR_TOP/);
-  assert.match(top, /BOTH medial-side main panels, tongues, lining and soles unchanged/);
-  assert.match(top, /never flatten or wrap an outer graphic/);
-  assert.match(top, /exact shoe lengths, widths, toe directions, rotations, left\/right spacing, crop, openings, lace geometry and asymmetry/);
+  assert.match(top, /immutable overhead canvas/);
+  assert.match(top, /EVERY visible lateral rim and outer-upper patch/);
+  assert.match(top, /toe upper, exterior heel or complete laces/);
+  assert.match(top, /Keep BOTH medial-side main panels, tongues, lining, collar edges and soles unchanged/);
+  assert.match(top, /Never flatten, stretch or wrap an outer-side graphic/);
+  assert.match(top, /exact shoe lengths, widths, toe directions, rotations, left\/right spacing, crop, openings, lace geometry, overlap and asymmetry/);
 });
 
 test('left-inner stays on its matching original and permits only approved toe, heel or strap continuity', () => {
@@ -125,6 +130,7 @@ test('left-inner stays on its matching original and permits only approved toe, h
   assert.equal(views.leftInnerNeedsRendering('本款不增加绑带；左内侧可见延续：无需生成；鞋头策略：鞋头鞋面保留原色作为整体留白'), false);
   assert.equal(views.leftInnerNeedsRendering('本款不增加绑带；左内侧可见延续：需要生成；只延续主稿已经设计的鞋头鞋面'), true);
   assert.equal(views.leftInnerNeedsRendering('增加绑带；包绕鞋整体前半部分'), true);
+  assert.equal(views.leftInnerNeedsRendering('本款不增加绑带；左内侧可见延续：无需生成；整体鞋帮设计骨架：外侧后腰到前掌连续'), false);
   assert.equal(views.leftInnerNeedsRendering('旧稿；鞋头策略：鞋头鞋面延续主设计的新图案'), true);
   assert.equal(views.leftInnerNeedsRendering('旧稿；整体鞋帮设计骨架：外侧后腰到前掌连续'), true);
 });
@@ -189,8 +195,23 @@ test('route prepares a browser-direct request without starting the image relay',
     assert.equal(result.endpoint, 'https://relay.example/v1/images/edits');
     assert.equal(result.model, 'gpt-image-2');
     assert.match(result.prompt, /ORIGINAL_PAIR_TOP/);
+    assert.match(result.prompt, /DERIVED VIEW TRANSFER — HIGHEST PRIORITY/);
+    assert.doesNotMatch(result.prompt, /INDEPENDENT STYLE IDENTITY/);
     assert.equal(calls, 0);
   } finally { globalThis.fetch = saved; }
+});
+
+test('derived-view geometry retry returns an explicit original-canvas correction prompt', async () => {
+  const request = makeRequest('view', 'pair_45', {
+    transport: 'prepare-direct', imageCount: '6',
+    geometryCorrection: 'Previous pair moved and changed scale.',
+  });
+  const response = await route.POST(request);
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.match(result.prompt, /GEOMETRY CORRECTION AFTER A REJECTED ATTEMPT/);
+  assert.match(result.prompt, /Previous pair moved and changed scale/);
+  assert.match(result.prompt, /restart from the FIRST INPUT target original/);
 });
 
 test('actual route forwards every original with explicit roles for all output views and repairs', async () => {
