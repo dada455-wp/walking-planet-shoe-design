@@ -61,6 +61,7 @@ HARD PRODUCTION RULES — follow all of them:
 function buildPrompt(
   mode: ImageMode,
   theme: string,
+  styleDirective: string,
   dna: string,
   angle: string,
   instruction: string,
@@ -69,7 +70,7 @@ function buildPrompt(
   target: FinishedViewId,
   manifest: string,
 ) {
-  const identity = `Independent design theme: "${theme}". Design DNA: ${dna}. Any content labeled "实时规则" inside the Design DNA overrides optional style choices but never overrides the production hard rules or current target-view contract below. Creative randomness token: ${nonce || 'fresh-request'}. The token is not visible content and must never appear as text in the image.\nIMAGE ROLE MANIFEST (exact attachment order):\n${manifest}`;
+  const identity = `INDEPENDENT STYLE IDENTITY — HIGHEST CREATIVE PRIORITY AFTER THE PRODUCTION AND VIEW RULES: ${styleDirective || `设计主题：${theme}`}\nSTYLE ACCEPTANCE TEST: the style must be visibly recognizable through composition, dominant shapes, changed-region layout, edge language, detail density, surface craft and visual rhythm. Color changes, Logo recoloring or a different gradient alone do not satisfy the assigned style. Do not let reference DNA dilute this identity.\nIndependent design name: "${theme}". Supporting Design DNA: ${dna}. Any content labeled "实时规则" inside the Design DNA overrides optional style choices but never overrides the production hard rules, current target-view contract or the independent style identity above. Creative randomness token: ${nonce || 'fresh-request'}. The token is not visible content and must never appear as text in the image.\nIMAGE ROLE MANIFEST (exact attachment order):\n${manifest}`;
   const exclusions = avoid
     ? `\nOTHER DESIGNS AND RESERVED BATCH IDENTITIES TO KEEP DISTINCT FROM: ${avoid}. Do not reuse their dominant composition family, changed-region layout, coverage pattern, edge language, craft rhythm, marks or overall visual solution. Changing only the colors is a failed distinction.`
     : '';
@@ -142,6 +143,8 @@ export async function POST(request: Request) {
       .replace(/[^a-zA-Z0-9_-]/g, '')
       .slice(0, 80);
     const theme = String(incoming.get('theme') || '未命名主题').slice(0, 80);
+    const rawStyleDirective = incoming.get('styleDirective');
+    const styleDirective = (typeof rawStyleDirective === 'string' ? rawStyleDirective : '').slice(0, 4000);
     const dna = String(incoming.get('dna') || '');
     if (dna.length > 48000) return Response.json({ error: '当前启用的设计规则过多，请合并重复规则后重新设计。' }, { status: 400 });
     const angle = String(incoming.get('angle') || '左外侧').slice(0, 40);
@@ -164,7 +167,7 @@ export async function POST(request: Request) {
     outbound.append('model', config.model);
     outbound.append(
       'prompt',
-      buildPrompt(mode as ImageMode, theme, dna, angle, instruction, nonce, avoid, target as FinishedViewId, manifest),
+      buildPrompt(mode as ImageMode, theme, styleDirective, dna, angle, instruction, nonce, avoid, target as FinishedViewId, manifest),
     );
     outbound.append('quality', 'medium');
     outbound.append('size', '1536x1024');

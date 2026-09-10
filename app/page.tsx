@@ -93,6 +93,9 @@ type Draft = {
   dna: string;
   fingerprint: string;
   diversityKey?: string;
+  designStyle?: string;
+  designPalette?: string;
+  styleDirective?: string;
   nonce: string;
   batch: number;
   status: Status;
@@ -384,6 +387,15 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.47', date: '2026-09-10', title: '风格身份独立执行与批次多样性可核对',
+    items: [
+      '风格从长篇 DNA 中拆为独立最高创意指令，明确约束主形、覆盖区域、边缘语言、细节密度与工艺节奏；只换颜色判定失败',
+      '五款批次五种不同风格，十款批次至少八种且当前分配十种；十款以上按七成以上不同风格受控重复',
+      '每张设计图下方明确显示设计名称、设计风格与配色色系，生成时发送的身份可直接人工核对',
+      '同批构图相似阈值收紧，并把自动重试从两次增加到三次，减少同一构图只改颜色的结果',
+    ],
+  },
   {
     version: 'V2.46', date: '2026-09-10', title: 'Tiffany 蓝正式进入配色 DNA',
     items: [
@@ -1006,6 +1018,9 @@ function randomPick<T>(items: readonly T[]) {
 function creativeNonce() {
   return `${Date.now().toString(36)}-${crypto.randomUUID()}`;
 }
+function draftStyleDirective(draft: Draft) {
+  return draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
+}
 function draftSeed(
   index: number,
   batch: number,
@@ -1028,6 +1043,9 @@ function draftSeed(
   let productionPlan: ProductionPlan | undefined;
   let sourceDnaIds: string[] = [];
   let diversityKey = '';
+  let designStyle = '';
+  let designPalette = '';
+  let styleDirective = '';
   do {
     const family = diversityFamily || buildBatchDiversityPlan(1, randomIndex)[0];
     const theme = styleTheme || buildBatchStylePlan(1, randomIndex)[0];
@@ -1117,7 +1135,10 @@ function draftSeed(
       partner?.id || 'no-mix',
       targetStructure?.silhouette?.candidate || 'target-unclassified',
     ].join('|');
-    name = `${theme?.name || '自由风格'}｜${color?.name || '自由色系'}｜${randomPick(nameStarts)}${randomPick(nameEnds)} · ${String(randomIndex(900) + 100)}`;
+    name = `${randomPick(nameStarts)}${randomPick(nameEnds)} · ${String(randomIndex(900) + 100)}`;
+    designStyle = `${theme?.name || '自由风格'} · ${family?.name || '独立随机构图'}`;
+    designPalette = color?.name || '自由色系';
+    styleDirective = `本款唯一风格身份：${designStyle}。审美语言：${theme?.visualLanguage || styleSystem}。主构图必须符合：${family?.required || styleSystem}。表面工艺必须符合：${theme?.craftDirection || `${techniqueA}＋${techniqueB}`}。配色采用：${designPalette}，${color ? colorDnaPrompt(color, baseTone) : theme?.paletteDirection || palette}。禁止：${theme?.forbidden || '只换颜色'}；${family?.forbidden || '不得沿用同批其他款的构图'}。即使把成图转为灰度，也必须能从主形、覆盖区域、边缘语言、细节密度与工艺节奏辨认出本款风格；只改变颜色、Logo 颜色或渐变颜色均判定失败。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（每款必须遵守）：${liveRules
           .map((item) => `${item.name}：${item.summary}`)
@@ -1142,6 +1163,9 @@ function draftSeed(
     dna,
     fingerprint,
     diversityKey,
+    designStyle,
+    designPalette,
+    styleDirective,
     designDna: savedDna,
     productionPlan,
     sourceDnaIds,
@@ -2030,6 +2054,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           ...plan.fields,
           mode: 'master',
           theme: draft.name,
+          styleDirective: draftStyleDirective(draft),
           dna: draft.dna,
           angle: '左鞋外侧主图',
           targetView: 'left_outer',
@@ -2153,12 +2178,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         try {
           let image = '';
           const plan = planDesignImages('master', seed.originals);
-          for (let attempt = 0; attempt < 2; attempt++) {
+          for (let attempt = 0; attempt < 3; attempt++) {
             image = await callDesignApiWithGeometry(
               {
                 ...plan.fields,
                 mode: 'master',
                 theme: seed.name,
+                styleDirective: draftStyleDirective(seed),
                 dna: seed.dna,
                 angle: '左鞋外侧主图',
                 targetView: 'left_outer',
@@ -2172,7 +2198,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               designChangeMask(plan.files[0], image),
               designAccentColorSignature(image),
             ]);
-            const visuallyRepeated = designChangeMasks.current.some(existing => changeMaskSimilarity(existing, changeMask) >= 0.88);
+            const visuallyRepeated = designChangeMasks.current.some(existing => changeMaskSimilarity(existing, changeMask) >= 0.8);
             const colorRepeated = designColorSignatures.current.some(existing => colorDistributionSimilarity(existing, colorSignature) >= 0.96);
             if (!imageSignatures.current.has(signature) && !visuallyRepeated && !colorRepeated) {
               imageSignatures.current.add(signature);
@@ -2180,8 +2206,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               designColorSignatures.current.push(colorSignature);
               break;
             }
-            if (attempt === 1)
-              throw new Error('生成结果与本批其他款式的构图区域或实际强调色过于相似，已拒收；请单独重试该款。');
+            if (attempt === 2)
+              throw new Error('生成结果连续三次与本批其他款式的构图区域或实际强调色过于相似，已拒收；请单独重试该款。');
           }
           if (
             deletedDraftIds.current.has(seed.id) ||
@@ -2283,6 +2309,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 ...plan.fields,
                 mode: 'view',
                 theme: draft.name,
+                styleDirective: draftStyleDirective(draft),
                 dna: draft.dna,
                 angle: draftViewLabels(draft.viewVersion)[index],
                 targetView: finishedViews[index].id,
@@ -2584,6 +2611,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         ...plan.fields,
         mode: 'redesign',
         theme: nextName,
+        styleDirective: draftStyleDirective(source),
         dna: source.dna,
         angle: '左鞋外侧主设计稿',
         targetView: 'left_outer',
@@ -2655,6 +2683,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             ...plan.fields,
             mode: 'modify',
             theme: d.name,
+            styleDirective: draftStyleDirective(d),
             dna: d.dna,
             angle: draftViewLabels(d?.viewVersion)[index],
             targetView: finishedViews[index].id,
@@ -2733,6 +2762,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 ...plan.fields,
                 mode: 'view',
                 theme: d.name,
+                styleDirective: draftStyleDirective(d),
                 dna: d.dna,
                 angle: draftViewLabels(d.viewVersion)[index],
                 targetView: target,
@@ -2882,7 +2912,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.46</span>
+            开发日志 <span>V2.47</span>
           </Button>
         )}
         <Button
@@ -3273,7 +3303,11 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                         />
                         <div className="sf4-card-copy">
                           <span>{item.id} · 第 {item.batch} 批{item.revised ? ' · 修改稿' : ''}</span>
-                          <h2>{item.name}</h2>
+                          <div className="sf4-design-identity">
+                            <p><span>设计名称</span><strong>{item.name}</strong></p>
+                            <p><span>设计风格</span><strong>{item.designStyle || '旧稿未记录风格'}</strong></p>
+                            {item.designPalette && <p><span>配色色系</span><strong>{item.designPalette}</strong></p>}
+                          </div>
                           <strong>待制作评估 / 试样</strong>
                           {item.productionPlan && <details onClick={event => event.stopPropagation()}><summary>查看本款制作预案</summary>{item.productionPlan.regions.map(region => <p key={region.region}><b>{region.region}</b>：{region.method} {region.check}</p>)}<ol>{item.productionPlan.sequence.map(step => <li key={step}>{step}</li>)}</ol>{item.productionPlan.risks.map((risk, i) => <p key={i}>{risk}</p>)}<p>{item.productionPlan.evidence}</p></details>}
                           <p>{item.dna}</p>

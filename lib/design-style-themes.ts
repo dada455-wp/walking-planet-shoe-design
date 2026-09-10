@@ -49,9 +49,17 @@ function shuffled<T>(items: readonly T[], randomIndex: (length: number) => numbe
 
 export function buildBatchStylePlan(count: number, randomIndex: (length: number) => number) {
   const total = Math.max(0, Math.floor(count));
+  if (!total) return [];
+
+  // Small review batches should expose the breadth of the library immediately.
+  // Larger batches may repeat a style, but still keep most of the batch distinct.
+  const distinctTarget = total <= 10
+    ? total
+    : Math.min(designStyleThemes.length, Math.max(8, Math.ceil(total * 0.7)));
+  const selected = shuffled(designStyleThemes, randomIndex).slice(0, distinctTarget);
   const result: DesignStyleTheme[] = [];
   while (result.length < total) {
-    result.push(...shuffled(designStyleThemes, randomIndex).slice(0, total - result.length));
+    result.push(...shuffled(selected, randomIndex).slice(0, total - result.length));
   }
-  return result;
+  return shuffled(result, randomIndex);
 }

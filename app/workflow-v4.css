@@ -174,6 +174,10 @@
 .sf4-material-next span{font-size:13px}
 .sf4-material-next .inline-flex{font-size:14px}
 .sf4-card-copy>span{font-size:11px}
+.sf4-card-copy>.sf4-design-identity{display:grid;gap:5px;margin:7px 0 9px;padding:8px;border-radius:7px;background:#f0f1eb}
+.sf4-design-identity>p{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:baseline;gap:7px;margin:0!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+.sf4-design-identity span{font-size:11px;color:#747a73}
+.sf4-design-identity strong{font-size:13px;color:#171a1f;line-height:1.35}
 .sf4-grid .sf4-card-copy h2{font-size:18px}
 .sf4-grid .sf4-card-copy>p{font-size:12px;line-height:1.55;max-height:58px}
 .sf4-card-copy b,.sf4-card-copy em{font-size:11px}
