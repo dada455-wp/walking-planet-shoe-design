@@ -63,6 +63,20 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
   assert.match(page, /第 \$\{attempt \+ 1\} 次未完成，正在自动续跑/);
 });
 
+test('design recovery vault persists images, originals and interrupted task state', () => {
+  assert.match(page, /indexedDB\.open\(RECOVERY_DB, 1\)/);
+  assert.match(page, /objectStore\(RECOVERY_STORE\)\.put\(workspace, userId\)/);
+  assert.match(page, /drafts,/);
+  assert.match(page, /uploads: uploads\.map/);
+  assert.match(page, /status: wasInterrupted \? 'error'/);
+  assert.match(page, /URL\.createObjectURL\(item\.file\)/);
+  assert.match(page, /window\.addEventListener\('pagehide', flushRecovery\)/);
+  assert.match(page, /recoverySafeImage\(await requestDirect\(attempt\)\)/);
+  assert.match(page, /return fileToDataUrl\(await response\.blob\(\)\)/);
+  assert.match(page, /已从设计保险箱恢复/);
+  assert.match(page, /任务已存入设计保险箱/);
+});
+
 test('finished views can regenerate selected derived angles without a repair prompt', () => {
   assert.match(page, /async function regenerateViews\(indices: number\[\] = picks\)/);
   assert.match(page, /index > 0/);

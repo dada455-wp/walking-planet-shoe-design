@@ -112,6 +112,53 @@ type Draft = {
   // In-memory original evidence is fixed per design; never borrow later uploads.
   originals?: OriginalPhoto<File>[];
 };
+type RecoveryWorkspace = {
+  version: 1;
+  savedAt: string;
+  drafts: Draft[];
+  uploads: Array<Omit<Upload, 'url'> | undefined>;
+  selectedMaterials: string[];
+  direction: DesignDirection;
+  batch: number;
+  amount: number;
+  activeId: string;
+};
+const RECOVERY_DB = 'soleform-design-recovery-v1';
+const RECOVERY_STORE = 'workspaces';
+
+function openRecoveryDb() {
+  return new Promise<IDBDatabase>((resolve, reject) => {
+    const request = indexedDB.open(RECOVERY_DB, 1);
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains(RECOVERY_STORE))
+        request.result.createObjectStore(RECOVERY_STORE);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('无法打开设计恢复存储。'));
+  });
+}
+
+async function readRecoveryWorkspace(userId: string) {
+  const database = await openRecoveryDb();
+  try {
+    return await new Promise<RecoveryWorkspace | undefined>((resolve, reject) => {
+      const request = database.transaction(RECOVERY_STORE, 'readonly').objectStore(RECOVERY_STORE).get(userId);
+      request.onsuccess = () => resolve(request.result as RecoveryWorkspace | undefined);
+      request.onerror = () => reject(request.error || new Error('无法读取设计恢复记录。'));
+    });
+  } finally { database.close(); }
+}
+
+async function writeRecoveryWorkspace(userId: string, workspace: RecoveryWorkspace) {
+  const database = await openRecoveryDb();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const request = database.transaction(RECOVERY_STORE, 'readwrite').objectStore(RECOVERY_STORE).put(workspace, userId);
+      request.onsuccess = () => resolve();
+      request.onerror = () => reject(request.error || new Error('无法保存设计恢复记录。'));
+    });
+  } finally { database.close(); }
+}
 type MaterialSystem = {
   id: string;
   name: string;
@@ -387,6 +434,15 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.51', date: '2026-09-10', title: '设计保险箱与关闭断网恢复',
+    items: [
+      '每次上传、任务状态变化以及主图或五视图返回后，自动把设计稿、生成图片、五张原鞋和材质选择保存到浏览器持久存储',
+      '保险箱按登录账号隔离；重新打开网页会恢复原来的设计名称、DNA、各角度图片、检查状态与上传原图',
+      '浏览器关闭或断网时仍在等待的主图与角度会保留为可续跑任务，重新进入后明确标记并可点击“生成／继续”恢复',
+      '页面关闭时额外触发一次保存，并申请浏览器持久存储，降低自动清理造成的丢失风险',
+    ],
+  },
   {
     version: 'V2.50', date: '2026-09-10', title: '浏览器直连生图与逐十五秒进度反馈',
     items: [
@@ -1266,13 +1322,20 @@ async function detectShoeBaseTone(file?: File): Promise<ShoeBaseTone> {
     bitmap.close();
   }
 }
-function fileToDataUrl(file: File) {
+function fileToDataUrl(file: Blob) {
   return new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('左内侧原图读取失败。'));
-    reader.onerror = () => reject(new Error('左内侧原图读取失败。'));
+    reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('图片读取失败。'));
+    reader.onerror = () => reject(new Error('图片读取失败。'));
     reader.readAsDataURL(file);
   });
+}
+
+async function recoverySafeImage(image: string) {
+  if (image.startsWith('data:')) return image;
+  const response = await fetch(image);
+  if (!response.ok) throw new Error('生成图已返回，但无法写入设计保险箱。');
+  return fileToDataUrl(await response.blob());
 }
 
 async function exactImageSignature(image: string) {
@@ -1480,14 +1543,14 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       if (directAvailable) {
-        try { return await requestDirect(attempt); }
+        try { return await recoverySafeImage(await requestDirect(attempt)); }
         catch (error) {
           if (!(error instanceof DirectConnectionUnavailable)) throw error;
           directAvailable = false;
           reportDesignProgress(fields, '图片服务未开放浏览器直连，已切换网站转发');
         }
       }
-      return await requestThroughSite(attempt);
+      return await recoverySafeImage(await requestThroughSite(attempt));
     }
     catch (error) {
       if (!(error instanceof RelayGenerationError) || !error.retryable || attempt === 1) throw error;
@@ -1673,7 +1736,7 @@ function GeneratedImage({
       ) : (
         <div className="sf4-image-loading">
           <LoaderCircle />
-          <span>GPT 创作中 · 慢速模型可能需要 3–15 分钟，请保持页面打开</span>
+          <span>GPT 创作中 · 每 15 秒更新进度 · 任务已存入设计保险箱</span>
         </div>
       )}
     </div>
@@ -1741,6 +1804,10 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     imageSignatures = useRef(new Set<string>()),
     designChangeMasks = useRef<Uint8Array[]>([]),
     designColorSignatures = useRef<Float32Array[]>([]);
+  const recoveryLoaded = useRef(false);
+  const recoveryWriteChain = useRef<Promise<void>>(Promise.resolve());
+  const recoveryErrorShown = useRef(false);
+  const latestRecovery = useRef<RecoveryWorkspace | null>(null);
   const d = drafts.find((item) => item.id === activeId) || drafts[0];
   const isAdmin = account?.role === 'admin';
 
@@ -1752,6 +1819,97 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     window.addEventListener('soleform-design-progress', showProgress);
     return () => window.removeEventListener('soleform-design-progress', showProgress);
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    void navigator.storage?.persist?.();
+    void readRecoveryWorkspace(account.id).then((saved) => {
+      if (!active) return;
+      if (!saved || saved.version !== 1) {
+        recoveryLoaded.current = true;
+        return;
+      }
+      let interrupted = 0;
+      const restoredDrafts = (saved.drafts || []).map((draft) => {
+        const wasInterrupted = draft.status === 'waiting' || draft.status === 'generating';
+        const viewStatus = draft.viewStatus.map((status) => {
+          if (status !== 'generating') return status;
+          interrupted += 1;
+          return 'error' as Status;
+        });
+        if (wasInterrupted) interrupted += 1;
+        return {
+          ...draft,
+          imageUrl: draft.imageUrl || draft.views?.[0],
+          status: wasInterrupted ? 'error' as Status : draft.status,
+          viewStatus,
+        };
+      });
+      const restoredUploads = (saved.uploads || []).map((item) => item
+        ? { ...item, url: URL.createObjectURL(item.file) }
+        : undefined);
+      setDrafts(restoredDrafts);
+      setUploads(restoredUploads);
+      setReady(validOriginalSet(restoredUploads));
+      setSelectedMaterials(saved.selectedMaterials || []);
+      setDirection(saved.direction || { ...defaultDirection });
+      setBatch(saved.batch || 0);
+      setAmount(saved.amount || 5);
+      setActiveId(saved.activeId && restoredDrafts.some((draft) => draft.id === saved.activeId) ? saved.activeId : restoredDrafts[0]?.id || '');
+      setCenterTab(restoredDrafts.length ? 'designs' : 'materials');
+      if (restoredDrafts.length || validOriginalSet(restoredUploads))
+        setMessage(interrupted
+          ? `已从设计保险箱恢复 ${restoredDrafts.length} 款；${interrupted} 个生成步骤曾被关闭或断网打断，可点击对应设计“生成／继续”续跑。`
+          : restoredDrafts.length
+            ? `已从设计保险箱恢复 ${restoredDrafts.length} 款及全部已生成图片。`
+            : '已从设计保险箱恢复五张原鞋照片和材质选择，可以继续创作。');
+      recoveryLoaded.current = true;
+    }).catch(() => {
+      if (!active) return;
+      recoveryLoaded.current = true;
+      setMessage('设计保险箱暂时无法读取；本次生成仍会继续尝试保存。');
+    });
+    return () => { active = false; };
+  }, [account.id]);
+
+  useEffect(() => {
+    if (!recoveryLoaded.current) return;
+    const workspace: RecoveryWorkspace = {
+      version: 1,
+      savedAt: new Date().toISOString(),
+      drafts,
+      uploads: uploads.map((item) => item ? {
+        file: item.file,
+        name: item.name,
+        viewId: item.viewId,
+        assignedBy: item.assignedBy,
+      } : undefined),
+      selectedMaterials,
+      direction,
+      batch,
+      amount,
+      activeId,
+    };
+    latestRecovery.current = workspace;
+    recoveryWriteChain.current = recoveryWriteChain.current
+      .catch(() => undefined)
+      .then(() => writeRecoveryWorkspace(account.id, workspace))
+      .catch(() => {
+        if (!recoveryErrorShown.current) {
+          recoveryErrorShown.current = true;
+          setMessage('设计保险箱保存失败，可能是浏览器存储空间不足；请先下载已完成图片。');
+        }
+      });
+  }, [account.id, activeId, amount, batch, direction, drafts, selectedMaterials, uploads]);
+
+  useEffect(() => {
+    const flushRecovery = () => {
+      if (latestRecovery.current)
+        void writeRecoveryWorkspace(account.id, latestRecovery.current).catch(() => undefined);
+    };
+    window.addEventListener('pagehide', flushRecovery);
+    return () => window.removeEventListener('pagehide', flushRecovery);
+  }, [account.id]);
 
   useEffect(() => {
     const previousSession = sessionStorage.getItem('soleform-relay');
@@ -3060,7 +3218,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.50</span>
+            开发日志 <span>V2.51</span>
           </Button>
         )}
         <Button
