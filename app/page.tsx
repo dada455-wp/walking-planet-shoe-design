@@ -303,7 +303,7 @@ const wholePanelTechniques = [
   '鞋头鞋面完整裁片改色：以纯色或双色分区覆盖整个原裁片，前包边继续作为高磨损保护区',
   '外侧中腰完整主裁片改色：主色从边界覆盖到边界，邻接完整裁片使用辅色形成面积对比',
   '外侧后腰与外后跟完整裁片改色：以后段完整色块建立识别度，并向中腰安排完整辅色片',
-  '前中后多裁片整体配色：用两至四块完整原裁片建立主色、辅色、强调色层级',
+  '重点区域完整配色：在鞋头、中腰、外侧鞋帮、后腰或外后跟中选择一至三块完整原裁片建立主色、辅色、强调色层级',
   '完整裁片双色渐变：渐变覆盖整块原裁片且两端色清楚，不能缩成边缘光晕或局部色雾',
 ] as const;
 const outerUpperTreatments = [
@@ -315,7 +315,7 @@ const outerUpperTreatments = [
   '围绕原有 Logo 或结构线建立克制的轮廓色层，不复制参考品牌图形',
 ] as const;
 const wholePanelUpperTreatments = [
-  '选择两至四块现有外侧裁片做完整主辅色域；每块颜色都从真实边界覆盖到边界，并保留纹理、开孔、车线和原有结构',
+  '从鞋头、中腰、外侧鞋帮、后腰或外后跟任选一至三块现有裁片做完整色域；可以只突出一个区域，其余保持原样',
   '以完整外侧中腰皮革或合成革裁片为最大主色面，外侧前掌或后腰的另一块完整裁片承担辅色，强调色只负责连接',
   '把鞋头鞋面、中腰与后腰或外后跟的完整现有裁片组织成三段式大面积配色，主辅强调比例清楚且整体协调',
   '识别原鞋已有 TPU／塑料外覆件，把整个部件改成强调色；再用一块完整皮革或合成革鞋帮裁片承担主色',
@@ -333,12 +333,34 @@ const holisticUpperSystems = [
   '前后平衡系统：外侧前掌与后腰形成重量不同但语言相同的两端，中腰用连续线、渐变密度或留白把两端连接，避免只给每块裁片换一种颜色',
 ] as const;
 const wholePanelUpperSystems = [
-  '两片主辅系统：面积最大的完整外侧鞋帮裁片承担主色，第二块前掌或后腰完整裁片承担辅色，Logo 或鞋带只作小面积强调；主辅色面必须一眼可见',
-  '前中后三段系统：鞋头鞋面、中腰、后腰或外后跟各选择完整现有裁片形成三个大色面，以面积比例和冷暖关系连成一套设计',
-  '材质分区系统：皮革或合成革完整裁片承担主色，原有 TPU／塑料或非接地橡胶完整部件承担强调色，用材质光泽差异建立整体层级',
-  '中腰主场系统：完整外侧中腰裁片从接缝到接缝整体改色，外侧前掌与后腰分别用较小的完整色片平衡前后重量',
-  '后段识别系统：外侧后腰和外后跟完整色片组成后段主场，鞋头鞋面或中腰用一块完整辅色片回应，形成清晰前后关系',
+  '单区焦点系统：只选择鞋头、中腰、外侧鞋帮、后腰或外后跟中的一个完整原裁片重点改色，用与原鞋的明暗、冷暖或饱和度对比形成整体设计感；其他区域可保持原样',
+  '双区主辅系统：任选两个相隔或邻接的完整原裁片分别承担主色与辅色，中间区域可以完全保留原样',
+  '前中后三段系统：仅在适合当前鞋型时，鞋头鞋面、中腰、后腰或外后跟各选择完整现有裁片形成三个大色面',
+  '材质焦点系统：任选一块皮革、合成革、原有 TPU／塑料或非接地橡胶部件整体改色，以材质光泽和周围原色的反差形成焦点',
+  '单区渐变系统：任选一个完整原裁片承载清楚可见的渐变，其他区域保持原样或只在一块邻接裁片延续渐变终点色',
 ] as const;
+const wholePanelSystemsByFamily: Record<string, string> = {
+  鞋头主片整色: '鞋头单区焦点系统：只把鞋头鞋面完整原裁片改色，鞋头前包边和其余鞋帮保持原样，以强对比和留白形成整体感',
+  中腰主片整色: '中腰单区焦点系统：只把完整外侧中腰主裁片从接缝到接缝改色，前掌与后腰可以完全保留原样',
+  后腰后跟整色: '后段单区焦点系统：只把外侧后腰或外后跟的一块完整原裁片改色，以后段颜色重量形成识别度',
+  外侧鞋帮多片配色: '外侧鞋帮多片系统：选择两至三块完整鞋帮裁片形成主辅色面，其余区域保持原样并提供留白',
+  前中后三段配色: '前中后三段系统：鞋头鞋面、中腰、后腰或外后跟各选择一块完整原裁片形成连续配色',
+  皮革大色面: '皮革焦点系统：选择一至三块皮革或合成革完整原裁片整体着色，用原有皮纹、光泽与周围原色形成对比',
+  TPU塑件大色面: '塑件焦点系统：原鞋存在 TPU／塑料外覆件时只把该完整部件重点改色；不存在时只改一块适合着色的鞋帮主片',
+  橡胶覆片大色面: '橡胶焦点系统：原鞋存在非接地橡胶覆片时只把该完整部件重点改色；不存在时只改一块适合着色的鞋帮主片',
+  单区整片渐变: '单区渐变系统：任选一个完整原裁片从边界到边界做明显双色或三色渐变，其他区域保持原样或只延续终点色',
+};
+const wholePanelTechniquesByFamily: Record<string, readonly string[]> = {
+  鞋头主片整色: [wholePanelTechniques[3], '鞋头鞋面单块完整着色，以周围原色作为留白和对比，不要求其他部位改变'],
+  中腰主片整色: [wholePanelTechniques[4], wholePanelTechniques[0]],
+  后腰后跟整色: [wholePanelTechniques[5], '外侧后腰或外后跟单块完整着色，保留其边界、曲面明暗和原材质反光'],
+  外侧鞋帮多片配色: [wholePanelTechniques[6], wholePanelTechniques[0]],
+  前中后三段配色: [wholePanelTechniques[6], '前中后三个完整色面按冷暖、明暗或饱和度形成有主次的连续关系'],
+  皮革大色面: [wholePanelTechniques[0], '皮革一至三块完整表面着色，以不同面积和光泽形成整体层级'],
+  TPU塑件大色面: [wholePanelTechniques[1], '没有合适 TPU／塑料件时改为单块皮革或合成革主片完整着色'],
+  橡胶覆片大色面: [wholePanelTechniques[2], '没有合适非接地橡胶覆片时改为单块鞋帮主片完整着色'],
+  单区整片渐变: [wholePanelTechniques[7], '渐变只集中在一个重点完整裁片，也可让一块邻接裁片延续终点色'],
+};
 const strapTreatments = [
   '增加一条包绕鞋整体前半部分的功能绑带；绑带从鞋底前半部可用凹槽嵌入并回到鞋面，不能悬空经过鞋底接地区',
   '增加两段组成同一闭合路径的前掌绑带；整体包绕鞋前半部分并嵌入鞋底大纹路凹槽，避免绑带接触地面磨损',
@@ -429,6 +451,17 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.57', date: '2026-09-10', title: '整片比例与单区重点设计',
+    items: [
+      '整片／重点区域方案调整为五款三款、十款五款；更大批次按约一半分配，其他工艺风格继续保留',
+      '整片主模式改为选择一至三个区域，允许只重点设计鞋头、中腰、后腰后跟或外侧鞋帮中的一个部位，其余区域保持原样',
+      '单个完整色面通过明暗、冷暖、饱和度、面积、留白和材质光泽对比形成整体感，不再强制其他区域重复或呼应',
+      '新增单区整片渐变构图，渐变可以只落在一个完整原裁片，也可向一块邻接裁片延续终点色',
+      '不同整片构图改用对应部位的工艺指令，避免鞋头、中腰、TPU或橡胶方案之间出现随机冲突',
+      '91 项逻辑测试、1–30 条批量队列、类型检查和正式构建通过',
+    ],
+  },
   {
     version: 'V2.56', date: '2026-09-10', title: '整片改色成为批次主模式',
     items: [
@@ -1184,10 +1217,14 @@ function draftSeed(
       palette = randomPick(palettes),
       composition = randomPick(compositions),
       wholePanelMode = family?.wholePanel ?? randomIndex(5) < 3,
-      techniquePool = wholePanelMode ? wholePanelTechniques : techniques,
+      techniquePool = wholePanelMode ? wholePanelTechniquesByFamily[family?.name || ''] || wholePanelTechniques : techniques,
       techniqueA = randomPick(techniquePool),
-      outerUpperTreatment = randomPick(wholePanelMode ? wholePanelUpperTreatments : outerUpperTreatments),
-      holisticUpperSystem = randomPick(wholePanelMode ? wholePanelUpperSystems : holisticUpperSystems);
+      outerUpperTreatment = wholePanelMode && family?.required
+        ? `按“${family.name}”执行：${family.required}`
+        : randomPick(wholePanelMode ? wholePanelUpperTreatments : outerUpperTreatments),
+      holisticUpperSystem = wholePanelMode
+        ? wholePanelSystemsByFamily[family?.name || ''] || randomPick(wholePanelUpperSystems)
+        : randomPick(holisticUpperSystems);
     const strapFilter = strapPhotoPrefilter(targetStructure);
     const strapTreatment = strapFilter.eligible && randomIndex(4) === 0
       ? `${randomPick(strapTreatments)}；${strapFilter.note}；模型检查不到连续嵌入凹槽时必须取消绑带`
@@ -1272,7 +1309,7 @@ function draftSeed(
     designStyle = `${theme?.name || '自由风格'} · ${family?.name || '独立随机构图'}`;
     designPalette = color?.name || '自由色系';
     const surfaceRecolorDirective = wholePanelMode
-      ? '整片改色执行级别：主模式。此规则高于审美风格、参考 DNA、照片工艺、图形与历史做法。先识别鞋头鞋面、中腰、外侧鞋帮、后腰与外后跟的现有裁片，再按本款构图身份选择两至四块适合着色的完整裁片；皮革、合成革、TPU／塑料与非接地橡胶外覆件均可整件改色。每个选中部件必须从真实边界覆盖到边界并保留材质纹理、开孔、车线、反光和原结构。线条、描边、喷点、喷绘、飞溅、手画、笔触、做旧和 Logo 换色最多只能作为极少辅助，绝不能成为主视觉或代替大色面。'
+      ? '整片改色执行级别：主模式。此规则高于审美风格、参考 DNA、照片工艺、图形与历史做法。先识别鞋头鞋面、中腰、外侧鞋帮、后腰与外后跟的现有裁片，再按本款构图身份选择一至三块适合着色的完整裁片；允许只重点设计其中一个区域，其余区域保持原样，也允许组合几个区域。皮革、合成革、TPU／塑料与非接地橡胶外覆件均可整件改色。每个选中部件必须从真实边界覆盖到边界并保留材质纹理、开孔、车线、反光和原结构。用原鞋与改色区之间的明暗、冷暖、饱和度或材质光泽对比建立整体设计感；整片渐变可以成为单一区域的主视觉。线条、描边、喷点、喷绘、飞溅、手画、笔触、做旧和 Logo 换色最多只能作为极少辅助，绝不能代替重点色面。'
       : '整片改色执行级别：细节模式。按本款局部构图执行，但不得复用同批整片方案。';
     styleDirective = `${surfaceRecolorDirective}本款唯一风格身份：${designStyle}。审美语言：${theme?.visualLanguage || styleSystem}。主构图必须符合：${family?.required || styleSystem}。表面工艺必须符合：${wholePanelMode ? `${techniqueA}＋${techniqueB}` : theme?.craftDirection || `${techniqueA}＋${techniqueB}`}。已确认参考图提炼：${referenceStyleDna || '按本款审美风格建立独立主形和工艺层级'}。配色采用：${designPalette}，${color ? colorDnaPrompt(color, baseTone, wholePanelMode) : theme?.paletteDirection || palette}。禁止：${theme?.forbidden || '只换颜色'}；${family?.forbidden || '不得沿用同批其他款的构图'}。即使把成图转为灰度，也必须能从主形、覆盖区域、边缘语言、细节密度与工艺节奏辨认出本款风格；只改变 Logo 颜色或只做局部渐变均判定失败。`;
     const liveRuleText = liveRules.length
@@ -1285,7 +1322,7 @@ function draftSeed(
       : symbolFamily
       ? `文化来源：${symbolFamily.name}；原创符号：${symbol}；符号意义：${meaning}；符号必须同时服务于“${symbolFamily.name}＋${styleSystem}＋${meaning}”，只作为必要的叙事组成，不能像贴纸一样强加；只有“图形编码”体系允许出现少量原创数字或字母，其他体系严禁号码、日期、型号或文字`
       : `符号策略：本款不使用任何符号、数字、字母、日期、型号、文字或图腾；意义价值“${meaning}”只能通过配色、比例、材质、构图、喷色和留白表达`;
-    dna = `${surfaceRecolorDirective}${targetStructure ? targetShoeStructurePrompt(targetStructure) : '当前鞋型必须从上传左外侧原图重新判断'}；同批构图身份（最高优先视觉方向）：${family?.name || '独立随机'}；必须特征：${family?.required || styleSystem}；禁止退化：${family?.forbidden || '不得只换颜色'}；审美风格标签（必须实际落到画面）：${theme?.name || '自由风格'}；视觉语言：${theme?.visualLanguage || styleSystem}；风格色域：${theme?.paletteDirection || palette}；风格工艺：${wholePanelMode ? `${techniqueA} + ${techniqueB}` : theme?.craftDirection || `${techniqueA} + ${techniqueB}`}；风格禁区：${theme?.forbidden || '不得仅改色'}；同批其他设计会被分配不同构图身份和审美风格，本款不得借用它们的主构图、改动区域、覆盖方式、边缘语言或工艺节奏；${directionPrompt(direction)}；表达方式：${conceptMode.name}（${conceptMode.brief}）；整体鞋帮设计骨架：${holisticUpperSystem}；整片设计模式：${wholePanelMode ? '本款必须用两至四块完整现有裁片形成明显大色面，至少跨鞋头、中腰、外侧鞋帮、后腰或外后跟中的两个区域；适合的皮革、合成革、TPU／塑料和非接地橡胶外覆件可整体改色' : '本款可使用局部主形，但仍须形成完整外侧构图'}；整体性硬要求：先确定一个主视觉和贯穿外侧鞋帮的统一语言，再让至少两个不同部位以完整色面、相同边界、材质光泽或面积比例形成次级呼应；不能用线条、喷绘或手画代替整片改色；${leftInnerContinuity}；市場定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；意义价值：${crossDna?.meaning || meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；主要设计区域：左右外侧及外侧鞋帮；外侧鞋帮设计：${outerUpperTreatment}；绑带策略：${strapTreatment}；${innerViewRule}；情绪：${direction.emotion !== '自动' ? direction.emotion : crossDna ? reference!.emotion.join('、') : energy}；配色：${crossDna ? crossDna.colors.map(c => `${c.name} ${c.percent}%`).join(' / ') : palette}；比例：${crossDna ? '按本款已变异比例，原参考比例仅作来源证据' : distribution}；构图：${direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition}；工艺：${wholePanelMode ? `${techniqueA} + ${techniqueB}` : crossDna ? reference!.techniques.join(' + ') : `${techniqueA} + ${techniqueB}`}；${symbolBrief}；Logo策略：${logoStrategy}；鞋带必须整条统一改色或完整保留原色；鞋头策略：${toe}${libraryIdea}；DNA血缘：${sourceDnaIds.join(', ')}；${partner ? `跨品类表达来源：${partner.name}，只借其构图，不混入其配色、图形、Logo或工艺` : '使用单一参考关系'}；历史成品因素只作为可选基因；整片主模式必须舍弃与完整改色冲突的渐变、做旧、喷点、笔触、手画或遮罩候选，细节模式才可择一转译；参考文字不覆盖本批方向；整体设计骨架、构图和工艺变化优先于配色差异${liveRuleText}`;
+    dna = `${surfaceRecolorDirective}${targetStructure ? targetShoeStructurePrompt(targetStructure) : '当前鞋型必须从上传左外侧原图重新判断'}；同批构图身份（最高优先视觉方向）：${family?.name || '独立随机'}；必须特征：${family?.required || styleSystem}；禁止退化：${family?.forbidden || '不得只换颜色'}；审美风格标签（必须实际落到画面）：${theme?.name || '自由风格'}；视觉语言：${theme?.visualLanguage || styleSystem}；风格色域：${theme?.paletteDirection || palette}；风格工艺：${wholePanelMode ? `${techniqueA} + ${techniqueB}` : theme?.craftDirection || `${techniqueA} + ${techniqueB}`}；风格禁区：${theme?.forbidden || '不得仅改色'}；同批其他设计会被分配不同构图身份和审美风格，本款不得借用它们的主构图、改动区域、覆盖方式、边缘语言或工艺节奏；${directionPrompt(direction)}；表达方式：${conceptMode.name}（${conceptMode.brief}）；整体鞋帮设计骨架：${holisticUpperSystem}；整片设计模式：${wholePanelMode ? '本款必须在鞋头、中腰、外侧鞋帮、后腰或外后跟中任选一至三块完整现有裁片形成明显重点色面；允许只设计一个区域并让其他区域保持原样，也允许组合几个区域；适合的皮革、合成革、TPU／塑料和非接地橡胶外覆件可整体改色或做整片渐变' : '本款可使用局部主形，但仍须形成完整外侧构图'}；整体性硬要求：${wholePanelMode ? '一个完整重点色面即可成为主视觉，用对比度、面积、留白和材质光泽建立整体感；不强制其他部位呼应或同时改色' : '先确定一个主视觉和贯穿外侧鞋帮的统一语言，再让至少两个不同部位以相同边界、曲率、密度或收尾方式形成次级呼应'}；不能用线条、喷绘或手画代替指定的完整重点色面；${leftInnerContinuity}；市場定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；意义价值：${crossDna?.meaning || meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；主要设计区域：左右外侧及外侧鞋帮；外侧鞋帮设计：${outerUpperTreatment}；绑带策略：${strapTreatment}；${innerViewRule}；情绪：${direction.emotion !== '自动' ? direction.emotion : crossDna ? reference!.emotion.join('、') : energy}；配色：${crossDna ? crossDna.colors.map(c => `${c.name} ${c.percent}%`).join(' / ') : palette}；比例：${crossDna ? '按本款已变异比例，原参考比例仅作来源证据' : distribution}；构图：${direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition}；工艺：${wholePanelMode ? `${techniqueA} + ${techniqueB}` : crossDna ? reference!.techniques.join(' + ') : `${techniqueA} + ${techniqueB}`}；${symbolBrief}；Logo策略：${logoStrategy}；鞋带必须整条统一改色或完整保留原色；鞋头策略：${toe}${libraryIdea}；DNA血缘：${sourceDnaIds.join(', ')}；${partner ? `跨品类表达来源：${partner.name}，只借其构图，不混入其配色、图形、Logo或工艺` : '使用单一参考关系'}；历史成品因素只作为可选基因；整片主模式必须舍弃与指定重点色面冲突的做旧、喷点、笔触、手画或遮罩候选；整片渐变可按本款构图身份作为重点设计；细节模式才可自由择一转译；参考文字不覆盖本批方向；整体设计骨架、构图和工艺变化优先于配色差异${liveRuleText}`;
     dna = `审美风格执行优先级：${theme?.name || '自由风格'}必须同时改变视觉语言、主构图感受和表面工艺；优先采用${theme?.paletteDirection || palette}，参考 DNA 配色只保留可用比例关系并向该色域转译，不得用参考配色冲掉本款风格；${dna}`;
     dna = `批次色彩分流（高优先级且必须可见）：${color ? colorDnaPrompt(color, baseTone, wholePanelMode) : '使用独立于同批其他款的主辅强调色关系'}；同批其他款拥有不同色系DNA，本款不得复用其主辅色组合、面积比例、Logo描边颜色或渐变路径；${dna}`;
     productionPlan = makeProductionPlan({ expression: direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition, techniques: wholePanelMode ? [techniqueA, techniqueB] : crossDna ? reference!.techniques : [techniqueA, techniqueB], materials: materialBrief, sourceProduction: crossDna?.production, rules: liveRules.map(rule => `${rule.name}：${rule.summary}`) });
@@ -3137,7 +3174,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.56</span>
+            开发日志 <span>V2.57</span>
           </Button>
         )}
         <Button

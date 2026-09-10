@@ -8,20 +8,25 @@ const cyclingRandom = () => {
   return length => value++ % length;
 };
 
-test('a five-design batch assigns four true full-panel recolor families', () => {
+test('a five-design batch assigns three true full-panel recolor families', () => {
   const plan = buildBatchDiversityPlan(5, cyclingRandom());
   assert.equal(plan.length, 5);
   assert.equal(new Set(plan.map(item => item.name)).size, 5);
-  assert.equal(plan.filter(item => item.wholePanel).length, 4);
+  assert.equal(plan.filter(item => item.wholePanel).length, 3);
   assert.ok(plan.filter(item => item.wholePanel).every(item => /完整|整片/.test(item.required)));
   assert.ok(plan.filter(item => item.wholePanel).every(item => /线|描|喷|飞溅|手绘|图案/.test(item.forbidden)));
+});
+
+test('a ten-design batch assigns exactly five full-panel designs', () => {
+  const plan = buildBatchDiversityPlan(10, cyclingRandom());
+  assert.equal(plan.filter(item => item.wholePanel).length, 5);
 });
 
 test('the thirty-design option cycles through every diverse family without missing assignments', () => {
   const plan = buildBatchDiversityPlan(30, cyclingRandom());
   assert.equal(plan.length, 30);
   assert.ok(plan.every(item => item.name && item.required && item.forbidden));
-  assert.equal(plan.filter(item => item.wholePanel).length, 24);
+  assert.equal(plan.filter(item => item.wholePanel).length, 15);
   assert.ok(new Set(plan.map(item => item.name)).size >= 12);
 });
 

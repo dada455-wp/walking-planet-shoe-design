@@ -80,10 +80,10 @@ test('bold whole-panel design is frequent, explicit and still preserves real con
   const diversity = readFileSync(new URL('../lib/design-diversity.ts', import.meta.url), 'utf8');
   const migration = readFileSync(new URL('../drizzle/0009_v242_bold_whole_panel_design.sql', import.meta.url), 'utf8');
   assert.match(page, /wholePanelMode = family\?\.wholePanel \?\? randomIndex\(5\) < 3/);
-  for (const phrase of ['两片主辅系统', '前中后三段系统', '材质分区系统', '中腰主场系统', '后段识别系统', '两至四块完整现有裁片']) assert.ok(page.includes(phrase), phrase);
+  for (const phrase of ['单区焦点系统', '双区主辅系统', '前中后三段系统', '材质焦点系统', '单区渐变系统', '一至三块完整原裁片']) assert.ok(page.includes(phrase), phrase);
   for (const phrase of ['鞋头主片整色', '中腰主片整色', '后腰后跟整色', '皮革大色面', 'TPU塑件大色面', '橡胶覆片大色面']) assert.ok(diversity.includes(phrase), phrase);
   for (const phrase of ['COMPLETE EXISTING outer panel', 'full-panel spray', 'Do not reduce a DNA-selected whole-panel concept to a small local accent', 'Preserve every original panel boundary']) assert.ok(route.includes(phrase), phrase);
-  for (const phrase of ['FULL-PANEL SURFACE RECOLOR', 'TWO TO FOUR suitable COMPLETE EXISTING panels', 'MUST NOT become the main visual language']) assert.ok(route.includes(phrase), phrase);
+  for (const phrase of ['FULL-PANEL SURFACE RECOLOR', 'ONE TO THREE suitable COMPLETE EXISTING panels', 'may emphasize only ONE region', 'An assigned full-panel gradient may be the dominant treatment']) assert.ok(route.includes(phrase), phrase);
   for (const phrase of ['整片改色', '整片喷涂', '整片渐变', '跨裁片连续色场', '不能新增、删除或抹平结构']) assert.ok(migration.includes(phrase), phrase);
 });
 

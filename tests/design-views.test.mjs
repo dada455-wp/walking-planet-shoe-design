@@ -201,7 +201,7 @@ test('route prepares a browser-direct request without starting the image relay',
   } finally { globalThis.fetch = saved; }
 });
 
-test('full-panel master prompt overrides spray and drawing with two to four complete recolored surfaces', async () => {
+test('full-panel master prompt permits one independent focus or several complete recolored surfaces', async () => {
   const request = makeRequest('master', 'left_outer', {
     transport: 'prepare-direct', imageCount: '5',
     styleDirective: '整片改色执行级别：主模式。中腰主片整色。',
@@ -211,8 +211,9 @@ test('full-panel master prompt overrides spray and drawing with two to four comp
   assert.equal(response.status, 200);
   const result = await response.json();
   assert.match(result.prompt, /FULL-PANEL SURFACE RECOLOR — FINAL CREATIVE PRIORITY/);
-  assert.match(result.prompt, /TWO TO FOUR suitable COMPLETE EXISTING panels/);
-  assert.match(result.prompt, /MUST NOT become the main visual language/);
+  assert.match(result.prompt, /ONE TO THREE suitable COMPLETE EXISTING panels/);
+  assert.match(result.prompt, /may emphasize only ONE region/);
+  assert.match(result.prompt, /leave every other region unchanged/);
   assert.match(result.prompt, /suppress that conflicting instruction/);
 });
 
@@ -289,10 +290,10 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.match(outbound.get('prompt'), /editable OUTER UPPER/);
         assert.match(outbound.get('prompt'), /WHOLE-DESIGN COHERENCE IS MANDATORY/);
         assert.match(outbound.get('prompt'), /one dominant outer-upper visual idea/);
-        assert.match(outbound.get('prompt'), /at least two secondary regions/);
-        assert.match(outbound.get('prompt'), /complete-panel dominant\/support\/accent colors/);
-        assert.match(outbound.get('prompt'), /a coherent set of large existing color surfaces is the intended finished design/);
-        assert.match(outbound.get('prompt'), /do not force linework, spray, drawing, symbols, distressing or extra visual effects/);
+        assert.match(outbound.get('prompt'), /may focus on ONE complete toe, midfoot, outer-upper, rear-quarter or exterior-heel panel/);
+        assert.match(outbound.get('prompt'), /A single high-contrast full-panel color or full-panel gradient can be the finished design/);
+        assert.match(outbound.get('prompt'), /never force secondary echoes/);
+        assert.match(outbound.get('prompt'), /Do not force linework, spray, drawing, symbols, distressing or extra visual effects/);
         assert.match(outbound.get('prompt'), /STRAP MULTI-CONDITION GATE/);
         assert.match(outbound.get('prompt'), /high-top.*sole is thick enough.*large\/deep tread.*continuous recessed groove or channel/);
         assert.match(outbound.get('prompt'), /If any condition is absent, ambiguous, hidden or merely inferred, OMIT THE STRAP/);

@@ -7,14 +7,15 @@ export type DesignDiversityFamily = {
 };
 
 export const wholePanelDiversityFamilies: readonly DesignDiversityFamily[] = [
-  { name: '鞋头主片整色', wholePanel: true, style: '鞋头色面：鞋头鞋面完整裁片从边界到边界整体换色，中腰用第二完整色面平衡', required: '鞋头鞋面与至少一块中腰现有裁片完整改色，清楚形成前重后轻或前后对照', forbidden: '禁止用线条、描边、喷点、飞溅、手绘或小 Logo 换色代替完整色面' },
-  { name: '中腰主片整色', wholePanel: true, style: '中腰色面：面积最大的外侧中腰皮革或合成革裁片整体换色，前后区域用完整辅色片承接', required: '中腰主裁片必须从接缝到接缝高覆盖改色，另有一块前掌或后腰完整辅色裁片', forbidden: '禁止把主色缩到结构线、Logo 周边、渐变光晕或局部喷绘' },
-  { name: '后腰后跟整色', wholePanel: true, style: '后段色面：外侧后腰与外后跟现有完整裁片组成高辨识度后段色块，向中腰递减', required: '完整改色外侧后腰或外后跟，并用一块中腰完整裁片建立主辅面积关系', forbidden: '禁止只有后跟小点缀、细边滚色、文字、线稿或颗粒效果' },
+  { name: '鞋头主片整色', wholePanel: true, style: '鞋头色面：只把鞋头鞋面完整裁片从边界到边界整体换色，以原色周边留白形成强对比和整体感', required: '鞋头鞋面完整原裁片独立成为高覆盖主视觉；其他区域可以保持原样或只作极少呼应', forbidden: '禁止用线条、描边、喷点、飞溅、手绘或小 Logo 换色代替完整鞋头色面' },
+  { name: '中腰主片整色', wholePanel: true, style: '中腰色面：只把面积最大的外侧中腰皮革或合成革裁片整体换色，以原色前后区域衬托主色', required: '中腰主裁片必须从接缝到接缝高覆盖改色；前掌与后腰允许完整保留原样', forbidden: '禁止把主色缩到结构线、Logo 周边、渐变光晕或局部喷绘' },
+  { name: '后腰后跟整色', wholePanel: true, style: '后段色面：外侧后腰或外后跟的一块完整裁片成为高辨识度后段色块，其他区域克制留白', required: '外侧后腰或外后跟至少一块完整原裁片独立改色，并与原鞋主色形成清楚对比', forbidden: '禁止只有后跟小点缀、细边滚色、文字、线稿或颗粒效果' },
   { name: '外侧鞋帮多片配色', wholePanel: true, style: '鞋帮配色：外侧鞋帮两至四块完整现有裁片分别承担主色、辅色和强调色', required: '至少两块不同位置的完整外侧鞋帮裁片从边界到边界改色，颜色面积层级必须一眼可见', forbidden: '禁止平均碎片化、只改鞋带和 Logo、只画线或只在边缘喷色' },
   { name: '前中后三段配色', wholePanel: true, style: '三段色域：鞋头鞋面、中腰、后腰或外后跟以三个完整原裁片形成前中后连续配色', required: '前、中、后三个区域各至少一块完整现有裁片改色，使用明确的主色、辅色、强调色比例', forbidden: '禁止用贯穿线、手绘轨迹或雾化背景假装覆盖三个区域' },
-  { name: '皮革大色面', wholePanel: true, style: '皮革色块：识别皮革或合成革原裁片并做完整表面着色，以不同光泽的主辅色组织整鞋外侧', required: '至少两块适合着色的皮革或合成革完整原裁片整体换色，同时保留皮纹、压纹、开孔和车线', forbidden: '禁止换材、抹平皮纹、只加图案、干刷痕迹或细线描边' },
-  { name: 'TPU塑件大色面', wholePanel: true, style: '塑件色块：把原鞋已有 TPU 或塑料外覆件作为完整强调色面，并以一块鞋帮主色片配合', required: '已有 TPU／塑料件必须整体改色且保留边界、光泽和结构，邻接完整鞋帮裁片承担主色', forbidden: '禁止新增塑料结构、只改塑件小边缘、用荧光线或喷雾代替整体着色' },
-  { name: '橡胶覆片大色面', wholePanel: true, style: '橡胶色块：把原鞋已有非接地橡胶包覆或装饰件整体换色，与鞋头或中腰完整裁片构成材质对比', required: '已有非接地橡胶覆片完整改色并保留颗粒与哑光质感，同时至少一块鞋头或中腰完整裁片换色', forbidden: '禁止改鞋底接地面、伪造橡胶件、只做橡胶描边或用飞溅遮盖纹理' },
+  { name: '皮革大色面', wholePanel: true, style: '皮革色块：识别一至三块皮革或合成革原裁片并做完整表面着色，以色面面积和光泽对比组织外侧', required: '至少一块适合着色的皮革或合成革完整原裁片整体换色，同时保留皮纹、压纹、开孔和车线', forbidden: '禁止换材、抹平皮纹、只加图案、干刷痕迹或细线描边' },
+  { name: 'TPU塑件大色面', wholePanel: true, style: '塑件色块：只把原鞋已有 TPU 或塑料外覆件作为完整强调色面，周边可保持原样', required: '已有 TPU／塑料件整体改色且保留完整边界、光泽和结构；不存在合适部件时改用单块皮革主片', forbidden: '禁止新增塑料结构、只改塑件小边缘、用荧光线或喷雾代替整体着色' },
+  { name: '橡胶覆片大色面', wholePanel: true, style: '橡胶色块：只把原鞋已有非接地橡胶包覆或装饰件整体换色，以材质反差形成焦点', required: '已有非接地橡胶覆片完整改色并保留颗粒与哑光质感；不存在合适部件时改用单块鞋帮主片', forbidden: '禁止改鞋底接地面、伪造橡胶件、只做橡胶描边或用飞溅遮盖纹理' },
+  { name: '单区整片渐变', wholePanel: true, style: '单区渐变：在鞋头、中腰、外侧鞋帮或后腰后跟中任选一个完整原裁片承载明显渐变，其他区域留白', required: '一个选定完整原裁片从边界到边界呈现清楚的双色或三色渐变，也可再选择一块邻接裁片延续终点色', forbidden: '禁止把渐变缩成 Logo 光晕、细边、局部喷雾或同时铺满所有区域' },
 ] as const;
 
 export const detailDiversityFamilies: readonly DesignDiversityFamily[] = [
@@ -46,7 +47,7 @@ function takeAcrossShuffledCycles<T>(items: readonly T[], count: number, randomI
 
 export function buildBatchDiversityPlan(count: number, randomIndex: (length: number) => number) {
   const total = Math.max(0, Math.floor(count));
-  const wholePanelCount = Math.ceil(total * 0.8);
+  const wholePanelCount = Math.ceil(total * 0.5);
   return shuffled([
     ...takeAcrossShuffledCycles(wholePanelDiversityFamilies, wholePanelCount, randomIndex),
     ...takeAcrossShuffledCycles(detailDiversityFamilies, total - wholePanelCount, randomIndex),
