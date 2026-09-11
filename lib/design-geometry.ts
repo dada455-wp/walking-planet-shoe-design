@@ -40,9 +40,11 @@ export function compareSilhouettes(reference: Uint8Array, candidate: Uint8Array,
     areaRatio: referenceArea ? candidateArea / referenceArea : 0,
     maxBoundsShift: Math.max(...shifts),
   };
-  const minimumOverlap = strict ? 0.82 : 0.76;
-  const maximumShift = strict ? 0.035 : 0.045;
-  const areaTolerance = strict ? [0.84, 1.16] : [0.8, 1.22];
+  // Color edits change which near-white edge pixels are counted as foreground.
+  // Reject only gross pose/scale changes here; fine registration remains a human check.
+  const minimumOverlap = strict ? 0.72 : 0.68;
+  const maximumShift = strict ? 0.06 : 0.075;
+  const areaTolerance = strict ? [0.75, 1.3] : [0.7, 1.35];
   return { ...result, ok: result.intersectionOverUnion >= minimumOverlap && result.maxBoundsShift <= maximumShift && result.areaRatio >= areaTolerance[0] && result.areaRatio <= areaTolerance[1] };
 }
 

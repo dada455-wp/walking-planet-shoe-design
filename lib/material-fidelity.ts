@@ -65,8 +65,11 @@ export function measurePorousMaterialRecolor(
 }
 
 export function hasBroadPorousMaterialRecolor(metrics: PorousRecolorMetrics) {
-  return metrics.porousPixelRatio >= 0.04
-    && metrics.porousCells >= 3
-    && metrics.strongChangedRatio >= 0.42
-    && metrics.broadlyChangedCellRatio >= 0.5;
+  // Texture alone cannot reliably distinguish mesh from stitched leather or TPU.
+  // Moderate scores remain for human review; only near-whole, spatially broad
+  // recoloring is certain enough to reject automatically.
+  return metrics.porousPixelRatio >= 0.06
+    && metrics.porousCells >= 4
+    && metrics.strongChangedRatio >= 0.7
+    && metrics.broadlyChangedCellRatio >= 0.7;
 }

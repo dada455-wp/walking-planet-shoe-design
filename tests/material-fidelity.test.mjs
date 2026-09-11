@@ -36,6 +36,15 @@ test('small local thin-spray accent on mesh remains acceptable', () => {
   assert.equal(hasBroadPorousMaterialRecolor(metrics), false);
 });
 
+test('moderate texture-region change remains for human review instead of automatic rejection', () => {
+  const metrics = fixture(({ candidate, offset, x, mesh }) => {
+    if (!mesh || x >= 16) return;
+    candidate[offset] = 30; candidate[offset + 1] = 145; candidate[offset + 2] = 210;
+  });
+  assert.ok(metrics.strongChangedRatio > 0.4 && metrics.strongChangedRatio < 0.7);
+  assert.equal(hasBroadPorousMaterialRecolor(metrics), false);
+});
+
 test('large recolor on a smooth eligible overlay does not look like broad mesh recolor', () => {
   const metrics = fixture(({ candidate, offset, mesh }) => {
     if (mesh) return;

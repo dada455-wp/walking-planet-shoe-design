@@ -13,6 +13,15 @@ test('shoe silhouette accepts an unchanged in-place paint result', () => {
   assert.equal(compareSilhouettes(mask, mask, 100, 60, true).ok, true);
 });
 
+test('shoe silhouette accepts moderate foreground expansion caused by recoloring pale panels', () => {
+  const original = rectangle(100, 60, 20, 15, 79, 44);
+  const recolored = rectangle(100, 60, 14, 14, 85, 45);
+  const check = compareSilhouettes(original, recolored, 100, 60);
+  assert.ok(check.intersectionOverUnion > 0.75);
+  assert.ok(check.areaRatio > 1.24);
+  assert.equal(check.ok, true);
+});
+
 test('shoe silhouette rejects shifted or resized geometry', () => {
   const original = rectangle(100, 60, 12, 14, 87, 48);
   assert.equal(compareSilhouettes(original, rectangle(100, 60, 20, 14, 95, 48), 100, 60).ok, false);
