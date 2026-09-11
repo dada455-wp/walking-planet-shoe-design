@@ -32,7 +32,8 @@ test('no-graphic and logo choices become explicit generation instructions withou
   assert.match(prompt, /禁止图形、符号/);
   assert.match(prompt, /Logo保持原颜色、位置、大小、完整轮廓与比例/);
   assert.match(prompt, /所有制作及原鞋保护规则仍然有效/);
-  assert.match(prompt, /一个主视觉、两个次级呼应/);
+  assert.match(prompt, /至少包含一个清楚主视觉/);
+  assert.match(prompt, /不强制跨部位呼应/);
   assert.match(prompt, /完整现有外侧裁片整片改色、整片喷涂或整片渐变/);
   assert.match(prompt, /不能把所有裁片平均平涂成互不相关的颜色/);
   assert.match(prompt, /不代表通过独立视觉审稿/);

@@ -8,27 +8,29 @@ const cyclingRandom = () => {
   return length => value++ % length;
 };
 
-test('a five-design batch assigns three true full-panel recolor families', () => {
+const expressiveFamilies = new Set(['鞋帮图案联动', '有机生长网络', '手势笔触叙事', '雾化喷涂流场', '手工做旧擦染']);
+
+test('a five-design batch is led by color and limits expressive graphics to one', () => {
   const plan = buildBatchDiversityPlan(5, cyclingRandom());
   assert.equal(plan.length, 5);
   assert.equal(new Set(plan.map(item => item.name)).size, 5);
-  assert.equal(plan.filter(item => item.wholePanel).length, 3);
+  assert.equal(plan.filter(item => item.wholePanel && item.name !== '鞋帮图案联动').length, 2);
+  assert.equal(plan.filter(item => expressiveFamilies.has(item.name)).length, 1);
   assert.ok(plan.filter(item => item.wholePanel).every(item => /完整|整片/.test(item.required)));
   assert.ok(plan.filter(item => item.wholePanel).every(item => /皮革|合成革|TPU|橡胶|网布|飞织|开放针织/.test(`${item.style}${item.required}${item.forbidden}`)));
 });
 
-test('a ten-design batch assigns exactly five full-panel designs', () => {
+test('a ten-design batch keeps four color families and at most two expressive families', () => {
   const plan = buildBatchDiversityPlan(10, cyclingRandom());
-  assert.equal(plan.filter(item => item.wholePanel).length, 5);
+  assert.equal(plan.filter(item => item.wholePanel && item.name !== '鞋帮图案联动').length, 4);
+  assert.equal(plan.filter(item => expressiveFamilies.has(item.name)).length, 2);
 });
 
-test('five-or-more batches reserve an outer-upper graphic combination family', () => {
+test('five-or-more batches reserve a small expressive share without forcing upper graphics', () => {
   for (const count of [5, 10, 15, 20, 30]) {
     const plan = buildBatchDiversityPlan(count, cyclingRandom());
-    const graphic = plan.find(item => item.name === '鞋帮图案联动');
-    assert.ok(graphic, `missing graphic family for ${count}`);
-    assert.match(graphic.required, /完整外侧鞋帮原裁片/);
-    assert.match(graphic.required, /Logo 配色／外描边|相邻实体裁片/);
+    assert.equal(plan.filter(item => expressiveFamilies.has(item.name)).length, Math.floor(count * 0.2));
+    assert.ok(plan.filter(item => item.name === '鞋帮图案联动').length <= Math.floor(count * 0.2));
   }
 });
 
@@ -46,7 +48,7 @@ test('the thirty-design option cycles through every diverse family without missi
   const plan = buildBatchDiversityPlan(30, cyclingRandom());
   assert.equal(plan.length, 30);
   assert.ok(plan.every(item => item.name && item.required && item.forbidden));
-  assert.equal(plan.filter(item => item.wholePanel).length, 15);
+  assert.equal(plan.filter(item => item.wholePanel && item.name !== '鞋帮图案联动').length, 12);
   assert.ok(new Set(plan.map(item => item.name)).size >= 12);
 });
 

@@ -49,14 +49,28 @@ function takeAcrossShuffledCycles<T>(items: readonly T[], count: number, randomI
 
 export function buildBatchDiversityPlan(count: number, randomIndex: (length: number) => number) {
   const total = Math.max(0, Math.floor(count));
-  const wholePanelCount = Math.ceil(total * 0.5);
+  if (!total) return [];
   const graphicFamily = wholePanelDiversityFamilies.find(item => item.name === '鞋帮图案联动')!;
-  const guaranteedGraphic = total >= 5 && wholePanelCount > 0 ? [graphicFamily] : [];
-  const remainingWholePanelFamilies = wholePanelDiversityFamilies.filter(item => item !== graphicFamily);
+  const colorFamilies = wholePanelDiversityFamilies.filter(item => item !== graphicFamily);
+  const structuredFamilies = detailDiversityFamilies.filter(item =>
+    ['速度线带', '负形留白切入', '工程信息分区', '光学波纹节奏'].includes(item.name),
+  );
+  const expressiveFamilies = [
+    graphicFamily,
+    ...detailDiversityFamilies.filter(item =>
+      ['有机生长网络', '手势笔触叙事', '雾化喷涂流场', '手工做旧擦染'].includes(item.name),
+    ),
+  ];
+  // Color and material lead the batch. A five-design review set gets two
+  // color/material concepts, two structured concepts and at most one
+  // expressive/graphic concept. Larger batches preserve the same balance.
+  const graphicCount = total >= 5 ? Math.max(1, Math.floor(total * 0.2)) : 0;
+  const colorCount = Math.min(total - graphicCount, Math.ceil(total * 0.4));
+  const structuredCount = total - colorCount - graphicCount;
   return shuffled([
-    ...guaranteedGraphic,
-    ...takeAcrossShuffledCycles(remainingWholePanelFamilies, wholePanelCount - guaranteedGraphic.length, randomIndex),
-    ...takeAcrossShuffledCycles(detailDiversityFamilies, total - wholePanelCount, randomIndex),
+    ...takeAcrossShuffledCycles(colorFamilies, colorCount, randomIndex),
+    ...takeAcrossShuffledCycles(structuredFamilies, structuredCount, randomIndex),
+    ...takeAcrossShuffledCycles(expressiveFamilies, graphicCount, randomIndex),
   ], randomIndex);
 }
 

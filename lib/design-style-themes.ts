@@ -113,9 +113,42 @@ function shuffled<T>(items: readonly T[], randomIndex: (length: number) => numbe
   return result;
 }
 
-export function buildBatchStylePlan(count: number, randomIndex: (length: number) => number) {
+const expressiveStyleNames = new Set([
+  '波西米亚风', '朋克', '哥特', '涂鸦', '二次元', '国风', '泼墨', '乳腺癌公益关怀',
+  '街头', '浪漫', '繁花', '亚文化', '重金属',
+]);
+
+const structuredStyleNames = new Set([
+  '废土', '军旅', '工装', '山系', '做旧', '赛博', '机能', '高街', '户外', '硬核', '工业',
+]);
+
+function stylePoolForFamily(familyName: string) {
+  if (['鞋帮图案联动', '有机生长网络', '手势笔触叙事', '雾化喷涂流场', '手工做旧擦染'].includes(familyName))
+    return designStyleThemes.filter(item => expressiveStyleNames.has(item.name));
+  if (['速度线带', '负形留白切入', '工程信息分区', '光学波纹节奏'].includes(familyName))
+    return designStyleThemes.filter(item => structuredStyleNames.has(item.name));
+  return designStyleThemes.filter(item => !expressiveStyleNames.has(item.name) && !structuredStyleNames.has(item.name));
+}
+
+export function buildBatchStylePlan(
+  count: number,
+  randomIndex: (length: number) => number,
+  families: readonly { name: string }[] = [],
+) {
   const total = Math.max(0, Math.floor(count));
   if (!total) return [];
+
+  if (families.length === total) {
+    const used = new Set<string>();
+    return families.map((family) => {
+      const preferred = stylePoolForFamily(family.name);
+      const available = preferred.filter(item => !used.has(item.name));
+      const candidates = available.length ? available : preferred;
+      const selected = candidates[Math.max(0, Math.min(candidates.length - 1, randomIndex(candidates.length)))];
+      used.add(selected.name);
+      return selected;
+    });
+  }
 
   // Small review batches should expose the breadth of the library immediately.
   // Larger batches may repeat a style, but still keep most of the batch distinct.

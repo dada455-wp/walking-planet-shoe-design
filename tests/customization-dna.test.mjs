@@ -38,8 +38,8 @@ test('generation sends consumer desire and customization acceptance to the image
   assert.match(page, /customizationPlan\[index\]/);
   assert.match(route, /CUSTOMER-VALUE ACCEPTANCE — FINAL CREATIVE CHECK/);
   assert.match(route, /one deliberate HERO FEATURE readable at a distance/);
-  assert.match(route, /one to three CLOSE-VIEW SIGNATURE DETAILS/);
-  assert.match(route, /routine colorway, arbitrary palette swap or generic placement exercise/);
+  assert.match(route, /zero to two close-view signature details/i);
+  assert.match(route, /do not reject a restrained color\/material concept/);
 });
 
 test('curated references and customer-value rule are persisted in the DNA library', () => {
