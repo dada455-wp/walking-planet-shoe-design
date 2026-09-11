@@ -107,14 +107,20 @@ test('45 degree and top respect occlusion, original pair arrangement and visible
   assert.match(pair, /EVERY truly visible OUTER\/LATERAL patch/);
   assert.match(pair, /Preserve EVERY visible INNER\/MEDIAL main panel/);
   assert.match(pair, /occluded design stays occluded/);
-  const top = views.targetViewContract('pair_top', 'modify');
+  const top = views.targetViewContract('pair_top', 'view');
   assert.match(top, /ORIGINAL_PAIR_TOP/);
-  assert.match(top, /immutable overhead canvas/);
-  assert.match(top, /EVERY visible lateral rim and outer-upper patch/);
+  assert.match(top, /immutable overhead camera canvas/);
+  assert.match(top, /EVERY visible lateral rim, lateral vamp\/quarter edge, outer eyestay and outer-upper patch/);
+  assert.match(top, /DESIGN_MASTER is the mandatory appearance source/);
+  assert.match(top, /MUST visibly differ from ORIGINAL_PAIR_TOP/);
+  assert.match(top, /same physical panel rather than demanding identical image coordinates/);
   assert.match(top, /toe upper, exterior heel or complete laces/);
   assert.match(top, /Keep BOTH medial-side main panels, tongues, lining, collar edges and soles unchanged/);
   assert.match(top, /Never flatten, stretch or wrap an outer-side graphic/);
   assert.match(top, /exact shoe lengths, widths, toe directions, rotations, left\/right spacing, crop, openings, lace geometry, overlap and asymmetry/);
+  const topRevision = views.targetViewContract('pair_top', 'modify');
+  assert.match(topRevision, /CURRENT_TARGET as the immutable overhead edit canvas/);
+  assert.match(topRevision, /ORIGINAL_PAIR_TOP only to verify its original geometry/);
 });
 
 test('left-inner stays on its matching original and permits only approved toe, heel or strap continuity', () => {
@@ -195,7 +201,9 @@ test('route prepares a browser-direct request without starting the image relay',
     assert.equal(result.endpoint, 'https://relay.example/v1/images/edits');
     assert.equal(result.model, 'gpt-image-2');
     assert.match(result.prompt, /ORIGINAL_PAIR_TOP/);
-    assert.match(result.prompt, /DERIVED VIEW TRANSFER — HIGHEST PRIORITY/);
+  assert.match(result.prompt, /DERIVED VIEW TRANSFER — HIGHEST PRIORITY/);
+  assert.match(result.prompt, /TOP-VIEW DESIGN TRANSFER — NON-EMPTY RESULT REQUIRED/);
+  assert.match(result.prompt, /clear, visible design evidence on BOTH shoes/);
     assert.doesNotMatch(result.prompt, /INDEPENDENT STYLE IDENTITY/);
     assert.equal(calls, 0);
   } finally { globalThis.fetch = saved; }
@@ -225,7 +233,7 @@ test('derived-view geometry retry returns an explicit original-canvas correction
   const response = await route.POST(request);
   assert.equal(response.status, 200);
   const result = await response.json();
-  assert.match(result.prompt, /GEOMETRY CORRECTION AFTER A REJECTED ATTEMPT/);
+  assert.match(result.prompt, /GEOMETRY OR DESIGN-TRANSFER CORRECTION AFTER A REJECTED ATTEMPT/);
   assert.match(result.prompt, /Previous pair moved and changed scale/);
   assert.match(result.prompt, /restart from the FIRST INPUT target original/);
 });

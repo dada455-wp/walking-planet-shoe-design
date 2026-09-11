@@ -68,6 +68,7 @@ import { buildBatchDiversityPlan, changeMaskSimilarity, type DesignDiversityFami
 import { buildBatchStylePlan, styleReferenceDna, type DesignStyleTheme } from '@/lib/design-style-themes';
 import { buildBatchColorPlan, colorDnaPrompt, colorDistributionSimilarity, type ColorDna, type ShoeBaseTone } from '@/lib/color-dna';
 import { buildBatchCustomizationPlan, customizationDnaPrompt, type CustomizationDna } from '@/lib/customization-dna';
+import { hasVisibleDesignTransfer, measureVisibleDesignTransfer } from '@/lib/design-transfer';
 
 type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId; assignedBy?: 'name' | 'order' | 'manual' };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
@@ -452,6 +453,17 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.59', date: '2026-09-11', title: '俯视图强制融入主设计',
+    items: [
+      '修复俯视图保护语义过强、图片模型容易直接保留原鞋，而生成后又只检查鞋型没有检查设计延续的问题',
+      '俯视原图继续锁定相机与结构，左外侧主稿改为强制外观来源；按真实裁片和俯视透视把设计重新投射到左右鞋',
+      '真实可见的外侧鞋帮上沿、外侧鞋眼片、鞋头鞋面、外后跟与完整鞋带必须延续同一主设计',
+      '新增俯视设计延续检查；结果与原图几乎相同时自动拒收并带纠正要求重试，不再保存为合格五视图',
+      '内侧主体、鞋舌、鞋口、内里、鞋底以及原图鞋数、摆位和鞋型继续严格保持',
+      '98 项逻辑测试、1–30 条批量队列、类型检查和正式构建通过',
+    ],
+  },
   {
     version: 'V2.58', date: '2026-09-11', title: '消费者炫耀价值与大小层级 DNA',
     items: [
@@ -1774,6 +1786,46 @@ class GeometryMismatchError extends Error {
   }
 }
 
+class TopViewDesignTransferError extends Error {
+  correction: string;
+  constructor(message: string, correction: string) {
+    super(message);
+    this.correction = correction;
+  }
+}
+
+async function readSurfacePixels(source: File | string) {
+  const blob = source instanceof File ? source : await fetch(source).then(response => {
+    if (!response.ok) throw new Error('无法读取俯视生成图进行设计延续检查。');
+    return response.blob();
+  });
+  const bitmap = await createImageBitmap(blob);
+  try {
+    const width = 128, height = 80;
+    const canvas = document.createElement('canvas');
+    canvas.width = width; canvas.height = height;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) throw new Error('浏览器无法执行俯视设计延续检查。');
+    context.fillStyle = '#fff'; context.fillRect(0, 0, width, height);
+    context.drawImage(bitmap, 0, 0, width, height);
+    return { pixels: context.getImageData(0, 0, width, height).data, width, height };
+  } finally {
+    bitmap.close();
+  }
+}
+
+async function assertVisibleTopTransfer(original: File, generated: string) {
+  const [reference, candidate] = await Promise.all([readSurfacePixels(original), readSurfacePixels(generated)]);
+  const metrics = measureVisibleDesignTransfer(reference.pixels, candidate.pixels, reference.width, reference.height);
+  if (!hasVisibleDesignTransfer(metrics)) {
+    const visible = Math.round(metrics.strongChangedRatio * 1000) / 10;
+    throw new TopViewDesignTransferError(
+      `“整双鞋俯视”与上传原图几乎相同，可见设计变化仅 ${visible}%，已拒收。`,
+      `The previous overhead result failed because it returned an almost untouched ORIGINAL_PAIR_TOP with only ${visible}% strong visible surface change. Keep the exact original overhead geometry, but visibly transfer DESIGN_MASTER onto the top-visible lateral outer-upper portions of BOTH shoes. Map the same physical panels under the overhead perspective; do not copy the original appearance back over editable outer surfaces.`,
+    );
+  }
+}
+
 async function assertGeneratedGeometry(original: File, generated: string, angle: string) {
   const [reference, candidate] = await Promise.all([readSilhouette(original), readSilhouette(generated)]);
   const strict = ['pair_heels', 'pair_45', 'pair_top'].includes(angle);
@@ -1798,14 +1850,19 @@ async function callDesignApiWithGeometry(fields: Record<string, string>, files: 
     const image = await callDesignApi({ ...fields, geometryCorrection, nonce: `${fields.nonce || 'view'}-shape-${attempt}` }, files);
     try {
       await assertGeneratedGeometry(files[originalIndex], image, fields.targetView);
+      if (fields.mode === 'view' && fields.targetView === 'pair_top')
+        await assertVisibleTopTransfer(files[originalIndex], image);
       return image;
     } catch (error) {
-      if (!(error instanceof GeometryMismatchError) || attempt === 1) {
-        if (error instanceof GeometryMismatchError) throw new Error(`${error.message} 系统连续两次核验未通过，已拒收结果，请重试该设计。`);
+      const validationError = error instanceof GeometryMismatchError || error instanceof TopViewDesignTransferError;
+      if (!validationError || attempt === 1) {
+        if (validationError) throw new Error(`${error.message} 系统连续两次核验未通过，已拒收结果，请重试该设计。`);
         throw error;
       }
       geometryCorrection = error.correction;
-      reportDesignProgress(fields, `第一次结果与上传原图的鞋型或摆位不一致，已拒收；正在按原图画布自动纠正`);
+      reportDesignProgress(fields, error instanceof TopViewDesignTransferError
+        ? '第一次俯视结果没有融入主设计，已拒收；正在保持原鞋俯视画布并重新转移设计'
+        : '第一次结果与上传原图的鞋型或摆位不一致，已拒收；正在按原图画布自动纠正');
     }
   }
   throw new Error('生成图鞋型核验失败。');
@@ -3192,7 +3249,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.58</span>
+            开发日志 <span>V2.59</span>
           </Button>
         )}
         <Button

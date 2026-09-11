@@ -54,6 +54,8 @@ test('top view runs before heel and 45 degree views and retries one temporary fa
   assert.match(page, /俯视图第一次未完成，正在自动重试/);
   assert.match(page, /index === 4 && attempt === 0/);
   assert.match(page, /超过 15 分钟\|已停止等待/);
+  assert.match(page, /assertVisibleTopTransfer\(files\[originalIndex\], image\)/);
+  assert.match(page, /第一次俯视结果没有融入主设计，已拒收/);
 });
 
 test('visible recovery preset and release log name every newly protected edge', () => {
