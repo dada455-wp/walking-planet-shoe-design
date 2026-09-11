@@ -167,10 +167,8 @@ const RESTORE_TONGUE_COLLAR_PROMPT = '只修复当前左外侧主设计稿：严
 const generationCounts = [1, 3, 5, 10, 15, 20, 30];
 const CLIENT_DESIGN_TIMEOUT_MS = 16 * 60 * 1000;
 const QUICK_RELAY_RETRY_MAX_MS = 45 * 1000;
-const QUALITY_AUTO_RETRY_MAX_MS = 2 * 60 * 1000;
 const RELAY_PRESSURE_COOLDOWN_MS = 30 * 1000;
 const RELAY_PRESSURE_STAGGER_MS = 12 * 1000;
-type QualityAttemptBudget = { used: number; max: number };
 let relayPressureUntil = 0;
 let relayNextSlotAt = 0;
 const materialSystems: MaterialSystem[] = [
@@ -495,6 +493,15 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.72', date: '2026-09-11', title: '成图立即展示，质量检查不再拦截',
+    items: [
+      '图片服务只要成功返回成图，主设计、五视角和返修结果都会立即进入设计稿列表，不再被轮廓重合、边界偏移、画面占比或俯视变化检查隐藏',
+      '鞋型与摆位像素比较改为非阻断提示，不自动拒收、不自动重做，也不消耗第二次生图机会；是否采用由设计师查看成图后决定',
+      '同批构图区域或强调色相似度也改为非阻断提示，不再因为系统认为两稿相似而丢弃已经生成的图片',
+      '图片服务、网络或配置本身没有返回成图时仍显示真实失败原因；人工检查、单稿修改和单稿重试继续保留',
+    ],
+  },
   {
     version: 'V2.71', date: '2026-09-11', title: '单一主 DNA 与五款风格覆盖',
     items: [
@@ -2025,7 +2032,7 @@ async function assertVisibleTopTransfer(original: File, generated: string) {
   if (!hasVisibleDesignTransfer(metrics)) {
     const visible = Math.round(metrics.strongChangedRatio * 1000) / 10;
     throw new TopViewDesignTransferError(
-      `“整双鞋俯视”与上传原图几乎相同，可见设计变化仅 ${visible}%，已拒收。`,
+      `“整双鞋俯视”与上传原图较为相似，可见设计变化约 ${visible}%。`,
       `The previous overhead result failed because it returned an almost untouched ORIGINAL_PAIR_TOP with only ${visible}% strong visible surface change. Keep the exact original overhead geometry, but visibly transfer DESIGN_MASTER onto the top-visible lateral outer-upper portions of BOTH shoes. Map the same physical panels under the overhead perspective; do not copy the original appearance back over editable outer surfaces.`,
     );
   }
@@ -2042,39 +2049,27 @@ async function assertGeneratedGeometry(original: File, generated: string, angle:
     const shift = Math.round(check.maxBoundsShift * 1000) / 10;
     const size = Math.round(check.areaRatio * 100);
     throw new GeometryMismatchError(
-      `“${label}”与上传原图的鞋型、摆位或完整画幅不一致（轮廓重合 ${overlap}%、边界偏移 ${shift}%、画面占比 ${size}%）。`,
+      `“${label}”可能与上传原图的鞋型、摆位或完整画幅存在差异（轮廓重合 ${overlap}%、边界偏移 ${shift}%、画面占比 ${size}%）。`,
       `The previous ${label} result failed registration: silhouette overlap ${overlap}%, maximum boundary shift ${shift}%, relative foreground area ${size}%, and aspect-ratio shift ${Math.round(aspectShift * 1000) / 10}%. Preserve the target original's two-dimensional shoe outlines, count, positions, scale, crop, spacing, overlap, rotations and canvas aspect exactly.`,
     );
   }
 }
 
-async function callDesignApiWithGeometry(fields: Record<string, string>, files: File[], sharedBudget?: QualityAttemptBudget) {
+async function callDesignApiWithGeometry(fields: Record<string, string>, files: File[]) {
   const originalIndex = fields.mode === 'master' || fields.mode === 'view' ? 0 : 1;
-  const budget = sharedBudget || { used: 0, max: 2 };
-  let geometryCorrection = fields.geometryCorrection || '';
-  for (let attempt = 0; budget.used < budget.max; attempt++) {
-    const attemptNumber = budget.used++;
-    const startedAt = Date.now();
-    const image = await callDesignApi({ ...fields, geometryCorrection, nonce: `${fields.nonce || 'view'}-shape-${attemptNumber}` }, files);
-    try {
-      await assertGeneratedGeometry(files[originalIndex], image, fields.targetView);
-      if (fields.mode === 'view' && fields.targetView === 'pair_top')
-        await assertVisibleTopTransfer(files[originalIndex], image);
-      return image;
-    } catch (error) {
-      const validationError = error instanceof GeometryMismatchError || error instanceof TopViewDesignTransferError;
-      const elapsedMs = Date.now() - startedAt;
-      if (!validationError || budget.used >= budget.max || elapsedMs > QUALITY_AUTO_RETRY_MAX_MS) {
-        if (validationError) throw new Error(`${error.message}${budget.used >= budget.max ? ` 本稿已经用完最多 ${budget.max} 次生图机会` : ` 本次生成已耗时 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试`}，已拒收结果，请手动重试该设计。`);
-        throw error;
-      }
-      geometryCorrection = error.correction;
-      reportDesignProgress(fields, error instanceof TopViewDesignTransferError
-          ? '第一次俯视结果没有融入主设计，已拒收；正在保持原鞋俯视画布并纠正一次'
-          : '第一次结果与上传原图的鞋型或摆位不一致，已拒收；正在按原图画布纠正一次');
+  const image = await callDesignApi(fields, files);
+  try {
+    await assertGeneratedGeometry(files[originalIndex], image, fields.targetView);
+    if (fields.mode === 'view' && fields.targetView === 'pair_top')
+      await assertVisibleTopTransfer(files[originalIndex], image);
+  } catch (error) {
+    if (error instanceof GeometryMismatchError || error instanceof TopViewDesignTransferError) {
+      reportDesignProgress(fields, `${error.message} 成图已直接展示，请人工判断是否采用。`);
+    } else {
+      reportDesignProgress(fields, '成图已直接展示；浏览器未能完成辅助质量比较，请人工检查。');
     }
   }
-  throw new Error('生成图鞋型核验失败。');
+  return image;
 }
 
 function GeneratedImage({
@@ -2851,26 +2846,22 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         const avoid = [previousAvoid, siblingAvoid].filter(Boolean).join(' | ');
         updateDraft(seed.id, (item) => ({ ...item, status: 'generating', failureKind: undefined, failureMessage: undefined }));
         try {
-          let image = '';
           const plan = planDesignImages('master', seed.originals);
-          const qualityBudget: QualityAttemptBudget = { used: 0, max: 2 };
-          for (let attempt = 0; attempt < 2; attempt++) {
-            const attemptStartedAt = Date.now();
-            image = await callDesignApiWithGeometry(
-              {
-                ...plan.fields,
-                mode: 'master',
-                theme: seed.name,
-                styleDirective: draftStyleDirective(seed),
-                dna: runtimeDesignDna(seed.dna, freshLibrary),
-                angle: '左鞋外侧主图',
-                targetView: 'left_outer',
-                nonce: `${seed.nonce}-${attempt}-${creativeNonce()}`,
-                avoid: `${avoid}${attempt ? ' | PRIOR ATTEMPT REJECTED: its changed-region layout or rendered accent palette was too similar to another design; switch to this identity\'s required geometry, color DNA, area ratio, logo outline color, gradient path and craft rhythm.' : ''}`,
-              },
-              plan.files,
-              qualityBudget,
-            );
+          const image = await callDesignApiWithGeometry(
+            {
+              ...plan.fields,
+              mode: 'master',
+              theme: seed.name,
+              styleDirective: draftStyleDirective(seed),
+              dna: runtimeDesignDna(seed.dna, freshLibrary),
+              angle: '左鞋外侧主图',
+              targetView: 'left_outer',
+              nonce: `${seed.nonce}-${creativeNonce()}`,
+              avoid,
+            },
+            plan.files,
+          );
+          try {
             const [signature, changeMask, colorSignature] = await Promise.all([
               exactImageSignature(image),
               designChangeMask(plan.files[0], image),
@@ -2878,16 +2869,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             ]);
             const visuallyRepeated = designChangeMasks.current.some(existing => changeMaskSimilarity(existing, changeMask) >= 0.8);
             const colorRepeated = designColorSignatures.current.some(existing => colorDistributionSimilarity(existing, colorSignature) >= 0.985);
-            if (!imageSignatures.current.has(signature) && !visuallyRepeated && !colorRepeated) {
-              imageSignatures.current.add(signature);
-              designChangeMasks.current.push(changeMask);
-              designColorSignatures.current.push(colorSignature);
-              break;
-            }
-            const elapsedMs = Date.now() - attemptStartedAt;
-            if (attempt === 1 || qualityBudget.used >= qualityBudget.max || elapsedMs > QUALITY_AUTO_RETRY_MAX_MS)
-              throw new Error(`生成结果与本批其他款式的构图区域或实际强调色过于相似，已拒收。${qualityBudget.used >= qualityBudget.max ? `本稿已经用完最多 ${qualityBudget.max} 次生图机会；` : elapsedMs > QUALITY_AUTO_RETRY_MAX_MS ? `本次已耗时 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试；` : '系统已经纠正一次；'}请单独重试该款。`);
-            reportDesignProgress({ theme: seed.name }, '第一次结果与本批其他款过于相似，已拒收；正在按本款独立风格纠正一次');
+            imageSignatures.current.add(signature);
+            designChangeMasks.current.push(changeMask);
+            designColorSignatures.current.push(colorSignature);
+            if (visuallyRepeated || colorRepeated)
+              reportDesignProgress({ theme: seed.name }, '系统检测到本稿与同批方案可能相似；成图已直接展示，请人工判断。');
+          } catch {
+            reportDesignProgress({ theme: seed.name }, '成图已直接展示；浏览器未能完成批次相似度比较，请人工判断。');
           }
           if (
             deletedDraftIds.current.has(seed.id) ||
@@ -2997,7 +2985,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         return { ...item, viewStatus: state };
       });
       try {
-        if (index === 4) setMessage(`“${draft.name}”正在优先生成整双鞋俯视图；内部质量核验最多纠正一次，不再叠加重复重试。`);
+        if (index === 4) setMessage(`“${draft.name}”正在优先生成整双鞋俯视图；成图返回后会直接展示，由你人工检查。`);
         const image = await callDesignApiWithGeometry(
           {
             ...plan.fields,
@@ -3444,7 +3432,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.71</span>
+            开发日志 <span>V2.72</span>
           </Button>
         )}
         <Button

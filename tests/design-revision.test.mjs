@@ -52,22 +52,23 @@ test('left-inner uses the upload unless approved toe, heel or strap continuity m
   assert.match(page, /index === 1 && d\.leftInnerMode !== 'generated'/);
 });
 
-test('top view runs first and uses the shared single quality-correction owner', () => {
+test('top view runs first and any returned image remains visible', () => {
   assert.match(page, /const missing = \[1, 4, 2, 3\]\.filter/);
   assert.doesNotMatch(page, /const attempts = index === 4 \? 2 : 1/);
-  assert.match(page, /内部质量核验最多纠正一次，不再叠加重复重试/);
-  assert.match(page, /QUALITY_AUTO_RETRY_MAX_MS = 2 \* 60 \* 1000/);
+  assert.match(page, /成图返回后会直接展示，由你人工检查/);
+  assert.doesNotMatch(page, /QUALITY_AUTO_RETRY_MAX_MS/);
   assert.match(page, /超过 16 分钟/);
   assert.match(page, /assertVisibleTopTransfer\(files\[originalIndex\], image\)/);
-  assert.match(page, /第一次俯视结果没有融入主设计，已拒收/);
+  assert.match(page, /成图已直接展示，请人工判断是否采用/);
 });
 
-test('a master draft shares one two-call quality budget across geometry and batch similarity checks', () => {
-  assert.match(page, /type QualityAttemptBudget = \{ used: number; max: number \}/);
-  assert.match(page, /const qualityBudget: QualityAttemptBudget = \{ used: 0, max: 2 \}/);
-  assert.match(page, /callDesignApiWithGeometry\([\s\S]*?qualityBudget,/);
-  assert.match(page, /budget\.used < budget\.max/);
-  assert.match(page, /qualityBudget\.used >= qualityBudget\.max/);
+test('post-generation geometry and similarity checks never reject or regenerate a returned image', () => {
+  assert.doesNotMatch(page, /QualityAttemptBudget/);
+  assert.doesNotMatch(page, /PRIOR ATTEMPT REJECTED/);
+  assert.match(page, /const image = await callDesignApi\(fields, files\)/);
+  assert.match(page, /return image/);
+  assert.match(page, /系统检测到本稿与同批方案可能相似；成图已直接展示/);
+  assert.doesNotMatch(page, /构图区域或实际强调色过于相似，已拒收/);
   assert.match(page, /本款只执行一个母 DNA/);
 });
 
@@ -98,7 +99,7 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
 });
 
 test('provider pressure is staggered and failures explain their actual stage', () => {
-  assert.match(page, /开发日志 <span>V2\.71<\/span>/);
+  assert.match(page, /开发日志 <span>V2\.72<\/span>/);
   assert.match(page, /RELAY_PRESSURE_COOLDOWN_MS = 30 \* 1000/);
   assert.match(page, /RELAY_PRESSURE_STAGGER_MS = 12 \* 1000/);
   assert.match(page, /noteRelayPressure\(response\.status, response\)/);
@@ -144,7 +145,7 @@ test('finished views can regenerate selected derived angles without a repair pro
   assert.match(page, /重新生成所选角度/);
   assert.match(page, /无需填写返修要求/);
   assert.match(page, /未选角度保持不变/);
-  assert.match(page, /geometryCorrection = error\.correction/);
-  assert.match(page, /正在按原图画布纠正一次/);
+  assert.doesNotMatch(page, /geometryCorrection = error\.correction/);
+  assert.match(page, /成图已直接展示，请人工判断是否采用/);
   assert.match(page, /轮廓重合 \$\{overlap\}%/);
 });

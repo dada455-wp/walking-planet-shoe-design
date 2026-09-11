@@ -34,5 +34,5 @@ test('generation keeps batch color planning as fallback while the main reference
   assert.match(page, /参考配色必须主导/);
   assert.match(page, /备用配色=/);
   assert.match(page, /colorDistributionSimilarity\(existing, colorSignature\) >= 0\.985/);
-  assert.match(page, /构图区域或实际强调色过于相似/);
+  assert.match(page, /与同批方案可能相似；成图已直接展示/);
 });

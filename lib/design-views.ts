@@ -44,7 +44,7 @@ export function planBatchUploads<T extends { name: string }>(files: T[]) {
   if (!result.some(item => item.index === 0)) throw new Error('左外侧是主设计画布，四张或五张上传中必须包含左外侧。');
   return result;
 }
-export const boundaryNotice = '只生成本款实际提供的原鞋角度，每个成品都使用对应原图作为画布，缺失角度不猜测、不补造。主要设计落在左右外侧及外侧鞋帮；内侧主体、鞋舌、鞋口、鞋内、鞋底保持原图。主稿若设计了鞋头鞋面或外后跟，其他已提供角度只在真实可见的同一部位延续；未设计时保持对应原图。鞋头前包边减少设计。绑带仅限同时确认高帮、厚底、大纹路和前掌可嵌入深凹槽的少数鞋型，并包绕鞋整体前半部分；否则不生成。系统会自动比对原图轮廓，仍需逐角度人工检查细节。';
+export const boundaryNotice = '只生成本款实际提供的原鞋角度，每个成品都使用对应原图作为画布，缺失角度不猜测、不补造。主要设计落在左右外侧及外侧鞋帮；内侧主体、鞋舌、鞋口、鞋内、鞋底保持原图。主稿若设计了鞋头鞋面或外后跟，其他已提供角度只在真实可见的同一部位延续；未设计时保持对应原图。鞋头前包边减少设计。绑带仅限同时确认高帮、厚底、大纹路和前掌可嵌入深凹槽的少数鞋型，并包绕鞋整体前半部分；否则不生成。系统会辅助比对原图轮廓，但不拦截或隐藏任何已返回成图，最终由设计师逐角度人工判断。';
 export type BoundaryCheck = 'pending' | 'passed' | 'failed';
 export function draftViewLabels(version?: string) {
   if (version === VIEW_CONTRACT_VERSION || version === 'target-canvas-v4') return finishedViews.map(v => v.label);
