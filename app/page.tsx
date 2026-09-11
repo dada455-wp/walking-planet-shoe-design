@@ -160,6 +160,7 @@ const generationCounts = [1, 3, 5, 10, 15, 20, 30];
 const CLIENT_DESIGN_TIMEOUT_MS = 16 * 60 * 1000;
 const QUICK_RELAY_RETRY_MAX_MS = 45 * 1000;
 const QUALITY_AUTO_RETRY_MAX_MS = 2 * 60 * 1000;
+type QualityAttemptBudget = { used: number; max: number };
 const materialSystems: MaterialSystem[] = [
   {
     id: 'mesh',
@@ -472,6 +473,17 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.63', date: '2026-09-11', title: '生成重试预算合并与提示精简',
+    items: [
+      '线上日志显示网站准备图片任务只需约 0.1–0.2 秒，主要等待发生在浏览器直连的图片服务，不是 Sites 页面或设计库读取变慢',
+      '找到单张主图仍可能等待过久的程序原因：鞋型／网面质量纠正与同批构图重复纠正分别限两次，但两层嵌套后最坏会触发四次生图',
+      '把两层纠正合并为每张主图共用一个质量预算：最多两次长期生图调用；预算用完后立即保留失败稿供手动重试，不再进入隐藏的第三、第四次等待',
+      '风格身份提示只保留风格、构图、材质适配、色域和禁区；制作门槛、消费者价值与整片执行细节只在 Design DNA 和服务端硬规则中发送一次，减少重复与冲突',
+      '快速服务错误仍允许 45 秒内唯一一次短续跑；已等待较久的服务错误不自动重复，批量并发仍保持两张以兼顾总体速度',
+      '106 项逻辑测试、1–30 条批量队列、类型检查和正式构建通过',
+    ],
+  },
   {
     version: 'V2.62', date: '2026-09-11', title: '材质优先、风格表达与穿着场景',
     items: [
@@ -1397,7 +1409,7 @@ function draftSeed(
     const fixedStyleBrief = fixedStyleExpression
       ? `固定风格表达：意义=${fixedStyleExpression.meaning}；必须可见的形式=${fixedStyleExpression.fixedForms}；符号边界=${direction.graphic === '无图形' ? '本款选择无图形，只执行该风格的构图、边缘和工艺形式，不加入任何符号' : fixedStyleExpression.symbolRule}。`
       : '';
-    styleDirective = `${surfaceRecolorDirective}${customizationBrief}本款唯一风格身份：${designStyle}。${fixedStyleBrief}审美语言：${theme?.visualLanguage || styleSystem}。主构图必须符合：${family?.required || styleSystem}。表面工艺必须先服从已选材质，可用工艺=${materialTechniquePool.join('＋')}；再把风格工艺“${theme?.craftDirection || `${techniqueA}＋${techniqueB}`}”转译到这些可执行方式中。已确认参考图提炼：${referenceStyleDna || '按本款审美风格建立独立主形和工艺层级'}。配色采用：${designPalette}，${color ? colorDnaPrompt(color, baseTone, wholePanelMode) : theme?.paletteDirection || palette}。禁止：${theme?.forbidden || '只换颜色'}；${family?.forbidden || '不得沿用同批其他款的构图'}。即使把成图转为灰度，也必须能从主形、覆盖区域、边缘语言、细节密度与工艺节奏辨认出本款风格；只改变 Logo 颜色或只做局部渐变均判定失败。`;
+    styleDirective = `本款唯一风格身份：${designStyle}。${fixedStyleBrief}审美语言：${theme?.visualLanguage || styleSystem}。主构图必须符合：${family?.required || styleSystem}。表面工艺先服从已选材质，可用工艺=${materialTechniquePool.join('＋')}；再把风格工艺“${theme?.craftDirection || `${techniqueA}＋${techniqueB}`}”转译到这些可执行方式中。已确认参考图提炼：${referenceStyleDna || '按本款审美风格建立独立主形和工艺层级'}。配色采用：${designPalette}，${color ? colorDnaPrompt(color, baseTone, wholePanelMode) : theme?.paletteDirection || palette}。禁止：${theme?.forbidden || '只换颜色'}；${family?.forbidden || '不得沿用同批其他款的构图'}。即使把成图转为灰度，也必须能从主形、覆盖区域、边缘语言、细节密度与工艺节奏辨认出本款风格；只改变 Logo 颜色或只做局部渐变均判定失败。制作门槛、消费者价值和整片执行细节只在 Design DNA 与服务端硬规则中发送一次，避免重复指令。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（每款必须遵守）：${liveRules
           .map((item) => `${item.name}：${item.summary}`)
@@ -1936,12 +1948,14 @@ async function assertGeneratedGeometry(original: File, generated: string, angle:
   }
 }
 
-async function callDesignApiWithGeometry(fields: Record<string, string>, files: File[]) {
+async function callDesignApiWithGeometry(fields: Record<string, string>, files: File[], sharedBudget?: QualityAttemptBudget) {
   const originalIndex = fields.mode === 'master' || fields.mode === 'view' ? 0 : 1;
+  const budget = sharedBudget || { used: 0, max: 2 };
   let geometryCorrection = fields.geometryCorrection || '';
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; budget.used < budget.max; attempt++) {
+    const attemptNumber = budget.used++;
     const startedAt = Date.now();
-    const image = await callDesignApi({ ...fields, geometryCorrection, nonce: `${fields.nonce || 'view'}-shape-${attempt}` }, files);
+    const image = await callDesignApi({ ...fields, geometryCorrection, nonce: `${fields.nonce || 'view'}-shape-${attemptNumber}` }, files);
     try {
       await assertGeneratedGeometry(files[originalIndex], image, fields.targetView);
       if (/Mesh 网布类|Knit 针织类|Composite 复合鞋面|网布|工程网|飞织|开放针织|flyknit|open[ -]?knit|mesh/i.test(`${fields.styleDirective || ''}\n${fields.dna || ''}`))
@@ -1952,8 +1966,8 @@ async function callDesignApiWithGeometry(fields: Record<string, string>, files: 
     } catch (error) {
       const validationError = error instanceof GeometryMismatchError || error instanceof TopViewDesignTransferError || error instanceof PorousMaterialRecolorError;
       const elapsedMs = Date.now() - startedAt;
-      if (!validationError || attempt === 1 || elapsedMs > QUALITY_AUTO_RETRY_MAX_MS) {
-        if (validationError) throw new Error(`${error.message}${attempt === 1 ? ' 系统连续两次核验未通过' : ` 本次生成已耗时 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试`}，已拒收结果，请手动重试该设计。`);
+      if (!validationError || budget.used >= budget.max || elapsedMs > QUALITY_AUTO_RETRY_MAX_MS) {
+        if (validationError) throw new Error(`${error.message}${budget.used >= budget.max ? ` 本稿已经用完最多 ${budget.max} 次生图机会` : ` 本次生成已耗时 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试`}，已拒收结果，请手动重试该设计。`);
         throw error;
       }
       geometryCorrection = error.correction;
@@ -2760,6 +2774,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         try {
           let image = '';
           const plan = planDesignImages('master', seed.originals);
+          const qualityBudget: QualityAttemptBudget = { used: 0, max: 2 };
           for (let attempt = 0; attempt < 2; attempt++) {
             const attemptStartedAt = Date.now();
             image = await callDesignApiWithGeometry(
@@ -2775,6 +2790,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 avoid: `${avoid}${attempt ? ' | PRIOR ATTEMPT REJECTED: its changed-region layout or rendered accent palette was too similar to another design; switch to this identity\'s required geometry, color DNA, area ratio, logo outline color, gradient path and craft rhythm.' : ''}`,
               },
               plan.files,
+              qualityBudget,
             );
             const [signature, changeMask, colorSignature] = await Promise.all([
               exactImageSignature(image),
@@ -2790,8 +2806,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               break;
             }
             const elapsedMs = Date.now() - attemptStartedAt;
-            if (attempt === 1 || elapsedMs > QUALITY_AUTO_RETRY_MAX_MS)
-              throw new Error(`生成结果与本批其他款式的构图区域或实际强调色过于相似，已拒收。${elapsedMs > QUALITY_AUTO_RETRY_MAX_MS ? `本次已耗时 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试；` : '系统已经纠正一次；'}请单独重试该款。`);
+            if (attempt === 1 || qualityBudget.used >= qualityBudget.max || elapsedMs > QUALITY_AUTO_RETRY_MAX_MS)
+              throw new Error(`生成结果与本批其他款式的构图区域或实际强调色过于相似，已拒收。${qualityBudget.used >= qualityBudget.max ? `本稿已经用完最多 ${qualityBudget.max} 次生图机会；` : elapsedMs > QUALITY_AUTO_RETRY_MAX_MS ? `本次已耗时 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试；` : '系统已经纠正一次；'}请单独重试该款。`);
             reportDesignProgress({ theme: seed.name }, '第一次结果与本批其他款过于相似，已拒收；正在按本款独立风格纠正一次');
           }
           if (
@@ -3327,7 +3343,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.62</span>
+            开发日志 <span>V2.63</span>
           </Button>
         )}
         <Button

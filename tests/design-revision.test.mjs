@@ -58,6 +58,15 @@ test('top view runs first and uses the shared single quality-correction owner', 
   assert.match(page, /第一次俯视结果没有融入主设计，已拒收/);
 });
 
+test('a master draft shares one two-call quality budget across geometry and batch similarity checks', () => {
+  assert.match(page, /type QualityAttemptBudget = \{ used: number; max: number \}/);
+  assert.match(page, /const qualityBudget: QualityAttemptBudget = \{ used: 0, max: 2 \}/);
+  assert.match(page, /callDesignApiWithGeometry\([\s\S]*?qualityBudget,/);
+  assert.match(page, /budget\.used < budget\.max/);
+  assert.match(page, /qualityBudget\.used >= qualityBudget\.max/);
+  assert.match(page, /制作门槛、消费者价值和整片执行细节只在 Design DNA 与服务端硬规则中发送一次/);
+});
+
 test('visible recovery preset and release log name every newly protected edge', () => {
   for (const text of ['整片鞋舌', '鞋口包边/滚边', '靠近内里的上沿']) {
     assert.match(page, new RegExp(text.replace('/', '\\/')));
