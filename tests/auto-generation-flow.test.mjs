@@ -23,7 +23,7 @@ test('temporary service and connection failures are automatically requeued once'
 });
 
 test('a restrained color or material concept is accepted without decorative filler', () => {
-  assert.match(route, /zero to two close-view signature details/i);
-  assert.match(route, /do not reject a restrained color\/material concept/i);
-  assert.match(route, /add no symbols, hand drawing, speckles or decorative marks/i);
+  assert.match(route, /Close-view details are optional and must serve that style/i);
+  assert.match(route, /Do not add unrelated filler merely to look complex/i);
+  assert.match(route, /If the designer explicitly selects no graphics/i);
 });

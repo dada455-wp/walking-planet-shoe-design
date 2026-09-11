@@ -4,17 +4,18 @@ import { readFileSync } from 'node:fs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
-test('draft DNA selects one parent system and one material finish', () => {
+test('draft generation is style-led with one independent color reference and optional finish', () => {
   const page = read('app/page.tsx');
-  assert.match(page, /inferDesignExecutionProfile/);
-  assert.match(page, /designExecutionPrompt/);
-  assert.match(page, /参考库主 DNA/);
-  assert.match(page, /取消第二条跨品类参考混合/);
+  assert.doesNotMatch(page, /inferDesignExecutionProfile/);
+  assert.doesNotMatch(page, /designExecutionPrompt/);
+  assert.match(page, /主风格优先=/);
+  assert.match(page, /独立配色参考=/);
+  assert.match(page, /只提供颜色、比例、明暗、冷暖、饱和与张力，不得带入另一套构图/);
   assert.match(page, /整片改色执行级别：主模式/);
   assert.match(page, /皮革、合成革、TPU／塑料与非接地橡胶外覆件均可整件改色/);
-  assert.match(page, /允许只重点设计其中一个区域，其余区域保持原样/);
+  assert.match(page, /允许重点设计一个区域，也允许组合几个区域/);
   assert.match(page, /techniques: \[techniqueA\]/);
-  assert.match(page, /唯一材质表面修饰=\$\{techniqueA\}/);
+  assert.match(page, /辅助材质效果最多一个=\$\{techniqueA\}/);
 });
 
 test('restrained color-only concepts are reduced and still require boundary and craft changes', () => {
@@ -53,9 +54,10 @@ test('broad closed outer-upper panels can carry one coordinated main graphic', (
   for (const phrase of ['FULL CANVAS GRAPHIC', '宽阔平整', '完整原创主图形', 'Logo', '适配部位']) {
     assert.ok(dna.includes(phrase), `dna: ${phrase}`);
   }
-  assert.match(page, /const upperGraphicMode = family\?\.kind === 'graphic'/);
+  assert.match(page, /const styleAllowsGraphic =/);
+  assert.match(page, /const upperGraphicMode = hasEligibleGraphicCanvas/);
   assert.match(migration, /鞋帮图案联动/);
-  for (const phrase of ['OUTER-UPPER GRAPHIC COMBINATION', 'ONE dominant original graphic', 'AT LEAST ONE supporting element', 'Logo relief', 'plain panel recolor']) {
+  for (const phrase of ['OUTER-UPPER GRAPHIC COMBINATION', 'dominant original graphic or style-specific visual field', 'main style and visual reference decide the graphic language', 'original Logo or one adjacent eligible region', 'Logo relief']) {
     assert.ok(route.includes(phrase), `route: ${phrase}`);
   }
 });
@@ -67,7 +69,7 @@ test('every eligible leather draft visibly uses a broad outer upper and its orig
   assert.match(page, /批次表面焦点=LOGO-PANEL HERO/);
   assert.match(page, /index % 5 === 1/);
   assert.match(page, /批次表面焦点=OUTER-UPPER CANVAS/);
-  assert.match(page, /批次表面焦点=FAMILY-LED/);
+  assert.match(page, /批次表面焦点=STYLE-LED/);
   assert.match(page, /批次表面要求=UPPER-LOGO REQUIRED/);
   assert.match(page, /return `\$\{saved\}\$\{common\}`/);
   assert.match(page, /不得让裁片与 Logo 同时保持上传时的空白同色/);

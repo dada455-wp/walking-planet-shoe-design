@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildBatchStylePlan, designStyleThemes, styleExpressionDna, styleReferenceDna } from '../lib/design-style-themes.ts';
-import { buildBatchDiversityPlan } from '../lib/design-diversity.ts';
 
 const cyclingRandom = () => {
   let value = 0;
@@ -32,32 +31,35 @@ test('the requested style library is complete, actionable and assigned with cont
   assert.match(styleExpressionDna('丧系').symbolRule, /不出现自伤/);
 });
 
-test('five-design automatic planning aligns graphic-heavy styles only to the graphic slot', () => {
-  const random = cyclingRandom();
-  const families = buildBatchDiversityPlan(5, random);
-  const styles = buildBatchStylePlan(5, random, families);
-  const expressiveStyles = new Set(['波西米亚风','朋克','哥特','涂鸦','二次元','国风','泼墨','乳腺癌公益关怀','街头','浪漫','繁花','亚文化','重金属']);
-  assert.equal(styles.length, 5);
-  assert.equal(new Set(styles.map(item => item.name)).size, 5);
-  assert.equal(styles.filter(item => expressiveStyles.has(item.name)).length, 1);
-  for (let index = 0; index < families.length; index++)
-    assert.equal(expressiveStyles.has(styles[index].name), families[index].kind === 'graphic');
+test('automatic style planning is independent from the nine legacy parent families', () => {
+  const styles = buildBatchStylePlan(10, cyclingRandom());
+  assert.equal(styles.length, 10);
+  assert.equal(new Set(styles.map(item => item.name)).size, 10);
+  assert.ok(styles.some(item => ['波西米亚风','朋克','哥特','涂鸦','二次元','国风','泼墨','街头','浪漫','繁花','亚文化','重金属'].includes(item.name)));
 });
 
-test('generation injects both style themes and structural diversity into every batch', () => {
+test('generation makes style primary and samples visual and color references independently', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   const migration = readFileSync(new URL('../drizzle/0015_v248_curated_style_reference_dna.sql', import.meta.url), 'utf8');
-  assert.match(page, /const stylePlan = buildBatchStylePlan\(count, randomIndex, diversityPlan\)/);
+  assert.match(page, /const stylePlan = buildBatchStylePlan\(count, randomIndex\)/);
   assert.match(page, /stylePlan\[index\]/);
-  assert.match(page, /本款只执行一个母 DNA/);
-  assert.match(page, /参考配色必须主导/);
+  assert.match(page, /主风格优先=/);
+  assert.match(page, /主风格参考=/);
+  assert.match(page, /独立配色参考=/);
+  assert.match(page, /const visualReferencePlan = buildBatchReferencePlan\(inspirationLibrary, count, direction\)/);
+  assert.match(page, /const rawColorReferencePlan = buildBatchReferencePlan\(colorCandidates, count, direction\)/);
+  assert.match(page, /available = available\.filter\(item => item\.id !== selected\.id\)/);
+  assert.match(page, /reference\?\.id === visualReferencePlan\[index\]\?\.id/);
+  assert.match(page, /DNA 是参考素材和方法标签，不是限制所有设计的母框架/);
+  assert.doesNotMatch(page, /const compatibleReferences =/);
+  assert.doesNotMatch(page, /buildBatchDiversityPlan\(count/);
   assert.match(page, /styleDirective/);
   assert.match(page, /设计名称/);
   assert.match(page, /设计风格/);
   assert.match(page, /artisticNamesByStyle/);
   assert.match(page, /artisticNameFinishes/);
   assert.doesNotMatch(page, /nameStarts|nameEnds/);
-  assert.match(page, /参考库主 DNA/);
+  assert.match(page, /设计决策顺序：1锁定原鞋结构与禁改区域/);
   assert.match(migration, /V2\.48 五十一组原鞋到成品参考提炼规则/);
   assert.equal((migration.match(/'ref-v248-/g) || []).length, 9);
   assert.match(migration, /实体绑带仍须严格通过高帮、厚底、大纹路、前掌嵌入凹槽四条件/);

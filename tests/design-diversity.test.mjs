@@ -45,9 +45,11 @@ test('change-mask similarity ignores color names and compares where the design c
 test('generation keeps sibling similarity as a non-blocking advisory', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   const route = readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8');
-  assert.match(page, /const diversityPlan = buildBatchDiversityPlan\(count, randomIndex\)/);
+  assert.doesNotMatch(page, /const diversityPlan = buildBatchDiversityPlan\(count, randomIndex\)/);
+  assert.match(page, /主风格视觉语言=/);
   assert.match(page, /changeMaskSimilarity\(existing, changeMask\) >= 0\.8/);
   assert.match(page, /系统检测到本稿与同批方案可能相似；成图已直接展示/);
   assert.doesNotMatch(page, /构图区域或实际强调色过于相似，已拒收/);
-  assert.match(route, /Changing only the colors is a failed distinction/);
+  assert.match(route, /PRIMARY STYLE COMPOSITION/);
+  assert.match(route, /Do not normalize the result into one of a small set of parent DNA templates/);
 });

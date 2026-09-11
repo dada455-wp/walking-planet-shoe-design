@@ -70,9 +70,9 @@ test('material feasibility, wearer and profession constrain generation before st
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   assert.match(page, /function materialCompatibleTechniques/);
   assert.match(page, /hasEligibleWholePanelSurface/);
-  assert.match(page, /assignedFamily\?\.wholePanel && !hasEligibleWholePanelSurface/);
-  assert.match(page, /设计决策顺序（后一步不得推翻前一步）/);
-  assert.match(page, /1设计师所选材质与可修改区域=.*2可执行工艺=.*3唯一主 DNA=.*4 Color=.*5 Expression=.*6 Culture \/ Meaning=.*7 Commercial \/ Transferability=.*8唯一材质表面修饰=.*9 Logo=.*10设计名称=/s);
+  assert.match(page, /wholePanelMode = hasEligibleWholePanelSurface && randomIndex\(5\) < 3/);
+  assert.match(page, /设计决策顺序：1锁定原鞋结构与禁改区域/);
+  assert.match(page, /1锁定原鞋结构与禁改区域；2设计师所选材质与可执行工艺=.*3主风格=.*4主风格参考=.*5独立 Color 参考=.*6可选辅助材质效果=.*7 Logo=.*8 Culture \/ Meaning=.*9 Commercial \/ Transferability=.*10设计名称=/s);
   assert.match(page, /audienceCandidatesForDirection/);
   assert.match(page, /directionPrompt\(direction\)/);
   assert.match(page, /directionPrompt\(direction\)/);
