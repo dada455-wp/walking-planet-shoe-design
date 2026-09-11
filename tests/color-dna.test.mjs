@@ -27,12 +27,12 @@ test('black and white shoes each receive ten distinct premium color DNAs', () =>
   assert.equal(colorDistributionSimilarity([1, 0, 0], [0, 1, 0]), 0);
 });
 
-test('generation detects the original base and injects a unique batch color plan before reference DNA', () => {
+test('generation keeps batch color planning as fallback while the main reference palette leads', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   assert.match(page, /await detectShoeBaseTone/);
   assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex\)/);
-  assert.match(page, /批次色彩分流（高优先级且必须可见）/);
-  assert.match(page, /同批其他款拥有不同色系DNA/);
+  assert.match(page, /参考配色必须主导/);
+  assert.match(page, /备用配色=/);
   assert.match(page, /colorDistributionSimilarity\(existing, colorSignature\) >= 0\.985/);
   assert.match(page, /构图区域或实际强调色过于相似/);
 });

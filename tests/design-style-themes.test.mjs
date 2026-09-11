@@ -32,17 +32,16 @@ test('the requested style library is complete, actionable and assigned with cont
   assert.match(styleExpressionDna('丧系').symbolRule, /不出现自伤/);
 });
 
-test('five-design automatic planning limits graphic-heavy styles and aligns them to the expressive slot', () => {
+test('five-design automatic planning aligns graphic-heavy styles only to the graphic slot', () => {
   const random = cyclingRandom();
   const families = buildBatchDiversityPlan(5, random);
   const styles = buildBatchStylePlan(5, random, families);
-  const expressiveFamilies = new Set(['鞋帮图案联动', '有机生长网络', '手势笔触叙事', '雾化喷涂流场', '手工做旧擦染']);
   const expressiveStyles = new Set(['波西米亚风','朋克','哥特','涂鸦','二次元','国风','泼墨','乳腺癌公益关怀','街头','浪漫','繁花','亚文化','重金属']);
   assert.equal(styles.length, 5);
   assert.equal(new Set(styles.map(item => item.name)).size, 5);
   assert.equal(styles.filter(item => expressiveStyles.has(item.name)).length, 1);
   for (let index = 0; index < families.length; index++)
-    assert.equal(expressiveStyles.has(styles[index].name), expressiveFamilies.has(families[index].name));
+    assert.equal(expressiveStyles.has(styles[index].name), families[index].kind === 'graphic');
 });
 
 test('generation injects both style themes and structural diversity into every batch', () => {
@@ -50,15 +49,15 @@ test('generation injects both style themes and structural diversity into every b
   const migration = readFileSync(new URL('../drizzle/0015_v248_curated_style_reference_dna.sql', import.meta.url), 'utf8');
   assert.match(page, /const stylePlan = buildBatchStylePlan\(count, randomIndex, diversityPlan\)/);
   assert.match(page, /stylePlan\[index\]/);
-  assert.match(page, /审美风格执行优先级/);
-  assert.match(page, /参考 DNA 配色只保留可用比例关系/);
+  assert.match(page, /本款只执行一个母 DNA/);
+  assert.match(page, /参考配色必须主导/);
   assert.match(page, /styleDirective/);
   assert.match(page, /设计名称/);
   assert.match(page, /设计风格/);
   assert.match(page, /artisticNamesByStyle/);
   assert.match(page, /artisticNameFinishes/);
   assert.doesNotMatch(page, /nameStarts|nameEnds/);
-  assert.match(page, /已确认参考图提炼/);
+  assert.match(page, /参考库主 DNA/);
   assert.match(migration, /V2\.48 五十一组原鞋到成品参考提炼规则/);
   assert.equal((migration.match(/'ref-v248-/g) || []).length, 9);
   assert.match(migration, /实体绑带仍须严格通过高帮、厚底、大纹路、前掌嵌入凹槽四条件/);

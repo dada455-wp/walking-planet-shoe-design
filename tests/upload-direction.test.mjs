@@ -72,10 +72,10 @@ test('material feasibility, wearer and profession constrain generation before st
   assert.match(page, /hasEligibleWholePanelSurface/);
   assert.match(page, /assignedFamily\?\.wholePanel && !hasEligibleWholePanelSurface/);
   assert.match(page, /设计决策顺序（后一步不得推翻前一步）/);
-  assert.match(page, /1材质与可修改区域=.*2可执行工艺=.*3风格、意义与固定表达=.*4消费者个性主张=.*5主要更改部位=.*6主色调与完整配色=.*7符号决定=.*8设计名称=/s);
+  assert.match(page, /1设计师所选材质与可修改区域=.*2可执行工艺=.*3唯一主 DNA=.*4 Color=.*5 Expression=.*6 Culture \/ Meaning=.*7 Commercial \/ Transferability=.*8唯一材质表面修饰=.*9 Logo=.*10设计名称=/s);
   assert.match(page, /audienceCandidatesForDirection/);
-  assert.match(page, /鞋款定位：\$\{direction\.wearer\}/);
-  assert.match(page, /职业场景：\$\{direction\.profession\}/);
+  assert.match(page, /directionPrompt\(direction\)/);
+  assert.match(page, /directionPrompt\(direction\)/);
   assert.match(page, /所有快速鞋带、细绳锁扣和旋钮收紧系统必须保持上传原鞋的完整原色/);
 });
 

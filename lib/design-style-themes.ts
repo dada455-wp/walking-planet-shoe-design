@@ -123,10 +123,24 @@ const structuredStyleNames = new Set([
 ]);
 
 function stylePoolForFamily(familyName: string) {
-  if (['鞋帮图案联动', '有机生长网络', '手势笔触叙事', '雾化喷涂流场', '手工做旧擦染'].includes(familyName))
+  if (familyName.startsWith('FULL CANVAS GRAPHIC'))
     return designStyleThemes.filter(item => expressiveStyleNames.has(item.name));
-  if (['速度线带', '负形留白切入', '工程信息分区', '光学波纹节奏'].includes(familyName))
+  if (familyName.startsWith('SPECTRUM FLOW'))
+    return designStyleThemes.filter(item => ['幻彩', '千禧', '赛博', '鸳鸯'].includes(item.name));
+  if (familyName.startsWith('STRUCTURAL PATH'))
     return designStyleThemes.filter(item => structuredStyleNames.has(item.name));
+  if (familyName.startsWith('HERITAGE PATINA'))
+    return designStyleThemes.filter(item => ['废土', '做旧', '复古油滑风', '工装', '军旅'].includes(item.name));
+  if (familyName.startsWith('METALLIC SURFACE'))
+    return designStyleThemes.filter(item => ['赛博', '机能', '工业', '千禧', '暗黑'].includes(item.name));
+  if (familyName.startsWith('CLEAN TONAL'))
+    return designStyleThemes.filter(item => ['极简主义', '简约', '日系', '法式'].includes(item.name));
+  if (familyName.startsWith('SIGNAL COLOR BREAK'))
+    return designStyleThemes.filter(item => ['撞色', '多巴胺', '甜酷', '高街'].includes(item.name));
+  if (familyName.startsWith('PASTEL PANEL SPLIT'))
+    return designStyleThemes.filter(item => ['甜美', '日系', '法式', '多巴胺'].includes(item.name));
+  if (familyName.startsWith('TONAL LUXURY'))
+    return designStyleThemes.filter(item => ['极简主义', '法式', '复古油滑风', '暗黑'].includes(item.name));
   return designStyleThemes.filter(item => !expressiveStyleNames.has(item.name) && !structuredStyleNames.has(item.name));
 }
 

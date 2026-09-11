@@ -35,6 +35,7 @@ import { Textarea } from '@/components/ui/textarea';
 import type { LibraryEntry } from '@/lib/library-db';
 import { libraryTiers, sourceCategories, matchesLibraryFilters, type DesignDna } from '@/lib/library-dna';
 import { DnaDetails, DnaEditor } from '@/components/library-dna-details';
+import { designExecutionParentNames, inferDesignExecutionProfile } from '@/lib/design-execution';
 import { uploadLibraryPhotos, readJsonResponse } from '@/lib/library-client';
 
 type FormState = {
@@ -153,10 +154,11 @@ export function DesignLibrary({
     [intakeNote, setIntakeNote] = useState(''),
     [originalFiles, setOriginalFiles] = useState<File[]>([]),
     [designFiles, setDesignFiles] = useState<File[]>([]);
-  const [query, setQuery] = useState(''), [tier, setTier] = useState('all'), [source, setSource] = useState('all'), [statusFilter, setStatusFilter] = useState('all');
+  const [query, setQuery] = useState(''), [tier, setTier] = useState('all'), [source, setSource] = useState('all'), [parentDna, setParentDna] = useState('all'), [statusFilter, setStatusFilter] = useState('all');
   const visible = useMemo(
-    () => entries.filter(entry => matchesLibraryFilters(entry, { category: tab, tier, source, query, status: statusFilter })),
-    [entries, tab, tier, source, query, statusFilter],
+    () => entries.filter(entry => matchesLibraryFilters(entry, { category: tab, tier, source, query, status: statusFilter })
+      && (parentDna === 'all' || Boolean(entry.designDna && inferDesignExecutionProfile(entry.designDna, undefined, entry.name).parentDna === parentDna))),
+    [entries, tab, tier, source, parentDna, query, statusFilter],
   );
   const activeCount = entries.filter(
       (entry) => entry.status === 'active',
@@ -356,9 +358,10 @@ export function DesignLibrary({
             <label>搜索<input aria-label="搜索设计 DNA" placeholder="名称、别名、颜色或文化" value={query} onChange={e => setQuery(e.target.value)} /></label>
             <label>资料层级<select aria-label="资料层级" value={tier} onChange={e => setTier(e.target.value)}><option value="all">全部层级</option>{Object.entries(libraryTiers).map(([v,l]) => <option key={v} value={v}>{l}</option>)}<option value="unclassified">原有资料 / 未分层</option></select></label>
             <label>来源类别<select aria-label="来源类别" value={source} onChange={e => setSource(e.target.value)}><option value="all">全部来源</option>{sourceCategories.map(v => <option key={v}>{v}</option>)}</select></label>
+            <label>执行母 DNA<select aria-label="执行母 DNA" value={parentDna} onChange={e => setParentDna(e.target.value)}><option value="all">全部母 DNA</option>{designExecutionParentNames.map(v => <option key={v}>{v}</option>)}</select></label>
             <label>状态<select aria-label="条目状态" value={statusFilter} onChange={e => setStatusFilter(e.target.value)}><option value="all">全部状态</option><option value="active">已启用</option><option value="draft">待采用</option><option value="archived">已停用</option></select></label>
             <span role="status">显示 {visible.length} / {entries.length} 条</span>
-            <button type="button" onClick={() => { setQuery(''); setTier('all'); setSource('all'); setStatusFilter('all'); setTab('all'); }}>清除筛选</button>
+            <button type="button" onClick={() => { setQuery(''); setTier('all'); setSource('all'); setParentDna('all'); setStatusFilter('all'); setTab('all'); }}>清除筛选</button>
           </div>
           <div className="sf-library-list">
             {visible.length ? (
@@ -389,7 +392,7 @@ export function DesignLibrary({
                       )}
                     </div>
                     <h3>{entry.name}</h3>
-                    {entry.designDna && <DnaDetails dna={entry.designDna} observedAt={entry.observedAt} />}
+                    {entry.designDna && <DnaDetails dna={entry.designDna} name={entry.name} observedAt={entry.observedAt} />}
                     <p>{entry.summary}</p>
                     <ul>
                       {[

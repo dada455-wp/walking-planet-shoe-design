@@ -68,7 +68,7 @@ test('a master draft shares one two-call quality budget across geometry and batc
   assert.match(page, /callDesignApiWithGeometry\([\s\S]*?qualityBudget,/);
   assert.match(page, /budget\.used < budget\.max/);
   assert.match(page, /qualityBudget\.used >= qualityBudget\.max/);
-  assert.match(page, /制作门槛、消费者价值和整片执行细节只在 Design DNA 与服务端硬规则中发送一次/);
+  assert.match(page, /本款只执行一个母 DNA/);
 });
 
 test('visible recovery preset and release log name every newly protected edge', () => {
@@ -98,7 +98,7 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
 });
 
 test('provider pressure is staggered and failures explain their actual stage', () => {
-  assert.match(page, /开发日志 <span>V2\.70<\/span>/);
+  assert.match(page, /开发日志 <span>V2\.71<\/span>/);
   assert.match(page, /RELAY_PRESSURE_COOLDOWN_MS = 30 \* 1000/);
   assert.match(page, /RELAY_PRESSURE_STAGGER_MS = 12 \* 1000/);
   assert.match(page, /noteRelayPressure\(response\.status, response\)/);

@@ -1,10 +1,13 @@
 'use client';
 
 import { libraryTiers, sourceCategories, transferBoundary, productionBoundary, type DesignDna } from '@/lib/library-dna';
+import { inferDesignExecutionProfile } from '@/lib/design-execution';
 
-export function DnaDetails({ dna: d, observedAt }: { dna: DesignDna; observedAt?: string }) {
+export function DnaDetails({ dna: d, name, observedAt }: { dna: DesignDna; name?: string; observedAt?: string }) {
+  const execution = inferDesignExecutionProfile(d, undefined, name);
   return <section className="sf-dna" aria-label="Design DNA 详情">
     <div className="sf-dna-meta"><b>{libraryTiers[d.tier]}</b><span>{d.season} · 记录 {observedAt || '未注明'}</span></div>
+    <p><b>执行母 DNA</b> · {execution.parentDna} · {execution.kind === 'graphic' ? '允许 1 个完整主图形' : '无图形执行'}</p>
     <p><b>制作前置：待实鞋评估 / 试样</b> · 保留结构与材质，先确认喷涂、遮罩和绘画路径，再转译配色。</p>
     <p className="sf-dna-sources">{d.sourceCategories.join(' / ')}</p>
     <div className="sf-dna-color-bar" aria-label="建议配色比例">{d.colors.map((c,i) => <span key={i} style={{ background: c.hex, flex: c.percent }} title={`${c.role} ${c.name} ${c.percent}%`} />)}</div>
@@ -14,6 +17,7 @@ export function DnaDetails({ dna: d, observedAt }: { dna: DesignDna; observedAt?
       <dl>
         {d.aliases.length > 0 && <><dt>别名</dt><dd>{d.aliases.join(' / ')}</dd></>}
         <dt>Expression / Composition</dt><dd>{d.expression}</dd>
+        <dt>实际执行</dt><dd>{execution.coverage}；{execution.edgeLanguage}；必须看见：{execution.mustShow}；避免：{execution.mustAvoid}</dd>
         <dt>Logo 策略</dt><dd>{d.logoStrategy}</dd>
         <dt>Culture / Meaning</dt><dd>{d.meaning}</dd>
         <dt>可转译性</dt><dd>{d.transferability}</dd>
