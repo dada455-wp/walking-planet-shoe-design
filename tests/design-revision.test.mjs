@@ -93,6 +93,21 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
   assert.match(page, /为避免再次长时间等待，系统没有自动重试/);
 });
 
+test('provider pressure is staggered and failures explain their actual stage', () => {
+  assert.match(page, /RELAY_PRESSURE_COOLDOWN_MS = 30 \* 1000/);
+  assert.match(page, /RELAY_PRESSURE_STAGGER_MS = 12 \* 1000/);
+  assert.match(page, /noteRelayPressure\(response\.status, response\)/);
+  assert.match(page, /await waitForRelayPressure\(fields\)/);
+  assert.match(page, /图片服务刚出现拥堵，本稿自动错峰等待/);
+  assert.match(page, /图片服务拥堵／限流/);
+  assert.match(page, /成图已返回，但质量检查退回/);
+  assert.match(page, /failureMessage: text/);
+  assert.match(page, /item\.category === 'rule' && !\/\^V/);
+  assert.match(page, /runtimeDesignDna\(draft\.dna, libraryEntries\)/);
+  assert.match(page, /runtimeDesignDna\(seed\.dna, freshLibrary\)/);
+  assert.match(log, /历史发布规则以十几条启用记录重复拼入每款 Design DNA/);
+});
+
 test('mesh recolor is visually rejected and every quick-lace system stays original', () => {
   assert.match(page, /assertPorousMaterialFidelity\(files\[originalIndex\], image\)/);
   assert.match(page, /第一次结果把网面大范围改色，已拒收/);

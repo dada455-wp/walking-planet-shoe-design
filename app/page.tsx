@@ -75,6 +75,7 @@ type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId; 
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
 type RunState = 'idle' | 'running' | 'paused' | 'ended';
 type LiveUpdateMode = 'rule' | 'paired' | 'design_only';
+type GenerationFailureKind = 'service_busy' | 'connection' | 'quality' | 'configuration' | 'unknown';
 type Draft = {
   id: string;
   name: string;
@@ -97,6 +98,8 @@ type Draft = {
   designDna?: LibraryEntry['designDna'];
   sourceDnaIds?: string[];
   productionPlan?: ProductionPlan;
+  failureKind?: GenerationFailureKind;
+  failureMessage?: string;
   // In-memory original evidence is fixed per design; never borrow later uploads.
   originals?: OriginalPhoto<File>[];
 };
@@ -160,7 +163,11 @@ const generationCounts = [1, 3, 5, 10, 15, 20, 30];
 const CLIENT_DESIGN_TIMEOUT_MS = 16 * 60 * 1000;
 const QUICK_RELAY_RETRY_MAX_MS = 45 * 1000;
 const QUALITY_AUTO_RETRY_MAX_MS = 2 * 60 * 1000;
+const RELAY_PRESSURE_COOLDOWN_MS = 30 * 1000;
+const RELAY_PRESSURE_STAGGER_MS = 12 * 1000;
 type QualityAttemptBudget = { used: number; max: number };
+let relayPressureUntil = 0;
+let relayNextSlotAt = 0;
 const materialSystems: MaterialSystem[] = [
   {
     id: 'mesh',
@@ -473,6 +480,17 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.64', date: '2026-09-11', title: '图片服务拥堵错峰与失败原因标记',
+    items: [
+      '再次核对下午正式站点记录：设计准备接口全部返回 200，约 0.11 秒完成；突然失败发生在浏览器直连图片服务阶段，不是网站页面、设计库或新增设计步骤卡死',
+      '停止把 V2.36–V2.62 已经内置到当前硬规则的历史发布快照重复拼进每款提示，只保留设计师后来手工新增的实时规则，减少提示长度与旧规则互相干扰',
+      '设计保险箱内的旧稿再次生成、续做五视图或原位修改时也会清理已内置的版本快照，再补回当前有效的手工实时规则，无需重新上传原鞋或丢弃旧稿',
+      '图片服务返回 408、425、429 或 5xx 后自动进入短暂冷却，后续稿件按 12 秒错峰发送；优先遵守服务端 Retry-After，降低拥堵时双并发连续撞限流的概率',
+      '每张失败设计稿直接标明图片服务拥堵／限流、浏览器网络／直连、成图质量检查退回、配置问题或未知原因，并保留完整失败信息供单稿重试',
+      '107 项逻辑测试、1–30 条批量队列、类型检查和正式构建通过',
+    ],
+  },
   {
     version: 'V2.63', date: '2026-09-11', title: '生成重试预算合并与提示精简',
     items: [
@@ -1272,6 +1290,22 @@ function creativeNonce() {
 function draftStyleDirective(draft: Draft) {
   return draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
 }
+function currentLiveRules(entries: LibraryEntry[]) {
+  return entries.filter(
+    (item) => item.status === 'active' && item.category === 'rule' && !/^V\d+(?:\.\d+)+\b/i.test(item.name.trim()),
+  );
+}
+function runtimeDesignDna(dna: string, entries: LibraryEntry[]) {
+  const withoutVersionedProductionRisks = dna.replace(
+    /；必须遵守：V\d+(?:\.\d+)+\b[\s\S]*?(?=；必须遵守：|；过喷、遮罩漏色)/gi,
+    '',
+  );
+  const base = withoutVersionedProductionRisks.replace(/；实时规则（每款必须遵守）：[\s\S]*$/u, '');
+  const rules = currentLiveRules(entries);
+  return rules.length
+    ? `${base}；实时规则（每款必须遵守）：${rules.map(item => `${item.name}：${item.summary}`).join('；')}`
+    : base;
+}
 function draftSeed(
   index: number,
   batch: number,
@@ -1600,6 +1634,42 @@ function reportDesignProgress(fields: Record<string, string>, message: string) {
   }));
 }
 
+function classifyGenerationFailure(message: string): GenerationFailureKind {
+  if (/HTTP\s*(?:408|425|429|5\d\d)|限流|拥堵|繁忙|overload|rate.?limit|没有返回图片|服务状态/i.test(message)) return 'service_busy';
+  if (/直连|跨域|网络|连接|fetch|Failed to fetch|NetworkError|断网/i.test(message)) return 'connection';
+  if (/拒收|鞋型|摆位|轮廓|网布|飞织|构图区域|强调色|俯视.*原图|质量|生图机会/i.test(message)) return 'quality';
+  if (/密钥|API.?key|中转站未配置|请先打开网站顶部|配置/i.test(message)) return 'configuration';
+  return 'unknown';
+}
+
+const failureKindLabel: Record<GenerationFailureKind, string> = {
+  service_busy: '图片服务拥堵／限流',
+  connection: '浏览器网络／直连失败',
+  quality: '成图已返回，但质量检查退回',
+  configuration: '图片服务配置问题',
+  unknown: '图片生成未完成',
+};
+
+function noteRelayPressure(status: number, response?: Response) {
+  if (!(status === 408 || status === 425 || status === 429 || status >= 500)) return;
+  const retryAfterSeconds = Number(response?.headers.get('retry-after') || 0);
+  const cooldown = Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0
+    ? Math.min(retryAfterSeconds * 1000, 2 * 60 * 1000)
+    : RELAY_PRESSURE_COOLDOWN_MS;
+  relayPressureUntil = Math.max(relayPressureUntil, Date.now() + cooldown);
+  relayNextSlotAt = Math.max(relayNextSlotAt, relayPressureUntil);
+}
+
+async function waitForRelayPressure(fields: Record<string, string>) {
+  if (Date.now() >= relayPressureUntil) return;
+  const slotAt = Math.max(relayPressureUntil, relayNextSlotAt);
+  relayNextSlotAt = slotAt + RELAY_PRESSURE_STAGGER_MS;
+  const waitMs = Math.max(0, slotAt - Date.now());
+  if (!waitMs) return;
+  reportDesignProgress(fields, `图片服务刚出现拥堵，本稿自动错峰等待 ${Math.ceil(waitMs / 1000)} 秒后再发送`);
+  await new Promise(resolve => window.setTimeout(resolve, waitMs));
+}
+
 async function callDesignApi(fields: Record<string, string>, files: File[]) {
   type DesignResponse = { type?: string; image?: string; error?: string; requestTag?: string; retryable?: boolean; status?: number; elapsedMs?: number };
   class RelayGenerationError extends Error {
@@ -1631,6 +1701,7 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
     return result as { endpoint: string; model: string; prompt: string };
   }
   async function requestDirect(attempt: number) {
+    await waitForRelayPressure(fields);
     const requestTag = `${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}-direct-${attempt}`;
     const prepared = await prepareDirect(requestTag);
     const outbound = new FormData();
@@ -1667,6 +1738,7 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
       try { result = JSON.parse(raw) as typeof result; } catch { /* converted below */ }
       if (!response.ok) {
         const transient = response.status === 408 || response.status === 425 || response.status === 429 || response.status >= 500;
+        if (transient) noteRelayPressure(response.status, response);
         const retryable = transient && elapsedMs <= QUICK_RELAY_RETRY_MAX_MS;
         throw new RelayGenerationError(
           `${result.error?.message || `图片服务返回 HTTP ${response.status}。`}${transient && !retryable ? ` 本次已等待 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试。` : ''}`,
@@ -1684,6 +1756,7 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
     }
   }
   async function requestThroughSite(attempt: number) {
+    await waitForRelayPressure(fields);
     const form = new FormData();
     Object.entries(fields).forEach(([key, value]) => form.append(key, value));
     const requestTag = `${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}-${attempt}`;
@@ -1723,6 +1796,7 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
       if (!response.ok || !result.image) {
         const elapsedMs = Number(result.elapsedMs || 0) || Date.now() - startedAt;
         const transient = Boolean(result.retryable) || (response.ok && !result.error) || response.status === 408 || response.status === 425 || response.status === 429 || response.status >= 500;
+        if (transient) noteRelayPressure(Number(result.status || response.status || 503));
         const retryable = transient && elapsedMs <= QUICK_RELAY_RETRY_MAX_MS;
         throw new RelayGenerationError(
           `${result.error || `中转站请求失败（HTTP ${response.status}）`}${transient && !retryable ? ` 本次已等待 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试。` : ''}`,
@@ -2640,7 +2714,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       setMessage('该旧稿缺少已绑定的原鞋角度记录，或中转站未配置；旧图可继续下载，请使用新版五张原鞋新建一批。');
       return;
     }
-    updateDraft(draft.id, (item) => ({ ...item, status: 'generating' }));
+    updateDraft(draft.id, (item) => ({ ...item, status: 'generating', failureKind: undefined, failureMessage: undefined }));
     try {
       const plan = planDesignImages('master', draft.originals);
       const image = await callDesignApiWithGeometry(
@@ -2649,7 +2723,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           mode: 'master',
           theme: draft.name,
           styleDirective: draftStyleDirective(draft),
-          dna: draft.dna,
+          dna: runtimeDesignDna(draft.dna, libraryEntries),
           angle: '左鞋外侧主图',
           targetView: 'left_outer',
           nonce: `${draft.nonce}-retry-${creativeNonce()}`,
@@ -2668,12 +2742,12 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         views[0] = image;
         viewStatus[0] = 'ready';
         const boundaryChecks: BoundaryCheck[] = Array(5).fill('pending');
-        return { ...item, imageUrl: image, views, viewStatus, boundaryChecks, status: 'ready' };
+        return { ...item, imageUrl: image, views, viewStatus, boundaryChecks, status: 'ready', failureKind: undefined, failureMessage: undefined };
       });
       setMessage(`“${draft.name}”重试成功。`);
     } catch (error) {
       const text = error instanceof Error ? error.message : '重新生成失败';
-      updateDraft(draft.id, (item) => ({ ...item, status: 'error' }));
+      updateDraft(draft.id, (item) => ({ ...item, status: 'error', failureKind: classifyGenerationFailure(text), failureMessage: text }));
       setMessage(text);
     }
   }
@@ -2708,7 +2782,9 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     const activeLibrary = freshLibrary.filter(
       (item) => item.status === 'active',
     );
-    const liveRules = activeLibrary.filter((item) => item.category === 'rule');
+    // Versioned V2.x rows are release snapshots whose current requirements already
+    // live in the prompt hard rules. User-created live rules still append here.
+    const liveRules = currentLiveRules(activeLibrary);
     const inspirationLibrary = activeLibrary.filter(
       (item) => item.category !== 'rule',
     );
@@ -2770,7 +2846,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           .map(draftAvoidanceSummary)
           .join(' | ');
         const avoid = [previousAvoid, siblingAvoid].filter(Boolean).join(' | ');
-        updateDraft(seed.id, (item) => ({ ...item, status: 'generating' }));
+        updateDraft(seed.id, (item) => ({ ...item, status: 'generating', failureKind: undefined, failureMessage: undefined }));
         try {
           let image = '';
           const plan = planDesignImages('master', seed.originals);
@@ -2783,7 +2859,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 mode: 'master',
                 theme: seed.name,
                 styleDirective: draftStyleDirective(seed),
-                dna: seed.dna,
+                dna: runtimeDesignDna(seed.dna, freshLibrary),
                 angle: '左鞋外侧主图',
                 targetView: 'left_outer',
                 nonce: `${seed.nonce}-${attempt}-${creativeNonce()}`,
@@ -2828,13 +2904,15 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               viewStatus,
               boundaryChecks,
               status: 'ready',
+              failureKind: undefined,
+              failureMessage: undefined,
             };
           });
           outcomes.completed++;
         } catch (error) {
           const text = error instanceof Error ? error.message : '生成失败';
           setMessage(text);
-          updateDraft(seed.id, (item) => ({ ...item, status: 'error' }));
+          updateDraft(seed.id, (item) => ({ ...item, status: 'error', failureKind: classifyGenerationFailure(text), failureMessage: text }));
           outcomes.failed++;
           if (/密钥|API key|配置/.test(text)) return;
         }
@@ -2907,7 +2985,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             mode: 'view',
             theme: draft.name,
             styleDirective: draftStyleDirective(draft),
-            dna: draft.dna,
+            dna: runtimeDesignDna(draft.dna, libraryEntries),
             angle: draftViewLabels(draft.viewVersion)[index],
             targetView: finishedViews[index].id,
             nonce: `${draft.nonce}-${finishedViews[index].id}-${creativeNonce()}`,
@@ -3223,7 +3301,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             mode: 'view',
             theme: d.name,
             styleDirective: draftStyleDirective(d),
-            dna: d.dna,
+            dna: runtimeDesignDna(d.dna, libraryEntries),
             angle: draftViewLabels(d.viewVersion)[index],
             targetView: target,
             nonce: `${d.nonce}-regenerate-${target}-${creativeNonce()}`,
@@ -3736,13 +3814,16 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                                 : item.status === 'ready'
                                   ? 'GPT 原创白底主图'
                                   : item.status === 'error'
-                                    ? '生成失败，可单独重试'
+                                    ? `${failureKindLabel[item.failureKind || 'unknown']}，可单独重试`
                                     : item.status === 'waiting'
                                       ? '等待进入生成队列'
                                       : '已发送中转站，网站会持续等待最多 15 分钟'}
                             </b>
                             {item.status === 'ready' && <em><Maximize2 /> 点击放大人工检查</em>}
                           </div>
+                          {item.status === 'error' && item.failureMessage && (
+                            <small title={item.failureMessage}>{item.failureMessage}</small>
+                          )}
                         </div>
                         {item.imageUrl && (
                           <details className="sf4-card-revise">
