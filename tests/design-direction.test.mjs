@@ -42,8 +42,10 @@ test('logo prominence may expand across permitted outer areas with recognizable 
   assert.match(enlarged, /依原Logo形状等比放大/);
   for (const phrase of ['其他外侧允许区域','自然遮挡少量','明确可识别','禁止变形','替换','主动删减','跨入保护区']) assert.ok(enlarged.includes(phrase), phrase);
   const color = directionPrompt({ ...defaultDirection, logo: '色彩突出' });
-  assert.match(color, /强调色喷涂、对比描边或背景色差/);
-  assert.match(color, /原形、比例、字形和方向/);
+  assert.match(color, /整面强调色、渐变、喷涂、对比描边或背景色差/);
+  assert.match(color, /多字母可逐字母配不同颜色/);
+  assert.match(color, /拼写、顺序、间距和方向/);
+  assert.match(color, /金属 Logo 保持原色泽/);
 });
 test('gene mutation changes proportions within risk budget, preserves total and original entry', () => {
   const colors = [{ percent: 60 }, { percent: 30 }, { percent: 10 }];
@@ -74,6 +76,7 @@ test('per-design making plan retains rules and materials, distinguishes spray an
   assert.match(outer, /网布、飞织和开放针织保持原底色为主/);
   assert.match(makeProductionPlan({...args, expression: 'Block'}).regions.find(r => r.region === '左右外侧及外侧鞋帮').method, /网布、飞织和开放针织保持原底色为主/);
   for (const word of ['麂皮不要大范围喷改色','网布与麂皮','网布 / 飞织 / 开放针织区域','禁止整片、均匀、高覆盖改色及大面积渐变','手感、透气、附着和耐折','外侧鞋帮','条件式前掌整体绑带','高帮、厚底、鞋底大纹路','前掌连续凹槽','任一项缺失、遮挡或不确定就取消绑带','鞋头前包边减少设计','自然遮挡少量','接缝','不预设涂料','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
+  for (const word of ['先判断 Logo 本体材质','大 Logo 可作为主视觉整面改色','多字母 Logo 可按原字母逐个配不同颜色','金属 Logo 保留原金属颜色','拼写、顺序、间距']) assert.ok(text.includes(word), word);
 });
 
 test('mixed leather and mesh plan keeps whole-panel color on eligible overlays only', () => {

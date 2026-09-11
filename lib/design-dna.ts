@@ -187,7 +187,7 @@ export function projectDesignDNA(input: { mode: DesignDNA['mode']; name: string;
     evidence: '由本项目直接读取已保存照片，采样非白区域颜色、比例、明暗、饱和度、软硬边变化、局部斑驳、方向差异、鞋体纵向部位与轮廓比例；渐变、遮罩、做旧、喷点和笔触均为视觉工艺候选，材料与实际制作步骤仍需人工核对。',
     colors, colorRelation: `${tone}、${intensity}；${colors.map(color => `${color.name}${color.percent}%`).join(' / ')}`,
     colorTension: input.signals.design.contrast > .62 ? 5 : input.signals.design.contrast > .42 ? 4 : input.signals.design.contrast > .25 ? 3 : 2,
-    expression, logoStrategy: 'Logo 保持原位置、轮廓比例和识别性；仅按当前配色调整对比，不默认放大。',
+    expression, logoStrategy: '先判断 Logo 本体材质；非金属 Logo 是可设计表面，可整面换色、渐变、喷色或描边，大 Logo 可成为主视觉，多字母可逐字母配色；金属 Logo 保留原金属色泽。所有 Logo 保持原位置、轮廓、比例、字形、拼写、顺序、间距、方向、构成数量和识别性，不默认放大。',
     meaning: noteMeaning,
     transferability: '将采样所得主辅色比例重新映射到左外侧可设计裁片；左内侧、鞋舌、鞋口、内里、鞋底和原鞋结构保持不变，配对视角仅在真实可见外侧延续同一设计状态。',
     production: `${detectedTechniques.length ? `照片检出的视觉工艺候选：${detectedTechniques.join('、')}` : '照片未检出明确特殊表面手段，以低覆盖改色为候选'}；先核对材料、曲面接缝、遮罩可达性及左右复现，颜料附着、耐折与耐磨必须实鞋试样。`,

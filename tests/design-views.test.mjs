@@ -308,8 +308,11 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.match(outbound.get('prompt'), /If any condition is absent, ambiguous, hidden or merely inferred, OMIT THE STRAP/);
         assert.match(outbound.get('prompt'), /wrap around the WHOLE FRONT HALF/);
         assert.match(outbound.get('prompt'), /never hang below or rub on the ground-contact surface/);
-        assert.match(outbound.get('prompt'), /LOGO IDENTITY IS ABSOLUTE/);
-        assert.match(outbound.get('prompt'), /uniformly enlarge the original logo from its original shape/);
+        assert.match(outbound.get('prompt'), /LOGO GEOMETRY AND BRAND IDENTITY ARE ABSOLUTE/);
+        assert.match(outbound.get('prompt'), /large non-metal Logo may be the design's primary HERO FEATURE/);
+        assert.match(outbound.get('prompt'), /different original letters may use different colors/);
+        assert.match(outbound.get('prompt'), /Metal Logo hardware is the only automatic no-recolor exception/);
+        assert.match(outbound.get('prompt'), /uniformly enlarge the original Logo from its original shape/);
         assert.match(outbound.get('prompt'), /naturally occlude a limited portion/);
         assert.match(outbound.get('prompt'), /front toe bumper is a high-wear protection zone/);
         assert.match(outbound.get('prompt'), /TOE UPPER \/ vamp.*independent large graphic/);

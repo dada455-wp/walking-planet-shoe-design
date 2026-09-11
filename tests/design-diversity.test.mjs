@@ -22,6 +22,16 @@ test('a ten-design batch assigns exactly five full-panel designs', () => {
   assert.equal(plan.filter(item => item.wholePanel).length, 5);
 });
 
+test('large non-metal logos can be a full-panel hero without changing brand identity', () => {
+  const diversity = readFileSync(new URL('../lib/design-diversity.ts', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
+  for (const phrase of ['大Logo主视觉', '非金属 Logo', '多字母 Logo', '金属 Logo', '拼写、顺序、间距']) {
+    assert.ok(diversity.includes(phrase), phrase);
+    assert.ok(page.includes(phrase), phrase);
+  }
+  assert.match(page, /不能绕开 Logo 只设计周边/);
+});
+
 test('the thirty-design option cycles through every diverse family without missing assignments', () => {
   const plan = buildBatchDiversityPlan(30, cyclingRandom());
   assert.equal(plan.length, 30);

@@ -13,7 +13,7 @@ export const designStyleThemes: readonly DesignStyleTheme[] = [
   { name: '军旅', visualLanguage: '克制分区、方向标记和耐用秩序体现装备感', paletteDirection: '军绿、卡其、黑、灰与少量识别色', craftDirection: '哑光分色、模板喷绘和规整功能线', forbidden: '禁止复制军徽、部队标识、迷彩制式或增加虚假功能结构' },
   { name: '工装', visualLanguage: '材料分区、加固视觉与清楚车线节奏突出耐用感', paletteDirection: '靛蓝、卡其、棕、炭灰配铜色或橙色强调', craftDirection: '遮罩分色、磨旧边缘和缝线式表面描绘', forbidden: '禁止伪造新增口袋、铆钉、缝片或改变真实接缝' },
   { name: '山系', visualLanguage: '地形层级、户外路径与留白表现轻量探索感', paletteDirection: '岩灰、苔绿、土棕、天空蓝配醒目户外强调色', craftDirection: '等高线、柔边地貌渐变和局部反光感色层', forbidden: '禁止复制户外品牌图形或添加不存在的功能部件' },
-  { name: '做旧', visualLanguage: '时间磨蚀、局部褪色和保留区形成真实使用层次', paletteDirection: '褪色原色、烟灰、旧白与低饱和强调色', craftDirection: '干刷、擦染、海绵拍染和受控边缘褪色', forbidden: '禁止覆盖 Logo、接缝和材质纹理，禁止把整鞋处理成均匀脏污' },
+  { name: '做旧', visualLanguage: '时间磨蚀、局部褪色和保留区形成真实使用层次', paletteDirection: '褪色原色、烟灰、旧白与低饱和强调色', craftDirection: '干刷、擦染、海绵拍染和受控边缘褪色', forbidden: '禁止遮没或损坏 Logo 识别、接缝和材质纹理；非金属 Logo 可按 Logo 材质规则参与配色；禁止把整鞋处理成均匀脏污' },
   { name: '森系', visualLanguage: '叶脉、林间光影和自然非对称关系形成安静生命感', paletteDirection: '森林绿、苔藓、木棕、雾白与柔和花果色', craftDirection: '植物脉络、低密度喷染和透气留白', forbidden: '禁止直接贴花素材、满版卡通植物或塑料感荧光平涂' },
   { name: '复古油滑风', visualLanguage: '流线轮廓、复古运动比例与光滑色带形成精致怀旧感', paletteDirection: '奶油白、酒红、焦糖、墨绿或复古蓝配亮面强调', craftDirection: '顺滑渐变、细边滚色和漆面感喷层', forbidden: '禁止油污脏感、现代数字故障或堆叠过多装饰' },
   { name: '波西米亚风', visualLanguage: '自由曲线、手工节奏与多层抽象纹样形成漫游感', paletteDirection: '陶土、靛蓝、暖黄、绿松石与自然米色', craftDirection: '手绘线纹、晕染与非文化挪用的原创重复节奏', forbidden: '禁止复制特定民族宗教图腾、服饰纹样或神圣符号' },

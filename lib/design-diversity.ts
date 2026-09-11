@@ -16,6 +16,7 @@ export const wholePanelDiversityFamilies: readonly DesignDiversityFamily[] = [
   { name: 'TPU塑件大色面', wholePanel: true, style: '塑件色块：只把原鞋已有 TPU 或塑料外覆件作为完整强调色面，周边可保持原样', required: '已有 TPU／塑料件整体改色且保留完整边界、光泽和结构；不存在合适部件时改用单块皮革主片', forbidden: '禁止新增塑料结构、只改塑件小边缘、用荧光线或喷雾代替整体着色' },
   { name: '橡胶覆片大色面', wholePanel: true, style: '橡胶色块：只把原鞋已有非接地橡胶包覆或装饰件整体换色，以材质反差形成焦点', required: '已有非接地橡胶覆片完整改色并保留颗粒与哑光质感；不存在合适部件时改用单块鞋帮主片', forbidden: '禁止改鞋底接地面、伪造橡胶件、只做橡胶描边或用飞溅遮盖纹理' },
   { name: '单区整片渐变', wholePanel: true, style: '单区渐变：只在鞋头、中腰、外侧鞋帮或后腰后跟的皮革、合成革、TPU／塑件或非接地橡胶原裁片上承载明显渐变', required: '选定适配实体原裁片从边界到边界呈现清楚渐变；若候选是网面则改选实体覆件或取消整片渐变', forbidden: '禁止在网布、飞织或开放针织上做整片渐变、高覆盖色雾或均匀换色' },
+  { name: '大Logo主视觉', wholePanel: true, style: 'Logo 主场：当外侧存在明显的大面积非金属 Logo 时，直接把 Logo 本体作为重点色面，用整面换色、渐变、喷色、描边或多字母 Logo 分色建立品牌焦点', required: '先识别 Logo 材质；皮革、合成革、TPU／塑件、非接地橡胶、闭合织物、刺绣或印刷 Logo 才可参与改色，并完整保留字形、拼写、顺序、间距、比例、方向和构成数量；没有大面积非金属 Logo 时改选一块适配实体原裁片', forbidden: '禁止绕开非金属大 Logo 只设计周边，禁止改色金属 Logo，禁止拉伸、压扁、删字、换字、错序、改方向或损坏品牌识别' },
 ] as const;
 
 export const detailDiversityFamilies: readonly DesignDiversityFamily[] = [

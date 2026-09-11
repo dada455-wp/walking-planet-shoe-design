@@ -18,7 +18,8 @@ test('draft DNA selects a distinct holistic upper system and makes it part of du
   assert.match(page, /整片改色执行级别：主模式/);
   assert.match(page, /皮革、合成革、TPU／塑料与非接地橡胶外覆件均可整件改色/);
   assert.match(page, /允许只重点设计其中一个区域，其余区域保持原样/);
-  assert.match(page, /线条、描边、喷点、喷绘、飞溅、手画、笔触、做旧和 Logo 换色最多只能作为极少辅助/);
+  assert.match(page, /线条、描边、喷点、喷绘、飞溅、手画、笔触、做旧和只改小 Logo 最多只能作为极少辅助/);
+  assert.match(page, /大面积非金属 Logo 的完整表面设计可以独立承担重点色面/);
   assert.match(page, /wholePanelMode \? \[techniqueA, techniqueB\]/);
 });
 

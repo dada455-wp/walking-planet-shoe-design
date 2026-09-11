@@ -351,7 +351,7 @@ const holisticUpperSystems = [
   '技术分区系统：把现有鞋眼、开孔、接缝与外侧裁片作为一个完整的信息层级，用统一描边、节点和疏密变化强化；只能做表面视觉处理，不能新增五金、开孔或物理裁片',
   '主次材质感系统：利用原鞋已有材质和反光差异建立主区、缓冲区、强调区，再用同一种喷色边缘或笔触贯穿外侧鞋帮；不换材、不覆盖原纹理',
   '负形切入系统：用一个大尺度留白切入外侧主视觉，并在鞋眼片、后腰或鞋头鞋面重复相同切角或曲率；每个小呼应都服务同一轮廓逻辑',
-  'Logo 中心系统：保持 Logo 原形和比例，以 Logo 为唯一品牌焦点，周围外侧鞋帮的色层、轮廓与颗粒方向共同把视线导向 Logo；鞋头鞋面和后腰只做克制回声',
+  'Logo 中心系统：先判断 Logo 材质；非金属 Logo 本体可整面换色、渐变、喷色或描边并成为唯一品牌焦点，多字母可逐字母配色，周围鞋帮只做克制衬托；金属 Logo 保持原金属色泽并用周围反差突出',
   '前后平衡系统：外侧前掌与后腰形成重量不同但语言相同的两端，中腰用连续线、渐变密度或留白把两端连接，避免只给每块裁片换一种颜色',
 ] as const;
 const wholePanelUpperSystems = [
@@ -371,6 +371,7 @@ const wholePanelSystemsByFamily: Record<string, string> = {
   TPU塑件大色面: '塑件焦点系统：原鞋存在 TPU／塑料外覆件时只把该完整部件重点改色；不存在时只改一块适合着色的鞋帮主片',
   橡胶覆片大色面: '橡胶焦点系统：原鞋存在非接地橡胶覆片时只把该完整部件重点改色；不存在时只改一块适合着色的鞋帮主片',
   单区整片渐变: '单区渐变系统：任选一个适配实体原裁片从边界到边界做明显双色或三色渐变，禁止选择网布、飞织或开放针织',
+  大Logo主视觉: 'Logo 主场系统：存在大面积非金属 Logo 时直接把其完整本体作为主色面，可整面换色、渐变、喷色、描边或逐字母配色；金属 Logo 保持原金属色泽，没有适配大 Logo 时改选单块实体鞋帮主片',
 };
 const wholePanelTechniquesByFamily: Record<string, readonly string[]> = {
   鞋头主片整色: [wholePanelTechniques[3], '鞋头鞋面单块完整着色，以周围原色作为留白和对比，不要求其他部位改变'],
@@ -382,6 +383,7 @@ const wholePanelTechniquesByFamily: Record<string, readonly string[]> = {
   TPU塑件大色面: [wholePanelTechniques[1], '没有合适 TPU／塑料件时改为单块皮革或合成革主片完整着色'],
   橡胶覆片大色面: [wholePanelTechniques[2], '没有合适非接地橡胶覆片时改为单块鞋帮主片完整着色'],
   单区整片渐变: [wholePanelTechniques[7], '渐变只集中在一个重点完整裁片，也可让一块邻接裁片延续终点色'],
+  大Logo主视觉: ['非金属大 Logo 完整表面着色，保留原字形、拼写、顺序、间距、比例、方向和材质纹理', '多字母 Logo 可逐字母分色或在 Logo 内建立连续渐变；金属 Logo 不改色，只加强周围反差'],
 };
 const strapTreatments = [
   '增加一条包绕鞋整体前半部分的功能绑带；绑带从鞋底前半部可用凹槽嵌入并回到鞋面，不能悬空经过鞋底接地区',
@@ -458,12 +460,14 @@ const distributions = [
   '低饱和底色 70% / 高亮信号色 30%',
 ] as const;
 const logoTreatments = [
-  'Logo 保持原尺寸和完整形态，仅用喷涂换色形成清晰对比',
-  'Logo 保持原尺寸和完整形态，增加一层克制的对比描边使品牌更显眼',
+  '先判断 Logo 本体材质；非金属 Logo 保持原尺寸和完整形态，整面喷涂换色形成清晰对比；金属 Logo 保持原金属色泽',
+  '非金属 Logo 保持原尺寸和完整形态，增加一层克制的外部对比描边使品牌更显眼；金属 Logo 只调整周围底色',
+  '大面积皮革、合成革、TPU／塑件、非接地橡胶、闭合织物、刺绣或印刷 Logo 直接作为本款主视觉，完整表面大胆换色，不绕开 Logo 只设计周围',
+  '多字母非金属 Logo 的每个原字母使用不同但协调的颜色，严格保留全部字母的原形、拼写、顺序、间距、比例、方向和数量',
   'Logo 依原形等比放大约 15%，可从原位置延伸到其他外侧鞋帮区域并与强调色呼应',
   'Logo 依原形等比放大约 25% 作为外侧主视觉；允许被原鞋接缝或结构自然遮挡少量，但整体必须明确可识别',
   '原 Logo 较小时，可等比扩展到其他外侧允许区域；不变形、不替换、不主动删减，也不进入任何保护区',
-  'Logo 用局部渐变或双色喷涂提升显眼度，完整形态、比例、方向和内容不变',
+  '非金属 Logo 用完整表面渐变或双色喷涂提升显眼度，完整形态、比例、字形、拼写、顺序、间距、方向和内容不变；金属 Logo 不改色',
 ] as const;
 function audienceCandidatesForDirection(direction: DesignDirection) {
   if (direction.wearer === '女款导向')
@@ -480,6 +484,17 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.66', date: '2026-09-11', title: '大 Logo 材质化设计与多字母配色',
+    items: [
+      '修复 Logo 保护规则过于保守导致模型主动绕开大 Logo 区域的问题，把“品牌形状锁定”和“Logo 表面可设计”拆开执行',
+      '皮革、合成革、TPU／塑件、非接地橡胶、闭合织物、刺绣或印刷 Logo 可整面换色、渐变、喷色、描边，并允许大 Logo 直接成为整款主视觉和重点色面',
+      '多字母 Logo 可逐字母使用不同颜色，但所有字形、拼写、顺序、间距、方向、比例、构成数量与品牌识别必须保持原样',
+      '金属 Logo 是唯一默认不可改色的 Logo；保留原金属颜色、反光和质感，仅用周围底色与外部反差增强识别',
+      '新增“大Logo主视觉”批次构图身份，并同步到设计提示、方向选择、制作预案、Design DNA 与设计库全局边界',
+      '110 项逻辑测试、1–30 条批量队列、类型检查和正式构建通过',
+    ],
+  },
   {
     version: 'V2.65', date: '2026-09-11', title: '成图质量检查误判收敛',
     items: [
@@ -1395,11 +1410,13 @@ function draftSeed(
       ? `左内侧可见延续：需要生成；只延续${toeDesigned ? '主稿已经设计的鞋头鞋面' : ''}${toeDesigned && heelDesigned ? '与' : ''}${heelDesigned ? '主稿已经设计的外后跟' : ''}，其他左内侧鞋帮保持上传原图`
       : '左内侧可见延续：无需生成；鞋头鞋面、鞋跟及其他左内侧区域全部保持上传原图';
     const reference = chooseDirectionReference(library, direction);
-    const logoStrategy = direction.logo === '自动'
+    const logoMaterialRule = 'Logo材质执行：先识别 Logo 本体材质；皮革、合成革、TPU／塑件、非接地橡胶、闭合织物、刺绣或印刷 Logo 是可设计表面，大 Logo 可成为主视觉并整面改色、渐变、喷色或描边，多字母可逐字母配色；金属 Logo 保留原金属颜色、反光与质感。所有 Logo 的原形、比例、字形、拼写、顺序、间距、方向、构成数量和品牌识别严格不变。';
+    const selectedLogoStrategy = direction.logo === '自动'
       ? (randomIndex(2) === 0 ? logo : reference?.designDna?.logoStrategy || logo)
       : direction.logo === '放大主视觉'
         ? 'Logo 依原形等比放大并可从原位置延伸到其他外侧允许区域；鞋体结构可自然遮挡少量但整体必须明确可识别，不变形、不替换、不主动删减、不进入保护区'
         : `Logo ${direction.logo}，保持完整轮廓、比例、字形、方向和品牌识别`;
+    const logoStrategy = `${logoMaterialRule}${selectedLogoStrategy}`;
     const partnerCandidates = reference?.designDna && direction.risk !== 'Safe'
       ? library.filter(item => item.id !== reference.id && item.designDna?.sourceCategories.some(category => !reference.designDna!.sourceCategories.includes(category))) : [];
     const partner = partnerCandidates.length && direction.composition === '自动'
@@ -1448,12 +1465,12 @@ function draftSeed(
     designStyle = `${theme?.name || '自由风格'} · ${family?.name || '独立随机构图'}`;
     designPalette = color?.name || '自由色系';
     const surfaceRecolorDirective = wholePanelMode
-      ? '整片改色执行级别：主模式。此规则高于审美风格、参考 DNA、照片工艺、图形与历史做法。先识别鞋头鞋面、中腰、外侧鞋帮、后腰与外后跟的现有裁片并判断真实材质，再按本款构图身份选择一至三块适合着色的完整裁片；允许只重点设计其中一个区域，其余区域保持原样，也允许组合几个区域。皮革、合成革、TPU／塑料与非接地橡胶外覆件均可整件改色。网布、飞织和开放针织不属于整片改色候选，必须保持原底色为主，只能局部低覆盖、低密度薄喷或稀疏手绘，不能承担重点色面。每个适合整片改色的选中部件必须从真实边界覆盖到边界并保留材质纹理、开孔、车线、反光和原结构。用原鞋与改色区之间的明暗、冷暖、饱和度或材质光泽对比建立整体设计感；整片渐变可以成为单一区域的主视觉。线条、描边、喷点、喷绘、飞溅、手画、笔触、做旧和 Logo 换色最多只能作为极少辅助，绝不能代替重点色面。'
+      ? '整片改色执行级别：主模式。此规则高于审美风格、参考 DNA、照片工艺、图形与历史做法。先识别鞋头鞋面、中腰、外侧鞋帮、后腰与外后跟的现有裁片并判断真实材质，再按本款构图身份选择一至三块适合着色的完整裁片；允许只重点设计其中一个区域，其余区域保持原样，也允许组合几个区域。皮革、合成革、TPU／塑料与非接地橡胶外覆件均可整件改色；由这些材质以及闭合织物、刺绣或印刷形成的大 Logo 本体也是合法重点色面，可直接成为主视觉，不能绕开 Logo 只设计周边。网布、飞织和开放针织不属于整片改色候选，必须保持原底色为主，只能局部低覆盖、低密度薄喷或稀疏手绘，不能承担重点色面。每个适合整片改色的选中部件必须从真实边界覆盖到边界并保留材质纹理、开孔、车线、反光和原结构。用原鞋与改色区之间的明暗、冷暖、饱和度或材质光泽对比建立整体设计感；整片渐变可以成为单一区域的主视觉。线条、描边、喷点、喷绘、飞溅、手画、笔触、做旧和只改小 Logo 最多只能作为极少辅助，绝不能代替重点色面；大面积非金属 Logo 的完整表面设计可以独立承担重点色面。金属 Logo 保持原金属颜色、反光与质感。'
       : '整片改色执行级别：细节模式。按本款局部构图执行，但不得复用同批整片方案。';
     const fixedStyleBrief = fixedStyleExpression
       ? `固定风格表达：意义=${fixedStyleExpression.meaning}；必须可见的形式=${fixedStyleExpression.fixedForms}；符号边界=${direction.graphic === '无图形' ? '本款选择无图形，只执行该风格的构图、边缘和工艺形式，不加入任何符号' : fixedStyleExpression.symbolRule}。`
       : '';
-    styleDirective = `本款唯一风格身份：${designStyle}。${fixedStyleBrief}审美语言：${theme?.visualLanguage || styleSystem}。主构图必须符合：${family?.required || styleSystem}。表面工艺先服从已选材质，可用工艺=${materialTechniquePool.join('＋')}；再把风格工艺“${theme?.craftDirection || `${techniqueA}＋${techniqueB}`}”转译到这些可执行方式中。已确认参考图提炼：${referenceStyleDna || '按本款审美风格建立独立主形和工艺层级'}。配色采用：${designPalette}，${color ? colorDnaPrompt(color, baseTone, wholePanelMode) : theme?.paletteDirection || palette}。禁止：${theme?.forbidden || '只换颜色'}；${family?.forbidden || '不得沿用同批其他款的构图'}。即使把成图转为灰度，也必须能从主形、覆盖区域、边缘语言、细节密度与工艺节奏辨认出本款风格；只改变 Logo 颜色或只做局部渐变均判定失败。制作门槛、消费者价值和整片执行细节只在 Design DNA 与服务端硬规则中发送一次，避免重复指令。`;
+    styleDirective = `本款唯一风格身份：${designStyle}。${fixedStyleBrief}审美语言：${theme?.visualLanguage || styleSystem}。主构图必须符合：${family?.required || styleSystem}。表面工艺先服从已选材质，可用工艺=${materialTechniquePool.join('＋')}；再把风格工艺“${theme?.craftDirection || `${techniqueA}＋${techniqueB}`}”转译到这些可执行方式中。已确认参考图提炼：${referenceStyleDna || '按本款审美风格建立独立主形和工艺层级'}。配色采用：${designPalette}，${color ? colorDnaPrompt(color, baseTone, wholePanelMode) : theme?.paletteDirection || palette}。禁止：${theme?.forbidden || '只换颜色'}；${family?.forbidden || '不得沿用同批其他款的构图'}。即使把成图转为灰度，也必须能从主形、覆盖区域、边缘语言、细节密度与工艺节奏辨认出本款风格；只改变小 Logo 颜色或只做局部渐变均判定失败；大面积非金属 Logo 若以完整表面处理、材质光泽、主辅配色和周围留白清楚建立本款风格，可独立成为合格主视觉。制作门槛、消费者价值和整片执行细节只在 Design DNA 与服务端硬规则中发送一次，避免重复指令。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（每款必须遵守）：${liveRules
           .map((item) => `${item.name}：${item.summary}`)
@@ -3431,7 +3448,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.65</span>
+            开发日志 <span>V2.66</span>
           </Button>
         )}
         <Button
