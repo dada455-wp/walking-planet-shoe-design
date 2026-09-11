@@ -22,6 +22,16 @@ test('a ten-design batch assigns exactly five full-panel designs', () => {
   assert.equal(plan.filter(item => item.wholePanel).length, 5);
 });
 
+test('five-or-more batches reserve an outer-upper graphic combination family', () => {
+  for (const count of [5, 10, 15, 20, 30]) {
+    const plan = buildBatchDiversityPlan(count, cyclingRandom());
+    const graphic = plan.find(item => item.name === '鞋帮图案联动');
+    assert.ok(graphic, `missing graphic family for ${count}`);
+    assert.match(graphic.required, /完整外侧鞋帮原裁片/);
+    assert.match(graphic.required, /Logo 配色／外描边|相邻实体裁片/);
+  }
+});
+
 test('large non-metal logos can be a full-panel hero without changing brand identity', () => {
   const diversity = readFileSync(new URL('../lib/design-diversity.ts', import.meta.url), 'utf8');
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');

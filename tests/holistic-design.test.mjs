@@ -50,3 +50,18 @@ test('mesh and open knit stay original-base local thin-spray surfaces across DNA
   assert.match(migration, /rule-v260-mesh-thin-spray-protection/);
   assert.match(migration, /网布与开放针织禁止整片改色/);
 });
+
+test('broad closed outer-upper panels can carry a coordinated main graphic', () => {
+  const page = read('app/page.tsx');
+  const route = read('app/api/design/route.ts');
+  const dna = read('lib/library-dna.ts');
+  const migration = read('drizzle/0020_v268_outer_upper_graphic_combination.sql');
+  for (const phrase of ['鞋帮图案联动', '宽阔平整', '完整主图案', 'Logo 配色／外描边', '相邻实体裁片', '鞋头鞋面', '外后跟']) {
+    assert.ok(page.includes(phrase), `page: ${phrase}`);
+    assert.ok(dna.includes(phrase), `dna: ${phrase}`);
+    assert.ok(migration.includes(phrase), `migration: ${phrase}`);
+  }
+  for (const phrase of ['OUTER-UPPER GRAPHIC COMBINATION', 'ONE dominant original graphic', 'AT LEAST ONE supporting element', 'Logo relief', 'plain panel recolor']) {
+    assert.ok(route.includes(phrase), `route: ${phrase}`);
+  }
+});
