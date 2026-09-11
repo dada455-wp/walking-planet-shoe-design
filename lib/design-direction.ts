@@ -1,5 +1,7 @@
 export const suedeRule = '麂皮禁止整体改色；仅允许小面积、低覆盖薄喷或局部笔绘，必须保留绒面。显色、附着、耐折与绒面恢复均待实物试样，不能保证效果；不预设百分比、涂料、层数或温度。';
 export const directionOptions = {
+  wearer: ['自动', '女款导向', '男款导向', '中性款'],
+  profession: ['自动', '学生', '创意行业', '办公室职场', '户外运动', '零售服务', '医护', '教育', '夜生活与演出'],
   emotion: ['自动', '自信', '冷静', '自由', '热烈', '疗愈', '神秘', '探索', '归属'],
   colorLanguage: ['自动', '同色层次', '低饱和', '高对比', '冷暖碰撞'],
   composition: ['自动', 'Block', 'Flow', 'Gradient', 'Interrupt', 'Fade', 'Edge', 'Layer', 'Spray', 'Raw Paint'],
@@ -8,7 +10,7 @@ export const directionOptions = {
   risk: ['Safe', 'Fresh', 'Bold', 'Experimental'],
 } as const;
 export type DesignDirection = { [K in keyof typeof directionOptions]: (typeof directionOptions)[K][number] } & { trendWeight: number };
-export const defaultDirection: DesignDirection = { emotion: '自动', colorLanguage: '自动', composition: '自动', graphic: '自动', logo: '自动', risk: 'Fresh', trendWeight: 0.5 };
+export const defaultDirection: DesignDirection = { wearer: '自动', profession: '自动', emotion: '自动', colorLanguage: '自动', composition: '自动', graphic: '自动', logo: '自动', risk: 'Fresh', trendWeight: 0.5 };
 // Keep persisted/internal values compatible; the interface only displays Chinese labels.
 export const directionLabels: Record<string, string> = {
   Block: '色块分区', Flow: '流动线条', Gradient: '渐变过渡', Interrupt: '局部打断',
@@ -43,7 +45,7 @@ export function makeProductionPlan(input: { expression: string; techniques: stri
       ...(hasOpenMesh ? [{ region: '网布 / 飞织 / 开放针织区域', method: '保留上传原鞋的网面底色，只允许局部低覆盖、低密度薄喷或稀疏手绘，让原网孔和纤维明显透出；禁止整片、均匀、高覆盖改色及大面积渐变', check: '实物试样确认手感、透气、附着和耐折；不能用图片效果证明网面不会发硬，也不预设覆盖率、涂料、层数或温度。' }] : []),
       { region: '左右外侧及外侧鞋帮', method: outerUpperMethod, check: '保持原鞋鞋楦、鞋底、整体轮廓、每块裁片、接缝、网孔和材质纹理；不能新增或抹掉裁片，跨材质设计在边界处分区，左右共用镜像定位模板并核对 Logo 方向。' },
       { region: '条件式前掌整体绑带', method: '仅当原鞋同时为高帮、厚底、鞋底大纹路，并有可嵌入绑带的前掌连续凹槽时，才可增加包绕鞋整体前半部分的功能绑带', check: '四项条件必须从五视角全部确认；任一项缺失、遮挡或不确定就取消绑带。绑带嵌入原有鞋底凹槽，不低于接地纹路；内侧只允许显示同一绑带，不改内侧鞋面。' },
-      { region: '鞋带系统', method: '普通可拆织物鞋带只能整条离鞋染色或整条更换同规格新鞋带；萨洛蒙式快速鞋带、细绳与锁扣系统禁止在鞋上喷绘或局部染色，只能在确认兼容时整套更换同规格彩色绳', check: '所有可见段必须同一状态并保持原粗细、路径、交叉、末端和锁扣结构；无法确认可拆换或兼容时整套保留原色。' },
+      { region: '鞋带系统', method: '普通可拆织物鞋带只能整条离鞋染色或整条更换同规格新鞋带；任何品牌的快速鞋带、细绳锁扣、弹性速系与旋钮钢索系统全部保持上传原样，禁止改色、染色、喷绘、替换或改造', check: '快速鞋带的原颜色、粗细、路径、交叉、末端、锁扣与旋钮在所有视图完全不变；不能因为存在彩色替换件就推断可更换。' },
       { region: '图形与 Logo', method: 'Logo 以原形、原比例、原字形和原方向为基准，可换色、描边或等比放大到其他外侧允许区域', check: '禁止拉伸、压扁、替换或主动删减。放大 Logo 可被原鞋结构、接缝或允许的外侧结构自然遮挡少量，但整体必须清楚可识别，且不能跨入保护区。' },
       { region: '鞋头鞋面与外后跟', method: '鞋头前包边减少设计；鞋头鞋面可增加一个独立大图案或延续主设计，外后跟沿用同一设计语言', check: '保护高磨损前包边，确认折弯区和遮罩边缘；不跨入内侧主体、鞋舌、鞋口、鞋内或鞋底。' },
       { region: '内侧主体、鞋舌、鞋内、鞋底及无需改色区域', method: '保留原样并遮护', check: '喷涂前后检查过喷和渗色；保留所有网孔、绒面与纤维，不堵孔、不磨平、不换材。' },
@@ -108,5 +110,23 @@ export function directionPrompt(direction: DesignDirection) {
   const graphics = { 自动: '图形可选且服务配色', 无图形: '禁止图形、符号、文字、数字和装饰手绘；仅用颜色与构图', 单一原创符号: '最多一个原创符号母题，左右外侧镜像使用；不复制IP', 抽象线面: '仅用原创抽象线面辅助构图，不添加文字数字或具象IP', 少量手绘: '仅少量原创手绘辅助，不能掩盖失败配色' };
   const logos = { 自动: '按本款随机策略或参考关系处理，Logo保持原形、原比例和清楚识别', 保留原色原形: 'Logo保持原颜色、位置、大小、完整轮廓与比例', 同色调: 'Logo可喷涂为同色调，保持原形、比例、字形、方向与识别性', 色彩突出: 'Logo可用强调色喷涂、对比描边或背景色差突出，保持原形、比例、字形和方向', 放大主视觉: '依原Logo形状等比放大并可从原位置延伸到其他外侧允许区域；鞋体结构可自然遮挡少量，但整体仍须明确可识别，禁止变形、替换、主动删减或跨入保护区' };
   const risk = { Safe: '小幅变异，成熟比例，单一焦点', Fresh: '适度变异构图重心，允许一个完整现有外侧裁片承担明显主色域', Bold: '允许完整裁片大胆喷色、更强颜色反差与非惯常面积比例，但保持整体平衡', Experimental: '探索跨多个现有外侧裁片的连续色场与非惯常表达组合，所有制作及原鞋保护规则仍然有效' };
-  return `本批设计方向（控制抽象参考的转译，非额外装饰）：情绪=${direction.emotion}；颜色语言=${colors[direction.colorLanguage]}；构图=${direction.composition}；图形=${graphics[direction.graphic]}；Logo=${logos[direction.logo]}；创造风险=${direction.risk}：${risk[direction.risk]}。原鞋保护边界与喷涂/绘画可制作性为前置硬门槛，通过后先建立整鞋外侧主视觉与跨部位呼应，再决定构图、工艺层级、Logo和配色；允许一块或多块完整现有外侧裁片整片改色、整片喷涂或整片渐变，并优先使用清楚大胆的面积关系。每款至少包含一个主视觉、两个次级呼应和一种可见的表面工艺关系；整片设计必须有主辅层级，不能把所有裁片平均平涂成互不相关的颜色。鞋头鞋面与外后跟只服务同一语言。自检尺度：3米看整体主形，1米看跨部位构图，30厘米看工艺细节；这只是生成自检要求，不代表通过独立视觉审稿。`;
+  const wearer = direction.wearer === '自动'
+    ? '不根据照片猜测穿着者性别；使用适配原鞋楦与尺码观感的中性方案，必要时由设计师选择女款或男款导向'
+    : direction.wearer === '女款导向'
+      ? '面向女款市场调整配色重量、细节尺度和视觉重心，但不套用粉色、花朵等性别刻板模板，也不改变鞋楦'
+      : direction.wearer === '男款导向'
+        ? '面向男款市场调整面积力度、对比和细节尺度，但不套用深色、粗线等性别刻板模板，也不改变鞋楦'
+        : '采用中性市场表达，以风格、职业和个性主张决定颜色与符号，不使用性别刻板模板';
+  const profession = {
+    自动: '先按日常通勤与休闲穿着处理，不凭照片猜测职业',
+    学生: '兼顾日常校园、活力表达和容易搭配，主视觉清楚但避免过度正式',
+    创意行业: '允许更鲜明的个人署名感、非对称构图和近看细节，同时保持专业完成度',
+    办公室职场: '控制高纯度色面积和符号数量，用材质层次、精确边界与一处重点提升质感',
+    户外运动: '强调方向识别、耐脏色区和受力结构节奏，不伪造功能件并保护高磨损区',
+    零售服务: '兼顾长时间穿着场景、识别度和整洁感，避免过密细节与难维护的大面积浅色',
+    医护: '强调清爽、安定、易识别的配色关系，避免血腥、病理符号和高压迫视觉',
+    教育: '保持亲和、可信和耐看，控制攻击性符号与过强视觉噪声',
+    夜生活与演出: '允许更强远距离识别、反差和舞台感，但仍遵守材质、Logo与原鞋结构边界',
+  }[direction.profession];
+  return `本批设计方向（控制抽象参考的转译，非额外装饰）：穿着定位=${direction.wearer}：${wearer}；职业场景=${direction.profession}：${profession}；情绪=${direction.emotion}；颜色语言=${colors[direction.colorLanguage]}；构图=${direction.composition}；图形=${graphics[direction.graphic]}；Logo=${logos[direction.logo]}；创造风险=${direction.risk}：${risk[direction.risk]}。严格按此顺序决策：先根据照片与所选材质确定可修改区域，再确定这些区域真实可执行的工艺；之后设定风格及其意义、消费者个性主张、主要更改部位，再选择与风格意义一致的主色并完善主辅强调色，最后判断是否需要原创符号并给方案命名。后一步不得推翻前一步的材质、工艺与保护边界。允许一块或多块适配的完整现有外侧裁片整片改色、整片喷涂或整片渐变，并优先使用清楚大胆的面积关系。每款至少包含一个主视觉、两个次级呼应和一种可见的表面工艺关系；整片设计必须有主辅层级，不能把所有裁片平均平涂成互不相关的颜色。鞋头鞋面与外后跟只服务同一语言。自检尺度：3米看整体主形，1米看跨部位构图，30厘米看工艺细节；这只是生成自检要求，不代表通过独立视觉审稿。`;
 }

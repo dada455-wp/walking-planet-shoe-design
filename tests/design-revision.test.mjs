@@ -84,10 +84,10 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
   assert.match(page, /为避免再次长时间等待，系统没有自动重试/);
 });
 
-test('mesh recolor is visually rejected and quicklace follows a real replacement process', () => {
+test('mesh recolor is visually rejected and every quick-lace system stays original', () => {
   assert.match(page, /assertPorousMaterialFidelity\(files\[originalIndex\], image\)/);
   assert.match(page, /第一次结果把网面大范围改色，已拒收/);
-  assert.match(page, /萨洛蒙式快速鞋带／细绳锁扣系统禁止在鞋上喷绘或局部染色/);
+  assert.match(page, /所有快速鞋带、细绳锁扣和旋钮收紧系统必须保持上传原鞋的完整原色/);
 });
 
 test('design recovery vault persists images, originals and interrupted task state', () => {

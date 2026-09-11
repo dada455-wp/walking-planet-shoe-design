@@ -91,7 +91,7 @@ test('bold whole-panel design is frequent, explicit and still preserves real con
   const route = readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8');
   const diversity = readFileSync(new URL('../lib/design-diversity.ts', import.meta.url), 'utf8');
   const migration = readFileSync(new URL('../drizzle/0009_v242_bold_whole_panel_design.sql', import.meta.url), 'utf8');
-  assert.match(page, /wholePanelMode = family\?\.wholePanel \?\? randomIndex\(5\) < 3/);
+  assert.match(page, /wholePanelMode = hasEligibleWholePanelSurface && \(family\?\.wholePanel \?\? randomIndex\(5\) < 3\)/);
   for (const phrase of ['单区焦点系统', '双区主辅系统', '前中后三段系统', '材质焦点系统', '单区渐变系统', '一至三块适合着色的完整裁片']) assert.ok(page.includes(phrase), phrase);
   for (const phrase of ['鞋头主片整色', '中腰主片整色', '后腰后跟整色', '皮革大色面', 'TPU塑件大色面', '橡胶覆片大色面']) assert.ok(diversity.includes(phrase), phrase);
   for (const phrase of ['COMPLETE EXISTING outer panel', 'full-panel spray', 'Do not reduce a DNA-selected whole-panel concept on an eligible surface to a small local accent', 'Preserve every original panel boundary']) assert.ok(route.includes(phrase), phrase);

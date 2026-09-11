@@ -2,7 +2,7 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { directionOptions, directionLabel, type DesignDirection } from '@/lib/design-direction';
 
-const labels = { emotion: '客户情绪', colorLanguage: '配色语言', composition: '色彩构图', graphic: '图形与手绘', logo: '标志处理', risk: '创新程度' };
+const labels = { wearer: '鞋款定位', profession: '职业场景', emotion: '客户情绪', colorLanguage: '配色语言', composition: '色彩构图', graphic: '图形与手绘', logo: '标志处理', risk: '创新程度' };
 export function DesignDirectionControls({ value, onChange, disabled }: { value: DesignDirection; onChange: (value: DesignDirection) => void; disabled?: boolean }) {
   return <section aria-label="设计方向" className="sf-direction-panel">
     <h3>设计方向</h3>
@@ -21,6 +21,6 @@ export function DesignDirectionControls({ value, onChange, disabled }: { value: 
         </Select>
       </div>
     </div>
-    <p>先满足原鞋保护与喷涂、绘画制作条件，再选配色和构图。所有创新程度共用制作门槛；生成结果均待制作评估及试样。改变方向只影响新批次。</p>
+    <p>先分析材质和可修改区域，再确定工艺、风格意义、消费者个性、主设计部位、配色、符号与名称。鞋款定位不改变原鞋楦，也不套用性别刻板模板；改变方向只影响新批次。</p>
   </section>;
 }

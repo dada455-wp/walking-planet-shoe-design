@@ -51,9 +51,28 @@ test('all direction choices display Chinese while persisted model values remain 
     for (const option of options) assert.doesNotMatch(directionLabel(option), /[A-Za-z]/);
   }
   assert.equal(defaultDirection.risk, 'Fresh');
+  assert.equal(defaultDirection.wearer, '自动');
+  assert.equal(defaultDirection.profession, '自动');
+  assert.ok(directionOptions.wearer.includes('女款导向'));
+  assert.ok(directionOptions.profession.includes('创意行业'));
   assert.ok(directionOptions.composition.includes('Block'));
   assert.equal(directionLabel('Block'), '色块分区');
   assert.match(directionPrompt({ ...defaultDirection, composition: 'Block' }), /Block/);
+  assert.match(directionPrompt({ ...defaultDirection, wearer: '女款导向', profession: '办公室职场' }), /不套用.*性别刻板模板/);
+  assert.match(directionPrompt({ ...defaultDirection, wearer: '女款导向', profession: '办公室职场' }), /严格按此顺序决策/);
+});
+
+test('material feasibility, wearer and profession constrain generation before styling and naming', () => {
+  const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
+  assert.match(page, /function materialCompatibleTechniques/);
+  assert.match(page, /hasEligibleWholePanelSurface/);
+  assert.match(page, /assignedFamily\?\.wholePanel && !hasEligibleWholePanelSurface/);
+  assert.match(page, /设计决策顺序（后一步不得推翻前一步）/);
+  assert.match(page, /1材质与可修改区域=.*2可执行工艺=.*3风格、意义与固定表达=.*4消费者个性主张=.*5主要更改部位=.*6主色调与完整配色=.*7符号决定=.*8设计名称=/s);
+  assert.match(page, /audienceCandidatesForDirection/);
+  assert.match(page, /鞋款定位：\$\{direction\.wearer\}/);
+  assert.match(page, /职业场景：\$\{direction\.profession\}/);
+  assert.match(page, /所有快速鞋带、细绳锁扣和旋钮收紧系统必须保持上传原鞋的完整原色/);
 });
 
 test('menu portal and compact upload styles enforce opacity, anchoring and mobile layout', () => {

@@ -71,7 +71,8 @@ assert.equal(
   '20 款任务需要 20 种不同风格体系',
 );
 assert.ok(apiSource.includes('LACE COLOR MUST REPRESENT A REAL LACE PROCESS'), '鞋带颜色必须对应真实制作方式');
-assert.ok(apiSource.includes('Salomon-style Quicklace'), '萨洛蒙快速鞋带只允许兼容的整套更换');
+assert.ok(apiSource.includes('EVERY QUICK-LACE SYSTEM'), '任何品牌快速鞋带都必须保持原样');
+assert.ok(apiSource.includes('Never recolor, dye, paint, replace, reroute'), '快速鞋带禁止改色、替换和改造');
 for (const view of finishedViews) {
   assert.ok(targetViewContract(view.id, 'view').includes('medial main panels unchanged'), '所有角度必须保留内侧保护规则');
 }

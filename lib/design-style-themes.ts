@@ -43,7 +43,32 @@ export const designStyleThemes: readonly DesignStyleTheme[] = [
   { name: '千禧', visualLanguage: '流线切片、数字时代光泽和偏心小图形形成 Y2K 速度感', paletteDirection: '银灰、冰蓝、粉、紫、黑白与酸性色点缀', craftDirection: '金属漆感、细锐线条、镜面高光和局部透明渐变', forbidden: '禁止复制年代品牌、随机英文和不存在的塑料结构' },
   { name: '浪漫', visualLanguage: '柔软曲线、疏密花瓣感笔触与呼吸留白形成抒情层次', paletteDirection: '旧白、粉、酒红、淡紫、雾蓝或低饱和暖灰', craftDirection: '柔边晕染、轻做旧、手绘曲线和局部半透明叠色', forbidden: '禁止满版甜腻贴花、复制花卉素材或破坏 Logo 识别' },
   { name: '繁花', visualLanguage: '花瓣与枝叶的抽象群落沿鞋帮形成一处繁盛主场并向前后疏散', paletteDirection: '深底配酒红、橙、紫、绿，或浅底配高纯度多色', craftDirection: '分层手绘、油画感点触、喷绘底层和清楚留白边界', forbidden: '禁止复制现成花布或把小花平均贴满所有裁片' },
+  { name: '亚文化', visualLanguage: 'DIY 拼贴、错位层级、手工痕迹与不服从常规的重心表达群体身份', paletteDirection: '黑白基础配一至两种冲突强调色，或旧材料色配俱乐部霓虹', craftDirection: '撕贴感遮罩、手工边缘、补丁式色层和原创徽记', forbidden: '禁止复制具体社群标识、政治口号、乐队图案或把亚文化简化为随机贴纸' },
+  { name: '丧系', visualLanguage: '低重心、停顿、缺口和大片安静留白表达疲惫、疏离与自我接纳', paletteDirection: '煤灰、雾蓝、旧白、灰紫或低饱和冷绿配一个微弱亮点', craftDirection: '擦除边缘、下坠线、未闭合轮廓和低覆盖雾化', forbidden: '禁止血腥、自伤、死亡煽动、悲情文字或把整鞋直接涂灰' },
+  { name: '工业', visualLanguage: '模块栅格、警示分区、装配顺序与材料编号感形成理性制造秩序', paletteDirection: '钢灰、炭黑、旧白配安全黄、氧化橙或冷蓝', craftDirection: '硬边模块、表面铆点视觉、校准线和磨砂金属色层', forbidden: '禁止新增真实铆钉、金属板、机械结构、虚假功能文字或改变鞋体结构' },
+  { name: '重金属', visualLanguage: '尖锐放射、厚重暗面、舞台徽记和强明暗冲突形成力量与归属感', paletteDirection: '黑、炭灰、旧银、骨白配暗红、古金或锈橙', craftDirection: '金属色干刷、尖拱轮廓、放射切角和原创暗纹徽记', forbidden: '禁止复制乐队 Logo、专辑封面、宗教标记、血腥图像或增加尖钉链条' },
 ] as const;
+
+export type StyleExpressionDna = {
+  meaning: string;
+  fixedForms: string;
+  symbolRule: string;
+};
+
+export const styleExpressionDnaLibrary: Readonly<Record<string, StyleExpressionDna>> = {
+  涂鸦: { meaning: '城市中的个人署名、自由占位与手势能量', fixedForms: '一处主导性的原创书写手势、粗细变化轮廓、受控滴落、箭头式方向与层叠覆盖关系', symbolRule: '可用原创抽象字形、气泡轮廓、星芒或方向箭头；禁止可读口号、艺术家签名和现成角色' },
+  亚文化: { meaning: '以 DIY 和非主流审美表达群体归属与个人差异', fixedForms: '错位拼贴、补丁式色层、暴露手工边缘、徽章式小焦点和不对称重心', symbolRule: '可用原创别针轮廓、胶带切片、断裂环或自创徽记；禁止具体社群、政治、乐队与品牌标志' },
+  丧系: { meaning: '表达疲惫、疏离、停顿和温和的自我接纳', fixedForms: '低重心水平带、下坠曲线、被擦除的边缘、未闭合轮廓与大面积安静留白', symbolRule: '符号可选；只用原创雨线、缺口圆、微弱星点或下弧，不出现自伤、血腥、死亡和悲情文字' },
+  日系: { meaning: '在日常、克制与细节关怀中建立耐看和个人选择', fixedForms: '非对称小比例、充足留白、精确边界，以及侘寂旧感或轻盈可爱二选一的清楚分支', symbolRule: '可用原创季节点、圆日、微小花瓣或生活器物抽象轮廓；禁止直接使用日文、家纹、神社或传统纹样' },
+  美式: { meaning: '表达直接、自信、运动归属和公路式自由', fixedForms: '宽幅运动条带、学院式大块比例、号码牌式轮廓或沿鞋身前进的公路线势', symbolRule: '可用原创盾形、弧形字章轮廓、速度星或道路标记；禁止国旗、大学、球队、车标和可读品牌文字' },
+  街头: { meaning: '强调被看见、个人态度、城市移动和穿搭身份', fixedForms: '大尺度单一手势、不对称低重心、城市切片、层叠遮罩和前后呼应的小标记', symbolRule: '可用原创箭头、路线、贴纸边框或抽象城市徽记；禁止潮牌、球队、艺术家签名和随机乱码' },
+  工业: { meaning: '把制造、秩序、耐用和机械节奏转成表面视觉', fixedForms: '模块栅格、警示斜区、校准线、装配节点和材料表面之间的哑亮反差', symbolRule: '可用原创警示框、刻度、连接节点和非语义编号感短杠；禁止虚假功能说明、真实新增五金和机械结构' },
+  重金属: { meaning: '表达力量、反叛、舞台存在感和音乐群体归属', fixedForms: '尖锐放射、厚重暗色主场、尖拱曲率、金属旧化高光与徽记式中心', symbolRule: '可用原创闪电折角、放射星芒、抽象翼形或荆棘节奏；禁止乐队 Logo、专辑图案、宗教符号、血腥内容和危险实体件' },
+};
+
+export function styleExpressionDna(styleName: string) {
+  return styleExpressionDnaLibrary[styleName];
+}
 
 const curatedStyleReferenceDna: Readonly<Record<string, string>> = {
   暗黑: '参考组显示有效暗黑不是纯黑平涂：以黑上黑材质明暗为大底，只在一条路径、Logo轮廓或局部擦痕使用骨白、暗红或旧银建立可读层级。',
