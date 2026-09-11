@@ -59,3 +59,21 @@ test('broad closed outer-upper panels can carry one coordinated main graphic', (
     assert.ok(route.includes(phrase), `route: ${phrase}`);
   }
 });
+
+test('leather batches reserve visible attempts for the logo panel and broad outer upper', () => {
+  const page = read('app/page.tsx');
+  const route = read('app/api/design/route.ts');
+  assert.match(page, /index % 5 === 0/);
+  assert.match(page, /批次表面焦点=LOGO-PANEL HERO/);
+  assert.match(page, /index % 5 === 1/);
+  assert.match(page, /批次表面焦点=OUTER-UPPER CANVAS/);
+  assert.match(page, /不得让裁片与 Logo 同时保持上传时的空白同色/);
+  for (const parent of ['CLEAN TONAL｜净色同调', 'SIGNAL COLOR BREAK｜信号撞色', 'PASTEL PANEL SPLIT｜粉彩分片', 'TONAL LUXURY｜低调奢华', 'HERITAGE PATINA｜复古包浆', 'METALLIC SURFACE｜金属表面', 'FULL CANVAS GRAPHIC｜完整画布图形']) {
+    assert.ok(page.split(parent).length - 1 >= 2, `mapped family: ${parent}`);
+  }
+  assert.match(route, /MANDATORY LOGO-PANEL HERO/);
+  assert.match(route, /Never return the panel and Logo together in their untouched white-on-white/);
+  assert.match(route, /MANDATORY OUTER-UPPER CANVAS/);
+  assert.match(route, /do not leave the large outer upper blank/);
+  assert.match(route, /under ZERO-GRAPHIC LOCK use only color, finish, gradient or outline/);
+});
