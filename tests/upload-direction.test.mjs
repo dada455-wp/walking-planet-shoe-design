@@ -25,9 +25,13 @@ test('mixed file names reserve known views before filling the remaining slots', 
   assert.deepEqual(result.map(item => item.byName), [false, true, false, true, false]);
 });
 
-test('invalid counts, duplicate views, ambiguous views and inner shots are rejected', () => {
-  assert.throws(() => planBatchUploads(photos(named.slice(0, 4))), /一次选择 5 张/);
-  assert.throws(() => planBatchUploads(photos([...named, 'extra.jpg'])), /一次选择 5 张/);
+test('four or five photos are accepted while invalid counts, duplicate views and inner shots are rejected', () => {
+  const four = planBatchUploads(photos(named.slice(0, 4)));
+  assert.equal(four.length, 4);
+  assert.deepEqual(four.map(item => item.index), [0, 1, 2, 3]);
+  assert.throws(() => planBatchUploads(photos(named.slice(0, 3))), /4 或 5 张/);
+  assert.throws(() => planBatchUploads(photos([...named, 'extra.jpg'])), /4 或 5 张/);
+  assert.throws(() => planBatchUploads(photos(named.slice(1))), /必须包含左外侧/);
   assert.throws(() => planBatchUploads(photos([named[0], '左外侧2.jpg', ...named.slice(2)])), /多张照片/);
   assert.throws(() => planBatchUploads(photos(['左外侧_左内侧.jpg', ...named.slice(1)])), /多个角度/);
   for (const name of ['右外侧.jpg', '右内侧.jpg', 'right_inner.jpg']) {

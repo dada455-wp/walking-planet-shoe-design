@@ -114,6 +114,11 @@ type RecoveryWorkspace = {
   amount: number;
   activeId: string;
 };
+function providedViewIndexes(draft?: Pick<Draft, 'originals' | 'viewVersion'>) {
+  if (!draft || !isCurrentDraft(draft.viewVersion) || !draft.originals) return finishedViews.map((_, index) => index);
+  const ids = new Set(draft.originals.map(photo => photo.viewId));
+  return finishedViews.flatMap((view, index) => ids.has(view.originalId) ? [index] : []);
+}
 const RECOVERY_DB = 'soleform-design-recovery-v1';
 const RECOVERY_STORE = 'workspaces';
 
@@ -484,6 +489,16 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.67', date: '2026-09-11', title: '四张原鞋也可设计并按实传角度出图',
+    items: [
+      '原鞋上传由固定五张改为接受四张或五张；左外侧仍是必传主设计画布，其余四个角度允许缺少一个',
+      '升级图片角色协议，每款设计保存实际提供的角度；主图、衍生视图、重新生成和原位修改只发送现有原图，不再要求或伪造缺失角度',
+      '成品页面只展示本款实际提供的角度，完成进度按四张或五张动态计算，单张及多选下载继续按已生成图片执行',
+      '四张批量上传继续优先按文件名识别角度；没有角度名称时按列表顺序放入并提醒核对，缺失角度明确标记为不生成',
+      '111 项逻辑测试、1–30 条批量队列、类型检查和正式构建通过',
+    ],
+  },
   {
     version: 'V2.66', date: '2026-09-11', title: '大 Logo 材质化设计与多字母配色',
     items: [
@@ -2251,7 +2266,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           ? `已从设计保险箱恢复 ${restoredDrafts.length} 款；${interrupted} 个生成步骤曾被关闭或断网打断，可点击对应设计“生成／继续”续跑。`
           : restoredDrafts.length
             ? `已从设计保险箱恢复 ${restoredDrafts.length} 款及全部已生成图片。`
-            : '已从设计保险箱恢复五张原鞋照片和材质选择，可以继续创作。');
+            : `已从设计保险箱恢复 ${restoredUploads.filter(Boolean).length} 张原鞋照片和材质选择，可以继续创作。`);
       recoveryLoaded.current = true;
     }).catch(() => {
       if (!active) return;
@@ -2372,7 +2387,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     if (!materialRecommendationDone.current) {
       materialRecommendationDone.current = true;
       setMessage('系统正在分析鞋面纹理并推荐材质…');
-      void recommendMaterialsFromPhotos(uploads.map((item) => item!.file))
+      void recommendMaterialsFromPhotos(uploads.flatMap(item => item ? [item.file] : []))
         .then((recommendations) => {
           setRecommendedMaterials(recommendations);
           setSelectedMaterials(recommendations);
@@ -2394,7 +2409,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     }
     if (serviceReady === true && !generationStarted.current) {
       setCenterTab('materials');
-      setMessage('五张照片已就绪，请先选择鞋面材质，再点击开始设计。');
+      setMessage(`${uploads.filter(Boolean).length} 张照片已就绪，请先选择鞋面材质，再点击开始设计。`);
     }
   }, [uploads, serviceReady, materialCatalog]);
   useEffect(() => {
@@ -2414,7 +2429,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           name: 'continue_shoe_design_generation',
           title: '继续生成鞋款设计',
           description:
-            '在五张原鞋照片都已上传后，按当前设计方向生成 1、3、5、10、15、20 或 30 款独立鞋款主题主图。',
+            '在左外侧和另外三个或四个原鞋角度已上传后，按当前设计方向生成 1、3、5、10、15、20 或 30 款独立鞋款主题主图。',
           inputSchema: {
             type: 'object',
             properties: { count: { type: 'integer', enum: generationCounts } },
@@ -2427,7 +2442,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             if (!generationCounts.includes(count))
               throw new Error('count 必须是 1、3、5、10、15、20 或 30。');
             if (!validOriginalSet(uploads))
-              throw new Error('请先在页面左侧上传完整五张原鞋照片。');
+              throw new Error('请先上传左外侧和另外三个原鞋角度；最多可缺少一个其他角度。');
             setAmount(count);
             await startDesign(count);
             return { started: true, count, batch: batch + 1 };
@@ -2462,7 +2477,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     if (!files.length || uploadBusyRef.current) return;
     let plan: ReturnType<typeof planBatchUploads<File>>;
     try { plan = planBatchUploads(files); } catch (error) {
-      setUploadFeedback({ text: error instanceof Error ? error.message : '请选择正确的五张原鞋照片。', error: true }); return;
+      setUploadFeedback({ text: error instanceof Error ? error.message : '请选择正确的四张或五张原鞋照片。', error: true }); return;
     }
     uploadBusyRef.current = true; setUploadBusy(true);
     const prepared: Upload[] = [];
@@ -2471,7 +2486,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     try {
       for (const [step, item] of plan.entries()) {
         currentName = item.file.name;
-        setUploadFeedback({ text: `正在整理照片 ${step + 1}/5…` });
+        setUploadFeedback({ text: `正在整理照片 ${step + 1}/${plan.length}…` });
         const compressed = await compressImage(item.file);
         prepared[item.index] = { file: compressed, url: URL.createObjectURL(compressed), name: item.file.name, viewId: originalViews[item.index].id, assignedBy: item.byName ? 'name' : 'order' };
       }
@@ -2480,9 +2495,9 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       committed = true;
       materialRecommendationDone.current = false;
       const guessed = plan.filter(item => !item.byName).length;
-      setUploadFeedback({ text: guessed ? `5 张已上传，其中 ${guessed} 张按文件列表顺序放入，请核对角度；错误的可单独删除或替换。` : '5 张已按角度文件名放入，请核对缩略图；需要调整的可单独删除或替换。' });
+      setUploadFeedback({ text: guessed ? `${plan.length} 张已上传，其中 ${guessed} 张按文件列表顺序放入，请核对角度；缺失角度不会生成，错误照片可单独替换。` : `${plan.length} 张已按角度文件名放入；缺失角度不会生成，请核对缩略图。` });
     } catch {
-      setUploadFeedback({ text: `“${currentName}”无法读取，本次整组未替换，原照片仍保留。请检查图片格式后重新选择五张。`, error: true });
+      setUploadFeedback({ text: `“${currentName}”无法读取，本次整组未替换，原照片仍保留。请检查图片格式后重新选择四张或五张。`, error: true });
     } finally {
       if (!committed) prepared.forEach(item => item && URL.revokeObjectURL(item.url));
       uploadBusyRef.current = false; setUploadBusy(false);
@@ -2664,7 +2679,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   async function startDesign(count = amount) {
     if (uploadBusyRef.current) { setMessage('照片正在处理，请完成后再开始设计。'); return; }
     if (!ready || !validOriginalSet(uploads)) {
-      setMessage('请先上传完整的五张原鞋照片。');
+      setMessage('请先上传左外侧和另外三个原鞋角度；最多可缺少一个其他角度。');
       return;
     }
     if (serviceReady !== true) {
@@ -2738,7 +2753,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
 
   async function retryDraftMaster(draft: Draft) {
     if (!isCurrentDraft(draft.viewVersion) || !draft.originals || !validOriginalSet(draft.originals) || serviceReady !== true) {
-      setMessage('该旧稿缺少已绑定的原鞋角度记录，或中转站未配置；旧图可继续下载，请使用新版五张原鞋新建一批。');
+      setMessage('该旧稿缺少至少四个已绑定原鞋角度，或中转站未配置；旧图可继续下载，请使用新版四张或五张原鞋新建一批。');
       return;
     }
     updateDraft(draft.id, (item) => ({ ...item, status: 'generating', failureKind: undefined, failureMessage: undefined }));
@@ -2969,12 +2984,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   async function ensureViews(draft: Draft) {
     if (!draft.imageUrl) return;
     if (!isCurrentDraft(draft.viewVersion) || !draft.originals || !validOriginalSet(draft.originals)) {
-      setMessage('该旧稿未记录原鞋角度依据，不能直接套用当前上传照片。已有图片仍可下载，请用新版五张原鞋新建一批。');
+      setMessage('该旧稿未记录至少四个原鞋角度依据，不能直接套用当前上传照片。已有图片仍可下载，请用新版四张或五张原鞋新建一批。');
       return;
     }
     const needsLeftInner = leftInnerNeedsRendering(draft.dna);
+    const providedIds = new Set(draft.originals.map(photo => photo.viewId));
     const missing = [1, 4, 2, 3].filter(
-      (index) => draft.viewStatus[index] !== 'generating' && (
+      (index) => providedIds.has(finishedViews[index].originalId) && draft.viewStatus[index] !== 'generating' && (
         !draft.views[index]
         || draft.viewStatus[index] === 'error'
         || (index === 1 && needsLeftInner && draft.leftInnerMode !== 'generated')
@@ -2988,7 +3004,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     for (const index of missing) {
       if (finishedViews[index].id === 'left_inner' && !needsLeftInner) {
         const original = draft.originals.find(item => item.viewId === 'left_inner');
-        if (!original) { setMessage('缺少左内侧原图，无法完成五视角。'); return; }
+        if (!original) continue;
         const image = await fileToDataUrl(original.file);
         updateDraft(draft.id, (item) => {
           const views = [...item.views], state = [...item.viewStatus];
@@ -3293,16 +3309,18 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   async function regenerateViews(indices: number[] = picks) {
     if (!d?.imageUrl) return;
     if (serviceReady !== true) {
-      setMessage('请先完成本设备的中转站配置，再重新生成五视图。');
+      setMessage('请先完成本设备的中转站配置，再重新生成成品视图。');
       return;
     }
     if (!isCurrentDraft(d.viewVersion) || !d.originals || !validOriginalSet(d.originals)) {
-      setMessage('该旧稿未绑定新版五角度原鞋记录，不能重新生成；已有图片仍可下载。');
+      setMessage('该旧稿未绑定新版原鞋角度记录，不能重新生成；已有图片仍可下载。');
       return;
     }
+    const originalIds = new Set(d.originals.map(photo => photo.viewId));
     const selected = [...new Set(indices)].filter(index =>
       index > 0
       && index < finishedViews.length
+      && originalIds.has(finishedViews[index].originalId)
       && d.viewStatus[index] !== 'generating'
       && (index !== 1 || d.leftInnerMode === 'generated'),
     );
@@ -3354,7 +3372,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           state[index] = 'error';
           return { ...item, viewStatus: state };
         });
-        setMessage(error instanceof Error ? error.message : '五视图重新生成失败，原图片仍保留。');
+        setMessage(error instanceof Error ? error.message : '成品视图重新生成失败，原图片仍保留。');
       }
     }
     setPicks(failedIndices);
@@ -3391,12 +3409,14 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     setRelayModel(model);
     setServiceReady(true);
     setSettingsDialog(false);
-    setMessage('中转站已连接，可上传五张原鞋照片开始生成。');
+    setMessage('中转站已连接，可上传四张或五张原鞋照片开始生成。');
     generationStarted.current = false;
   }
 
-  const completeViews = d ? d.views.filter(Boolean).length : 0;
-  const regenerativePicks = d ? picks.filter(index => index > 0 && index < finishedViews.length && d.viewStatus[index] !== 'generating' && (index !== 1 || d.leftInnerMode === 'generated')) : [];
+  const availableViewIndexes = providedViewIndexes(d);
+  const expectedViewCount = availableViewIndexes.length;
+  const completeViews = d ? availableViewIndexes.filter(index => Boolean(d.views[index])).length : 0;
+  const regenerativePicks = d ? picks.filter(index => availableViewIndexes.includes(index) && index > 0 && d.viewStatus[index] !== 'generating' && (index !== 1 || d.leftInnerMode === 'generated')) : [];
   const uploadedCount = uploads.filter((photo, index) => uploadedViewId(photo, index) === originalViews[index].id).length;
   return (
     <main className="sf4">
@@ -3448,7 +3468,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.66</span>
+            开发日志 <span>V2.67</span>
           </Button>
         )}
         <Button
@@ -3467,12 +3487,12 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         <aside className="sf4-upload">
           <div className="sf4-panel-title sf-upload-intro">
             <span>01 · 原鞋照片</span>
-            <h2>上传 5 个视角</h2>
-            <p>满 5 张后点击“开始设计”</p>
+            <h2>上传 4–5 个视角</h2>
+            <p>左外侧必传，其余角度可缺 1 张</p>
           </div>
           <div className="sf-batch-upload">
             <input id="shoe-batch-upload" type="file" accept="image/*" multiple hidden disabled={uploadBusy} onChange={event => { const files = Array.from(event.target.files || []); event.target.value = ''; void setUploadBatch(files); }} />
-            <button type="button" disabled={uploadBusy} onClick={() => document.getElementById('shoe-batch-upload')?.click()}>{uploadBusy ? <LoaderCircle /> : <UploadCloud />}{uploadBusy ? '正在处理照片…' : '一次选择 5 张照片'}</button>
+            <button type="button" disabled={uploadBusy} onClick={() => document.getElementById('shoe-batch-upload')?.click()}>{uploadBusy ? <LoaderCircle /> : <UploadCloud />}{uploadBusy ? '正在处理照片…' : '一次选择 4 或 5 张'}</button>
             <p>优先按角度文件名分配；未识别的按文件列表顺序放入。上传后可单张删除、替换。</p>
             <p>左外侧 · 左内侧 · 双脚后跟 · 整双鞋45° · 整双鞋俯视</p>
           </div>
@@ -3524,8 +3544,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             <div className="sf4-success">
               <CheckCircle2 />
               <p>
-                <b>5/5 上传成功</b>
-                <span>下一步选择鞋面材质</span>
+                 <b>{uploadedCount}/5 已上传，可开始</b>
+                 <span>只生成已提供角度，缺失角度不补造</span>
               </p>
             </div>
           ) : (
@@ -3592,7 +3612,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <p>
                 {ready
                   ? '先选择鞋面材质，再让 GPT 依据对应工艺边界创作。'
-                  : '请先在左侧上传完整 5 张照片。'}
+                  : '请先上传左外侧和另外三个角度。'}
               </p>
             </div>
             <div className="sf4-generate">
@@ -3674,8 +3694,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 onClick={() => setCenterTab('views')}
               >
                 <span>页面 03</span>
-                <b>五角度成品</b>
-                <small>{completeViews}/5 已生成</small>
+                <b>成品视图</b>
+                <small>{completeViews}/{expectedViewCount} 已生成</small>
               </button>
             </nav>
             <div className="sf4-selection-bar">
@@ -3685,7 +3705,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                     ? '鞋面材质分类'
                     : centerTab === 'designs'
                       ? '白底左外侧主图'
-                      : d?.name || '五角度成品'}
+                      : d?.name || '成品视图'}
                 </b>
                 <span>
                   {centerTab === 'materials'
@@ -3722,8 +3742,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               {!ready ? (
                 <div className="sf4-empty">
                   <i><Sparkles /></i>
-                  <h2>上传五张照片后选择材质</h2>
-                  <p>上传完成后，这里会开放鞋面材质分类。</p>
+                  <h2>上传四张或五张照片后选择材质</h2>
+                  <p>左外侧必传，最多可缺少一个其他角度。</p>
                 </div>
               ) : (
                 <div className="sf4-materials">
@@ -3792,14 +3812,14 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 <div>
                   <span>页面 02 / 设计方案</span>
                   <h2 id="designs-page-title">选择设计稿</h2>
-                  <p>每款只显示一张左鞋外侧白底主图；选中后可继续生成对应五角度成品。</p>
+                  <p>每款只显示一张左鞋外侧白底主图；选中后只生成本次实际提供的成品角度。</p>
                 </div>
                 <Button variant="outline" onClick={() => setCenterTab('materials')}>返回材质选择</Button>
               </div>
               {!ready || !selectedMaterials.length ? (
                 <div className="sf4-empty">
                   <i><Sparkles /></i>
-                  <h2>{ready ? '请先选择鞋面材质' : '请先上传五张原鞋照片'}</h2>
+                  <h2>{ready ? '请先选择鞋面材质' : '请先上传四张或五张原鞋照片'}</h2>
                   <p>完成材质选择后，GPT 才会依据正确的表面工艺边界开始设计。</p>
                   {ready && <Button onClick={() => setCenterTab('materials')}>返回选择材质</Button>}
                 </div>
@@ -3861,7 +3881,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                               onChange={(event) => setDraftRevisionPrompts((current) => ({ ...current, [item.id]: event.target.value }))}
                               placeholder="例如：只把外侧整片喷涂改成更大胆的渐变，其他设计保持不变。"
                             />
-                            <small>只修改这款左外侧主图并在原位置替换，其他设计稿与五视图不变。</small>
+                            <small>只修改这款左外侧主图并在原位置替换，其他设计稿与成品视图不变。</small>
                             <Button
                               variant="outline"
                               disabled={!draftRevisionPrompts[item.id]?.trim() || item.viewStatus[0] === 'generating'}
@@ -3898,7 +3918,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <div className="sf4-page-title">
                 <div>
                   <span>页面 03 / 全套成品</span>
-                  <h2 id="views-page-title">{d?.name || '五角度成品'}</h2>
+                  <h2 id="views-page-title">{d?.name || '成品视图'}</h2>
                   <p>点击图片卡片可多选满意角度；每张可单独下载，也可只下载所选图片。</p>
                   <p>{boundaryNotice}</p>
                 </div>
@@ -3909,10 +3929,10 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                   <div className="sf4-finished-head">
                     <div>
                       <b>{d.name}</b>
-                      <span>{completeViews === 5 ? '全套 5 张已生成；逐角度标记边界后才能完整交付' : `正在建立一致视角 ${completeViews}/5`}</span>
+                      <span>{completeViews === expectedViewCount ? `本次提供的 ${expectedViewCount} 张成品已生成；请逐张检查边界` : `正在建立已提供视角 ${completeViews}/${expectedViewCount}`}</span>
                     </div>
                     <div>
-                      <Button variant="outline" onClick={() => startDraft(d)}><Play />生成 / 继续五角度</Button>
+                      <Button variant="outline" onClick={() => startDraft(d)}><Play />生成 / 继续成品视图</Button>
                       {isAdmin && <Button variant="outline" disabled={librarySaving} onClick={() => void saveCurrentToLibrary()}><Database />{librarySaving ? '正在沉淀…' : '加入设计库'}</Button>}
                       <Button
                         disabled={!picks.some((index) => Boolean(d.views[index]))}
@@ -3923,7 +3943,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                     </div>
                   </div>
                   <div className="sf4-finished-grid">
-                    {draftViewLabels(d?.viewVersion).map((angle, index) => (
+                    {draftViewLabels(d?.viewVersion).map((angle, index) => ({ angle, index })).filter(item => availableViewIndexes.includes(item.index)).map(({ angle, index }) => (
                       <article className={picks.includes(index) ? 'picked' : ''} onClick={() => toggle(index)} key={angle}>
                         <GeneratedImage
                           src={d.views[index]}
@@ -3945,7 +3965,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                   </div>
                 </div>
               ) : (
-                <div className="sf4-empty"><FileImage /><h2>请先选择一款已完成主图</h2><p>点击设计稿下方“开始”，即可在此生成和查看全套五角度成品。</p></div>
+                <div className="sf4-empty"><FileImage /><h2>请先选择一款已完成主图</h2><p>点击设计稿下方“开始”，即可生成和查看本次实际提供的成品角度。</p></div>
               )}
             </section>
             )}
@@ -3973,11 +3993,11 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 <Button variant="outline" disabled={d.viewStatus[0] === 'generating'} onClick={() => void revise([0], RESTORE_TONGUE_COLLAR_PROMPT)}>恢复鞋舌与鞋口边缘</Button>
                 <small>直接替换当前稿的左外侧图片，只恢复上传原鞋的鞋舌、鞋口边缘等锁定区，其他设计保持不变，不会新增修改稿。</small>
               </section>
-              <div className="sf4-adjust-divider"><span>五视图原位修改</span></div>
+              <div className="sf4-adjust-divider"><span>成品视图原位修改</span></div>
               <div className="sf4-angle-section">
-                <b>选择五视图角度（可多选）</b>
+                <b>选择已提供的成品角度（可多选）</b>
                 <div className="sf4-angle-menu">
-                  {draftViewLabels(d?.viewVersion).map((angle, index) => (
+                  {draftViewLabels(d?.viewVersion).map((angle, index) => ({ angle, index })).filter(item => availableViewIndexes.includes(item.index)).map(({ angle, index }) => (
                     <button type="button" disabled={(index === 1 && d.leftInnerMode !== 'generated') || !d.views[index] || d.viewStatus[index] === 'generating'} aria-pressed={picks.includes(index)} className={picks.includes(index) ? 'on' : ''} onClick={() => toggle(index)} key={angle}>
                       {picks.includes(index) && <Check />}{angle}
                     </button>
@@ -3994,7 +4014,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 <small>当前所选图片就是修改画布。生成成功后直接在原位置替换，只改所选图片，不新增设计稿，也不改变未选图片。</small>
                 <Button disabled={!picks.length || !prompt.trim() || picks.some(index => d.viewStatus[index] === 'generating')} onClick={() => void revise()}><MessageSquareText />按修改要求重新生成并原位替换</Button>
               </div>
-              <Button variant="outline" onClick={() => setCenterTab('views')}><FileImage />查看五角度成品</Button>
+              <Button variant="outline" onClick={() => setCenterTab('views')}><FileImage />查看成品视图</Button>
             </div>
           ) : (
             <div className="sf4-review-empty"><MessageSquareText /><p>选中设计稿后，可在这里选择角度并在原位置修改对应图片。</p></div>

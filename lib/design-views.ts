@@ -1,5 +1,5 @@
 // Upload evidence and delivered images are different contracts. Never join by index.
-export const VIEW_CONTRACT_VERSION = 'target-canvas-v4';
+export const VIEW_CONTRACT_VERSION = 'target-canvas-v5';
 export const originalViews = [
   { id: 'left_outer', label: '左外侧' },
   { id: 'left_inner', label: '左内侧' },
@@ -19,7 +19,7 @@ export type FinishedViewId = typeof finishedViews[number]['id'];
 export type ImageMode = 'master' | 'view' | 'modify' | 'repair' | 'redesign';
 export type OriginalPhoto<T> = { viewId: OriginalViewId; file: T };
 export function planBatchUploads<T extends { name: string }>(files: T[]) {
-  if (files.length !== 5) throw new Error('批量上传请一次选择 5 张照片；单张补传或替换请点击对应角度。');
+  if (files.length < 4 || files.length > 5) throw new Error('批量上传请一次选择 4 或 5 张照片；左外侧必须提供，最多只缺少一个其他角度。');
   const assigned = new Set<number>();
   const pending: { file: T; index: number; byName: boolean }[] = [];
   const matchers = [
@@ -40,18 +40,23 @@ export function planBatchUploads<T extends { name: string }>(files: T[]) {
     pending.push({ file, index, byName: index >= 0 });
   }
   const empty = originalViews.map((_, index) => index).filter(index => !assigned.has(index));
-  return pending.map(item => item.index >= 0 ? item : { ...item, index: empty.shift()! });
+  const result = pending.map(item => item.index >= 0 ? item : { ...item, index: empty.shift()! });
+  if (!result.some(item => item.index === 0)) throw new Error('左外侧是主设计画布，四张或五张上传中必须包含左外侧。');
+  return result;
 }
-export const boundaryNotice = '每个成品角度使用对应原鞋基准。主要设计落在左右外侧及外侧鞋帮；内侧主体、鞋舌、鞋口、鞋内、鞋底保持原图。主稿若设计了鞋头鞋面或外后跟，其他角度只在真实可见的同一部位延续；未设计时保持对应原图。鞋头前包边减少设计。绑带仅限同时确认高帮、厚底、大纹路和前掌可嵌入深凹槽的少数鞋型，并包绕鞋整体前半部分；否则不生成。系统会自动比对原图轮廓，仍需逐角度人工检查细节。';
+export const boundaryNotice = '只生成本款实际提供的原鞋角度，每个成品都使用对应原图作为画布，缺失角度不猜测、不补造。主要设计落在左右外侧及外侧鞋帮；内侧主体、鞋舌、鞋口、鞋内、鞋底保持原图。主稿若设计了鞋头鞋面或外后跟，其他已提供角度只在真实可见的同一部位延续；未设计时保持对应原图。鞋头前包边减少设计。绑带仅限同时确认高帮、厚底、大纹路和前掌可嵌入深凹槽的少数鞋型，并包绕鞋整体前半部分；否则不生成。系统会自动比对原图轮廓，仍需逐角度人工检查细节。';
 export type BoundaryCheck = 'pending' | 'passed' | 'failed';
 export function draftViewLabels(version?: string) {
-  if (version === VIEW_CONTRACT_VERSION) return finishedViews.map(v => v.label);
+  if (version === VIEW_CONTRACT_VERSION || version === 'target-canvas-v4') return finishedViews.map(v => v.label);
   if (version === 'target-canvas-v3') return ['左外侧', '右外侧（旧稿）', '双脚后跟', '整双鞋 45°', '整双鞋俯视'];
   return ['左外侧', '左内侧（旧稿）', '双脚后跟', '整双鞋 45°', '整双鞋俯视'];
 }
-export function isCurrentDraft(version?: string) { return version === VIEW_CONTRACT_VERSION; }
+export function isCurrentDraft(version?: string) { return version === VIEW_CONTRACT_VERSION || version === 'target-canvas-v4'; }
 export function resetBoundaryChecks(checks: BoundaryCheck[] | undefined, index: number): BoundaryCheck[] { const next: BoundaryCheck[] = index === 0 ? Array(5).fill('pending') : [...(checks || Array(5).fill('pending'))]; next[index] = 'pending'; return next; }
-export function isDeliverable(images: Array<unknown>, checks?: BoundaryCheck[]) { return images.length === 5 && images.every(Boolean) && checks?.length === 5 && checks.every(c => c === 'passed'); }
+export function isDeliverable(images: Array<unknown>, checks?: BoundaryCheck[], providedViewIds: readonly string[] = finishedViews.map(view => view.id)) {
+  const required = finishedViews.map((view, index) => ({ view, index })).filter(item => providedViewIds.includes(item.view.id));
+  return required.length >= 4 && required.every(item => Boolean(images[item.index]) && checks?.[item.index] === 'passed');
+}
 
 export function leftInnerNeedsRendering(dna: string) {
   const qualifiedStrap = !dna.includes('本款不增加绑带') && dna.includes('包绕鞋整体前半部分');
@@ -67,38 +72,53 @@ export function uploadedViewId(photo: { viewId?: string } | undefined, index: nu
   return photo ? photo.viewId ?? legacyIds[index] : undefined;
 }
 export function validOriginalSet(photos: Array<{ viewId?: string } | undefined>) {
-  return photos.length === 5 && originalViews.every((view, index) => uploadedViewId(photos[index], index) === view.id);
+  const present = photos.flatMap((photo, index) => photo ? [{ id: uploadedViewId(photo, index), index }] : []);
+  if (present.length < 4 || present.length > 5 || !present.some(item => item.id === 'left_outer')) return false;
+  if (new Set(present.map(item => item.id)).size !== present.length) return false;
+  if (!present.every(item => originalViews.some(view => view.id === item.id))) return false;
+  // Five-slot upload state remains position-locked. Compact four-photo snapshots are
+  // identified by their explicit viewId after the missing slot is removed.
+  return photos.length < 5 || present.every(item => originalViews[item.index]?.id === item.id);
 }
 export function snapshotOriginals<T>(photos: Array<{ viewId?: string; file: T } | undefined>): OriginalPhoto<T>[] {
-  if (!validOriginalSet(photos)) throw new Error('请按新版五个槽位上传原鞋；第二张必须是左内侧，右外侧旧批次不能用于新任务。照片和旧设计仍保留。');
-  return originalViews.map((view, index) => ({ viewId: view.id, file: photos[index]!.file }));
+  if (!validOriginalSet(photos)) throw new Error('请至少上传左外侧和另外三个有效角度；右外侧旧批次不能用于新任务。照片和旧设计仍保留。');
+  const byId = new Map(photos.flatMap((photo, index) => photo ? [[uploadedViewId(photo, index), photo.file] as const] : []));
+  return originalViews.flatMap(view => byId.has(view.id) ? [{ viewId: view.id, file: byId.get(view.id)! }] : []);
 }
-export function expectedImageRoles(mode: ImageMode, target: FinishedViewId = 'left_outer'): string[] {
+export function expectedImageRoles(mode: ImageMode, target: FinishedViewId = 'left_outer', availableOriginalIds: readonly string[] = originalViews.map(view => view.id)): string[] {
   const targetRole = `ORIGINAL_${target.toUpperCase()}`;
-  const others = originalViews.filter(view => view.id !== target).map(view => `ORIGINAL_${view.id.toUpperCase()}`);
+  const available = new Set(availableOriginalIds);
+  const others = originalViews.filter(view => view.id !== target && available.has(view.id)).map(view => `ORIGINAL_${view.id.toUpperCase()}`);
   return mode === 'master' ? [targetRole, ...others]
     : mode === 'view' ? [targetRole, 'DESIGN_MASTER', ...others]
     : mode === 'redesign' ? ['CURRENT_TARGET', targetRole, ...others]
     : ['CURRENT_TARGET', targetRole, 'DESIGN_MASTER', ...others];
 }
 export function planDesignImages<T>(mode: ImageMode, photos: OriginalPhoto<T>[], master?: T, current?: T, target: FinishedViewId = 'left_outer') {
-  if (!validOriginalSet(photos)) throw new Error('该设计缺少已确认角度的原鞋照片，请新建一批；旧设计仍可查看下载。');
+  if (!validOriginalSet(photos)) throw new Error('该设计缺少左外侧或没有达到至少四个已确认角度；旧设计仍可查看下载。');
   if (!finishedViews.some(view => view.id === target) || ((mode === 'master' || mode === 'redesign') && target !== 'left_outer')) throw new Error('成品角度无效。');
+  if (!photos.some(photo => photo.viewId === target)) throw new Error('本款没有提供这个角度的原鞋照片，系统不会补造该角度。');
   if ((mode === 'view' || mode === 'modify' || mode === 'repair') && master == null) throw new Error('缺少本款左外侧主设计。');
   if ((mode === 'modify' || mode === 'repair' || mode === 'redesign') && current == null) throw new Error('所选角度尚未生成，请先生成该角度再返修。');
   const filesByRole = new Map(photos.map(photo => [`ORIGINAL_${photo.viewId.toUpperCase()}`, photo.file]));
   if (master != null) filesByRole.set('DESIGN_MASTER', master);
   if (current != null) filesByRole.set('CURRENT_TARGET', current);
-  const roles = expectedImageRoles(mode, target);
+  const roles = expectedImageRoles(mode, target, photos.map(photo => photo.viewId));
   return { files: roles.map(role => filesByRole.get(role)!), fields: { referenceVersion: VIEW_CONTRACT_VERSION, imageRoles: JSON.stringify(roles) } };
 }
 export function validateViewRequest(version: string, mode: string, target: string, rawRoles: string, imageCount: number) {
-  if (version !== VIEW_CONTRACT_VERSION) throw new Error('此页面使用旧版角度协议，请先保存或下载当前成果，再刷新页面重新上传五张原鞋照片。');
+  if (version !== VIEW_CONTRACT_VERSION) throw new Error('此页面使用旧版角度协议，请先保存或下载当前成果，再刷新页面重新上传四张或五张原鞋照片。');
   if (!['master', 'view', 'modify', 'repair', 'redesign'].includes(mode)) throw new Error('不支持的设计操作。');
-  if (!finishedViews.some(view => view.id === target) || ((mode === 'master' || mode === 'redesign') && target !== 'left_outer')) throw new Error('成品角度无效；本组五个成品必须各有对应原鞋基准。');
+  if (!finishedViews.some(view => view.id === target) || ((mode === 'master' || mode === 'redesign') && target !== 'left_outer')) throw new Error('成品角度无效；每个成品必须有对应的已上传原鞋基准。');
   let roles: unknown;
   try { roles = JSON.parse(rawRoles); } catch { throw new Error('参考图片角度信息不完整。'); }
-  const expected = expectedImageRoles(mode as ImageMode, target as FinishedViewId);
+  if (!Array.isArray(roles) || !roles.every(role => typeof role === 'string')) throw new Error('参考图片与角度角色不匹配，已停止发送，避免错误画布或角度。');
+  const originalIds = roles
+    .filter(role => role.startsWith('ORIGINAL_'))
+    .map(role => role.slice('ORIGINAL_'.length).toLowerCase());
+  if (originalIds.length < 4 || originalIds.length > 5 || !originalIds.includes('left_outer') || !originalIds.includes(target) || new Set(originalIds).size !== originalIds.length || !originalIds.every(id => originalViews.some(view => view.id === id)))
+    throw new Error('参考图片与角度角色不匹配，已停止发送，避免错误画布或角度。');
+  const expected = expectedImageRoles(mode as ImageMode, target as FinishedViewId, originalIds);
   if (!Array.isArray(roles) || imageCount !== expected.length || JSON.stringify(roles) !== JSON.stringify(expected)) throw new Error('参考图片与角度角色不匹配，已停止发送，避免错误画布或角度。');
   return expected.map((role, index) => `INPUT ${index + 1}: ${role}`).join('\n');
 }
@@ -117,5 +137,5 @@ export function targetViewContract(target: FinishedViewId, mode: ImageMode) {
   }
   if (target === 'pair_heels') return common + base + `Output exactly TWO shoes in the original rear arrangement. If the approved master designed the exterior heel, transfer that exact approved palette, boundary and treatment onto the same exterior-heel region of both shoes; no new independent heel motif. If the master did not design the heel, preserve both heels exactly as the target original. Always preserve heel shape, seams, sole, collar/lining and medial-side main panels.`;
   if (target === 'left_inner') return common + base + `Output exactly ONE physical LEFT shoe INNER/MEDIAL view. Preserve ORIGINAL_LEFT_INNER pixel-faithfully as the authoritative canvas. Do NOT transfer the outer-side palette, artwork, spray, symbols or panel recoloring onto the medial main panels. Read the Design DNA field “左内侧可见延续”. If it says generation is required because the approved master designed the toe upper and/or exterior heel, carry ONLY those exact approved treatments onto the same physically visible toe-upper and/or exterior-heel regions in this view; this is view continuity, not medial-panel design. If no toe/heel treatment was approved, those regions remain original. When the approved master contains a fully qualified whole-forefoot strap, also add ONLY the physically visible continuation of that same strap across the medial forefoot and into the same recessed sole channel. When neither approved toe/heel continuity nor a qualified strap exists, return the uploaded original unchanged. All other medial upper areas, tongue, collar, lining, sole geometry and tread remain original. This remains a protected reference view, not an independent design surface.`;
-  return common + base + `Output exactly ONE physical LEFT shoe OUTER/LATERAL view. This is the only master design surface and the generated design draft must visibly remain this left-outer view. Use ORIGINAL_LEFT_INNER only to verify construction and protected medial areas, never as a design source. Establish one outer-side/outer-upper design state; the protected toe bumper stays substantially original, while the toe upper may carry one approved large motif or a continuation of the main design. Never design the medial-side main panels.`;
+  return common + base + `Output exactly ONE physical LEFT shoe OUTER/LATERAL view. This is the only master design surface and the generated design draft must visibly remain this left-outer view. If ORIGINAL_LEFT_INNER is among the supplied named inputs, use it only to verify construction and protected medial areas, never as a design source; if it is absent, do not infer or create that view. Establish one outer-side/outer-upper design state; the protected toe bumper stays substantially original, while the toe upper may carry one approved large motif or a continuation of the main design. Never design the medial-side main panels.`;
 }

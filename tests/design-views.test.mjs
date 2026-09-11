@@ -5,6 +5,7 @@ import ts from 'typescript';
 import * as views from '../lib/design-views.ts';
 
 const originals = () => views.originalViews.map(view => ({ viewId: view.id, file: `file:${view.id}` }));
+const fourOriginals = (missing = 'left_inner') => originals().filter(photo => photo.viewId !== missing);
 
 test('five outputs match five actual originals one to one', () => {
   assert.deepEqual(views.originalViews.map(v => v.id), ['left_outer', 'left_inner', 'pair_heels', 'pair_45', 'pair_top']);
@@ -20,7 +21,7 @@ test('legacy right-outer upload is preserved, not relabeled left-inner or accept
   const before = JSON.stringify(legacy);
   assert.equal(views.uploadedViewId(legacy[1], 1), 'right_outer');
   assert.equal(views.validOriginalSet(legacy), false);
-  assert.throws(() => views.snapshotOriginals(legacy), /第二张必须是左内侧/);
+  assert.throws(() => views.snapshotOriginals(legacy), /右外侧旧批次不能用于新任务/);
   assert.equal(JSON.stringify(legacy), before);
   legacy[1] = originals()[1];
   assert.equal(views.validOriginalSet(legacy), true);
@@ -54,6 +55,19 @@ test('all originals are retained in master, derived views, repairs and master re
   }
 });
 
+test('one optional angle may be absent and only supplied target canvases are generated', () => {
+  const supplied = fourOriginals('left_inner');
+  assert.equal(views.validOriginalSet(supplied), true);
+  assert.equal(views.snapshotOriginals(supplied).length, 4);
+  const master = views.planDesignImages('master', supplied);
+  assert.equal(master.files.length, 4);
+  assert.doesNotMatch(master.fields.imageRoles, /ORIGINAL_LEFT_INNER/);
+  assert.match(views.validateViewRequest(master.fields.referenceVersion, 'master', 'left_outer', master.fields.imageRoles, master.files.length), /ORIGINAL_PAIR_TOP/);
+  const top = views.planDesignImages('view', supplied, 'master', undefined, 'pair_top');
+  assert.equal(top.files.length, 5);
+  assert.throws(() => views.planDesignImages('view', supplied, 'master', undefined, 'left_inner'), /不会补造/);
+});
+
 test('missing current image cannot be replaced by an outer master during repair', () => {
   assert.throws(() => views.planDesignImages('modify', originals(), 'master'), /尚未生成/);
   assert.throws(() => views.planDesignImages('redesign', originals()), /尚未生成/);
@@ -75,6 +89,7 @@ test('legacy draft labels remain inner and all current views lock protected regi
   assert.equal(views.draftViewLabels('target-canvas-v3')[1], '右外侧（旧稿）');
   assert.equal(views.draftViewLabels(views.VIEW_CONTRACT_VERSION)[1], '左内侧');
   assert.equal(views.isCurrentDraft(), false);
+  assert.equal(views.isCurrentDraft('target-canvas-v4'), true);
   for (const view of views.finishedViews) for (const mode of ['view', 'modify', 'repair', 'redesign']) {
     const prompt = views.targetViewContract(view.id, mode);
     assert.match(prompt, /HARD LOCK/);
@@ -97,6 +112,8 @@ test('delivery requires every manual approval; missing or failed checks cannot p
   assert.deepEqual(approved, Array(5).fill('passed'));
   assert.equal(views.isDeliverable(images, views.resetBoundaryChecks(approved, 1)), false);
   assert.equal(views.isDeliverable(['image'], ['passed']), false);
+  const fourIds = ['left_outer', 'pair_heels', 'pair_45', 'pair_top'];
+  assert.equal(views.isDeliverable(['outer', undefined, 'heels', '45', 'top'], ['passed', 'pending', 'passed', 'passed', 'passed'], fourIds), true);
 });
 
 test('45 degree and top respect occlusion, original pair arrangement and visible outer mapping', () => {

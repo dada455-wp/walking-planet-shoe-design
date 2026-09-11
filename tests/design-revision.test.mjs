@@ -31,6 +31,10 @@ test('finished images support visible single and selected-only downloads', () =>
   assert.doesNotMatch(page, /选择位置下载全部/);
   assert.doesNotMatch(page, /onClick=\{\(\) => void downloadSet\(\)\}/);
   assert.doesNotMatch(page, />\s*新建项目\s*</);
+  assert.match(page, /availableViewIndexes = providedViewIndexes\(d\)/);
+  assert.match(page, /filter\(item => availableViewIndexes\.includes\(item\.index\)\)/);
+  assert.match(page, /completeViews === expectedViewCount/);
+  assert.match(page, /一次选择 4 或 5 张/);
 });
 
 test('tongue and collar recovery also updates the current left-outer slot in place', () => {
@@ -94,7 +98,7 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
 });
 
 test('provider pressure is staggered and failures explain their actual stage', () => {
-  assert.match(page, /开发日志 <span>V2\.66<\/span>/);
+  assert.match(page, /开发日志 <span>V2\.67<\/span>/);
   assert.match(page, /RELAY_PRESSURE_COOLDOWN_MS = 30 \* 1000/);
   assert.match(page, /RELAY_PRESSURE_STAGGER_MS = 12 \* 1000/);
   assert.match(page, /noteRelayPressure\(response\.status, response\)/);
