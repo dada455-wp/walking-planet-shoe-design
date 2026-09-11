@@ -3421,7 +3421,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.63</span>
+            开发日志 <span>V2.64</span>
           </Button>
         )}
         <Button
