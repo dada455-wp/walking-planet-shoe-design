@@ -69,9 +69,21 @@ test('per-design making plan retains rules and materials, distinguishes spray an
   const args = { expression: 'Gradient', techniques: ['喷色'], materials: '网布与麂皮', sourceProduction: '局部柔边', rules: ['麂皮不要大范围喷改色'] };
   const plan = makeProductionPlan(args), text = productionPlanPrompt(plan);
   assert.equal(plan.status, '待制作评估 / 试样');
-  assert.match(plan.regions.find(r => r.region === '左右外侧及外侧鞋帮').method, /完整现有外侧裁片做整片喷涂/);
-  assert.match(makeProductionPlan({...args, expression: 'Block'}).regions.find(r => r.region === '左右外侧及外侧鞋帮').method, /分色遮罩/);
-  for (const word of ['麂皮不要大范围喷改色','网布与麂皮','外侧鞋帮','条件式前掌整体绑带','高帮、厚底、鞋底大纹路','前掌连续凹槽','任一项缺失、遮挡或不确定就取消绑带','鞋头前包边减少设计','自然遮挡少量','接缝','附着','耐折','不预设涂料','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
+  const outer = plan.regions.find(r => r.region === '左右外侧及外侧鞋帮').method;
+  assert.match(outer, /皮革、合成革、TPU／塑件或非接地橡胶覆件可选择一块完整现有裁片做整片喷涂/);
+  assert.match(outer, /网布、飞织和开放针织保持原底色为主/);
+  assert.match(makeProductionPlan({...args, expression: 'Block'}).regions.find(r => r.region === '左右外侧及外侧鞋帮').method, /网布、飞织和开放针织保持原底色为主/);
+  for (const word of ['麂皮不要大范围喷改色','网布与麂皮','网布 / 飞织 / 开放针织区域','禁止整片、均匀、高覆盖改色及大面积渐变','手感、透气、附着和耐折','外侧鞋帮','条件式前掌整体绑带','高帮、厚底、鞋底大纹路','前掌连续凹槽','任一项缺失、遮挡或不确定就取消绑带','鞋头前包边减少设计','自然遮挡少量','接缝','不预设涂料','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
+});
+
+test('mixed leather and mesh plan keeps whole-panel color on eligible overlays only', () => {
+  const plan = makeProductionPlan({ expression: 'Spray Gradient', techniques: ['喷色'], materials: '天然皮革 + 工程网布 + TPU', rules: [] });
+  const outer = plan.regions.find(r => r.region === '左右外侧及外侧鞋帮').method;
+  const mesh = plan.regions.find(r => r.region === '网布 / 飞织 / 开放针织区域');
+  assert.match(outer, /皮革、合成革、TPU／塑件或非接地橡胶覆件/);
+  assert.match(outer, /不能成为均匀整片色面/);
+  assert.match(mesh.method, /保留上传原鞋的网面底色/);
+  assert.match(mesh.check, /不能用图片效果证明网面不会发硬/);
 });
 
 test('bold whole-panel design is frequent, explicit and still preserves real construction', () => {
@@ -82,8 +94,8 @@ test('bold whole-panel design is frequent, explicit and still preserves real con
   assert.match(page, /wholePanelMode = family\?\.wholePanel \?\? randomIndex\(5\) < 3/);
   for (const phrase of ['单区焦点系统', '双区主辅系统', '前中后三段系统', '材质焦点系统', '单区渐变系统', '一至三块完整原裁片']) assert.ok(page.includes(phrase), phrase);
   for (const phrase of ['鞋头主片整色', '中腰主片整色', '后腰后跟整色', '皮革大色面', 'TPU塑件大色面', '橡胶覆片大色面']) assert.ok(diversity.includes(phrase), phrase);
-  for (const phrase of ['COMPLETE EXISTING outer panel', 'full-panel spray', 'Do not reduce a DNA-selected whole-panel concept to a small local accent', 'Preserve every original panel boundary']) assert.ok(route.includes(phrase), phrase);
-  for (const phrase of ['FULL-PANEL SURFACE RECOLOR', 'ONE TO THREE suitable COMPLETE EXISTING panels', 'may emphasize only ONE region', 'An assigned full-panel gradient may be the dominant treatment']) assert.ok(route.includes(phrase), phrase);
+  for (const phrase of ['COMPLETE EXISTING outer panel', 'full-panel spray', 'Do not reduce a DNA-selected whole-panel concept on an eligible surface to a small local accent', 'Preserve every original panel boundary']) assert.ok(route.includes(phrase), phrase);
+  for (const phrase of ['FULL-PANEL SURFACE RECOLOR', 'ONE TO THREE suitable COMPLETE EXISTING eligible panels', 'may emphasize only ONE region', 'An assigned full-panel gradient may be the dominant treatment']) assert.ok(route.includes(phrase), phrase);
   for (const phrase of ['整片改色', '整片喷涂', '整片渐变', '跨裁片连续色场', '不能新增、删除或抹平结构']) assert.ok(migration.includes(phrase), phrase);
 });
 

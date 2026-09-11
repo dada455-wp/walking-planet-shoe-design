@@ -35,3 +35,17 @@ test('restrained color-only concepts are reduced and still require boundary and 
   assert.match(migration, /减少纯配色方案比例/);
   assert.match(migration, /不增加物理裁片、五金、开孔或换材/);
 });
+
+test('mesh and open knit stay original-base local thin-spray surfaces across DNA and image prompts', () => {
+  const page = read('app/page.tsx');
+  const route = read('app/api/design/route.ts');
+  const library = read('app/api/library/route.ts');
+  const migration = read('drizzle/0017_v260_mesh_thin_spray_protection.sql');
+  for (const phrase of ['网布、飞织和开放针织不属于整片改色候选', '禁止整片、均匀、高覆盖改色和大面积渐变', '大面积重点色面改用适合的皮革、合成革、TPU／塑件或非接地橡胶覆件']) assert.ok(page.includes(phrase), phrase);
+  for (const phrase of ['OPEN MESH / ENGINEERED MESH / FLYKNIT / OPEN KNIT', 'NEVER recolor an entire mesh or open-knit panel', 'original base color MUST remain dominant', 'Adhesion, flex, hand feel and airflow remain pending physical samples']) assert.ok(route.includes(phrase), phrase);
+  for (const text of [library, migration]) {
+    for (const phrase of ['网面原底色与局部薄喷保护', '禁止整片均匀改色、大面积渐变和高覆盖喷涂', '局部低覆盖、低密度薄喷']) assert.ok(text.includes(phrase), phrase);
+  }
+  assert.match(migration, /rule-v260-mesh-thin-spray-protection/);
+  assert.match(migration, /网布与开放针织禁止整片改色/);
+});

@@ -219,7 +219,8 @@ test('full-panel master prompt permits one independent focus or several complete
   assert.equal(response.status, 200);
   const result = await response.json();
   assert.match(result.prompt, /FULL-PANEL SURFACE RECOLOR — FINAL CREATIVE PRIORITY/);
-  assert.match(result.prompt, /ONE TO THREE suitable COMPLETE EXISTING panels/);
+  assert.match(result.prompt, /ONE TO THREE suitable COMPLETE EXISTING eligible panels/);
+  assert.match(result.prompt, /OPEN MESH, ENGINEERED MESH, FLYKNIT AND OPEN KNIT ARE NEVER FULL-PANEL CANDIDATES/);
   assert.match(result.prompt, /may emphasize only ONE region/);
   assert.match(result.prompt, /leave every other region unchanged/);
   assert.match(result.prompt, /suppress that conflicting instruction/);
