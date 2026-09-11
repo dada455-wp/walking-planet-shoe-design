@@ -13,7 +13,7 @@ test('draft DNA selects a distinct holistic upper system and makes it part of du
   assert.match(page, /techniquePool = wholePanelMode \? wholePanelTechniquesByFamily/);
   assert.match(page, /wholePanelSystemsByFamily\[family\?\.name/);
   assert.match(page, /整体鞋帮设计骨架：\$\{holisticUpperSystem\}/);
-  assert.match(page, /一个完整重点色面即可成为主视觉/);
+  assert.match(page, /一个适配实体覆件的完整重点色面即可成为主视觉/);
   assert.match(page, /holisticUpperSystem,\s*\n/);
   assert.match(page, /整片改色执行级别：主模式/);
   assert.match(page, /皮革、合成革、TPU／塑料与非接地橡胶外覆件均可整件改色/);

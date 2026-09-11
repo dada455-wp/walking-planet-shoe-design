@@ -69,6 +69,7 @@ import { buildBatchStylePlan, styleReferenceDna, type DesignStyleTheme } from '@
 import { buildBatchColorPlan, colorDnaPrompt, colorDistributionSimilarity, type ColorDna, type ShoeBaseTone } from '@/lib/color-dna';
 import { buildBatchCustomizationPlan, customizationDnaPrompt, type CustomizationDna } from '@/lib/customization-dna';
 import { hasVisibleDesignTransfer, measureVisibleDesignTransfer } from '@/lib/design-transfer';
+import { hasBroadPorousMaterialRecolor, measurePorousMaterialRecolor } from '@/lib/material-fidelity';
 
 type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId; assignedBy?: 'name' | 'order' | 'manual' };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
@@ -157,6 +158,8 @@ const uploadAngles = originalViews.map(view => view.label);
 const RESTORE_TONGUE_COLLAR_PROMPT = '只修复当前左外侧主设计稿：严格恢复上传原鞋中的整片鞋舌（含标签、边缘与车线）、完整鞋口包边/滚边、靠近内里的上沿、鞋内/内里、鞋底与内侧主体。上述区域必须恢复为上传原图的颜色、纹理、结构和磨损状态；当前外侧设计的配色、图案、构图、Logo、材质表现、鞋带、鞋头鞋跟衔接、鞋型、角度、光线和纯白背景全部保持不变。';
 const generationCounts = [1, 3, 5, 10, 15, 20, 30];
 const CLIENT_DESIGN_TIMEOUT_MS = 16 * 60 * 1000;
+const QUICK_RELAY_RETRY_MAX_MS = 45 * 1000;
+const QUALITY_AUTO_RETRY_MAX_MS = 2 * 60 * 1000;
 const materialSystems: MaterialSystem[] = [
   {
     id: 'mesh',
@@ -302,11 +305,11 @@ const wholePanelTechniques = [
   '皮革或合成革完整裁片表面着色：从接缝到接缝均匀改色，保留皮纹、压纹、开孔、车线与原光泽',
   'TPU 或塑料完整原部件着色：覆盖整个可见部件并保留硬质边界、透明度、反光和结构细节',
   '非接地橡胶覆片完整着色：覆盖整个原有覆片并保留颗粒、哑光、弹性观感和清晰边界',
-  '鞋头鞋面完整裁片改色：以纯色或双色分区覆盖整个原裁片，前包边继续作为高磨损保护区',
-  '外侧中腰完整主裁片改色：主色从边界覆盖到边界，邻接完整裁片使用辅色形成面积对比',
-  '外侧后腰与外后跟完整裁片改色：以后段完整色块建立识别度，并向中腰安排完整辅色片',
-  '重点区域完整配色：在鞋头、中腰、外侧鞋帮、后腰或外后跟中选择一至三块完整原裁片建立主色、辅色、强调色层级',
-  '完整裁片双色渐变：渐变覆盖整块原裁片且两端色清楚，不能缩成边缘光晕或局部色雾',
+  '鞋头鞋面适配实体裁片改色：只可覆盖皮革、合成革、TPU／塑件或非接地橡胶原裁片；网布、飞织与开放针织保持原底色并仅作局部薄喷；前包边继续作为高磨损保护区',
+  '外侧中腰适配实体主裁片改色：只在皮革、合成革、TPU／塑件或非接地橡胶上从边界覆盖到边界，网面不得成为整片色面',
+  '外侧后腰与外后跟适配实体裁片改色：以后段皮革、合成革、TPU／塑件或非接地橡胶色块建立识别度，网面保持原底色',
+  '重点区域实体覆件配色：在鞋头、中腰、外侧鞋帮、后腰或外后跟中选择一至三块皮革、合成革、TPU／塑件或非接地橡胶原裁片建立色彩层级，排除网布、飞织和开放针织',
+  '适配实体裁片双色渐变：渐变只覆盖皮革、合成革、TPU／塑件或非接地橡胶原裁片；网布、飞织和开放针织禁止整片渐变',
 ] as const;
 const outerUpperTreatments = [
   '沿外侧鞋帮现有裁片和车线做局部对比描边，线条不得伪造成新增结构',
@@ -317,12 +320,12 @@ const outerUpperTreatments = [
   '围绕原有 Logo 或结构线建立克制的轮廓色层，不复制参考品牌图形',
 ] as const;
 const wholePanelUpperTreatments = [
-  '从鞋头、中腰、外侧鞋帮、后腰或外后跟任选一至三块现有裁片做完整色域；可以只突出一个区域，其余保持原样',
+  '从鞋头、中腰、外侧鞋帮、后腰或外后跟任选一至三块适配实体覆件做完整色域；只限皮革、合成革、TPU／塑件或非接地橡胶，网布、飞织和开放针织必须排除',
   '以完整外侧中腰皮革或合成革裁片为最大主色面，外侧前掌或后腰的另一块完整裁片承担辅色，强调色只负责连接',
-  '把鞋头鞋面、中腰与后腰或外后跟的完整现有裁片组织成三段式大面积配色，主辅强调比例清楚且整体协调',
+  '把鞋头鞋面、中腰与后腰或外后跟中材质适配的皮革、合成革、TPU／塑件或非接地橡胶原裁片组织成三段式配色；遇到网面就保留原底色并让连续色场在边界停止',
   '识别原鞋已有 TPU／塑料外覆件，把整个部件改成强调色；再用一块完整皮革或合成革鞋帮裁片承担主色',
   '识别原鞋已有非接地橡胶覆片，把完整覆片整体改色并保留颗粒哑光质感；用鞋头或中腰完整色面构成材质对比',
-  '使用一块完整主裁片承载清楚的双色渐变，另一个邻接完整裁片使用渐变终点色；两块都必须是可见大色面',
+  '使用一块适配实体主裁片承载清楚的双色渐变，另一个邻接适配实体裁片使用终点色；两块都不能是网布、飞织或开放针织',
 ] as const;
 const holisticUpperSystems = [
   '一体式外侧框架：以中腰为主视觉，把外侧鞋眼片、前掌外侧和后腰用同一组线宽、转折与留白连接；鞋头鞋面只做一个缩小呼应，形成清楚的一主两辅层级',
@@ -335,22 +338,22 @@ const holisticUpperSystems = [
   '前后平衡系统：外侧前掌与后腰形成重量不同但语言相同的两端，中腰用连续线、渐变密度或留白把两端连接，避免只给每块裁片换一种颜色',
 ] as const;
 const wholePanelUpperSystems = [
-  '单区焦点系统：只选择鞋头、中腰、外侧鞋帮、后腰或外后跟中的一个完整原裁片重点改色，用与原鞋的明暗、冷暖或饱和度对比形成整体设计感；其他区域可保持原样',
-  '双区主辅系统：任选两个相隔或邻接的完整原裁片分别承担主色与辅色，中间区域可以完全保留原样',
-  '前中后三段系统：仅在适合当前鞋型时，鞋头鞋面、中腰、后腰或外后跟各选择完整现有裁片形成三个大色面',
+  '单区焦点系统：只选择鞋头、中腰、外侧鞋帮、后腰或外后跟中的一个皮革、合成革、TPU／塑件或非接地橡胶原裁片重点改色；遇到网面则改选实体覆件',
+  '双区主辅系统：任选两个相隔或邻接的适配实体原裁片分别承担主色与辅色；网布、飞织和开放针织不得入选',
+  '前中后三段系统：仅在三个区域都存在适配实体原裁片时形成三个大色面；任何网面区域保持原底色，缺少适配面时减少色面而不强行改网',
   '材质焦点系统：任选一块皮革、合成革、原有 TPU／塑料或非接地橡胶部件整体改色，以材质光泽和周围原色的反差形成焦点',
-  '单区渐变系统：任选一个完整原裁片承载清楚可见的渐变，其他区域保持原样或只在一块邻接裁片延续渐变终点色',
+  '单区渐变系统：任选一个皮革、合成革、TPU／塑件或非接地橡胶原裁片承载渐变，禁止在网布、飞织或开放针织上整片渐变',
 ] as const;
 const wholePanelSystemsByFamily: Record<string, string> = {
-  鞋头主片整色: '鞋头单区焦点系统：只把鞋头鞋面完整原裁片改色，鞋头前包边和其余鞋帮保持原样，以强对比和留白形成整体感',
-  中腰主片整色: '中腰单区焦点系统：只把完整外侧中腰主裁片从接缝到接缝改色，前掌与后腰可以完全保留原样',
-  后腰后跟整色: '后段单区焦点系统：只把外侧后腰或外后跟的一块完整原裁片改色，以后段颜色重量形成识别度',
-  外侧鞋帮多片配色: '外侧鞋帮多片系统：选择两至三块完整鞋帮裁片形成主辅色面，其余区域保持原样并提供留白',
-  前中后三段配色: '前中后三段系统：鞋头鞋面、中腰、后腰或外后跟各选择一块完整原裁片形成连续配色',
+  鞋头主片整色: '鞋头单区焦点系统：只把鞋头鞋面现有皮革、合成革、TPU／塑件或非接地橡胶裁片改色；若这里只有网面则取消整色并改选相邻适配覆件',
+  中腰主片整色: '中腰单区焦点系统：只把外侧中腰适配实体原裁片从接缝到接缝改色；网面保持原底色并只允许局部薄喷',
+  后腰后跟整色: '后段单区焦点系统：只把外侧后腰或外后跟的一块适配实体原裁片改色；网面不得作为整色面',
+  外侧鞋帮多片配色: '外侧鞋帮多片系统：只选择两至三块皮革、合成革、TPU／塑件或非接地橡胶鞋帮裁片形成主辅色面，排除网面',
+  前中后三段配色: '前中后三段系统：各区域只选择适配实体原裁片形成连续配色；网面保持原底色，缺少适配裁片时减少设计区域',
   皮革大色面: '皮革焦点系统：选择一至三块皮革或合成革完整原裁片整体着色，用原有皮纹、光泽与周围原色形成对比',
   TPU塑件大色面: '塑件焦点系统：原鞋存在 TPU／塑料外覆件时只把该完整部件重点改色；不存在时只改一块适合着色的鞋帮主片',
   橡胶覆片大色面: '橡胶焦点系统：原鞋存在非接地橡胶覆片时只把该完整部件重点改色；不存在时只改一块适合着色的鞋帮主片',
-  单区整片渐变: '单区渐变系统：任选一个完整原裁片从边界到边界做明显双色或三色渐变，其他区域保持原样或只延续终点色',
+  单区整片渐变: '单区渐变系统：任选一个适配实体原裁片从边界到边界做明显双色或三色渐变，禁止选择网布、飞织或开放针织',
 };
 const wholePanelTechniquesByFamily: Record<string, readonly string[]> = {
   鞋头主片整色: [wholePanelTechniques[3], '鞋头鞋面单块完整着色，以周围原色作为留白和对比，不要求其他部位改变'],
@@ -386,7 +389,7 @@ const conceptModes = [
   { name: '整体线面层级', useSymbol: false, brief: '不用符号，但必须通过一个主形、两个跨部位呼应和统一边界语言完成整鞋外侧构图；禁止把平涂换色当成完整设计' },
   { name: '结构线视觉系统', useSymbol: false, brief: '沿原裁片、车线、鞋眼片和开孔建立连续视觉秩序，只做表面处理且不新增物理结构；至少连接三个外侧部位' },
   { name: '材质与工艺层级', useSymbol: false, brief: '用原有材质反光、喷色边缘、纹理显隐和留白建立主次关系；颜色必须服从整体工艺骨架，不能只做不同配色' },
-  { name: '整片配色与材质', useSymbol: false, brief: '允许把一块或多块完整现有外侧裁片大胆改色、整片喷涂或整片渐变；必须形成主辅面积层级和统一工艺边缘，不能把每块裁片平均平涂成互不相关的颜色' },
+  { name: '整片配色与材质', useSymbol: false, brief: '只允许把皮革、合成革、TPU／塑件或非接地橡胶外侧原裁片大胆改色、整片喷涂或整片渐变；网布、飞织和开放针织保持原底色并只作局部低覆盖薄喷；不能把每块裁片平均平涂成互不相关的颜色' },
   { name: '文化叙事', useSymbol: true, brief: '先确定文化来源与意义，再把它抽象为服务于整体风格的原创符号' },
   { name: '意义主形', useSymbol: true, brief: '用一个有明确意义的大尺度原创主形统领中腰，鞋眼片、鞋头鞋面或后腰以缩小、裁切或密度变化进行呼应，不贴散乱装饰' },
   { name: '故事化手绘', useSymbol: true, brief: '用一组连续手绘语言形成主视觉和跨部位回声，线宽、方向与收尾方式统一，其余区域由留白支撑' },
@@ -453,6 +456,17 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.61', date: '2026-09-11', title: '网面成图拦截、快速鞋带与重试收敛',
+    items: [
+      '修复网面规则只写入提示、成图仍可能大范围换色的问题；新增生成后高纹理网面改色核验，不合格结果不会保存',
+      '所有整片构图先按材质筛选，只能落在皮革、合成革、TPU／塑件或非接地橡胶覆件，网布、飞织和开放针织保持原底色',
+      '普通可拆织物鞋带只通过整条离鞋染色或整条换新改色；萨洛蒙式快速鞋带只在确认兼容时整套换新，禁止在鞋上喷绘、局部染色或改变绳路与锁扣',
+      '收敛图片服务、鞋型／材质核验、批次相似度和俯视图多层重试；45 秒内的临时失败只快速续跑一次，慢失败不再自动重复等待',
+      '每次质量核验最多纠正一次，俯视和批次相似度不再额外嵌套循环；失败稿继续保留，可单独手动重试',
+      '104 项逻辑测试、1–30 条批量队列、全部 DNA 数据迁移、类型检查和正式构建通过',
+    ],
+  },
   {
     version: 'V2.60', date: '2026-09-11', title: '网布局部薄喷与柔软度保护',
     items: [
@@ -1283,7 +1297,7 @@ function draftSeed(
       distribution = randomPick(distributions),
       logo = randomPick(logoTreatments),
       toe = wholePanelMode && /鞋头|前中后/.test(family?.name || '')
-        ? '鞋头前包边保持原样，鞋头鞋面完整现有裁片从边界到边界整体改色，并保留网孔、皮纹、开孔和车线'
+        ? '鞋头前包边保持原样；鞋头鞋面只有皮革、合成革、TPU／塑件或非接地橡胶原裁片可从边界到边界改色，网布、飞织和开放针织必须保持原底色并只作局部低覆盖薄喷'
         : randomPick(toeTreatments);
     const toeDesigned = !toe.includes('保留原色作为整体留白');
     const heelDesigned = /后腰|后跟|后段|前中后|前后平衡/.test(`${family?.name || ''}${holisticUpperSystem}`);
@@ -1361,7 +1375,7 @@ function draftSeed(
       : symbolFamily
       ? `文化来源：${symbolFamily.name}；原创符号：${symbol}；符号意义：${meaning}；符号必须同时服务于“${symbolFamily.name}＋${styleSystem}＋${meaning}”，只作为必要的叙事组成，不能像贴纸一样强加；只有“图形编码”体系允许出现少量原创数字或字母，其他体系严禁号码、日期、型号或文字`
       : `符号策略：本款不使用任何符号、数字、字母、日期、型号、文字或图腾；意义价值“${meaning}”只能通过配色、比例、材质、构图、喷色和留白表达`;
-    dna = `${customizationBrief}${surfaceRecolorDirective}${targetStructure ? targetShoeStructurePrompt(targetStructure) : '当前鞋型必须从上传左外侧原图重新判断'}；同批构图身份（最高优先视觉方向）：${family?.name || '独立随机'}；必须特征：${family?.required || styleSystem}；禁止退化：${family?.forbidden || '不得只换颜色'}；审美风格标签（必须实际落到画面）：${theme?.name || '自由风格'}；视觉语言：${theme?.visualLanguage || styleSystem}；风格色域：${theme?.paletteDirection || palette}；风格工艺：${wholePanelMode ? `${techniqueA} + ${techniqueB}` : theme?.craftDirection || `${techniqueA} + ${techniqueB}`}；风格禁区：${theme?.forbidden || '不得仅改色'}；同批其他设计会被分配不同构图身份和审美风格，本款不得借用它们的主构图、改动区域、覆盖方式、边缘语言或工艺节奏；${directionPrompt(direction)}；表达方式：${conceptMode.name}（${conceptMode.brief}）；整体鞋帮设计骨架：${holisticUpperSystem}；整片设计模式：${wholePanelMode ? '本款必须在鞋头、中腰、外侧鞋帮、后腰或外后跟中任选一至三块完整现有裁片形成明显重点色面；允许只设计一个区域并让其他区域保持原样，也允许组合几个区域；适合的皮革、合成革、TPU／塑料和非接地橡胶外覆件可整体改色或做整片渐变' : '本款可使用局部主形，但仍须形成完整外侧构图'}；整体性硬要求：${wholePanelMode ? '一个完整重点色面即可成为主视觉，用对比度、面积、留白和材质光泽建立整体感；不强制其他部位呼应或同时改色' : '先确定一个主视觉和贯穿外侧鞋帮的统一语言，再让至少两个不同部位以相同边界、曲率、密度或收尾方式形成次级呼应'}；不能用线条、喷绘或手画代替指定的完整重点色面；${leftInnerContinuity}；市場定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；意义价值：${crossDna?.meaning || meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；主要设计区域：左右外侧及外侧鞋帮；外侧鞋帮设计：${outerUpperTreatment}；绑带策略：${strapTreatment}；${innerViewRule}；情绪：${direction.emotion !== '自动' ? direction.emotion : crossDna ? reference!.emotion.join('、') : energy}；配色：${crossDna ? crossDna.colors.map(c => `${c.name} ${c.percent}%`).join(' / ') : palette}；比例：${crossDna ? '按本款已变异比例，原参考比例仅作来源证据' : distribution}；构图：${direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition}；工艺：${wholePanelMode ? `${techniqueA} + ${techniqueB}` : crossDna ? reference!.techniques.join(' + ') : `${techniqueA} + ${techniqueB}`}；${symbolBrief}；Logo策略：${logoStrategy}；鞋带必须整条统一改色或完整保留原色；鞋头策略：${toe}${libraryIdea}；DNA血缘：${sourceDnaIds.join(', ')}；${partner ? `跨品类表达来源：${partner.name}，只借其构图，不混入其配色、图形、Logo或工艺` : '使用单一参考关系'}；历史成品因素只作为可选基因；整片主模式必须舍弃与指定重点色面冲突的做旧、喷点、笔触、手画或遮罩候选；整片渐变可按本款构图身份作为重点设计；细节模式才可自由择一转译；参考文字不覆盖本批方向；整体设计骨架、构图和工艺变化优先于配色差异${liveRuleText}`;
+    dna = `${customizationBrief}${surfaceRecolorDirective}${targetStructure ? targetShoeStructurePrompt(targetStructure) : '当前鞋型必须从上传左外侧原图重新判断'}；同批构图身份（最高优先视觉方向）：${family?.name || '独立随机'}；必须特征：${family?.required || styleSystem}；禁止退化：${family?.forbidden || '不得只换颜色'}；审美风格标签（必须实际落到画面）：${theme?.name || '自由风格'}；视觉语言：${theme?.visualLanguage || styleSystem}；风格色域：${theme?.paletteDirection || palette}；风格工艺：${wholePanelMode ? `${techniqueA} + ${techniqueB}` : theme?.craftDirection || `${techniqueA} + ${techniqueB}`}；风格禁区：${theme?.forbidden || '不得仅改色'}；同批其他设计会被分配不同构图身份和审美风格，本款不得借用它们的主构图、改动区域、覆盖方式、边缘语言或工艺节奏；${directionPrompt(direction)}；表达方式：${conceptMode.name}（${conceptMode.brief}）；整体鞋帮设计骨架：${holisticUpperSystem}；整片设计模式：${wholePanelMode ? '本款必须从适合整片处理的皮革、合成革、TPU／塑料或非接地橡胶覆件中选择一至三块完整现有裁片形成明显重点色面；网布、飞织和开放针织不得作为完整重点色面。允许只设计一个区域并让其他区域保持原样，也允许组合几个适配区域' : '本款可使用局部主形，但仍须形成完整外侧构图'}；整体性硬要求：${wholePanelMode ? '一个适配实体覆件的完整重点色面即可成为主视觉，用对比度、面积、留白和材质光泽建立整体感；不强制其他部位呼应或同时改色' : '先确定一个主视觉和贯穿外侧鞋帮的统一语言，再让至少两个不同部位以相同边界、曲率、密度或收尾方式形成次级呼应'}；不能用线条、喷绘或手画代替指定的完整重点色面；${leftInnerContinuity}；市場定位：16–40 岁中产及以上定制客群；目标受众：${audience.name}；主要场景：${audience.scene}；意义价值：${crossDna?.meaning || meaning}；风格体系：${styleSystem}；鞋面材质策略：${materialBrief}；主要设计区域：左右外侧及外侧鞋帮；外侧鞋帮设计：${outerUpperTreatment}；绑带策略：${strapTreatment}；${innerViewRule}；情绪：${direction.emotion !== '自动' ? direction.emotion : crossDna ? reference!.emotion.join('、') : energy}；配色：${crossDna ? crossDna.colors.map(c => `${c.name} ${c.percent}%`).join(' / ') : palette}；比例：${crossDna ? '按本款已变异比例，原参考比例仅作来源证据' : distribution}；构图：${direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition}；工艺：${wholePanelMode ? `${techniqueA} + ${techniqueB}` : crossDna ? reference!.techniques.join(' + ') : `${techniqueA} + ${techniqueB}`}；${symbolBrief}；Logo策略：${logoStrategy}；鞋带制作：普通可拆织物鞋带只能整条离鞋染色或整条换成同规格新鞋带；萨洛蒙式快速鞋带／细绳锁扣系统禁止在鞋上喷绘或局部染色，只能在确认兼容时整套更换同规格彩色绳并保留原路径、锁扣和粗细，无法确认则整套保持原色；鞋头策略：${toe}${libraryIdea}；DNA血缘：${sourceDnaIds.join(', ')}；${partner ? `跨品类表达来源：${partner.name}，只借其构图，不混入其配色、图形、Logo或工艺` : '使用单一参考关系'}；历史成品因素只作为可选基因；整片主模式必须舍弃与指定重点色面冲突的做旧、喷点、笔触、手画或遮罩候选；整片渐变可按本款构图身份作为重点设计；细节模式才可自由择一转译；参考文字不覆盖本批方向；整体设计骨架、构图和工艺变化优先于配色差异${liveRuleText}`;
     dna = `审美风格执行优先级：${theme?.name || '自由风格'}必须同时改变视觉语言、主构图感受和表面工艺；优先采用${theme?.paletteDirection || palette}，参考 DNA 配色只保留可用比例关系并向该色域转译，不得用参考配色冲掉本款风格；${dna}`;
     dna = `批次色彩分流（高优先级且必须可见）：${color ? colorDnaPrompt(color, baseTone, wholePanelMode) : '使用独立于同批其他款的主辅强调色关系'}；同批其他款拥有不同色系DNA，本款不得复用其主辅色组合、面积比例、Logo描边颜色或渐变路径；${dna}`;
     productionPlan = makeProductionPlan({ expression: direction.composition !== '自动' ? direction.composition : crossDna?.expression || composition, techniques: wholePanelMode ? [techniqueA, techniqueB] : crossDna ? reference!.techniques : [techniqueA, techniqueB], materials: materialBrief, sourceProduction: crossDna?.production, rules: liveRules.map(rule => `${rule.name}：${rule.summary}`) });
@@ -1542,7 +1556,8 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
   type DesignResponse = { type?: string; image?: string; error?: string; requestTag?: string; retryable?: boolean; status?: number; elapsedMs?: number };
   class RelayGenerationError extends Error {
     retryable: boolean;
-    constructor(message: string, retryable = false) { super(message); this.retryable = retryable; }
+    elapsedMs: number;
+    constructor(message: string, retryable = false, elapsedMs = 0) { super(message); this.retryable = retryable; this.elapsedMs = elapsedMs; }
   }
   class DirectConnectionUnavailable extends Error {}
   const savedRelay = localStorage.getItem('soleform-relay');
@@ -1599,16 +1614,21 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
         throw new DirectConnectionUnavailable(error instanceof Error ? error.message : '浏览器无法直连图片服务');
       }
       const raw = await response.text();
+      const elapsedMs = Date.now() - startedAt;
       let result: { data?: Array<{ b64_json?: string; url?: string }>; error?: { message?: string } } = {};
       try { result = JSON.parse(raw) as typeof result; } catch { /* converted below */ }
-      if (!response.ok)
+      if (!response.ok) {
+        const transient = response.status === 408 || response.status === 425 || response.status === 429 || response.status >= 500;
+        const retryable = transient && elapsedMs <= QUICK_RELAY_RETRY_MAX_MS;
         throw new RelayGenerationError(
-          result.error?.message || `图片服务返回 HTTP ${response.status}。`,
-          response.status === 408 || response.status === 425 || response.status === 429 || response.status >= 500,
+          `${result.error?.message || `图片服务返回 HTTP ${response.status}。`}${transient && !retryable ? ` 本次已等待 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试。` : ''}`,
+          retryable,
+          elapsedMs,
         );
+      }
       const first = result.data?.[0];
       if (!first?.b64_json && !first?.url)
-        throw new RelayGenerationError('图片服务没有返回图片。', true);
+        throw new RelayGenerationError('图片服务没有返回图片。', elapsedMs <= QUICK_RELAY_RETRY_MAX_MS, elapsedMs);
       return first.b64_json ? `data:image/png;base64,${first.b64_json}` : first.url!;
     } finally {
       window.clearTimeout(timeout);
@@ -1624,6 +1644,7 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
     files.forEach((file) => form.append('images', file, file.name));
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), CLIENT_DESIGN_TIMEOUT_MS);
+    const startedAt = Date.now();
     try {
       const response = await fetch('/api/design', { method: 'POST', body: form, signal: controller.signal });
       let result: DesignResponse = {};
@@ -1651,11 +1672,16 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
         const raw = await response.text();
         try { result = JSON.parse(raw) as DesignResponse; } catch { /* converted below */ }
       }
-      if (!response.ok || !result.image)
+      if (!response.ok || !result.image) {
+        const elapsedMs = Number(result.elapsedMs || 0) || Date.now() - startedAt;
+        const transient = Boolean(result.retryable) || (response.ok && !result.error) || response.status === 408 || response.status === 425 || response.status === 429 || response.status >= 500;
+        const retryable = transient && elapsedMs <= QUICK_RELAY_RETRY_MAX_MS;
         throw new RelayGenerationError(
-          result.error || `中转站请求失败（HTTP ${response.status}）`,
-          Boolean(result.retryable) || (response.ok && !result.error) || response.status === 408 || response.status === 425 || response.status === 429 || response.status >= 500,
+          `${result.error || `中转站请求失败（HTTP ${response.status}）`}${transient && !retryable ? ` 本次已等待 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试。` : ''}`,
+          retryable,
+          elapsedMs,
         );
+      }
       return result.image;
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError')
@@ -1680,7 +1706,7 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
     }
     catch (error) {
       if (!(error instanceof RelayGenerationError) || !error.retryable || attempt === 1) throw error;
-      reportDesignProgress(fields, `第 ${attempt + 1} 次未完成，正在自动续跑`);
+      reportDesignProgress(fields, `图片服务在 ${Math.max(1, Math.round(error.elapsedMs / 1000))} 秒内临时失败，正在进行唯一一次快速续跑`);
     }
   }
   throw new Error('图片生成未返回结果。');
@@ -1805,6 +1831,14 @@ class TopViewDesignTransferError extends Error {
   }
 }
 
+class PorousMaterialRecolorError extends Error {
+  correction: string;
+  constructor(message: string, correction: string) {
+    super(message);
+    this.correction = correction;
+  }
+}
+
 async function readSurfacePixels(source: File | string) {
   const blob = source instanceof File ? source : await fetch(source).then(response => {
     if (!response.ok) throw new Error('无法读取俯视生成图进行设计延续检查。');
@@ -1837,6 +1871,18 @@ async function assertVisibleTopTransfer(original: File, generated: string) {
   }
 }
 
+async function assertPorousMaterialFidelity(original: File, generated: string) {
+  const [reference, candidate] = await Promise.all([readSurfacePixels(original), readSurfacePixels(generated)]);
+  const metrics = measurePorousMaterialRecolor(reference.pixels, candidate.pixels, reference.width, reference.height);
+  if (!hasBroadPorousMaterialRecolor(metrics)) return;
+  const changed = Math.round(metrics.strongChangedRatio * 100);
+  const cells = Math.round(metrics.broadlyChangedCellRatio * 100);
+  throw new PorousMaterialRecolorError(
+    `检测到网布／飞织类高纹理区域出现大范围强改色（强改色约 ${changed}%、连续区域约 ${cells}%），已拒收。`,
+    'The previous result failed material fidelity by broadly recoloring an open mesh, engineered mesh, flyknit or open-knit surface. Restore every porous upper area to the uploaded original base color. Keep any mesh treatment sparse, localized and low-density so most original holes and fibers remain visibly untouched. Move the hero color field to existing leather, synthetic-leather, TPU/plastic or non-ground-contact rubber overlays. Do not reduce the overall design; relocate it onto eligible surfaces.',
+  );
+}
+
 async function assertGeneratedGeometry(original: File, generated: string, angle: string) {
   const [reference, candidate] = await Promise.all([readSilhouette(original), readSilhouette(generated)]);
   const strict = ['pair_heels', 'pair_45', 'pair_top'].includes(angle);
@@ -1858,22 +1904,28 @@ async function callDesignApiWithGeometry(fields: Record<string, string>, files: 
   const originalIndex = fields.mode === 'master' || fields.mode === 'view' ? 0 : 1;
   let geometryCorrection = fields.geometryCorrection || '';
   for (let attempt = 0; attempt < 2; attempt++) {
+    const startedAt = Date.now();
     const image = await callDesignApi({ ...fields, geometryCorrection, nonce: `${fields.nonce || 'view'}-shape-${attempt}` }, files);
     try {
       await assertGeneratedGeometry(files[originalIndex], image, fields.targetView);
+      if (/Mesh 网布类|Knit 针织类|Composite 复合鞋面|网布|工程网|飞织|开放针织|flyknit|open[ -]?knit|mesh/i.test(`${fields.styleDirective || ''}\n${fields.dna || ''}`))
+        await assertPorousMaterialFidelity(files[originalIndex], image);
       if (fields.mode === 'view' && fields.targetView === 'pair_top')
         await assertVisibleTopTransfer(files[originalIndex], image);
       return image;
     } catch (error) {
-      const validationError = error instanceof GeometryMismatchError || error instanceof TopViewDesignTransferError;
-      if (!validationError || attempt === 1) {
-        if (validationError) throw new Error(`${error.message} 系统连续两次核验未通过，已拒收结果，请重试该设计。`);
+      const validationError = error instanceof GeometryMismatchError || error instanceof TopViewDesignTransferError || error instanceof PorousMaterialRecolorError;
+      const elapsedMs = Date.now() - startedAt;
+      if (!validationError || attempt === 1 || elapsedMs > QUALITY_AUTO_RETRY_MAX_MS) {
+        if (validationError) throw new Error(`${error.message}${attempt === 1 ? ' 系统连续两次核验未通过' : ` 本次生成已耗时 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试`}，已拒收结果，请手动重试该设计。`);
         throw error;
       }
       geometryCorrection = error.correction;
-      reportDesignProgress(fields, error instanceof TopViewDesignTransferError
-        ? '第一次俯视结果没有融入主设计，已拒收；正在保持原鞋俯视画布并重新转移设计'
-        : '第一次结果与上传原图的鞋型或摆位不一致，已拒收；正在按原图画布自动纠正');
+      reportDesignProgress(fields, error instanceof PorousMaterialRecolorError
+        ? '第一次结果把网面大范围改色，已拒收；正在把主设计转移到皮革、TPU 等适配部件并纠正一次'
+        : error instanceof TopViewDesignTransferError
+          ? '第一次俯视结果没有融入主设计，已拒收；正在保持原鞋俯视画布并纠正一次'
+          : '第一次结果与上传原图的鞋型或摆位不一致，已拒收；正在按原图画布纠正一次');
     }
   }
   throw new Error('生成图鞋型核验失败。');
@@ -2672,7 +2724,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         try {
           let image = '';
           const plan = planDesignImages('master', seed.originals);
-          for (let attempt = 0; attempt < 3; attempt++) {
+          for (let attempt = 0; attempt < 2; attempt++) {
+            const attemptStartedAt = Date.now();
             image = await callDesignApiWithGeometry(
               {
                 ...plan.fields,
@@ -2693,15 +2746,17 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               designAccentColorSignature(image),
             ]);
             const visuallyRepeated = designChangeMasks.current.some(existing => changeMaskSimilarity(existing, changeMask) >= 0.8);
-            const colorRepeated = designColorSignatures.current.some(existing => colorDistributionSimilarity(existing, colorSignature) >= 0.96);
+            const colorRepeated = designColorSignatures.current.some(existing => colorDistributionSimilarity(existing, colorSignature) >= 0.985);
             if (!imageSignatures.current.has(signature) && !visuallyRepeated && !colorRepeated) {
               imageSignatures.current.add(signature);
               designChangeMasks.current.push(changeMask);
               designColorSignatures.current.push(colorSignature);
               break;
             }
-            if (attempt === 2)
-              throw new Error('生成结果连续三次与本批其他款式的构图区域或实际强调色过于相似，已拒收；请单独重试该款。');
+            const elapsedMs = Date.now() - attemptStartedAt;
+            if (attempt === 1 || elapsedMs > QUALITY_AUTO_RETRY_MAX_MS)
+              throw new Error(`生成结果与本批其他款式的构图区域或实际强调色过于相似，已拒收。${elapsedMs > QUALITY_AUTO_RETRY_MAX_MS ? `本次已耗时 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试；` : '系统已经纠正一次；'}请单独重试该款。`);
+            reportDesignProgress({ theme: seed.name }, '第一次结果与本批其他款过于相似，已拒收；正在按本款独立风格纠正一次');
           }
           if (
             deletedDraftIds.current.has(seed.id) ||
@@ -2793,32 +2848,20 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         return { ...item, viewStatus: state };
       });
       try {
-        if (index === 4) setMessage(`“${draft.name}”正在优先生成整双鞋俯视图；失败时会自动重试一次。`);
-        let image = '';
-        const attempts = index === 4 ? 2 : 1;
-        for (let attempt = 0; attempt < attempts; attempt++) {
-          try {
-            image = await callDesignApiWithGeometry(
-              {
-                ...plan.fields,
-                mode: 'view',
-                theme: draft.name,
-                styleDirective: draftStyleDirective(draft),
-                dna: draft.dna,
-                angle: draftViewLabels(draft.viewVersion)[index],
-                targetView: finishedViews[index].id,
-                nonce: `${draft.nonce}-${finishedViews[index].id}-${attempt}-${creativeNonce()}`,
-              },
-              plan.files,
-            );
-            break;
-          } catch (error) {
-            const retryable = index === 4 && attempt === 0 && !/超过 15 分钟|已停止等待/.test(error instanceof Error ? error.message : '');
-            if (!retryable) throw error;
-            setMessage(`“${draft.name}”俯视图第一次未完成，正在自动重试。`);
-          }
-        }
-        if (!image) throw new Error('整双鞋俯视图未返回图片。');
+        if (index === 4) setMessage(`“${draft.name}”正在优先生成整双鞋俯视图；内部质量核验最多纠正一次，不再叠加重复重试。`);
+        const image = await callDesignApiWithGeometry(
+          {
+            ...plan.fields,
+            mode: 'view',
+            theme: draft.name,
+            styleDirective: draftStyleDirective(draft),
+            dna: draft.dna,
+            angle: draftViewLabels(draft.viewVersion)[index],
+            targetView: finishedViews[index].id,
+            nonce: `${draft.nonce}-${finishedViews[index].id}-${creativeNonce()}`,
+          },
+          plan.files,
+        );
         if (!(await waitForDraft(draft.id))) return;
         updateDraft(draft.id, (item) => {
           const views = [...item.views],
@@ -3122,31 +3165,19 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       const target = finishedViews[index].id;
       const plan = planDesignImages('view', d.originals, masterFile, undefined, target);
       try {
-        let image = '';
-        const attempts = index === 4 ? 2 : 1;
-        for (let attempt = 0; attempt < attempts; attempt++) {
-          try {
-            image = await callDesignApiWithGeometry(
-              {
-                ...plan.fields,
-                mode: 'view',
-                theme: d.name,
-                styleDirective: draftStyleDirective(d),
-                dna: d.dna,
-                angle: draftViewLabels(d.viewVersion)[index],
-                targetView: target,
-                nonce: `${d.nonce}-regenerate-${target}-${attempt}-${creativeNonce()}`,
-              },
-              plan.files,
-            );
-            break;
-          } catch (error) {
-            const retryable = index === 4 && attempt === 0 && !/超过 15 分钟|已停止等待/.test(error instanceof Error ? error.message : '');
-            if (!retryable) throw error;
-            setMessage(`“${d.name}”俯视图第一次未完成，正在自动重试；其他角度不受影响。`);
-          }
-        }
-        if (!image) throw new Error('所选角度未返回图片。');
+        const image = await callDesignApiWithGeometry(
+          {
+            ...plan.fields,
+            mode: 'view',
+            theme: d.name,
+            styleDirective: draftStyleDirective(d),
+            dna: d.dna,
+            angle: draftViewLabels(d.viewVersion)[index],
+            targetView: target,
+            nonce: `${d.nonce}-regenerate-${target}-${creativeNonce()}`,
+          },
+          plan.files,
+        );
         updateDraft(d.id, (item) => {
           const views = [...item.views], state = [...item.viewStatus];
           views[index] = image;
@@ -3260,7 +3291,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.60</span>
+            开发日志 <span>V2.61</span>
           </Button>
         )}
         <Button

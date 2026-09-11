@@ -14,7 +14,7 @@ test('a five-design batch assigns three true full-panel recolor families', () =>
   assert.equal(new Set(plan.map(item => item.name)).size, 5);
   assert.equal(plan.filter(item => item.wholePanel).length, 3);
   assert.ok(plan.filter(item => item.wholePanel).every(item => /完整|整片/.test(item.required)));
-  assert.ok(plan.filter(item => item.wholePanel).every(item => /线|描|喷|飞溅|手绘|图案/.test(item.forbidden)));
+  assert.ok(plan.filter(item => item.wholePanel).every(item => /皮革|合成革|TPU|橡胶|网布|飞织|开放针织/.test(`${item.style}${item.required}${item.forbidden}`)));
 });
 
 test('a ten-design batch assigns exactly five full-panel designs', () => {

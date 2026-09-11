@@ -17,7 +17,7 @@ const white = (name: string, colors: string, ratio: string, placement: string, f
   ({ name, base: 'white', colors, ratio, placement, finish, styleAffinity });
 
 export const colorDnaLibrary: readonly ColorDna[] = [
-  black('黑底Tiffany蓝描边', '原黑＋Tiffany蓝＋极少冷银', '黑 72% / Tiffany蓝 20% / 银 8%', 'Tiffany蓝用于 Logo 完整描边、外侧鞋帮一条主路径和鞋带；银只作细小节点', '哑光黑与清亮Tiffany蓝形成光泽反差', ['甜酷','极简主义','简约','街头','法式']),
+  black('黑底Tiffany蓝描边', '原黑＋Tiffany蓝＋极少冷银', '黑 72% / Tiffany蓝 20% / 银 8%', 'Tiffany蓝用于 Logo 完整描边、外侧鞋帮一条主路径；普通鞋带可整条离鞋染色或换新，兼容快速鞋带只可整套换新；银只作细小节点', '哑光黑与清亮Tiffany蓝形成光泽反差', ['甜酷','极简主义','简约','街头','法式']),
   black('黑底电光蓝', '原黑＋电光蓝＋深钴蓝', '黑 68% / 电光蓝 20% / 深蓝 12%', '电光蓝建立外侧主图，深蓝做向后腰衰减的层次', '冷光渐变与清晰遮罩边缘', ['赛博','机能','暗黑','街头']),
   black('黑底古金', '原黑＋香槟金＋古铜金', '黑 76% / 香槟金 16% / 古铜 8%', '金色集中在 Logo 描边、结构线或一个完整外侧裁片，避免满鞋金色', '金属色薄喷、哑亮对比与细边叠层', ['哥特','复古油滑风','法式','美式','暗黑']),
   black('黑红旧银', '原黑＋深红＋旧银', '黑 65% / 深红 23% / 旧银 12%', '深红承担斜向主势，旧银用于断续轮廓和节点', '擦染、撕裂式遮罩与旧银干刷', ['朋克','哥特','废土','街头']),
@@ -61,7 +61,7 @@ export function buildBatchColorPlan(themes: readonly DesignStyleTheme[], baseTon
 
 export function colorDnaPrompt(color: ColorDna, detectedBase: ShoeBaseTone, wholePanel = false) {
   const coverageRule = wholePanel
-    ? '本款为整片改色主模式：上述比例按整双鞋画面面积理解，重点主色或整片渐变必须落在指定的完整现有裁片并从边界覆盖到边界；辅色可以由周围保留的原鞋颜色承担，也可以落在另一块完整裁片。原黑／原白可作为有意安排的对比色或留白，不强制占据大多数鞋帮。不得把强调色缩成线条、Logo描边、喷点、手绘或小面积渐变。'
+    ? '本款为整片改色主模式：上述比例按整双鞋画面面积理解，重点主色或整片渐变必须落在皮革、合成革、TPU／塑件或非接地橡胶完整原裁片并从边界覆盖到边界；网布、飞织和开放针织保持原底色，不得成为整片色面。辅色可以由周围保留的原鞋颜色承担，也可以落在另一块适配实体裁片。不得把强调色缩成线条、Logo描边、喷点、手绘或小面积渐变。'
     : '保持原鞋底色作为主要呼吸区。';
   return `色系DNA：${color.name}；检测底色=${detectedBase === 'black' ? '黑底' : detectedBase === 'white' ? '白底' : '非纯黑白底'}；色彩=${color.colors}；面积比例=${color.ratio}；落位=${color.placement}；表现=${color.finish}。${coverageRule}项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
 }

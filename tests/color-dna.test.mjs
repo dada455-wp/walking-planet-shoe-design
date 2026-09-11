@@ -33,6 +33,6 @@ test('generation detects the original base and injects a unique batch color plan
   assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex\)/);
   assert.match(page, /批次色彩分流（高优先级且必须可见）/);
   assert.match(page, /同批其他款拥有不同色系DNA/);
-  assert.match(page, /colorDistributionSimilarity\(existing, colorSignature\) >= 0\.96/);
+  assert.match(page, /colorDistributionSimilarity\(existing, colorSignature\) >= 0\.985/);
   assert.match(page, /构图区域或实际强调色过于相似/);
 });

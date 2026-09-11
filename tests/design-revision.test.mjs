@@ -48,12 +48,12 @@ test('left-inner uses the upload unless approved toe, heel or strap continuity m
   assert.match(page, /index === 1 && d\.leftInnerMode !== 'generated'/);
 });
 
-test('top view runs before heel and 45 degree views and retries one temporary failure', () => {
+test('top view runs first and uses the shared single quality-correction owner', () => {
   assert.match(page, /const missing = \[1, 4, 2, 3\]\.filter/);
-  assert.match(page, /const attempts = index === 4 \? 2 : 1/);
-  assert.match(page, /俯视图第一次未完成，正在自动重试/);
-  assert.match(page, /index === 4 && attempt === 0/);
-  assert.match(page, /超过 15 分钟\|已停止等待/);
+  assert.doesNotMatch(page, /const attempts = index === 4 \? 2 : 1/);
+  assert.match(page, /内部质量核验最多纠正一次，不再叠加重复重试/);
+  assert.match(page, /QUALITY_AUTO_RETRY_MAX_MS = 2 \* 60 \* 1000/);
+  assert.match(page, /超过 16 分钟/);
   assert.match(page, /assertVisibleTopTransfer\(files\[originalIndex\], image\)/);
   assert.match(page, /第一次俯视结果没有融入主设计，已拒收/);
 });
@@ -79,7 +79,15 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
   assert.match(page, /soleform-design-progress/);
   assert.match(page, /已等待 \$\{Math\.floor\(\(Date\.now\(\) - startedAt\) \/ 1000\)\} 秒/);
   assert.match(page, /图片服务未开放浏览器直连，已切换网站转发/);
-  assert.match(page, /第 \$\{attempt \+ 1\} 次未完成，正在自动续跑/);
+  assert.match(page, /QUICK_RELAY_RETRY_MAX_MS = 45 \* 1000/);
+  assert.match(page, /正在进行唯一一次快速续跑/);
+  assert.match(page, /为避免再次长时间等待，系统没有自动重试/);
+});
+
+test('mesh recolor is visually rejected and quicklace follows a real replacement process', () => {
+  assert.match(page, /assertPorousMaterialFidelity\(files\[originalIndex\], image\)/);
+  assert.match(page, /第一次结果把网面大范围改色，已拒收/);
+  assert.match(page, /萨洛蒙式快速鞋带／细绳锁扣系统禁止在鞋上喷绘或局部染色/);
 });
 
 test('design recovery vault persists images, originals and interrupted task state', () => {
@@ -101,12 +109,12 @@ test('finished views can regenerate selected derived angles without a repair pro
   assert.match(page, /index > 0/);
   assert.match(page, /index !== 1 \|\| d\.leftInnerMode === 'generated'/);
   assert.match(page, /planDesignImages\('view', d\.originals, masterFile, undefined, target\)/);
-  assert.match(page, /regenerate-\$\{target\}-\$\{attempt\}-\$\{creativeNonce\(\)\}/);
+  assert.match(page, /regenerate-\$\{target\}-\$\{creativeNonce\(\)\}/);
   assert.match(page, /boundaryChecks: resetBoundaryChecks\(item\.boundaryChecks, index\)/);
   assert.match(page, /重新生成所选角度/);
   assert.match(page, /无需填写返修要求/);
   assert.match(page, /未选角度保持不变/);
   assert.match(page, /geometryCorrection = error\.correction/);
-  assert.match(page, /正在按原图画布自动纠正/);
+  assert.match(page, /正在按原图画布纠正一次/);
   assert.match(page, /轮廓重合 \$\{overlap\}%/);
 });
