@@ -68,6 +68,9 @@ test('leather batches reserve visible attempts for the logo panel and broad oute
   assert.match(page, /index % 5 === 1/);
   assert.match(page, /批次表面焦点=OUTER-UPPER CANVAS/);
   assert.match(page, /不得让裁片与 Logo 同时保持上传时的空白同色/);
+  assert.match(page, /这是旧稿的兼容重试/);
+  assert.match(page, /ordinal % 5 === 1/);
+  assert.match(page, /ordinal % 5 === 2/);
   for (const parent of ['CLEAN TONAL｜净色同调', 'SIGNAL COLOR BREAK｜信号撞色', 'PASTEL PANEL SPLIT｜粉彩分片', 'TONAL LUXURY｜低调奢华', 'HERITAGE PATINA｜复古包浆', 'METALLIC SURFACE｜金属表面', 'FULL CANVAS GRAPHIC｜完整画布图形']) {
     assert.ok(page.split(parent).length - 1 >= 2, `mapped family: ${parent}`);
   }

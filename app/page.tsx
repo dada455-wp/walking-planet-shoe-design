@@ -1406,7 +1406,16 @@ function creativeNonce() {
   return `${Date.now().toString(36)}-${crypto.randomUUID()}`;
 }
 function draftStyleDirective(draft: Draft) {
-  return draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
+  const saved = draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
+  if (/LOGO-PANEL HERO|OUTER-UPPER CANVAS/.test(saved)) return saved;
+  const ordinal = Number(draft.id.match(/-(\d+)$/)?.[1] || 0);
+  const eligibleClosedUpper = /Natural Leather|Synthetic|Composite|天然皮革|合成革|复合鞋面/.test(draft.dna);
+  if (!eligibleClosedUpper) return saved;
+  if (ordinal % 5 === 1)
+    return `${saved} 批次表面焦点=LOGO-PANEL HERO：这是旧稿的兼容重试；承载原 Logo 的完整中央皮革／合成革鞋帮裁片与非金属 Logo 必须同时形成可见主次配色，不得一起保持原空白同色。`;
+  if (ordinal % 5 === 2)
+    return `${saved} 批次表面焦点=OUTER-UPPER CANVAS：这是旧稿的兼容重试，宽阔外侧皮革／合成革鞋帮必须明显参与设计，鞋帮原 Logo 同时参与配色或描边。`;
+  return saved;
 }
 function currentLiveRules(entries: LibraryEntry[]) {
   return entries.filter(
