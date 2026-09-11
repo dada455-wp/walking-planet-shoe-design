@@ -5,13 +5,14 @@ import { readFileSync } from 'node:fs';
 const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
 const route = readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8');
 
-test('generation can start with automatic material fallback and keeps manual correction optional', () => {
-  assert.match(page, /const materialsForRun = selectedMaterials\.length/);
-  assert.match(page, /recommendedMaterials\.length/);
-  assert.match(page, /: \['composite'\]/);
+test('generation requires a designer material selection and has no automatic fallback', () => {
+  assert.match(page, /if \(!selectedMaterials\.length\)/);
+  assert.match(page, /const materialsForRun = selectedMaterials/);
+  assert.match(page, /请先根据实鞋选择至少一种鞋面材质/);
   assert.match(page, /generateBatch\(count, uploads, materialsForRun\)/);
-  assert.doesNotMatch(page, /请先根据原鞋照片选择至少一种鞋面材质/);
-  assert.match(page, /材质、配色、构图和风格默认自动/);
+  assert.doesNotMatch(page, /recommendedMaterials/);
+  assert.doesNotMatch(page, /recommendMaterialsFromPhotos/);
+  assert.match(page, /系统不再自动代选，也不会因纹理推测拒收成稿/);
 });
 
 test('temporary service and connection failures are automatically requeued once', () => {

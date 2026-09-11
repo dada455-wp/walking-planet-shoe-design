@@ -98,7 +98,7 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
 });
 
 test('provider pressure is staggered and failures explain their actual stage', () => {
-  assert.match(page, /开发日志 <span>V2\.69<\/span>/);
+  assert.match(page, /开发日志 <span>V2\.70<\/span>/);
   assert.match(page, /RELAY_PRESSURE_COOLDOWN_MS = 30 \* 1000/);
   assert.match(page, /RELAY_PRESSURE_STAGGER_MS = 12 \* 1000/);
   assert.match(page, /noteRelayPressure\(response\.status, response\)/);
@@ -113,9 +113,10 @@ test('provider pressure is staggered and failures explain their actual stage', (
   assert.match(log, /历史发布规则以十几条启用记录重复拼入每款 Design DNA/);
 });
 
-test('mesh recolor is visually rejected and every quick-lace system stays original', () => {
-  assert.match(page, /assertPorousMaterialFidelity\(files\[originalIndex\], image\)/);
-  assert.match(page, /第一次结果把网面大范围改色，已拒收/);
+test('material fidelity is selected by the designer without pixel-based rejection', () => {
+  assert.doesNotMatch(page, /assertPorousMaterialFidelity/);
+  assert.doesNotMatch(page, /PorousMaterialRecolorError/);
+  assert.match(page, /请先根据实鞋选择至少一种鞋面材质/);
   assert.match(page, /所有快速鞋带、细绳锁扣和旋钮收紧系统必须保持上传原鞋的完整原色/);
 });
 

@@ -69,7 +69,6 @@ import { buildBatchStylePlan, styleExpressionDna, styleReferenceDna, type Design
 import { buildBatchColorPlan, colorDnaPrompt, colorDistributionSimilarity, type ColorDna, type ShoeBaseTone } from '@/lib/color-dna';
 import { buildBatchCustomizationPlan, customizationDnaPrompt, type CustomizationDna } from '@/lib/customization-dna';
 import { hasVisibleDesignTransfer, measureVisibleDesignTransfer } from '@/lib/design-transfer';
-import { hasBroadPorousMaterialRecolor, measurePorousMaterialRecolor } from '@/lib/material-fidelity';
 
 type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId; assignedBy?: 'name' | 'order' | 'manual' };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
@@ -495,6 +494,16 @@ const toeTreatments = [
   '鞋头鞋面保留原色作为整体留白，前包边不设计',
 ] as const;
 const developmentLog = [
+  {
+    version: 'V2.70', date: '2026-09-11', title: '人工选择材质并取消材质误拦截',
+    items: [
+      '上传原鞋后不再自动判断或代选材质，设计师必须按实鞋选择至少一种材质后才能开始生成',
+      '取消高纹理像素对网布／飞织大面积改色的自动拒收，避免把皮革车线、压纹或 TPU 纹理误判为网面并浪费生图机会',
+      '生成结果不再因材质像素推测被隐藏或强制重做，材质效果是否采用由设计师查看成稿后决定',
+      '鞋型、摆位、完整画幅与俯视设计延续检查继续保留，防止生成结果改变原鞋结构或返回错误视角',
+      '113 项逻辑测试、1–30 条批量队列、类型检查和正式构建通过',
+    ],
+  },
   {
     version: 'V2.69', date: '2026-09-11', title: '自动材质与五款平衡设计',
     items: [
@@ -1653,66 +1662,6 @@ async function exactImageSignature(image: string) {
     .join('');
 }
 
-async function recommendMaterialsFromPhotos(files: File[]) {
-  let edgeTotal = 0,
-    edgePairs = 0,
-    highlightPixels = 0,
-    shoePixels = 0;
-  for (const file of files.slice(0, 2)) {
-    const bitmap = await createImageBitmap(file);
-    const canvas = document.createElement('canvas');
-    canvas.width = 96;
-    canvas.height = 96;
-    const context = canvas.getContext('2d', { willReadFrequently: true });
-    if (!context) {
-      bitmap.close();
-      continue;
-    }
-    context.drawImage(bitmap, 0, 0, 96, 96);
-    bitmap.close();
-    const pixels = context.getImageData(0, 0, 96, 96).data;
-    const gray = new Float32Array(96 * 96).fill(-1);
-    for (let index = 0; index < 96 * 96; index++) {
-      const offset = index * 4,
-        red = pixels[offset],
-        green = pixels[offset + 1],
-        blue = pixels[offset + 2];
-      if (red > 242 && green > 242 && blue > 242) continue;
-      gray[index] = red * 0.299 + green * 0.587 + blue * 0.114;
-      shoePixels++;
-      const average = (red + green + blue) / 3;
-      if (average > 185 && Math.max(red, green, blue) - Math.min(red, green, blue) < 28)
-        highlightPixels++;
-    }
-    for (let y = 0; y < 95; y++) {
-      for (let x = 0; x < 95; x++) {
-        const index = y * 96 + x;
-        if (gray[index] < 0) continue;
-        const right = gray[index + 1],
-          down = gray[index + 96];
-        if (right >= 0) {
-          edgeTotal += Math.abs(gray[index] - right);
-          edgePairs++;
-        }
-        if (down >= 0) {
-          edgeTotal += Math.abs(gray[index] - down);
-          edgePairs++;
-        }
-      }
-    }
-  }
-  const textureScore = edgePairs ? edgeTotal / edgePairs : 0;
-  const highlightRatio = shoePixels ? highlightPixels / shoePixels : 0;
-  const recommendations =
-    textureScore > 22
-      ? ['mesh', 'woven', 'composite']
-      : textureScore > 13
-        ? ['woven', 'synthetic', 'composite']
-        : ['leather', 'synthetic', 'composite'];
-  if (highlightRatio > 0.22) recommendations.splice(1, 0, 'film');
-  return Array.from(new Set(recommendations)).slice(0, 3);
-}
-
 function reportDesignProgress(fields: Record<string, string>, message: string) {
   window.dispatchEvent(new CustomEvent('soleform-design-progress', {
     detail: `“${fields.theme || '当前设计'}”${fields.angle ? ` ${fields.angle}` : ''}：${message}`,
@@ -2038,14 +1987,6 @@ class TopViewDesignTransferError extends Error {
   }
 }
 
-class PorousMaterialRecolorError extends Error {
-  correction: string;
-  constructor(message: string, correction: string) {
-    super(message);
-    this.correction = correction;
-  }
-}
-
 async function readSurfacePixels(source: File | string) {
   const blob = source instanceof File ? source : await fetch(source).then(response => {
     if (!response.ok) throw new Error('无法读取俯视生成图进行设计延续检查。');
@@ -2078,18 +2019,6 @@ async function assertVisibleTopTransfer(original: File, generated: string) {
   }
 }
 
-async function assertPorousMaterialFidelity(original: File, generated: string) {
-  const [reference, candidate] = await Promise.all([readSurfacePixels(original), readSurfacePixels(generated)]);
-  const metrics = measurePorousMaterialRecolor(reference.pixels, candidate.pixels, reference.width, reference.height);
-  if (!hasBroadPorousMaterialRecolor(metrics)) return;
-  const changed = Math.round(metrics.strongChangedRatio * 100);
-  const cells = Math.round(metrics.broadlyChangedCellRatio * 100);
-  throw new PorousMaterialRecolorError(
-    `检测到网布／飞织类高纹理区域出现大范围强改色（强改色约 ${changed}%、连续区域约 ${cells}%），已拒收。`,
-    'The previous result failed material fidelity by broadly recoloring an open mesh, engineered mesh, flyknit or open-knit surface. Restore every porous upper area to the uploaded original base color. Keep any mesh treatment sparse, localized and low-density so most original holes and fibers remain visibly untouched. Move the hero color field to existing leather, synthetic-leather, TPU/plastic or non-ground-contact rubber overlays. Do not reduce the overall design; relocate it onto eligible surfaces.',
-  );
-}
-
 async function assertGeneratedGeometry(original: File, generated: string, angle: string) {
   const [reference, candidate] = await Promise.all([readSilhouette(original), readSilhouette(generated)]);
   const strict = ['pair_heels', 'pair_45', 'pair_top'].includes(angle);
@@ -2117,22 +2046,18 @@ async function callDesignApiWithGeometry(fields: Record<string, string>, files: 
     const image = await callDesignApi({ ...fields, geometryCorrection, nonce: `${fields.nonce || 'view'}-shape-${attemptNumber}` }, files);
     try {
       await assertGeneratedGeometry(files[originalIndex], image, fields.targetView);
-      if (/Mesh 网布类|Knit 针织类|Composite 复合鞋面|网布|工程网|飞织|开放针织|flyknit|open[ -]?knit|mesh/i.test(`${fields.styleDirective || ''}\n${fields.dna || ''}`))
-        await assertPorousMaterialFidelity(files[originalIndex], image);
       if (fields.mode === 'view' && fields.targetView === 'pair_top')
         await assertVisibleTopTransfer(files[originalIndex], image);
       return image;
     } catch (error) {
-      const validationError = error instanceof GeometryMismatchError || error instanceof TopViewDesignTransferError || error instanceof PorousMaterialRecolorError;
+      const validationError = error instanceof GeometryMismatchError || error instanceof TopViewDesignTransferError;
       const elapsedMs = Date.now() - startedAt;
       if (!validationError || budget.used >= budget.max || elapsedMs > QUALITY_AUTO_RETRY_MAX_MS) {
         if (validationError) throw new Error(`${error.message}${budget.used >= budget.max ? ` 本稿已经用完最多 ${budget.max} 次生图机会` : ` 本次生成已耗时 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试`}，已拒收结果，请手动重试该设计。`);
         throw error;
       }
       geometryCorrection = error.correction;
-      reportDesignProgress(fields, error instanceof PorousMaterialRecolorError
-        ? '第一次结果把网面大范围改色，已拒收；正在把主设计转移到皮革、TPU 等适配部件并纠正一次'
-        : error instanceof TopViewDesignTransferError
+      reportDesignProgress(fields, error instanceof TopViewDesignTransferError
           ? '第一次俯视结果没有融入主设计，已拒收；正在保持原鞋俯视画布并纠正一次'
           : '第一次结果与上传原图的鞋型或摆位不一致，已拒收；正在按原图画布纠正一次');
     }
@@ -2213,7 +2138,6 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     [materialDialog, setMaterialDialog] = useState(false),
     [showKey, setShowKey] = useState(false);
   const [materialCatalog, setMaterialCatalog] = useState<MaterialSystem[]>(materialSystems),
-    [recommendedMaterials, setRecommendedMaterials] = useState<string[]>([]),
     [materialName, setMaterialName] = useState(''),
     [materialExamples, setMaterialExamples] = useState(''),
     [materialTraits, setMaterialTraits] = useState(''),
@@ -2244,7 +2168,6 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     [liveUpdateStatus, setLiveUpdateStatus] = useState(''),
     [liveUpdating, setLiveUpdating] = useState(false);
   const generationStarted = useRef(false),
-    materialRecommendationDone = useRef(false),
     runStateRef = useRef<RunState>('idle'),
     pausedDraftIdsRef = useRef(new Set<string>()),
     deletedDraftIds = useRef(new Set<string>()),
@@ -2422,39 +2345,18 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     const complete = validOriginalSet(uploads);
     setReady(complete);
     if (!complete) {
-      materialRecommendationDone.current = false;
-      setRecommendedMaterials([]);
       if (uploads[1] && uploadedViewId(uploads[1], 1) !== 'left_inner') setMessage('旧批次第二张为右外侧，照片仍保留；新任务请在第二格上传左内侧。');
       return;
-    }
-    if (!materialRecommendationDone.current) {
-      materialRecommendationDone.current = true;
-      setMessage('系统正在分析鞋面纹理并推荐材质…');
-      void recommendMaterialsFromPhotos(uploads.flatMap(item => item ? [item.file] : []))
-        .then((recommendations) => {
-          setRecommendedMaterials(recommendations);
-          setSelectedMaterials(recommendations);
-          const names = materialCatalog
-            .filter((item) => recommendations.includes(item.id))
-            .map((item) => item.name)
-            .join('、');
-          setMessage(`已自动采用材质判断：${names || '复合鞋面'}。可直接开始设计，也可进入材质页修正。`);
-        })
-        .catch(() => {
-          setRecommendedMaterials(['composite']);
-          setSelectedMaterials(['composite']);
-          setMessage('材质细分未完成，已按复合鞋面安全规则自动处理；可直接开始设计。');
-        });
     }
     if (serviceReady === false) {
       setMessage('请配置中转站 Base URL 和 API Key，随后点击开始设计。');
       return;
     }
     if (serviceReady === true && !generationStarted.current) {
-      setCenterTab('designs');
-      setMessage(`${uploads.filter(Boolean).length} 张照片已就绪；材质、配色、构图和风格默认自动，可直接开始设计。`);
+      setCenterTab('materials');
+      setMessage(`${uploads.filter(Boolean).length} 张照片已就绪；请按实鞋选择材质，再开始设计。`);
     }
-  }, [uploads, serviceReady, materialCatalog]);
+  }, [uploads, serviceReady]);
   useEffect(() => {
     type ToolContext = {
       registerTool: (
@@ -2510,7 +2412,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         next[index] = prepared;
         return next;
       });
-      materialRecommendationDone.current = false;
+      setSelectedMaterials([]);
       setUploadFeedback({ text: `“${uploadAngles[index]}”已上传。其他角度保持不变。` });
     } catch {
       setUploadFeedback({ text: `“${file.name}”无法读取，原照片未更改。请使用有效的 JPG、PNG 或 WebP 照片重试。`, error: true });
@@ -2536,7 +2438,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       // Commit the whole set only after every image decoded successfully.
       setUploads(previous => { previous.forEach(item => item && URL.revokeObjectURL(item.url)); return prepared; });
       committed = true;
-      materialRecommendationDone.current = false;
+      setSelectedMaterials([]);
       const guessed = plan.filter(item => !item.byName).length;
       setUploadFeedback({ text: guessed ? `${plan.length} 张已上传，其中 ${guessed} 张按文件列表顺序放入，请核对角度；缺失角度不会生成，错误照片可单独替换。` : `${plan.length} 张已按角度文件名放入；缺失角度不会生成，请核对缩略图。` });
     } catch {
@@ -2555,6 +2457,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       next[index] = undefined;
       return next;
     });
+    setSelectedMaterials([]);
     setReady(false);
     setUploadFeedback({ text: `已移除“${uploadAngles[index]}”。点击该角度补传，其他照片保留。` });
   }
@@ -2730,12 +2633,12 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       setSettingsDialog(true);
       return;
     }
-    const materialsForRun = selectedMaterials.length
-      ? selectedMaterials
-      : recommendedMaterials.length
-        ? recommendedMaterials
-        : ['composite'];
-    if (!selectedMaterials.length) setSelectedMaterials(materialsForRun);
+    if (!selectedMaterials.length) {
+      setCenterTab('materials');
+      setMessage('请先根据实鞋选择至少一种鞋面材质，再开始生成。');
+      return;
+    }
+    const materialsForRun = selectedMaterials;
     if (runStateRef.current === 'paused') {
       setWorkflowState('running');
       setMessage('设计任务已继续，等待队列正在恢复。');
@@ -3529,7 +3432,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.69</span>
+            开发日志 <span>V2.70</span>
           </Button>
         )}
         <Button
@@ -3672,7 +3575,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <h1>{ready ? '鞋款设计工作区' : '等待原鞋照片'}</h1>
               <p>
                 {ready
-                  ? '材质、配色、构图和风格默认自动；需要时再手动修正。'
+                  ? '请先选择实鞋材质；配色、构图和风格可继续自动生成。'
                   : '请先上传左外侧和另外三个角度。'}
               </p>
             </div>
@@ -3733,8 +3636,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 onClick={() => setCenterTab('materials')}
               >
                 <span>页面 01</span>
-                <b>材质自动判断</b>
-                <small>{selectedMaterials.length ? `${selectedMaterials.length} 项已采用` : '自动处理中'}</small>
+                <b>人工选择材质</b>
+                <small>{selectedMaterials.length ? `${selectedMaterials.length} 项已选择` : '等待选择'}</small>
               </button>
               <i />
               <button
@@ -3770,7 +3673,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 </b>
                 <span>
                   {centerTab === 'materials'
-                    ? `${selectedMaterials.length || recommendedMaterials.length || 1} 项自动采用，可选修正`
+                    ? selectedMaterials.length ? `${selectedMaterials.length} 项已选择` : '请选择实际材质'
                     : `${drafts.filter((item) => item.imageUrl).length}/${drafts.length || amount} 款已生成`}
                 </span>
               </div>
@@ -3791,8 +3694,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <div className="sf4-page-title">
                 <div>
                   <span>页面 01 / 鞋面材质</span>
-                  <h2 id="materials-page-title">原鞋材质自动判断</h2>
-                  <p>系统已按照片自动采用安全材质规则；这里仅用于人工修正，不影响直接开始设计。</p>
+                  <h2 id="materials-page-title">选择原鞋实际材质</h2>
+                  <p>请根据实鞋选择一种或多种材质。系统不再自动代选，也不会因纹理推测拒收成稿。</p>
                 </div>
                 {isAdmin && (
                   <Button variant="outline" onClick={() => setMaterialDialog(true)}>
@@ -3803,14 +3706,14 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               {!ready ? (
                 <div className="sf4-empty">
                   <i><Sparkles /></i>
-                  <h2>上传四张或五张照片后自动判断材质</h2>
+                  <h2>上传四张或五张照片后选择材质</h2>
                   <p>左外侧必传，最多可缺少一个其他角度。</p>
                 </div>
               ) : (
                 <div className="sf4-materials">
                   <div className={`sf4-auto ${message ? 'busy' : ''}`}>
                     <ShieldCheck />
-                    <span>{message || '系统自动采用推荐材质；只有判断明显不符时才需要手动修正。'}</span>
+                    <span>{message || '请选择实鞋包含的材质；生成结果由设计师查看并决定是否采用。'}</span>
                   </div>
                   <div className="sf4-material-grid">
                     {materialCatalog.map((material, index) => {
@@ -3831,9 +3734,6 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                             <small>{material.designLogic}</small>
                           </div>
                           <i>{selected && <Check />}</i>
-                          {recommendedMaterials.includes(material.id) && (
-                            <em className="sf4-material-recommended">系统推荐</em>
-                          )}
                           {isAdmin && <span
                             className="sf4-material-delete"
                             role="button"
@@ -3859,7 +3759,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                   </div>
                   <div className="sf4-material-next">
                     <span>已选 {selectedMaterials.length} 类材质 · 设计数量 {amount} 款</span>
-                    <Button onClick={() => void startDesign(amount)}>
+                    <Button disabled={!selectedMaterials.length} onClick={() => void startDesign(amount)}>
                       <Play /> 开始生成设计稿
                     </Button>
                   </div>
@@ -3881,7 +3781,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 <div className="sf4-empty">
                   <i><Sparkles /></i>
                   <h2>请先上传四张或五张原鞋照片</h2>
-                  <p>照片就绪后，系统会自动判断材质、配色、构图和风格。</p>
+                  <p>照片就绪后，请先选择实鞋材质；配色、构图和风格可自动生成。</p>
                 </div>
               ) : (
                 <>
