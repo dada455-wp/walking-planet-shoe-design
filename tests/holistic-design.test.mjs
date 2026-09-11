@@ -89,11 +89,15 @@ test('every eligible leather draft visibly uses a broad outer upper and its orig
   assert.match(route, /MANDATORY UPPER COLOR COMPOSITION/);
   assert.match(route, /MANDATORY UPPER SURFACE CONTRAST/);
   assert.match(route, /COMPLETION CONDITION FOR EVERY APPLICABLE DRAFT/);
+  assert.match(route, /manual material selection in the Design DNA is authoritative/);
+  assert.match(route, /LOGO IDENTITY LOCK MEANS KEEP ITS GEOMETRY AND BRAND RECOGNITION, NOT ITS ORIGINAL SURFACE COLOR/);
+  assert.match(route, /\$\{upperLogoRequired\}\$\{batchSurfaceFocus\}\\n\$\{identity\}/);
+  assert.match(route, /\$\{masterHardRules\}/);
   assert.match(route, /do not leave the large outer upper blank/);
   assert.match(route, /under ZERO-GRAPHIC LOCK use only color, finish, gradient or outline/);
   assert.match(route, /UPPER AND ORIGINAL LOGO REQUIRED/);
   assert.match(route, /Never horizontally mirror or flip it/);
   assert.match(route, /never substitute a right-side view/);
   assert.match(route, /Every visible original non-metal Logo on the editable outer upper must participate/);
-  assert.match(route, /must not remain untouched, blank or same-color/);
+  assert.match(route, /must not remain untouched, blank, white-on-white or same-color/);
 });

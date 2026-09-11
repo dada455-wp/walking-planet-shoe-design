@@ -101,6 +101,13 @@ test('legacy draft labels remain inner and all current views lock protected regi
   }
 });
 
+test('master keeps structure registered without asking for a minimal visual change', () => {
+  const prompt = views.targetViewContract('left_outer', 'master');
+  assert.match(prompt, /STRUCTURE-REGISTRATION LOCK/);
+  assert.match(prompt, /clearly visible and substantial surface redesign/);
+  assert.doesNotMatch(prompt, /perform a minimal in-place edit/);
+});
+
 test('delivery requires every manual approval; missing or failed checks cannot pass', () => {
   const images = Array(5).fill('image');
   assert.equal(views.isDeliverable(images, Array(5).fill('passed')), true);
