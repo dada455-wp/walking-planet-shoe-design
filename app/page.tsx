@@ -508,6 +508,15 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.74', date: '2026-09-11', title: '每稿鞋帮与 Logo 联动并锁定左外侧',
+    items: [
+      '皮革、合成革或复合鞋面不再只给前两稿安排鞋帮／Logo：每一张主稿都必须明显处理至少一块宽阔外侧鞋帮，不能只改鞋头、鞋带或小边条',
+      '外侧可见的非金属 Logo 每稿都跟随当前主 DNA 参与配色、渐变、表面效果或对比描边；金属 Logo 保持材质原色并由周围色面强化',
+      '第一稿继续突出 Logo 承载裁片，第二稿继续突出宽阔鞋帮，其余稿按不同母 DNA 改变覆盖区域、配色比例、边缘语言和唯一工艺',
+      '主设计稿严格使用上传左外侧原图，不得镜像、翻转或生成右外侧；左内侧继续保持原鞋，只延续真实可见的鞋头或外后跟',
+    ],
+  },
+  {
     version: 'V2.73', date: '2026-09-11', title: '大 Logo 承载裁片与鞋帮强制落位',
     items: [
       '修复 V2.71 合并母 DNA 后，V2.68 的“大 Logo 主视觉／鞋帮图案联动”旧身份名称无法稳定命中执行系统的问题',
@@ -1407,15 +1416,17 @@ function creativeNonce() {
 }
 function draftStyleDirective(draft: Draft) {
   const saved = draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
-  if (/LOGO-PANEL HERO|OUTER-UPPER CANVAS/.test(saved)) return saved;
+  if (/UPPER-LOGO REQUIRED/.test(saved)) return saved;
   const ordinal = Number(draft.id.match(/-(\d+)$/)?.[1] || 0);
   const eligibleClosedUpper = /Natural Leather|Synthetic|Composite|天然皮革|合成革|复合鞋面/.test(draft.dna);
   if (!eligibleClosedUpper) return saved;
+  const common = ' 批次表面要求=UPPER-LOGO REQUIRED：本稿必须明显设计至少一块宽阔外侧皮革／合成革鞋帮，不能只修改鞋头、鞋带或小边条；外侧可见非金属 Logo 必须跟随主 DNA 参与配色、渐变、单一表面效果或对比描边，不能保持上传时的空白同色。金属 Logo 保持原金属色并用周围色面强化。Logo 原形、字形、拼写、比例、方向和浮雕结构不变。';
+  if (/LOGO-PANEL HERO|OUTER-UPPER CANVAS/.test(saved)) return `${saved}${common}`;
   if (ordinal % 5 === 1)
-    return `${saved} 批次表面焦点=LOGO-PANEL HERO：这是旧稿的兼容重试；承载原 Logo 的完整中央皮革／合成革鞋帮裁片与非金属 Logo 必须同时形成可见主次配色，不得一起保持原空白同色。`;
+    return `${saved}${common} 批次表面焦点=LOGO-PANEL HERO：这是旧稿的兼容重试；承载原 Logo 的完整中央皮革／合成革鞋帮裁片与非金属 Logo 必须同时形成可见主次配色，不得一起保持原空白同色。`;
   if (ordinal % 5 === 2)
-    return `${saved} 批次表面焦点=OUTER-UPPER CANVAS：这是旧稿的兼容重试，宽阔外侧皮革／合成革鞋帮必须明显参与设计，鞋帮原 Logo 同时参与配色或描边。`;
-  return saved;
+    return `${saved}${common} 批次表面焦点=OUTER-UPPER CANVAS：这是旧稿的兼容重试，宽阔外侧皮革／合成革鞋帮必须明显参与设计，鞋帮原 Logo 同时参与配色或描边。`;
+  return `${saved}${common}`;
 }
 function currentLiveRules(entries: LibraryEntry[]) {
   return entries.filter(
@@ -1499,11 +1510,16 @@ function draftSeed(
       ? '左右内侧主体不设计；左内侧仅按“左内侧可见延续”处理鞋头鞋面或外后跟，其余区域直接使用上传原图'
       : '左右内侧主体不设计；左内侧只生成包绕前掌的同一条功能绑带及“左内侧可见延续”指定的鞋头鞋面或外后跟，其他颜色、图案、材质和结构保持上传原图';
     const upperGraphicMode = family?.kind === 'graphic';
+    const upperLogoRequirement = hasEligibleGraphicCanvas
+      ? '批次表面要求=UPPER-LOGO REQUIRED：本稿必须明显设计至少一块宽阔外侧皮革／合成革或致密闭合织物鞋帮，不能只修改鞋头、鞋带、小边条或让大鞋帮保持空白。外侧可见非金属 Logo 必须跟随当前主 DNA 参与配色、渐变、单一表面效果或对比描边，不能保持上传时的空白同色；金属 Logo 保持原金属色并用周围色面强化。Logo 原形、字形、拼写、比例、方向和浮雕结构不变。'
+      : '批次表面要求=材质受限：按设计师选择的材质执行，不强行整片处理开放网面、针织或麂皮。';
     const batchSurfaceFocus = hasEligibleGraphicCanvas && index % 5 === 0
-      ? `批次表面焦点=LOGO-PANEL HERO：先在左外侧原图识别承载原 Logo 的宽阔皮革／合成革中央鞋帮裁片。该完整裁片和原 Logo 都是本稿必须明显处理的设计元素：裁片按主辅色从真实边界到边界形成主色面，非金属浮雕／压印／印刷 Logo 用完整表面改色、渐变或外侧对比描边清楚突出；不得让裁片与 Logo 同时保持上传时的空白同色。Logo 原字形、拼写、顺序、间距、方向、比例和浮雕结构完全不变。若原鞋没有 Logo，则把同位置最大的外侧中央实体裁片作为主视觉。`
+      ? `${upperLogoRequirement} 批次表面焦点=LOGO-PANEL HERO：承载原 Logo 的完整中央外侧鞋帮裁片与非金属 Logo 必须同时形成可见主次关系，不得让裁片与 Logo 同时保持上传时的空白同色。`
       : hasEligibleGraphicCanvas && index % 5 === 1
-        ? `批次表面焦点=OUTER-UPPER CANVAS：宽阔外侧皮革／合成革鞋帮是本稿必须明显处理的主画布，必须用当前母 DNA 的色面、渐变、材质效果、结构路径或唯一图形覆盖其主要可见面积，不能只改鞋头或留下大鞋帮空白。鞋帮上的原 Logo 必须参与同一设计关系，可用完整表面改色、渐变或外侧对比描边作为辅焦点，并保持原身份与浮雕结构。`
-        : '批次表面焦点=FAMILY-LED：按当前母 DNA 选择最合适的一个主区域；Logo 与鞋帮均为可设计表面，但不强制每稿重复同一落位。';
+        ? `${upperLogoRequirement} 批次表面焦点=OUTER-UPPER CANVAS：让一块宽阔外侧鞋帮成为本款主 DNA 的主要画布，并使原 Logo 同时参与配色或描边。`
+        : hasEligibleGraphicCanvas
+          ? `${upperLogoRequirement} 批次表面焦点=FAMILY-LED：按当前母 DNA 改变覆盖区域、配色比例、边缘语言和唯一工艺，同时保证宽阔鞋帮与原 Logo 都明显参与。`
+          : upperLogoRequirement;
     const expressiveMode = upperGraphicMode;
     const conceptMode = direction.graphic === '自动'
         ? upperGraphicMode
@@ -3469,7 +3485,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.73</span>
+            开发日志 <span>V2.74</span>
           </Button>
         )}
         <Button

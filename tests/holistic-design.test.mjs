@@ -60,13 +60,16 @@ test('broad closed outer-upper panels can carry one coordinated main graphic', (
   }
 });
 
-test('leather batches reserve visible attempts for the logo panel and broad outer upper', () => {
+test('every eligible leather draft visibly uses a broad outer upper and its original logo', () => {
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
   assert.match(page, /index % 5 === 0/);
   assert.match(page, /批次表面焦点=LOGO-PANEL HERO/);
   assert.match(page, /index % 5 === 1/);
   assert.match(page, /批次表面焦点=OUTER-UPPER CANVAS/);
+  assert.match(page, /批次表面焦点=FAMILY-LED/);
+  assert.match(page, /批次表面要求=UPPER-LOGO REQUIRED/);
+  assert.match(page, /return `\$\{saved\}\$\{common\}`/);
   assert.match(page, /不得让裁片与 Logo 同时保持上传时的空白同色/);
   assert.match(page, /这是旧稿的兼容重试/);
   assert.match(page, /ordinal % 5 === 1/);
@@ -79,4 +82,9 @@ test('leather batches reserve visible attempts for the logo panel and broad oute
   assert.match(route, /MANDATORY OUTER-UPPER CANVAS/);
   assert.match(route, /do not leave the large outer upper blank/);
   assert.match(route, /under ZERO-GRAPHIC LOCK use only color, finish, gradient or outline/);
+  assert.match(route, /UPPER AND ORIGINAL LOGO REQUIRED/);
+  assert.match(route, /Never horizontally mirror or flip it/);
+  assert.match(route, /never substitute a right-side view/);
+  assert.match(route, /Every visible original non-metal Logo on the editable outer upper must participate/);
+  assert.match(route, /must not remain untouched, blank or same-color/);
 });
