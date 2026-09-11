@@ -507,6 +507,15 @@ const toeTreatments = [
 ] as const;
 const developmentLog = [
   {
+    version: 'V2.76', date: '2026-09-12', title: '大鞋帮确定参与与五稿差异化落位',
+    items: [
+      '修复适用皮革、合成革、复合材质或致密闭合织物仍有约 40% 概率进入细节模式的问题；这类鞋每张主稿都确定进入整片表面设计模式',
+      '五个稿位分别以 Logo 承载裁片、完整鞋帮画布、风格主场、配色构图和单一表面反差发挥外侧大鞋帮，不再依靠随机概率决定是否使用',
+      '大鞋帮是必须使用的制作画布，不是新的母 DNA；主风格继续决定主形、图形、覆盖和情绪，独立颜色参考继续决定色彩关系与比例',
+      '外侧非金属 Logo 每稿继续随设计参与；金属 Logo 保持金属质感并由鞋帮色面建立对比，原鞋结构、左外侧视图和保护区保持不变',
+    ],
+  },
+  {
     version: 'V2.75', date: '2026-09-12', title: '风格优先与独立配色参考',
     items: [
       '取消九个母 DNA 对生成稿构图、覆盖、边缘、图形数量、情绪和工艺的总控制；历史 DNA 与全部设计库条目继续保留为可检索参考素材',
@@ -1513,7 +1522,7 @@ function draftSeed(
     const styleSystem = `${theme?.name || '自由风格'}：${theme?.visualLanguage || styleSystems[(index + batch * 7) % styleSystems.length]}`,
       palette = randomPick(palettes),
       composition = randomPick(compositions),
-      wholePanelMode = hasEligibleWholePanelSurface && randomIndex(5) < 3,
+      wholePanelMode = hasEligibleGraphicCanvas || (hasEligibleWholePanelSurface && randomIndex(5) < 3),
       techniquePool = wholePanelMode ? wholePanelTechniques : materialTechniquePool,
       techniqueA = randomPick(techniquePool),
       outerUpperTreatment = randomPick(wholePanelMode ? wholePanelUpperTreatments : outerUpperTreatments),
@@ -1531,13 +1540,18 @@ function draftSeed(
     const upperLogoRequirement = hasEligibleGraphicCanvas
       ? '批次表面要求=UPPER-LOGO REQUIRED：本稿必须明显设计至少一块宽阔外侧皮革／合成革或致密闭合织物鞋帮，不能只修改鞋头、鞋带、小边条或让大鞋帮保持空白。外侧可见非金属 Logo 必须跟随当前主风格参与配色、渐变、表面效果或对比描边，不能保持上传时的空白同色；金属 Logo 保持原金属色并用周围色面强化。Logo 原形、字形、拼写、比例、方向和浮雕结构不变。'
       : '批次表面要求=材质受限：按设计师选择的材质执行，不强行整片处理开放网面、针织或麂皮。';
-    const batchSurfaceFocus = hasEligibleGraphicCanvas && index % 5 === 0
+    const upperSlot = index % 5;
+    const batchSurfaceFocus = hasEligibleGraphicCanvas && upperSlot === 0
       ? `${upperLogoRequirement} 批次表面焦点=LOGO-PANEL HERO：承载原 Logo 的完整中央外侧鞋帮裁片与非金属 Logo 必须同时形成可见主次关系，不得让裁片与 Logo 同时保持上传时的空白同色。`
-      : hasEligibleGraphicCanvas && index % 5 === 1
+      : hasEligibleGraphicCanvas && upperSlot === 1
         ? `${upperLogoRequirement} 批次表面焦点=OUTER-UPPER CANVAS：让一块宽阔外侧鞋帮成为本款主风格的主要画布，并使原 Logo 同时参与配色或描边。`
-        : hasEligibleGraphicCanvas
-          ? `${upperLogoRequirement} 批次表面焦点=STYLE-LED：按本款主风格和参考图改变覆盖区域、配色比例、边缘语言和工艺，同时保证宽阔鞋帮与原 Logo 都明显参与。`
-          : upperLogoRequirement;
+        : hasEligibleGraphicCanvas && upperSlot === 2
+          ? `${upperLogoRequirement} 批次表面焦点=UPPER-STYLE FIELD：宽阔外侧鞋帮承载本款主风格的主形、路径或原创图形，使用面积必须足以成为远看可识别的第一视觉；Logo 按同一风格联动。`
+          : hasEligibleGraphicCanvas && upperSlot === 3
+            ? `${upperLogoRequirement} 批次表面焦点=UPPER-COLOR COMPOSITION：宽阔外侧鞋帮清楚呈现独立配色参考的主色、辅色、强调色及面积比例，以色彩构图而不是零散小装饰成为主视觉；Logo 参与色彩关系。`
+            : hasEligibleGraphicCanvas
+              ? `${upperLogoRequirement} 批次表面焦点=UPPER-SURFACE CONTRAST：宽阔外侧鞋帮使用本稿唯一一种辅助材质表面效果，并通过哑亮、深浅或透明度反差形成主视觉；Logo 与周围表面建立清楚对比。`
+              : upperLogoRequirement;
     const expressiveMode = upperGraphicMode;
     const conceptMode = direction.graphic === '自动'
         ? upperGraphicMode
@@ -3511,7 +3525,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.75</span>
+            开发日志 <span>V2.76</span>
           </Button>
         )}
         <Button

@@ -65,11 +65,14 @@ test('broad closed outer-upper panels can carry one coordinated main graphic', (
 test('every eligible leather draft visibly uses a broad outer upper and its original logo', () => {
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
-  assert.match(page, /index % 5 === 0/);
+  assert.match(page, /const upperSlot = index % 5/);
+  assert.match(page, /upperSlot === 0/);
   assert.match(page, /批次表面焦点=LOGO-PANEL HERO/);
-  assert.match(page, /index % 5 === 1/);
+  assert.match(page, /upperSlot === 1/);
   assert.match(page, /批次表面焦点=OUTER-UPPER CANVAS/);
-  assert.match(page, /批次表面焦点=STYLE-LED/);
+  assert.match(page, /批次表面焦点=UPPER-STYLE FIELD/);
+  assert.match(page, /批次表面焦点=UPPER-COLOR COMPOSITION/);
+  assert.match(page, /批次表面焦点=UPPER-SURFACE CONTRAST/);
   assert.match(page, /批次表面要求=UPPER-LOGO REQUIRED/);
   assert.match(page, /return `\$\{saved\}\$\{common\}`/);
   assert.match(page, /不得让裁片与 Logo 同时保持上传时的空白同色/);
@@ -82,6 +85,10 @@ test('every eligible leather draft visibly uses a broad outer upper and its orig
   assert.match(route, /MANDATORY LOGO-PANEL HERO/);
   assert.match(route, /Never return the panel and Logo together in their untouched white-on-white/);
   assert.match(route, /MANDATORY OUTER-UPPER CANVAS/);
+  assert.match(route, /MANDATORY UPPER STYLE FIELD/);
+  assert.match(route, /MANDATORY UPPER COLOR COMPOSITION/);
+  assert.match(route, /MANDATORY UPPER SURFACE CONTRAST/);
+  assert.match(route, /COMPLETION CONDITION FOR EVERY APPLICABLE DRAFT/);
   assert.match(route, /do not leave the large outer upper blank/);
   assert.match(route, /under ZERO-GRAPHIC LOCK use only color, finish, gradient or outline/);
   assert.match(route, /UPPER AND ORIGINAL LOGO REQUIRED/);
