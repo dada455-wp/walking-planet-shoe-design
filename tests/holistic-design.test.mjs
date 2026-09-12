@@ -1,33 +1,46 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { designCreationMode } from '../lib/design-style-themes.ts';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
-test('draft generation uses one emergent creative chain instead of a closed DNA template', () => {
+test('certified designs lead each batch and exploration grows gradually', () => {
+  assert.deepEqual(Array.from({ length: 10 }, (_, index) => designCreationMode(index)), [
+    'certified', 'certified', 'certified', 'certified', 'gradual',
+    'certified', 'certified', 'certified', 'certified', 'gradual',
+  ]);
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
-  assert.match(page, /创作链=EMERGENT-CREATIVE-CHAIN/);
-  assert.match(page, /风格种子=/);
-  assert.match(page, /配色种子=/);
-  assert.match(page, /本稿只采用一个演化方向/);
-  assert.match(page, /推导一个新的子主题、构图关系或颜色关系/);
-  assert.match(route, /creative seeds, not as a closed DNA template/);
-  assert.match(route, /Derive a new subtheme, composition or color relationship/);
-  assert.doesNotMatch(page, /inferDesignExecutionProfile|designExecutionPrompt|customizationDnaPrompt/);
+  assert.match(page, /创作模式=CERTIFIED-DESIGN-EXECUTION/);
+  assert.match(page, /创作模式=GRADUAL-DESIGN-EXPLORATION/);
+  assert.match(page, /直接、完整执行认证风格/);
+  assert.match(page, /完整保留认证风格/);
+  assert.match(route, /CERTIFIED DESIGN BRIEF/);
+  assert.match(route, /change only the one named axis/);
 });
 
-test('style, color and reference records are foundations rather than parent templates', () => {
+test('approved style, color, theme and references remain the foundation', () => {
   const page = read('app/page.tsx');
   const color = read('lib/color-dna.ts');
-  assert.match(page, /只借用一项/);
-  assert.match(page, /不继承参考的整套模板、配色或符号/);
-  assert.match(color, /不是固定色卡或逐项落位模板/);
-  assert.match(color, /自行改变主辅比例、推导综合色、交换明暗角色或重新分配落位/);
+  assert.match(page, /认证参考=/);
+  assert.match(page, /保留认证设计依据/);
+  assert.match(color, /认证配色：/);
+  assert.match(color, /主要颜色、综合色彩关系和主题身份/);
+  assert.match(color, /GRADUAL-DESIGN-EXPLORATION/);
   assert.doesNotMatch(page, /const conceptModes|const audienceProfiles|const symbolFamilies|const toeTreatments|const wholePanelUpperSystems|const styleSystems|const palettes/);
 });
 
-test('physical rules exist once as a production boundary and do not choose the design', () => {
+test('finished work must contain design structure beyond color matching', () => {
+  const page = read('app/page.tsx');
+  const route = read('app/api/design/route.ts');
+  for (const phrase of ['清楚主形', '至少一处辅助呼应', 'Logo 或鞋帮与整体的设计关系', '近看细节层级', '仅给裁片换色、渐变或做普通颜色搭配属于未完成设计'])
+    assert.ok(page.includes(phrase), phrase);
+  assert.match(route, /a panel recolor, ordinary gradient or color combination alone is unfinished/i);
+  assert.match(route, /a clear primary form, a secondary response, an integrated Logo or sidewall relationship and close-view detail hierarchy/i);
+});
+
+test('physical rules stay in one production boundary and do not choose creativity', () => {
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
   const active = page.slice(page.indexOf('function draftSeed('), page.indexOf('async function compressImage'));
@@ -37,25 +50,16 @@ test('physical rules exist once as a production boundary and do not choose the d
   assert.match(route, /midsole\/cupsole side band called “鞋帮”/);
   assert.match(route, /upper-side non-metal Logos/);
   assert.match(route, /complete non-metal rubber, silicone, TPU or plastic cages and overlays/);
-  assert.match(route, /split and register artwork across gaps without filling or bridging voids/);
-  assert.match(route, /toe-to-heel and upper-to-sidewall check/);
   assert.doesNotMatch(route, /surfaceCompletion|surfaceRecolorPriority|COMPLETE OUTER SURFACE MAP/);
   assert.doesNotMatch(active, /COMPLETE-OUTER-SURFACE-MAP/);
 });
 
-test('old drafts receive the emergent chain without another surface-rule copy', () => {
-  const page = read('app/page.tsx');
-  assert.match(page, /if \(\/EMERGENT-CREATIVE-CHAIN\/\.test\(saved\)\) return saved/);
-  assert.match(page, /不要把旧 DNA 当作必须复刻的母版/);
-  assert.match(page, /每稿只选择一个最有效的演化方向/);
-  assert.doesNotMatch(page, /if \(\/COMPLETE-OUTER-SURFACE-MAP\/\.test\(saved\)\)/);
-});
-
-test('expression remains subordinate and unrelated filler is rejected', () => {
+test('old drafts keep their approved combination and expression remains subordinate', () => {
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
+  assert.match(page, /CERTIFIED-DESIGN-EXECUTION\|GRADUAL-DESIGN-EXPLORATION/);
+  assert.match(page, /现有稿不强制重新发明主题/);
   assert.match(page, /表达方式候选=/);
-  assert.match(page, /只在整体设计确定后选择最合适的方式实现/);
-  assert.match(route, /add unrelated filler merely to look complex/i);
   assert.match(route, /Expression methods are selected only after the design exists/);
+  assert.match(route, /add unrelated filler merely to look complex/i);
 });

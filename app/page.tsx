@@ -63,7 +63,7 @@ import { strapPhotoPrefilter, targetShoeStructurePrompt, type PhotoGroupSignal }
 import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, boundaryNotice, VIEW_CONTRACT_VERSION, draftViewLabels, isCurrentDraft, resetBoundaryChecks, leftInnerNeedsRendering, type BoundaryCheck, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
 import { compareSilhouettes, foregroundSilhouette } from '@/lib/design-geometry';
 import { changeMaskSimilarity } from '@/lib/design-diversity';
-import { buildBatchStylePlan, pickDesignEmergenceAxis, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
+import { buildBatchStylePlan, designCreationMode, pickDesignEmergenceAxis, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
 import { buildBatchColorPlan, colorDnaPrompt, colorDistributionSimilarity, type ColorDna, type ShoeBaseTone } from '@/lib/color-dna';
 import { hasVisibleDesignTransfer, measureVisibleDesignTransfer } from '@/lib/design-transfer';
 
@@ -259,6 +259,16 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V2.88', date: '2026-09-12', title: '认证设计为主与渐进衍生比例',
+    items: [
+      '批量设计调整为约八成直接完整执行现有认证风格、认证配色、主题和参考关系，约两成在同一认证体系内只做一次相关衍生',
+      '单款、三款等小批量默认先展示认证方案；每第五款才进入渐进衍生，避免整批变成 AI 自由重做',
+      '认证配色必须保留原有色系身份与综合色彩关系，普通稿只按鞋型调整比例和落位；渐进稿才允许一次综合色、主辅互换或明暗变化',
+      '成稿必须具备主形、辅助呼应、Logo 或鞋帮联动及近看细节层级；只有裁片换色、普通渐变或颜色搭配明确视为未完成设计',
+      '旧设计稿继续使用原先选定的认证组合，不再被强制追加新主题或重新发明整套设计',
+    ],
+  },
   {
     version: 'V2.87', date: '2026-09-12', title: '边界稳定与 AI 涌现创作链',
     items: [
@@ -1294,8 +1304,8 @@ function creativeNonce() {
 }
 function draftStyleDirective(draft: Draft) {
   const saved = draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
-  if (/EMERGENT-CREATIVE-CHAIN/.test(saved)) return saved;
-  const common = ' 创作方式=EMERGENT-CREATIVE-CHAIN：把已有风格、颜色、主题和参考关系当作创作种子，由 AI 针对当前鞋型推导一个新子主题、新构图或新配色关系；不要把旧 DNA 当作必须复刻的母版。每稿只选择一个最有效的演化方向，完成一套有主次、有呼应、有留白的整体设计。';
+  if (/CERTIFIED-DESIGN-EXECUTION|GRADUAL-DESIGN-EXPLORATION/.test(saved)) return saved;
+  const common = ' 创作方式=CERTIFIED-DESIGN-EXECUTION：完整使用本稿已经选定并认证的风格、颜色、主题和参考关系，依据当前鞋型完成主形、辅助呼应、Logo／鞋帮关系和细节层级；只换颜色不算设计。现有稿不强制重新发明主题。';
   return `${saved}${common}`;
 }
 function currentLiveRules(entries: LibraryEntry[]) {
@@ -1355,6 +1365,7 @@ function draftSeed(
     const fixedStyleExpression = styleExpressionDna(theme?.name || '');
     const color = colorDna || buildBatchColorPlan(theme ? [theme] : [], baseTone, randomIndex)[0];
     const emergenceAxis = pickDesignEmergenceAxis(randomIndex);
+    const isGradualExploration = designCreationMode(index) === 'gradual';
     const wholePanelMode = hasEligibleWholePanelSurface;
     const strapFilter = strapPhotoPrefilter(targetStructure);
     const strapTreatment = `本款不增加绑带；${strapFilter.note}`;
@@ -1371,8 +1382,8 @@ function draftSeed(
     } : undefined;
     sourceDnaIds = reference?.id ? [reference.id] : [];
     const libraryIdea = reference
-      ? `可转译参考=${reference.name}：只借用一项能强化“${theme?.name || '主风格'}”的构图、尺度、边缘或文化表达，不继承参考的整套模板、配色或符号，不照搬作品。`
-      : '不强制套用现有设计库模板，由唯一主风格直接生成。';
+      ? `认证参考=${reference.name}：使用其中与“${theme?.name || '主风格'}”相关的构图层级、尺度关系、边缘语言或文化表达，并针对当前鞋型重新落位；保留认证设计依据，不照搬具体作品。`
+      : '由认证风格与认证配色直接建立完整设计。';
     const baseToneLabel = baseTone === 'black' ? '黑／深色主底' : baseTone === 'white' ? '白／浅色主底' : '非纯黑白主底';
     const marketDirection = '款型方向=AI 根据上传原鞋的鞋楦量感、轮廓、比例和整体气质判断男款、女款或中性；证据不足时采用中性表达。该判断只调整主风格的力度、曲线、尺度和色彩重量，不套用“粉色等于女款、深色等于男款”等刻板模板。';
     const colorBrief = color ? colorDnaPrompt(color, baseTone, wholePanelMode) : `根据原鞋${baseToneLabel}选择能强化主风格及其意义的配色`;
@@ -1381,13 +1392,16 @@ function draftSeed(
     const fixedStyleBrief = fixedStyleExpression
       ? `风格意义=${fixedStyleExpression.meaning}；可用形态线索=${fixedStyleExpression.fixedForms}；${fixedStyleExpression.symbolRule}。这些线索用于继续生长，不要求逐项出现。`
       : '';
-    const symbolBrief = `图形与符号按“${theme?.name || '风格种子'}”的意义和新子主题决定；可以不用，也可以由 AI 创造新的抽象语言。禁止退化成基础分色，或用无关图形堆出复杂感。`;
-    styleDirective = `创作链=EMERGENT-CREATIVE-CHAIN。风格种子=${theme?.name || '自由风格'}；${fixedStyleBrief}基础视觉语言=${theme?.visualLanguage || '由 AI 建立清楚的主形与层级'}。配色种子=${colorBrief}。本稿只采用一个演化方向“${emergenceAxis.name}”：${emergenceAxis.instruction}。AI 必须为当前鞋型推导一个新的子主题、构图关系或颜色关系，不复刻风格库、配色库或参考图的完整答案。${libraryIdea}${logoStrategy}${symbolBrief}表达方式候选=${expressionMethod}；只在整体设计确定后选择最合适的方式实现。风格安全边界=${theme?.forbidden || '不得复用同批其他款构图'}。`;
+    const symbolBrief = `图形与符号服从“${theme?.name || '认证风格'}”及其主题意义；可以不用，但必须通过形态、节奏、边界和层级体现设计，禁止退化成基础分色或用无关图形堆出复杂感。`;
+    const creationMode = isGradualExploration
+      ? `创作模式=GRADUAL-DESIGN-EXPLORATION：完整保留认证风格“${theme?.name || '自由风格'}”、认证配色及主题身份，只沿“${emergenceAxis.name}”渐进变化一次：${emergenceAxis.instruction}。衍生结果必须明显属于原认证体系，不重做一套无关设计。`
+      : `创作模式=CERTIFIED-DESIGN-EXECUTION：直接、完整执行认证风格“${theme?.name || '自由风格'}”、认证配色、主题及参考关系，不创建新主题，不用 AI 自由风格覆盖现成方案。`;
+    styleDirective = `${creationMode}${fixedStyleBrief}认证视觉语言=${theme?.visualLanguage || '建立清楚的主形与层级'}。认证配色=${colorBrief}。${libraryIdea}${logoStrategy}${symbolBrief}成稿必须同时具备清楚主形、至少一处辅助呼应、Logo 或鞋帮与整体的设计关系，以及近看细节层级；仅给裁片换色、渐变或做普通颜色搭配属于未完成设计。表达方式候选=${expressionMethod}；只在整体设计确定后选择最合适的方式实现。风格安全边界=${theme?.forbidden || '不得复用同批其他款构图'}。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
     const structureBrief = targetStructure ? targetShoeStructurePrompt(targetStructure) : '从上传左外侧原图分析鞋型结构、裁片、Logo和可设计区域';
-    const decisionSequence = `单一生成流程：1分析原始左外侧鞋型、全部真实表面及保护边界；2读取原鞋主色和男款／女款／中性倾向；3把风格、配色、主题及一项参考关系作为种子，以“${emergenceAxis.name}”推导本稿的新子主题与整体构图；4按可见面积和鞋体结构安排主视觉、辅助、连续衔接及有意留白；5设计确定后再选择表达方式；6从鞋头到后跟、鞋面到侧墙检查遗漏和物理缝隙。`;
+    const decisionSequence = `单一生成流程：1分析原始左外侧鞋型、全部真实表面及保护边界；2读取原鞋主色和男款／女款／中性倾向；3完整执行本稿认证风格、配色、主题及参考关系${isGradualExploration ? `，只沿“${emergenceAxis.name}”做一次相关衍生` : '，不另起主题'}；4按可见面积和鞋体结构完成主形、辅助呼应、Logo／鞋帮关系及细节层级；5设计确定后再选择表达方式；6从鞋头到后跟、鞋面到侧墙检查遗漏、物理缝隙和“只有配色、没有设计”的问题。`;
     dna = `${decisionSequence}${structureBrief}；${marketDirection}；${surfaceBoundary}${leftInnerContinuity}；${toe}；${strapTreatment}；${innerViewRule}；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}${liveRuleText}`;
     productionPlan = makeProductionPlan({
       expression: theme?.visualLanguage || '',
@@ -1396,11 +1410,11 @@ function draftSeed(
       sourceProduction: reference?.designDna?.production,
       rules: liveRules.map(rule => `${rule.name}：${rule.summary}`),
     });
-    fingerprint = [theme?.name, color?.name, emergenceAxis.name, reference?.id || 'no-library', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified', creativeNonce()].join('|');
+    fingerprint = [theme?.name, color?.name, isGradualExploration ? emergenceAxis.name : 'certified', reference?.id || 'no-library', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified', creativeNonce()].join('|');
     name = `${randomPick(artisticNamesByStyle[theme?.name || ''] || ['足下成诗', '色彩漫步', '外侧画境'])} · ${randomPick(artisticNameFinishes)}`;
-    designStyle = `${theme?.name || '自由风格'}种子 · ${emergenceAxis.name}`;
-    designPalette = `${color?.name || '按原鞋主色适配'} · AI 变奏`;
-    diversityKey = `${theme?.name || '独立随机'}｜${color?.name || '适配配色'}｜${emergenceAxis.name}｜${reference?.name || '自由构图'}`;
+    designStyle = `${theme?.name || '自由风格'} · ${isGradualExploration ? `渐进衍生/${emergenceAxis.name}` : '认证方案执行'}`;
+    designPalette = `${color?.name || '按原鞋主色适配'} · ${isGradualExploration ? '相关变奏' : '认证配色'}`;
+    diversityKey = `${theme?.name || '独立随机'}｜${color?.name || '适配配色'}｜${isGradualExploration ? emergenceAxis.name : '认证执行'}｜${reference?.name || '自由构图'}`;
   } while (used.has(fingerprint));
   used.add(fingerprint);
   return {
@@ -3239,7 +3253,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V2.87</span>
+              开发日志 <span>V2.88</span>
           </Button>
         )}
         <Button

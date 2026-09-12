@@ -99,7 +99,7 @@ test('active generation uses eligible surfaces without old slot systems or techn
   const migration = readFileSync(new URL('../drizzle/0009_v242_bold_whole_panel_design.sql', import.meta.url), 'utf8');
   assert.match(page, /const wholePanelMode = hasEligibleWholePanelSurface/);
   for (const phrase of ['单区焦点系统', '双区主辅系统', '前中后三段系统', '材质焦点系统', '单区渐变系统']) assert.ok(!page.includes(phrase), phrase);
-  assert.match(page, /按可见面积和鞋体结构安排主视觉、辅助、连续衔接及有意留白/);
+  assert.match(page, /按可见面积和鞋体结构完成主形、辅助呼应、Logo／鞋帮关系及细节层级/);
   assert.match(page, /材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图/);
   for (const phrase of ['CLEAN TONAL', 'SIGNAL COLOR BREAK', 'PASTEL PANEL SPLIT', 'TONAL LUXURY', 'METALLIC SURFACE']) assert.ok(diversity.includes(phrase), phrase);
   for (const phrase of ['Leather, suede, textile, TPU/plastic and non-ground-contact rubber surfaces may carry the design', 'complete central midfoot backing visible between and behind those stripes', 'Preserve the uploaded shoe\'s exact physical structure']) assert.ok(route.includes(phrase), phrase);

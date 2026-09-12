@@ -48,13 +48,13 @@ test('generation makes style primary, adapts color to the shoe base and keeps on
   assert.match(page, /const recentlyUsedStyles = new Set/);
   assert.match(page, /const stylePlan = buildBatchStylePlan\(count, randomIndex, recentlyUsedStyles\)/);
   assert.match(page, /stylePlan\[index\]/);
-  assert.match(page, /风格种子=/);
-  assert.match(page, /可转译参考=/);
+  assert.match(page, /认证风格/);
+  assert.match(page, /认证参考=/);
   assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex\)/);
   assert.match(page, /const visualReferencePlan = buildBatchReferencePlan\(inspirationLibrary, count\)/);
   assert.match(page, /available = available\.filter\(item => item\.id !== selected\.id\)/);
   assert.doesNotMatch(page, /rawColorReferencePlan|assignedColorReference|colorReferencePlan/);
-  assert.match(page, /不强制套用现有设计库模板/);
+  assert.match(page, /由认证风格与认证配色直接建立完整设计/);
   assert.doesNotMatch(page, /const compatibleReferences =/);
   assert.doesNotMatch(page, /buildBatchDiversityPlan\(count/);
   assert.match(page, /styleDirective/);

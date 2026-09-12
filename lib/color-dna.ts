@@ -71,7 +71,7 @@ export function colorDnaPrompt(color: ColorDna, detectedBase: ShoeBaseTone, whol
   const coverageRule = wholePanel
     ? '本鞋存在适合承载完整色面的实体裁片；可让主色、渐变或图形在一块或多块真实实体表面形成有分量的色域，具体面积和落位由当前构图决定。开放网布、飞织和针织按材料边界表达。'
     : '保持原鞋底色作为主要呼吸区。';
-  return `配色种子：${color.name}；原鞋主色=${detectedBase === 'black' ? '黑底' : detectedBase === 'white' ? '白底' : '非纯黑白底'}；起始色彩关系=${color.colors}；起始面积关系=${color.ratio}；可参考落位=${color.placement}；可选表达线索=${color.finish}。这些内容是生成新配色的起点，不是固定色卡或逐项落位模板；可在保留整体综合色彩关系的前提下，自行改变主辅比例、推导综合色、交换明暗角色或重新分配落位，使其更适合当前鞋型、主风格和新子主题。表达线索只用于实现已经形成的设计。${coverageRule}项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
+  return `认证配色：${color.name}；原鞋主色=${detectedBase === 'black' ? '黑底' : detectedBase === 'white' ? '白底' : '非纯黑白底'}；认证色彩关系=${color.colors}；参考面积关系=${color.ratio}；参考落位=${color.placement}；可选表达线索=${color.finish}。必须保留这套认证配色的主要颜色、综合色彩关系和主题身份；可根据当前鞋型调整面积比例与落位，但不能擅自换成另一套配色。仅当本稿明确标记为 GRADUAL-DESIGN-EXPLORATION 时，才可沿指定方向增加一种相关综合色、交换一次主辅角色或改变一次明暗关系。表达线索只用于实现已经形成的设计。${coverageRule}项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
 }
 
 export function colorDistributionSimilarity(left: ArrayLike<number>, right: ArrayLike<number>) {

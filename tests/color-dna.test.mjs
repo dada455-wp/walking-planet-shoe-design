@@ -35,7 +35,7 @@ test('generation uses shoe-base color planning directly instead of a second colo
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   assert.match(page, /await detectShoeBaseTone/);
   assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex\)/);
-  assert.match(page, /配色种子=\$\{colorBrief\}/);
+  assert.match(page, /认证配色=\$\{colorBrief\}/);
   assert.match(page, /colorDnaPrompt\(color, baseTone, wholePanelMode\)/);
   assert.doesNotMatch(page, /crossDna|assignedColorReference|rawColorReferencePlan/);
   assert.match(page, /colorDistributionSimilarity\(existing, colorSignature\) >= 0\.985/);

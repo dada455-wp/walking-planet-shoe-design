@@ -242,7 +242,7 @@ test('route prepares a browser-direct request without starting the image relay',
 test('full-panel master prompt permits one independent focus or several complete recolored surfaces', async () => {
   const request = makeRequest('master', 'left_outer', {
     transport: 'prepare-direct', imageCount: '1',
-    styleDirective: '创作链=EMERGENT-CREATIVE-CHAIN。风格种子=撞色。配色种子=冷暖关系。',
+    styleDirective: '创作模式=CERTIFIED-DESIGN-EXECUTION。认证风格=撞色。认证配色=冷暖关系。',
     dna: '单一生成流程：分析左外侧后生成整体构图。材质证据：天然皮革。',
   });
   const response = await route.POST(request);
@@ -253,7 +253,7 @@ test('full-panel master prompt permits one independent focus or several complete
   assert.match(result.prompt, /original brand stripes and their central\/surrounding carrier panels/);
   assert.match(result.prompt, /Closed perforated backing remains editable/);
   assert.match(result.prompt, /split and register artwork across gaps/);
-  assert.match(result.prompt, /Derive a new subtheme, composition or color relationship/);
+  assert.match(result.prompt, /faithfully develop the approved combination/);
 });
 
 test('derived-view geometry retry returns an explicit original-canvas correction prompt', async () => {

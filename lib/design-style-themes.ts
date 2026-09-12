@@ -26,6 +26,10 @@ export function pickDesignEmergenceAxis(randomIndex: (length: number) => number)
   return designEmergenceAxes[index];
 }
 
+export function designCreationMode(index: number): 'certified' | 'gradual' {
+  return (Math.max(0, Math.floor(index)) + 1) % 5 === 0 ? 'gradual' : 'certified';
+}
+
 export const designStyleThemes: readonly DesignStyleTheme[] = [
   { name: '甜酷', visualLanguage: '甜感曲线与锋利切角并存，以软硬反差形成主视觉', paletteDirection: '糖果粉、黑、银或高饱和冷色形成强反差', craftDirection: '光泽喷色、硬边遮罩与少量金属感描边', forbidden: '禁止只做粉黑换色，必须同时出现甜美曲线和冷硬结构节奏' },
   { name: '甜美', visualLanguage: '圆润轮廓、轻盈层次与细腻小尺度呼应', paletteDirection: '奶油色、浅粉、淡紫、柔蓝或低对比邻近色', craftDirection: '柔边渐变、细小点绘与轻柔透明叠色', forbidden: '禁止粗重工业符号、脏污做旧和攻击性尖角' },

@@ -69,7 +69,7 @@ test('post-generation geometry and similarity checks never reject or regenerate 
   assert.match(page, /return image/);
   assert.match(page, /系统检测到本稿与同批方案可能相似；成图已直接展示/);
   assert.doesNotMatch(page, /构图区域或实际强调色过于相似，已拒收/);
-  assert.match(page, /风格种子=/);
+  assert.match(page, /认证风格/);
 });
 
 test('visible recovery preset and release log name every newly protected edge', () => {
@@ -99,7 +99,7 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
 });
 
 test('provider pressure is staggered and failures explain their actual stage', () => {
-  assert.match(page, /开发日志 <span>V2\.87<\/span>/);
+  assert.match(page, /开发日志 <span>V2\.88<\/span>/);
   assert.match(page, /RELAY_PRESSURE_COOLDOWN_MS = 30 \* 1000/);
   assert.match(page, /RELAY_PRESSURE_STAGGER_MS = 12 \* 1000/);
   assert.match(page, /noteRelayPressure\(response\.status, response\)/);
