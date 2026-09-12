@@ -69,9 +69,9 @@ export function buildBatchColorPlan(themes: readonly DesignStyleTheme[], baseTon
 
 export function colorDnaPrompt(color: ColorDna, detectedBase: ShoeBaseTone, wholePanel = false) {
   const coverageRule = wholePanel
-    ? '本款为整片改色主模式：上述比例按整双鞋画面面积理解，重点主色或整片渐变必须落在皮革、合成革、TPU／塑件或非接地橡胶完整原裁片并从边界覆盖到边界；网布、飞织和开放针织保持原底色，不得成为整片色面。辅色可以由周围保留的原鞋颜色承担，也可以落在另一块适配实体裁片。不得把强调色缩成线条、Logo描边、喷点、手绘或小面积渐变。'
+    ? '本鞋存在适合承载完整色面的实体裁片；可让主色、渐变或图形在一块或多块真实实体表面形成有分量的色域，具体面积和落位由当前构图决定。开放网布、飞织和针织按材料边界表达。'
     : '保持原鞋底色作为主要呼吸区。';
-  return `配色方案：${color.name}；原鞋主色=${detectedBase === 'black' ? '黑底' : detectedBase === 'white' ? '白底' : '非纯黑白底'}；主辅强调色=${color.colors}；建议面积比例=${color.ratio}；建议落位=${color.placement}；可选表达线索=${color.finish}。颜色、比例和落位必须先服务当前唯一主风格及其意义；表达线索只用于实现设计，不得反过来改变风格或构图。${coverageRule}项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
+  return `配色种子：${color.name}；原鞋主色=${detectedBase === 'black' ? '黑底' : detectedBase === 'white' ? '白底' : '非纯黑白底'}；起始色彩关系=${color.colors}；起始面积关系=${color.ratio}；可参考落位=${color.placement}；可选表达线索=${color.finish}。这些内容是生成新配色的起点，不是固定色卡或逐项落位模板；可在保留整体综合色彩关系的前提下，自行改变主辅比例、推导综合色、交换明暗角色或重新分配落位，使其更适合当前鞋型、主风格和新子主题。表达线索只用于实现已经形成的设计。${coverageRule}项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
 }
 
 export function colorDistributionSimilarity(left: ArrayLike<number>, right: ArrayLike<number>) {

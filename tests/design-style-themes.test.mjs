@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildBatchStylePlan, designStyleThemes, styleExpressionDna, styleReferenceDna } from '../lib/design-style-themes.ts';
+import { buildBatchStylePlan, designEmergenceAxes, designStyleThemes, pickDesignEmergenceAxis, styleExpressionDna, styleReferenceDna } from '../lib/design-style-themes.ts';
 
 const cyclingRandom = () => {
   let value = 0;
@@ -48,7 +48,7 @@ test('generation makes style primary, adapts color to the shoe base and keeps on
   assert.match(page, /const recentlyUsedStyles = new Set/);
   assert.match(page, /const stylePlan = buildBatchStylePlan\(count, randomIndex, recentlyUsedStyles\)/);
   assert.match(page, /stylePlan\[index\]/);
-  assert.match(page, /唯一主风格=/);
+  assert.match(page, /风格种子=/);
   assert.match(page, /可转译参考=/);
   assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex\)/);
   assert.match(page, /const visualReferencePlan = buildBatchReferencePlan\(inspirationLibrary, count\)/);
@@ -63,7 +63,9 @@ test('generation makes style primary, adapts color to the shoe base and keeps on
   assert.match(page, /artisticNamesByStyle/);
   assert.match(page, /artisticNameFinishes/);
   assert.doesNotMatch(page, /nameStarts|nameEnds/);
-  assert.match(page, /唯一执行顺序：1锁定原始左外侧图并逐块建立完整表面地图/);
+  assert.match(page, /单一生成流程：1分析原始左外侧鞋型、全部真实表面及保护边界/);
+  assert.equal(designEmergenceAxes.length, 6);
+  assert.equal(pickDesignEmergenceAxis(() => 5).name, '意义转译');
   assert.match(migration, /V2\.48 五十一组原鞋到成品参考提炼规则/);
   assert.equal((migration.match(/'ref-v248-/g) || []).length, 9);
   assert.match(migration, /实体绑带仍须严格通过高帮、厚底、大纹路、前掌嵌入凹槽四条件/);

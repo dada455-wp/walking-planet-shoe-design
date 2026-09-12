@@ -6,6 +6,26 @@ export type DesignStyleTheme = {
   forbidden: string;
 };
 
+export type DesignEmergenceAxis = {
+  name: string;
+  instruction: string;
+};
+
+export const designEmergenceAxes: readonly DesignEmergenceAxis[] = [
+  { name: '尺度重组', instruction: '从风格种子提取一种核心形态，改变它的尺度与疏密关系，形成新的主次和留白比例' },
+  { name: '路径转向', instruction: '从鞋体结构和风格意义中推导一条新的运动路径，让视觉重心沿不同裁片连续转移' },
+  { name: '色彩变奏', instruction: '以配色种子为起点，保留综合色彩关系，同时自行推导新的主辅比例、综合色或明暗角色' },
+  { name: '表面换位', instruction: '把主视觉放到本鞋最有表现力的实体表面，并让其他可设计区域以不同方式形成回应' },
+  { name: '边界生成', instruction: '利用本鞋独有的裁片边界、层叠和材料交界生成新的形状语言，而不是套用既有图案' },
+  { name: '意义转译', instruction: '从风格的文化意义提炼一个新的子主题，用构图、色彩关系和节奏表达，不依赖说明文字' },
+] as const;
+
+export function pickDesignEmergenceAxis(randomIndex: (length: number) => number) {
+  const raw = randomIndex(designEmergenceAxes.length);
+  const index = Number.isInteger(raw) ? Math.max(0, Math.min(designEmergenceAxes.length - 1, raw)) : 0;
+  return designEmergenceAxes[index];
+}
+
 export const designStyleThemes: readonly DesignStyleTheme[] = [
   { name: '甜酷', visualLanguage: '甜感曲线与锋利切角并存，以软硬反差形成主视觉', paletteDirection: '糖果粉、黑、银或高饱和冷色形成强反差', craftDirection: '光泽喷色、硬边遮罩与少量金属感描边', forbidden: '禁止只做粉黑换色，必须同时出现甜美曲线和冷硬结构节奏' },
   { name: '甜美', visualLanguage: '圆润轮廓、轻盈层次与细腻小尺度呼应', paletteDirection: '奶油色、浅粉、淡紫、柔蓝或低对比邻近色', craftDirection: '柔边渐变、细小点绘与轻柔透明叠色', forbidden: '禁止粗重工业符号、脏污做旧和攻击性尖角' },

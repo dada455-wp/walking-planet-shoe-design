@@ -63,7 +63,7 @@ import { strapPhotoPrefilter, targetShoeStructurePrompt, type PhotoGroupSignal }
 import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, boundaryNotice, VIEW_CONTRACT_VERSION, draftViewLabels, isCurrentDraft, resetBoundaryChecks, leftInnerNeedsRendering, type BoundaryCheck, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
 import { compareSilhouettes, foregroundSilhouette } from '@/lib/design-geometry';
 import { changeMaskSimilarity } from '@/lib/design-diversity';
-import { buildBatchStylePlan, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
+import { buildBatchStylePlan, pickDesignEmergenceAxis, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
 import { buildBatchColorPlan, colorDnaPrompt, colorDistributionSimilarity, type ColorDna, type ShoeBaseTone } from '@/lib/color-dna';
 import { hasVisibleDesignTransfer, measureVisibleDesignTransfer } from '@/lib/design-transfer';
 
@@ -259,6 +259,16 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V2.87', date: '2026-09-12', title: '边界稳定与 AI 涌现创作链',
+    items: [
+      '重新审计从原鞋照片到成品的完整链路，将多层重复指令收束为一条创意链和一块生产边界，避免同一要求反复争夺优先级',
+      '风格、颜色、主题和设计库参考改为创作种子，不再作为必须复刻的封闭 DNA 模板；AI 必须针对当前鞋型推导新的子主题、构图或颜色关系',
+      '每款只采用尺度、路径、色彩、表面、边界或意义中的一个演化方向，在保持整体性的同时扩大同一基础上的变化空间',
+      '固定配色比例和固定落位改为可变起点，允许调整主辅比例、推导综合色、交换明暗角色和重新分配设计位置',
+      '材料、左外侧、保护区、鞋帮、Logo、骨架和物理缝隙只留在统一生产边界中；表达方式仍在设计完成后选择，不参与风格筛选',
+    ],
+  },
   {
     version: 'V2.86', date: '2026-09-12', title: '完整表面地图与成稿完整性复查',
     items: [
@@ -1284,8 +1294,8 @@ function creativeNonce() {
 }
 function draftStyleDirective(draft: Draft) {
   const saved = draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
-  if (/COMPLETE-OUTER-SURFACE-MAP/.test(saved)) return saved;
-  const common = ' 批次表面流程=COMPLETE-OUTER-SURFACE-MAP：先以原始左外侧图逐块建立完整表面地图，把所有可见区域分为可设计实体、按材质限制表达的表面和保护区；鞋型高低与鞋帮厚薄只改变主次，不能把原本可设计的表面排除。每一块有明显面积的可设计实体都必须被明确安排为主视觉、辅助、连续衔接或有意保留的支撑留白，不能因漏判而保持原色形成半成品。宽厚鞋帮应明显参与，细薄鞋帮可退为衔接并把主视觉上移。胶类／TPU 骨架、品牌条纹、条纹周边及后方承载面、外侧非金属 Logo 和其他实体裁片都纳入同一构图；有意留白必须通过相邻色、边缘、明暗或材质反差与整体发生关系。保留皮纹、纹路、车线、边缘、层叠、孔洞和物理缝隙；只有金属 Logo、最底部接地外底与底纹及既定保护区保持原样。';
+  if (/EMERGENT-CREATIVE-CHAIN/.test(saved)) return saved;
+  const common = ' 创作方式=EMERGENT-CREATIVE-CHAIN：把已有风格、颜色、主题和参考关系当作创作种子，由 AI 针对当前鞋型推导一个新子主题、新构图或新配色关系；不要把旧 DNA 当作必须复刻的母版。每稿只选择一个最有效的演化方向，完成一套有主次、有呼应、有留白的整体设计。';
   return `${saved}${common}`;
 }
 function currentLiveRules(entries: LibraryEntry[]) {
@@ -1344,15 +1354,15 @@ function draftSeed(
     const theme = styleTheme || buildBatchStylePlan(1, randomIndex)[0];
     const fixedStyleExpression = styleExpressionDna(theme?.name || '');
     const color = colorDna || buildBatchColorPlan(theme ? [theme] : [], baseTone, randomIndex)[0];
+    const emergenceAxis = pickDesignEmergenceAxis(randomIndex);
     const wholePanelMode = hasEligibleWholePanelSurface;
     const strapFilter = strapPhotoPrefilter(targetStructure);
     const strapTreatment = `本款不增加绑带；${strapFilter.note}`;
     const innerViewRule = '左右内侧主体不设计；左内侧仅按“左内侧可见延续”处理鞋头鞋面或外后跟，其余区域直接使用上传原图';
-    const completeSurfaceMap = '批次表面流程=COMPLETE-OUTER-SURFACE-MAP：先以原始左外侧图逐块识别并列全所有可见表面，分为可设计实体、按材质限制表达的表面和保护区。鞋型高低、鞋帮厚薄只决定视觉主次，不决定能否设计；高帮和低帮上的皮革、合成革、适用织物、非金属橡胶／硅胶／TPU／塑件、品牌条纹、条纹之间及后方承载面、周边包边、外侧非金属 Logo 与中底外侧宽带都保持可设计。宽厚鞋帮明显参与，细薄鞋帮可只衔接并把重点上移。每块有明显面积的可设计实体都要被安排为主视觉、辅助、连续衔接或有意保留的支撑留白；禁止因漏识别让大块实体保持原色，造成只完成半双鞋的感觉。有意留白必须通过相邻色、轮廓边缘、明暗或材质反差与整体建立关系。若存在网面外侧实体骨架，完整骨架必须参与，但可连接鞋帮或任一相邻实体裁片。最后检查鞋头至后跟、上部至侧墙是否形成一套完成的整体构图。保留皮纹、表面纹路、车线、边缘、层叠、孔洞、缝隙、条纹结构和品牌识别；只有金属 Logo、最底部接地外底与底纹及既定保护区保持原样。';
     const toe = '鞋头前包边保持原样；鞋头鞋面属于可设计区域，是否参与及参与程度由唯一主风格的整体构图决定';
     const leftInnerContinuity = '左内侧可见延续：无需生成；左内侧直接使用上传原图';
     const reference = assignedReference || (library.length ? library[randomIndex(library.length)] : undefined);
-    const logoStrategy = 'Logo策略：逐一识别外侧鞋面 Logo／文字、三条纹等原有品牌构成、三条纹之间及后方完整可见的中腰中央承载面、中央 Logo 承载面，以及中底侧墙上的压印／浮雕 Logo。中腰中央承载面是可设计表面，不默认留白；在真实材料上分段落色并保留孔洞、条纹间隙、接缝和层叠。所有非金属 Logo 与品牌构成都可分别使用主色、辅助色、强调色、渐变、表面效果或对比描边，不要求同色；可在不进入保护区且保持识别的前提下适度等比放大。金属 Logo 保留原金属色并由周围反差突出。原形、比例、字形、拼写、顺序、间距、方向、数量、开孔、凹凸结构和品牌识别严格不变。';
+    const logoStrategy = 'Logo创意：外侧非金属 Logo、品牌条纹及其承载面都是独立设计元素，可分别承担主色、辅助色、强调色、渐变、表面效果或对比描边；金属 Logo 通过周围反差突出。';
     savedDna = reference?.designDna ? {
       ...reference.designDna,
       expression: theme?.visualLanguage || reference.designDna.expression,
@@ -1367,18 +1377,18 @@ function draftSeed(
     const marketDirection = '款型方向=AI 根据上传原鞋的鞋楦量感、轮廓、比例和整体气质判断男款、女款或中性；证据不足时采用中性表达。该判断只调整主风格的力度、曲线、尺度和色彩重量，不套用“粉色等于女款、深色等于男款”等刻板模板。';
     const colorBrief = color ? colorDnaPrompt(color, baseTone, wholePanelMode) : `根据原鞋${baseToneLabel}选择能强化主风格及其意义的配色`;
     const expressionMethod = theme?.craftDirection || '由主风格选择合适的喷涂、手绘、做旧、喷墨或表面处理';
-    const surfaceBoundary = `材质边界：设计者手动确认材质=${materialBrief || '未选择'}。材质只决定颜色与图形如何落在真实表面，不得反向选择或否决主风格、颜色和构图。覆盖网面的非金属橡胶、硅胶、TPU、塑件或合成材料支撑骨架是主要可设计实体表面；不能只设计网面或下方侧墙而让整组骨架保持原色。三条纹之间及后方的中腰中央承载面也明确可设计；打孔闭合皮革、合成革或织物不能只因看见孔洞就误判为保护网面。真实开放网布、飞织和针织的颜色落在纤维或实体衬底上并保留开口；任何跨缝色块、笔触或图形都要在物理空隙处断开，再在下一块材料上对位延续，不能填平或悬空跨越缝隙。皮革、麂皮、合成革、TPU／塑件、非接地橡胶和织物均可按实际材质表达设计。中底外侧宽带／侧墙及其非金属压印 Logo 明确可设计，不受“鞋底保护”影响；只保护最底部接地外底与底纹。保留纹理、开孔、车线、反光、压纹和原结构。`;
+    const surfaceBoundary = `材质证据=${materialBrief || '由原图识别'}。材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图；所有允许区域、保护区域及纹理保留要求统一由生产边界执行。`;
     const fixedStyleBrief = fixedStyleExpression
-      ? `风格意义=${fixedStyleExpression.meaning}；风格核心形式=${fixedStyleExpression.fixedForms}；${fixedStyleExpression.symbolRule}。`
+      ? `风格意义=${fixedStyleExpression.meaning}；可用形态线索=${fixedStyleExpression.fixedForms}；${fixedStyleExpression.symbolRule}。这些线索用于继续生长，不要求逐项出现。`
       : '';
-    const symbolBrief = `图形与符号策略=完全由“${theme?.name || '主风格'}”及其文化意义决定；主形优先落在可见面积最大的适配实体表面。鞋帮宽厚时可承载主形，鞋帮细薄时主形上移到实体鞋面、品牌条纹及其周边承载面。不同外侧区域可以使用不同颜色与表达方式，不必全部同色。禁止为了保守退化成基础分色，也禁止为了显得复杂添加无关花卉、城市符号、喷点或装饰。`;
-    styleDirective = `唯一主风格=${theme?.name || '自由风格'}。视觉语法=${theme?.visualLanguage || '由 AI 建立清楚的主形与层级'}。${fixedStyleBrief}${completeSurfaceMap}${libraryIdea}原鞋主色=${baseToneLabel}；${colorBrief}。${logoStrategy}${symbolBrief}表达方式=${expressionMethod}；喷涂、手绘、做旧、喷墨、渐变或表面效果只用于实现已经确定的风格、意义和构图，不是风格筛选条件，也不得形成第二套设计。风格禁区=${theme?.forbidden || '不得复用同批其他款构图'}。`;
+    const symbolBrief = `图形与符号按“${theme?.name || '风格种子'}”的意义和新子主题决定；可以不用，也可以由 AI 创造新的抽象语言。禁止退化成基础分色，或用无关图形堆出复杂感。`;
+    styleDirective = `创作链=EMERGENT-CREATIVE-CHAIN。风格种子=${theme?.name || '自由风格'}；${fixedStyleBrief}基础视觉语言=${theme?.visualLanguage || '由 AI 建立清楚的主形与层级'}。配色种子=${colorBrief}。本稿只采用一个演化方向“${emergenceAxis.name}”：${emergenceAxis.instruction}。AI 必须为当前鞋型推导一个新的子主题、构图关系或颜色关系，不复刻风格库、配色库或参考图的完整答案。${libraryIdea}${logoStrategy}${symbolBrief}表达方式候选=${expressionMethod}；只在整体设计确定后选择最合适的方式实现。风格安全边界=${theme?.forbidden || '不得复用同批其他款构图'}。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
     const structureBrief = targetStructure ? targetShoeStructurePrompt(targetStructure) : '从上传左外侧原图分析鞋型结构、裁片、Logo和可设计区域';
-    const decisionSequence = `唯一执行顺序：1锁定原始左外侧图并逐块建立完整表面地图，区分可设计实体、限制表达材质与保护区；2给每块有明显面积的可设计实体安排主视觉、辅助、连续衔接或有意支撑留白，鞋型高低与鞋帮厚薄只调整主次、不改变可设计资格；3读取原鞋主色系=${baseToneLabel}；4判断男款／女款／中性方向；5确定唯一主风格=${theme?.name || '自由风格'}；6依据原鞋主色选择能突出该风格及其意义的配色=${color?.name || 'AI适配配色'}；7按表面地图完成从鞋头到后跟、从上部到侧墙的一体化构图；8最后选择喷涂、手绘、做旧、喷墨等表达方式；9做完整性复查，消除因漏识别产生的原色孤岛和半成品断点，同时保留有意留白、材料纹理、缝隙及保护区。表达方式不得反过来决定风格、颜色或构图。`;
-    dna = `${decisionSequence}${structureBrief}；${marketDirection}；${surfaceBoundary}${symbolBrief}${leftInnerContinuity}；${toe}；${strapTreatment}；${innerViewRule}；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}${liveRuleText}`;
+    const decisionSequence = `单一生成流程：1分析原始左外侧鞋型、全部真实表面及保护边界；2读取原鞋主色和男款／女款／中性倾向；3把风格、配色、主题及一项参考关系作为种子，以“${emergenceAxis.name}”推导本稿的新子主题与整体构图；4按可见面积和鞋体结构安排主视觉、辅助、连续衔接及有意留白；5设计确定后再选择表达方式；6从鞋头到后跟、鞋面到侧墙检查遗漏和物理缝隙。`;
+    dna = `${decisionSequence}${structureBrief}；${marketDirection}；${surfaceBoundary}${leftInnerContinuity}；${toe}；${strapTreatment}；${innerViewRule}；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}${liveRuleText}`;
     productionPlan = makeProductionPlan({
       expression: theme?.visualLanguage || '',
       techniques: [expressionMethod],
@@ -1386,11 +1396,11 @@ function draftSeed(
       sourceProduction: reference?.designDna?.production,
       rules: liveRules.map(rule => `${rule.name}：${rule.summary}`),
     });
-    fingerprint = [theme?.name, color?.name, reference?.id || 'no-library', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified', creativeNonce()].join('|');
+    fingerprint = [theme?.name, color?.name, emergenceAxis.name, reference?.id || 'no-library', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified', creativeNonce()].join('|');
     name = `${randomPick(artisticNamesByStyle[theme?.name || ''] || ['足下成诗', '色彩漫步', '外侧画境'])} · ${randomPick(artisticNameFinishes)}`;
-    designStyle = `${theme?.name || '自由风格'} · AI 自动款型判断`;
-    designPalette = color?.name || '按原鞋主色适配';
-    diversityKey = `${theme?.name || '独立随机'}｜${color?.name || '适配配色'}｜${reference?.name || '自由构图'}`;
+    designStyle = `${theme?.name || '自由风格'}种子 · ${emergenceAxis.name}`;
+    designPalette = `${color?.name || '按原鞋主色适配'} · AI 变奏`;
+    diversityKey = `${theme?.name || '独立随机'}｜${color?.name || '适配配色'}｜${emergenceAxis.name}｜${reference?.name || '自由构图'}`;
   } while (used.has(fingerprint));
   used.add(fingerprint);
   return {
@@ -3229,7 +3239,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V2.86</span>
+              开发日志 <span>V2.87</span>
           </Button>
         )}
         <Button

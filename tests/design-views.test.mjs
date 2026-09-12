@@ -242,18 +242,18 @@ test('route prepares a browser-direct request without starting the image relay',
 test('full-panel master prompt permits one independent focus or several complete recolored surfaces', async () => {
   const request = makeRequest('master', 'left_outer', {
     transport: 'prepare-direct', imageCount: '1',
-    styleDirective: '唯一主风格=撞色。材质边界：天然皮革。批次表面焦点=UPPER-STYLE CANVAS。',
-    dna: '材质边界：设计者手动确认天然皮革。',
+    styleDirective: '创作链=EMERGENT-CREATIVE-CHAIN。风格种子=撞色。配色种子=冷暖关系。',
+    dna: '单一生成流程：分析左外侧后生成整体构图。材质证据：天然皮革。',
   });
   const response = await route.POST(request);
   assert.equal(response.status, 200);
   const result = await response.json();
-  assert.match(result.prompt, /MATERIAL IS AN EDITABLE-SURFACE BOUNDARY ONLY/);
-  assert.match(result.prompt, /it never chooses the style, palette, composition or expression/);
-  assert.match(result.prompt, /complete central midfoot backing visible between and behind original stripes is editable/);
-  assert.match(result.prompt, /perforated closed leather, synthetic leather or textile is not protected open mesh/);
-  assert.match(result.prompt, /Split every crossing color field, brushstroke or graphic at physical gaps/);
-  assert.match(result.prompt, /palette must come from the uploaded shoe's base color/);
+  assert.match(result.prompt, /MASTER PRODUCTION BOUNDARY/);
+  assert.match(result.prompt, /must not choose the design/);
+  assert.match(result.prompt, /original brand stripes and their central\/surrounding carrier panels/);
+  assert.match(result.prompt, /Closed perforated backing remains editable/);
+  assert.match(result.prompt, /split and register artwork across gaps/);
+  assert.match(result.prompt, /Derive a new subtheme, composition or color relationship/);
 });
 
 test('derived-view geometry retry returns an explicit original-canvas correction prompt', async () => {

@@ -59,11 +59,12 @@ test('manual design-direction controls and recovered direction overrides are rem
 test('generation follows one automatic decision chain and material only defines surface boundaries', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   assert.match(page, /hasEligibleWholePanelSurface/);
-  assert.match(page, /唯一执行顺序：1锁定原始左外侧图并逐块建立完整表面地图，区分可设计实体、限制表达材质与保护区/);
-  assert.match(page, /2给每块有明显面积的可设计实体安排主视觉、辅助、连续衔接或有意支撑留白，鞋型高低与鞋帮厚薄只调整主次、不改变可设计资格/);
-  assert.match(page, /3读取原鞋主色系=.*4判断男款／女款／中性方向；5确定唯一主风格=.*6依据原鞋主色选择能突出该风格及其意义的配色=.*7按表面地图完成从鞋头到后跟、从上部到侧墙的一体化构图；8最后选择喷涂、手绘、做旧、喷墨等表达方式；9做完整性复查/s);
-  assert.match(page, /消除因漏识别产生的原色孤岛和半成品断点/);
-  assert.match(page, /材质只决定颜色与图形如何落在真实表面，不得反向选择或否决主风格、颜色和构图/);
+  assert.match(page, /单一生成流程：1分析原始左外侧鞋型、全部真实表面及保护边界/);
+  assert.match(page, /2读取原鞋主色和男款／女款／中性倾向/);
+  assert.match(page, /3把风格、配色、主题及一项参考关系作为种子/);
+  assert.match(page, /4按可见面积和鞋体结构安排主视觉、辅助、连续衔接及有意留白/);
+  assert.match(page, /6从鞋头到后跟、鞋面到侧墙检查遗漏和物理缝隙/);
+  assert.match(page, /材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图/);
   assert.doesNotMatch(page, /materialCompatibleTechniques|directionPrompt\(direction\)|audienceCandidatesForDirection/);
   assert.match(page, /任何品牌的快速鞋带、细绳锁扣、弹性速系与旋钮钢索系统都保持上传原样/);
 });
