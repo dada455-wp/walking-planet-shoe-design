@@ -54,6 +54,14 @@ MASTER PRODUCTION BOUNDARY — this block controls physical truth only and must 
 - Return the image only on pure white, with no caption, labels, process notes or watermark.
 `;
 
+const finalProtectedAreaLock = `
+FINAL NEGATIVE MASK — ZERO DESIGN IS ALLOWED HERE:
+- Copy the entire tongue, tongue label, tongue trim and tongue stitching exactly from ORIGINAL_LEFT_OUTER.
+- Copy the complete collar / foot-opening binding, piping, top rim nearest the lining and visible interior exactly from ORIGINAL_LEFT_OUTER.
+- These pixels may not inherit the palette, gradient, artwork, surface effect or accent color from any neighboring editable panel. Keep their original colors even when the design crosses nearby.
+- This negative mask outranks the palette, style, theme, composition and surface-completion instructions.
+`;
+
 function buildPrompt(
   mode: ImageMode,
   theme: string,
@@ -87,8 +95,16 @@ function buildPrompt(
   const topViewTransferPriority = mode === 'view' && target === 'pair_top'
     ? `\nTOP-VIEW DESIGN TRANSFER — NON-EMPTY RESULT REQUIRED: “minimal in-place edit” applies to geometry and protected regions only; it does NOT permit leaving every editable top-visible outer surface unchanged. ORIGINAL_PAIR_TOP supplies the exact camera, pose and shoe structure. DESIGN_MASTER supplies the mandatory approved appearance. On each physical shoe, identify and edit every visible continuation of the approved outer-upper design, including the lateral top rim, lateral vamp/quarter edge, outer eyestay, approved toe upper, approved exterior heel, visible midsole-sidewall edge and complete laces. Reproject the same physical design state under the overhead perspective and mirror it anatomically onto the right shoe. If a detailed side motif is fully occluded, keep that motif hidden but transfer its approved color field, finish or boundary continuation onto the visible portion of the same physical panel. The output must contain clear, visible design evidence on BOTH shoes and must not look like the untouched overhead original. Keep medial main panels, tongues, collar edges, lining, bottom ground-contact outsoles and tread unchanged.`
     : '';
+  if (mode === 'restore_protected')
+    return `PROTECTED-AREA DONOR RESTORE — HIGHEST AND FINAL PRIORITY:
+INPUT 1 CURRENT_TARGET is the only output canvas and the authoritative source for the entire existing design.
+INPUT 2 ORIGINAL_LEFT_OUTER is a donor for ONLY these tightly bounded regions: the complete tongue, tongue label, tongue trim and stitching; the complete collar / foot-opening binding, piping and top rim nearest the lining; and visible interior / lining.
+Replace pixels only inside those named regions with the matching original appearance from INPUT 2. Outside that composite mask, preserve INPUT 1 nearly pixel-for-pixel, including every designed upper panel, midsole sidewall / 鞋帮, non-metal Logo treatment, color, gradient, artwork, texture, lace treatment, toe, heel, shadow, crop and background.
+Do not use INPUT 2 as a whole-shoe replacement. Do not restore any surrounding eyestay, quarter, vamp, heel panel, sidewall or outsole region. Do not redesign, simplify, recolor or regenerate the shoe. Return exactly one image in the exact pose and dimensions of INPUT 1.
+IMAGE ROLE MANIFEST:
+${manifest}`;
   if (mode === 'master')
-    return `${identity}${exclusions}\nCreate exactly one resolved LEFT OUTER master image on the supplied ORIGINAL_LEFT_OUTER canvas. The result must visibly express the assigned approved design identity through composition, form, rhythm, color relationship and detail, while the production boundary below controls only structure, editable surfaces and protected regions.\n${targetViewContract(target, mode)}\n${masterHardRules}${noGraphicPriority}`;
+    return `${identity}${exclusions}\nCreate exactly one resolved LEFT OUTER master image on the supplied ORIGINAL_LEFT_OUTER canvas. The result must visibly express the assigned approved design identity through composition, form, rhythm, color relationship and detail, while the production boundary below controls only structure, editable surfaces and protected regions.\n${targetViewContract(target, mode)}\n${masterHardRules}${noGraphicPriority}${finalProtectedAreaLock}`;
   if (mode === 'view')
     return `${continuity}${topViewTransferPriority}${geometryRetry}\nDESIGN_MASTER is design evidence only and can never replace the target camera canvas. The FOUR OR FIVE AVAILABLE NAMED ORIGINAL inputs establish shoe identity, material, handedness and protected areas. Every output must use its matching supplied target original, always the first input, as the exact camera canvas. A missing angle is intentionally absent and must never be inferred, recreated or returned. Complete a silent region-by-region transfer check before returning the image; never independently redesign, wrap artwork onto inner panels or change the original pose to expose artwork.\n${targetViewContract(target, mode)}\n${hardRules}`;
   if (mode === 'redesign')

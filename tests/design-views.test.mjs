@@ -57,6 +57,13 @@ test('master receives only left outer while derived views, repairs and redesigns
   }
 });
 
+test('protected-area restore sends only the current canvas and matching original donor', () => {
+  const plan = views.planDesignImages('restore_protected', originals(), undefined, 'current', 'left_outer');
+  assert.deepEqual(JSON.parse(plan.fields.imageRoles), ['CURRENT_TARGET', 'ORIGINAL_LEFT_OUTER']);
+  assert.deepEqual(plan.files, ['current', 'file:left_outer']);
+  assert.match(views.validateViewRequest(plan.fields.referenceVersion, 'restore_protected', 'left_outer', plan.fields.imageRoles, 2), /INPUT 1: CURRENT_TARGET/);
+});
+
 test('one optional angle may be absent and only supplied target canvases are generated', () => {
   const supplied = fourOriginals('left_inner');
   assert.equal(views.validOriginalSet(supplied), true);
@@ -254,6 +261,22 @@ test('full-panel master prompt permits one independent focus or several complete
   assert.match(result.prompt, /Closed perforated backing remains editable/);
   assert.match(result.prompt, /split and register artwork across gaps/);
   assert.match(result.prompt, /recombine the approved palette, style, theme and reference evidence/);
+  assert.match(result.prompt, /FINAL NEGATIVE MASK — ZERO DESIGN IS ALLOWED HERE/);
+  assert.match(result.prompt, /This negative mask outranks the palette, style, theme, composition and surface-completion instructions/);
+});
+
+test('tongue and collar recovery uses the original only as a tight protected-area donor', async () => {
+  const response = await route.POST(makeRequest('restore_protected', 'left_outer', {
+    transport: 'prepare-direct', imageCount: '2', instruction: '恢复鞋舌与鞋口边缘',
+  }));
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.match(result.prompt, /PROTECTED-AREA DONOR RESTORE — HIGHEST AND FINAL PRIORITY/);
+  assert.match(result.prompt, /INPUT 1 CURRENT_TARGET is the only output canvas/);
+  assert.match(result.prompt, /INPUT 2 ORIGINAL_LEFT_OUTER is a donor for ONLY/);
+  assert.match(result.prompt, /Outside that composite mask, preserve INPUT 1 nearly pixel-for-pixel/);
+  assert.match(result.prompt, /Do not use INPUT 2 as a whole-shoe replacement/);
+  assert.doesNotMatch(result.prompt, /LIBRARY-GROUNDED DESIGN BRIEF/);
 });
 
 test('derived-view geometry retry returns an explicit original-canvas correction prompt', async () => {

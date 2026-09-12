@@ -16,7 +16,7 @@ export const finishedViews = [
 ] as const;
 export type OriginalViewId = typeof originalViews[number]['id'];
 export type FinishedViewId = typeof finishedViews[number]['id'];
-export type ImageMode = 'master' | 'view' | 'modify' | 'repair' | 'redesign';
+export type ImageMode = 'master' | 'view' | 'modify' | 'repair' | 'redesign' | 'restore_protected';
 export type OriginalPhoto<T> = { viewId: OriginalViewId; file: T };
 export function planBatchUploads<T extends { name: string }>(files: T[]) {
   if (files.length < 4 || files.length > 5) throw new Error('批量上传请一次选择 4 或 5 张照片；左外侧必须提供，最多只缺少一个其他角度。');
@@ -94,6 +94,7 @@ export function expectedImageRoles(mode: ImageMode, target: FinishedViewId = 'le
   return mode === 'master' ? [targetRole]
     : mode === 'view' ? [targetRole, 'DESIGN_MASTER', ...others]
     : mode === 'redesign' ? ['CURRENT_TARGET', targetRole, ...others]
+    : mode === 'restore_protected' ? ['CURRENT_TARGET', targetRole]
     : ['CURRENT_TARGET', targetRole, 'DESIGN_MASTER', ...others];
 }
 export function planDesignImages<T>(mode: ImageMode, photos: OriginalPhoto<T>[], master?: T, current?: T, target: FinishedViewId = 'left_outer') {
@@ -101,7 +102,7 @@ export function planDesignImages<T>(mode: ImageMode, photos: OriginalPhoto<T>[],
   if (!finishedViews.some(view => view.id === target) || ((mode === 'master' || mode === 'redesign') && target !== 'left_outer')) throw new Error('成品角度无效。');
   if (!photos.some(photo => photo.viewId === target)) throw new Error('本款没有提供这个角度的原鞋照片，系统不会补造该角度。');
   if ((mode === 'view' || mode === 'modify' || mode === 'repair') && master == null) throw new Error('缺少本款左外侧主设计。');
-  if ((mode === 'modify' || mode === 'repair' || mode === 'redesign') && current == null) throw new Error('所选角度尚未生成，请先生成该角度再返修。');
+  if ((mode === 'modify' || mode === 'repair' || mode === 'redesign' || mode === 'restore_protected') && current == null) throw new Error('所选角度尚未生成，请先生成该角度再返修。');
   const filesByRole = new Map(photos.map(photo => [`ORIGINAL_${photo.viewId.toUpperCase()}`, photo.file]));
   if (master != null) filesByRole.set('DESIGN_MASTER', master);
   if (current != null) filesByRole.set('CURRENT_TARGET', current);
@@ -110,7 +111,7 @@ export function planDesignImages<T>(mode: ImageMode, photos: OriginalPhoto<T>[],
 }
 export function validateViewRequest(version: string, mode: string, target: string, rawRoles: string, imageCount: number) {
   if (version !== VIEW_CONTRACT_VERSION) throw new Error('此页面使用旧版角度协议，请先保存或下载当前成果，再刷新页面重新上传四张或五张原鞋照片。');
-  if (!['master', 'view', 'modify', 'repair', 'redesign'].includes(mode)) throw new Error('不支持的设计操作。');
+  if (!['master', 'view', 'modify', 'repair', 'redesign', 'restore_protected'].includes(mode)) throw new Error('不支持的设计操作。');
   if (!finishedViews.some(view => view.id === target) || ((mode === 'master' || mode === 'redesign') && target !== 'left_outer')) throw new Error('成品角度无效；每个成品必须有对应的已上传原鞋基准。');
   let roles: unknown;
   try { roles = JSON.parse(rawRoles); } catch { throw new Error('参考图片角度信息不完整。'); }
@@ -119,8 +120,9 @@ export function validateViewRequest(version: string, mode: string, target: strin
     .filter(role => role.startsWith('ORIGINAL_'))
     .map(role => role.slice('ORIGINAL_'.length).toLowerCase());
   const validMasterOriginals = mode === 'master' && originalIds.length === 1 && originalIds[0] === 'left_outer';
+  const validProtectedRestoreOriginal = mode === 'restore_protected' && originalIds.length === 1 && originalIds[0] === target;
   const validSupportingOriginals = mode !== 'master' && originalIds.length >= 4 && originalIds.length <= 5 && originalIds.includes('left_outer') && originalIds.includes(target) && new Set(originalIds).size === originalIds.length && originalIds.every(id => originalViews.some(view => view.id === id));
-  if (!validMasterOriginals && !validSupportingOriginals)
+  if (!validMasterOriginals && !validProtectedRestoreOriginal && !validSupportingOriginals)
     throw new Error('参考图片与角度角色不匹配，已停止发送，避免错误画布或角度。');
   const expected = expectedImageRoles(mode as ImageMode, target as FinishedViewId, originalIds);
   if (!Array.isArray(roles) || imageCount !== expected.length || JSON.stringify(roles) !== JSON.stringify(expected)) throw new Error('参考图片与角度角色不匹配，已停止发送，避免错误画布或角度。');
@@ -128,11 +130,11 @@ export function validateViewRequest(version: string, mode: string, target: strin
 }
 
 export function targetViewContract(target: FinishedViewId, mode: ImageMode) {
-  const masterRule = mode === 'redesign' ? 'There is no separate DESIGN_MASTER input: CURRENT_TARGET is the existing generated master to revise.' : 'DESIGN_MASTER is only a design-state reference, NEVER the camera or canvas for a different angle.';
+  const masterRule = mode === 'redesign' || mode === 'restore_protected' ? 'There is no separate DESIGN_MASTER input: CURRENT_TARGET is the existing generated image to revise.' : 'DESIGN_MASTER is only a design-state reference, NEVER the camera or canvas for a different angle.';
   const editIntensity = mode === 'master'
     ? 'STRUCTURE-REGISTRATION LOCK: first map every visible outer surface as editable solid, material-limited or protected, then perform a clearly visible and complete redesign. Shoe height and side-band thickness change emphasis only, never editable eligibility. Assign every significant editable solid region a role as primary, secondary, connected continuation or intentional supporting neutral. Do not leave an obvious editable island untouched by omission. Intentional neutral space must visibly connect through adjacent color, edge, value or material contrast. Preserve geometry and material texture while changing authorized surface appearance.'
     : 'PIXEL-REGISTRATION LOCK: perform a minimal in-place edit, not a product re-render.';
-  const common = `FIRST INPUT IS THE EDIT CANVAS: ${mode === 'modify' || mode === 'repair' || mode === 'redesign' ? 'CURRENT_TARGET; retain its pose and edit in place' : 'the named TARGET ORIGINAL; preserve its exact layout'}. ${masterRule} ${editIntensity} The output shoe outline must overlay the target original exactly. Do not move, rotate, widen, narrow, lengthen, shorten, reshape, crop, add or remove any shoe. Preserve every silhouette edge, sole contour, toe direction, heel width, opening, lace path, eyelet, original panel seam, logo identity/direction, spacing, overlap, shadow and visible occlusion. If the master conflicts with the target pose or hides a region, preserve the target and omit the hidden design instead of changing geometry. EDITABLE MIDSOLE-SIDEWALL RULE: the long broad vertical cupsole/midsole side band below the upper and above the ground-contact outsole, plus every non-metal embossed Logo on it, may carry the approved design; preserve its geometry, seams, stitching, texture and relief. HARD LOCK: copy the entire tongue including its label, trim and edges; the complete collar/foot-opening binding, piping and top rim nearest the lining; interior/lining; bottom ground-contact outsole and tread; and medial main panels unchanged from this target original. These locked areas are NOT design panels. The system checks gross silhouette registration after generation; fine boundaries still require human review. Use named image roles from the manifest, never infer a side from its list index. LEFT/RIGHT identify the wearer's physical shoes; OUTER/LATERAL is the little-toe side, INNER/MEDIAL the arch side. A view does not authorize new artwork. Only show the approved design on physically visible surfaces; occluded design stays occluded.\n`;
+  const common = `FIRST INPUT IS THE EDIT CANVAS: ${mode === 'modify' || mode === 'repair' || mode === 'redesign' || mode === 'restore_protected' ? 'CURRENT_TARGET; retain its pose and edit in place' : 'the named TARGET ORIGINAL; preserve its exact layout'}. ${masterRule} ${editIntensity} The output shoe outline must overlay the target original exactly. Do not move, rotate, widen, narrow, lengthen, shorten, reshape, crop, add or remove any shoe. Preserve every silhouette edge, sole contour, toe direction, heel width, opening, lace path, eyelet, original panel seam, logo identity/direction, spacing, overlap, shadow and visible occlusion. If the master conflicts with the target pose or hides a region, preserve the target and omit the hidden design instead of changing geometry. EDITABLE MIDSOLE-SIDEWALL RULE: the long broad vertical cupsole/midsole side band below the upper and above the ground-contact outsole, plus every non-metal embossed Logo on it, may carry the approved design; preserve its geometry, seams, stitching, texture and relief. HARD LOCK: copy the entire tongue including its label, trim and edges; the complete collar/foot-opening binding, piping and top rim nearest the lining; interior/lining; bottom ground-contact outsole and tread; and medial main panels unchanged from this target original. These locked areas are NOT design panels. The system checks gross silhouette registration after generation; fine boundaries still require human review. Use named image roles from the manifest, never infer a side from its list index. LEFT/RIGHT identify the wearer's physical shoes; OUTER/LATERAL is the little-toe side, INNER/MEDIAL the arch side. A view does not authorize new artwork. Only show the approved design on physically visible surfaces; occluded design stays occluded.\n`;
   const original = finishedViews.find(view => view.id === target)!.originalId!;
   const base = `TARGET ORIGINAL: ORIGINAL_${original.toUpperCase()}. Preserve this original's camera, crop, shoe count, exact pose, overlap, perspective, structure, seams, materials, lighting and white background. `;
   if (target === 'pair_45') return common + base + `Output exactly TWO shoes (one physical left shoe and one physical right shoe), never two left shoes, two right shoes or two pairs. Start from ORIGINAL_PAIR_45 and keep every shoe in its uploaded position; never substitute the master image or rearrange the pair to expose artwork. Silently identify each visible patch as LEFT/RIGHT plus OUTER/LATERAL or INNER/MEDIAL from the target original's toe direction, arch, overlap and shoe construction before transferring any design. Transfer the approved master design onto EVERY truly visible OUTER/LATERAL patch of both shoes, mirrored anatomically for the physical right shoe. Preserve EVERY visible INNER/MEDIAL main panel from ORIGINAL_PAIR_45 with no outer artwork, palette or panel recoloring. Transfer an approved toe-upper, exterior-heel and full-lace treatment consistently wherever that same physical region is visible; otherwise keep that region original. Occlusion remains exactly as uploaded. Before returning, verify all visible outer patches match one design state and no medial patch was designed.`;

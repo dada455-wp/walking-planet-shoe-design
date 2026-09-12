@@ -261,6 +261,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V2.90', date: '2026-09-12', title: '鞋舌鞋口强保护与局部恢复',
+    items: [
+      '母版生成末尾增加鞋舌、鞋舌标签、鞋口包边、靠近内里的上沿及内里最终负向遮罩，禁止邻近配色和图形延伸进入',
+      '“恢复鞋舌与鞋口边缘”改为独立局部恢复模式，只发送当前设计稿与对应原鞋，不再混入设计母版和其他角度',
+      '当前设计稿始终作为唯一输出画布，原鞋只作为指定保护区的颜色与纹理取样源，遮罩外必须保留现有设计',
+      '恢复操作禁止整鞋替换、重新渲染或清除鞋帮、Logo、鞋面、鞋头和后跟已经完成的设计',
+    ],
+  },
+  {
     version: 'V2.89', date: '2026-09-12', title: '趋势配色进入生成与开放重组',
     items: [
       '每日趋势和已启用设计资料中的结构化颜色正式进入批量选色，不再只作为随机视觉参考；资料越丰富，后续可用配色候选会自动增加',
@@ -3055,6 +3064,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   ) {
     const instruction = instructionOverride.trim();
     const selected = [...new Set(indices)].filter(index => index >= 0 && index < finishedViews.length);
+    const protectedAreaRestore = instructionOverride === RESTORE_TONGUE_COLLAR_PROMPT;
     if (!targetDraft || !instruction || !selected.length) return;
     if (!isCurrentDraft(targetDraft.viewVersion) || !targetDraft.originals || !validOriginalSet(targetDraft.originals)) {
       setMessage('该旧稿未绑定原鞋角度记录，保留下载；请用新版原鞋照片新建一批后返修。');
@@ -3071,22 +3081,23 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       });
       return { ...item, viewStatus: state };
     });
-    setMessage(
-      `GPT 正在原位返修 ${selected.length} 张图片，参考本款原鞋与主稿。`,
-    );
+    setMessage(protectedAreaRestore
+      ? 'GPT 正在只恢复鞋舌、鞋口边缘与内里，当前设计的其他区域保持不变。'
+      : `GPT 正在原位返修 ${selected.length} 张图片，参考本款原鞋与主稿。`);
     const workingViews = [...targetDraft.views];
     let failed = 0;
     for (const index of selected) {
       const source = workingViews[index];
       if (!source) continue;
       try {
+        const revisionMode = protectedAreaRestore ? 'restore_protected' as const : 'modify' as const;
         const designFile = await dataUrlToFile(source, `${targetDraft.id}-${index}.png`);
-        const masterFile = await dataUrlToFile(workingViews[0] || targetDraft.imageUrl!, `${targetDraft.id}-master.png`);
-        const plan = planDesignImages('modify', targetDraft.originals, masterFile, designFile, finishedViews[index].id);
+        const masterFile = protectedAreaRestore ? undefined : await dataUrlToFile(workingViews[0] || targetDraft.imageUrl!, `${targetDraft.id}-master.png`);
+        const plan = planDesignImages(revisionMode, targetDraft.originals, masterFile, designFile, finishedViews[index].id);
         const image = await callDesignApiWithGeometry(
           {
             ...plan.fields,
-            mode: 'modify',
+            mode: revisionMode,
             theme: targetDraft.name,
             styleDirective: draftStyleDirective(targetDraft),
             dna: targetDraft.dna,
@@ -3292,7 +3303,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V2.89</span>
+              开发日志 <span>V2.90</span>
           </Button>
         )}
         <Button

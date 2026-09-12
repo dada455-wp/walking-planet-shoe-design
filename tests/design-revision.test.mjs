@@ -39,6 +39,9 @@ test('finished images support visible single and selected-only downloads', () =>
 
 test('tongue and collar recovery also updates the current left-outer slot in place', () => {
   assert.match(page, /revise\(\[0\], RESTORE_TONGUE_COLLAR_PROMPT\)/);
+  assert.match(page, /protectedAreaRestore \? 'restore_protected' as const : 'modify' as const/);
+  assert.match(page, /protectedAreaRestore \? undefined : await dataUrlToFile/);
+  assert.match(page, /只恢复鞋舌、鞋口边缘与内里/);
   assert.match(page, /不会新增修改稿/);
   assert.match(page, /只更新当前稿的左外侧原位置/);
 });
@@ -99,7 +102,7 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
 });
 
 test('provider pressure is staggered and failures explain their actual stage', () => {
-  assert.match(page, /开发日志 <span>V2\.89<\/span>/);
+  assert.match(page, /开发日志 <span>V2\.90<\/span>/);
   assert.match(page, /RELAY_PRESSURE_COOLDOWN_MS = 30 \* 1000/);
   assert.match(page, /RELAY_PRESSURE_STAGGER_MS = 12 \* 1000/);
   assert.match(page, /noteRelayPressure\(response\.status, response\)/);
