@@ -260,6 +260,16 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V2.83', date: '2026-09-12', title: '开放中腰中央承载面并保护材料缝隙',
+    items: [
+      '三条纹之间及后方完整可见的中腰中央承载面列为可设计区域，不再因打孔、条纹间隔或材料缝隙被刻意留白',
+      '打孔闭合皮革、合成革或织物不会仅因看见孔洞被误判为不可设计网面；真实开放网面也可按材料特性接受局部颜色或图形',
+      '颜色、色块、笔触和图形只落在真实材料、纤维或实体衬底上；保留孔洞与物理空隙，跨缝表达在空隙处断开并于下一表面对位延续',
+      '中腰中央承载面、三条纹、外侧 Logo、周围皮革裁片和中底侧墙可分别使用不同颜色与表达，同时保持原层叠、开孔、接缝和品牌结构',
+      '将新增规则并入单一自动设计顺序和统一材质边界，避免“中央可设计”与旧网面保护规则互相覆盖',
+    ],
+  },
+  {
     version: 'V2.82', date: '2026-09-12', title: '按实图重新定义鞋帮为中底外侧宽带',
     items: [
       '根据设计者标注实图，鞋帮在本平台特指鞋面下方、接地外底上方的整条中底外侧宽带／侧墙，不再指中腰或后腰鞋面裁片',
@@ -1245,7 +1255,7 @@ function creativeNonce() {
 function draftStyleDirective(draft: Draft) {
   const saved = draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
   if (/UPPER-LOGO REQUIRED/.test(saved)) return saved;
-  const common = ' 批次表面要求=MIDSOLE-SIDEWALL REQUIRED：设计者所说的“鞋帮”特指鞋面下方、最底部接地外底上方的整条中底外侧宽带／侧墙，包括其上的压印或浮雕 Logo。本稿必须在这条宽带的大面积区域产生清楚可见的改色、渐变、喷绘、画图或表面设计；白色、米色、黑色、蓝色或其他原色都不能成为整条留白理由。可设计外侧品牌区域还包括：鞋面上的 Logo／文字、三条纹等原有品牌构成、中央大块 Logo 承载面、周围皮革包边、前掌与后腰外侧裁片。所有非金属 Logo 和品牌构成都可以分别改色、渐变、描边或形成不同表面反差，不要求全部同色；但必须保留原形、字形、拼写、数量、排列、比例、方向、开孔和凹凸结构。只有金属 Logo 保持原金属色。最底部真实接地外底与底纹保持原样。 批次表面焦点=MIDSOLE-SIDEWALL CANVAS：整条中底外侧宽带是每稿必须完成的设计画布，其他外侧可设计区域由主风格自由组合。';
+  const common = ' 批次表面要求=MIDSOLE-SIDEWALL REQUIRED：设计者所说的“鞋帮”特指鞋面下方、最底部接地外底上方的整条中底外侧宽带／侧墙，包括其上的压印或浮雕 Logo。本稿必须在这条宽带的大面积区域产生清楚可见的改色、渐变、喷绘、画图或表面设计；白色、米色、黑色、蓝色或其他原色都不能成为整条留白理由。可设计外侧品牌区域还包括：鞋面上的 Logo／文字、三条纹等原有品牌构成、三条纹之间及后方完整可见的中腰中央承载面、中央大块 Logo 承载面、周围皮革包边、前掌与后腰外侧裁片。中腰中央承载面不能因为打孔、条纹间隔或材料缝隙被刻意留白；颜色和图形落在真实材料上，保留所有孔洞与物理缝隙，跨缝表达按相邻表面分段对位延续。所有非金属 Logo 和品牌构成都可以分别改色、渐变、描边或形成不同表面反差，不要求全部同色；但必须保留原形、字形、拼写、数量、排列、比例、方向、开孔和凹凸结构。只有金属 Logo 保持原金属色。最底部真实接地外底与底纹保持原样。 批次表面焦点=MIDSOLE-SIDEWALL CANVAS：整条中底外侧宽带是每稿必须完成的设计画布，其他外侧可设计区域由主风格自由组合。';
   return `${saved}${common}`;
 }
 function currentLiveRules(entries: LibraryEntry[]) {
@@ -1308,12 +1318,12 @@ function draftSeed(
     const strapFilter = strapPhotoPrefilter(targetStructure);
     const strapTreatment = `本款不增加绑带；${strapFilter.note}`;
     const innerViewRule = '左右内侧主体不设计；左内侧仅按“左内侧可见延续”处理鞋头鞋面或外后跟，其余区域直接使用上传原图';
-    const upperLogoRequirement = '批次表面要求=MIDSOLE-SIDEWALL REQUIRED：设计者所说的“鞋帮”特指鞋面下方、最底部接地外底上方的整条中底外侧宽带／侧墙，包括其上的压印或浮雕 Logo。本稿必须在这条宽带的大面积区域产生清楚可见的改色、渐变、喷绘、画图或表面设计；白色、米色、黑色、蓝色或其他原色都不能成为整条留白理由。可设计外侧品牌区域还包括：鞋面上的 Logo／文字、三条纹等原有品牌构成、中央大块 Logo 承载面、周围皮革包边、前掌与后腰外侧裁片。所有非金属 Logo 和品牌构成都可以分别改色、渐变、描边或形成不同表面反差，不要求全部同色，也不能保持同色隐形；但必须保留原形、字形、拼写、数量、排列、比例、方向、开孔和凹凸结构。只有金属 Logo 保持原金属色。最底部真实接地外底与底纹保持原样。';
+    const upperLogoRequirement = '批次表面要求=MIDSOLE-SIDEWALL REQUIRED：设计者所说的“鞋帮”特指鞋面下方、最底部接地外底上方的整条中底外侧宽带／侧墙，包括其上的压印或浮雕 Logo。本稿必须在这条宽带的大面积区域产生清楚可见的改色、渐变、喷绘、画图或表面设计；白色、米色、黑色、蓝色或其他原色都不能成为整条留白理由。可设计外侧品牌区域还包括：鞋面上的 Logo／文字、三条纹等原有品牌构成、三条纹之间及后方完整可见的中腰中央承载面、中央大块 Logo 承载面、周围皮革包边、前掌与后腰外侧裁片。中腰中央承载面不能因打孔、条纹间隔或材料缝隙被当成保护区；颜色和图形只落在真实材料上，保留孔洞和缝隙，跨缝表达按相邻材料分段对位延续。所有非金属 Logo 和品牌构成都可以分别改色、渐变、描边或形成不同表面反差，不要求全部同色，也不能保持同色隐形；但必须保留原形、字形、拼写、数量、排列、比例、方向、开孔和凹凸结构。只有金属 Logo 保持原金属色。最底部真实接地外底与底纹保持原样。';
     const batchSurfaceFocus = `${upperLogoRequirement} 批次表面焦点=MIDSOLE-SIDEWALL CANVAS：整条中底外侧宽带是每稿必须完成的设计画布，不是候选项；其他外侧可设计区域由唯一主风格自由组合，可使用不同颜色和不同表达方式形成层级。`;
     const toe = '鞋头前包边保持原样；鞋头鞋面属于可设计区域，是否参与及参与程度由唯一主风格的整体构图决定';
     const leftInnerContinuity = '左内侧可见延续：无需生成；左内侧直接使用上传原图';
     const reference = assignedReference || (library.length ? library[randomIndex(library.length)] : undefined);
-    const logoStrategy = 'Logo策略：逐一识别外侧鞋面 Logo／文字、三条纹等原有品牌构成、中央 Logo 承载面，以及中底侧墙上的压印／浮雕 Logo。所有非金属 Logo 与品牌构成都可分别使用主色、辅助色、强调色、渐变、表面效果或对比描边，不要求同色；可在不进入保护区且保持识别的前提下适度等比放大。金属 Logo 保留原金属色并由周围反差突出。原形、比例、字形、拼写、顺序、间距、方向、数量、开孔、凹凸结构和品牌识别严格不变。';
+    const logoStrategy = 'Logo策略：逐一识别外侧鞋面 Logo／文字、三条纹等原有品牌构成、三条纹之间及后方完整可见的中腰中央承载面、中央 Logo 承载面，以及中底侧墙上的压印／浮雕 Logo。中腰中央承载面是可设计表面，不默认留白；在真实材料上分段落色并保留孔洞、条纹间隙、接缝和层叠。所有非金属 Logo 与品牌构成都可分别使用主色、辅助色、强调色、渐变、表面效果或对比描边，不要求同色；可在不进入保护区且保持识别的前提下适度等比放大。金属 Logo 保留原金属色并由周围反差突出。原形、比例、字形、拼写、顺序、间距、方向、数量、开孔、凹凸结构和品牌识别严格不变。';
     savedDna = reference?.designDna ? {
       ...reference.designDna,
       expression: theme?.visualLanguage || reference.designDna.expression,
@@ -1328,7 +1338,7 @@ function draftSeed(
     const marketDirection = '款型方向=AI 根据上传原鞋的鞋楦量感、轮廓、比例和整体气质判断男款、女款或中性；证据不足时采用中性表达。该判断只调整主风格的力度、曲线、尺度和色彩重量，不套用“粉色等于女款、深色等于男款”等刻板模板。';
     const colorBrief = color ? colorDnaPrompt(color, baseTone, wholePanelMode) : `根据原鞋${baseToneLabel}选择能强化主风格及其意义的配色`;
     const expressionMethod = theme?.craftDirection || '由主风格选择合适的喷涂、手绘、做旧、喷墨或表面处理';
-    const surfaceBoundary = `材质边界：设计者手动确认材质=${materialBrief || '未选择'}。材质只用于判断现有表面能否改色、图形能否落地及哪些区域必须保护；不得用材质反向选择主风格、颜色或构图。网布、飞织和开放针织保持原底色为主，只允许局部低覆盖处理；皮革、合成革、TPU／塑件、非接地橡胶和适配闭合织物可按主风格处理完整原裁片。中底外侧宽带／侧墙及其非金属压印 Logo 明确可设计，不受“鞋底保护”影响；只保护最底部接地外底与底纹。保留纹理、开孔、车线、反光、压纹和原结构。`;
+    const surfaceBoundary = `材质边界：设计者手动确认材质=${materialBrief || '未选择'}。材质只决定颜色与图形如何落在真实表面，不得反向选择或否决主风格、颜色和构图。三条纹之间及后方的中腰中央承载面明确可设计；打孔闭合皮革、合成革或织物不能只因看见孔洞就误判为保护网面。真实开放网布、飞织和针织的颜色落在纤维或实体衬底上并保留开口；任何跨缝色块、笔触或图形都要在物理空隙处断开，再在下一块材料上对位延续，不能填平或悬空跨越缝隙。皮革、麂皮、合成革、TPU／塑件、非接地橡胶和织物均可按实际材质表达设计。中底外侧宽带／侧墙及其非金属压印 Logo 明确可设计，不受“鞋底保护”影响；只保护最底部接地外底与底纹。保留纹理、开孔、车线、反光、压纹和原结构。`;
     const fixedStyleBrief = fixedStyleExpression
       ? `风格意义=${fixedStyleExpression.meaning}；风格核心形式=${fixedStyleExpression.fixedForms}；${fixedStyleExpression.symbolRule}。`
       : '';
@@ -3190,7 +3200,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.82</span>
+            开发日志 <span>V2.83</span>
           </Button>
         )}
         <Button

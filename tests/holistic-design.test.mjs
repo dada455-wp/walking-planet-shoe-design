@@ -11,7 +11,7 @@ test('draft generation is style-led with shoe-base color and a subordinate expre
   assert.match(page, /唯一主风格=/);
   assert.match(page, /原鞋主色=\$\{baseToneLabel\}/);
   assert.match(page, /依据原鞋主色选择能突出该风格及其意义的配色/);
-  assert.match(page, /材质只用于判断现有表面能否改色/);
+  assert.match(page, /材质只决定颜色与图形如何落在真实表面/);
   assert.match(page, /表达方式=\$\{expressionMethod\}/);
   assert.match(page, /表达方式不得反过来决定风格、颜色或构图/);
   assert.doesNotMatch(page, /assignedColorReference|materialCompatibleTechniques|techniqueA/);
@@ -29,13 +29,13 @@ test('obsolete parallel design templates are removed from the active page', () =
   assert.match(migration, /不增加物理裁片、五金、开孔或换材/);
 });
 
-test('mesh and open knit stay original-base local thin-spray surfaces across DNA and image prompts', () => {
+test('central perforated backing is editable while real mesh openings and gaps remain physically open', () => {
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
   const library = read('app/api/library/route.ts');
   const migration = read('drizzle/0017_v260_mesh_thin_spray_protection.sql');
-  for (const phrase of ['网布、飞织和开放针织保持原底色为主', '皮革、合成革、TPU／塑件、非接地橡胶和适配闭合织物可按主风格处理完整原裁片']) assert.ok(page.includes(phrase), phrase);
-  for (const phrase of ['Open mesh, engineered mesh, Flyknit and open knit', 'original base color dominant', 'only localized low-coverage treatment']) assert.ok(route.includes(phrase), phrase);
+  for (const phrase of ['三条纹之间及后方的中腰中央承载面明确可设计', '打孔闭合皮革、合成革或织物不能只因看见孔洞就误判为保护网面', '跨缝色块、笔触或图形都要在物理空隙处断开']) assert.ok(page.includes(phrase), phrase);
+  for (const phrase of ['complete central midfoot backing visible between and behind original stripes is editable', 'perforated closed leather, synthetic leather or textile is not protected open mesh', 'keep openings transparent', 'never fill a void or bridge pigment across a gap']) assert.ok(route.includes(phrase), phrase);
   for (const text of [library, migration]) {
     for (const phrase of ['网面原底色与局部薄喷保护', '禁止整片均匀改色、大面积渐变和高覆盖喷涂', '局部低覆盖、低密度薄喷']) assert.ok(text.includes(phrase), phrase);
   }
@@ -69,7 +69,9 @@ test('every draft designs the user-defined midsole side band and all non-metal o
   assert.doesNotMatch(active, /hasEligibleGraphicCanvas/);
   assert.match(active, /鞋面下方、最底部接地外底上方的整条中底外侧宽带／侧墙/);
   assert.match(active, /整条中底外侧宽带是每稿必须完成的设计画布，不是候选项/);
-  assert.match(active, /鞋面上的 Logo／文字、三条纹等原有品牌构成、中央大块 Logo 承载面/);
+  assert.match(active, /鞋面上的 Logo／文字、三条纹等原有品牌构成、三条纹之间及后方完整可见的中腰中央承载面、中央大块 Logo 承载面/);
+  assert.match(active, /中腰中央承载面不能因打孔、条纹间隔或材料缝隙被当成保护区/);
+  assert.match(active, /跨缝表达按相邻材料分段对位延续/);
   assert.match(active, /不要求全部同色/);
   assert.match(active, /图形与符号策略=完全由“\$\{theme\?\.name \|\| '主风格'\}”及其文化意义决定/);
   assert.match(page, /批次表面要求=MIDSOLE-SIDEWALL REQUIRED/);
@@ -88,6 +90,9 @@ test('every draft designs the user-defined midsole side band and all non-metal o
   assert.match(route, /never substitute a right-side view/);
   assert.match(route, /Metal Logo hardware is the only Logo recolor exception/);
   assert.match(route, /original three stripes or equivalent elements/);
+  assert.match(route, /complete central midfoot backing visible between and behind the stripes/);
+  assert.match(route, /must not be treated as a protected blank/);
+  assert.match(route, /Keep holes and material gaps open/);
   assert.match(route, /different zones may use different colors and expressions/);
   assert.match(route, /Preserve only the bottom ground-contact outsole and tread color/);
 });

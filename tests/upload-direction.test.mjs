@@ -60,8 +60,7 @@ test('generation follows one automatic decision chain and material only defines 
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   assert.match(page, /hasEligibleWholePanelSurface/);
   assert.match(page, /唯一执行顺序：1分析原鞋结构、裁片、所有 Logo 与品牌构成；2锁定设计者定义的鞋帮=中底外侧宽带／侧墙；3读取原鞋主色系=.*4判断男款／女款／中性方向；5确定唯一主风格=.*6依据原鞋主色选择能突出该风格及其意义的配色=.*7完成整体构图.*8最后选择喷涂、手绘、做旧、喷墨等表达方式/s);
-  assert.match(page, /材质只用于判断现有表面能否改色、图形能否落地及哪些区域必须保护/);
-  assert.match(page, /不得用材质反向选择主风格、颜色或构图/);
+  assert.match(page, /材质只决定颜色与图形如何落在真实表面，不得反向选择或否决主风格、颜色和构图/);
   assert.doesNotMatch(page, /materialCompatibleTechniques|directionPrompt\(direction\)|audienceCandidatesForDirection/);
   assert.match(page, /任何品牌的快速鞋带、细绳锁扣、弹性速系与旋钮钢索系统都保持上传原样/);
 });

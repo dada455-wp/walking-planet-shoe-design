@@ -247,7 +247,9 @@ test('full-panel master prompt permits one independent focus or several complete
   const result = await response.json();
   assert.match(result.prompt, /MATERIAL IS AN EDITABLE-SURFACE BOUNDARY ONLY/);
   assert.match(result.prompt, /it never chooses the style, palette, composition or expression/);
-  assert.match(result.prompt, /OPEN MESH, ENGINEERED MESH, FLYKNIT AND OPEN KNIT keep their uploaded base dominant/);
+  assert.match(result.prompt, /complete central midfoot backing visible between and behind original stripes is editable/);
+  assert.match(result.prompt, /perforated closed leather, synthetic leather or textile is not protected open mesh/);
+  assert.match(result.prompt, /Split every crossing color field, brushstroke or graphic at physical gaps/);
   assert.match(result.prompt, /palette must come from the uploaded shoe's base color/);
 });
 
@@ -320,8 +322,9 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.match(outbound.get('prompt'), /entire tongue and tongue label, collar\/foot-opening edge, lining\/interior/);
         assert.match(outbound.get('prompt'), /toe upper may be recolored/);
         assert.match(outbound.get('prompt'), /Material only defines editable surface boundaries/);
-        assert.match(outbound.get('prompt'), /Open mesh, engineered mesh, Flyknit and open knit keep their original base color dominant/);
-        assert.match(outbound.get('prompt'), /Suede accepts only small light spray or local brush detail/);
+        assert.match(outbound.get('prompt'), /perforated closed leather, synthetic leather or textile midfoot backing is an editable design surface/);
+        assert.match(outbound.get('prompt'), /keep every hole and physical gap open/);
+        assert.match(outbound.get('prompt'), /Leather, suede, textile, TPU\/plastic and non-ground-contact rubber surfaces may carry the design/);
         assert.match(outbound.get('prompt'), /Keep every original Logo and brand construction recognizable/);
         assert.match(outbound.get('prompt'), /midsole-sidewall embossed\/debossed Logos as separate editable surfaces/);
         assert.match(outbound.get('prompt'), /quick-lace, cord lock, elastic speed-lace and dial-cable system exactly as uploaded/);
