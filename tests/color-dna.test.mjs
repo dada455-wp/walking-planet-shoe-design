@@ -23,6 +23,7 @@ test('black and white shoes each receive ten distinct premium color DNAs', () =>
   assert.ok(coloredShoePlan.every(item => item.ratio.startsWith('原鞋主色')));
   for (const name of ['黑底Tiffany蓝描边','黑底电光蓝','黑底古金','白底Tiffany蓝银','白底彩虹渐变'])
     assert.ok(colorDnaLibrary.some(item => item.name === name), name);
+  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /配色是本稿第一创作依据/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /已取得Tiffany蓝颜色使用许可/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /颜色许可不等于品牌标识许可/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', true), /存在适合承载完整色面的实体裁片/);
@@ -31,12 +32,38 @@ test('black and white shoes each receive ten distinct premium color DNAs', () =>
   assert.equal(colorDistributionSimilarity([1, 0, 0], [0, 1, 0]), 0);
 });
 
+test('active daily trend palettes enter generation and mix independently from styles', () => {
+  const trend = {
+    id: 'trend-current-1', name: '当日海岸色', category: 'trend', status: 'active',
+    palette: [], techniques: ['透明叠色'], emotion: ['清爽'], trendScore: 9.6, updatedAt: '2026-09-12',
+    designDna: {
+      colors: [
+        { role: '主色', name: '潮汐蓝', hex: '#197C9B', percent: 65 },
+        { role: '强调色', name: '日落橙', hex: '#F06A35', percent: 35 },
+      ],
+      colorRelation: '冷暖互补，以蓝为主、橙为焦点', expression: '清楚冷暖边界',
+    },
+  };
+  const plan = buildBatchColorPlan(designStyleThemes.slice(0, 6), 'white', cyclingRandom(), [trend]);
+  assert.equal(plan.length, 6);
+  assert.ok(plan.some(item => item.sourceId === trend.id));
+  assert.ok(plan.some(item => item.sourceKind === 'curated'));
+  assert.deepEqual(plan.slice(0, 3).map(item => item.selectionMode), ['single-accent', 'two-color', 'multi-color']);
+  const trendPrompt = colorDnaPrompt(plan.find(item => item.sourceId === trend.id), 'white');
+  assert.match(trendPrompt, /每日趋势资料/);
+  assert.match(trendPrompt, /潮汐蓝/);
+  assert.match(trendPrompt, /颜色与风格、主题、参考图是独立种子/);
+});
+
 test('generation uses shoe-base color planning directly instead of a second color reference', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
-  assert.match(page, /await detectShoeBaseTone/);
-  assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex\)/);
-  assert.match(page, /认证配色=\$\{colorBrief\}/);
-  assert.match(page, /colorDnaPrompt\(color, baseTone, wholePanelMode\)/);
+  assert.match(page, /await analyzeShoeBaseColor/);
+  assert.match(page, /原图像素初步识别/);
+  assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources\)/);
+  assert.match(page, /const recentlyUsedColorSources = new Set/);
+  assert.doesNotMatch(page, /target-unclassified', creativeNonce\(\)/);
+  assert.match(page, /\$\{creationMode\}\$\{colorBrief\}/);
+  assert.match(page, /colorDnaPrompt\(color, baseTone, wholePanelMode, baseColorEvidence\)/);
   assert.doesNotMatch(page, /crossDna|assignedColorReference|rawColorReferencePlan/);
   assert.match(page, /colorDistributionSimilarity\(existing, colorSignature\) >= 0\.985/);
   assert.match(page, /与同批方案可能相似；成图已直接展示/);

@@ -60,10 +60,10 @@ test('generation follows one automatic decision chain and material only defines 
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   assert.match(page, /hasEligibleWholePanelSurface/);
   assert.match(page, /单一生成流程：1分析原始左外侧鞋型、全部真实表面及保护边界/);
-  assert.match(page, /2读取原鞋主色和男款／女款／中性倾向/);
-  assert.match(page, /3完整执行本稿认证风格、配色、主题及参考关系/);
+  assert.match(page, /2读取原鞋主色，并从每日趋势和认证配色资料中选择兼容的一种或多种颜色/);
+  assert.match(page, /3判断男款／女款／中性倾向，选择能让该配色表达清楚的认证风格、主题和参考构图/);
   assert.match(page, /4按可见面积和鞋体结构完成主形、辅助呼应、Logo／鞋帮关系及细节层级/);
-  assert.match(page, /6从鞋头到后跟、鞋面到侧墙检查遗漏、物理缝隙和“只有配色、没有设计”的问题/);
+  assert.match(page, /6从鞋头到后跟、鞋面到侧墙检查遗漏、物理缝隙、配色重复和“只有配色、没有设计”的问题/);
   assert.match(page, /材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图/);
   assert.doesNotMatch(page, /materialCompatibleTechniques|directionPrompt\(direction\)|audienceCandidatesForDirection/);
   assert.match(page, /任何品牌的快速鞋带、细绳锁扣、弹性速系与旋钮钢索系统都保持上传原样/);

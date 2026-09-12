@@ -12,11 +12,11 @@ test('certified designs lead each batch and exploration grows gradually', () => 
   ]);
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
-  assert.match(page, /创作模式=CERTIFIED-DESIGN-EXECUTION/);
-  assert.match(page, /创作模式=GRADUAL-DESIGN-EXPLORATION/);
-  assert.match(page, /直接、完整执行认证风格/);
-  assert.match(page, /完整保留认证风格/);
-  assert.match(route, /CERTIFIED DESIGN BRIEF/);
+  assert.match(page, /创作模式=LIBRARY-RECOMBINATION/);
+  assert.match(page, /创作模式=GRADUAL-LIBRARY-EXTENSION/);
+  assert.match(page, /可交叉重组的独立种子/);
+  assert.match(page, /渐进变化一次/);
+  assert.match(route, /LIBRARY-GROUNDED DESIGN BRIEF/);
   assert.match(route, /change only the one named axis/);
 });
 
@@ -25,9 +25,9 @@ test('approved style, color, theme and references remain the foundation', () => 
   const color = read('lib/color-dna.ts');
   assert.match(page, /认证参考=/);
   assert.match(page, /保留认证设计依据/);
-  assert.match(color, /认证配色：/);
-  assert.match(color, /主要颜色、综合色彩关系和主题身份/);
-  assert.match(color, /GRADUAL-DESIGN-EXPLORATION/);
+  assert.match(color, /配色是本稿第一创作依据/);
+  assert.match(color, /颜色与风格、主题、参考图是独立种子/);
+  assert.match(color, /GRADUAL-LIBRARY-EXTENSION/);
   assert.doesNotMatch(page, /const conceptModes|const audienceProfiles|const symbolFamilies|const toeTreatments|const wholePanelUpperSystems|const styleSystems|const palettes/);
 });
 
@@ -57,7 +57,7 @@ test('physical rules stay in one production boundary and do not choose creativit
 test('old drafts keep their approved combination and expression remains subordinate', () => {
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
-  assert.match(page, /CERTIFIED-DESIGN-EXECUTION\|GRADUAL-DESIGN-EXPLORATION/);
+  assert.match(page, /LIBRARY-RECOMBINATION\|GRADUAL-LIBRARY-EXTENSION/);
   assert.match(page, /现有稿不强制重新发明主题/);
   assert.match(page, /表达方式候选=/);
   assert.match(route, /Expression methods are selected only after the design exists/);

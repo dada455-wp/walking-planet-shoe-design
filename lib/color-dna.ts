@@ -9,12 +9,36 @@ export type ColorDna = {
   placement: string;
   finish: string;
   styleAffinity: readonly string[];
+  sourceKind?: 'curated' | 'library';
+  sourceKey?: string;
+  sourceId?: string;
+  sourceLabel?: string;
+  colorRelation?: string;
+  selectionMode?: 'single-accent' | 'two-color' | 'multi-color';
+  structuredColors?: { role: string; name: string; hex: string; percent: number }[];
+};
+
+export type ColorLibrarySeed = {
+  id: string;
+  name: string;
+  category: string;
+  status: string;
+  palette: string[];
+  techniques: string[];
+  emotion: string[];
+  trendScore: number;
+  updatedAt: string;
+  designDna?: {
+    colors: { role: string; name: string; hex: string; percent: number }[];
+    colorRelation: string;
+    expression: string;
+  };
 };
 
 const black = (name: string, colors: string, ratio: string, placement: string, finish: string, styleAffinity: readonly string[]): ColorDna =>
-  ({ name, base: 'black', colors, ratio, placement, finish, styleAffinity });
+  ({ name, base: 'black', colors, ratio, placement, finish, styleAffinity, sourceKind: 'curated', sourceKey: `curated:${name}`, sourceLabel: '认证配色库' });
 const white = (name: string, colors: string, ratio: string, placement: string, finish: string, styleAffinity: readonly string[]): ColorDna =>
-  ({ name, base: 'white', colors, ratio, placement, finish, styleAffinity });
+  ({ name, base: 'white', colors, ratio, placement, finish, styleAffinity, sourceKind: 'curated', sourceKey: `curated:${name}`, sourceLabel: '认证配色库' });
 
 export const colorDnaLibrary: readonly ColorDna[] = [
   black('黑底Tiffany蓝描边', '原黑＋Tiffany蓝＋极少冷银', '黑 72% / Tiffany蓝 20% / 银 8%', 'Tiffany蓝用于 Logo 完整描边、外侧鞋帮一条主路径；普通鞋带可整条离鞋染色或换新，任何快速鞋带保持原样；银只作细小节点', '哑光黑与清亮Tiffany蓝形成光泽反差', ['甜酷','极简主义','简约','街头','法式']),
@@ -44,34 +68,106 @@ export const colorDnaLibrary: readonly ColorDna[] = [
   white('白底黑金极简', '原白＋深黑＋香槟金', '白 70% / 黑 23% / 金 7%', '黑色建立唯一主形，金色仅用于 Logo 细描边或一个终止点', '精确遮罩、细金线与大留白', ['极简主义','简约','法式']),
 ];
 
-export function buildBatchColorPlan(themes: readonly DesignStyleTheme[], baseTone: ShoeBaseTone, randomIndex: (length: number) => number) {
-  const preferred = baseTone === 'other' ? [...colorDnaLibrary] : colorDnaLibrary.filter(item => item.base === baseTone);
-  const result: ColorDna[] = [];
-  let available = [...preferred];
-  for (const theme of themes) {
-    if (!available.length) available = [...preferred];
-    const matching = available.filter(item => item.styleAffinity.includes(theme.name));
-    const candidates = matching.length ? matching : available;
-    const selected = candidates[Math.max(0, Math.min(candidates.length - 1, randomIndex(candidates.length)))];
-    result.push(baseTone === 'other' ? {
-      ...selected,
-      name: `原鞋主色适配 · ${selected.name}`,
-      colors: selected.colors.replace(/原黑|原白|米白／原白|奶油白|暖白/g, '保留原鞋主色'),
-      ratio: selected.ratio.replace(/^(黑|白|米白|奶油白|暖白)/, '原鞋主色'),
-      placement: selected.placement
-        .replace(/黑色|白色|白底|黑底|米白/g, '原鞋主色')
-        .replace(/保持黑色/g, '保留原鞋主色'),
-    } : selected);
-    available = available.filter(item => item.name !== selected.name);
+function shuffled<T>(items: readonly T[], randomIndex: (length: number) => number) {
+  const result = [...items];
+  for (let end = result.length - 1; end > 0; end--) {
+    const raw = randomIndex(end + 1);
+    const index = Number.isInteger(raw) ? Math.max(0, Math.min(end, raw)) : 0;
+    [result[end], result[index]] = [result[index], result[end]];
   }
   return result;
 }
 
-export function colorDnaPrompt(color: ColorDna, detectedBase: ShoeBaseTone, wholePanel = false) {
+function libraryColorDna(entry: ColorLibrarySeed, baseTone: ShoeBaseTone): ColorDna | undefined {
+  const structured = entry.designDna?.colors?.filter(color => color.name && /^#[\da-f]{6}$/i.test(color.hex));
+  const palette = structured?.length
+    ? structured.map(color => `${color.role} ${color.name} ${color.hex}`).join(' / ')
+    : entry.palette.filter(Boolean).join(' / ');
+  if (!palette) return undefined;
+  const ratio = structured?.length
+    ? structured.map(color => `${color.name} ${color.percent}%`).join(' / ')
+    : '以原鞋主色为底，按当前鞋型重新确定主色、辅助色和强调色面积';
+  return {
+    name: `${entry.category === 'trend' ? '每日趋势' : '设计资料'} · ${entry.name}`,
+    base: baseTone === 'black' ? 'black' : 'white',
+    colors: palette,
+    ratio,
+    placement: '颜色落位不继承参考鞋；先匹配原鞋主色，再按当前鞋的真实可设计区域重新组织',
+    finish: entry.techniques.join('、') || entry.designDna?.expression || '由整体设计选择合适的表面表达',
+    styleAffinity: entry.emotion,
+    sourceKind: 'library',
+    sourceKey: `library:${entry.id}`,
+    sourceId: entry.id,
+    sourceLabel: `${entry.category === 'trend' ? '每日趋势资料' : '已启用设计资料'}「${entry.name}」`,
+    colorRelation: entry.designDna?.colorRelation || '依据资料中的综合色彩关系，并与原鞋主色校准',
+    structuredColors: structured?.map(color => ({ ...color })),
+  };
+}
+
+function adaptToBase(color: ColorDna, baseTone: ShoeBaseTone): ColorDna {
+  if (baseTone !== 'other' || color.sourceKind === 'library') return color;
+  return {
+    ...color,
+    name: `原鞋主色适配 · ${color.name}`,
+    colors: color.colors.replace(/原黑|原白|米白／原白|奶油白|暖白/g, '保留原鞋主色'),
+    ratio: color.ratio.replace(/^(黑|白|米白|奶油白|暖白)/, '原鞋主色'),
+    placement: color.placement.replace(/黑色|白色|白底|黑底|米白/g, '原鞋主色').replace(/保持黑色/g, '保留原鞋主色'),
+  };
+}
+
+export function buildBatchColorPlan(
+  themes: readonly DesignStyleTheme[],
+  baseTone: ShoeBaseTone,
+  randomIndex: (length: number) => number,
+  librarySeeds: readonly ColorLibrarySeed[] = [],
+  excludedSourceKeys: ReadonlySet<string> = new Set(),
+) {
+  const baseMatched = baseTone === 'other' ? [...colorDnaLibrary] : colorDnaLibrary.filter(item => item.base === baseTone);
+  const unusedCurated = baseMatched.filter(item => !excludedSourceKeys.has(item.sourceKey || ''));
+  const preferred = unusedCurated.length ? unusedCurated : baseMatched;
+  const eligibleLibrary = librarySeeds.filter(entry => entry.status === 'active' && entry.category !== 'rule' && entry.category !== 'material');
+  const toColorDna = (entries: readonly ColorLibrarySeed[]) => shuffled(entries, randomIndex)
+    .sort((left, right) => right.trendScore - left.trendScore || right.updatedAt.localeCompare(left.updatedAt))
+    .map(entry => libraryColorDna(entry, baseTone))
+    .filter((item): item is ColorDna => Boolean(item));
+  // Daily trend colors lead the live source queue; other approved library colors
+  // follow it. Random order is retained among entries with the same trend weight.
+  const liveAll = [
+    ...toColorDna(eligibleLibrary.filter(entry => entry.category === 'trend')),
+    ...toColorDna(eligibleLibrary.filter(entry => entry.category !== 'trend')),
+  ];
+  const unusedLive = liveAll.filter(item => !excludedSourceKeys.has(item.sourceKey || ''));
+  const live = unusedLive.length ? unusedLive : liveAll;
+  const result: ColorDna[] = [];
+  let liveAvailable = [...live];
+  let curatedAvailable = shuffled(preferred, randomIndex);
+  for (let index = 0; index < themes.length; index++) {
+    if (!liveAvailable.length) liveAvailable = [...live];
+    if (!curatedAvailable.length) curatedAvailable = shuffled(preferred, randomIndex);
+    // Current library evidence enters every batch. Curated palettes remain in use,
+    // but neither source is permanently bound to a style or theme.
+    const useLive = Boolean(liveAvailable.length) && (index % 2 === 0 || !curatedAvailable.length);
+    const pool = useLive ? liveAvailable : curatedAvailable;
+    const selectedIndex = useLive ? 0 : Math.max(0, Math.min(pool.length - 1, randomIndex(pool.length)));
+    const [selected] = pool.splice(selectedIndex, 1);
+    result.push({
+      ...adaptToBase(selected, baseTone),
+      selectionMode: (['single-accent', 'two-color', 'multi-color'] as const)[index % 3],
+    });
+  }
+  return result;
+}
+
+export function colorDnaPrompt(color: ColorDna, detectedBase: ShoeBaseTone, wholePanel = false, originalColorEvidence = '') {
   const coverageRule = wholePanel
     ? '本鞋存在适合承载完整色面的实体裁片；可让主色、渐变或图形在一块或多块真实实体表面形成有分量的色域，具体面积和落位由当前构图决定。开放网布、飞织和针织按材料边界表达。'
     : '保持原鞋底色作为主要呼吸区。';
-  return `认证配色：${color.name}；原鞋主色=${detectedBase === 'black' ? '黑底' : detectedBase === 'white' ? '白底' : '非纯黑白底'}；认证色彩关系=${color.colors}；参考面积关系=${color.ratio}；参考落位=${color.placement}；可选表达线索=${color.finish}。必须保留这套认证配色的主要颜色、综合色彩关系和主题身份；可根据当前鞋型调整面积比例与落位，但不能擅自换成另一套配色。仅当本稿明确标记为 GRADUAL-DESIGN-EXPLORATION 时，才可沿指定方向增加一种相关综合色、交换一次主辅角色或改变一次明暗关系。表达线索只用于实现已经形成的设计。${coverageRule}项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
+  const selection = color.selectionMode === 'single-accent'
+    ? '本稿采用单一强调色关系：从资料候选色中选择一个最适合原鞋主色的关键色，其余依靠原鞋色、明暗和材质建立层级。'
+    : color.selectionMode === 'two-color'
+      ? '本稿采用双色关系：从资料候选色中选择两个兼容色，明确主辅、冷暖或明度关系。'
+      : '本稿采用多色层级：使用资料中三种或以上有依据的颜色，建立主色、辅助色和少量强调色，禁止逐裁片平均分色。';
+  return `配色是本稿第一创作依据。配色来源=${color.sourceLabel || '认证配色库'}；配色种子=${color.name}；原鞋主色=${originalColorEvidence || (detectedBase === 'black' ? '黑／深色主底' : detectedBase === 'white' ? '白／浅色主底' : '从原图识别的非纯黑白主色')}。先保留并分析原鞋主色，再从已认证候选色中选择与它兼容的一种或多种颜色；候选色=${color.colors}；资料中的色彩关系=${color.colorRelation || color.ratio}；参考面积关系=${color.ratio}。${selection}颜色与风格、主题、参考图是独立种子，可以交叉重组，不继承任何固定整套组合；本稿必须用所选颜色强化当前风格与主题意义。落位原则=${color.placement}；可选表达线索=${color.finish}。普通资料重组不得发明资料外的新色；仅当本稿明确标记为 GRADUAL-LIBRARY-EXTENSION 时，才可增加一种相邻综合色或只改变一次主辅、明暗关系，并保持资料血缘清楚。表达线索只用于实现已经形成的设计。${coverageRule}项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
 }
 
 export function colorDistributionSimilarity(left: ArrayLike<number>, right: ArrayLike<number>) {

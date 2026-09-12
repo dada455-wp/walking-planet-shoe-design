@@ -35,8 +35,8 @@ test('customization DNA remains searchable history but is not another live gener
   const route = readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8');
   assert.doesNotMatch(page, /buildBatchCustomizationPlan|customizationDnaPrompt|customizationPlan\[index\]/);
   assert.doesNotMatch(route, /CUSTOMER-VALUE ACCEPTANCE — FINAL CREATIVE CHECK/);
-  assert.match(route, /CERTIFIED DESIGN BRIEF/);
-  assert.match(route, /faithfully develop the approved combination/i);
+  assert.match(route, /LIBRARY-GROUNDED DESIGN BRIEF/);
+  assert.match(route, /recombine the approved palette, style, theme and reference evidence/i);
   assert.match(route, /combine several unrelated styles/i);
 });
 

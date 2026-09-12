@@ -80,6 +80,7 @@ type Draft = {
   diversityKey?: string;
   designStyle?: string;
   designPalette?: string;
+  colorSourceKey?: string;
   styleDirective?: string;
   nonce: string;
   batch: number;
@@ -259,6 +260,17 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V2.89', date: '2026-09-12', title: '趋势配色进入生成与开放重组',
+    items: [
+      '每日趋势和已启用设计资料中的结构化颜色正式进入批量选色，不再只作为随机视觉参考；资料越丰富，后续可用配色候选会自动增加',
+      '每稿先分析原鞋主色，再从趋势资料与认证配色库中选择兼容的一种或多种颜色；同批轮换单一强调、双色关系和多色层级',
+      '取消风格与固定配色的硬绑定，风格、配色、主题和参考图作为独立认证种子交叉重组，同时保留清楚的资料来源',
+      '常规稿完整使用资料库中的现成要素进行新组合；每第五稿只允许一次相邻综合色、主辅或明暗变化，逐步扩充而不大幅重做',
+      '批次同时避开重复配色来源、色彩数量关系、风格和参考构图，降低多次生成出现相同方案与整体趋同的概率',
+      '修复方案指纹曾包含随机码而无法识别重复的问题，并记录每稿配色来源；再次生成时优先避开近期已经用过的配色资料',
+    ],
+  },
   {
     version: 'V2.88', date: '2026-09-12', title: '认证设计为主与渐进衍生比例',
     items: [
@@ -1304,8 +1316,8 @@ function creativeNonce() {
 }
 function draftStyleDirective(draft: Draft) {
   const saved = draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
-  if (/CERTIFIED-DESIGN-EXECUTION|GRADUAL-DESIGN-EXPLORATION/.test(saved)) return saved;
-  const common = ' 创作方式=CERTIFIED-DESIGN-EXECUTION：完整使用本稿已经选定并认证的风格、颜色、主题和参考关系，依据当前鞋型完成主形、辅助呼应、Logo／鞋帮关系和细节层级；只换颜色不算设计。现有稿不强制重新发明主题。';
+  if (/LIBRARY-RECOMBINATION|GRADUAL-LIBRARY-EXTENSION|CERTIFIED-DESIGN-EXECUTION|GRADUAL-DESIGN-EXPLORATION/.test(saved)) return saved;
+  const common = ' 创作方式=LIBRARY-RECOMBINATION：保留本稿已经选定的资料血缘，将颜色、风格、主题和参考关系按当前原鞋重新组合，完成主形、辅助呼应、Logo／鞋帮关系和细节层级；只换颜色不算设计。现有稿不强制重新发明主题。';
   return `${saved}${common}`;
 }
 function currentLiveRules(entries: LibraryEntry[]) {
@@ -1348,6 +1360,7 @@ function draftSeed(
   colorDna?: ColorDna,
   baseTone: ShoeBaseTone = 'other',
   assignedReference?: LibraryEntry,
+  baseColorEvidence = '',
 ): Draft {
   const selectedMaterialEntries = materialCatalog.filter((item) => selectedMaterials.includes(item.id));
   const materialBrief = selectedMaterialEntries.map((item) => `${item.name}：${item.designLogic}`).join('；');
@@ -1359,8 +1372,9 @@ function draftSeed(
   let diversityKey = '';
   let designStyle = '';
   let designPalette = '';
+  let colorSourceKey = '';
   let styleDirective = '';
-  do {
+  {
     const theme = styleTheme || buildBatchStylePlan(1, randomIndex)[0];
     const fixedStyleExpression = styleExpressionDna(theme?.name || '');
     const color = colorDna || buildBatchColorPlan(theme ? [theme] : [], baseTone, randomIndex)[0];
@@ -1376,17 +1390,18 @@ function draftSeed(
     const logoStrategy = 'Logo创意：外侧非金属 Logo、品牌条纹及其承载面都是独立设计元素，可分别承担主色、辅助色、强调色、渐变、表面效果或对比描边；金属 Logo 通过周围反差突出。';
     savedDna = reference?.designDna ? {
       ...reference.designDna,
+      colors: color?.structuredColors?.length ? color.structuredColors : reference.designDna.colors,
       expression: theme?.visualLanguage || reference.designDna.expression,
       logoStrategy,
-      colorRelation: `${color?.name || '按原鞋主色生成'}：${color?.ratio || ''}`,
+      colorRelation: `${color?.name || '按原鞋主色生成'}：${color?.colorRelation || color?.ratio || ''}`,
     } : undefined;
-    sourceDnaIds = reference?.id ? [reference.id] : [];
+    sourceDnaIds = [...new Set([reference?.id, color?.sourceId].filter((id): id is string => Boolean(id)))];
     const libraryIdea = reference
       ? `认证参考=${reference.name}：使用其中与“${theme?.name || '主风格'}”相关的构图层级、尺度关系、边缘语言或文化表达，并针对当前鞋型重新落位；保留认证设计依据，不照搬具体作品。`
       : '由认证风格与认证配色直接建立完整设计。';
     const baseToneLabel = baseTone === 'black' ? '黑／深色主底' : baseTone === 'white' ? '白／浅色主底' : '非纯黑白主底';
     const marketDirection = '款型方向=AI 根据上传原鞋的鞋楦量感、轮廓、比例和整体气质判断男款、女款或中性；证据不足时采用中性表达。该判断只调整主风格的力度、曲线、尺度和色彩重量，不套用“粉色等于女款、深色等于男款”等刻板模板。';
-    const colorBrief = color ? colorDnaPrompt(color, baseTone, wholePanelMode) : `根据原鞋${baseToneLabel}选择能强化主风格及其意义的配色`;
+    const colorBrief = color ? colorDnaPrompt(color, baseTone, wholePanelMode, baseColorEvidence) : `根据原鞋${baseToneLabel}选择能强化主风格及其意义的配色`;
     const expressionMethod = theme?.craftDirection || '由主风格选择合适的喷涂、手绘、做旧、喷墨或表面处理';
     const surfaceBoundary = `材质证据=${materialBrief || '由原图识别'}。材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图；所有允许区域、保护区域及纹理保留要求统一由生产边界执行。`;
     const fixedStyleBrief = fixedStyleExpression
@@ -1394,14 +1409,14 @@ function draftSeed(
       : '';
     const symbolBrief = `图形与符号服从“${theme?.name || '认证风格'}”及其主题意义；可以不用，但必须通过形态、节奏、边界和层级体现设计，禁止退化成基础分色或用无关图形堆出复杂感。`;
     const creationMode = isGradualExploration
-      ? `创作模式=GRADUAL-DESIGN-EXPLORATION：完整保留认证风格“${theme?.name || '自由风格'}”、认证配色及主题身份，只沿“${emergenceAxis.name}”渐进变化一次：${emergenceAxis.instruction}。衍生结果必须明显属于原认证体系，不重做一套无关设计。`
-      : `创作模式=CERTIFIED-DESIGN-EXECUTION：直接、完整执行认证风格“${theme?.name || '自由风格'}”、认证配色、主题及参考关系，不创建新主题，不用 AI 自由风格覆盖现成方案。`;
-    styleDirective = `${creationMode}${fixedStyleBrief}认证视觉语言=${theme?.visualLanguage || '建立清楚的主形与层级'}。认证配色=${colorBrief}。${libraryIdea}${logoStrategy}${symbolBrief}成稿必须同时具备清楚主形、至少一处辅助呼应、Logo 或鞋帮与整体的设计关系，以及近看细节层级；仅给裁片换色、渐变或做普通颜色搭配属于未完成设计。表达方式候选=${expressionMethod}；只在整体设计确定后选择最合适的方式实现。风格安全边界=${theme?.forbidden || '不得复用同批其他款构图'}。`;
+      ? `创作模式=GRADUAL-LIBRARY-EXTENSION：以已选配色、风格、主题和参考资料为明确血缘，只沿“${emergenceAxis.name}”渐进变化一次：${emergenceAxis.instruction}。不得重做一套无关设计，其余认证要素按当前原鞋重新组合。`
+      : `创作模式=LIBRARY-RECOMBINATION：完整使用已选配色、风格、主题和参考资料，但这些是可交叉重组的独立种子，不是固定整套模板；针对当前原鞋形成新的完整组合，不发明资料外的新体系。`;
+    styleDirective = `${creationMode}${colorBrief}${fixedStyleBrief}认证视觉语言=${theme?.visualLanguage || '建立清楚的主形与层级'}。${libraryIdea}${logoStrategy}${symbolBrief}成稿必须同时具备清楚主形、至少一处辅助呼应、Logo 或鞋帮与整体的设计关系，以及近看细节层级；仅给裁片换色、渐变或做普通颜色搭配属于未完成设计。表达方式候选=${expressionMethod}；只在整体设计确定后选择最合适的方式实现。风格安全边界=${theme?.forbidden || '不得复用同批其他款构图'}。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
     const structureBrief = targetStructure ? targetShoeStructurePrompt(targetStructure) : '从上传左外侧原图分析鞋型结构、裁片、Logo和可设计区域';
-    const decisionSequence = `单一生成流程：1分析原始左外侧鞋型、全部真实表面及保护边界；2读取原鞋主色和男款／女款／中性倾向；3完整执行本稿认证风格、配色、主题及参考关系${isGradualExploration ? `，只沿“${emergenceAxis.name}”做一次相关衍生` : '，不另起主题'}；4按可见面积和鞋体结构完成主形、辅助呼应、Logo／鞋帮关系及细节层级；5设计确定后再选择表达方式；6从鞋头到后跟、鞋面到侧墙检查遗漏、物理缝隙和“只有配色、没有设计”的问题。`;
+    const decisionSequence = `单一生成流程：1分析原始左外侧鞋型、全部真实表面及保护边界；2读取原鞋主色，并从每日趋势和认证配色资料中选择兼容的一种或多种颜色；3判断男款／女款／中性倾向，选择能让该配色表达清楚的认证风格、主题和参考构图，将四种独立资料按当前鞋型重新组合${isGradualExploration ? `，只沿“${emergenceAxis.name}”做一次相关扩充` : '，不增加资料外体系'}；4按可见面积和鞋体结构完成主形、辅助呼应、Logo／鞋帮关系及细节层级；5设计确定后再选择表达方式；6从鞋头到后跟、鞋面到侧墙检查遗漏、物理缝隙、配色重复和“只有配色、没有设计”的问题。`;
     dna = `${decisionSequence}${structureBrief}；${marketDirection}；${surfaceBoundary}${leftInnerContinuity}；${toe}；${strapTreatment}；${innerViewRule}；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}${liveRuleText}`;
     productionPlan = makeProductionPlan({
       expression: theme?.visualLanguage || '',
@@ -1410,16 +1425,18 @@ function draftSeed(
       sourceProduction: reference?.designDna?.production,
       rules: liveRules.map(rule => `${rule.name}：${rule.summary}`),
     });
-    fingerprint = [theme?.name, color?.name, isGradualExploration ? emergenceAxis.name : 'certified', reference?.id || 'no-library', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified', creativeNonce()].join('|');
+    fingerprint = [theme?.name, color?.sourceKey || color?.name, color?.selectionMode, isGradualExploration ? emergenceAxis.name : 'library-recombination', reference?.id || 'no-library', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified'].join('|');
     name = `${randomPick(artisticNamesByStyle[theme?.name || ''] || ['足下成诗', '色彩漫步', '外侧画境'])} · ${randomPick(artisticNameFinishes)}`;
-    designStyle = `${theme?.name || '自由风格'} · ${isGradualExploration ? `渐进衍生/${emergenceAxis.name}` : '认证方案执行'}`;
-    designPalette = `${color?.name || '按原鞋主色适配'} · ${isGradualExploration ? '相关变奏' : '认证配色'}`;
-    diversityKey = `${theme?.name || '独立随机'}｜${color?.name || '适配配色'}｜${isGradualExploration ? emergenceAxis.name : '认证执行'}｜${reference?.name || '自由构图'}`;
-  } while (used.has(fingerprint));
+    designStyle = `${theme?.name || '自由风格'} · ${isGradualExploration ? `资料渐进扩充/${emergenceAxis.name}` : '资料交叉重组'}`;
+    designPalette = `${color?.name || '按原鞋主色适配'} · ${color?.selectionMode === 'single-accent' ? '单一强调' : color?.selectionMode === 'two-color' ? '双色关系' : '多色层级'}`;
+    colorSourceKey = color?.sourceKey || color?.name || '';
+    diversityKey = `${theme?.name || '独立随机'}｜${color?.name || '适配配色'}｜${color?.selectionMode || '综合色彩'}｜${isGradualExploration ? emergenceAxis.name : '资料重组'}｜${reference?.name || '自由构图'}`;
+  }
+  if (used.has(fingerprint)) fingerprint = `${fingerprint}|batch-${batch}|slot-${index}`;
   used.add(fingerprint);
   return {
     id: `B${String(batch).padStart(2, '0')}-${String(index + 1).padStart(2, '0')}`,
-    name, dna, fingerprint, diversityKey, designStyle, designPalette, styleDirective,
+    name, dna, fingerprint, diversityKey, designStyle, designPalette, colorSourceKey, styleDirective,
     designDna: savedDna, productionPlan, sourceDnaIds, nonce: creativeNonce(), batch,
     status: 'waiting', viewVersion: VIEW_CONTRACT_VERSION,
     boundaryChecks: Array(5).fill('pending'), views: Array(5), viewStatus: Array(5).fill('waiting'),
@@ -1452,18 +1469,31 @@ function dataUrlToFile(dataUrl: string, name: string) {
     .then((blob) => new File([blob], name, { type: blob.type || 'image/png' }));
 }
 
-async function detectShoeBaseTone(file?: File): Promise<ShoeBaseTone> {
-  if (!file) return 'other';
+type ShoeBaseColorAnalysis = { tone: ShoeBaseTone; evidence: string };
+
+function sampledColorName(red: number, green: number, blue: number) {
+  const max = Math.max(red, green, blue), min = Math.min(red, green, blue);
+  const light = (max + min) / 2;
+  if (max - min < 26) return light < 65 ? '黑／炭灰' : light > 205 ? '白／浅灰' : '中性灰';
+  if (red >= green * 1.25 && red >= blue * 1.25) return green > blue * 1.25 ? '橙／棕' : blue > green * 1.2 ? '红紫' : '红色';
+  if (green >= red * 1.18 && green >= blue * 1.12) return blue > red * 1.12 ? '青绿' : '绿色';
+  if (blue >= red * 1.18 && blue >= green * 1.12) return red > green * 1.12 ? '紫色' : '蓝色';
+  return red > blue ? '暖米／棕色' : '冷蓝灰';
+}
+
+async function analyzeShoeBaseColor(file?: File): Promise<ShoeBaseColorAnalysis> {
+  if (!file) return { tone: 'other', evidence: '由原图直接识别主色与辅助色' };
   const bitmap = await createImageBitmap(file);
   try {
     const canvas = document.createElement('canvas');
     canvas.width = 64;
     canvas.height = 64;
     const context = canvas.getContext('2d', { willReadFrequently: true });
-    if (!context) return 'other';
+    if (!context) return { tone: 'other', evidence: '由原图直接识别主色与辅助色' };
     context.drawImage(bitmap, 0, 0, 64, 64);
     const pixels = context.getImageData(0, 0, 64, 64).data;
     let luminanceTotal = 0, saturationTotal = 0, count = 0;
+    const bins = new Map<string, number>();
     for (let y = 4; y < 61; y++) {
       for (let x = 3; x < 61; x++) {
         const offset = (y * 64 + x) * 4;
@@ -1471,14 +1501,20 @@ async function detectShoeBaseTone(file?: File): Promise<ShoeBaseTone> {
         if (red > 248 && green > 248 && blue > 248) continue;
         luminanceTotal += red * 0.299 + green * 0.587 + blue * 0.114;
         saturationTotal += Math.max(red, green, blue) - Math.min(red, green, blue);
+        const key = `${red >> 5},${green >> 5},${blue >> 5}`;
+        bins.set(key, (bins.get(key) || 0) + 1);
         count++;
       }
     }
-    if (count < 80) return 'other';
+    if (count < 80) return { tone: 'other', evidence: '由原图直接识别主色与辅助色' };
     const luminance = luminanceTotal / count, saturation = saturationTotal / count;
-    if (luminance < 92) return 'black';
-    if (luminance > 148 && saturation < 48) return 'white';
-    return 'other';
+    const tone: ShoeBaseTone = luminance < 92 ? 'black' : luminance > 148 && saturation < 48 ? 'white' : 'other';
+    const visible = [...bins.entries()].sort((left, right) => right[1] - left[1]).slice(0, 3).map(([key]) => {
+      const [r, g, b] = key.split(',').map(value => Number(value) * 32 + 16);
+      const hex = `#${[r, g, b].map(value => value.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+      return `${sampledColorName(r, g, b)} ${hex}`;
+    });
+    return { tone, evidence: `原图像素初步识别：${visible.join('、')}；最终以原鞋可见主体颜色为准，阴影和接地外底不作为主色` };
   } finally {
     bitmap.close();
   }
@@ -2613,10 +2649,12 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     designChangeMasks.current = [];
     designColorSignatures.current = [];
     const recentlyUsedStyles = new Set(drafts.flatMap(item => item.designStyle ? [item.designStyle.split(' · ')[0]] : []));
+    const recentlyUsedColorSources = new Set(drafts.flatMap(item => item.colorSourceKey ? [item.colorSourceKey] : []));
     const stylePlan = buildBatchStylePlan(count, randomIndex, recentlyUsedStyles);
-    let baseTone: ShoeBaseTone = 'other';
-    try { baseTone = await detectShoeBaseTone(originals.find(item => item.viewId === 'left_outer')?.file || originals[0]?.file); } catch { /* use adaptable black/white color DNA when sampling fails */ }
-    const colorPlan = buildBatchColorPlan(stylePlan, baseTone, randomIndex);
+    let baseColorAnalysis: ShoeBaseColorAnalysis = { tone: 'other', evidence: '由原图直接识别主色与辅助色' };
+    try { baseColorAnalysis = await analyzeShoeBaseColor(originals.find(item => item.viewId === 'left_outer')?.file || originals[0]?.file); } catch { /* the image model still reads the original directly */ }
+    const baseTone = baseColorAnalysis.tone;
+    const colorPlan = buildBatchColorPlan(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources);
     const visualReferencePlan = buildBatchReferencePlan(inspirationLibrary, count);
     const seeds = Array.from({ length: count }, (_, index) => ({
       ...draftSeed(
@@ -2632,6 +2670,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         colorPlan[index],
         baseTone,
         visualReferencePlan[index],
+        baseColorAnalysis.evidence,
       ),
       originals,
     }));
@@ -3253,7 +3292,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V2.88</span>
+              开发日志 <span>V2.89</span>
           </Button>
         )}
         <Button

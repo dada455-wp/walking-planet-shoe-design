@@ -42,7 +42,7 @@ test('automatic style planning is independent from the nine legacy parent famili
   assert.ok(styles.some(item => ['波西米亚风','朋克','哥特','涂鸦','二次元','国风','泼墨','街头','浪漫','繁花','亚文化','重金属'].includes(item.name)));
 });
 
-test('generation makes style primary, adapts color to the shoe base and keeps one optional visual reference', () => {
+test('generation makes color evidence primary, then recombines style and one optional visual reference', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   const migration = readFileSync(new URL('../drizzle/0015_v248_curated_style_reference_dna.sql', import.meta.url), 'utf8');
   assert.match(page, /const recentlyUsedStyles = new Set/);
@@ -50,11 +50,11 @@ test('generation makes style primary, adapts color to the shoe base and keeps on
   assert.match(page, /stylePlan\[index\]/);
   assert.match(page, /认证风格/);
   assert.match(page, /认证参考=/);
-  assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex\)/);
+  assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources\)/);
   assert.match(page, /const visualReferencePlan = buildBatchReferencePlan\(inspirationLibrary, count\)/);
   assert.match(page, /available = available\.filter\(item => item\.id !== selected\.id\)/);
   assert.doesNotMatch(page, /rawColorReferencePlan|assignedColorReference|colorReferencePlan/);
-  assert.match(page, /由认证风格与认证配色直接建立完整设计/);
+  assert.match(page, /从每日趋势和认证配色资料中选择兼容的一种或多种颜色/);
   assert.doesNotMatch(page, /const compatibleReferences =/);
   assert.doesNotMatch(page, /buildBatchDiversityPlan\(count/);
   assert.match(page, /styleDirective/);
