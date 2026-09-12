@@ -50,6 +50,6 @@ test('generation keeps sibling similarity as a non-blocking advisory', () => {
   assert.match(page, /changeMaskSimilarity\(existing, changeMask\) >= 0\.8/);
   assert.match(page, /系统检测到本稿与同批方案可能相似；成图已直接展示/);
   assert.doesNotMatch(page, /构图区域或实际强调色过于相似，已拒收/);
-  assert.match(route, /PRIMARY STYLE COMPOSITION/);
-  assert.match(route, /Do not normalize the result into one of a small set of parent DNA templates/);
+  assert.match(route, /AUTOMATIC DESIGN SEQUENCE/);
+  assert.match(route, /must not become a parent template/);
 });

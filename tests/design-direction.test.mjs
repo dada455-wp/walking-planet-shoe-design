@@ -90,16 +90,17 @@ test('mixed leather and mesh plan keeps whole-panel color on eligible overlays o
   assert.match(mesh.check, /不能用图片效果证明网面不会发硬/);
 });
 
-test('bold whole-panel design is frequent, explicit and still preserves real construction', () => {
+test('active generation uses eligible surfaces without old slot systems or technique-led choices', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   const route = readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8');
   const diversity = readFileSync(new URL('../lib/design-diversity.ts', import.meta.url), 'utf8');
   const migration = readFileSync(new URL('../drizzle/0009_v242_bold_whole_panel_design.sql', import.meta.url), 'utf8');
-  assert.match(page, /wholePanelMode = hasEligibleGraphicCanvas \|\| \(hasEligibleWholePanelSurface && randomIndex\(5\) < 3\)/);
-  for (const phrase of ['单区焦点系统', '双区主辅系统', '前中后三段系统', '材质焦点系统', '单区渐变系统', '由本款主风格选择一至三块适合着色的完整裁片']) assert.ok(page.includes(phrase), phrase);
+  assert.match(page, /const wholePanelMode = hasEligibleWholePanelSurface/);
+  for (const phrase of ['单区焦点系统', '双区主辅系统', '前中后三段系统', '材质焦点系统', '单区渐变系统']) assert.ok(!page.includes(phrase), phrase);
+  assert.match(page, /由唯一主风格决定大鞋帮使用大色面、主形、路径、图形、留白或表面反差/);
   for (const phrase of ['CLEAN TONAL', 'SIGNAL COLOR BREAK', 'PASTEL PANEL SPLIT', 'TONAL LUXURY', 'METALLIC SURFACE']) assert.ok(diversity.includes(phrase), phrase);
-  for (const phrase of ['COMPLETE EXISTING outer panel', 'full-panel spray', 'Do not reduce a DNA-selected whole-panel concept on an eligible surface to a small local accent', 'Preserve every original panel boundary']) assert.ok(route.includes(phrase), phrase);
-  for (const phrase of ['STYLE-LED ELIGIBLE SURFACE', 'let the single assigned main style decide', 'must not turn the design into generic panel recoloring', 'separately assigned color reference only for palette relationships']) assert.ok(route.includes(phrase), phrase);
+  for (const phrase of ['Eligible leather, synthetic leather, dense closed textile, TPU/plastic and non-ground-contact rubber surfaces', 'complete existing panels', 'Preserve the uploaded shoe\'s exact physical structure']) assert.ok(route.includes(phrase), phrase);
+  for (const phrase of ['MATERIAL IS AN EDITABLE-SURFACE BOUNDARY ONLY', "it never chooses the style, palette, composition or expression", "palette must come from the uploaded shoe's base color", 'Use the selected expression method only after the design is decided']) assert.ok(route.includes(phrase), phrase);
   for (const phrase of ['整片改色', '整片喷涂', '整片渐变', '跨裁片连续色场', '不能新增、删除或抹平结构']) assert.ok(migration.includes(phrase), phrase);
 });
 

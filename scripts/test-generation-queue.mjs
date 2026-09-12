@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { originalViews, finishedViews, targetViewContract } from '../lib/design-views.ts';
+import { designStyleThemes } from '../lib/design-style-themes.ts';
 
 function exactSignature(image) {
   return createHash('sha256').update(image).digest('hex');
@@ -64,15 +65,13 @@ assert.deepEqual(
   finishedViews.map(view => view.originalId), originalViews.map(view => view.id),
   '五张成品必须与五个上传槽位一一对应',
 );
-const styleBlock = pageSource.match(/const styleSystems = \[([\s\S]*?)\] as const;/)?.[1] || '';
 assert.equal(
-  (styleBlock.match(/^\s*'/gm) || []).length,
-  20,
-  '20 款任务需要 20 种不同风格体系',
+  designStyleThemes.length,
+  40,
+  '自动设计应保留 40 种可轮换主风格',
 );
-assert.ok(apiSource.includes('LACE COLOR MUST REPRESENT A REAL LACE PROCESS'), '鞋带颜色必须对应真实制作方式');
-assert.ok(apiSource.includes('EVERY QUICK-LACE SYSTEM'), '任何品牌快速鞋带都必须保持原样');
-assert.ok(apiSource.includes('Never recolor, dye, paint, replace, reroute'), '快速鞋带禁止改色、替换和改造');
+assert.ok(apiSource.includes('quick-lace, cord lock, elastic speed-lace and dial-cable system exactly as uploaded'), '任何品牌快速鞋带都必须保持原样');
+assert.ok(apiSource.includes('standard removable textile lace may change only as one complete lace color'), '普通鞋带只能整条改色');
 for (const view of finishedViews) {
   assert.ok(targetViewContract(view.id, 'view').includes('medial main panels unchanged'), '所有角度必须保留内侧保护规则');
 }
@@ -81,7 +80,7 @@ console.log(
   JSON.stringify({
     signatureCheck: 'passed',
     angleMapping: 'passed',
-    styleSystems: 20,
+    mainStyles: 40,
     laceAndInnerRules: 'passed',
     batches: results,
   }),

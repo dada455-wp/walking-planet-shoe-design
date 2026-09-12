@@ -34,10 +34,10 @@ test('customization DNA remains searchable history but is not another live gener
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   const route = readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8');
   assert.doesNotMatch(page, /buildBatchCustomizationPlan|customizationDnaPrompt|customizationPlan\[index\]/);
-  assert.match(route, /CUSTOMER-VALUE ACCEPTANCE — FINAL CREATIVE CHECK/);
-  assert.match(route, /deliberate hero feature readable at a distance/i);
-  assert.match(route, /Close-view details are optional and must serve that style/i);
-  assert.match(route, /large original artwork or another style-appropriate composition/i);
+  assert.doesNotMatch(route, /CUSTOMER-VALUE ACCEPTANCE — FINAL CREATIVE CHECK/);
+  assert.match(route, /AUTOMATIC DESIGN SEQUENCE/);
+  assert.match(route, /one assigned main style/i);
+  assert.match(route, /never acts as a parent template/i);
 });
 
 test('curated references and customer-value rule are persisted in the DNA library', () => {

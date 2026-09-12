@@ -236,17 +236,16 @@ test('route prepares a browser-direct request without starting the image relay',
 test('full-panel master prompt permits one independent focus or several complete recolored surfaces', async () => {
   const request = makeRequest('master', 'left_outer', {
     transport: 'prepare-direct', imageCount: '5',
-    styleDirective: '整片改色执行级别：主模式。中腰主片整色。',
-    dna: '整片改色执行级别：主模式。选择皮革、TPU和橡胶完整裁片。',
+    styleDirective: '唯一主风格=撞色。材质边界：天然皮革。批次表面焦点=UPPER-STYLE CANVAS。',
+    dna: '材质边界：设计者手动确认天然皮革。',
   });
   const response = await route.POST(request);
   assert.equal(response.status, 200);
   const result = await response.json();
-  assert.match(result.prompt, /STYLE-LED ELIGIBLE SURFACE — PRODUCTION BOUNDARY ONLY/);
-  assert.match(result.prompt, /let the single assigned main style decide/);
+  assert.match(result.prompt, /MATERIAL IS AN EDITABLE-SURFACE BOUNDARY ONLY/);
+  assert.match(result.prompt, /it never chooses the style, palette, composition or expression/);
   assert.match(result.prompt, /OPEN MESH, ENGINEERED MESH, FLYKNIT AND OPEN KNIT keep their uploaded base dominant/);
-  assert.match(result.prompt, /must not turn the design into generic panel recoloring/);
-  assert.match(result.prompt, /separately assigned color reference only for palette relationships/);
+  assert.match(result.prompt, /palette must come from the uploaded shoe's base color/);
 });
 
 test('derived-view geometry retry returns an explicit original-canvas correction prompt', async () => {
@@ -310,35 +309,21 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.equal(files[mode === 'view' ? 1 : 2].name, 'master.png');
         if (mode !== 'view') assert.equal(files[1].name, target + '.png');
         assert.match(outbound.get('prompt'), /IMAGE ROLE MANIFEST/);
-        assert.match(outbound.get('prompt'), /Production is a prerequisite/);
-        assert.match(outbound.get('prompt'), /pending physical samples/);
-        assert.match(outbound.get('prompt'), /not proof of manufacturability/);
-        assert.match(outbound.get('prompt'), /BOTH INNER\/MEDIAL main side panels/);
-        assert.match(outbound.get('prompt'), /NEVER recolor the entire suede region/);
-        assert.match(outbound.get('prompt'), /nap recovery are ALL pending physical samples/);
-        assert.match(outbound.get('prompt'), /HARD LOCK TO THE TARGET ORIGINAL/);
-        assert.match(outbound.get('prompt'), /controlled, pixel-registered edit/);
-        assert.match(outbound.get('prompt'), /Never move, rotate, widen, narrow, lengthen, shorten, reshape, crop, add or remove/);
-        assert.match(outbound.get('prompt'), /editable OUTER UPPER/);
-        assert.match(outbound.get('prompt'), /WHOLE-DESIGN COHERENCE IS MANDATORY/);
-        assert.match(outbound.get('prompt'), /one dominant outer-upper visual idea/);
-        assert.match(outbound.get('prompt'), /may focus on ONE complete toe, midfoot, outer-upper, rear-quarter or exterior-heel panel/);
-        assert.match(outbound.get('prompt'), /A single high-contrast full-panel color or full-panel gradient can be the finished design/);
-        assert.match(outbound.get('prompt'), /never force secondary echoes/);
-        assert.match(outbound.get('prompt'), /Do not force linework, spray, drawing, symbols, distressing or extra visual effects/);
-        assert.match(outbound.get('prompt'), /STRAP MULTI-CONDITION GATE/);
-        assert.match(outbound.get('prompt'), /high-top.*sole is thick enough.*large\/deep tread.*continuous recessed groove or channel/);
-        assert.match(outbound.get('prompt'), /If any condition is absent, ambiguous, hidden or merely inferred, OMIT THE STRAP/);
-        assert.match(outbound.get('prompt'), /wrap around the WHOLE FRONT HALF/);
-        assert.match(outbound.get('prompt'), /never hang below or rub on the ground-contact surface/);
-        assert.match(outbound.get('prompt'), /LOGO GEOMETRY AND BRAND IDENTITY ARE ABSOLUTE/);
-        assert.match(outbound.get('prompt'), /large non-metal Logo may be the design's primary HERO FEATURE/);
-        assert.match(outbound.get('prompt'), /different original letters may use different colors/);
-        assert.match(outbound.get('prompt'), /Metal Logo hardware is the only automatic no-recolor exception/);
-        assert.match(outbound.get('prompt'), /uniformly enlarge the original Logo from its original shape/);
-        assert.match(outbound.get('prompt'), /naturally occlude a limited portion/);
-        assert.match(outbound.get('prompt'), /front toe bumper is a high-wear protection zone/);
-        assert.match(outbound.get('prompt'), /TOE UPPER \/ vamp.*independent large graphic/);
+        assert.match(outbound.get('prompt'), /CORE IMAGE BOUNDARIES/);
+        assert.match(outbound.get('prompt'), /Preserve the uploaded shoe's exact physical structure/);
+        assert.match(outbound.get('prompt'), /Do not add, remove, reshape or replace any shoe component/);
+        assert.match(outbound.get('prompt'), /editable OUTER side and OUTER UPPER surfaces/);
+        assert.match(outbound.get('prompt'), /Medial main panels remain original/);
+        assert.match(outbound.get('prompt'), /entire tongue and tongue label, collar\/foot-opening edge, lining\/interior/);
+        assert.match(outbound.get('prompt'), /toe upper may be recolored/);
+        assert.match(outbound.get('prompt'), /Material only defines editable surface boundaries/);
+        assert.match(outbound.get('prompt'), /Open mesh, engineered mesh, Flyknit and open knit keep their original base color dominant/);
+        assert.match(outbound.get('prompt'), /Suede accepts only small light spray or local brush detail/);
+        assert.match(outbound.get('prompt'), /Keep every original Logo recognizable/);
+        assert.match(outbound.get('prompt'), /may be uniformly enlarged within editable outer areas/);
+        assert.match(outbound.get('prompt'), /quick-lace, cord lock, elastic speed-lace and dial-cable system exactly as uploaded/);
+        assert.match(outbound.get('prompt'), /expression methods chosen after the style, color and composition/);
+        assert.match(outbound.get('prompt'), /do not hide or reject a successfully returned image/);
         if (mode === 'modify') assert.match(outbound.get('prompt'), /CURRENT_TARGET is the one selected/);
       }
     }
@@ -351,8 +336,8 @@ test('actual route forwards every original with explicit roles for all output vi
     assert.equal(redesign.getAll('image[]')[1].name, 'left_outer.png');
     assert.equal(redesign.getAll('image[]').some(file => file.name === 'master.png'), false);
     assert.match(redesign.get('prompt'), /CREATE A NEW MASTER DRAFT FROM CURRENT_TARGET/);
-    assert.match(redesign.get('prompt'), /ENTIRE tongue/);
-    assert.match(redesign.get('prompt'), /collar\/foot-opening binding, piping, top rim/);
+    assert.match(redesign.get('prompt'), /entire tongue and tongue label/);
+    assert.match(redesign.get('prompt'), /collar\/foot-opening edge/);
     assert.match(redesign.get('prompt'), /separate new draft, not an overwrite/);
   } finally { globalThis.fetch = saved; }
 });

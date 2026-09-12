@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { planBatchUploads, originalViews, snapshotOriginals } from '../lib/design-views.ts';
-import { directionOptions, directionLabel, defaultDirection, directionPrompt } from '../lib/design-direction.ts';
 
 const photos = names => names.map(name => ({ name }));
 const named = ['左外侧.jpg', '左内侧.jpg', '双脚后跟.jpg', '整双鞋45度.jpg', '整双鞋俯视.jpg'];
@@ -50,46 +49,31 @@ test('batch mapping does not mutate inputs or an existing draft reference snapsh
   assert.equal(snapshot[0].file.name, named[0]);
 });
 
-test('all direction choices display Chinese while persisted model values remain compatible', () => {
-  for (const options of Object.values(directionOptions)) {
-    for (const option of options) assert.doesNotMatch(directionLabel(option), /[A-Za-z]/);
-  }
-  assert.equal(defaultDirection.risk, 'Fresh');
-  assert.equal(defaultDirection.wearer, '自动');
-  assert.equal(defaultDirection.profession, '自动');
-  assert.ok(directionOptions.wearer.includes('女款导向'));
-  assert.ok(directionOptions.profession.includes('创意行业'));
-  assert.ok(directionOptions.composition.includes('Block'));
-  assert.equal(directionLabel('Block'), '色块分区');
-  assert.match(directionPrompt({ ...defaultDirection, composition: 'Block' }), /Block/);
-  assert.match(directionPrompt({ ...defaultDirection, wearer: '女款导向', profession: '办公室职场' }), /不套用.*性别刻板模板/);
-  assert.match(directionPrompt({ ...defaultDirection, wearer: '女款导向', profession: '办公室职场' }), /只修正唯一主风格的参数，不建立第二套构图/);
+test('manual design-direction controls and recovered direction overrides are removed', () => {
+  const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(page, /DesignDirectionControls|setDirection|saved\.direction/);
+  assert.match(page, /款型方向=AI 根据上传原鞋/);
+  assert.match(page, /证据不足时采用中性表达/);
 });
 
-test('material feasibility, wearer and profession constrain generation before styling and naming', () => {
+test('generation follows one automatic decision chain and material only defines surface boundaries', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
-  assert.match(page, /function materialCompatibleTechniques/);
   assert.match(page, /hasEligibleWholePanelSurface/);
-  assert.match(page, /wholePanelMode = hasEligibleGraphicCanvas \|\| \(hasEligibleWholePanelSurface && randomIndex\(5\) < 3\)/);
-  assert.match(page, /唯一执行顺序：1保持原鞋结构、左外侧视图和保护区/);
-  assert.match(page, /2服从设计师手动材质=.*3执行唯一主风格=.*4借用一条视觉参考=.*5套用独立配色参考=.*6让 Logo 跟随主风格；7最多一种辅助表面工艺=/s);
-  assert.match(page, /audienceCandidatesForDirection/);
-  assert.match(page, /directionPrompt\(direction\)/);
-  assert.match(page, /directionPrompt\(direction\)/);
+  assert.match(page, /唯一执行顺序：1分析原鞋结构、裁片、Logo与所有可设计区域；2读取原鞋主色系=.*3判断男款／女款／中性方向；4确定唯一主风格=.*5依据原鞋主色选择能突出该风格及其意义的配色=.*6完成整体构图.*7最后选择喷涂、手绘、做旧、喷墨等表达方式/s);
+  assert.match(page, /材质只用于判断现有表面能否改色、图形能否落地及哪些区域必须保护/);
+  assert.match(page, /不得用材质反向选择主风格、颜色或构图/);
+  assert.doesNotMatch(page, /materialCompatibleTechniques|directionPrompt\(direction\)|audienceCandidatesForDirection/);
   assert.match(page, /任何品牌的快速鞋带、细绳锁扣、弹性速系与旋钮钢索系统都保持上传原样/);
 });
 
-test('menu portal and compact upload styles enforce opacity, anchoring and mobile layout', () => {
+test('compact upload styles remain after the obsolete direction workspace is deleted', () => {
   const css = readFileSync(new URL('../app/upload-direction.css', import.meta.url), 'utf8');
-  const component = readFileSync(new URL('../components/design-direction.tsx', import.meta.url), 'utf8');
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
-  assert.match(css, /\.sf-direction-menu\[data-slot=select-content\]\{background:#fff!important/);
-  assert.match(css, /max-height:min\(320px,var\(--available-height,320px\)\)/);
   assert.match(css, /\.sf4-upload \.sf-upload-slots article\{display:grid/);
   assert.match(css, /article>button\{position:static/);
-  assert.equal((component.match(/alignItemWithTrigger=\{false\}/g) || []).length, 2);
-  assert.equal((component.match(/align="start"/g) || []).length, 2);
-  assert.doesNotMatch(component, /Logo策略/);
+  assert.doesNotMatch(css, /sf-direction-/);
+  assert.doesNotMatch(page, /鞋款设计工作区/);
+  assert.match(page, /AI 自动设计/);
   const removeBody = page.slice(page.indexOf('function remove(index:'), page.indexOf('async function loadLibrary'));
   assert.doesNotMatch(removeBody, /setWorkflowState|generationStarted\.current\s*=/);
 });

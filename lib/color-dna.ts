@@ -53,7 +53,15 @@ export function buildBatchColorPlan(themes: readonly DesignStyleTheme[], baseTon
     const matching = available.filter(item => item.styleAffinity.includes(theme.name));
     const candidates = matching.length ? matching : available;
     const selected = candidates[Math.max(0, Math.min(candidates.length - 1, randomIndex(candidates.length)))];
-    result.push(selected);
+    result.push(baseTone === 'other' ? {
+      ...selected,
+      name: `原鞋主色适配 · ${selected.name}`,
+      colors: selected.colors.replace(/原黑|原白|米白／原白|奶油白|暖白/g, '保留原鞋主色'),
+      ratio: selected.ratio.replace(/^(黑|白|米白|奶油白|暖白)/, '原鞋主色'),
+      placement: selected.placement
+        .replace(/黑色|白色|白底|黑底|米白/g, '原鞋主色')
+        .replace(/保持黑色/g, '保留原鞋主色'),
+    } : selected);
     available = available.filter(item => item.name !== selected.name);
   }
   return result;
@@ -63,7 +71,7 @@ export function colorDnaPrompt(color: ColorDna, detectedBase: ShoeBaseTone, whol
   const coverageRule = wholePanel
     ? '本款为整片改色主模式：上述比例按整双鞋画面面积理解，重点主色或整片渐变必须落在皮革、合成革、TPU／塑件或非接地橡胶完整原裁片并从边界覆盖到边界；网布、飞织和开放针织保持原底色，不得成为整片色面。辅色可以由周围保留的原鞋颜色承担，也可以落在另一块适配实体裁片。不得把强调色缩成线条、Logo描边、喷点、手绘或小面积渐变。'
     : '保持原鞋底色作为主要呼吸区。';
-  return `色系DNA：${color.name}；检测底色=${detectedBase === 'black' ? '黑底' : detectedBase === 'white' ? '白底' : '非纯黑白底'}；色彩=${color.colors}；面积比例=${color.ratio}；落位=${color.placement}；表现=${color.finish}。${coverageRule}项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
+  return `配色方案：${color.name}；原鞋主色=${detectedBase === 'black' ? '黑底' : detectedBase === 'white' ? '白底' : '非纯黑白底'}；主辅强调色=${color.colors}；建议面积比例=${color.ratio}；建议落位=${color.placement}；可选表达线索=${color.finish}。颜色、比例和落位必须先服务当前唯一主风格及其意义；表达线索只用于实现设计，不得反过来改变风格或构图。${coverageRule}项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
 }
 
 export function colorDistributionSimilarity(left: ArrayLike<number>, right: ArrayLike<number>) {

@@ -1,21 +1,3 @@
-/* Opaque menus live in a portal, outside .sf4. Keep their rules global. */
-.sf-direction-panel{padding:18px 20px;border-bottom:1px solid #d3d8d1;background:#fff;color:#19231b;min-width:0}
-.sf-direction-panel h3{font-size:18px;line-height:1.4;margin:0 0 14px;font-weight:700}
-.sf-direction-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:14px}
-.sf-direction-grid>div{min-width:0}.sf-direction-label{font-size:15px;margin-bottom:7px;font-weight:600}
-.sf-direction-trigger[data-slot=select-trigger]{width:100%;height:44px;padding:10px 12px;background:#fff;border:1px solid #bcc7bc;border-radius:8px;font-size:16px;color:#19231b;box-shadow:none;transition:border-color .12s,background-color .12s}
-.sf-direction-trigger[data-slot=select-trigger]:hover{background:#f4f7f1;border-color:#70866c}
-.sf-direction-trigger[data-slot=select-trigger]:focus-visible{outline:2px solid #315c34;outline-offset:2px}
-.sf-direction-trigger [data-slot=select-value]{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sf-direction-trigger svg{width:16px;height:16px;flex-shrink:0}
-.sf-direction-menu[data-slot=select-content]{background:#fff!important;color:#19231b!important;opacity:1;border:1px solid #b7c2b4;border-radius:9px;padding:5px;width:var(--anchor-width);min-width:min(180px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:min(320px,var(--available-height,320px));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;box-shadow:0 12px 30px #1724152b;animation:none!important;transition:none!important;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:16px;scrollbar-width:thin;z-index:100}
-.sf-direction-menu [data-slot=select-item]{display:flex;align-items:center;position:relative;min-height:42px;padding:10px 32px 10px 12px;font-size:16px;line-height:1.4;border-radius:5px;color:#19231b;cursor:pointer;white-space:normal}
-.sf-direction-menu [data-slot=select-item]>span{white-space:normal}
-.sf-direction-menu [data-slot=select-item]:hover,.sf-direction-menu [data-slot=select-item][data-highlighted],.sf-direction-menu [data-slot=select-item]:focus{background:#eaf3df;color:#18351b;outline:none}
-.sf-direction-menu [data-slot=select-item][data-selected]{background:#dcebc9;font-weight:700}
-.sf-direction-menu [data-slot=select-item] svg{width:16px;height:16px}
-.sf-direction-menu [data-slot^=select-scroll-]{background:#fff;color:#304c2c;min-height:26px}.sf-direction-menu [data-slot^=select-scroll-] svg{width:16px;height:16px}
-.sf-direction-panel>p{font-size:14px;line-height:1.65;color:#5b685b;margin:14px 0 0}
 .sf4-upload .sf-upload-intro h2{font-size:20px;margin:6px 0}.sf4-upload .sf-upload-intro p{font-size:14px;line-height:1.6}
 .sf4-upload .sf-batch-upload{display:flex;flex-direction:column;gap:9px;padding:12px;margin:14px 0;border:1px dashed #9ba991;border-radius:10px;background:#f9fbf6}
 .sf-batch-upload>button{width:100%;min-height:44px;border-radius:8px;background:#223326;color:#fff;font-size:16px;display:flex;gap:8px;align-items:center;justify-content:center;padding:10px}
@@ -32,5 +14,4 @@
 .sf-upload-slots .sf-remove-photo{width:28px;height:32px;align-self:start;border:1px solid #ddd!important;border-radius:6px;background:#fff!important;color:#924032;display:grid;place-items:center;padding:0!important}.sf-upload-slots .sf-remove-photo svg{width:15px!important;height:15px}
 .sf-upload-slots button:focus-visible{outline:2px solid #315c34;outline-offset:2px}.sf-upload-slots button:disabled{opacity:.5;cursor:wait}
 .sf-upload-feedback{font-size:14px;line-height:1.6;padding:10px 12px;border-radius:8px;background:#f9fbf4;border:1px solid #cad6be;color:#3b5131;overflow-wrap:anywhere;margin:10px 0}.sf-upload-feedback[data-error=true]{background:#fff3ef;border-color:#e0b5a7;color:#933b28}
-@media(max-width:600px){.sf-direction-panel{padding:16px 12px}.sf-direction-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sf-direction-trigger[data-slot=select-trigger]{font-size:15px;padding:9px}.sf4-upload .sf-upload-slots{grid-template-columns:1fr}}
-@media(max-width:340px){.sf-direction-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.sf4-upload .sf-upload-slots{grid-template-columns:1fr}}
