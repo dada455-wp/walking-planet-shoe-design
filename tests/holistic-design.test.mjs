@@ -22,7 +22,7 @@ test('obsolete parallel design templates are removed from the active page', () =
   for (const obsolete of ['const conceptModes', 'const audienceProfiles', 'const symbolFamilies', 'const toeTreatments', 'const wholePanelUpperSystems', 'const styleSystems', 'const palettes'])
     assert.doesNotMatch(page, new RegExp(obsolete));
   assert.match(page, /唯一执行顺序/);
-  assert.match(page, /原鞋结构、裁片、Logo与所有可设计区域/);
+  assert.match(page, /分析原鞋结构、裁片、所有 Logo 与品牌构成/);
   const migration = read('drizzle/0007_v239_holistic_upper_design.sql');
   assert.match(migration, /一个主视觉加至少两个跨部位呼应/);
   assert.match(migration, /减少纯配色方案比例/);
@@ -54,44 +54,40 @@ test('broad closed outer-upper panels can carry one coordinated main graphic', (
   assert.doesNotMatch(page, /const styleAllowsGraphic =/);
   assert.match(page, /图形与符号策略=完全由/);
   assert.match(migration, /鞋帮图案联动/);
-  for (const phrase of ['MATERIAL IS AN EDITABLE-SURFACE BOUNDARY ONLY', 'large color field, hero shape, path, negative space, controlled graphic', 'one assigned main style', 'original non-metal Logo', 'preserving its exact geometry']) {
+  for (const phrase of ['MATERIAL IS AN EDITABLE-SURFACE BOUNDARY ONLY', 'color field, gradient, painted graphic or surface expression', 'upper-side Logo/wordmarks', 'original three-stripe or similar brand elements', 'midsole-sidewall embossed/debossed Logos']) {
     assert.ok(route.includes(phrase), `route: ${phrase}`);
   }
 });
 
-test('every draft visibly uses the sidewall panel directly above the sole and every non-metal logo', () => {
+test('every draft designs the user-defined midsole side band and all non-metal outer branding', () => {
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
   const active = page.slice(page.indexOf('function draftSeed('), page.indexOf('async function compressImage'));
   assert.doesNotMatch(active, /const upperSlot = index % 5/);
   assert.doesNotMatch(active, /customizationDnaPrompt|conceptMode|symbolFamily|outerUpperTreatment|holisticUpperSystem|randomPick\(toeTreatments\)|productionPlanPrompt/);
-  assert.match(active, /批次表面焦点=UPPER-STYLE CANVAS/);
+  assert.match(active, /批次表面焦点=MIDSOLE-SIDEWALL CANVAS/);
   assert.doesNotMatch(active, /hasEligibleGraphicCanvas/);
-  assert.match(active, /鞋底正上方、沿中腰至后腰连接鞋底与鞋面的外侧大面积侧帮／侧墙裁片/);
-  assert.match(active, /这块外侧侧帮／侧墙是每稿必须完成的主风格画布，不是候选项/);
-  assert.match(active, /修改鞋头、鞋带、Logo、小边条或零散小点不能替代侧帮设计/);
+  assert.match(active, /鞋面下方、最底部接地外底上方的整条中底外侧宽带／侧墙/);
+  assert.match(active, /整条中底外侧宽带是每稿必须完成的设计画布，不是候选项/);
+  assert.match(active, /鞋面上的 Logo／文字、三条纹等原有品牌构成、中央大块 Logo 承载面/);
+  assert.match(active, /不要求全部同色/);
   assert.match(active, /图形与符号策略=完全由“\$\{theme\?\.name \|\| '主风格'\}”及其文化意义决定/);
-  assert.match(page, /批次表面要求=UPPER-LOGO REQUIRED/);
+  assert.match(page, /批次表面要求=MIDSOLE-SIDEWALL REQUIRED/);
   assert.match(page, /return `\$\{saved\}\$\{common\}`/);
-  assert.match(page, /不能保持上传时的空白同色/);
+  assert.match(page, /不能保持同色隐形/);
   assert.doesNotMatch(active, /CLEAN TONAL|SIGNAL COLOR BREAK|PASTEL PANEL SPLIT|TONAL LUXURY|HERITAGE PATINA|METALLIC SURFACE|FULL CANVAS GRAPHIC/);
-  assert.match(route, /MANDATORY LATERAL SIDEWALL \/ QUARTER-PANEL CANVAS/);
-  assert.match(route, /LATERAL SIDEWALL \/ QUARTER-PANEL CANVAS/);
-  assert.match(route, /broad outer-side panel immediately above the midsole/);
-  assert.match(route, /shoe-side wall panel, NOT the sole or midsole, toe, eyestay, tongue/);
+  assert.match(route, /MANDATORY MIDSOLE SIDEWALL \/ CUPSOLE SIDE-BAND CANVAS/);
+  assert.match(route, /long broad vertical band below the shoe upper and above the bottom ground-contact outsole/);
+  assert.match(route, /The designer calls this exact band “鞋帮”/);
   assert.match(route, /Do not apply a fixed slot template/);
-  assert.match(route, /COMPLETION CONDITION FOR EVERY DRAFT/);
+  assert.match(route, /THIS IS A COMPLETION CONDITION/);
   assert.match(route, /trust the designer's manual material selection/);
-  assert.match(route, /LOGO IDENTITY LOCK MEANS KEEP ITS GEOMETRY AND BRAND RECOGNITION, NOT ITS ORIGINAL SURFACE COLOR/);
   assert.match(route, /\$\{upperLogoRequired\}\$\{batchSurfaceFocus\}\\n\$\{identity\}/);
   assert.match(route, /\$\{masterHardRules\}/);
-  assert.match(route, /does not justify leaving it blank/);
-  assert.match(route, /LATERAL SIDEWALL AND ORIGINAL LOGO REQUIRED/);
-  assert.match(route, /Never horizontally mirror or flip it/);
+  assert.match(route, /MIDSOLE SIDE BAND AND ALL OUTER LOGOS REQUIRED/);
   assert.match(route, /never substitute a right-side view/);
-  assert.match(route, /Every visible original non-metal Logo.*must participate/);
-  assert.match(route, /must not remain untouched, blank, white-on-white or same-color/);
   assert.match(route, /Metal Logo hardware is the only Logo recolor exception/);
-  assert.match(route, /including leather, synthetic leather, textile, TPU\/plastic, rubber, print and embossing/);
-  assert.match(route, /Under ZERO-GRAPHIC LOCK or a restrained tonal style/);
+  assert.match(route, /original three stripes or equivalent elements/);
+  assert.match(route, /different zones may use different colors and expressions/);
+  assert.match(route, /Preserve only the bottom ground-contact outsole and tread color/);
 });

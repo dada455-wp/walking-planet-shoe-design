@@ -57,5 +57,6 @@ test('migration preserves existing records, status, images and creation dates; d
 test('prompt carries actual colors, proportions, expression and allowed boundaries', () => {
   const d=entries[0].designDna, text=designDnaPrompt(d);
   for (const c of d.colors) assert.ok(text.includes(`${c.name} ${c.percent}%`));
-  for (const part of ['Color → Expression / Composition → Culture / Meaning → Commercial / Transferability','这一条主 DNA','不再与第二条参考混合','必须尽量直接使用这组色域','每款只采用一个主构图和一种材质表面修饰','不能把渐变、做旧、喷点、笔触、手画和遮罩同时叠加','一个远看主视觉',d.expression,d.logoStrategy,'主要设计区域是左右鞋外侧及外侧鞋帮','描边、遮罩留白、渐变、飞溅、干刷、擦染','高帮、厚底、鞋底大纹路','可嵌入绑带','任一条件缺失、遮挡或不明确都禁止加绑带','包绕鞋整体前半部分','内侧只允许出现同一条功能绑带','Logo 的形状与品牌身份锁定，但表面不是默认禁区','大面积非金属 Logo 可直接作为主视觉','多字母 Logo 可让每个原字母使用不同颜色','金属 Logo 是唯一默认不可改色的 Logo','原位置扩展到其他外侧允许区域','自然遮挡少量','鞋头前包边属于高磨损保护区','鞋头鞋面可新增一个独立大图案']) assert.ok(text.includes(part),part);
+  for (const part of ['Color → Expression / Composition → Culture / Meaning → Commercial / Transferability','这一条主 DNA','不再与第二条参考混合','必须尽量直接使用这组色域','每款只采用一个主构图和一种材质表面修饰','不能把渐变、做旧、喷点、笔触、手画和遮罩同时叠加','一个远看主视觉',d.expression,d.logoStrategy]) assert.ok(text.includes(part),part);
+  for (const part of ['平台中“鞋帮”按设计者实图定义','整条中底外侧宽带／侧墙','压印或浮雕非金属 Logo 可以改色','外侧鞋面 Logo／文字','三条纹等原有品牌构成','中央 Logo 承载面','可分别使用不同颜色','金属 Logo 是唯一不可改色的 Logo','只保护最底部真实接地外底与底纹']) assert.ok(text.includes(part),part);
 });

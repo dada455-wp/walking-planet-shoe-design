@@ -137,13 +137,13 @@ test('45 degree and top respect occlusion, original pair arrangement and visible
   const top = views.targetViewContract('pair_top', 'view');
   assert.match(top, /ORIGINAL_PAIR_TOP/);
   assert.match(top, /immutable overhead camera canvas/);
-  assert.match(top, /EVERY visible lateral rim, lateral vamp\/quarter edge, outer eyestay and outer-upper patch/);
+  assert.match(top, /every truly visible lateral rim, outer eyestay, outer-upper patch and midsole-sidewall edge/);
   assert.match(top, /DESIGN_MASTER is the mandatory appearance source/);
   assert.match(top, /MUST visibly differ from ORIGINAL_PAIR_TOP/);
   assert.match(top, /same physical panel rather than demanding identical image coordinates/);
   assert.match(top, /toe upper, exterior heel or complete laces/);
-  assert.match(top, /Keep BOTH medial-side main panels, tongues, lining, collar edges and soles unchanged/);
-  assert.match(top, /Never flatten, stretch or wrap an outer-side graphic/);
+  assert.match(top, /Keep both medial main panels, tongues, lining, collar edges, bottom ground-contact outsoles and tread unchanged/);
+  assert.match(top, /Never flatten or stretch artwork across unrelated surfaces/);
   assert.match(top, /exact shoe lengths, widths, toe directions, rotations, left\/right spacing, crop, openings, lace geometry, overlap and asymmetry/);
   const topRevision = views.targetViewContract('pair_top', 'modify');
   assert.match(topRevision, /CURRENT_TARGET as the immutable overhead edit canvas/);
@@ -322,8 +322,8 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.match(outbound.get('prompt'), /Material only defines editable surface boundaries/);
         assert.match(outbound.get('prompt'), /Open mesh, engineered mesh, Flyknit and open knit keep their original base color dominant/);
         assert.match(outbound.get('prompt'), /Suede accepts only small light spray or local brush detail/);
-        assert.match(outbound.get('prompt'), /Keep every original Logo recognizable/);
-        assert.match(outbound.get('prompt'), /may be uniformly enlarged within editable outer areas/);
+        assert.match(outbound.get('prompt'), /Keep every original Logo and brand construction recognizable/);
+        assert.match(outbound.get('prompt'), /midsole-sidewall embossed\/debossed Logos as separate editable surfaces/);
         assert.match(outbound.get('prompt'), /quick-lace, cord lock, elastic speed-lace and dial-cable system exactly as uploaded/);
         assert.match(outbound.get('prompt'), /expression methods chosen after the style, color and composition/);
         assert.match(outbound.get('prompt'), /do not hide or reject a successfully returned image/);

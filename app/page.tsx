@@ -158,7 +158,7 @@ type MaterialSystem = {
   designLogic: string;
 };
 const uploadAngles = originalViews.map(view => view.label);
-const RESTORE_TONGUE_COLLAR_PROMPT = '只修复当前左外侧主设计稿：严格恢复上传原鞋中的整片鞋舌（含标签、边缘与车线）、完整鞋口包边/滚边、靠近内里的上沿、鞋内/内里、鞋底与内侧主体。上述区域必须恢复为上传原图的颜色、纹理、结构和磨损状态；当前外侧设计的配色、图案、构图、Logo、材质表现、鞋带、鞋头鞋跟衔接、鞋型、角度、光线和纯白背景全部保持不变。';
+const RESTORE_TONGUE_COLLAR_PROMPT = '只修复当前左外侧主设计稿：严格恢复上传原鞋中的整片鞋舌（含标签、边缘与车线）、完整鞋口包边/滚边、靠近内里的上沿、鞋内/内里、最底部接地外底与底纹、内侧主体。上述区域必须恢复为上传原图的颜色、纹理、结构和磨损状态；中底外侧宽带／侧墙（设计者称为鞋帮）及其非金属压印 Logo 是可设计区域，不得一起恢复或清除；其余当前外侧设计的配色、图案、构图、Logo、材质表现、鞋带、鞋头鞋跟衔接、鞋型、角度、光线和纯白背景全部保持不变。';
 const generationCounts = [1, 3, 5, 10, 15, 20, 30];
 const CLIENT_DESIGN_TIMEOUT_MS = 16 * 60 * 1000;
 const QUICK_RELAY_RETRY_MAX_MS = 45 * 1000;
@@ -259,6 +259,16 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V2.82', date: '2026-09-12', title: '按实图重新定义鞋帮为中底外侧宽带',
+    items: [
+      '根据设计者标注实图，鞋帮在本平台特指鞋面下方、接地外底上方的整条中底外侧宽带／侧墙，不再指中腰或后腰鞋面裁片',
+      '白色、米色及其他颜色的中底外侧宽带可整面改色、渐变、喷绘、画图和做表面效果；保留原轮廓、厚度、接缝与压纹结构',
+      '中底侧墙上的 alo、adidas 等压印或浮雕非金属 Logo 可以改色、描边、渐变或强化对比；只锁定原字形、拼写、比例、方向和凹凸结构',
+      '外侧鞋面上的品牌 Logo／文字、三条纹等原有品牌构成、中央 Logo 承载面及周围皮革包边也全部列为可设计表面，可分别使用不同颜色、渐变、描边、图形和表面效果',
+      '鞋底保护范围缩小为最底部真实接地的外底、底纹和结构；金属 Logo 仍是唯一不可改色的 Logo',
+    ],
+  },
   {
     version: 'V2.81', date: '2026-09-12', title: '锁定左外侧唯一画布并明确侧帮位置',
     items: [
@@ -1235,7 +1245,7 @@ function creativeNonce() {
 function draftStyleDirective(draft: Draft) {
   const saved = draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
   if (/UPPER-LOGO REQUIRED/.test(saved)) return saved;
-  const common = ' 批次表面要求=UPPER-LOGO REQUIRED：本稿必须设计“鞋底正上方、沿中腰至后腰连接鞋底与鞋面的外侧大面积侧帮／侧墙裁片”。这里的鞋帮不是鞋底或中底，也不是鞋头、鞋眼片、鞋舌或泛指整个鞋面。必须在这块侧帮的大面积区域产生清楚可见、符合唯一主风格的设计；修改鞋头、鞋带、Logo、小边条或零散小点不能替代侧帮设计。白色、米色、黑色、蓝色或其他原鞋底色都不能成为侧帮整片留白理由。所有可见非金属 Logo，包括皮质、合成革、织物、TPU／塑件、橡胶、印刷和压印 Logo，都必须随主风格明显参与改色、渐变、描边、明暗或表面反差，不能保持上传时的空白同色或白底白标。只有金属 Logo 保持原金属色并用周围色面强化。Logo 原形、字形、拼写、比例、方向和浮雕结构不变。 批次表面焦点=UPPER-STYLE CANVAS：这块外侧侧帮／侧墙是每稿必须完成的主风格画布，不是候选项；具体使用大色面、主形、路径、图形、留白或表面反差由唯一主风格决定。';
+  const common = ' 批次表面要求=MIDSOLE-SIDEWALL REQUIRED：设计者所说的“鞋帮”特指鞋面下方、最底部接地外底上方的整条中底外侧宽带／侧墙，包括其上的压印或浮雕 Logo。本稿必须在这条宽带的大面积区域产生清楚可见的改色、渐变、喷绘、画图或表面设计；白色、米色、黑色、蓝色或其他原色都不能成为整条留白理由。可设计外侧品牌区域还包括：鞋面上的 Logo／文字、三条纹等原有品牌构成、中央大块 Logo 承载面、周围皮革包边、前掌与后腰外侧裁片。所有非金属 Logo 和品牌构成都可以分别改色、渐变、描边或形成不同表面反差，不要求全部同色；但必须保留原形、字形、拼写、数量、排列、比例、方向、开孔和凹凸结构。只有金属 Logo 保持原金属色。最底部真实接地外底与底纹保持原样。 批次表面焦点=MIDSOLE-SIDEWALL CANVAS：整条中底外侧宽带是每稿必须完成的设计画布，其他外侧可设计区域由主风格自由组合。';
   return `${saved}${common}`;
 }
 function currentLiveRules(entries: LibraryEntry[]) {
@@ -1298,12 +1308,12 @@ function draftSeed(
     const strapFilter = strapPhotoPrefilter(targetStructure);
     const strapTreatment = `本款不增加绑带；${strapFilter.note}`;
     const innerViewRule = '左右内侧主体不设计；左内侧仅按“左内侧可见延续”处理鞋头鞋面或外后跟，其余区域直接使用上传原图';
-    const upperLogoRequirement = '批次表面要求=UPPER-LOGO REQUIRED：必须设计“鞋底正上方、沿中腰至后腰连接鞋底与鞋面的外侧大面积侧帮／侧墙裁片”。这里的鞋帮不是鞋底或中底，也不是鞋头、鞋眼片、鞋舌或泛指整个鞋面。本稿必须在这块侧帮的大面积区域产生清楚可见、符合唯一主风格的设计；修改鞋头、鞋带、Logo、小边条或零散小点不能替代侧帮设计。白色、米色、黑色、蓝色或其他原鞋底色都不能成为侧帮整片留白理由。所有可见非金属 Logo，包括皮质、合成革、织物、TPU／塑件、橡胶、印刷和压印 Logo，都必须随主风格明显参与改色、渐变、描边、明暗或表面反差；只有金属 Logo 保持原金属色并用周围色面强化。Logo 原形、字形、拼写、比例、方向和浮雕结构不变。';
-    const batchSurfaceFocus = `${upperLogoRequirement} 批次表面焦点=UPPER-STYLE CANVAS：这块外侧侧帮／侧墙是每稿必须完成的主风格画布，不是候选项；具体使用大色面、主形、路径、图形、留白或表面反差由唯一主风格决定，Logo 必须加入同一视觉语言。`;
+    const upperLogoRequirement = '批次表面要求=MIDSOLE-SIDEWALL REQUIRED：设计者所说的“鞋帮”特指鞋面下方、最底部接地外底上方的整条中底外侧宽带／侧墙，包括其上的压印或浮雕 Logo。本稿必须在这条宽带的大面积区域产生清楚可见的改色、渐变、喷绘、画图或表面设计；白色、米色、黑色、蓝色或其他原色都不能成为整条留白理由。可设计外侧品牌区域还包括：鞋面上的 Logo／文字、三条纹等原有品牌构成、中央大块 Logo 承载面、周围皮革包边、前掌与后腰外侧裁片。所有非金属 Logo 和品牌构成都可以分别改色、渐变、描边或形成不同表面反差，不要求全部同色，也不能保持同色隐形；但必须保留原形、字形、拼写、数量、排列、比例、方向、开孔和凹凸结构。只有金属 Logo 保持原金属色。最底部真实接地外底与底纹保持原样。';
+    const batchSurfaceFocus = `${upperLogoRequirement} 批次表面焦点=MIDSOLE-SIDEWALL CANVAS：整条中底外侧宽带是每稿必须完成的设计画布，不是候选项；其他外侧可设计区域由唯一主风格自由组合，可使用不同颜色和不同表达方式形成层级。`;
     const toe = '鞋头前包边保持原样；鞋头鞋面属于可设计区域，是否参与及参与程度由唯一主风格的整体构图决定';
     const leftInnerContinuity = '左内侧可见延续：无需生成；左内侧直接使用上传原图';
     const reference = assignedReference || (library.length ? library[randomIndex(library.length)] : undefined);
-    const logoStrategy = 'Logo策略：识别原 Logo 本体材质和位置；非金属 Logo 随唯一主风格选择主色、强调色、渐变、表面效果或对比描边，可在不进入保护区且保持识别的前提下适度等比放大；金属 Logo 保留原金属色并由周围反差突出。原形、比例、字形、拼写、顺序、间距、方向、数量和品牌识别严格不变。';
+    const logoStrategy = 'Logo策略：逐一识别外侧鞋面 Logo／文字、三条纹等原有品牌构成、中央 Logo 承载面，以及中底侧墙上的压印／浮雕 Logo。所有非金属 Logo 与品牌构成都可分别使用主色、辅助色、强调色、渐变、表面效果或对比描边，不要求同色；可在不进入保护区且保持识别的前提下适度等比放大。金属 Logo 保留原金属色并由周围反差突出。原形、比例、字形、拼写、顺序、间距、方向、数量、开孔、凹凸结构和品牌识别严格不变。';
     savedDna = reference?.designDna ? {
       ...reference.designDna,
       expression: theme?.visualLanguage || reference.designDna.expression,
@@ -1318,17 +1328,17 @@ function draftSeed(
     const marketDirection = '款型方向=AI 根据上传原鞋的鞋楦量感、轮廓、比例和整体气质判断男款、女款或中性；证据不足时采用中性表达。该判断只调整主风格的力度、曲线、尺度和色彩重量，不套用“粉色等于女款、深色等于男款”等刻板模板。';
     const colorBrief = color ? colorDnaPrompt(color, baseTone, wholePanelMode) : `根据原鞋${baseToneLabel}选择能强化主风格及其意义的配色`;
     const expressionMethod = theme?.craftDirection || '由主风格选择合适的喷涂、手绘、做旧、喷墨或表面处理';
-    const surfaceBoundary = `材质边界：设计者手动确认材质=${materialBrief || '未选择'}。材质只用于判断现有表面能否改色、图形能否落地及哪些区域必须保护；不得用材质反向选择主风格、颜色或构图。网布、飞织和开放针织保持原底色为主，只允许局部低覆盖处理；皮革、合成革、TPU／塑件、非接地橡胶和适配闭合织物可按主风格处理完整原裁片。保留纹理、开孔、车线、反光和原结构。`;
+    const surfaceBoundary = `材质边界：设计者手动确认材质=${materialBrief || '未选择'}。材质只用于判断现有表面能否改色、图形能否落地及哪些区域必须保护；不得用材质反向选择主风格、颜色或构图。网布、飞织和开放针织保持原底色为主，只允许局部低覆盖处理；皮革、合成革、TPU／塑件、非接地橡胶和适配闭合织物可按主风格处理完整原裁片。中底外侧宽带／侧墙及其非金属压印 Logo 明确可设计，不受“鞋底保护”影响；只保护最底部接地外底与底纹。保留纹理、开孔、车线、反光、压纹和原结构。`;
     const fixedStyleBrief = fixedStyleExpression
       ? `风格意义=${fixedStyleExpression.meaning}；风格核心形式=${fixedStyleExpression.fixedForms}；${fixedStyleExpression.symbolRule}。`
       : '';
-    const symbolBrief = `图形与符号策略=完全由“${theme?.name || '主风格'}”及其文化意义决定；需要图形时在合适的大鞋帮真正呈现主形，不需要图形时用色面、路径、比例、留白和材质反差完成。禁止为了保守退化成基础分色，也禁止为了显得复杂添加无关花卉、城市符号、喷点或装饰。`;
+    const symbolBrief = `图形与符号策略=完全由“${theme?.name || '主风格'}”及其文化意义决定；需要图形时优先在中底外侧宽带／侧墙或合适的外侧鞋面区域呈现主形，不需要图形时用色面、路径、比例、留白和材质反差完成。不同外侧区域可以使用不同颜色与表达方式，不必全部同色。禁止为了保守退化成基础分色，也禁止为了显得复杂添加无关花卉、城市符号、喷点或装饰。`;
     styleDirective = `唯一主风格=${theme?.name || '自由风格'}。视觉语法=${theme?.visualLanguage || '由 AI 建立清楚的主形与层级'}。${fixedStyleBrief}${batchSurfaceFocus}${libraryIdea}原鞋主色=${baseToneLabel}；${colorBrief}。${logoStrategy}${symbolBrief}表达方式=${expressionMethod}；喷涂、手绘、做旧、喷墨、渐变或表面效果只用于实现已经确定的风格、意义和构图，不是风格筛选条件，也不得形成第二套设计。风格禁区=${theme?.forbidden || '不得复用同批其他款构图'}。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
     const structureBrief = targetStructure ? targetShoeStructurePrompt(targetStructure) : '从上传左外侧原图分析鞋型结构、裁片、Logo和可设计区域';
-    const decisionSequence = `唯一执行顺序：1分析原鞋结构、裁片、Logo与所有可设计区域；2读取原鞋主色系=${baseToneLabel}；3判断男款／女款／中性方向；4确定唯一主风格=${theme?.name || '自由风格'}；5依据原鞋主色选择能突出该风格及其意义的配色=${color?.name || 'AI适配配色'}；6完成整体构图，让适配的大鞋帮、Logo及必要的鞋头／后跟共同参与；7最后选择喷涂、手绘、做旧、喷墨等表达方式来实现设计。表达方式不得反过来决定风格、颜色或构图。`;
+    const decisionSequence = `唯一执行顺序：1分析原鞋结构、裁片、所有 Logo 与品牌构成；2锁定设计者定义的鞋帮=中底外侧宽带／侧墙；3读取原鞋主色系=${baseToneLabel}；4判断男款／女款／中性方向；5确定唯一主风格=${theme?.name || '自由风格'}；6依据原鞋主色选择能突出该风格及其意义的配色=${color?.name || 'AI适配配色'}；7完成整体构图，让中底外侧宽带、其压印 Logo、其他外侧 Logo／条纹／承载面及必要鞋面区域参与；8最后选择喷涂、手绘、做旧、喷墨等表达方式来实现设计。表达方式不得反过来决定风格、颜色或构图。`;
     dna = `${decisionSequence}${structureBrief}；${marketDirection}；${surfaceBoundary}${symbolBrief}${leftInnerContinuity}；${toe}；${strapTreatment}；${innerViewRule}；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}${liveRuleText}`;
     productionPlan = makeProductionPlan({
       expression: theme?.visualLanguage || '',
@@ -3180,7 +3190,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.81</span>
+            开发日志 <span>V2.82</span>
           </Button>
         )}
         <Button
@@ -3716,7 +3726,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <small>无需填写返修要求。系统以对应角度的上传原图为画布，延续当前左外侧主设计，只替换所选衍生角度。左外侧主稿请在上方修改；未设计的左内侧继续使用原图。</small>
               <div className="sf4-inline-revise">
                 <label htmlFor="inline-revision">修改要求（原位置替换）</label>
-                <Button variant="outline" onClick={() => setPrompt("恢复锁定区：整片鞋舌（含标签、边缘与车线）、鞋口包边/滚边、靠近内里的上沿、鞋底、鞋内/内里和内侧主体按该角度原鞋恢复，去除主题色扩散；其余设计、构图和摆位不变。")}>恢复锁定区</Button>
+                <Button variant="outline" onClick={() => setPrompt("恢复锁定区：整片鞋舌（含标签、边缘与车线）、鞋口包边/滚边、靠近内里的上沿、最底部接地外底与底纹、鞋内/内里和内侧主体按该角度原鞋恢复，去除主题色扩散；中底外侧宽带／侧墙及其非金属压印 Logo 保留当前设计，其余设计、构图和摆位不变。")}>恢复锁定区</Button>
                 <Textarea id="inline-revision" rows={6} value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="例如：45°图保留原鞋摆位，左外侧与可见右外侧延续主稿；右内侧恢复原鞋，鞋头鞋跟仅保留必要衔接。" />
                 <small>当前所选图片就是修改画布。生成成功后直接在原位置替换，只改所选图片，不新增设计稿，也不改变未选图片。</small>
                 <Button disabled={!picks.length || !prompt.trim() || picks.some(index => d.viewStatus[index] === 'generating')} onClick={() => void revise()}><MessageSquareText />按修改要求重新生成并原位替换</Button>
