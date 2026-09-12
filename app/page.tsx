@@ -260,6 +260,16 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V2.86', date: '2026-09-12', title: '完整表面地图与成稿完整性复查',
+    items: [
+      '设计第一步固定为读取原始左外侧图并逐块建立完整表面地图，先分清可设计实体、限制表达材质和保护区，再决定风格落位',
+      '高帮、低帮与鞋帮厚薄只影响主次，不再改变可设计资格；所有明显可见的实体裁片、品牌构成和非金属覆件都进入同一设计判断',
+      '每块有明显面积的可设计实体都必须被安排为主视觉、辅助、连续衔接或有意支撑留白，杜绝因漏识别留下原色孤岛造成半成品感',
+      '有意留白仍然允许，但必须通过相邻色、边缘、明暗或材质反差服务整体，不能等同于没有设计',
+      '把鞋帮、骨架、品牌条纹、Logo与中央承载面规则合并进一条表面地图流程，最后统一执行完整性复查，减少后置规则互相覆盖',
+    ],
+  },
+  {
     version: 'V2.85', date: '2026-09-12', title: '按鞋帮厚度自适应主设计位置',
     items: [
       '取消每双鞋都强制把中底外侧宽带作为主画布：先判断其可见厚度、高度和有效面积，宽厚时重点设计，细薄时允许不作为重点',
@@ -1274,8 +1284,8 @@ function creativeNonce() {
 }
 function draftStyleDirective(draft: Draft) {
   const saved = draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
-  if (/CONNECTED-SOLID-SURFACE CANVAS/.test(saved)) return saved;
-  const common = ' 批次表面焦点=CONNECTED-SOLID-SURFACE CANVAS：先判断中底外侧宽带／侧墙的可见厚度、高度和有效面积；宽厚时必须明显参与，细薄时可不作为重点并把主视觉转到上方实体鞋面、品牌条纹及其周边承载面。若网面外侧存在非金属橡胶、硅胶、TPU、塑件或合成材料支撑骨架，其完整实体表面仍是主要设计画布，不能整组保持原色或只做极少点缀。品牌条纹及周边可分别改色、渐变或承接图形，但必须保留皮纹、表面纹路、车线、边缘、层叠和原有结构。所有颜色只落在真实材料上并保留孔洞与物理缝隙。只有金属 Logo、最底部接地外底和底纹保持原样。';
+  if (/COMPLETE-OUTER-SURFACE-MAP/.test(saved)) return saved;
+  const common = ' 批次表面流程=COMPLETE-OUTER-SURFACE-MAP：先以原始左外侧图逐块建立完整表面地图，把所有可见区域分为可设计实体、按材质限制表达的表面和保护区；鞋型高低与鞋帮厚薄只改变主次，不能把原本可设计的表面排除。每一块有明显面积的可设计实体都必须被明确安排为主视觉、辅助、连续衔接或有意保留的支撑留白，不能因漏判而保持原色形成半成品。宽厚鞋帮应明显参与，细薄鞋帮可退为衔接并把主视觉上移。胶类／TPU 骨架、品牌条纹、条纹周边及后方承载面、外侧非金属 Logo 和其他实体裁片都纳入同一构图；有意留白必须通过相邻色、边缘、明暗或材质反差与整体发生关系。保留皮纹、纹路、车线、边缘、层叠、孔洞和物理缝隙；只有金属 Logo、最底部接地外底与底纹及既定保护区保持原样。';
   return `${saved}${common}`;
 }
 function currentLiveRules(entries: LibraryEntry[]) {
@@ -1338,9 +1348,7 @@ function draftSeed(
     const strapFilter = strapPhotoPrefilter(targetStructure);
     const strapTreatment = `本款不增加绑带；${strapFilter.note}`;
     const innerViewRule = '左右内侧主体不设计；左内侧仅按“左内侧可见延续”处理鞋头鞋面或外后跟，其余区域直接使用上传原图';
-    const upperLogoRequirement = '批次表面要求=ADAPTIVE-SIDEWALL：设计者所说的“鞋帮”是鞋面下方、最底部接地外底上方的中底外侧宽带／侧墙。先判断其可见厚度、高度和有效面积：宽厚且有明显垂直画布时必须参与主设计；细薄、低矮、接近窄边时仍可设计，但不强制成为重点，主视觉上移到实体鞋面、交叉品牌条纹、条纹周边及后方承载面、皮革包边和其他非金属结构覆件。条纹及周边可以分别改色、渐变、喷绘、承接图形或建立主辅关系；保留皮纹、表面纹路、车线、边缘、层叠、条纹原形、数量、排列与品牌识别。中腰中央承载面不因打孔或材料缝隙成为保护区。只有金属 Logo、最底部真实接地外底与底纹保持原样。';
-    const solidCageRequirement = '实体覆盖骨架规则：若网面外侧存在非金属橡胶、硅胶、TPU、塑件或合成材料支撑条／笼状覆件，其完整实体表面是主要可设计画布，不能整组保持米色、白色、黑色或其他原色。整体只采用一种连续关系：把相邻或下方设计按材料缝隙分段对位延续到骨架，或者让骨架成为主设计并把同一配色、路径或图形延续到中底外侧宽带或至少一处相邻实体裁片。不能只设计网面、下方侧墙或骨架上的极少点缀。保留每条骨架的原形、数量、开口、车线、厚度、边缘、重叠和缝隙，颜色不得悬空覆盖网孔。';
-    const batchSurfaceFocus = `${upperLogoRequirement}${solidCageRequirement} 批次表面焦点=CONNECTED-SOLID-SURFACE CANVAS：宽厚鞋帮必须参与；细薄鞋帮不强制，优先在上方实体鞋面、品牌条纹与周边承载面完成主设计。存在实体覆盖骨架时，骨架必须参与并与下方或相邻实体表面构成同一整体设计。各外侧可设计区域由唯一主风格自由组合，可使用不同颜色和表达形成层级。`;
+    const completeSurfaceMap = '批次表面流程=COMPLETE-OUTER-SURFACE-MAP：先以原始左外侧图逐块识别并列全所有可见表面，分为可设计实体、按材质限制表达的表面和保护区。鞋型高低、鞋帮厚薄只决定视觉主次，不决定能否设计；高帮和低帮上的皮革、合成革、适用织物、非金属橡胶／硅胶／TPU／塑件、品牌条纹、条纹之间及后方承载面、周边包边、外侧非金属 Logo 与中底外侧宽带都保持可设计。宽厚鞋帮明显参与，细薄鞋帮可只衔接并把重点上移。每块有明显面积的可设计实体都要被安排为主视觉、辅助、连续衔接或有意保留的支撑留白；禁止因漏识别让大块实体保持原色，造成只完成半双鞋的感觉。有意留白必须通过相邻色、轮廓边缘、明暗或材质反差与整体建立关系。若存在网面外侧实体骨架，完整骨架必须参与，但可连接鞋帮或任一相邻实体裁片。最后检查鞋头至后跟、上部至侧墙是否形成一套完成的整体构图。保留皮纹、表面纹路、车线、边缘、层叠、孔洞、缝隙、条纹结构和品牌识别；只有金属 Logo、最底部接地外底与底纹及既定保护区保持原样。';
     const toe = '鞋头前包边保持原样；鞋头鞋面属于可设计区域，是否参与及参与程度由唯一主风格的整体构图决定';
     const leftInnerContinuity = '左内侧可见延续：无需生成；左内侧直接使用上传原图';
     const reference = assignedReference || (library.length ? library[randomIndex(library.length)] : undefined);
@@ -1364,12 +1372,12 @@ function draftSeed(
       ? `风格意义=${fixedStyleExpression.meaning}；风格核心形式=${fixedStyleExpression.fixedForms}；${fixedStyleExpression.symbolRule}。`
       : '';
     const symbolBrief = `图形与符号策略=完全由“${theme?.name || '主风格'}”及其文化意义决定；主形优先落在可见面积最大的适配实体表面。鞋帮宽厚时可承载主形，鞋帮细薄时主形上移到实体鞋面、品牌条纹及其周边承载面。不同外侧区域可以使用不同颜色与表达方式，不必全部同色。禁止为了保守退化成基础分色，也禁止为了显得复杂添加无关花卉、城市符号、喷点或装饰。`;
-    styleDirective = `唯一主风格=${theme?.name || '自由风格'}。视觉语法=${theme?.visualLanguage || '由 AI 建立清楚的主形与层级'}。${fixedStyleBrief}${batchSurfaceFocus}${libraryIdea}原鞋主色=${baseToneLabel}；${colorBrief}。${logoStrategy}${symbolBrief}表达方式=${expressionMethod}；喷涂、手绘、做旧、喷墨、渐变或表面效果只用于实现已经确定的风格、意义和构图，不是风格筛选条件，也不得形成第二套设计。风格禁区=${theme?.forbidden || '不得复用同批其他款构图'}。`;
+    styleDirective = `唯一主风格=${theme?.name || '自由风格'}。视觉语法=${theme?.visualLanguage || '由 AI 建立清楚的主形与层级'}。${fixedStyleBrief}${completeSurfaceMap}${libraryIdea}原鞋主色=${baseToneLabel}；${colorBrief}。${logoStrategy}${symbolBrief}表达方式=${expressionMethod}；喷涂、手绘、做旧、喷墨、渐变或表面效果只用于实现已经确定的风格、意义和构图，不是风格筛选条件，也不得形成第二套设计。风格禁区=${theme?.forbidden || '不得复用同批其他款构图'}。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
     const structureBrief = targetStructure ? targetShoeStructurePrompt(targetStructure) : '从上传左外侧原图分析鞋型结构、裁片、Logo和可设计区域';
-    const decisionSequence = `唯一执行顺序：1分析原鞋结构、裁片、实体覆盖骨架、所有 Logo 与品牌构成；2判断鞋帮=中底外侧宽带／侧墙的可见厚度、高度和有效面积，宽厚时列为重点，细薄时把重点上移到实体鞋面、品牌条纹及周边承载面，同时把覆盖网面的非金属胶类／TPU／塑件／合成材料骨架列为主要实体画布；3读取原鞋主色系=${baseToneLabel}；4判断男款／女款／中性方向；5确定唯一主风格=${theme?.name || '自由风格'}；6依据原鞋主色选择能突出该风格及其意义的配色=${color?.name || 'AI适配配色'}；7完成一体化构图，让本鞋最有价值的实体表面、骨架、Logo／条纹／承载面通过同一配色、路径或图形相互延续；8最后选择喷涂、手绘、做旧、喷墨等表达方式来实现设计。表达方式不得反过来决定风格、颜色或构图。`;
+    const decisionSequence = `唯一执行顺序：1锁定原始左外侧图并逐块建立完整表面地图，区分可设计实体、限制表达材质与保护区；2给每块有明显面积的可设计实体安排主视觉、辅助、连续衔接或有意支撑留白，鞋型高低与鞋帮厚薄只调整主次、不改变可设计资格；3读取原鞋主色系=${baseToneLabel}；4判断男款／女款／中性方向；5确定唯一主风格=${theme?.name || '自由风格'}；6依据原鞋主色选择能突出该风格及其意义的配色=${color?.name || 'AI适配配色'}；7按表面地图完成从鞋头到后跟、从上部到侧墙的一体化构图；8最后选择喷涂、手绘、做旧、喷墨等表达方式；9做完整性复查，消除因漏识别产生的原色孤岛和半成品断点，同时保留有意留白、材料纹理、缝隙及保护区。表达方式不得反过来决定风格、颜色或构图。`;
     dna = `${decisionSequence}${structureBrief}；${marketDirection}；${surfaceBoundary}${symbolBrief}${leftInnerContinuity}；${toe}；${strapTreatment}；${innerViewRule}；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}${liveRuleText}`;
     productionPlan = makeProductionPlan({
       expression: theme?.visualLanguage || '',
@@ -3221,7 +3229,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.85</span>
+              开发日志 <span>V2.86</span>
           </Button>
         )}
         <Button

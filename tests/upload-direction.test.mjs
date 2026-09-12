@@ -59,10 +59,10 @@ test('manual design-direction controls and recovered direction overrides are rem
 test('generation follows one automatic decision chain and material only defines surface boundaries', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   assert.match(page, /hasEligibleWholePanelSurface/);
-  assert.match(page, /唯一执行顺序：1分析原鞋结构、裁片、实体覆盖骨架、所有 Logo 与品牌构成/);
-  assert.match(page, /2判断鞋帮=中底外侧宽带／侧墙的可见厚度、高度和有效面积，宽厚时列为重点，细薄时把重点上移到实体鞋面、品牌条纹及周边承载面/);
-  assert.match(page, /同时把覆盖网面的非金属胶类／TPU／塑件／合成材料骨架列为主要实体画布/);
-  assert.match(page, /3读取原鞋主色系=.*4判断男款／女款／中性方向；5确定唯一主风格=.*6依据原鞋主色选择能突出该风格及其意义的配色=.*7完成一体化构图.*8最后选择喷涂、手绘、做旧、喷墨等表达方式/s);
+  assert.match(page, /唯一执行顺序：1锁定原始左外侧图并逐块建立完整表面地图，区分可设计实体、限制表达材质与保护区/);
+  assert.match(page, /2给每块有明显面积的可设计实体安排主视觉、辅助、连续衔接或有意支撑留白，鞋型高低与鞋帮厚薄只调整主次、不改变可设计资格/);
+  assert.match(page, /3读取原鞋主色系=.*4判断男款／女款／中性方向；5确定唯一主风格=.*6依据原鞋主色选择能突出该风格及其意义的配色=.*7按表面地图完成从鞋头到后跟、从上部到侧墙的一体化构图；8最后选择喷涂、手绘、做旧、喷墨等表达方式；9做完整性复查/s);
+  assert.match(page, /消除因漏识别产生的原色孤岛和半成品断点/);
   assert.match(page, /材质只决定颜色与图形如何落在真实表面，不得反向选择或否决主风格、颜色和构图/);
   assert.doesNotMatch(page, /materialCompatibleTechniques|directionPrompt\(direction\)|audienceCandidatesForDirection/);
   assert.match(page, /任何品牌的快速鞋带、细绳锁扣、弹性速系与旋钮钢索系统都保持上传原样/);

@@ -96,7 +96,7 @@ function shoeType(text: string, signal: PhotoGroupSignal) {
 export function targetShoeStructurePrompt(signal: PhotoGroupSignal) {
   const type = shoeType('', signal);
   const regions = (signal.regions || []).filter(item => item.region !== 'sole' && item.coverage >= 4).sort((a, b) => b.coverage - a.coverage).slice(0, 4);
-  return `当前上传原鞋结构：${type}；轮廓高宽比 ${signal.silhouette?.aspectRatio.toFixed(2) || '未确认'}；主要可见部位：${regions.map(item => `${regionLabels[item.region]}约${Math.round(item.coverage)}%`).join('、') || '按左外侧原图裁片判断'}。必须先按当前鞋型的真实裁片、曲率、折弯、Logo 和材料边界重新分配历史部位基因；参考鞋型不同则保留关系、舍弃不匹配落位。`;
+  return `当前上传原鞋结构：${type}；轮廓高宽比 ${signal.silhouette?.aspectRatio.toFixed(2) || '未确认'}；主要可见部位：${regions.map(item => `${regionLabels[item.region]}约${Math.round(item.coverage)}%`).join('、') || '按左外侧原图裁片判断'}。必须先以原始左外侧图逐块建立完整表面地图，分清可设计实体、按材质限制表达的表面和保护区；高帮低帮与鞋帮厚薄只改变主次，不改变可设计资格。再按当前鞋型的真实裁片、曲率、折弯、Logo 和材料边界重新分配历史部位基因；参考鞋型不同则保留关系、舍弃不匹配落位。`;
 }
 
 export function strapPhotoPrefilter(signal?: PhotoGroupSignal) {

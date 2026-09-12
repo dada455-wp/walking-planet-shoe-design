@@ -63,7 +63,7 @@ test('generation makes style primary, adapts color to the shoe base and keeps on
   assert.match(page, /artisticNamesByStyle/);
   assert.match(page, /artisticNameFinishes/);
   assert.doesNotMatch(page, /nameStarts|nameEnds/);
-  assert.match(page, /唯一执行顺序：1分析原鞋结构/);
+  assert.match(page, /唯一执行顺序：1锁定原始左外侧图并逐块建立完整表面地图/);
   assert.match(migration, /V2\.48 五十一组原鞋到成品参考提炼规则/);
   assert.equal((migration.match(/'ref-v248-/g) || []).length, 9);
   assert.match(migration, /实体绑带仍须严格通过高帮、厚底、大纹路、前掌嵌入凹槽四条件/);

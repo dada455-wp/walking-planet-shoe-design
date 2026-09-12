@@ -107,9 +107,10 @@ test('legacy draft labels remain inner and all current views lock protected regi
 test('master keeps structure registered without asking for a minimal visual change', () => {
   const prompt = views.targetViewContract('left_outer', 'master');
   assert.match(prompt, /STRUCTURE-REGISTRATION LOCK/);
-  assert.match(prompt, /clearly visible and substantial redesign on the most useful editable outer solid surfaces/);
-  assert.match(prompt, /when it is a thin shallow rim move the main design upward/);
-  assert.match(prompt, /original brand stripes, surrounding carrier panels and structural overlays/);
+  assert.match(prompt, /first map every visible outer surface as editable solid, material-limited or protected/);
+  assert.match(prompt, /Shoe height and side-band thickness change emphasis only, never editable eligibility/);
+  assert.match(prompt, /Assign every significant editable solid region a role as primary, secondary, connected continuation or intentional supporting neutral/);
+  assert.match(prompt, /Do not leave an obvious editable island untouched by omission/);
   assert.doesNotMatch(prompt, /perform a minimal in-place edit/);
 });
 
