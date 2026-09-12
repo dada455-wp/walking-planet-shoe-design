@@ -116,6 +116,7 @@ function shuffled<T>(items: readonly T[], randomIndex: (length: number) => numbe
 export function buildBatchStylePlan(
   count: number,
   randomIndex: (length: number) => number,
+  excludedStyleNames: ReadonlySet<string> = new Set(),
 ) {
   const total = Math.max(0, Math.floor(count));
   if (!total) return [];
@@ -125,7 +126,12 @@ export function buildBatchStylePlan(
   const distinctTarget = total <= 10
     ? total
     : Math.min(designStyleThemes.length, Math.max(8, Math.ceil(total * 0.7)));
-  const selected = shuffled(designStyleThemes, randomIndex).slice(0, distinctTarget);
+  const unused = designStyleThemes.filter(theme => !excludedStyleNames.has(theme.name));
+  const alreadyUsed = designStyleThemes.filter(theme => excludedStyleNames.has(theme.name));
+  const selectionPool = unused.length >= distinctTarget
+    ? unused
+    : [...unused, ...shuffled(alreadyUsed, randomIndex)];
+  const selected = shuffled(selectionPool, randomIndex).slice(0, distinctTarget);
   const result: DesignStyleTheme[] = [];
   while (result.length < total) {
     result.push(...shuffled(selected, randomIndex).slice(0, total - result.length));

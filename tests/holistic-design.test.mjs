@@ -59,7 +59,7 @@ test('broad closed outer-upper panels can carry one coordinated main graphic', (
   }
 });
 
-test('every draft visibly uses its largest editable outer upper and every non-metal logo', () => {
+test('every draft visibly uses the sidewall panel directly above the sole and every non-metal logo', () => {
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
   const active = page.slice(page.indexOf('function draftSeed('), page.indexOf('async function compressImage'));
@@ -67,15 +67,18 @@ test('every draft visibly uses its largest editable outer upper and every non-me
   assert.doesNotMatch(active, /customizationDnaPrompt|conceptMode|symbolFamily|outerUpperTreatment|holisticUpperSystem|randomPick\(toeTreatments\)|productionPlanPrompt/);
   assert.match(active, /批次表面焦点=UPPER-STYLE CANVAS/);
   assert.doesNotMatch(active, /hasEligibleGraphicCanvas/);
-  assert.match(active, /最大可设计外侧鞋帮是每稿必须完成的主风格画布，不是候选项/);
-  assert.match(active, /白色、米色、黑色、蓝色或其他原鞋底色都不能成为整片留白理由/);
+  assert.match(active, /鞋底正上方、沿中腰至后腰连接鞋底与鞋面的外侧大面积侧帮／侧墙裁片/);
+  assert.match(active, /这块外侧侧帮／侧墙是每稿必须完成的主风格画布，不是候选项/);
+  assert.match(active, /修改鞋头、鞋带、Logo、小边条或零散小点不能替代侧帮设计/);
   assert.match(active, /图形与符号策略=完全由“\$\{theme\?\.name \|\| '主风格'\}”及其文化意义决定/);
   assert.match(page, /批次表面要求=UPPER-LOGO REQUIRED/);
   assert.match(page, /return `\$\{saved\}\$\{common\}`/);
   assert.match(page, /不能保持上传时的空白同色/);
   assert.doesNotMatch(active, /CLEAN TONAL|SIGNAL COLOR BREAK|PASTEL PANEL SPLIT|TONAL LUXURY|HERITAGE PATINA|METALLIC SURFACE|FULL CANVAS GRAPHIC/);
-  assert.match(route, /MANDATORY UPPER-STYLE CANVAS/);
-  assert.match(route, /required main-style canvas in every draft, never an optional candidate or random choice/);
+  assert.match(route, /MANDATORY LATERAL SIDEWALL \/ QUARTER-PANEL CANVAS/);
+  assert.match(route, /LATERAL SIDEWALL \/ QUARTER-PANEL CANVAS/);
+  assert.match(route, /broad outer-side panel immediately above the midsole/);
+  assert.match(route, /shoe-side wall panel, NOT the sole or midsole, toe, eyestay, tongue/);
   assert.match(route, /Do not apply a fixed slot template/);
   assert.match(route, /COMPLETION CONDITION FOR EVERY DRAFT/);
   assert.match(route, /trust the designer's manual material selection/);
@@ -83,7 +86,7 @@ test('every draft visibly uses its largest editable outer upper and every non-me
   assert.match(route, /\$\{upperLogoRequired\}\$\{batchSurfaceFocus\}\\n\$\{identity\}/);
   assert.match(route, /\$\{masterHardRules\}/);
   assert.match(route, /does not justify leaving it blank/);
-  assert.match(route, /UPPER AND ORIGINAL LOGO REQUIRED/);
+  assert.match(route, /LATERAL SIDEWALL AND ORIGINAL LOGO REQUIRED/);
   assert.match(route, /Never horizontally mirror or flip it/);
   assert.match(route, /never substitute a right-side view/);
   assert.match(route, /Every visible original non-metal Logo.*must participate/);

@@ -1,5 +1,5 @@
 // Upload evidence and delivered images are different contracts. Never join by index.
-export const VIEW_CONTRACT_VERSION = 'target-canvas-v5';
+export const VIEW_CONTRACT_VERSION = 'target-canvas-v6';
 export const originalViews = [
   { id: 'left_outer', label: '左外侧' },
   { id: 'left_inner', label: '左内侧' },
@@ -47,11 +47,11 @@ export function planBatchUploads<T extends { name: string }>(files: T[]) {
 export const boundaryNotice = '只生成本款实际提供的原鞋角度，每个成品都使用对应原图作为画布，缺失角度不猜测、不补造。主要设计落在左右外侧及外侧鞋帮；内侧主体、鞋舌、鞋口、鞋内、鞋底保持原图。主稿若设计了鞋头鞋面或外后跟，其他已提供角度只在真实可见的同一部位延续；未设计时保持对应原图。鞋头前包边减少设计。绑带仅限同时确认高帮、厚底、大纹路和前掌可嵌入深凹槽的少数鞋型，并包绕鞋整体前半部分；否则不生成。系统会辅助比对原图轮廓，但不拦截或隐藏任何已返回成图，最终由设计师逐角度人工判断。';
 export type BoundaryCheck = 'pending' | 'passed' | 'failed';
 export function draftViewLabels(version?: string) {
-  if (version === VIEW_CONTRACT_VERSION || version === 'target-canvas-v4') return finishedViews.map(v => v.label);
+  if (version === VIEW_CONTRACT_VERSION || version === 'target-canvas-v5' || version === 'target-canvas-v4') return finishedViews.map(v => v.label);
   if (version === 'target-canvas-v3') return ['左外侧', '右外侧（旧稿）', '双脚后跟', '整双鞋 45°', '整双鞋俯视'];
   return ['左外侧', '左内侧（旧稿）', '双脚后跟', '整双鞋 45°', '整双鞋俯视'];
 }
-export function isCurrentDraft(version?: string) { return version === VIEW_CONTRACT_VERSION || version === 'target-canvas-v4'; }
+export function isCurrentDraft(version?: string) { return version === VIEW_CONTRACT_VERSION || version === 'target-canvas-v5' || version === 'target-canvas-v4'; }
 export function resetBoundaryChecks(checks: BoundaryCheck[] | undefined, index: number): BoundaryCheck[] { const next: BoundaryCheck[] = index === 0 ? Array(5).fill('pending') : [...(checks || Array(5).fill('pending'))]; next[index] = 'pending'; return next; }
 export function isDeliverable(images: Array<unknown>, checks?: BoundaryCheck[], providedViewIds: readonly string[] = finishedViews.map(view => view.id)) {
   const required = finishedViews.map((view, index) => ({ view, index })).filter(item => providedViewIds.includes(item.view.id));
@@ -89,7 +89,9 @@ export function expectedImageRoles(mode: ImageMode, target: FinishedViewId = 'le
   const targetRole = `ORIGINAL_${target.toUpperCase()}`;
   const available = new Set(availableOriginalIds);
   const others = originalViews.filter(view => view.id !== target && available.has(view.id)).map(view => `ORIGINAL_${view.id.toUpperCase()}`);
-  return mode === 'master' ? [targetRole, ...others]
+  // A fresh master receives one canvas only. Supplying inner, paired or overhead
+  // references lets image models occasionally choose or mirror the wrong side.
+  return mode === 'master' ? [targetRole]
     : mode === 'view' ? [targetRole, 'DESIGN_MASTER', ...others]
     : mode === 'redesign' ? ['CURRENT_TARGET', targetRole, ...others]
     : ['CURRENT_TARGET', targetRole, 'DESIGN_MASTER', ...others];
@@ -116,7 +118,9 @@ export function validateViewRequest(version: string, mode: string, target: strin
   const originalIds = roles
     .filter(role => role.startsWith('ORIGINAL_'))
     .map(role => role.slice('ORIGINAL_'.length).toLowerCase());
-  if (originalIds.length < 4 || originalIds.length > 5 || !originalIds.includes('left_outer') || !originalIds.includes(target) || new Set(originalIds).size !== originalIds.length || !originalIds.every(id => originalViews.some(view => view.id === id)))
+  const validMasterOriginals = mode === 'master' && originalIds.length === 1 && originalIds[0] === 'left_outer';
+  const validSupportingOriginals = mode !== 'master' && originalIds.length >= 4 && originalIds.length <= 5 && originalIds.includes('left_outer') && originalIds.includes(target) && new Set(originalIds).size === originalIds.length && originalIds.every(id => originalViews.some(view => view.id === id));
+  if (!validMasterOriginals && !validSupportingOriginals)
     throw new Error('参考图片与角度角色不匹配，已停止发送，避免错误画布或角度。');
   const expected = expectedImageRoles(mode as ImageMode, target as FinishedViewId, originalIds);
   if (!Array.isArray(roles) || imageCount !== expected.length || JSON.stringify(roles) !== JSON.stringify(expected)) throw new Error('参考图片与角度角色不匹配，已停止发送，避免错误画布或角度。');

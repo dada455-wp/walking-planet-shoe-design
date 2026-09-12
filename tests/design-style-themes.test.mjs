@@ -20,6 +20,10 @@ test('the requested style library is complete, actionable and assigned with cont
   assert.equal(thirty.length, 30);
   assert.ok(new Set(thirty.map(item => item.name)).size >= 21);
   assert.ok(new Set(thirty.map(item => item.name)).size < 30);
+  const excluded = new Set(designStyleThemes.slice(0, 15).map(item => item.name));
+  const freshFifteen = buildBatchStylePlan(15, cyclingRandom(), excluded);
+  assert.equal(freshFifteen.length, 15);
+  assert.ok(freshFifteen.every(item => !excluded.has(item.name)));
   assert.match(styleReferenceDna('废土'), /不规则补丁式层级/);
   assert.match(styleReferenceDna('幻彩'), /紫蓝青变彩路径/);
   assert.equal(styleReferenceDna('未收录风格'), '');
@@ -41,7 +45,8 @@ test('automatic style planning is independent from the nine legacy parent famili
 test('generation makes style primary, adapts color to the shoe base and keeps one optional visual reference', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   const migration = readFileSync(new URL('../drizzle/0015_v248_curated_style_reference_dna.sql', import.meta.url), 'utf8');
-  assert.match(page, /const stylePlan = buildBatchStylePlan\(count, randomIndex\)/);
+  assert.match(page, /const recentlyUsedStyles = new Set/);
+  assert.match(page, /const stylePlan = buildBatchStylePlan\(count, randomIndex, recentlyUsedStyles\)/);
   assert.match(page, /stylePlan\[index\]/);
   assert.match(page, /唯一主风格=/);
   assert.match(page, /可转译参考=/);

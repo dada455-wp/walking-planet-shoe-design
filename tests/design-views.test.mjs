@@ -44,14 +44,16 @@ test('each draft snapshot survives later upload replacement/removal', () => {
   assert.equal(views.validOriginalSet(snapshot), true);
 });
 
-test('all originals are retained in master, derived views, repairs and master redesigns', () => {
+test('master receives only left outer while derived views, repairs and redesigns retain all originals', () => {
   for (const mode of ['master', 'view', 'modify', 'repair', 'redesign']) {
     const plan = views.planDesignImages(mode, originals(), 'master', 'current');
-    assert.deepEqual(plan.files.filter(f => f.startsWith('file:')).sort(), originals().map(v => v.file).sort());
+    assert.deepEqual(plan.files.filter(f => f.startsWith('file:')).sort(), mode === 'master' ? ['file:left_outer'] : originals().map(v => v.file).sort());
     const roles = JSON.parse(plan.fields.imageRoles);
     assert.equal(roles.length, plan.files.length);
-    assert.equal(plan.files.length, mode === 'master' ? 5 : mode === 'view' || mode === 'redesign' ? 6 : 7);
-    assert.match(views.validateViewRequest(plan.fields.referenceVersion, mode, 'left_outer', plan.fields.imageRoles, plan.files.length), /ORIGINAL_LEFT_INNER/);
+    assert.equal(plan.files.length, mode === 'master' ? 1 : mode === 'view' || mode === 'redesign' ? 6 : 7);
+    const manifest = views.validateViewRequest(plan.fields.referenceVersion, mode, 'left_outer', plan.fields.imageRoles, plan.files.length);
+    if (mode === 'master') assert.equal(manifest, 'INPUT 1: ORIGINAL_LEFT_OUTER');
+    else assert.match(manifest, /ORIGINAL_LEFT_INNER/);
   }
 });
 
@@ -60,9 +62,9 @@ test('one optional angle may be absent and only supplied target canvases are gen
   assert.equal(views.validOriginalSet(supplied), true);
   assert.equal(views.snapshotOriginals(supplied).length, 4);
   const master = views.planDesignImages('master', supplied);
-  assert.equal(master.files.length, 4);
+  assert.equal(master.files.length, 1);
   assert.doesNotMatch(master.fields.imageRoles, /ORIGINAL_LEFT_INNER/);
-  assert.match(views.validateViewRequest(master.fields.referenceVersion, 'master', 'left_outer', master.fields.imageRoles, master.files.length), /ORIGINAL_PAIR_TOP/);
+  assert.equal(views.validateViewRequest(master.fields.referenceVersion, 'master', 'left_outer', master.fields.imageRoles, master.files.length), 'INPUT 1: ORIGINAL_LEFT_OUTER');
   const top = views.planDesignImages('view', supplied, 'master', undefined, 'pair_top');
   assert.equal(top.files.length, 5);
   assert.throws(() => views.planDesignImages('view', supplied, 'master', undefined, 'left_inner'), /不会补造/);
@@ -90,6 +92,7 @@ test('legacy draft labels remain inner and all current views lock protected regi
   assert.equal(views.draftViewLabels(views.VIEW_CONTRACT_VERSION)[1], '左内侧');
   assert.equal(views.isCurrentDraft(), false);
   assert.equal(views.isCurrentDraft('target-canvas-v4'), true);
+  assert.equal(views.isCurrentDraft('target-canvas-v5'), true);
   for (const view of views.finishedViews) for (const mode of ['view', 'modify', 'repair', 'redesign']) {
     const prompt = views.targetViewContract(view.id, mode);
     assert.match(prompt, /HARD LOCK/);
@@ -235,7 +238,7 @@ test('route prepares a browser-direct request without starting the image relay',
 
 test('full-panel master prompt permits one independent focus or several complete recolored surfaces', async () => {
   const request = makeRequest('master', 'left_outer', {
-    transport: 'prepare-direct', imageCount: '5',
+    transport: 'prepare-direct', imageCount: '1',
     styleDirective: '唯一主风格=撞色。材质边界：天然皮革。批次表面焦点=UPPER-STYLE CANVAS。',
     dna: '材质边界：设计者手动确认天然皮革。',
   });
@@ -312,7 +315,7 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.match(outbound.get('prompt'), /CORE IMAGE BOUNDARIES/);
         assert.match(outbound.get('prompt'), /Preserve the uploaded shoe's exact physical structure/);
         assert.match(outbound.get('prompt'), /Do not add, remove, reshape or replace any shoe component/);
-        assert.match(outbound.get('prompt'), /editable OUTER side and OUTER UPPER surfaces/);
+        assert.match(outbound.get('prompt'), /Apply the design to editable OUTER side surfaces/);
         assert.match(outbound.get('prompt'), /Medial main panels remain original/);
         assert.match(outbound.get('prompt'), /entire tongue and tongue label, collar\/foot-opening edge, lining\/interior/);
         assert.match(outbound.get('prompt'), /toe upper may be recolored/);
@@ -328,7 +331,8 @@ test('actual route forwards every original with explicit roles for all output vi
       }
     }
     assert.equal((await route.POST(makeRequest('master', 'left_outer'))).status, 200);
-    assert.equal(sent.at(-1).getAll('image[]').length, 5);
+    assert.equal(sent.at(-1).getAll('image[]').length, 1);
+    assert.equal(sent.at(-1).getAll('image[]')[0].name, 'left_outer.png');
     assert.equal((await route.POST(makeRequest('redesign', 'left_outer', { instruction: '减少外侧线条，锁定鞋舌与鞋口包边' }))).status, 200);
     const redesign = sent.at(-1);
     assert.equal(redesign.getAll('image[]').length, 6);

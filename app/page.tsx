@@ -260,6 +260,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V2.81', date: '2026-09-12', title: '锁定左外侧唯一画布并明确侧帮位置',
+    items: [
+      '新主稿只向图片模型发送已绑定的左外侧原图，不再同时发送左内侧、后跟、45°和俯视参考，消除模型偶尔改用其他角度或镜像成右外侧的来源',
+      '鞋帮执行位置明确为“鞋底正上方、沿中腰至后腰连接鞋底与鞋面的外侧大面积侧帮／侧墙裁片”，它不是鞋底、中底、鞋头、鞋眼片或泛指整个鞋面',
+      '每稿必须让这块侧帮产生明显主风格设计；设计了鞋头、鞋带、Logo或其他鞋面区域，也不能替代侧帮本身的设计',
+      '新一批优先避开当前页面已有稿件使用过的主风格，并把最多 40 个近期设计身份发送给模型避重；相似度检查继续只提示、不隐藏返回图片',
+    ],
+  },
+  {
     version: 'V2.80', date: '2026-09-12', title: '大鞋帮与非金属 Logo 改为每稿必做',
     items: [
       '每一张主设计稿都必须识别并明显处理当前外侧视图中面积最大的可设计鞋帮，不再依赖随机概率、鞋帮原色或风格类别；白色、米色、黑色、蓝色等原鞋底色都不能成为整片留白理由',
@@ -1226,7 +1235,7 @@ function creativeNonce() {
 function draftStyleDirective(draft: Draft) {
   const saved = draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
   if (/UPPER-LOGO REQUIRED/.test(saved)) return saved;
-  const common = ' 批次表面要求=UPPER-LOGO REQUIRED：本稿必须先识别当前外侧视图中面积最大的可设计鞋帮，并在其大面积区域产生清楚可见、符合唯一主风格的设计，不能只修改鞋头、鞋带、小边条或零散小点。白色、米色、黑色、蓝色或其他原鞋底色都不能成为整片留白理由。所有可见非金属 Logo，包括皮质、合成革、织物、TPU／塑件、橡胶、印刷和压印 Logo，都必须随主风格明显参与改色、渐变、描边、明暗或表面反差，不能保持上传时的空白同色或白底白标。只有金属 Logo 保持原金属色并用周围色面强化。Logo 原形、字形、拼写、比例、方向和浮雕结构不变。 批次表面焦点=UPPER-STYLE CANVAS：最大可设计外侧鞋帮是每稿必须完成的主风格画布，不是候选项；具体使用大色面、主形、路径、图形、留白或表面反差由唯一主风格决定。';
+  const common = ' 批次表面要求=UPPER-LOGO REQUIRED：本稿必须设计“鞋底正上方、沿中腰至后腰连接鞋底与鞋面的外侧大面积侧帮／侧墙裁片”。这里的鞋帮不是鞋底或中底，也不是鞋头、鞋眼片、鞋舌或泛指整个鞋面。必须在这块侧帮的大面积区域产生清楚可见、符合唯一主风格的设计；修改鞋头、鞋带、Logo、小边条或零散小点不能替代侧帮设计。白色、米色、黑色、蓝色或其他原鞋底色都不能成为侧帮整片留白理由。所有可见非金属 Logo，包括皮质、合成革、织物、TPU／塑件、橡胶、印刷和压印 Logo，都必须随主风格明显参与改色、渐变、描边、明暗或表面反差，不能保持上传时的空白同色或白底白标。只有金属 Logo 保持原金属色并用周围色面强化。Logo 原形、字形、拼写、比例、方向和浮雕结构不变。 批次表面焦点=UPPER-STYLE CANVAS：这块外侧侧帮／侧墙是每稿必须完成的主风格画布，不是候选项；具体使用大色面、主形、路径、图形、留白或表面反差由唯一主风格决定。';
   return `${saved}${common}`;
 }
 function currentLiveRules(entries: LibraryEntry[]) {
@@ -1289,8 +1298,8 @@ function draftSeed(
     const strapFilter = strapPhotoPrefilter(targetStructure);
     const strapTreatment = `本款不增加绑带；${strapFilter.note}`;
     const innerViewRule = '左右内侧主体不设计；左内侧仅按“左内侧可见延续”处理鞋头鞋面或外后跟，其余区域直接使用上传原图';
-    const upperLogoRequirement = '批次表面要求=UPPER-LOGO REQUIRED：必须先识别当前外侧视图中面积最大的可设计鞋帮。本稿必须在其大面积区域产生清楚可见、符合唯一主风格的设计，不得只改鞋头、鞋带、小边条或零散小点。白色、米色、黑色、蓝色或其他原鞋底色都不能成为整片留白理由。所有可见非金属 Logo，包括皮质、合成革、织物、TPU／塑件、橡胶、印刷和压印 Logo，都必须随主风格明显参与改色、渐变、描边、明暗或表面反差；只有金属 Logo 保持原金属色并用周围色面强化。Logo 原形、字形、拼写、比例、方向和浮雕结构不变。';
-    const batchSurfaceFocus = `${upperLogoRequirement} 批次表面焦点=UPPER-STYLE CANVAS：最大可设计外侧鞋帮是每稿必须完成的主风格画布，不是候选项；具体使用大色面、主形、路径、图形、留白或表面反差由唯一主风格决定，Logo 必须加入同一视觉语言。`;
+    const upperLogoRequirement = '批次表面要求=UPPER-LOGO REQUIRED：必须设计“鞋底正上方、沿中腰至后腰连接鞋底与鞋面的外侧大面积侧帮／侧墙裁片”。这里的鞋帮不是鞋底或中底，也不是鞋头、鞋眼片、鞋舌或泛指整个鞋面。本稿必须在这块侧帮的大面积区域产生清楚可见、符合唯一主风格的设计；修改鞋头、鞋带、Logo、小边条或零散小点不能替代侧帮设计。白色、米色、黑色、蓝色或其他原鞋底色都不能成为侧帮整片留白理由。所有可见非金属 Logo，包括皮质、合成革、织物、TPU／塑件、橡胶、印刷和压印 Logo，都必须随主风格明显参与改色、渐变、描边、明暗或表面反差；只有金属 Logo 保持原金属色并用周围色面强化。Logo 原形、字形、拼写、比例、方向和浮雕结构不变。';
+    const batchSurfaceFocus = `${upperLogoRequirement} 批次表面焦点=UPPER-STYLE CANVAS：这块外侧侧帮／侧墙是每稿必须完成的主风格画布，不是候选项；具体使用大色面、主形、路径、图形、留白或表面反差由唯一主风格决定，Logo 必须加入同一视觉语言。`;
     const toe = '鞋头前包边保持原样；鞋头鞋面属于可设计区域，是否参与及参与程度由唯一主风格的整体构图决定';
     const leftInnerContinuity = '左内侧可见延续：无需生成；左内侧直接使用上传原图';
     const reference = assignedReference || (library.length ? library[randomIndex(library.length)] : undefined);
@@ -2530,7 +2539,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     try { targetStructure = await analyzeTargetShoeStructure(originals.map(item => item.file)); } catch { /* generation still reads the original images directly */ }
     designChangeMasks.current = [];
     designColorSignatures.current = [];
-    const stylePlan = buildBatchStylePlan(count, randomIndex);
+    const recentlyUsedStyles = new Set(drafts.flatMap(item => item.designStyle ? [item.designStyle.split(' · ')[0]] : []));
+    const stylePlan = buildBatchStylePlan(count, randomIndex, recentlyUsedStyles);
     let baseTone: ShoeBaseTone = 'other';
     try { baseTone = await detectShoeBaseTone(originals.find(item => item.viewId === 'left_outer')?.file || originals[0]?.file); } catch { /* use adaptable black/white color DNA when sampling fails */ }
     const colorPlan = buildBatchColorPlan(stylePlan, baseTone, randomIndex);
@@ -2553,7 +2563,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       originals,
     }));
     const previousAvoid = drafts
-      .slice(0, 12)
+      .slice(0, 40)
       .map(draftAvoidanceSummary)
       .join(' | ');
     setDrafts((current) => [...seeds, ...current]);
@@ -3170,7 +3180,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.80</span>
+            开发日志 <span>V2.81</span>
           </Button>
         )}
         <Button
