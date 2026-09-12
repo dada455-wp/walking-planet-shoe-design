@@ -242,11 +242,11 @@ test('full-panel master prompt permits one independent focus or several complete
   const response = await route.POST(request);
   assert.equal(response.status, 200);
   const result = await response.json();
-  assert.match(result.prompt, /FULL-PANEL SURFACE RECOLOR — PRODUCTION BOUNDARY AFTER STYLE AND VIEW LOCKS/);
-  assert.match(result.prompt, /Let the main style and visual reference choose one to three eligible panels/);
-  assert.match(result.prompt, /OPEN MESH, ENGINEERED MESH, FLYKNIT AND OPEN KNIT are never full-panel candidates/);
-  assert.match(result.prompt, /must never replace that style with a generic panel-color template/);
-  assert.match(result.prompt, /separate color reference supplies only palette and area ratios/);
+  assert.match(result.prompt, /STYLE-LED ELIGIBLE SURFACE — PRODUCTION BOUNDARY ONLY/);
+  assert.match(result.prompt, /let the single assigned main style decide/);
+  assert.match(result.prompt, /OPEN MESH, ENGINEERED MESH, FLYKNIT AND OPEN KNIT keep their uploaded base dominant/);
+  assert.match(result.prompt, /must not turn the design into generic panel recoloring/);
+  assert.match(result.prompt, /separately assigned color reference only for palette relationships/);
 });
 
 test('derived-view geometry retry returns an explicit original-canvas correction prompt', async () => {

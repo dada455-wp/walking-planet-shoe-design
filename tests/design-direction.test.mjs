@@ -34,7 +34,7 @@ test('no-graphic and logo choices become explicit generation instructions withou
   assert.match(prompt, /所有制作及原鞋保护规则仍然有效/);
   assert.match(prompt, /至少包含一个清楚主视觉/);
   assert.match(prompt, /不强制跨部位呼应/);
-  assert.match(prompt, /完整现有外侧裁片整片改色、整片喷涂或整片渐变/);
+  assert.match(prompt, /一块或多块适配的完整现有外侧裁片承载主风格/);
   assert.match(prompt, /不能把所有裁片平均平涂成互不相关的颜色/);
   assert.match(prompt, /不代表通过独立视觉审稿/);
 });
@@ -99,7 +99,7 @@ test('bold whole-panel design is frequent, explicit and still preserves real con
   for (const phrase of ['单区焦点系统', '双区主辅系统', '前中后三段系统', '材质焦点系统', '单区渐变系统', '由本款主风格选择一至三块适合着色的完整裁片']) assert.ok(page.includes(phrase), phrase);
   for (const phrase of ['CLEAN TONAL', 'SIGNAL COLOR BREAK', 'PASTEL PANEL SPLIT', 'TONAL LUXURY', 'METALLIC SURFACE']) assert.ok(diversity.includes(phrase), phrase);
   for (const phrase of ['COMPLETE EXISTING outer panel', 'full-panel spray', 'Do not reduce a DNA-selected whole-panel concept on an eligible surface to a small local accent', 'Preserve every original panel boundary']) assert.ok(route.includes(phrase), phrase);
-  for (const phrase of ['FULL-PANEL SURFACE RECOLOR', 'Let the main style and visual reference choose one to three eligible panels', 'must never replace that style with a generic panel-color template', 'separate color reference supplies only palette and area ratios']) assert.ok(route.includes(phrase), phrase);
+  for (const phrase of ['STYLE-LED ELIGIBLE SURFACE', 'let the single assigned main style decide', 'must not turn the design into generic panel recoloring', 'separately assigned color reference only for palette relationships']) assert.ok(route.includes(phrase), phrase);
   for (const phrase of ['整片改色', '整片喷涂', '整片渐变', '跨裁片连续色场', '不能新增、删除或抹平结构']) assert.ok(migration.includes(phrase), phrase);
 });
 

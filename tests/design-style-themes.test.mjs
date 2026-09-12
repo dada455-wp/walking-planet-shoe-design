@@ -43,14 +43,14 @@ test('generation makes style primary and samples visual and color references ind
   const migration = readFileSync(new URL('../drizzle/0015_v248_curated_style_reference_dna.sql', import.meta.url), 'utf8');
   assert.match(page, /const stylePlan = buildBatchStylePlan\(count, randomIndex\)/);
   assert.match(page, /stylePlan\[index\]/);
-  assert.match(page, /主风格优先=/);
-  assert.match(page, /主风格参考=/);
+  assert.match(page, /唯一主风格=/);
+  assert.match(page, /主视觉参考=/);
   assert.match(page, /独立配色参考=/);
   assert.match(page, /const visualReferencePlan = buildBatchReferencePlan\(inspirationLibrary, count, direction\)/);
   assert.match(page, /const rawColorReferencePlan = buildBatchReferencePlan\(colorCandidates, count, direction\)/);
   assert.match(page, /available = available\.filter\(item => item\.id !== selected\.id\)/);
   assert.match(page, /reference\?\.id === visualReferencePlan\[index\]\?\.id/);
-  assert.match(page, /DNA 是参考素材和方法标签，不是限制所有设计的母框架/);
+  assert.match(page, /不得再加入消费者 DNA、随机构图模板、随机符号家族、随机鞋头方案或母 DNA/);
   assert.doesNotMatch(page, /const compatibleReferences =/);
   assert.doesNotMatch(page, /buildBatchDiversityPlan\(count/);
   assert.match(page, /styleDirective/);
@@ -59,7 +59,7 @@ test('generation makes style primary and samples visual and color references ind
   assert.match(page, /artisticNamesByStyle/);
   assert.match(page, /artisticNameFinishes/);
   assert.doesNotMatch(page, /nameStarts|nameEnds/);
-  assert.match(page, /设计决策顺序：1锁定原鞋结构与禁改区域/);
+  assert.match(page, /唯一执行顺序：1保持原鞋结构、左外侧视图和保护区/);
   assert.match(migration, /V2\.48 五十一组原鞋到成品参考提炼规则/);
   assert.equal((migration.match(/'ref-v248-/g) || []).length, 9);
   assert.match(migration, /实体绑带仍须严格通过高帮、厚底、大纹路、前掌嵌入凹槽四条件/);

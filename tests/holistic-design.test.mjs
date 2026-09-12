@@ -8,14 +8,14 @@ test('draft generation is style-led with one independent color reference and opt
   const page = read('app/page.tsx');
   assert.doesNotMatch(page, /inferDesignExecutionProfile/);
   assert.doesNotMatch(page, /designExecutionPrompt/);
-  assert.match(page, /主风格优先=/);
+  assert.match(page, /唯一主风格=/);
   assert.match(page, /独立配色参考=/);
-  assert.match(page, /只提供颜色、比例、明暗、冷暖、饱和与张力，不得带入另一套构图/);
+  assert.match(page, /只读取颜色和比例，不继承其构图或符号/);
   assert.match(page, /整片改色执行级别：主模式/);
   assert.match(page, /皮革、合成革、TPU／塑料与非接地橡胶外覆件均可整件改色/);
   assert.match(page, /允许重点设计一个区域，也允许组合几个区域/);
   assert.match(page, /techniques: \[techniqueA\]/);
-  assert.match(page, /辅助材质效果最多一个=\$\{techniqueA\}/);
+  assert.match(page, /辅助表面工艺最多一个=\$\{techniqueA\}/);
 });
 
 test('restrained color-only concepts are reduced and still require boundary and craft changes', () => {
@@ -54,10 +54,10 @@ test('broad closed outer-upper panels can carry one coordinated main graphic', (
   for (const phrase of ['FULL CANVAS GRAPHIC', '宽阔平整', '完整原创主图形', 'Logo', '适配部位']) {
     assert.ok(dna.includes(phrase), `dna: ${phrase}`);
   }
-  assert.match(page, /const styleAllowsGraphic =/);
+  assert.doesNotMatch(page, /const styleAllowsGraphic =/);
   assert.match(page, /const upperGraphicMode = hasEligibleGraphicCanvas/);
   assert.match(migration, /鞋帮图案联动/);
-  for (const phrase of ['OUTER-UPPER GRAPHIC COMBINATION', 'dominant original graphic or style-specific visual field', 'main style and visual reference decide the graphic language', 'original Logo or one adjacent eligible region', 'Logo relief']) {
+  for (const phrase of ['STYLE-LED ELIGIBLE SURFACE', 'hero shape, path, negative space, controlled graphic', 'single assigned main style decide', 'non-metal original Logo', 'preserving its exact identity']) {
     assert.ok(route.includes(phrase), `route: ${phrase}`);
   }
 });
@@ -65,29 +65,21 @@ test('broad closed outer-upper panels can carry one coordinated main graphic', (
 test('every eligible leather draft visibly uses a broad outer upper and its original logo', () => {
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
-  assert.match(page, /const upperSlot = index % 5/);
-  assert.match(page, /upperSlot === 0/);
-  assert.match(page, /批次表面焦点=LOGO-PANEL HERO/);
-  assert.match(page, /upperSlot === 1/);
-  assert.match(page, /批次表面焦点=OUTER-UPPER CANVAS/);
-  assert.match(page, /批次表面焦点=UPPER-STYLE FIELD/);
-  assert.match(page, /批次表面焦点=UPPER-COLOR COMPOSITION/);
-  assert.match(page, /批次表面焦点=UPPER-SURFACE CONTRAST/);
+  const active = page.slice(page.indexOf('function draftSeed('), page.indexOf('async function compressImage'));
+  assert.doesNotMatch(active, /const upperSlot = index % 5/);
+  assert.doesNotMatch(active, /customizationDnaPrompt|conceptMode|symbolFamily|outerUpperTreatment|holisticUpperSystem|randomPick\(toeTreatments\)|productionPlanPrompt/);
+  assert.match(active, /批次表面焦点=UPPER-STYLE CANVAS/);
+  assert.match(active, /不得再加入消费者 DNA、随机构图模板、随机符号家族、随机鞋头方案或母 DNA/);
+  assert.match(active, /图形策略=由“\$\{theme\?\.name \|\| '主风格'\}”自行决定/);
   assert.match(page, /批次表面要求=UPPER-LOGO REQUIRED/);
   assert.match(page, /return `\$\{saved\}\$\{common\}`/);
-  assert.match(page, /不得让裁片与 Logo 同时保持上传时的空白同色/);
-  assert.match(page, /这是旧稿的兼容重试/);
-  assert.match(page, /ordinal % 5 === 1/);
-  assert.match(page, /ordinal % 5 === 2/);
+  assert.match(page, /不能保持上传时的空白同色/);
   for (const parent of ['CLEAN TONAL｜净色同调', 'SIGNAL COLOR BREAK｜信号撞色', 'PASTEL PANEL SPLIT｜粉彩分片', 'TONAL LUXURY｜低调奢华', 'HERITAGE PATINA｜复古包浆', 'METALLIC SURFACE｜金属表面', 'FULL CANVAS GRAPHIC｜完整画布图形']) {
     assert.ok(page.split(parent).length - 1 >= 2, `mapped family: ${parent}`);
   }
-  assert.match(route, /MANDATORY LOGO-PANEL HERO/);
-  assert.match(route, /Never return the panel and Logo together in their untouched white-on-white/);
-  assert.match(route, /MANDATORY OUTER-UPPER CANVAS/);
-  assert.match(route, /MANDATORY UPPER STYLE FIELD/);
-  assert.match(route, /MANDATORY UPPER COLOR COMPOSITION/);
-  assert.match(route, /MANDATORY UPPER SURFACE CONTRAST/);
+  assert.match(route, /MANDATORY UPPER-STYLE CANVAS/);
+  assert.match(route, /principal canvas for the one assigned main style in every applicable draft/);
+  assert.match(route, /Do not apply a fixed slot template/);
   assert.match(route, /COMPLETION CONDITION FOR EVERY APPLICABLE DRAFT/);
   assert.match(route, /manual material selection in the Design DNA is authoritative/);
   assert.match(route, /LOGO IDENTITY LOCK MEANS KEEP ITS GEOMETRY AND BRAND RECOGNITION, NOT ITS ORIGINAL SURFACE COLOR/);

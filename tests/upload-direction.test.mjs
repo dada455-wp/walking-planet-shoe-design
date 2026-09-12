@@ -63,7 +63,7 @@ test('all direction choices display Chinese while persisted model values remain 
   assert.equal(directionLabel('Block'), '色块分区');
   assert.match(directionPrompt({ ...defaultDirection, composition: 'Block' }), /Block/);
   assert.match(directionPrompt({ ...defaultDirection, wearer: '女款导向', profession: '办公室职场' }), /不套用.*性别刻板模板/);
-  assert.match(directionPrompt({ ...defaultDirection, wearer: '女款导向', profession: '办公室职场' }), /严格按此顺序决策/);
+  assert.match(directionPrompt({ ...defaultDirection, wearer: '女款导向', profession: '办公室职场' }), /只修正唯一主风格的参数，不建立第二套构图/);
 });
 
 test('material feasibility, wearer and profession constrain generation before styling and naming', () => {
@@ -71,12 +71,12 @@ test('material feasibility, wearer and profession constrain generation before st
   assert.match(page, /function materialCompatibleTechniques/);
   assert.match(page, /hasEligibleWholePanelSurface/);
   assert.match(page, /wholePanelMode = hasEligibleGraphicCanvas \|\| \(hasEligibleWholePanelSurface && randomIndex\(5\) < 3\)/);
-  assert.match(page, /设计决策顺序：1锁定原鞋结构与禁改区域/);
-  assert.match(page, /1锁定原鞋结构与禁改区域；2设计师所选材质与可执行工艺=.*3主风格=.*4主风格参考=.*5独立 Color 参考=.*6可选辅助材质效果=.*7 Logo=.*8 Culture \/ Meaning=.*9 Commercial \/ Transferability=.*10设计名称=/s);
+  assert.match(page, /唯一执行顺序：1保持原鞋结构、左外侧视图和保护区/);
+  assert.match(page, /2服从设计师手动材质=.*3执行唯一主风格=.*4借用一条视觉参考=.*5套用独立配色参考=.*6让 Logo 跟随主风格；7最多一种辅助表面工艺=/s);
   assert.match(page, /audienceCandidatesForDirection/);
   assert.match(page, /directionPrompt\(direction\)/);
   assert.match(page, /directionPrompt\(direction\)/);
-  assert.match(page, /所有快速鞋带、细绳锁扣和旋钮收紧系统必须保持上传原鞋的完整原色/);
+  assert.match(page, /任何品牌的快速鞋带、细绳锁扣、弹性速系与旋钮钢索系统都保持上传原样/);
 });
 
 test('menu portal and compact upload styles enforce opacity, anchoring and mobile layout', () => {

@@ -113,56 +113,12 @@ function shuffled<T>(items: readonly T[], randomIndex: (length: number) => numbe
   return result;
 }
 
-const expressiveStyleNames = new Set([
-  '波西米亚风', '朋克', '哥特', '涂鸦', '二次元', '国风', '泼墨', '乳腺癌公益关怀',
-  '街头', '浪漫', '繁花', '亚文化', '重金属',
-]);
-
-const structuredStyleNames = new Set([
-  '废土', '军旅', '工装', '山系', '做旧', '赛博', '机能', '高街', '户外', '硬核', '工业',
-]);
-
-function stylePoolForFamily(familyName: string) {
-  if (familyName.startsWith('FULL CANVAS GRAPHIC'))
-    return designStyleThemes.filter(item => expressiveStyleNames.has(item.name));
-  if (familyName.startsWith('SPECTRUM FLOW'))
-    return designStyleThemes.filter(item => ['幻彩', '千禧', '赛博', '鸳鸯'].includes(item.name));
-  if (familyName.startsWith('STRUCTURAL PATH'))
-    return designStyleThemes.filter(item => structuredStyleNames.has(item.name));
-  if (familyName.startsWith('HERITAGE PATINA'))
-    return designStyleThemes.filter(item => ['废土', '做旧', '复古油滑风', '工装', '军旅'].includes(item.name));
-  if (familyName.startsWith('METALLIC SURFACE'))
-    return designStyleThemes.filter(item => ['赛博', '机能', '工业', '千禧', '暗黑'].includes(item.name));
-  if (familyName.startsWith('CLEAN TONAL'))
-    return designStyleThemes.filter(item => ['极简主义', '简约', '日系', '法式'].includes(item.name));
-  if (familyName.startsWith('SIGNAL COLOR BREAK'))
-    return designStyleThemes.filter(item => ['撞色', '多巴胺', '甜酷', '高街'].includes(item.name));
-  if (familyName.startsWith('PASTEL PANEL SPLIT'))
-    return designStyleThemes.filter(item => ['甜美', '日系', '法式', '多巴胺'].includes(item.name));
-  if (familyName.startsWith('TONAL LUXURY'))
-    return designStyleThemes.filter(item => ['极简主义', '法式', '复古油滑风', '暗黑'].includes(item.name));
-  return designStyleThemes.filter(item => !expressiveStyleNames.has(item.name) && !structuredStyleNames.has(item.name));
-}
-
 export function buildBatchStylePlan(
   count: number,
   randomIndex: (length: number) => number,
-  families: readonly { name: string }[] = [],
 ) {
   const total = Math.max(0, Math.floor(count));
   if (!total) return [];
-
-  if (families.length === total) {
-    const used = new Set<string>();
-    return families.map((family) => {
-      const preferred = stylePoolForFamily(family.name);
-      const available = preferred.filter(item => !used.has(item.name));
-      const candidates = available.length ? available : preferred;
-      const selected = candidates[Math.max(0, Math.min(candidates.length - 1, randomIndex(candidates.length)))];
-      used.add(selected.name);
-      return selected;
-    });
-  }
 
   // Small review batches should expose the breadth of the library immediately.
   // Larger batches may repeat a style, but still keep most of the batch distinct.

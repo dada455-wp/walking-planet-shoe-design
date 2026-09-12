@@ -69,7 +69,7 @@ test('post-generation geometry and similarity checks never reject or regenerate 
   assert.match(page, /return image/);
   assert.match(page, /系统检测到本稿与同批方案可能相似；成图已直接展示/);
   assert.doesNotMatch(page, /构图区域或实际强调色过于相似，已拒收/);
-  assert.match(page, /主风格优先=/);
+  assert.match(page, /唯一主风格=/);
 });
 
 test('visible recovery preset and release log name every newly protected edge', () => {
@@ -99,7 +99,7 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
 });
 
 test('provider pressure is staggered and failures explain their actual stage', () => {
-  assert.match(page, /开发日志 <span>V2\.77<\/span>/);
+  assert.match(page, /开发日志 <span>V2\.78<\/span>/);
   assert.match(page, /RELAY_PRESSURE_COOLDOWN_MS = 30 \* 1000/);
   assert.match(page, /RELAY_PRESSURE_STAGGER_MS = 12 \* 1000/);
   assert.match(page, /noteRelayPressure\(response\.status, response\)/);
@@ -118,7 +118,7 @@ test('material fidelity is selected by the designer without pixel-based rejectio
   assert.doesNotMatch(page, /assertPorousMaterialFidelity/);
   assert.doesNotMatch(page, /PorousMaterialRecolorError/);
   assert.match(page, /请先根据实鞋选择至少一种鞋面材质/);
-  assert.match(page, /所有快速鞋带、细绳锁扣和旋钮收紧系统必须保持上传原鞋的完整原色/);
+  assert.match(page, /任何品牌的快速鞋带、细绳锁扣、弹性速系与旋钮钢索系统都保持上传原样/);
 });
 
 test('design recovery vault persists images, originals and interrupted task state', () => {

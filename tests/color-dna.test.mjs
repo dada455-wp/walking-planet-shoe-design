@@ -32,7 +32,7 @@ test('generation keeps batch color planning as fallback while the main reference
   assert.match(page, /await detectShoeBaseTone/);
   assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex\)/);
   assert.match(page, /独立配色参考=/);
-  assert.match(page, /本稿配色=/);
+  assert.match(page, /配色=\$\{crossDna\.colors/);
   assert.match(page, /colorDistributionSimilarity\(existing, colorSignature\) >= 0\.985/);
   assert.match(page, /与同批方案可能相似；成图已直接展示/);
 });

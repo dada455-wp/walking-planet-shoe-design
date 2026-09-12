@@ -30,12 +30,10 @@ test('five and ten design batches receive distinct customization identities', ()
   assert.equal(new Set(ten.map(item => item.name)).size, 10);
 });
 
-test('generation sends consumer desire and customization acceptance to the image model', () => {
+test('customization DNA remains searchable history but is not another live generation layer', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   const route = readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8');
-  assert.match(page, /const customizationPlan = buildBatchCustomizationPlan\(count, randomIndex\)/);
-  assert.match(page, /customizationDnaPrompt\(customization\)/);
-  assert.match(page, /customizationPlan\[index\]/);
+  assert.doesNotMatch(page, /buildBatchCustomizationPlan|customizationDnaPrompt|customizationPlan\[index\]/);
   assert.match(route, /CUSTOMER-VALUE ACCEPTANCE — FINAL CREATIVE CHECK/);
   assert.match(route, /deliberate hero feature readable at a distance/i);
   assert.match(route, /Close-view details are optional and must serve that style/i);
