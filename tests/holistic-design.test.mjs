@@ -22,7 +22,7 @@ test('obsolete parallel design templates are removed from the active page', () =
   for (const obsolete of ['const conceptModes', 'const audienceProfiles', 'const symbolFamilies', 'const toeTreatments', 'const wholePanelUpperSystems', 'const styleSystems', 'const palettes'])
     assert.doesNotMatch(page, new RegExp(obsolete));
   assert.match(page, /唯一执行顺序/);
-  assert.match(page, /分析原鞋结构、裁片、所有 Logo 与品牌构成/);
+  assert.match(page, /分析原鞋结构、裁片、实体覆盖骨架、所有 Logo 与品牌构成/);
   const migration = read('drizzle/0007_v239_holistic_upper_design.sql');
   assert.match(migration, /一个主视觉加至少两个跨部位呼应/);
   assert.match(migration, /减少纯配色方案比例/);
@@ -34,13 +34,22 @@ test('central perforated backing is editable while real mesh openings and gaps r
   const route = read('app/api/design/route.ts');
   const library = read('app/api/library/route.ts');
   const migration = read('drizzle/0017_v260_mesh_thin_spray_protection.sql');
-  for (const phrase of ['三条纹之间及后方的中腰中央承载面明确可设计', '打孔闭合皮革、合成革或织物不能只因看见孔洞就误判为保护网面', '跨缝色块、笔触或图形都要在物理空隙处断开']) assert.ok(page.includes(phrase), phrase);
+  for (const phrase of ['三条纹之间及后方的中腰中央承载面也明确可设计', '打孔闭合皮革、合成革或织物不能只因看见孔洞就误判为保护网面', '跨缝色块、笔触或图形都要在物理空隙处断开']) assert.ok(page.includes(phrase), phrase);
   for (const phrase of ['complete central midfoot backing visible between and behind original stripes is editable', 'perforated closed leather, synthetic leather or textile is not protected open mesh', 'keep openings transparent', 'never fill a void or bridge pigment across a gap']) assert.ok(route.includes(phrase), phrase);
   for (const text of [library, migration]) {
     for (const phrase of ['网面原底色与局部薄喷保护', '禁止整片均匀改色、大面积渐变和高覆盖喷涂', '局部低覆盖、低密度薄喷']) assert.ok(text.includes(phrase), phrase);
   }
   assert.match(migration, /rule-v260-mesh-thin-spray-protection/);
   assert.match(migration, /网布与开放针织禁止整片改色/);
+});
+
+test('solid rubber or TPU cage over mesh joins the whole-shoe composition', () => {
+  const page = read('app/page.tsx');
+  const route = read('app/api/design/route.ts');
+  const plan = read('lib/design-direction.ts');
+  for (const phrase of ['完整现有非接地橡胶／硅胶覆盖骨架可成为主要设计画布', '不能整组保持米色、白色、黑色或其他原色', '让骨架成为主设计并把同一配色、路径或图形延续到中底外侧宽带']) assert.ok(page.includes(phrase), phrase);
+  for (const phrase of ['structural cage/overlay laid over mesh', 'primary editable upper canvas', 'continue the adjacent/lower design across the cage surface', 'never paint the mesh void as if it were part of the cage']) assert.ok(route.includes(phrase), phrase);
+  for (const phrase of ['网面外侧实体覆盖骨架', '不能整组保持原色，也不能只做极少点缀', '跨空隙设计分段对位']) assert.ok(plan.includes(phrase), phrase);
 });
 
 test('broad closed outer-upper panels can carry one coordinated main graphic', () => {
@@ -59,40 +68,42 @@ test('broad closed outer-upper panels can carry one coordinated main graphic', (
   }
 });
 
-test('every draft designs the user-defined midsole side band and all non-metal outer branding', () => {
+test('every draft connects the user-defined side band, present solid cage and outer branding', () => {
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
   const active = page.slice(page.indexOf('function draftSeed('), page.indexOf('async function compressImage'));
   assert.doesNotMatch(active, /const upperSlot = index % 5/);
   assert.doesNotMatch(active, /customizationDnaPrompt|conceptMode|symbolFamily|outerUpperTreatment|holisticUpperSystem|randomPick\(toeTreatments\)|productionPlanPrompt/);
-  assert.match(active, /批次表面焦点=MIDSOLE-SIDEWALL CANVAS/);
+  assert.match(active, /批次表面焦点=CONNECTED-SOLID-SURFACE CANVAS/);
+  assert.match(active, /实体覆盖骨架规则/);
+  assert.match(active, /不能只设计网面、下方侧墙或骨架上的极少点缀/);
   assert.doesNotMatch(active, /hasEligibleGraphicCanvas/);
   assert.match(active, /鞋面下方、最底部接地外底上方的整条中底外侧宽带／侧墙/);
-  assert.match(active, /整条中底外侧宽带是每稿必须完成的设计画布，不是候选项/);
+  assert.match(active, /中底外侧宽带是每稿必须完成的设计画布；存在实体覆盖骨架时，骨架也必须参与并与下方或相邻实体表面构成同一整体设计/);
   assert.match(active, /鞋面上的 Logo／文字、三条纹等原有品牌构成、三条纹之间及后方完整可见的中腰中央承载面、中央大块 Logo 承载面/);
   assert.match(active, /中腰中央承载面不能因打孔、条纹间隔或材料缝隙被当成保护区/);
   assert.match(active, /跨缝表达按相邻材料分段对位延续/);
   assert.match(active, /不要求全部同色/);
   assert.match(active, /图形与符号策略=完全由“\$\{theme\?\.name \|\| '主风格'\}”及其文化意义决定/);
   assert.match(page, /批次表面要求=MIDSOLE-SIDEWALL REQUIRED/);
+  assert.match(page, /if \(\/CONNECTED-SOLID-SURFACE CANVAS\/\.test\(saved\)\) return saved/);
+  assert.doesNotMatch(page, /UPPER-LOGO REQUIRED/);
   assert.match(page, /return `\$\{saved\}\$\{common\}`/);
   assert.match(page, /不能保持同色隐形/);
   assert.doesNotMatch(active, /CLEAN TONAL|SIGNAL COLOR BREAK|PASTEL PANEL SPLIT|TONAL LUXURY|HERITAGE PATINA|METALLIC SURFACE|FULL CANVAS GRAPHIC/);
-  assert.match(route, /MANDATORY MIDSOLE SIDEWALL \/ CUPSOLE SIDE-BAND CANVAS/);
+  assert.match(route, /CONNECTED SOLID-SURFACE CANVAS/);
   assert.match(route, /long broad vertical band below the shoe upper and above the bottom ground-contact outsole/);
   assert.match(route, /The designer calls this exact band “鞋帮”/);
-  assert.match(route, /Do not apply a fixed slot template/);
-  assert.match(route, /THIS IS A COMPLETION CONDITION/);
   assert.match(route, /trust the designer's manual material selection/);
   assert.match(route, /\$\{upperLogoRequired\}\$\{batchSurfaceFocus\}\\n\$\{identity\}/);
   assert.match(route, /\$\{masterHardRules\}/);
-  assert.match(route, /MIDSOLE SIDE BAND AND ALL OUTER LOGOS REQUIRED/);
+  assert.match(route, /CONNECTED SIDE BAND, SOLID CAGE AND OUTER BRANDING REQUIRED/);
   assert.match(route, /never substitute a right-side view/);
   assert.match(route, /Metal Logo hardware is the only Logo recolor exception/);
-  assert.match(route, /original three stripes or equivalent elements/);
-  assert.match(route, /complete central midfoot backing visible between and behind the stripes/);
-  assert.match(route, /must not be treated as a protected blank/);
+  assert.match(route, /original three-stripe or similar brand elements/);
+  assert.match(route, /complete central backing between\/behind structural elements/);
+  assert.match(route, /complete cage must visibly participate as a primary canvas/);
   assert.match(route, /Keep holes and material gaps open/);
-  assert.match(route, /different zones may use different colors and expressions/);
+  assert.match(route, /Each region may receive its own color or expression while belonging to one holistic composition/);
   assert.match(route, /Preserve only the bottom ground-contact outsole and tread color/);
 });

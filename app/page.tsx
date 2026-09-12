@@ -216,7 +216,7 @@ const materialSystems: MaterialSystem[] = [
     examples: 'TPU Film、PU Film、热熔膜、透明膜',
     traits: '薄、现代、科技感，可做透明效果',
     designLogic:
-      '利用透明度、反光和叠层关系做小面积高光，不改变薄膜厚度、边界和贴合结构。',
+      '完整现有 TPU／塑件覆盖骨架可作为主要设计画布，使用整片改色、分段渐变、连续路径或图形；保留透明度、反光、厚度、开口、边界和贴合结构。',
   },
   {
     id: 'rubber',
@@ -224,7 +224,7 @@ const materialSystems: MaterialSystem[] = [
     examples: 'Rubber Skin、Silicone Print、橡胶贴片',
     traits: '防护、立体、耐磨、视觉冲击强',
     designLogic:
-      '保留橡胶厚度和哑光弹性质感，以局部高对比改色为主，避免伪造新增结构。',
+      '完整现有非接地橡胶／硅胶覆盖骨架可成为主要设计画布，承接相邻设计或主导设计并延续到中底侧墙与其他实体裁片；保留厚度、开口、边缘和哑光弹性质感，不伪造新增结构。',
   },
   {
     id: 'composite',
@@ -232,7 +232,7 @@ const materialSystems: MaterialSystem[] = [
     examples: '网布 + TPU、织物 + 热熔膜、皮革 + 网布、多层贴合',
     traits: '按不同材料分区解决结构、颜色与支撑',
     designLogic:
-      '先按材质逐裁片分区并服从各自限制：网布、飞织和开放针织保持原底色，只做局部低覆盖薄喷；大面积整片改色优先落在适合的皮革、合成革、TPU／塑件或非接地橡胶覆件。保留各层材料的反光、边缘和真实质感。',
+      '先识别覆盖网面的实体胶类／TPU／塑件／合成材料支撑骨架，把完整骨架作为主要可设计画布并与中底侧墙或相邻实体裁片形成连续关系；网布按真实纤维与开口处理。保留各层材料的孔洞、缝隙、反光、边缘、厚度、层叠和真实质感。',
   },
 ];
 const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
@@ -259,6 +259,16 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V2.84', date: '2026-09-12', title: '胶类覆盖骨架加入整体主设计',
+    items: [
+      '覆盖在网面外侧的非金属橡胶、硅胶、TPU、塑件或合成材料支撑骨架明确为主要可设计实体表面，不能整组保持原色',
+      '整体构图采用一种连续关系：相邻或下方设计延续到骨架，或者骨架成为主视觉并把配色、路径或图形延续到中底侧墙和其他实体裁片',
+      '网面作为衬底按材料特性处理，不能只设计网面或下方侧墙却刻意绕开覆盖骨架；小面积骨架点缀不能替代完整骨架参与',
+      '跨材料表达保留骨架条带、开口、车线、厚度、重叠与缝隙，颜色只落在真实表面，不悬空填满网孔',
+      '新要求已并入结构识别、单一设计顺序、材质边界和制作说明，没有增加第二套风格或 DNA 控制器',
+    ],
+  },
   {
     version: 'V2.83', date: '2026-09-12', title: '开放中腰中央承载面并保护材料缝隙',
     items: [
@@ -1254,8 +1264,8 @@ function creativeNonce() {
 }
 function draftStyleDirective(draft: Draft) {
   const saved = draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
-  if (/UPPER-LOGO REQUIRED/.test(saved)) return saved;
-  const common = ' 批次表面要求=MIDSOLE-SIDEWALL REQUIRED：设计者所说的“鞋帮”特指鞋面下方、最底部接地外底上方的整条中底外侧宽带／侧墙，包括其上的压印或浮雕 Logo。本稿必须在这条宽带的大面积区域产生清楚可见的改色、渐变、喷绘、画图或表面设计；白色、米色、黑色、蓝色或其他原色都不能成为整条留白理由。可设计外侧品牌区域还包括：鞋面上的 Logo／文字、三条纹等原有品牌构成、三条纹之间及后方完整可见的中腰中央承载面、中央大块 Logo 承载面、周围皮革包边、前掌与后腰外侧裁片。中腰中央承载面不能因为打孔、条纹间隔或材料缝隙被刻意留白；颜色和图形落在真实材料上，保留所有孔洞与物理缝隙，跨缝表达按相邻表面分段对位延续。所有非金属 Logo 和品牌构成都可以分别改色、渐变、描边或形成不同表面反差，不要求全部同色；但必须保留原形、字形、拼写、数量、排列、比例、方向、开孔和凹凸结构。只有金属 Logo 保持原金属色。最底部真实接地外底与底纹保持原样。 批次表面焦点=MIDSOLE-SIDEWALL CANVAS：整条中底外侧宽带是每稿必须完成的设计画布，其他外侧可设计区域由主风格自由组合。';
+  if (/CONNECTED-SOLID-SURFACE CANVAS/.test(saved)) return saved;
+  const common = ' 批次表面焦点=CONNECTED-SOLID-SURFACE CANVAS：中底外侧宽带／侧墙及其非金属压印 Logo 必须明显参与。若网面外侧存在非金属橡胶、硅胶、TPU、塑件或合成材料支撑骨架，其完整实体表面也是主要设计画布，不能整组保持原色或只做极少点缀。把相邻／下方设计按缝隙分段延续到骨架，或者让骨架主导并把同一配色、路径或图形延续到中底侧墙及相邻实体裁片。中腰中央承载面、外侧 Logo、字标和品牌条纹均可设计。所有颜色只落在真实材料上，保留孔洞、骨架开口、车线、厚度、层叠与物理缝隙。只有金属 Logo、最底部接地外底和底纹保持原样。';
   return `${saved}${common}`;
 }
 function currentLiveRules(entries: LibraryEntry[]) {
@@ -1319,7 +1329,8 @@ function draftSeed(
     const strapTreatment = `本款不增加绑带；${strapFilter.note}`;
     const innerViewRule = '左右内侧主体不设计；左内侧仅按“左内侧可见延续”处理鞋头鞋面或外后跟，其余区域直接使用上传原图';
     const upperLogoRequirement = '批次表面要求=MIDSOLE-SIDEWALL REQUIRED：设计者所说的“鞋帮”特指鞋面下方、最底部接地外底上方的整条中底外侧宽带／侧墙，包括其上的压印或浮雕 Logo。本稿必须在这条宽带的大面积区域产生清楚可见的改色、渐变、喷绘、画图或表面设计；白色、米色、黑色、蓝色或其他原色都不能成为整条留白理由。可设计外侧品牌区域还包括：鞋面上的 Logo／文字、三条纹等原有品牌构成、三条纹之间及后方完整可见的中腰中央承载面、中央大块 Logo 承载面、周围皮革包边、前掌与后腰外侧裁片。中腰中央承载面不能因打孔、条纹间隔或材料缝隙被当成保护区；颜色和图形只落在真实材料上，保留孔洞和缝隙，跨缝表达按相邻材料分段对位延续。所有非金属 Logo 和品牌构成都可以分别改色、渐变、描边或形成不同表面反差，不要求全部同色，也不能保持同色隐形；但必须保留原形、字形、拼写、数量、排列、比例、方向、开孔和凹凸结构。只有金属 Logo 保持原金属色。最底部真实接地外底与底纹保持原样。';
-    const batchSurfaceFocus = `${upperLogoRequirement} 批次表面焦点=MIDSOLE-SIDEWALL CANVAS：整条中底外侧宽带是每稿必须完成的设计画布，不是候选项；其他外侧可设计区域由唯一主风格自由组合，可使用不同颜色和不同表达方式形成层级。`;
+    const solidCageRequirement = '实体覆盖骨架规则：若网面外侧存在非金属橡胶、硅胶、TPU、塑件或合成材料支撑条／笼状覆件，其完整实体表面是主要可设计画布，不能整组保持米色、白色、黑色或其他原色。整体只采用一种连续关系：把相邻或下方设计按材料缝隙分段对位延续到骨架，或者让骨架成为主设计并把同一配色、路径或图形延续到中底外侧宽带及至少一处相邻实体裁片。不能只设计网面、下方侧墙或骨架上的极少点缀。保留每条骨架的原形、数量、开口、车线、厚度、边缘、重叠和缝隙，颜色不得悬空覆盖网孔。';
+    const batchSurfaceFocus = `${upperLogoRequirement}${solidCageRequirement} 批次表面焦点=CONNECTED-SOLID-SURFACE CANVAS：中底外侧宽带是每稿必须完成的设计画布；存在实体覆盖骨架时，骨架也必须参与并与下方或相邻实体表面构成同一整体设计。其他外侧可设计区域由唯一主风格自由组合，可使用不同颜色和不同表达方式形成层级。`;
     const toe = '鞋头前包边保持原样；鞋头鞋面属于可设计区域，是否参与及参与程度由唯一主风格的整体构图决定';
     const leftInnerContinuity = '左内侧可见延续：无需生成；左内侧直接使用上传原图';
     const reference = assignedReference || (library.length ? library[randomIndex(library.length)] : undefined);
@@ -1338,7 +1349,7 @@ function draftSeed(
     const marketDirection = '款型方向=AI 根据上传原鞋的鞋楦量感、轮廓、比例和整体气质判断男款、女款或中性；证据不足时采用中性表达。该判断只调整主风格的力度、曲线、尺度和色彩重量，不套用“粉色等于女款、深色等于男款”等刻板模板。';
     const colorBrief = color ? colorDnaPrompt(color, baseTone, wholePanelMode) : `根据原鞋${baseToneLabel}选择能强化主风格及其意义的配色`;
     const expressionMethod = theme?.craftDirection || '由主风格选择合适的喷涂、手绘、做旧、喷墨或表面处理';
-    const surfaceBoundary = `材质边界：设计者手动确认材质=${materialBrief || '未选择'}。材质只决定颜色与图形如何落在真实表面，不得反向选择或否决主风格、颜色和构图。三条纹之间及后方的中腰中央承载面明确可设计；打孔闭合皮革、合成革或织物不能只因看见孔洞就误判为保护网面。真实开放网布、飞织和针织的颜色落在纤维或实体衬底上并保留开口；任何跨缝色块、笔触或图形都要在物理空隙处断开，再在下一块材料上对位延续，不能填平或悬空跨越缝隙。皮革、麂皮、合成革、TPU／塑件、非接地橡胶和织物均可按实际材质表达设计。中底外侧宽带／侧墙及其非金属压印 Logo 明确可设计，不受“鞋底保护”影响；只保护最底部接地外底与底纹。保留纹理、开孔、车线、反光、压纹和原结构。`;
+    const surfaceBoundary = `材质边界：设计者手动确认材质=${materialBrief || '未选择'}。材质只决定颜色与图形如何落在真实表面，不得反向选择或否决主风格、颜色和构图。覆盖网面的非金属橡胶、硅胶、TPU、塑件或合成材料支撑骨架是主要可设计实体表面；不能只设计网面或下方侧墙而让整组骨架保持原色。三条纹之间及后方的中腰中央承载面也明确可设计；打孔闭合皮革、合成革或织物不能只因看见孔洞就误判为保护网面。真实开放网布、飞织和针织的颜色落在纤维或实体衬底上并保留开口；任何跨缝色块、笔触或图形都要在物理空隙处断开，再在下一块材料上对位延续，不能填平或悬空跨越缝隙。皮革、麂皮、合成革、TPU／塑件、非接地橡胶和织物均可按实际材质表达设计。中底外侧宽带／侧墙及其非金属压印 Logo 明确可设计，不受“鞋底保护”影响；只保护最底部接地外底与底纹。保留纹理、开孔、车线、反光、压纹和原结构。`;
     const fixedStyleBrief = fixedStyleExpression
       ? `风格意义=${fixedStyleExpression.meaning}；风格核心形式=${fixedStyleExpression.fixedForms}；${fixedStyleExpression.symbolRule}。`
       : '';
@@ -1348,7 +1359,7 @@ function draftSeed(
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
     const structureBrief = targetStructure ? targetShoeStructurePrompt(targetStructure) : '从上传左外侧原图分析鞋型结构、裁片、Logo和可设计区域';
-    const decisionSequence = `唯一执行顺序：1分析原鞋结构、裁片、所有 Logo 与品牌构成；2锁定设计者定义的鞋帮=中底外侧宽带／侧墙；3读取原鞋主色系=${baseToneLabel}；4判断男款／女款／中性方向；5确定唯一主风格=${theme?.name || '自由风格'}；6依据原鞋主色选择能突出该风格及其意义的配色=${color?.name || 'AI适配配色'}；7完成整体构图，让中底外侧宽带、其压印 Logo、其他外侧 Logo／条纹／承载面及必要鞋面区域参与；8最后选择喷涂、手绘、做旧、喷墨等表达方式来实现设计。表达方式不得反过来决定风格、颜色或构图。`;
+    const decisionSequence = `唯一执行顺序：1分析原鞋结构、裁片、实体覆盖骨架、所有 Logo 与品牌构成；2锁定设计者定义的鞋帮=中底外侧宽带／侧墙，并把覆盖网面的非金属胶类／TPU／塑件／合成材料骨架列为主要实体画布；3读取原鞋主色系=${baseToneLabel}；4判断男款／女款／中性方向；5确定唯一主风格=${theme?.name || '自由风格'}；6依据原鞋主色选择能突出该风格及其意义的配色=${color?.name || 'AI适配配色'}；7完成一体化构图，让中底侧墙、实体骨架、其压印 Logo、其他外侧 Logo／条纹／承载面及必要实体鞋面区域通过同一配色、路径或图形相互延续；8最后选择喷涂、手绘、做旧、喷墨等表达方式来实现设计。表达方式不得反过来决定风格、颜色或构图。`;
     dna = `${decisionSequence}${structureBrief}；${marketDirection}；${surfaceBoundary}${symbolBrief}${leftInnerContinuity}；${toe}；${strapTreatment}；${innerViewRule}；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}${liveRuleText}`;
     productionPlan = makeProductionPlan({
       expression: theme?.visualLanguage || '',
@@ -3200,7 +3211,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.83</span>
+            开发日志 <span>V2.84</span>
           </Button>
         )}
         <Button

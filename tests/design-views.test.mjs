@@ -325,6 +325,8 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.match(outbound.get('prompt'), /perforated closed leather, synthetic leather or textile midfoot backing is an editable design surface/);
         assert.match(outbound.get('prompt'), /keep every hole and physical gap open/);
         assert.match(outbound.get('prompt'), /Leather, suede, textile, TPU\/plastic and non-ground-contact rubber surfaces may carry the design/);
+        assert.match(outbound.get('prompt'), /structural cage\/overlay laid over mesh/);
+        assert.match(outbound.get('prompt'), /complete solid cage is a primary editable upper canvas/);
         assert.match(outbound.get('prompt'), /Keep every original Logo and brand construction recognizable/);
         assert.match(outbound.get('prompt'), /midsole-sidewall embossed\/debossed Logos as separate editable surfaces/);
         assert.match(outbound.get('prompt'), /quick-lace, cord lock, elastic speed-lace and dial-cable system exactly as uploaded/);
