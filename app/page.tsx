@@ -260,6 +260,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V2.80', date: '2026-09-12', title: '大鞋帮与非金属 Logo 改为每稿必做',
+    items: [
+      '每一张主设计稿都必须识别并明显处理当前外侧视图中面积最大的可设计鞋帮，不再依赖随机概率、鞋帮原色或风格类别；白色、米色、黑色、蓝色等原鞋底色都不能成为整片留白理由',
+      '所有可见非金属 Logo，包括皮质、合成革、织物、TPU／塑件、橡胶、印刷和压印 Logo，都必须随主风格产生清楚可见的改色、渐变、描边、明暗或表面反差；只有金属 Logo 保留原金属色',
+      '删除“适合图形画布”材质条件和“候选画布”表述；手动材质选择只决定表面边界，不能再跳过鞋帮或 Logo 设计',
+      '旧稿重试也会自动补上大鞋帮与 Logo 完成条件；成功返回的图片仍全部展示，由设计师决定是否采用，不进行自动审美拦截',
+    ],
+  },
+  {
     version: 'V2.79', date: '2026-09-12', title: '重建单线自动设计流程',
     items: [
       '实际生图顺序改为“结构与可设计区域 → 原鞋主色 → 男款／女款／中性判断 → 唯一主风格 → 为风格与意义服务的配色 → 鞋帮和 Logo 整体构图 → 表达方式”，所有稿件只执行这一条链',
@@ -1217,15 +1226,7 @@ function creativeNonce() {
 function draftStyleDirective(draft: Draft) {
   const saved = draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
   if (/UPPER-LOGO REQUIRED/.test(saved)) return saved;
-  const ordinal = Number(draft.id.match(/-(\d+)$/)?.[1] || 0);
-  const eligibleClosedUpper = /Natural Leather|Synthetic|Composite|天然皮革|合成革|复合鞋面/.test(draft.dna);
-  if (!eligibleClosedUpper) return saved;
-  const common = ' 批次表面要求=UPPER-LOGO REQUIRED：本稿必须明显设计至少一块宽阔外侧皮革／合成革鞋帮，不能只修改鞋头、鞋带或小边条；外侧可见非金属 Logo 必须跟随主风格参与配色、渐变、表面效果或对比描边，不能保持上传时的空白同色。金属 Logo 保持原金属色并用周围色面强化。Logo 原形、字形、拼写、比例、方向和浮雕结构不变。';
-  if (/LOGO-PANEL HERO|OUTER-UPPER CANVAS/.test(saved)) return `${saved}${common}`;
-  if (ordinal % 5 === 1)
-    return `${saved}${common} 批次表面焦点=LOGO-PANEL HERO：这是旧稿的兼容重试；承载原 Logo 的完整中央皮革／合成革鞋帮裁片与非金属 Logo 必须同时形成可见主次配色，不得一起保持原空白同色。`;
-  if (ordinal % 5 === 2)
-    return `${saved}${common} 批次表面焦点=OUTER-UPPER CANVAS：这是旧稿的兼容重试，宽阔外侧皮革／合成革鞋帮必须明显参与设计，鞋帮原 Logo 同时参与配色或描边。`;
+  const common = ' 批次表面要求=UPPER-LOGO REQUIRED：本稿必须先识别当前外侧视图中面积最大的可设计鞋帮，并在其大面积区域产生清楚可见、符合唯一主风格的设计，不能只修改鞋头、鞋带、小边条或零散小点。白色、米色、黑色、蓝色或其他原鞋底色都不能成为整片留白理由。所有可见非金属 Logo，包括皮质、合成革、织物、TPU／塑件、橡胶、印刷和压印 Logo，都必须随主风格明显参与改色、渐变、描边、明暗或表面反差，不能保持上传时的空白同色或白底白标。只有金属 Logo 保持原金属色并用周围色面强化。Logo 原形、字形、拼写、比例、方向和浮雕结构不变。 批次表面焦点=UPPER-STYLE CANVAS：最大可设计外侧鞋帮是每稿必须完成的主风格画布，不是候选项；具体使用大色面、主形、路径、图形、留白或表面反差由唯一主风格决定。';
   return `${saved}${common}`;
 }
 function currentLiveRules(entries: LibraryEntry[]) {
@@ -1272,7 +1273,6 @@ function draftSeed(
   const selectedMaterialEntries = materialCatalog.filter((item) => selectedMaterials.includes(item.id));
   const materialBrief = selectedMaterialEntries.map((item) => `${item.name}：${item.designLogic}`).join('；');
   const hasEligibleWholePanelSurface = selectedMaterials.some(id => ['woven', 'synthetic', 'leather', 'film', 'rubber', 'composite'].includes(id));
-  const hasEligibleGraphicCanvas = selectedMaterials.some(id => ['woven', 'synthetic', 'leather', 'composite'].includes(id));
   let fingerprint = '', name = '', dna = '';
   let savedDna: LibraryEntry['designDna'];
   let productionPlan: ProductionPlan | undefined;
@@ -1289,12 +1289,8 @@ function draftSeed(
     const strapFilter = strapPhotoPrefilter(targetStructure);
     const strapTreatment = `本款不增加绑带；${strapFilter.note}`;
     const innerViewRule = '左右内侧主体不设计；左内侧仅按“左内侧可见延续”处理鞋头鞋面或外后跟，其余区域直接使用上传原图';
-    const upperLogoRequirement = hasEligibleGraphicCanvas
-      ? '批次表面要求=UPPER-LOGO REQUIRED：必须先识别所有可设计区域。宽阔外侧皮革／合成革或致密闭合织物鞋帮是重要候选画布，不能习惯性留白；但最终主视觉落位由本款主风格决定。外侧可见非金属 Logo 必须随主风格参与配色、渐变、表面效果或对比描边；金属 Logo 保持原金属色并用周围色面强化。Logo 原形、字形、拼写、比例、方向和浮雕结构不变。'
-      : '批次表面要求=材质受限：材质选择只确定可设计表面和保护边界，不决定风格、配色、构图或表达方式。';
-    const batchSurfaceFocus = hasEligibleGraphicCanvas
-      ? `${upperLogoRequirement} 批次表面焦点=UPPER-STYLE CANVAS：由唯一主风格决定大鞋帮使用大色面、主形、路径、图形、留白或表面反差，Logo 加入同一视觉语言。`
-      : upperLogoRequirement;
+    const upperLogoRequirement = '批次表面要求=UPPER-LOGO REQUIRED：必须先识别当前外侧视图中面积最大的可设计鞋帮。本稿必须在其大面积区域产生清楚可见、符合唯一主风格的设计，不得只改鞋头、鞋带、小边条或零散小点。白色、米色、黑色、蓝色或其他原鞋底色都不能成为整片留白理由。所有可见非金属 Logo，包括皮质、合成革、织物、TPU／塑件、橡胶、印刷和压印 Logo，都必须随主风格明显参与改色、渐变、描边、明暗或表面反差；只有金属 Logo 保持原金属色并用周围色面强化。Logo 原形、字形、拼写、比例、方向和浮雕结构不变。';
+    const batchSurfaceFocus = `${upperLogoRequirement} 批次表面焦点=UPPER-STYLE CANVAS：最大可设计外侧鞋帮是每稿必须完成的主风格画布，不是候选项；具体使用大色面、主形、路径、图形、留白或表面反差由唯一主风格决定，Logo 必须加入同一视觉语言。`;
     const toe = '鞋头前包边保持原样；鞋头鞋面属于可设计区域，是否参与及参与程度由唯一主风格的整体构图决定';
     const leftInnerContinuity = '左内侧可见延续：无需生成；左内侧直接使用上传原图';
     const reference = assignedReference || (library.length ? library[randomIndex(library.length)] : undefined);
@@ -3174,7 +3170,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-            开发日志 <span>V2.79</span>
+            开发日志 <span>V2.80</span>
           </Button>
         )}
         <Button
