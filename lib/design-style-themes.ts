@@ -73,6 +73,35 @@ export const designStyleThemes: readonly DesignStyleTheme[] = [
   { name: '重金属', visualLanguage: '尖锐放射、厚重暗面、舞台徽记和强明暗冲突形成力量与归属感', paletteDirection: '黑、炭灰、旧银、骨白配暗红、古金或锈橙', craftDirection: '金属色干刷、尖拱轮廓、放射切角和原创暗纹徽记', forbidden: '禁止复制乐队 Logo、专辑封面、宗教标记、血腥图像或增加尖钉链条' },
 ] as const;
 
+const compatibleStyleGroups: readonly (readonly string[])[] = [
+  ['甜美', '浪漫', '法式', '森系', '日系', '波西米亚风', '繁花', '极简主义', '简约', '乳腺癌公益关怀'],
+  ['朋克', '暗黑', '哥特', '重金属', '硬核', '亚文化', '丧系', '做旧', '废土'],
+  ['军旅', '工装', '山系', '户外', '机能', '工业', '废土', '做旧'],
+  ['街头', '高街', '涂鸦', '赛博', '千禧', '幻彩', '多巴胺', '撞色', '二次元', '朋克'],
+  ['国风', '泼墨', '做旧', '复古油滑风', '美式', '法式', '日系', '波西米亚风'],
+  ['甜酷', '甜美', '多巴胺', '二次元', '幻彩', '鸳鸯', '撞色', '街头'],
+] as const;
+
+function compatibleSupportingStyles(primary: DesignStyleTheme) {
+  const names = new Set(compatibleStyleGroups.filter(group => group.includes(primary.name)).flat());
+  return designStyleThemes.filter(style => style.name !== primary.name && names.has(style.name));
+}
+
+export function buildBatchSupportingStylePlan(
+  primaryStyles: readonly DesignStyleTheme[],
+  randomIndex: (length: number) => number,
+) {
+  const usage = new Map<string, number>();
+  return primaryStyles.map(primary => {
+    const candidates = shuffled(compatibleSupportingStyles(primary), randomIndex)
+      .sort((left, right) => (usage.get(left.name) || 0) - (usage.get(right.name) || 0));
+    const wanted = Math.min(candidates.length, 1 + Math.max(0, Math.min(1, randomIndex(2))));
+    const selected = candidates.slice(0, wanted);
+    selected.forEach(style => usage.set(style.name, (usage.get(style.name) || 0) + 1));
+    return selected;
+  });
+}
+
 export type StyleExpressionDna = {
   meaning: string;
   fixedForms: string;

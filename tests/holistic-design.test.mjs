@@ -25,8 +25,8 @@ test('approved style, color, theme and references remain the foundation', () => 
   const color = read('lib/color-dna.ts');
   assert.match(page, /认证参考=/);
   assert.match(page, /保留认证设计依据/);
-  assert.match(color, /配色是本稿第一创作依据/);
-  assert.match(color, /颜色与风格、主题、参考图是独立种子/);
+  assert.match(color, /配色在主风格、辅助风格和目标情绪确定后完成/);
+  assert.match(color, /最终颜色、比例和落位必须共同强化主风格、辅助风格与目标情绪/);
   assert.match(color, /GRADUAL-LIBRARY-EXTENSION/);
   assert.doesNotMatch(page, /const conceptModes|const audienceProfiles|const symbolFamilies|const toeTreatments|const wholePanelUpperSystems|const styleSystems|const palettes/);
 });

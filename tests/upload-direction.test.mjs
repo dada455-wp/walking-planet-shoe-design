@@ -59,11 +59,13 @@ test('manual design-direction controls and recovered direction overrides are rem
 test('generation follows one automatic decision chain and material only defines surface boundaries', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   assert.match(page, /hasEligibleWholePanelSurface/);
-  assert.match(page, /单一生成流程：1分析原始左外侧鞋型、全部真实表面及保护边界/);
-  assert.match(page, /2读取原鞋主色，并从每日趋势和认证配色资料中选择兼容的一种或多种颜色/);
-  assert.match(page, /3判断男款／女款／中性倾向，选择能让该配色表达清楚的认证风格、主题和参考构图/);
-  assert.match(page, /4按可见面积和鞋体结构完成主形、辅助呼应、Logo／鞋帮关系及细节层级/);
-  assert.match(page, /6从鞋头到后跟、鞋面到侧墙检查遗漏、物理缝隙、配色重复和“只有配色、没有设计”的问题/);
+  assert.match(page, /统一生成流程：1分析原始左外侧鞋型、材料、全部真实表面及保护边界/);
+  assert.match(page, /2确定主风格、消费者个性主张和需要表达的核心情绪/);
+  assert.match(page, /3按鞋型与制作边界确定构图、主设计位置、可修改区域和必须保持原样的区域/);
+  assert.match(page, /4在不改变主风格的前提下选择一至两个相容辅助风格/);
+  assert.match(page, /5读取原鞋主色，从每日趋势和认证配色资料中选择与主辅风格及情绪相容的一种或多种颜色/);
+  assert.match(page, /7最后选择适合实际材料且最能表达目标情绪的制作方式/);
+  assert.match(page, /8从鞋头到后跟、鞋面到侧墙检查越界、物理缝隙、风格争抢、配色重复和“只有配色、没有设计”的问题/);
   assert.match(page, /材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图/);
   assert.doesNotMatch(page, /materialCompatibleTechniques|directionPrompt\(direction\)|audienceCandidatesForDirection/);
   assert.match(page, /任何品牌的快速鞋带、细绳锁扣、弹性速系与旋钮钢索系统都保持上传原样/);

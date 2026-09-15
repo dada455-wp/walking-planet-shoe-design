@@ -63,7 +63,7 @@ import { strapPhotoPrefilter, targetShoeStructurePrompt, type PhotoGroupSignal }
 import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, boundaryNotice, VIEW_CONTRACT_VERSION, draftViewLabels, isCurrentDraft, resetBoundaryChecks, leftInnerNeedsRendering, type BoundaryCheck, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
 import { compareSilhouettes, foregroundSilhouette } from '@/lib/design-geometry';
 import { changeMaskSimilarity } from '@/lib/design-diversity';
-import { buildBatchStylePlan, designCreationMode, pickDesignEmergenceAxis, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
+import { buildBatchStylePlan, buildBatchSupportingStylePlan, designCreationMode, pickDesignEmergenceAxis, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
 import { buildBatchColorPlan, colorDnaPrompt, colorDistributionSimilarity, type ColorDna, type ShoeBaseTone } from '@/lib/color-dna';
 import { hasVisibleDesignTransfer, measureVisibleDesignTransfer } from '@/lib/design-transfer';
 import { buildBatchCompositionPlan, buildBatchReferencePlan, referenceSemanticKey, type DesignCompositionIdentity } from '@/lib/design-randomization';
@@ -80,6 +80,8 @@ type Draft = {
   fingerprint: string;
   diversityKey?: string;
   designStyle?: string;
+  primaryStyle?: string;
+  supportingStyles?: string[];
   designPalette?: string;
   designComposition?: string;
   colorSourceKey?: string;
@@ -264,6 +266,16 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V2.92', date: '2026-09-15', title: '主风格与相容辅助风格融合',
+    items: [
+      '每稿保留一个主风格决定主题、情绪、主形和远看识别，同时随机加入一至两个相容辅助风格',
+      '辅助风格分别只补充形态关系、配色关系或表面表达，不能另起主题、平均分权或覆盖主构图',
+      '生成顺序调整为鞋型与材料分析、主风格与情绪、构图与制作边界、辅助风格、完整配色、设计层级、适配工艺和最终冲突检查',
+      '配色选择同时参考主风格和辅助风格的常用色彩关系，扩大综合色彩选择，同时保留主辅色及面积比例',
+      '设计卡片直接显示主风格和辅助风格，方便检查每款的融合关系',
+    ],
+  },
   {
     version: 'V2.91', date: '2026-09-15', title: '语义去重与随机构图身份',
     items: [
@@ -1370,6 +1382,7 @@ function draftSeed(
   liveRules: LibraryEntry[],
   targetStructure?: PhotoGroupSignal,
   styleTheme?: DesignStyleTheme,
+  supportingStyleThemes: readonly DesignStyleTheme[] = [],
   colorDna?: ColorDna,
   baseTone: ShoeBaseTone = 'other',
   assignedReference?: LibraryEntry,
@@ -1390,8 +1403,12 @@ function draftSeed(
   let styleDirective = '';
   let compositionIdentity: DesignCompositionIdentity;
   let referenceKey: string | undefined;
+  let supportingStyles: DesignStyleTheme[] = [];
+  let primaryStyleName = '';
   {
     const theme = styleTheme || buildBatchStylePlan(1, randomIndex)[0];
+    primaryStyleName = theme?.name || '自由风格';
+    supportingStyles = supportingStyleThemes.filter(style => style.name !== theme?.name).slice(0, 2);
     const fixedStyleExpression = styleExpressionDna(theme?.name || '');
     const color = colorDna || buildBatchColorPlan(theme ? [theme] : [], baseTone, randomIndex)[0];
     const emergenceAxis = pickDesignEmergenceAxis(randomIndex);
@@ -1400,7 +1417,7 @@ function draftSeed(
     const strapFilter = strapPhotoPrefilter(targetStructure);
     const strapTreatment = `本款不增加绑带；${strapFilter.note}`;
     const innerViewRule = '左右内侧主体不设计；左内侧仅按“左内侧可见延续”处理鞋头鞋面或外后跟，其余区域直接使用上传原图';
-    const toe = '鞋头前包边保持原样；鞋头鞋面属于可设计区域，是否参与及参与程度由唯一主风格的整体构图决定';
+    const toe = '鞋头前包边保持原样；鞋头鞋面属于可设计区域，是否参与及参与程度由主风格主导、辅助风格补充的整体构图决定';
     const leftInnerContinuity = '左内侧可见延续：无需生成；左内侧直接使用上传原图';
     const reference = assignedReference || (library.length ? library[randomIndex(library.length)] : undefined);
     compositionIdentity = assignedComposition || buildBatchCompositionPlan(1, randomIndex)[0];
@@ -1420,7 +1437,10 @@ function draftSeed(
     const baseToneLabel = baseTone === 'black' ? '黑／深色主底' : baseTone === 'white' ? '白／浅色主底' : '非纯黑白主底';
     const marketDirection = '款型方向=AI 根据上传原鞋的鞋楦量感、轮廓、比例和整体气质判断男款、女款或中性；证据不足时采用中性表达。该判断只调整主风格的力度、曲线、尺度和色彩重量，不套用“粉色等于女款、深色等于男款”等刻板模板。';
     const colorBrief = color ? colorDnaPrompt(color, baseTone, wholePanelMode, baseColorEvidence) : `根据原鞋${baseToneLabel}选择能强化主风格及其意义的配色`;
-    const expressionMethod = theme?.craftDirection || '由主风格选择合适的喷涂、手绘、做旧、喷墨或表面处理';
+    const supportingStyleBrief = supportingStyles.length
+      ? `辅助风格=${supportingStyles.map(style => style.name).join('＋')}。辅助风格只能分别贡献一种与主风格相容的形态关系、配色关系或表面表达：${supportingStyles.map(style => `${style.name}=${style.visualLanguage}；配色倾向=${style.paletteDirection}；可选工艺=${style.craftDirection}`).join('；')}。主风格仍决定主题、情绪、主形和远看识别；辅助风格不得平均分权、另起主题或覆盖主构图。辅助安全边界=${supportingStyles.map(style => style.forbidden).join('；')}。`
+      : '本稿不叠加辅助风格，由主风格独立完成表达。';
+    const expressionMethod = [theme?.craftDirection, ...supportingStyles.map(style => style.craftDirection)].filter(Boolean).join('；可辅助采用：') || '由主风格选择合适的喷涂、手绘、做旧、喷墨或表面处理';
     const surfaceBoundary = `材质证据=${materialBrief || '由原图识别'}。材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图；所有允许区域、保护区域及纹理保留要求统一由生产边界执行。`;
     const fixedStyleBrief = fixedStyleExpression
       ? `风格意义=${fixedStyleExpression.meaning}；可用形态线索=${fixedStyleExpression.fixedForms}；${fixedStyleExpression.symbolRule}。这些线索用于继续生长，不要求逐项出现。`
@@ -1429,13 +1449,13 @@ function draftSeed(
     const creationMode = isGradualExploration
       ? `创作模式=GRADUAL-LIBRARY-EXTENSION：以已选配色、风格、主题和参考资料为明确血缘，只沿“${emergenceAxis.name}”渐进变化一次：${emergenceAxis.instruction}。不得重做一套无关设计，其余认证要素按当前原鞋重新组合。`
       : `创作模式=LIBRARY-RECOMBINATION：完整使用已选配色、风格、主题和参考资料，但这些是可交叉重组的独立种子，不是固定整套模板；针对当前原鞋形成新的完整组合，不发明资料外的新体系。`;
-    const compositionBrief = `本稿批次独占构图=${compositionIdentity.name}：${compositionIdentity.instruction}。材料或结构不适配时按以下方式落位：${compositionIdentity.fallback}。这只是唯一主风格在当前鞋上的空间组织，不是第二种风格；不得退回同批其他稿的构图。`;
-    styleDirective = `${creationMode}${colorBrief}${fixedStyleBrief}认证视觉语言=${theme?.visualLanguage || '建立清楚的主形与层级'}。${compositionBrief}${libraryIdea}${logoStrategy}${symbolBrief}成稿必须同时具备清楚主形、至少一处辅助呼应、Logo 或鞋帮与整体的设计关系，以及近看细节层级；仅给裁片换色、渐变或做普通颜色搭配属于未完成设计。表达方式候选=${expressionMethod}；只在整体设计确定后选择最合适的方式实现。风格安全边界=${theme?.forbidden || '不得复用同批其他款构图'}。`;
+    const compositionBrief = `本稿批次独占构图=${compositionIdentity.name}：${compositionIdentity.instruction}。材料或结构不适配时按以下方式落位：${compositionIdentity.fallback}。构图负责安排可设计表面和留白，任何风格都不能越过材料、Logo及保护区域边界；不得退回同批其他稿的构图。`;
+    styleDirective = `${creationMode}主风格=${theme?.name || '自由风格'}；主风格情绪与个性=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立清楚的情绪主张和个人识别'}。认证视觉语言=${theme?.visualLanguage || '建立清楚的主形与层级'}。${compositionBrief}${supportingStyleBrief}${colorBrief}${fixedStyleBrief}${libraryIdea}${logoStrategy}${symbolBrief}成稿必须同时具备清楚主形、至少一处辅助呼应、Logo 或鞋帮与整体的设计关系，以及近看细节层级；仅给裁片换色、渐变或做普通颜色搭配属于未完成设计。表达方式候选=${expressionMethod}；先完成主辅风格、构图和配色，再从候选中选择能实现目标情绪且适合材料的工艺。风格安全边界=${theme?.forbidden || '不得复用同批其他款构图'}。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
     const structureBrief = targetStructure ? targetShoeStructurePrompt(targetStructure) : '从上传左外侧原图分析鞋型结构、裁片、Logo和可设计区域';
-    const decisionSequence = `单一生成流程：1分析原始左外侧鞋型、全部真实表面及保护边界；2读取原鞋主色，并从每日趋势和认证配色资料中选择兼容的一种或多种颜色；3判断男款／女款／中性倾向，选择能让该配色表达清楚的认证风格、主题和参考构图，将四种独立资料按当前鞋型重新组合${isGradualExploration ? `，只沿“${emergenceAxis.name}”做一次相关扩充` : '，不增加资料外体系'}；4按可见面积和鞋体结构完成主形、辅助呼应、Logo／鞋帮关系及细节层级；5设计确定后再选择表达方式；6从鞋头到后跟、鞋面到侧墙检查遗漏、物理缝隙、配色重复和“只有配色、没有设计”的问题。`;
+    const decisionSequence = `统一生成流程：1分析原始左外侧鞋型、材料、全部真实表面及保护边界；2确定主风格、消费者个性主张和需要表达的核心情绪；3按鞋型与制作边界确定构图、主设计位置、可修改区域和必须保持原样的区域；4在不改变主风格的前提下选择一至两个相容辅助风格，分别补充形态、配色或表面语言；5读取原鞋主色，从每日趋势和认证配色资料中选择与主辅风格及情绪相容的一种或多种颜色，确定主色、辅助色、强调色和面积比例；6设计主形、辅助呼应、Logo／鞋帮关系与近看细节；7最后选择适合实际材料且最能表达目标情绪的制作方式；8从鞋头到后跟、鞋面到侧墙检查越界、物理缝隙、风格争抢、配色重复和“只有配色、没有设计”的问题。`;
     dna = `${decisionSequence}${structureBrief}；${marketDirection}；${surfaceBoundary}；批次构图区分=${compositionIdentity.name}；${leftInnerContinuity}；${toe}；${strapTreatment}；${innerViewRule}；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}${liveRuleText}`;
     productionPlan = makeProductionPlan({
       expression: theme?.visualLanguage || '',
@@ -1444,18 +1464,20 @@ function draftSeed(
       sourceProduction: reference?.designDna?.production,
       rules: liveRules.map(rule => `${rule.name}：${rule.summary}`),
     });
-    fingerprint = [theme?.name, compositionIdentity.key, color?.sourceKey || color?.name, color?.selectionMode, isGradualExploration ? emergenceAxis.name : 'library-recombination', reference ? referenceSemanticKey(reference) : 'no-library', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified'].join('|');
+    fingerprint = [theme?.name, supportingStyles.map(style => style.name).join('+'), compositionIdentity.key, color?.sourceKey || color?.name, color?.selectionMode, isGradualExploration ? emergenceAxis.name : 'library-recombination', reference ? referenceSemanticKey(reference) : 'no-library', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified'].join('|');
     name = `${randomPick(artisticNamesByStyle[theme?.name || ''] || ['足下成诗', '色彩漫步', '外侧画境'])} · ${randomPick(artisticNameFinishes)}`;
-    designStyle = `${theme?.name || '自由风格'} · ${isGradualExploration ? `资料渐进扩充/${emergenceAxis.name}` : '资料交叉重组'}`;
+    designStyle = `${theme?.name || '自由风格'}（主）${supportingStyles.length ? `＋${supportingStyles.map(style => style.name).join('／')}（辅）` : ''} · ${isGradualExploration ? `资料渐进扩充/${emergenceAxis.name}` : '资料交叉重组'}`;
     designPalette = `${color?.name || '按原鞋主色适配'} · ${color?.selectionMode === 'single-accent' ? '单一强调' : color?.selectionMode === 'two-color' ? '双色关系' : '多色层级'}`;
     colorSourceKey = color?.sourceKey || color?.name || '';
-    diversityKey = `${theme?.name || '独立随机'}｜${compositionIdentity.name}｜${color?.name || '适配配色'}｜${color?.selectionMode || '综合色彩'}｜${isGradualExploration ? emergenceAxis.name : '资料重组'}｜${reference?.name || '自由构图'}`;
+    diversityKey = `${theme?.name || '独立随机'}＋${supportingStyles.map(style => style.name).join('＋') || '无辅助'}｜${compositionIdentity.name}｜${color?.name || '适配配色'}｜${color?.selectionMode || '综合色彩'}｜${isGradualExploration ? emergenceAxis.name : '资料重组'}｜${reference?.name || '自由构图'}`;
   }
   if (used.has(fingerprint)) fingerprint = `${fingerprint}|batch-${batch}|slot-${index}`;
   used.add(fingerprint);
   return {
     id: `B${String(batch).padStart(2, '0')}-${String(index + 1).padStart(2, '0')}`,
     name, dna, fingerprint, diversityKey, designStyle, designPalette, colorSourceKey,
+    primaryStyle: primaryStyleName,
+    supportingStyles: supportingStyles.map(style => style.name),
     designComposition: compositionIdentity.name,
     compositionKey: compositionIdentity.key,
     referenceKey,
@@ -2671,15 +2693,16 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     try { targetStructure = await analyzeTargetShoeStructure(originals.map(item => item.file)); } catch { /* generation still reads the original images directly */ }
     designChangeMasks.current = [];
     designColorSignatures.current = [];
-    const recentlyUsedStyles = new Set(drafts.flatMap(item => item.designStyle ? [item.designStyle.split(' · ')[0]] : []));
+    const recentlyUsedStyles = new Set(drafts.flatMap(item => item.primaryStyle ? [item.primaryStyle] : item.designStyle ? [item.designStyle.split(' · ')[0].replace(/（主）.*$/, '')] : []));
     const recentlyUsedColorSources = new Set(drafts.flatMap(item => item.colorSourceKey ? [item.colorSourceKey] : []));
     const recentlyUsedCompositions = new Set(drafts.flatMap(item => item.compositionKey ? [item.compositionKey] : []));
     const recentlyUsedReferenceKeys = new Set(drafts.flatMap(item => item.referenceKey ? [item.referenceKey] : []));
     const stylePlan = buildBatchStylePlan(count, randomIndex, recentlyUsedStyles);
+    const supportingStylePlan = buildBatchSupportingStylePlan(stylePlan, randomIndex);
     let baseColorAnalysis: ShoeBaseColorAnalysis = { tone: 'other', evidence: '由原图直接识别主色与辅助色' };
     try { baseColorAnalysis = await analyzeShoeBaseColor(originals.find(item => item.viewId === 'left_outer')?.file || originals[0]?.file); } catch { /* the image model still reads the original directly */ }
     const baseTone = baseColorAnalysis.tone;
-    const colorPlan = buildBatchColorPlan(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources);
+    const colorPlan = buildBatchColorPlan(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources, supportingStylePlan.map(styles => styles.map(style => style.name)));
     const compositionPlan = buildBatchCompositionPlan(count, randomIndex, recentlyUsedCompositions);
     const visualReferencePlan = buildBatchReferencePlan(inspirationLibrary, count, randomIndex, recentlyUsedReferenceKeys);
     const seeds = Array.from({ length: count }, (_, index) => ({
@@ -2693,6 +2716,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         liveRules,
         targetStructure,
         stylePlan[index],
+        supportingStylePlan[index],
         colorPlan[index],
         baseTone,
         visualReferencePlan[index],
@@ -3321,7 +3345,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V2.91</span>
+              开发日志 <span>V2.92</span>
           </Button>
         )}
         <Button
@@ -3464,7 +3488,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <h1>{ready ? 'AI 自动设计' : '等待原鞋照片'}</h1>
               <p>
                 {ready
-                  ? '只需确认实鞋材质；系统自动分析鞋型、主色、款型方向、主风格、配色、构图与表达方式。'
+                  ? '只需确认实鞋材质；系统自动分析鞋型与边界，确定主风格和情绪，再组合相容辅助风格、构图、配色与表达方式。'
                   : '请先上传左外侧和另外三个角度。'}
               </p>
             </div>
@@ -3669,13 +3693,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 <div className="sf4-empty">
                   <i><Sparkles /></i>
                   <h2>请先上传四张或五张原鞋照片</h2>
-                  <p>照片就绪后只需选择实鞋材质；系统会自动分析鞋型、主色、款型方向、主风格、配色与表达方式。</p>
+                  <p>照片就绪后只需选择实鞋材质；系统会自动确定主风格和情绪，再按制作边界组合相容辅助风格、构图、配色与表达方式。</p>
                 </div>
               ) : (
                 <>
                   <div className={`sf4-auto ${message ? 'busy' : ''}`}>
                     {message && !/完成|下载/.test(message) ? <LoaderCircle /> : <ShieldCheck />}
-                    <span>{message || '材质确认后，AI 将按鞋型结构、主色、款型方向、主风格和配色顺序自动设计。'}</span>
+                    <span>{message || '材质确认后，AI 将按鞋型与制作边界、主风格与情绪、辅助风格、构图、配色和工艺顺序自动设计。'}</span>
                   </div>
                   <div className="sf4-grid">
                     {drafts.map((item) => (

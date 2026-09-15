@@ -121,6 +121,7 @@ export function buildBatchColorPlan(
   randomIndex: (length: number) => number,
   librarySeeds: readonly ColorLibrarySeed[] = [],
   excludedSourceKeys: ReadonlySet<string> = new Set(),
+  supportingStyleNames: readonly (readonly string[])[] = [],
 ) {
   const baseMatched = baseTone === 'other' ? [...colorDnaLibrary] : colorDnaLibrary.filter(item => item.base === baseTone);
   const unusedCurated = baseMatched.filter(item => !excludedSourceKeys.has(item.sourceKey || ''));
@@ -148,9 +149,10 @@ export function buildBatchColorPlan(
     // but neither source is permanently bound to a style or theme.
     const useLive = Boolean(liveAvailable.length) && (index % 2 === 0 || !curatedAvailable.length);
     const pool = useLive ? liveAvailable : curatedAvailable;
+    const activeStyleNames = new Set([themes[index]?.name, ...(supportingStyleNames[index] || [])].filter(Boolean));
     const matchingIndexes = useLive
       ? []
-      : pool.flatMap((item, poolIndex) => item.styleAffinity.includes(themes[index]?.name) ? [poolIndex] : []);
+      : pool.flatMap((item, poolIndex) => item.styleAffinity.some(name => activeStyleNames.has(name)) ? [poolIndex] : []);
     const selectedIndex = matchingIndexes.length
       ? matchingIndexes[Math.max(0, Math.min(matchingIndexes.length - 1, randomIndex(matchingIndexes.length)))]
       : Math.max(0, Math.min(pool.length - 1, randomIndex(pool.length)));
@@ -172,7 +174,7 @@ export function colorDnaPrompt(color: ColorDna, detectedBase: ShoeBaseTone, whol
     : color.selectionMode === 'two-color'
       ? '本稿采用双色关系：从资料候选色中选择两个兼容色，明确主辅、冷暖或明度关系。'
       : '本稿采用多色层级：使用资料中三种或以上有依据的颜色，建立主色、辅助色和少量强调色，禁止逐裁片平均分色。';
-  return `配色是本稿第一创作依据。配色来源=${color.sourceLabel || '认证配色库'}；配色种子=${color.name}；原鞋主色=${originalColorEvidence || (detectedBase === 'black' ? '黑／深色主底' : detectedBase === 'white' ? '白／浅色主底' : '从原图识别的非纯黑白主色')}。先保留并分析原鞋主色，再从已认证候选色中选择与它兼容的一种或多种颜色；候选色=${color.colors}；资料中的色彩关系=${color.colorRelation || color.ratio}；参考面积关系=${color.ratio}。${selection}颜色与风格、主题、参考图是独立种子，可以交叉重组，不继承任何固定整套组合；本稿必须用所选颜色强化当前风格与主题意义。落位原则=${color.placement}；可选表达线索=${color.finish}。普通资料重组不得发明资料外的新色；仅当本稿明确标记为 GRADUAL-LIBRARY-EXTENSION 时，才可增加一种相邻综合色或只改变一次主辅、明暗关系，并保持资料血缘清楚。表达线索只用于实现已经形成的设计。${coverageRule}项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
+  return `配色在主风格、辅助风格和目标情绪确定后完成。配色来源=${color.sourceLabel || '认证配色库'}；配色种子=${color.name}；原鞋主色=${originalColorEvidence || (detectedBase === 'black' ? '黑／深色主底' : detectedBase === 'white' ? '白／浅色主底' : '从原图识别的非纯黑白主色')}。先保留并分析原鞋主色，再从已认证候选色中选择与它兼容的一种或多种颜色；候选色=${color.colors}；资料中的色彩关系=${color.colorRelation || color.ratio}；参考面积关系=${color.ratio}。${selection}颜色资料拥有独立来源，可以与相容风格交叉重组，但最终颜色、比例和落位必须共同强化主风格、辅助风格与目标情绪，不继承任何固定整套组合。落位原则=${color.placement}；可选表达线索=${color.finish}。普通资料重组不得发明资料外的新色；仅当本稿明确标记为 GRADUAL-LIBRARY-EXTENSION 时，才可增加一种相邻综合色或只改变一次主辅、明暗关系，并保持资料血缘清楚。表达线索只用于实现已经形成的设计。${coverageRule}项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
 }
 
 export function colorDistributionSimilarity(left: ArrayLike<number>, right: ArrayLike<number>) {

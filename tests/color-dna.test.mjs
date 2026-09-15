@@ -23,7 +23,7 @@ test('black and white shoes each receive ten distinct premium color DNAs', () =>
   assert.ok(coloredShoePlan.every(item => item.ratio.startsWith('原鞋主色')));
   for (const name of ['黑底Tiffany蓝描边','黑底电光蓝','黑底古金','白底Tiffany蓝银','白底彩虹渐变'])
     assert.ok(colorDnaLibrary.some(item => item.name === name), name);
-  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /配色是本稿第一创作依据/);
+  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /配色在主风格、辅助风格和目标情绪确定后完成/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /已取得Tiffany蓝颜色使用许可/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /颜色许可不等于品牌标识许可/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', true), /存在适合承载完整色面的实体裁片/);
@@ -52,7 +52,7 @@ test('active daily trend palettes enter generation and mix independently from st
   const trendPrompt = colorDnaPrompt(plan.find(item => item.sourceId === trend.id), 'white');
   assert.match(trendPrompt, /每日趋势资料/);
   assert.match(trendPrompt, /潮汐蓝/);
-  assert.match(trendPrompt, /颜色与风格、主题、参考图是独立种子/);
+  assert.match(trendPrompt, /最终颜色、比例和落位必须共同强化主风格、辅助风格与目标情绪/);
 });
 
 test('curated colors prefer an explicit affinity with the assigned style', () => {
@@ -61,14 +61,20 @@ test('curated colors prefer an explicit affinity with the assigned style', () =>
   assert.ok(selected.styleAffinity.includes('朋克'));
 });
 
+test('curated colors may match a compatible supporting style', () => {
+  const unknownPrimary = { ...designStyleThemes[0], name: '测试主风格' };
+  const [selected] = buildBatchColorPlan([unknownPrimary], 'black', cyclingRandom(), [], new Set(), [['朋克']]);
+  assert.ok(selected.styleAffinity.includes('朋克'));
+});
+
 test('generation uses shoe-base color planning directly instead of a second color reference', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   assert.match(page, /await analyzeShoeBaseColor/);
   assert.match(page, /原图像素初步识别/);
-  assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources\)/);
+  assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources, supportingStylePlan\.map/);
   assert.match(page, /const recentlyUsedColorSources = new Set/);
   assert.doesNotMatch(page, /target-unclassified', creativeNonce\(\)/);
-  assert.match(page, /\$\{creationMode\}\$\{colorBrief\}/);
+  assert.match(page, /\$\{creationMode\}主风格=.*\$\{colorBrief\}/);
   assert.match(page, /colorDnaPrompt\(color, baseTone, wholePanelMode, baseColorEvidence\)/);
   assert.doesNotMatch(page, /crossDna|assignedColorReference|rawColorReferencePlan/);
   assert.match(page, /colorDistributionSimilarity\(existing, colorSignature\) >= 0\.985/);
