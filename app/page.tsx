@@ -164,6 +164,12 @@ type MaterialSystem = {
   traits: string;
   designLogic: string;
 };
+type MaterialPresentation = {
+  group: 'soft' | 'panel' | 'special' | 'structure' | 'mixed' | 'custom';
+  label: string;
+  recognition: string;
+  action: string;
+};
 const uploadAngles = originalViews.map(view => view.label);
 const RESTORE_TONGUE_COLLAR_PROMPT = '只修复当前左外侧主设计稿：严格恢复上传原鞋中的整片鞋舌（含标签、边缘与车线）、完整鞋口包边/滚边、靠近内里的上沿、鞋内/内里、最底部接地外底与底纹、内侧主体。上述区域必须恢复为上传原图的颜色、纹理、结构和磨损状态；中底外侧宽带／侧墙（设计者称为鞋帮）及其非金属压印 Logo 是可设计区域，不得一起恢复或清除；其余当前外侧设计的配色、图案、构图、Logo、材质表现、鞋带、鞋头鞋跟衔接、鞋型、角度、光线和纯白背景全部保持不变。';
 const generationCounts = [1, 3, 5, 10, 15, 20, 30];
@@ -242,6 +248,33 @@ const materialSystems: MaterialSystem[] = [
       '先识别覆盖网面的实体胶类／TPU／塑件／合成材料支撑骨架，把完整骨架作为主要可设计画布并与中底侧墙或相邻实体裁片形成连续关系；网布按真实纤维与开口处理。保留各层材料的孔洞、缝隙、反光、边缘、厚度、层叠和真实质感。',
   },
 ];
+const materialGroupOrder = [
+  { id: 'soft', name: '透气软面', help: '能看到孔洞或连续织纹，通常需要保留柔软和透气。' },
+  { id: 'panel', name: '可上色实体面', help: '表面连续、裁片边界清楚，适合承担主要色面和图形。' },
+  { id: 'special', name: '特殊绒面', help: '摸起来有明显绒毛，制作限制比普通皮面更多。' },
+  { id: 'structure', name: '塑胶与橡胶覆盖件', help: '较硬、较厚或有反光，常用于支撑、包边和外侧骨架。' },
+  { id: 'mixed', name: '复合鞋面', help: '同一双鞋同时出现多种材料，需要分别选择和分别设计。' },
+  { id: 'custom', name: '其他材质', help: '由管理员新增的特殊材质。' },
+] as const;
+const materialPresentationById: Readonly<Record<string, MaterialPresentation>> = {
+  mesh: { group: 'soft', label: '网布', recognition: '能直接看到网孔，按压柔软、透气。', action: '保留原底色，只能局部薄喷或稀疏手绘。' },
+  knit: { group: 'soft', label: '飞织 / 针织', recognition: '像袜面或毛衣织纹，表面连续、有弹性。', action: '保留织纹和柔软度，只做局部低覆盖设计。' },
+  woven: { group: 'panel', label: '布面 / 帆布 / 尼龙', recognition: '表面较平整、没有开放网孔，可看到细密布纹。', action: '可整片薄喷、渐变或模板图形，并保留布纹。' },
+  synthetic: { group: 'panel', label: '合成革', recognition: '表面连续均匀，常见于大块鞋身裁片。', action: '可整片改色、喷绘、渐变和清楚分色。' },
+  leather: { group: 'panel', label: '天然皮革', recognition: '有自然皮纹、厚度和柔韧感，纹理不完全一致。', action: '可作为大面积主视觉，保留皮纹并先做附着试样。' },
+  suede: { group: 'special', label: '麂皮 / 反绒', recognition: '表面有短绒，顺逆方向颜色深浅会变化。', action: '禁止整体改色，只允许小面积、低覆盖处理。' },
+  film: { group: 'structure', label: 'TPU / 塑料覆件', recognition: '较硬或有反光，常形成条带、框架和支撑骨架。', action: '可整片改色或做连续路径，但必须保留厚度和开口。' },
+  rubber: { group: 'structure', label: '橡胶 / 硅胶覆件', recognition: '有弹性、较厚、通常呈哑光或立体覆盖。', action: '非接地部位可改色和做主视觉，底部接地区保持原样。' },
+  composite: { group: 'mixed', label: '多材质组合', recognition: '同一鞋面同时有网布、皮面、TPU或橡胶等不同区域。', action: '把实际包含的材质分别选上，系统按区域执行各自规则。' },
+};
+function materialPresentation(material: MaterialSystem): MaterialPresentation {
+  return materialPresentationById[material.id] || {
+    group: 'custom',
+    label: material.name,
+    recognition: material.examples || material.traits,
+    action: material.traits || '按管理员填写的内部制作规则处理。',
+  };
+}
 const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
   甜酷: ['糖霜锋芒', '软刺玫瑰', '甜味铠甲'], 甜美: ['奶油花园', '云朵糖纸', '柔光花信'],
   废土: ['荒原余温', '风沙遗迹', '锈色旅人'], 军旅: ['旷野行军', '沙盘路径', '静默装备'],
@@ -266,6 +299,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V2.93', date: '2026-09-15', title: '材质分类与说明简化',
+    items: [
+      '材质选择页按透气软面、可上色实体面、特殊绒面、塑胶与橡胶覆盖件、复合鞋面五个直观大组展示',
+      '每张材质卡片只显示“怎么看”和“能怎么做”，移除页面上的长篇专业制作说明',
+      '网布、针织、布面、合成革、天然皮革、麂皮、TPU、橡胶和复合鞋面仍在系统内部保持独立制作边界',
+      '完整专业规则继续随所选材质进入生成流程，不因页面说明简化而减少保护限制',
+    ],
+  },
   {
     version: 'V2.92', date: '2026-09-15', title: '主风格与相容辅助风格融合',
     items: [
@@ -3345,7 +3387,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V2.92</span>
+              开发日志 <span>V2.93</span>
           </Button>
         )}
         <Button
@@ -3607,7 +3649,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 <div>
                   <span>页面 01 / 鞋面材质</span>
                   <h2 id="materials-page-title">选择原鞋实际材质</h2>
-                  <p>请根据实鞋选择一种或多种材质。系统不再自动代选，也不会因纹理推测拒收成稿。</p>
+                  <p>先看表面是否有网孔或绒毛，再判断是布面、皮面还是塑胶覆盖件；一双鞋有多种材质时可以多选。</p>
                 </div>
                 {isAdmin && (
                   <Button variant="outline" onClick={() => setMaterialDialog(true)}>
@@ -3627,46 +3669,60 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                     <ShieldCheck />
                     <span>{message || '请选择实鞋包含的材质；生成结果由设计师查看并决定是否采用。'}</span>
                   </div>
-                  <div className="sf4-material-grid">
-                    {materialCatalog.map((material, index) => {
-                      const selected = selectedMaterials.includes(material.id);
-                      return (
-                        <button
-                          type="button"
-                          className={selected ? 'selected' : ''}
-                          aria-pressed={selected}
-                          onClick={() => toggleMaterial(material.id)}
-                          key={material.id}
-                        >
-                          <span>0{index + 1}</span>
-                          <div>
-                            <h3>{material.name}</h3>
-                            <p>{material.examples}</p>
-                            <b>{material.traits}</b>
-                            <small>{material.designLogic}</small>
-                          </div>
-                          <i>{selected && <Check />}</i>
-                          {isAdmin && <span
-                            className="sf4-material-delete"
-                            role="button"
-                            tabIndex={0}
-                            aria-label={`删除材质 ${material.name}`}
-                            onClick={(event) => {
-                              event.stopPropagation();
-                              deleteMaterial(material.id);
-                            }}
-                            onKeyDown={(event) => {
-                              if (event.key === 'Enter' || event.key === ' ') {
-                                event.preventDefault();
-                                event.stopPropagation();
-                                deleteMaterial(material.id);
-                              }
-                            }}
-                          >
-                            <Trash2 />
-                          </span>}
-                        </button>
-                      );
+                  <div className="sf4-material-groups">
+                    {materialGroupOrder.map(group => {
+                      const entries = materialCatalog.flatMap((material, index) => {
+                        const presentation = materialPresentation(material);
+                        return presentation.group === group.id ? [{ material, index, presentation }] : [];
+                      });
+                      if (!entries.length) return null;
+                      return <section className="sf4-material-group" key={group.id}>
+                        <div className="sf4-material-group-head">
+                          <b>{group.name}</b>
+                          <span>{group.help}</span>
+                        </div>
+                        <div className="sf4-material-grid">
+                          {entries.map(({ material, index, presentation }) => {
+                            const selected = selectedMaterials.includes(material.id);
+                            return (
+                              <button
+                                type="button"
+                                className={selected ? 'selected' : ''}
+                                aria-pressed={selected}
+                                onClick={() => toggleMaterial(material.id)}
+                                key={material.id}
+                              >
+                                <span>{String(index + 1).padStart(2, '0')}</span>
+                                <div>
+                                  <h3>{presentation.label}</h3>
+                                  <p><strong>怎么看：</strong>{presentation.recognition}</p>
+                                  <p className="sf4-material-action"><strong>能怎么做：</strong>{presentation.action}</p>
+                                </div>
+                                <i>{selected && <Check />}</i>
+                                {isAdmin && <span
+                                  className="sf4-material-delete"
+                                  role="button"
+                                  tabIndex={0}
+                                  aria-label={`删除材质 ${material.name}`}
+                                  onClick={(event) => {
+                                    event.stopPropagation();
+                                    deleteMaterial(material.id);
+                                  }}
+                                  onKeyDown={(event) => {
+                                    if (event.key === 'Enter' || event.key === ' ') {
+                                      event.preventDefault();
+                                      event.stopPropagation();
+                                      deleteMaterial(material.id);
+                                    }
+                                  }}
+                                >
+                                  <Trash2 />
+                                </span>}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </section>;
                     })}
                   </div>
                   <div className="sf4-material-next">

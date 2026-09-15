@@ -12,7 +12,16 @@ test('generation requires a designer material selection and has no automatic fal
   assert.match(page, /generateBatch\(count, uploads, materialsForRun\)/);
   assert.doesNotMatch(page, /recommendedMaterials/);
   assert.doesNotMatch(page, /recommendMaterialsFromPhotos/);
-  assert.match(page, /系统不再自动代选，也不会因纹理推测拒收成稿/);
+  assert.match(page, /先看表面是否有网孔或绒毛，再判断是布面、皮面还是塑胶覆盖件/);
+});
+
+test('material selection uses five plain-language groups while retaining nine internal rules', () => {
+  for (const group of ['透气软面', '可上色实体面', '特殊绒面', '塑胶与橡胶覆盖件', '复合鞋面']) assert.match(page, new RegExp(group));
+  for (const material of ['mesh', 'knit', 'woven', 'synthetic', 'leather', 'suede', 'film', 'rubber', 'composite']) assert.match(page, new RegExp(`${material}: \\{ group:`));
+  assert.match(page, /怎么看：/);
+  assert.match(page, /能怎么做：/);
+  assert.doesNotMatch(page, /<small>\{material\.designLogic\}<\/small>/);
+  assert.match(page, /materialBrief = selectedMaterialEntries\.map\(\(item\) => `\$\{item\.name\}：\$\{item\.designLogic\}`\)/);
 });
 
 test('temporary service and connection failures are automatically requeued once', () => {
