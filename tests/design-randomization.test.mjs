@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildBatchCompositionPlan, buildBatchReferencePlan, referenceSemanticKey, usableVisualReference } from '../lib/design-randomization.ts';
+
+const cyclingRandom = () => {
+  let value = 0;
+  return length => value++ % length;
+};
+
+function entry(id, composition, category = 'historical', complete = true) {
+  return {
+    id, name: id, category, sourceType: 'test', status: 'active', summary: id,
+    emotion: [], palette: ['黑'], composition, techniques: ['遮罩'], cultureElements: [], materialFit: [],
+    creativeRisk: 0.5, trendScore: 1, createdAt: '2026-09-15', updatedAt: '2026-09-15',
+    designDna: complete ? { expression: `${id}表达`, colors: [], colorRelation: '主辅关系' } : undefined,
+  };
+}
+
+test('visual references use complete DNA and avoid repeated semantic composition clusters', () => {
+  const repeatedA = entry('历史A', '高对比分区，主辅色形成清晰视觉重心');
+  const repeatedB = entry('历史B', '高对比分区，主辅色形成清晰视觉重心');
+  const tonal = entry('历史C', '低至中对比层次，以色块比例和留白建立节奏');
+  const graphic = entry('历史D', '大图案与手绘笔触形成主场');
+  const material = entry('材质说明', '材质保护', 'material');
+  const incomplete = entry('空结构', '独立构图', 'historical', false);
+  const source = [repeatedA, repeatedB, tonal, graphic, material, incomplete];
+  assert.equal(usableVisualReference(material), false);
+  assert.equal(usableVisualReference(incomplete), false);
+  assert.equal(referenceSemanticKey(repeatedA), referenceSemanticKey(repeatedB));
+  const plan = buildBatchReferencePlan(source, 3, cyclingRandom());
+  assert.equal(plan.length, 3);
+  assert.equal(new Set(plan.map(item => referenceSemanticKey(item))).size, 3);
+  assert.ok(plan.every(item => !['材质说明', '空结构'].includes(item.name)));
+});
+
+test('five and ten draft batches receive distinct shuffled composition identities', () => {
+  const five = buildBatchCompositionPlan(5, cyclingRandom());
+  const ten = buildBatchCompositionPlan(10, cyclingRandom());
+  assert.equal(new Set(five.map(item => item.key)).size, 5);
+  assert.equal(new Set(ten.map(item => item.key)).size, 10);
+  const next = buildBatchCompositionPlan(3, cyclingRandom(), new Set(five.map(item => item.key)));
+  assert.ok(next.every(item => !five.some(previous => previous.key === item.key)));
+});

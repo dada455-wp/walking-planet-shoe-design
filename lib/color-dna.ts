@@ -148,7 +148,12 @@ export function buildBatchColorPlan(
     // but neither source is permanently bound to a style or theme.
     const useLive = Boolean(liveAvailable.length) && (index % 2 === 0 || !curatedAvailable.length);
     const pool = useLive ? liveAvailable : curatedAvailable;
-    const selectedIndex = useLive ? 0 : Math.max(0, Math.min(pool.length - 1, randomIndex(pool.length)));
+    const matchingIndexes = useLive
+      ? []
+      : pool.flatMap((item, poolIndex) => item.styleAffinity.includes(themes[index]?.name) ? [poolIndex] : []);
+    const selectedIndex = matchingIndexes.length
+      ? matchingIndexes[Math.max(0, Math.min(matchingIndexes.length - 1, randomIndex(matchingIndexes.length)))]
+      : Math.max(0, Math.min(pool.length - 1, randomIndex(pool.length)));
     const [selected] = pool.splice(selectedIndex, 1);
     result.push({
       ...adaptToBase(selected, baseTone),

@@ -51,8 +51,9 @@ test('generation makes color evidence primary, then recombines style and one opt
   assert.match(page, /认证风格/);
   assert.match(page, /认证参考=/);
   assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources\)/);
-  assert.match(page, /const visualReferencePlan = buildBatchReferencePlan\(inspirationLibrary, count\)/);
-  assert.match(page, /available = available\.filter\(item => item\.id !== selected\.id\)/);
+  assert.match(page, /const compositionPlan = buildBatchCompositionPlan\(count, randomIndex, recentlyUsedCompositions\)/);
+  assert.match(page, /const visualReferencePlan = buildBatchReferencePlan\(inspirationLibrary, count, randomIndex, recentlyUsedReferenceKeys\)/);
+  assert.match(page, /批次独占构图=/);
   assert.doesNotMatch(page, /rawColorReferencePlan|assignedColorReference|colorReferencePlan/);
   assert.match(page, /从每日趋势和认证配色资料中选择兼容的一种或多种颜色/);
   assert.doesNotMatch(page, /const compatibleReferences =/);

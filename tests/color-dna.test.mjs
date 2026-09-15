@@ -55,6 +55,12 @@ test('active daily trend palettes enter generation and mix independently from st
   assert.match(trendPrompt, /颜色与风格、主题、参考图是独立种子/);
 });
 
+test('curated colors prefer an explicit affinity with the assigned style', () => {
+  const punk = designStyleThemes.find(item => item.name === '朋克');
+  const [selected] = buildBatchColorPlan([punk], 'black', cyclingRandom());
+  assert.ok(selected.styleAffinity.includes('朋克'));
+});
+
 test('generation uses shoe-base color planning directly instead of a second color reference', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   assert.match(page, /await analyzeShoeBaseColor/);
