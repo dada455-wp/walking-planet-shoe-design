@@ -197,9 +197,9 @@ test('rear view mirrors an actual heel design and stops before medial quarter', 
 test('left-inner stays on its matching original and permits only approved toe, heel or strap continuity', () => {
   const inner = views.targetViewContract('left_inner', 'view');
   assert.match(inner, /ORIGINAL_LEFT_INNER/);
-  assert.match(inner, /with no outer palette, artwork, spray, symbols or panel recoloring/);
+  assert.match(inner, /with no outer palette, artwork, spray, symbols, Logo treatment or panel recoloring/);
   assert.match(inner, /TOE-UPPER WRAP and EXTERIOR-HEEL WRAP/);
-  assert.match(inner, /stop exactly at the original seam or transition before the medial midfoot/);
+  assert.match(inner, /stop exactly at the first original seam or transition before the medial midfoot/);
   assert.match(inner, /medial Logo and carrier panel/);
   assert.match(inner, /fully qualified whole-forefoot strap/);
   assert.match(inner, /When no toe wrap, heel wrap or qualified strap exists/);
@@ -338,18 +338,28 @@ test('selected-angle modification is an in-place replacement without independent
   assert.match(result.prompt, /只恢复右内侧原鞋颜色/);
   assert.doesNotMatch(result.prompt, /INDEPENDENT STYLE IDENTITY/);
   assert.doesNotMatch(result.prompt, /CREATE A NEW MASTER DRAFT/);
-  assert.match(result.prompt, /RIGHT-INNER NEGATIVE MASK — HIGHEST AND FINAL PRIORITY/);
+  assert.match(result.prompt, /PAIR MEDIAL NEGATIVE MASKS — HIGHEST AND FINAL PRIORITY/);
   assert.match(result.prompt, /center portion of the inner-side midsole\/cupsole sidewall/);
-  assert.match(result.prompt, /overrides every earlier instruction about visible surfaces/);
+  assert.match(result.prompt, /override every earlier instruction about visible surfaces/);
 });
 
-test('45-degree generation ends with the right-inner negative mask after generic editable-surface rules', async () => {
+test('45-degree generation ends with both medial negative masks after generic editable-surface rules', async () => {
   const response = await route.POST(makeRequest('view', 'pair_45', { transport: 'prepare-direct', imageCount: '3' }));
   assert.equal(response.status, 200);
   const result = await response.json();
-  assert.match(result.prompt, /RIGHT-INNER NEGATIVE MASK — HIGHEST AND FINAL PRIORITY/);
-  assert.ok(result.prompt.lastIndexOf('RIGHT-INNER NEGATIVE MASK') > result.prompt.lastIndexOf('Keep every original Logo and brand construction recognizable'));
+  assert.match(result.prompt, /PAIR MEDIAL NEGATIVE MASKS — HIGHEST AND FINAL PRIORITY/);
+  assert.ok(result.prompt.lastIndexOf('PAIR MEDIAL NEGATIVE MASKS') > result.prompt.lastIndexOf('Keep every original Logo and brand construction recognizable'));
   assert.match(result.prompt, /An adjacent changed outer panel does not authorize a wrap/);
+});
+
+test('left-inner generation ends with an immutable medial-middle negative mask', async () => {
+  const response = await route.POST(makeRequest('view', 'left_inner', { transport: 'prepare-direct', imageCount: '3' }));
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.match(result.prompt, /LEFT-INNER NEGATIVE MASK — HIGHEST AND FINAL PRIORITY/);
+  assert.ok(result.prompt.lastIndexOf('LEFT-INNER NEGATIVE MASK') > result.prompt.lastIndexOf('Keep every original Logo and brand construction recognizable'));
+  assert.match(result.prompt, /center portion of the inner-side midsole\/cupsole sidewall/);
+  assert.match(result.prompt, /copy ORIGINAL_LEFT_INNER exactly/);
 });
 
 test('logo restoration uses the original only as a tight logo donor and freezes the current design elsewhere', async () => {

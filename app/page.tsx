@@ -309,6 +309,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.01', date: '2026-09-16', title: '左内侧最终负遮罩与双内侧统一保护',
+    items: [
+      '左内侧单图增加最终负遮罩：内侧中腰、足弓、鞋眼片中段、Logo及承载面、内侧中段中底侧墙严格使用左内侧原图',
+      '鞋头或外后跟只有在左外侧主稿真实变化到达对应物理端部时才允许短距离包裹，并在第一条原鞋接缝停止',
+      '整双鞋45°的最终保护从右内侧扩展为所有可见左右内侧，两个内侧中段执行相同边界，不影响已经正确的外侧设计',
+      '内侧负遮罩位于所有通用鞋帮、Logo、材质和整体延续规则之后，避免后续规则再次覆盖内侧保护',
+    ],
+  },
+  {
     version: 'V3.00', date: '2026-09-16', title: '整双鞋 45°右内侧负遮罩校正',
     items: [
       '整双鞋 45°先识别右脚内侧，再建立从鞋头包裹终点到后跟包裹起点之间的独立保护遮罩',
@@ -3475,7 +3484,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.00</span>
+              开发日志 <span>V3.01</span>
           </Button>
         )}
         <Button
