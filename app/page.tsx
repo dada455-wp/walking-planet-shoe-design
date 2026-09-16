@@ -309,6 +309,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.03', date: '2026-09-16', title: '45°外侧设计保留与内侧双端边界',
+    items: [
+      '整双鞋45°先逐鞋、逐可见面识别左外侧、左内侧、右外侧和右内侧，外侧与内侧遮罩互不重叠',
+      '所有可见左右外侧必须完整保留并延续左外侧主设计，禁止被内侧保护遮罩恢复成45°原鞋或丢失设计',
+      '所有可见左右内侧只允许主稿真实设计到达的鞋头端与鞋跟端延续，并在第一条朝向内侧中腰的接缝停止',
+      '左右内侧其余部分保持45°原图，包括中腰、Logo、鞋眼片、鞋带、鞋舌、鞋口及内侧中段侧墙；内侧不延续绑带',
+    ],
+  },
+  {
     version: 'V3.02', date: '2026-09-16', title: '左内侧仅鞋头与鞋跟可变',
     items: [
       '左内侧成品图的完整可修改范围固定为两个独立可选遮罩：鞋头端与鞋跟端',
@@ -3493,7 +3502,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.02</span>
+              开发日志 <span>V3.03</span>
           </Button>
         )}
         <Button

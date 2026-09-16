@@ -154,15 +154,14 @@ test('45 degree and top respect occlusion, original pair arrangement and visible
   const pair = views.targetViewContract('pair_45', 'view');
   assert.match(pair, /ORIGINAL_PAIR_45/);
   assert.match(pair, /one physical left shoe and one physical right shoe/);
-  assert.match(pair, /identify each visible patch as LEFT\/RIGHT plus OUTER\/LATERAL or INNER\/MEDIAL/);
-  assert.match(pair, /visible OUTER\/LATERAL face of either shoe/);
-  assert.match(pair, /visible RIGHT INNER\/MEDIAL face/);
-  assert.match(pair, /same boundary rule as the approved LEFT INNER view/);
-  assert.match(pair, /right-inner and left-inner medial middle, quarter, inner-side midsole\/cupsole sidewall middle, arch-side Logo, Logo carrier panel and medial eyestay middle/);
-  assert.match(pair, /inner-side midsole\/cupsole sidewall middle/);
-  assert.match(pair, /OUTER\/LATERAL design, TOE-UPPER WRAP and EXTERIOR-HEEL WRAP/);
-  assert.match(pair, /stop at the original seam before the medial midfoot/);
-  assert.match(pair, /arch-side Logo, Logo carrier panel and medial eyestay middle/);
+  assert.match(pair, /classify each visible shoe face once as LEFT OUTER\/LATERAL, LEFT INNER\/MEDIAL, RIGHT OUTER\/LATERAL or RIGHT INNER\/MEDIAL/);
+  assert.match(pair, /Outer and inner masks must never overlap/);
+  assert.match(pair, /every visible OUTER\/LATERAL face.*must retain and fully transfer the approved left-outer master design/);
+  assert.match(pair, /never restore a visible outer face to ORIGINAL_PAIR_45/);
+  assert.match(pair, /every visible INNER\/MEDIAL face may receive only an actual toe-end wrap and actual heel-end wrap/);
+  assert.match(pair, /every other pixel on an inner face remains ORIGINAL_PAIR_45/);
+  assert.match(pair, /OUTER\/LATERAL design, TOE-END WRAP and HEEL-END WRAP/);
+  assert.match(pair, /Do not add or continue a strap on any inner face/);
   assert.match(pair, /occluded design stays occluded/);
   const top = views.targetViewContract('pair_top', 'view');
   assert.match(top, /ORIGINAL_PAIR_TOP/);
@@ -339,18 +338,20 @@ test('selected-angle modification is an in-place replacement without independent
   assert.match(result.prompt, /只恢复右内侧原鞋颜色/);
   assert.doesNotMatch(result.prompt, /INDEPENDENT STYLE IDENTITY/);
   assert.doesNotMatch(result.prompt, /CREATE A NEW MASTER DRAFT/);
-  assert.match(result.prompt, /PAIR MEDIAL NEGATIVE MASKS — HIGHEST AND FINAL PRIORITY/);
-  assert.match(result.prompt, /center portion of the inner-side midsole\/cupsole sidewall/);
-  assert.match(result.prompt, /override every earlier instruction about visible surfaces/);
+  assert.match(result.prompt, /PAIR OUTER\/INNER FACE MAP — HIGHEST AND FINAL PRIORITY/);
+  assert.match(result.prompt, /every visible OUTER\/LATERAL face must retain and visibly carry/);
+  assert.match(result.prompt, /overrides every earlier instruction about visible surfaces/);
 });
 
-test('45-degree generation ends with both medial negative masks after generic editable-surface rules', async () => {
+test('45-degree generation ends with a mutually exclusive outer and inner face map', async () => {
   const response = await route.POST(makeRequest('view', 'pair_45', { transport: 'prepare-direct', imageCount: '3' }));
   assert.equal(response.status, 200);
   const result = await response.json();
-  assert.match(result.prompt, /PAIR MEDIAL NEGATIVE MASKS — HIGHEST AND FINAL PRIORITY/);
-  assert.ok(result.prompt.lastIndexOf('PAIR MEDIAL NEGATIVE MASKS') > result.prompt.lastIndexOf('Keep every original Logo and brand construction recognizable'));
-  assert.match(result.prompt, /An adjacent changed outer panel does not authorize a wrap/);
+  assert.match(result.prompt, /PAIR OUTER\/INNER FACE MAP — HIGHEST AND FINAL PRIORITY/);
+  assert.ok(result.prompt.lastIndexOf('PAIR OUTER/INNER FACE MAP') > result.prompt.lastIndexOf('Keep every original Logo and brand construction recognizable'));
+  assert.match(result.prompt, /outer and inner masks are mutually exclusive and may never overlap/);
+  assert.match(result.prompt, /Never copy ORIGINAL_PAIR_45 appearance back over a visible outer face/);
+  assert.match(result.prompt, /INNER LIMIT: every visible INNER\/MEDIAL face may change only inside two optional masks/);
 });
 
 test('left-inner generation ends with an immutable two-end-only edit mask', async () => {
