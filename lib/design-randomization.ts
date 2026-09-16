@@ -22,6 +22,19 @@ export const designCompositionIdentities: readonly DesignCompositionIdentity[] =
   { key: 'paired-tension', name: '前后双焦', instruction: '在前掌与后腰建立大小不等的两个焦点，中腰以留白或单一路径连接，保持一主一辅', fallback: '可设计面积不足时保留主焦点，辅助焦点缩小为边缘或光泽呼应' },
 ] as const;
 
+const broadColorFieldCompositionKeys = new Set([
+  'single-hero',
+  'midfoot-stage',
+  'upper-sidewall-stack',
+  'long-horizontal',
+  'negative-space',
+  'structural-path',
+]);
+
+export function compositionUsesBroadColorField(composition: Pick<DesignCompositionIdentity, 'key'>) {
+  return broadColorFieldCompositionKeys.has(composition.key);
+}
+
 function shuffled<T>(items: readonly T[], randomIndex: (length: number) => number) {
   const result = [...items];
   for (let end = result.length - 1; end > 0; end--) {

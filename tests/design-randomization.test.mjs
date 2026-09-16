@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildBatchCompositionPlan, buildBatchReferencePlan, referenceSemanticKey, usableVisualReference } from '../lib/design-randomization.ts';
+import { buildBatchCompositionPlan, buildBatchReferencePlan, compositionUsesBroadColorField, designCompositionIdentities, referenceSemanticKey, usableVisualReference } from '../lib/design-randomization.ts';
 
 const cyclingRandom = () => {
   let value = 0;
@@ -40,6 +40,16 @@ test('five and ten draft batches receive distinct shuffled composition identitie
   assert.equal(new Set(ten.map(item => item.key)).size, 10);
   const next = buildBatchCompositionPlan(3, cyclingRandom(), new Set(five.map(item => item.key)));
   assert.ok(next.every(item => !five.some(previous => previous.key === item.key)));
+});
+
+test('broad color fields are authorized by composition instead of material availability alone', () => {
+  const byKey = new Map(designCompositionIdentities.map(item => [item.key, item]));
+  for (const key of ['single-hero', 'midfoot-stage', 'upper-sidewall-stack', 'long-horizontal', 'negative-space', 'structural-path']) {
+    assert.equal(compositionUsesBroadColorField(byKey.get(key)), true, key);
+  }
+  for (const key of ['forefoot-launch', 'rear-gravity', 'diagonal-motion', 'logo-orbit', 'cluster-dispersal', 'paired-tension']) {
+    assert.equal(compositionUsesBroadColorField(byKey.get(key)), false, key);
+  }
 });
 
 test('visual reference planning prefers DNA that explicitly supports the assigned style', () => {

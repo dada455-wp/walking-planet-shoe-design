@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
 const route = readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8');
+const colorDna = readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8');
 
 test('generation requires a designer material selection and has no automatic fallback', () => {
   assert.match(page, /if \(!selectedMaterials\.length\)/);
@@ -43,4 +44,14 @@ test('material and finish responsibilities stay separate', () => {
   assert.match(page, /唯一表面工艺=/);
   assert.match(page, /金色、银色、电镀观感、珠光、渐变、做旧和泼墨属于表面工艺/);
   assert.match(route, /surface finishes, never material substitutions/i);
+});
+
+test('non-metal logos participate while broad recolor remains composition-scoped', () => {
+  assert.match(page, /wholePanelMode = hasEligibleWholePanelSurface && compositionUsesBroadColorField\(compositionIdentity\)/);
+  assert.match(colorDna, /当前构图允许大色面/);
+  assert.match(page, /不能因“保持品牌”“负形留白”或周围大面积改色而保留成未设计的原色岛/);
+  assert.match(page, /非金属Logo不是保护区/);
+  assert.match(route, /A prominent non-metal Logo must visibly participate/i);
+  assert.match(route, /never a protected blank or untouched original-color island/i);
+  assert.match(route, /never wash the entire upper or every leather panel into one replacement base color/i);
 });

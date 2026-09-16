@@ -167,8 +167,8 @@ export function buildBatchColorPlan(
 
 export function colorDnaPrompt(color: ColorDna, detectedBase: ShoeBaseTone, wholePanel = false, originalColorEvidence = '') {
   const coverageRule = wholePanel
-    ? '本鞋存在适合承载完整色面的实体裁片；可让主色、渐变或图形在一块或多块真实实体表面形成有分量的色域，具体面积和落位由当前构图决定。开放网布、飞织和针织按材料边界表达。'
-    : '保持原鞋底色作为主要呼吸区。';
+    ? '当前构图允许大色面，只能在构图明确选中的一至两块适配实体裁片形成有分量的色域；不得因此把全部鞋面、全部皮革或所有可设计裁片统一改成同一综合色。必须保留有意义的原鞋色呼吸区，并让非金属Logo主动参与主辅色关系。开放网布、飞织和针织按材料边界表达。'
+    : '当前构图不是整片改色方案：保持原鞋底色作为主要呼吸区，只修改构图点名的主场及必要呼应，禁止把全鞋或全部皮革统一改色；可见非金属Logo仍须主动参与设计。';
   const selection = color.selectionMode === 'single-accent'
     ? '本稿采用单一强调色关系：从资料候选色中选择一个最适合原鞋主色的关键色，其余依靠原鞋色、明暗和材质建立层级。'
     : color.selectionMode === 'two-color'

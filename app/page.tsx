@@ -66,7 +66,7 @@ import { changeMaskSimilarity } from '@/lib/design-diversity';
 import { buildBatchStylePlan, buildBatchSupportingStylePlan, chooseSingleSurfaceMethod, designCreationMode, pickDesignEmergenceAxis, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
 import { buildBatchColorPlan, colorDnaPrompt, colorDistributionSimilarity, type ColorDna, type ShoeBaseTone } from '@/lib/color-dna';
 import { hasVisibleDesignTransfer, measureVisibleDesignTransfer } from '@/lib/design-transfer';
-import { buildBatchCompositionPlan, buildBatchReferencePlan, referenceSemanticKey, type DesignCompositionIdentity } from '@/lib/design-randomization';
+import { buildBatchCompositionPlan, buildBatchReferencePlan, compositionUsesBroadColorField, referenceSemanticKey, type DesignCompositionIdentity } from '@/lib/design-randomization';
 
 type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId; assignedBy?: 'name' | 'order' | 'manual' };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
@@ -308,6 +308,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V2.95', date: '2026-09-16', title: '大色面权限与非金属Logo主动设计',
+    items: [
+      '修复只要选择皮革等实体材质就让每一稿获得大色面权限的问题；现在只有当前构图明确需要时才允许一至两块实体裁片形成大色域',
+      '普通构图保留原鞋主色和呼吸区，禁止把全鞋、全部皮革或所有可设计裁片统一换成同一底色',
+      '缝制、凸起、压印、刺绣、印刷和覆片式非金属Logo全部作为必须参与设计的独立表面，不得被保护或留白语义绕开',
+      '品牌条纹可逐条改色、渐变、改变明暗或完整描边，同时严格保留原形、数量、比例、交叠、车线和方向；只有金属Logo保持原材质',
+    ],
+  },
   {
     version: 'V2.94', date: '2026-09-16', title: '51组参考DNA与材质工艺分层升级',
     items: [
@@ -1473,7 +1482,6 @@ function draftSeed(
     const color = colorDna || buildBatchColorPlan(theme ? [theme] : [], baseTone, randomIndex)[0];
     const emergenceAxis = pickDesignEmergenceAxis(randomIndex);
     const isGradualExploration = designCreationMode(index) === 'gradual';
-    const wholePanelMode = hasEligibleWholePanelSurface;
     const strapFilter = strapPhotoPrefilter(targetStructure);
     const strapTreatment = `本款不增加绑带；${strapFilter.note}`;
     const innerViewRule = '左右内侧主体不设计；左内侧仅按“左内侧可见延续”处理鞋头鞋面或外后跟，其余区域直接使用上传原图';
@@ -1481,8 +1489,9 @@ function draftSeed(
     const leftInnerContinuity = '左内侧可见延续：无需生成；左内侧直接使用上传原图';
     const reference = assignedReference || (library.length ? library[randomIndex(library.length)] : undefined);
     compositionIdentity = assignedComposition || buildBatchCompositionPlan(1, randomIndex)[0];
+    const wholePanelMode = hasEligibleWholePanelSurface && compositionUsesBroadColorField(compositionIdentity);
     referenceKey = reference ? referenceSemanticKey(reference) : undefined;
-    const logoStrategy = 'Logo创意：外侧非金属 Logo、品牌条纹及其承载面都是独立设计元素，可分别承担主色、辅助色、强调色、渐变、表面效果或对比描边；金属 Logo 通过周围反差突出。';
+    const logoStrategy = 'Logo创意：先识别外侧缝制、凸起、压印、刺绣、印刷或覆片式品牌构成。只要不是金属件，它就是必须参与本稿的独立可设计表面，不能因“保持品牌”“负形留白”或周围大面积改色而保留成未设计的原色岛；必须至少采用本体完整改色、分段配色、受控渐变、表面明暗反差或完整对比描边中的一种。品牌条纹可逐条使用不同颜色，但严格保持原有形状、数量、比例、交叠、车线、方向和识别。金属 Logo 才保持原材质，并通过周围反差突出。';
     savedDna = reference?.designDna ? {
       ...reference.designDna,
       colors: color?.structuredColors?.length ? color.structuredColors : reference.designDna.colors,
@@ -1509,7 +1518,7 @@ function draftSeed(
     const creationMode = isGradualExploration
       ? `创作模式=GRADUAL-LIBRARY-EXTENSION：以已选配色、风格、主题和参考资料为明确血缘，只沿“${emergenceAxis.name}”渐进变化一次：${emergenceAxis.instruction}。不得重做一套无关设计，其余认证要素按当前原鞋重新组合。`
       : `创作模式=LIBRARY-RECOMBINATION：完整使用已选配色、风格、主题和参考资料，但这些是可交叉重组的独立种子，不是固定整套模板；针对当前原鞋形成新的完整组合，不发明资料外的新体系。`;
-    const compositionBrief = `本稿批次独占构图=${compositionIdentity.name}：${compositionIdentity.instruction}。材料或结构不适配时按以下方式落位：${compositionIdentity.fallback}。构图负责安排可设计表面和留白，任何风格都不能越过材料、Logo及保护区域边界；不得退回同批其他稿的构图。`;
+    const compositionBrief = `本稿批次独占构图=${compositionIdentity.name}：${compositionIdentity.instruction}。材料或结构不适配时按以下方式落位：${compositionIdentity.fallback}。构图负责安排可设计表面和留白；Logo必须保持物理边界和品牌识别，但非金属Logo不是保护区，不能被留白逻辑排除；任何风格都不能越过材质或真正保护区域边界，不得退回同批其他稿的构图。`;
     styleDirective = `${creationMode}主风格=${theme?.name || '自由风格'}；主风格情绪与个性=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立清楚的情绪主张和个人识别'}。认证视觉语言=${theme?.visualLanguage || '建立清楚的主形与层级'}。${compositionBrief}${supportingStyleBrief}${colorBrief}${fixedStyleBrief}${libraryIdea}${logoStrategy}${symbolBrief}成稿必须同时具备清楚主形、至少一处辅助呼应、Logo 或鞋帮与整体的设计关系，以及近看细节层级；仅给裁片换色、渐变或做普通颜色搭配属于未完成设计。唯一表面工艺=${expressionMethod}；它只能在主辅风格、构图和配色完成后负责表面呈现，不得重新决定构图。金色、银色、电镀观感、珠光、渐变、做旧和泼墨属于表面工艺，不得冒充或替换原鞋材质。风格安全边界=${theme?.forbidden || '不得复用同批其他款构图'}。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
@@ -3405,7 +3414,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V2.94</span>
+              开发日志 <span>V2.95</span>
           </Button>
         )}
         <Button
