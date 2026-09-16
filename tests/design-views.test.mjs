@@ -158,7 +158,8 @@ test('45 degree and top respect occlusion, original pair arrangement and visible
   assert.match(pair, /visible OUTER\/LATERAL face of either shoe/);
   assert.match(pair, /visible RIGHT INNER\/MEDIAL face/);
   assert.match(pair, /same boundary rule as the approved LEFT INNER view/);
-  assert.match(pair, /right-inner and left-inner medial middle, quarter, arch-side Logo, Logo carrier panel and medial eyestay middle/);
+  assert.match(pair, /right-inner and left-inner medial middle, quarter, inner-side midsole\/cupsole sidewall middle, arch-side Logo, Logo carrier panel and medial eyestay middle/);
+  assert.match(pair, /inner-side midsole\/cupsole sidewall middle/);
   assert.match(pair, /OUTER\/LATERAL design, TOE-UPPER WRAP and EXTERIOR-HEEL WRAP/);
   assert.match(pair, /stop at the original seam before the medial midfoot/);
   assert.match(pair, /arch-side Logo, Logo carrier panel and medial eyestay middle/);
@@ -337,6 +338,18 @@ test('selected-angle modification is an in-place replacement without independent
   assert.match(result.prompt, /只恢复右内侧原鞋颜色/);
   assert.doesNotMatch(result.prompt, /INDEPENDENT STYLE IDENTITY/);
   assert.doesNotMatch(result.prompt, /CREATE A NEW MASTER DRAFT/);
+  assert.match(result.prompt, /RIGHT-INNER NEGATIVE MASK — HIGHEST AND FINAL PRIORITY/);
+  assert.match(result.prompt, /center portion of the inner-side midsole\/cupsole sidewall/);
+  assert.match(result.prompt, /overrides every earlier instruction about visible surfaces/);
+});
+
+test('45-degree generation ends with the right-inner negative mask after generic editable-surface rules', async () => {
+  const response = await route.POST(makeRequest('view', 'pair_45', { transport: 'prepare-direct', imageCount: '3' }));
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.match(result.prompt, /RIGHT-INNER NEGATIVE MASK — HIGHEST AND FINAL PRIORITY/);
+  assert.ok(result.prompt.lastIndexOf('RIGHT-INNER NEGATIVE MASK') > result.prompt.lastIndexOf('Keep every original Logo and brand construction recognizable'));
+  assert.match(result.prompt, /An adjacent changed outer panel does not authorize a wrap/);
 });
 
 test('logo restoration uses the original only as a tight logo donor and freezes the current design elsewhere', async () => {

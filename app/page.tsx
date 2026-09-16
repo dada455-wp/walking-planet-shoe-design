@@ -309,6 +309,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.00', date: '2026-09-16', title: '整双鞋 45°右内侧负遮罩校正',
+    items: [
+      '整双鞋 45°先识别右脚内侧，再建立从鞋头包裹终点到后跟包裹起点之间的独立保护遮罩',
+      '右内侧中腰、内侧鞋眼片中段、足弓裁片、Logo及承载面、内侧中段中底侧墙全部使用45°原图，不能继承外侧配色或图案',
+      '只有左外侧主稿的真实变化明确到达鞋头或外后跟端部时，才允许在对应端部短距离包裹；邻近外侧裁片改色不能自动触发包裹',
+      '右内侧保护作为整个生图提示的最后规则，覆盖通用的鞋帮、Logo和整体延续规则，不改变已经正确的外侧、镜头和摆位',
+    ],
+  },
+  {
     version: 'V2.99', date: '2026-09-16', title: '五视图角度参考隔离与方向锁定',
     items: [
       '每个衍生角度只接收对应上传原图作为画布，并仅附带左外侧主设计和原左外侧对照；其他无关角度不再进入同一次生图，避免模型换错画布',
@@ -3466,7 +3475,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V2.99</span>
+              开发日志 <span>V3.00</span>
           </Button>
         )}
         <Button
