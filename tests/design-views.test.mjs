@@ -100,13 +100,14 @@ test('legacy draft labels remain inner and all current views lock protected regi
   assert.equal(views.isCurrentDraft(), false);
   assert.equal(views.isCurrentDraft('target-canvas-v4'), true);
   assert.equal(views.isCurrentDraft('target-canvas-v5'), true);
+  assert.equal(views.isCurrentDraft('target-canvas-v7'), true);
   for (const view of views.finishedViews) for (const mode of ['view', 'modify', 'repair', 'redesign']) {
     const prompt = views.targetViewContract(view.id, mode);
     assert.match(prompt, /HARD LOCK/);
     assert.match(prompt, /entire tongue including its label, trim and edges/);
     assert.match(prompt, /complete collar\/foot-opening binding, piping and top rim nearest the lining/);
     assert.ok(prompt.includes(`ORIGINAL_${view.id.toUpperCase()}`));
-    assert.match(prompt, /PIXEL-REGISTRATION LOCK/);
+    assert.match(prompt, mode === 'view' ? /REGISTERED DERIVED-VIEW TRANSFER/ : /PIXEL-REGISTRATION LOCK/);
     assert.match(prompt, /Do not move, rotate, widen, narrow, lengthen, shorten, reshape, crop, add or remove/);
   }
 });
@@ -141,28 +142,42 @@ test('45 degree and top respect occlusion, original pair arrangement and visible
   assert.match(pair, /ORIGINAL_PAIR_45/);
   assert.match(pair, /one physical left shoe and one physical right shoe/);
   assert.match(pair, /identify each visible patch as LEFT\/RIGHT plus OUTER\/LATERAL or INNER\/MEDIAL/);
-  assert.match(pair, /truly visible OUTER\/LATERAL patches/);
-  assert.match(pair, /Preserve EVERY visible INNER\/MEDIAL midfoot, quarter, arch-side Logo and carrier panel/);
+  assert.match(pair, /visible OUTER\/LATERAL face of either shoe/);
+  assert.match(pair, /visible RIGHT INNER\/MEDIAL face/);
+  assert.match(pair, /same boundary rule as the approved LEFT INNER view/);
+  assert.match(pair, /right-inner and left-inner medial middle, quarter, arch-side Logo, Logo carrier panel and medial eyestay middle/);
   assert.match(pair, /OUTER\/LATERAL design, TOE-UPPER WRAP and EXTERIOR-HEEL WRAP/);
-  assert.match(pair, /stop at the original seam or physical transition before the medial midfoot/);
-  assert.match(pair, /arch-side Logo and carrier panel/);
+  assert.match(pair, /stop at the original seam before the medial midfoot/);
+  assert.match(pair, /arch-side Logo, Logo carrier panel and medial eyestay middle/);
   assert.match(pair, /occluded design stays occluded/);
   const top = views.targetViewContract('pair_top', 'view');
   assert.match(top, /ORIGINAL_PAIR_TOP/);
   assert.match(top, /immutable overhead camera canvas/);
-  assert.match(top, /matching visible lateral rim, outer eyestay, outer-upper patch and midsole-sidewall edge/);
+  assert.match(top, /lace centerline and little-toe side/);
+  assert.match(top, /lateral top rim, outer eyestay, outer vamp\/quarter edge, outer-upper patch and visible midsole-sidewall edge/);
   assert.match(top, /DESIGN_MASTER is the mandatory appearance source/);
-  assert.match(top, /MUST visibly differ from ORIGINAL_PAIR_TOP/);
-  assert.match(top, /mirrored for the right shoe/);
+  assert.match(top, /MUST show clear master-derived design evidence on BOTH shoes/);
+  assert.match(top, /mirrored anatomically between left and right/);
   assert.match(top, /Transfer the toe or heel mask only when DESIGN_MASTER visibly changed that exact region/);
-  assert.match(top, /Transfer complete laces only when the master actually changed an ordinary removable lace/);
+  assert.match(top, /Transfer complete laces only when the master actually changed ordinary removable laces/);
   assert.match(top, /OUTER\/LATERAL, TOE-UPPER WRAP and EXTERIOR-HEEL WRAP masks/);
   assert.match(top, /center medial midfoot, arch-side panels, medial Logos and their carrier panels/);
   assert.match(top, /Never flatten or stretch artwork across unrelated surfaces/);
   assert.match(top, /exact shoe lengths, widths, toe directions, rotations, left\/right spacing, crop, openings, lace geometry, overlap and asymmetry/);
+  assert.match(top, /MUST NOT return the untouched or near-untouched ORIGINAL_PAIR_TOP/);
   const topRevision = views.targetViewContract('pair_top', 'modify');
   assert.match(topRevision, /CURRENT_TARGET as the immutable overhead edit canvas/);
   assert.match(topRevision, /ORIGINAL_PAIR_TOP only to verify its original geometry/);
+});
+
+test('rear view mirrors an actual heel design and stops before medial quarter', () => {
+  const heels = views.targetViewContract('pair_heels', 'view');
+  assert.match(heels, /ORIGINAL_PAIR_HEELS as the immutable rear camera canvas/);
+  assert.match(heels, /EXTERIOR-HEEL WRAP mask only from visible master changes/);
+  assert.match(heels, /rear-facing heel panel of BOTH shoes, mirrored anatomically/);
+  assert.match(heels, /stop at the first original seam before the medial quarter/);
+  assert.match(heels, /do not leave an actually designed master heel unchanged/);
+  assert.match(heels, /ground-contact outsole/);
 });
 
 test('left-inner stays on its matching original and permits only approved toe, heel or strap continuity', () => {

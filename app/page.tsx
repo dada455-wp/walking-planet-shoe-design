@@ -309,6 +309,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V2.97', date: '2026-09-16', title: '后跟、右内侧与俯视图设计延续校正',
+    items: [
+      '派生角度改为“固定原图画布并完成可见设计转移”，不再把保护鞋型的原位编辑误解为尽量不改图',
+      '双脚后跟先比较主稿与原左外侧；主稿真实设计外后跟时，左右后跟按镜像关系延续到后视可见的同一鞋跟裁片，并在进入内侧中段前停止',
+      '整双鞋45°逐鞋识别内外侧；右内侧与左内侧执行同一边界，只允许鞋头、鞋跟包裹，内侧中腰、Logo承载片和鞋眼片中段保持原图',
+      '俯视图以鞋带中心线和小脚趾方向识别两只鞋的外侧半区，必须在两只鞋可见的外侧鞋面延续主稿，同时锁定内侧中段',
+    ],
+  },
+  {
     version: 'V2.96', date: '2026-09-16', title: '五视图鞋头鞋跟包裹与内侧中段锁定',
     items: [
       '左内侧改为以对应上传原图生成边界检查稿：先比较左外侧主稿与原左外侧，只延续主稿实际设计的鞋头鞋面、外后跟或合格前掌绑带',
@@ -3412,7 +3421,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V2.96</span>
+              开发日志 <span>V2.97</span>
           </Button>
         )}
         <Button
