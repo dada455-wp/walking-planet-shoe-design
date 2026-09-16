@@ -194,16 +194,17 @@ test('rear view mirrors an actual heel design and stops before medial quarter', 
   assert.match(heels, /ground-contact outsole/);
 });
 
-test('left-inner stays on its matching original and permits only approved toe, heel or strap continuity', () => {
+test('left-inner stays on its matching original and permits only approved toe or heel continuity', () => {
   const inner = views.targetViewContract('left_inner', 'view');
   assert.match(inner, /ORIGINAL_LEFT_INNER/);
-  assert.match(inner, /with no outer palette, artwork, spray, symbols, Logo treatment or panel recoloring/);
-  assert.match(inner, /TOE-UPPER WRAP and EXTERIOR-HEEL WRAP/);
-  assert.match(inner, /stop exactly at the first original seam or transition before the medial midfoot/);
+  assert.match(inner, /Do not add or continue a strap, outer-side artwork, palette, gradient, spray, symbol, Logo treatment, panel recoloring or new design/);
+  assert.match(inner, /Create TOE-END WRAP only when.*create HEEL-END WRAP only when/);
+  assert.match(inner, /stop at the first original seam or transition toward the medial midfoot/);
   assert.match(inner, /medial Logo and carrier panel/);
-  assert.match(inner, /fully qualified whole-forefoot strap/);
-  assert.match(inner, /When no toe wrap, heel wrap or qualified strap exists/);
-  assert.match(inner, /never an independent inner-side design/);
+  assert.match(inner, /union of only two optional end masks: TOE-END WRAP and HEEL-END WRAP/);
+  assert.match(inner, /Outside those two end masks, copy ORIGINAL_LEFT_INNER exactly with zero changes/);
+  assert.match(inner, /Do not add or continue a strap/);
+  assert.match(inner, /physical toe and heel ends only, never an independent inner-side design/);
   assert.equal(views.leftInnerNeedsRendering('本款不增加绑带；左内侧可见延续：无需生成；鞋头策略：鞋头鞋面保留原色作为整体留白'), true);
   assert.equal(views.leftInnerNeedsRendering('本款不增加绑带；左内侧可见延续：需要生成；只延续主稿已经设计的鞋头鞋面'), true);
   assert.equal(views.leftInnerNeedsRendering('增加绑带；包绕鞋整体前半部分'), true);
@@ -352,14 +353,15 @@ test('45-degree generation ends with both medial negative masks after generic ed
   assert.match(result.prompt, /An adjacent changed outer panel does not authorize a wrap/);
 });
 
-test('left-inner generation ends with an immutable medial-middle negative mask', async () => {
+test('left-inner generation ends with an immutable two-end-only edit mask', async () => {
   const response = await route.POST(makeRequest('view', 'left_inner', { transport: 'prepare-direct', imageCount: '3' }));
   assert.equal(response.status, 200);
   const result = await response.json();
-  assert.match(result.prompt, /LEFT-INNER NEGATIVE MASK — HIGHEST AND FINAL PRIORITY/);
-  assert.ok(result.prompt.lastIndexOf('LEFT-INNER NEGATIVE MASK') > result.prompt.lastIndexOf('Keep every original Logo and brand construction recognizable'));
-  assert.match(result.prompt, /center portion of the inner-side midsole\/cupsole sidewall/);
-  assert.match(result.prompt, /copy ORIGINAL_LEFT_INNER exactly/);
+  assert.match(result.prompt, /LEFT-INNER TWO-END EDIT MASK — HIGHEST AND FINAL PRIORITY/);
+  assert.ok(result.prompt.lastIndexOf('LEFT-INNER TWO-END EDIT MASK') > result.prompt.lastIndexOf('Keep every original Logo and brand construction recognizable'));
+  assert.match(result.prompt, /only pixels that may change are inside two independently verified optional masks/);
+  assert.match(result.prompt, /Outside the union of those two masks, copy ORIGINAL_LEFT_INNER exactly and make zero changes/);
+  assert.match(result.prompt, /Do not continue or add any strap on this view/);
 });
 
 test('logo restoration uses the original only as a tight logo donor and freezes the current design elsewhere', async () => {
