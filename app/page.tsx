@@ -309,6 +309,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V2.96', date: '2026-09-16', title: '五视图鞋头鞋跟包裹与内侧中段锁定',
+    items: [
+      '左内侧改为以对应上传原图生成边界检查稿：先比较左外侧主稿与原左外侧，只延续主稿实际设计的鞋头鞋面、外后跟或合格前掌绑带',
+      '左内侧鞋中间、内侧Logo、承载裁片、内侧鞋眼片中段及其他内侧主体保持原图，鞋头和鞋跟的包裹设计在原接缝进入内侧中段前停止',
+      '整双鞋45°和俯视图分别建立外侧、鞋头包裹、鞋跟包裹三套物理遮罩，按真实左右鞋映射，不能把外侧设计铺到内侧中间',
+      '主稿没有设计鞋头或鞋跟时，对应角度保持该部位原样；五视图只转移主稿已经存在的设计，不根据风格文字新增图案',
+    ],
+  },
+  {
     version: 'V2.95', date: '2026-09-16', title: '大色面权限与非金属Logo主动设计',
     items: [
       '修复只要选择皮革等实体材质就让每一稿获得大色面权限的问题；现在只有当前构图明确需要时才允许一至两块实体裁片形成大色域',
@@ -1484,9 +1493,9 @@ function draftSeed(
     const isGradualExploration = designCreationMode(index) === 'gradual';
     const strapFilter = strapPhotoPrefilter(targetStructure);
     const strapTreatment = `本款不增加绑带；${strapFilter.note}`;
-    const innerViewRule = '左右内侧主体不设计；左内侧仅按“左内侧可见延续”处理鞋头鞋面或外后跟，其余区域直接使用上传原图';
+    const innerViewRule = '左右内侧中腰和内侧主体不设计；五视图必须以对应原图为画布检查左外侧主稿，主稿确实设计了鞋头鞋面或外后跟时，只把同一设计沿真实鞋体包裹到其他角度可见的同一部位，并在进入内侧中间前按原接缝停止；其余内侧区域保持上传原图';
     const toe = '鞋头前包边保持原样；鞋头鞋面属于可设计区域，是否参与及参与程度由主风格主导、辅助风格补充的整体构图决定';
-    const leftInnerContinuity = '左内侧可见延续：无需生成；左内侧直接使用上传原图';
+    const leftInnerContinuity = '左内侧可见延续：需要生成并检查左外侧主稿；只延续主稿实际出现的鞋头鞋面包裹、外后跟包裹或合格前掌绑带。左内侧鞋中间、内侧Logo、承载裁片、鞋眼片中段及其他内侧主体严格使用左内侧上传原图；主稿未设计鞋头或鞋跟时，对应区域也保持原图';
     const reference = assignedReference || (library.length ? library[randomIndex(library.length)] : undefined);
     compositionIdentity = assignedComposition || buildBatchCompositionPlan(1, randomIndex)[0];
     const wholePanelMode = hasEligibleWholePanelSurface && compositionUsesBroadColorField(compositionIdentity);
@@ -2946,17 +2955,6 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       `${draft.id}-master.png`,
     );
     for (const index of missing) {
-      if (finishedViews[index].id === 'left_inner' && !needsLeftInner) {
-        const original = draft.originals.find(item => item.viewId === 'left_inner');
-        if (!original) continue;
-        const image = await fileToDataUrl(original.file);
-        updateDraft(draft.id, (item) => {
-          const views = [...item.views], state = [...item.viewStatus];
-          views[index] = image; state[index] = 'ready';
-          return { ...item, views, viewStatus: state, leftInnerMode: 'original', boundaryChecks: resetBoundaryChecks(item.boundaryChecks, index) };
-        });
-        continue;
-      }
       const plan = planDesignImages('view', draft.originals, masterFile, undefined, finishedViews[index].id);
       if (!(await waitForDraft(draft.id))) return;
       updateDraft(draft.id, (item) => {
@@ -3414,7 +3412,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V2.95</span>
+              开发日志 <span>V2.96</span>
           </Button>
         )}
         <Button

@@ -46,11 +46,11 @@ test('tongue and collar recovery also updates the current left-outer slot in pla
   assert.match(page, /只更新当前稿的左外侧原位置/);
 });
 
-test('left-inner uses the upload unless approved toe, heel or strap continuity must continue', () => {
+test('left-inner always inspects the master while preserving the medial middle', () => {
   assert.match(page, /needsLeftInner = leftInnerNeedsRendering\(draft\.dna\)/);
-  assert.match(page, /finishedViews\[index\]\.id === 'left_inner' && !needsLeftInner/);
-  assert.match(page, /fileToDataUrl\(original\.file\)/);
-  assert.match(page, /leftInnerMode: 'original'/);
+  assert.doesNotMatch(page, /finishedViews\[index\]\.id === 'left_inner' && !needsLeftInner/);
+  assert.match(page, /左内侧可见延续：需要生成并检查左外侧主稿/);
+  assert.match(page, /左内侧鞋中间、内侧Logo、承载裁片、鞋眼片中段/);
   assert.match(page, /leftInnerMode: index === 1 \? 'generated'/);
   assert.match(page, /index === 1 && d\.leftInnerMode !== 'generated'/);
 });
@@ -102,7 +102,7 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
 });
 
 test('provider pressure is staggered and failures explain their actual stage', () => {
-  assert.match(page, /开发日志 <span>V2\.95<\/span>/);
+  assert.match(page, /开发日志 <span>V2\.96<\/span>/);
   assert.match(page, /RELAY_PRESSURE_COOLDOWN_MS = 30 \* 1000/);
   assert.match(page, /RELAY_PRESSURE_STAGGER_MS = 12 \* 1000/);
   assert.match(page, /noteRelayPressure\(response\.status, response\)/);
