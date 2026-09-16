@@ -37,6 +37,21 @@ test('finished images support visible single and selected-only downloads', () =>
   assert.match(page, /一次选择 4 或 5 张/);
 });
 
+test('wrong derived views can be deleted alone and regenerated without deleting other designs', () => {
+  assert.match(page, /function deleteFinishedViews\(indices: number\[\] = picks\)/);
+  assert.match(page, /index > 0/);
+  assert.match(page, /views\[index\] = undefined/);
+  assert.match(page, /state\[index\] = 'waiting'/);
+  assert.match(page, /boundaryChecks\[index\] = 'pending'/);
+  assert.match(page, /setPicks\(selected\)/);
+  assert.match(page, /左外侧主设计及其他成品图保持不变/);
+  assert.match(page, /删除此角度/);
+  assert.match(page, /删除所选错误角度/);
+  assert.match(page, /已删除或生成错误的衍生角度也能重新生成并补回原位置/);
+  assert.match(page, /picks\.some\(index => !d\.views\[index\] \|\| d\.viewStatus\[index\] === 'generating'\)/);
+  assert.doesNotMatch(page, /disabled=\{\(index === 1 && d\.leftInnerMode !== 'generated'\) \|\| !d\.views\[index\]/);
+});
+
 test('tongue and collar recovery also updates the current left-outer slot in place', () => {
   assert.match(page, /revise\(\[0\], RESTORE_TONGUE_COLLAR_PROMPT\)/);
   assert.match(page, /protectedAreaRestore \? 'restore_protected' as const : 'modify' as const/);
@@ -102,7 +117,7 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
 });
 
 test('provider pressure is staggered and failures explain their actual stage', () => {
-  assert.match(page, /开发日志 <span>V2\.97<\/span>/);
+  assert.match(page, /开发日志 <span>V2\.98<\/span>/);
   assert.match(page, /RELAY_PRESSURE_COOLDOWN_MS = 30 \* 1000/);
   assert.match(page, /RELAY_PRESSURE_STAGGER_MS = 12 \* 1000/);
   assert.match(page, /noteRelayPressure\(response\.status, response\)/);

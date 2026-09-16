@@ -309,6 +309,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V2.98', date: '2026-09-16', title: '五视图单张删除、返修与重新生成保护',
+    items: [
+      '每张衍生五视图增加“删除此角度”，只清除当前错误图片，左外侧主设计和其他已生成角度全部保留',
+      '设计调整区可删除一张或多张所选错误角度；删除后保持角度选中，可立即使用“重新生成所选角度”补回原位置',
+      '已删除或生成失败的衍生角度仍可选择并重新生成；只有存在当前图片时才允许按文字要求进行原位返修',
+      '左外侧主设计不能从成品视图删除；整款设计稿删除继续与单张角度删除明确分开，避免误删已有设计成果',
+    ],
+  },
+  {
     version: 'V2.97', date: '2026-09-16', title: '后跟、右内侧与俯视图设计延续校正',
     items: [
       '派生角度改为“固定原图画布并完成可见设计转移”，不再把保护鞋型的原位编辑误解为尽量不改图',
@@ -3060,6 +3069,33 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     setPicks([]);
     setMessage('该设计稿已单独删除，其他任务继续生成。');
   }
+  function deleteFinishedViews(indices: number[] = picks) {
+    if (!d) return;
+    const selected = [...new Set(indices)].filter(index =>
+      index > 0
+      && index < finishedViews.length
+      && availableViewIndexes.includes(index)
+      && Boolean(d.views[index])
+      && d.viewStatus[index] !== 'generating',
+    );
+    if (!selected.length) {
+      setMessage('请选择需要删除的错误衍生角度；左外侧主设计会一直保留。');
+      return;
+    }
+    updateDraft(d.id, (item) => {
+      const views = [...item.views];
+      const state = [...item.viewStatus];
+      const boundaryChecks = [...(item.boundaryChecks || Array(5).fill('pending'))];
+      selected.forEach(index => {
+        views[index] = undefined;
+        state[index] = 'waiting';
+        boundaryChecks[index] = 'pending';
+      });
+      return { ...item, views, viewStatus: state, boundaryChecks };
+    });
+    setPicks(selected);
+    setMessage(`已只删除 ${selected.length} 个错误角度；左外侧主设计及其他成品图保持不变。当前角度仍为选中状态，可直接重新生成。`);
+  }
   function toggle(index: number) {
     setPicks((current) =>
       current.includes(index)
@@ -3421,7 +3457,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V2.97</span>
+              开发日志 <span>V2.98</span>
           </Button>
         )}
         <Button
@@ -3882,7 +3918,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 <div>
                   <span>页面 03 / 全套成品</span>
                   <h2 id="views-page-title">{d?.name || '成品视图'}</h2>
-                  <p>点击图片卡片可多选满意角度；每张可单独下载，也可只下载所选图片。</p>
+                  <p>点击图片卡片可多选角度；每张可单独下载或删除错误图片，删除后可在原位置重新生成。</p>
                   <p>{boundaryNotice}</p>
                 </div>
                 <Button variant="outline" onClick={() => setCenterTab('designs')}>返回设计稿选择</Button>
@@ -3922,6 +3958,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                           </small>
                           {isCurrentDraft(d.viewVersion) && <select aria-label={`${angle}边界检查`} disabled={!d.views[index] || d.viewStatus[index] !== 'ready'} value={d.boundaryChecks?.[index] || 'pending'} onClick={event => event.stopPropagation()} onChange={event => { const value = event.target.value as BoundaryCheck; updateDraft(d.id, item => { const checks = [...(item.boundaryChecks || Array(5).fill('pending'))]; checks[index] = value; return { ...item, boundaryChecks: checks }; }); }}><option value="pending">待边界人工检查</option><option value="passed">边界合格（人工）</option><option value="failed">边界不合格（人工）</option></select>}
                           <button className="sf4-view-download" aria-label={`下载${angle}`} disabled={!d.views[index]} onClick={(event) => { event.stopPropagation(); downloadView(index); }}><Download /><span>下载此图</span></button>
+                          {index > 0 && <button className="sf4-view-delete" aria-label={`删除${angle}`} title="只删除这个错误角度，其他图片保留" disabled={!d.views[index] || d.viewStatus[index] === 'generating'} onClick={(event) => { event.stopPropagation(); deleteFinishedViews([index]); }}><Trash2 /><span>删除此角度</span></button>}
                         </div>
                       </article>
                     ))}
@@ -3961,7 +3998,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 <b>选择已提供的成品角度（可多选）</b>
                 <div className="sf4-angle-menu">
                   {draftViewLabels(d?.viewVersion).map((angle, index) => ({ angle, index })).filter(item => availableViewIndexes.includes(item.index)).map(({ angle, index }) => (
-                    <button type="button" disabled={(index === 1 && d.leftInnerMode !== 'generated') || !d.views[index] || d.viewStatus[index] === 'generating'} aria-pressed={picks.includes(index)} className={picks.includes(index) ? 'on' : ''} onClick={() => toggle(index)} key={angle}>
+                    <button type="button" disabled={(index === 1 && d.leftInnerMode !== 'generated') || d.viewStatus[index] === 'generating'} aria-pressed={picks.includes(index)} className={picks.includes(index) ? 'on' : ''} onClick={() => toggle(index)} key={angle}>
                       {picks.includes(index) && <Check />}{angle}
                     </button>
                   ))}
@@ -3969,13 +4006,15 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               </div>
               <span>{picks.length ? `已选择 ${picks.length} 个角度` : '请先选择需要处理的角度'}</span>
               <Button disabled={!regenerativePicks.length} onClick={() => void regenerateViews()}><Sparkles />重新生成所选角度</Button>
-              <small>无需填写返修要求。系统以对应角度的上传原图为画布，延续当前左外侧主设计，只替换所选衍生角度。左外侧主稿请在上方修改；未设计的左内侧继续使用原图。</small>
+              <small>无需填写返修要求。已删除或生成错误的衍生角度也能重新生成并补回原位置；未选图片和左外侧主设计保持不变。</small>
+              <Button variant="outline" disabled={!picks.some(index => index > 0 && Boolean(d.views[index]) && d.viewStatus[index] !== 'generating')} onClick={() => deleteFinishedViews()}><Trash2 />删除所选错误角度</Button>
+              <small>只删除所选衍生角度，删除后仍保持选中，可直接重新生成。不会删除左外侧主设计或其他带设计的成品图。</small>
               <div className="sf4-inline-revise">
                 <label htmlFor="inline-revision">修改要求（原位置替换）</label>
                 <Button variant="outline" onClick={() => setPrompt("恢复锁定区：整片鞋舌（含标签、边缘与车线）、鞋口包边/滚边、靠近内里的上沿、最底部接地外底与底纹、鞋内/内里和内侧主体按该角度原鞋恢复，去除主题色扩散；中底外侧宽带／侧墙及其非金属压印 Logo 保留当前设计，其余设计、构图和摆位不变。")}>恢复锁定区</Button>
                 <Textarea id="inline-revision" rows={6} value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="例如：45°图保留原鞋摆位，左外侧与可见右外侧延续主稿；右内侧恢复原鞋，鞋头鞋跟仅保留必要衔接。" />
                 <small>当前所选图片就是修改画布。生成成功后直接在原位置替换，只改所选图片，不新增设计稿，也不改变未选图片。</small>
-                <Button disabled={!picks.length || !prompt.trim() || picks.some(index => d.viewStatus[index] === 'generating')} onClick={() => void revise()}><MessageSquareText />按修改要求重新生成并原位替换</Button>
+                <Button disabled={!picks.length || !prompt.trim() || picks.some(index => !d.views[index] || d.viewStatus[index] === 'generating')} onClick={() => void revise()}><MessageSquareText />按修改要求重新生成并原位替换</Button>
               </div>
               <Button variant="outline" onClick={() => setCenterTab('views')}><FileImage />查看成品视图</Button>
             </div>

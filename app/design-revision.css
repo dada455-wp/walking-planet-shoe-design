@@ -23,6 +23,7 @@
 .sf4-card-revise .inline-flex{width:100%;min-height:38px;height:auto;white-space:normal;font-size:13px}
 
 .sf4-finished-grid>article>div:last-child{grid-template-columns:20px minmax(90px,1fr) auto auto}
-.sf4-finished-grid>article>div:last-child>button.sf4-view-download{width:auto;min-width:92px;height:32px;padding:0 10px;border-radius:7px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:800}
-.sf4-finished-grid>article>div:last-child>button.sf4-view-download span{display:inline}
-@media(max-width:520px){.sf4-finished-grid>article>div:last-child{grid-template-columns:20px 1fr}.sf4-finished-grid>article>div:last-child>.sf4-review-badge,.sf4-finished-grid>article>div:last-child>select{grid-column:2}.sf4-finished-grid>article>div:last-child>button.sf4-view-download{grid-column:2;width:100%}}
+.sf4-finished-grid>article>div:last-child>button.sf4-view-download,.sf4-finished-grid>article>div:last-child>button.sf4-view-delete{width:auto;min-width:92px;height:32px;padding:0 10px;border-radius:7px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:800}
+.sf4-finished-grid>article>div:last-child>button.sf4-view-download span,.sf4-finished-grid>article>div:last-child>button.sf4-view-delete span{display:inline}
+.sf4-finished-grid>article>div:last-child>button.sf4-view-delete{color:#9f3027;border-color:#e6b3ad;background:#fff7f6}
+@media(max-width:520px){.sf4-finished-grid>article>div:last-child{grid-template-columns:20px 1fr}.sf4-finished-grid>article>div:last-child>.sf4-review-badge,.sf4-finished-grid>article>div:last-child>select{grid-column:2}.sf4-finished-grid>article>div:last-child>button.sf4-view-download,.sf4-finished-grid>article>div:last-child>button.sf4-view-delete{grid-column:2;width:100%}}
