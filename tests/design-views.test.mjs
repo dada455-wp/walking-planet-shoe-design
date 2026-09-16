@@ -44,17 +44,24 @@ test('each draft snapshot survives later upload replacement/removal', () => {
   assert.equal(views.validOriginalSet(snapshot), true);
 });
 
-test('master receives only left outer while derived views, repairs and redesigns retain all originals', () => {
-  for (const mode of ['master', 'view', 'modify', 'repair', 'redesign']) {
-    const plan = views.planDesignImages(mode, originals(), 'master', 'current');
-    assert.deepEqual(plan.files.filter(f => f.startsWith('file:')).sort(), mode === 'master' ? ['file:left_outer'] : originals().map(v => v.file).sort());
-    const roles = JSON.parse(plan.fields.imageRoles);
-    assert.equal(roles.length, plan.files.length);
-    assert.equal(plan.files.length, mode === 'master' ? 1 : mode === 'view' || mode === 'redesign' ? 6 : 7);
-    const manifest = views.validateViewRequest(plan.fields.referenceVersion, mode, 'left_outer', plan.fields.imageRoles, plan.files.length);
-    if (mode === 'master') assert.equal(manifest, 'INPUT 1: ORIGINAL_LEFT_OUTER');
-    else assert.match(manifest, /ORIGINAL_LEFT_INNER/);
+test('each generation receives only its target canvas and minimum comparison evidence', () => {
+  const master = views.planDesignImages('master', originals(), 'master', 'current');
+  assert.deepEqual(master.files, ['file:left_outer']);
+  assert.deepEqual(JSON.parse(master.fields.imageRoles), ['ORIGINAL_LEFT_OUTER']);
+
+  const derived = views.planDesignImages('view', originals(), 'master', undefined, 'pair_45');
+  assert.deepEqual(derived.files, ['file:pair_45', 'master', 'file:left_outer']);
+  assert.deepEqual(JSON.parse(derived.fields.imageRoles), ['ORIGINAL_PAIR_45', 'DESIGN_MASTER', 'ORIGINAL_LEFT_OUTER']);
+
+  for (const mode of ['modify', 'repair']) {
+    const plan = views.planDesignImages(mode, originals(), 'master', 'current', 'pair_45');
+    assert.deepEqual(plan.files, ['current', 'file:pair_45', 'master', 'file:left_outer']);
+    assert.deepEqual(JSON.parse(plan.fields.imageRoles), ['CURRENT_TARGET', 'ORIGINAL_PAIR_45', 'DESIGN_MASTER', 'ORIGINAL_LEFT_OUTER']);
   }
+
+  const redesign = views.planDesignImages('redesign', originals(), 'master', 'current');
+  assert.deepEqual(redesign.files, ['current', 'file:left_outer']);
+  assert.deepEqual(JSON.parse(redesign.fields.imageRoles), ['CURRENT_TARGET', 'ORIGINAL_LEFT_OUTER']);
 });
 
 test('protected-area restore sends only the current canvas and matching original donor', () => {
@@ -73,7 +80,7 @@ test('one optional angle may be absent and only supplied target canvases are gen
   assert.doesNotMatch(master.fields.imageRoles, /ORIGINAL_LEFT_INNER/);
   assert.equal(views.validateViewRequest(master.fields.referenceVersion, 'master', 'left_outer', master.fields.imageRoles, master.files.length), 'INPUT 1: ORIGINAL_LEFT_OUTER');
   const top = views.planDesignImages('view', supplied, 'master', undefined, 'pair_top');
-  assert.equal(top.files.length, 5);
+  assert.equal(top.files.length, 3);
   assert.throws(() => views.planDesignImages('view', supplied, 'master', undefined, 'left_inner'), /不会补造/);
 });
 
@@ -85,10 +92,10 @@ test('missing current image cannot be replaced by an outer master during repair'
 
 test('old clients, stale master-first ordering and invalid targets fail closed', () => {
   const plan = views.planDesignImages('view', originals(), 'master', undefined, 'left_inner');
-  assert.throws(() => views.validateViewRequest('target-canvas-v3', 'view', 'left_inner', plan.fields.imageRoles, 6), /旧版角度协议/);
-  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'right_outer', plan.fields.imageRoles, 6), /角度无效/);
-  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'left_inner', plan.fields.imageRoles, 5), /不匹配/);
-  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'master', 'pair_45', plan.fields.imageRoles, 6), /角度无效/);
+  assert.throws(() => views.validateViewRequest('target-canvas-v3', 'view', 'left_inner', plan.fields.imageRoles, plan.files.length), /旧版角度协议/);
+  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'right_outer', plan.fields.imageRoles, plan.files.length), /角度无效/);
+  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'left_inner', plan.fields.imageRoles, plan.files.length + 1), /不匹配/);
+  assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'master', 'pair_45', plan.fields.imageRoles, plan.files.length), /角度无效/);
   const stale = ['DESIGN_MASTER', ...views.originalViews.map(v => `ORIGINAL_${v.id.toUpperCase()}`)];
   assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'left_inner', JSON.stringify(stale), 6), /不匹配/);
 });
@@ -109,7 +116,13 @@ test('legacy draft labels remain inner and all current views lock protected regi
     assert.ok(prompt.includes(`ORIGINAL_${view.id.toUpperCase()}`));
     assert.match(prompt, mode === 'view' ? /REGISTERED DERIVED-VIEW TRANSFER/ : /PIXEL-REGISTRATION LOCK/);
     assert.match(prompt, /Do not move, rotate, widen, narrow, lengthen, shorten, reshape, crop, add or remove/);
+    assert.match(prompt, /ANGLE IDENTITY LOCK/);
   }
+  assert.match(views.targetViewContract('left_outer', 'view'), /same toe direction.*Never mirror/);
+  assert.match(views.targetViewContract('left_inner', 'view'), /same toe direction.*Never mirror/);
+  assert.match(views.targetViewContract('pair_heels', 'view'), /rear view of TWO heels.*No overhead camera/);
+  assert.match(views.targetViewContract('pair_45', 'view'), /oblique 45-degree.*never output an overhead\/top view/);
+  assert.match(views.targetViewContract('pair_top', 'view'), /overhead\/top view.*Never output a 45-degree/);
 });
 
 test('master keeps structure registered without asking for a minimal visual change', () => {
@@ -251,7 +264,7 @@ test('route prepares a browser-direct request without starting the image relay',
   let calls = 0;
   globalThis.fetch = async () => { calls++; throw new Error('must not relay during preparation'); };
   try {
-    const request = makeRequest('view', 'pair_top', { transport: 'prepare-direct', imageCount: '6' });
+    const request = makeRequest('view', 'pair_top', { transport: 'prepare-direct', imageCount: '3' });
     const response = await route.POST(request);
     assert.equal(response.status, 200);
     const result = await response.json();
@@ -301,7 +314,7 @@ test('tongue and collar recovery uses the original only as a tight protected-are
 
 test('derived-view geometry retry returns an explicit original-canvas correction prompt', async () => {
   const request = makeRequest('view', 'pair_45', {
-    transport: 'prepare-direct', imageCount: '6',
+    transport: 'prepare-direct', imageCount: '3',
     geometryCorrection: 'Previous pair moved and changed scale.',
   });
   const response = await route.POST(request);
@@ -314,7 +327,7 @@ test('derived-view geometry retry returns an explicit original-canvas correction
 
 test('selected-angle modification is an in-place replacement without independent redesign', async () => {
   const request = makeRequest('modify', 'pair_45', {
-    transport: 'prepare-direct', imageCount: '7', instruction: '只恢复右内侧原鞋颜色',
+    transport: 'prepare-direct', imageCount: '4', instruction: '只恢复右内侧原鞋颜色',
   });
   const response = await route.POST(request);
   assert.equal(response.status, 200);
@@ -328,7 +341,7 @@ test('selected-angle modification is an in-place replacement without independent
 
 test('logo restoration uses the original only as a tight logo donor and freezes the current design elsewhere', async () => {
   const request = makeRequest('modify', 'left_outer', {
-    transport: 'prepare-direct', imageCount: '7', instruction: 'Logo部分还原成原鞋，其他不变',
+    transport: 'prepare-direct', imageCount: '3', instruction: 'Logo部分还原成原鞋，其他不变',
   });
   const response = await route.POST(request);
   assert.equal(response.status, 200);
@@ -340,7 +353,7 @@ test('logo restoration uses the original only as a tight logo donor and freezes 
   assert.match(result.prompt, /“还原”.*only to the named Logo region/);
 });
 
-test('actual route forwards every original with explicit roles for all output views and repairs', async () => {
+test('actual route isolates each target canvas from unrelated original angles', async () => {
   const saved = globalThis.fetch;
   const sent = [];
   globalThis.fetch = async (_url, init) => {
@@ -354,8 +367,9 @@ test('actual route forwards every original with explicit roles for all output vi
         assert.equal(response.status, 200, await response.clone().text());
         const outbound = sent.at(-1);
         const files = outbound.getAll('image[]');
-        assert.equal(files.length, mode === 'view' ? 6 : 7);
-        assert.deepEqual(files.filter(f => !['master.png','current.png'].includes(f.name)).map(f => f.name).sort(), views.originalViews.map(v => v.id + '.png').sort());
+        const expectedOriginals = target === 'left_outer' ? [target + '.png'] : [target + '.png', 'left_outer.png'];
+        assert.equal(files.length, mode === 'view' ? (target === 'left_outer' ? 2 : 3) : (target === 'left_outer' ? 3 : 4));
+        assert.deepEqual(files.filter(f => !['master.png','current.png'].includes(f.name)).map(f => f.name).sort(), expectedOriginals.sort());
         assert.equal(files[0].name, mode === 'view' ? target + '.png' : 'current.png');
         assert.equal(files[mode === 'view' ? 1 : 2].name, 'master.png');
         if (mode !== 'view') assert.equal(files[1].name, target + '.png');
@@ -386,7 +400,7 @@ test('actual route forwards every original with explicit roles for all output vi
     assert.equal(sent.at(-1).getAll('image[]')[0].name, 'left_outer.png');
     assert.equal((await route.POST(makeRequest('redesign', 'left_outer', { instruction: '减少外侧线条，锁定鞋舌与鞋口包边' }))).status, 200);
     const redesign = sent.at(-1);
-    assert.equal(redesign.getAll('image[]').length, 6);
+    assert.equal(redesign.getAll('image[]').length, 2);
     assert.equal(redesign.getAll('image[]')[0].name, 'current.png');
     assert.equal(redesign.getAll('image[]')[1].name, 'left_outer.png');
     assert.equal(redesign.getAll('image[]').some(file => file.name === 'master.png'), false);

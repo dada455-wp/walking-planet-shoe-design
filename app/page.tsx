@@ -309,6 +309,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V2.99', date: '2026-09-16', title: '五视图角度参考隔离与方向锁定',
+    items: [
+      '每个衍生角度只接收对应上传原图作为画布，并仅附带左外侧主设计和原左外侧对照；其他无关角度不再进入同一次生图，避免模型换错画布',
+      '左外侧与左内侧严格保持各自原图的鞋头朝向和水平摆位，禁止镜像、内外侧互换或生成成右脚鞋',
+      '双脚后跟固定为两只鞋的正后视图，并在主稿确实设计外后跟时延续同一元素；整双鞋 45°固定为可见侧墙的斜向三分之四视角，禁止变成俯视图',
+      '返修和重新生成沿用同一最小参考集；已生成的其他正确角度继续保留，只需删除并补回发生错误的角度',
+    ],
+  },
+  {
     version: 'V2.98', date: '2026-09-16', title: '五视图单张删除、返修与重新生成保护',
     items: [
       '每张衍生五视图增加“删除此角度”，只清除当前错误图片，左外侧主设计和其他已生成角度全部保留',
@@ -3457,7 +3466,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V2.98</span>
+              开发日志 <span>V2.99</span>
           </Button>
         )}
         <Button
