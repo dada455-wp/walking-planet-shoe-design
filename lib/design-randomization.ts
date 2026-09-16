@@ -54,11 +54,20 @@ export function usableVisualReference(entry: LibraryEntry) {
   return Boolean(entry.designDna && entry.composition.trim() && entry.designDna.expression.trim());
 }
 
+function referenceSupportsStyle(entry: LibraryEntry, style: string) {
+  if (!style.trim()) return false;
+  const needle = normalized(style);
+  const evidence = [entry.name, entry.summary, ...entry.emotion, entry.designDna?.meaning || '', entry.designDna?.expression || '', ...(entry.designDna?.aliases || [])]
+    .map(normalized);
+  return evidence.some(item => item.includes(needle));
+}
+
 export function buildBatchReferencePlan(
   library: readonly LibraryEntry[],
   count: number,
   randomIndex: (length: number) => number,
   excludedKeys: ReadonlySet<string> = new Set(),
+  preferredStyles: readonly string[] = [],
 ) {
   const complete = library.filter(usableVisualReference);
   const fallback = library.filter(item => item.status === 'active' && item.category !== 'rule' && item.category !== 'material');
@@ -74,10 +83,20 @@ export function buildBatchReferencePlan(
   const availableGroups = freshGroups.length >= Math.min(count, groups.size) ? freshGroups : [...groups.entries()];
   const orderedGroups = shuffled(availableGroups, randomIndex);
   const result: Array<LibraryEntry | undefined> = [];
+  const remaining = [...orderedGroups];
   for (let index = 0; index < count; index++) {
     if (!orderedGroups.length) { result.push(undefined); continue; }
-    const [, entries] = orderedGroups[index % orderedGroups.length];
-    const chosen = shuffled(entries, randomIndex)[index % entries.length];
+    const preferredStyle = preferredStyles[index] || '';
+    const pool = remaining.length ? remaining : orderedGroups;
+    const matching = pool.filter(([, entries]) => entries.some(entry => referenceSupportsStyle(entry, preferredStyle)));
+    const candidates = matching.length ? matching : pool;
+    const chosenGroup = shuffled(candidates, randomIndex)[0];
+    const remainingIndex = remaining.indexOf(chosenGroup);
+    if (remainingIndex >= 0) remaining.splice(remainingIndex, 1);
+    const [, entries] = chosenGroup;
+    const styleEntries = entries.filter(entry => referenceSupportsStyle(entry, preferredStyle));
+    const entryPool = styleEntries.length ? styleEntries : entries;
+    const chosen = shuffled(entryPool, randomIndex)[0];
     result.push(chosen);
   }
   return result;

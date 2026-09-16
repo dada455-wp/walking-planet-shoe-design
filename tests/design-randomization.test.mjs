@@ -41,3 +41,14 @@ test('five and ten draft batches receive distinct shuffled composition identitie
   const next = buildBatchCompositionPlan(3, cyclingRandom(), new Set(five.map(item => item.key)));
   assert.ok(next.every(item => !five.some(previous => previous.key === item.key)));
 });
+
+test('visual reference planning prefers DNA that explicitly supports the assigned style', () => {
+  const outdoor = entry('户外参考', '实体骨架路径');
+  outdoor.designDna.aliases = ['户外', '山系'];
+  outdoor.designDna.meaning = '探索自然';
+  const sweet = entry('甜酷参考', '软硬曲线主场');
+  sweet.designDna.aliases = ['甜酷'];
+  sweet.designDna.meaning = '甜感与锋利反差';
+  const [chosen] = buildBatchReferencePlan([outdoor, sweet], 1, cyclingRandom(), new Set(), ['甜酷']);
+  assert.equal(chosen.id, '甜酷参考');
+});

@@ -24,7 +24,7 @@ test('approved style, color, theme and references remain the foundation', () => 
   const page = read('app/page.tsx');
   const color = read('lib/color-dna.ts');
   assert.match(page, /认证参考=/);
-  assert.match(page, /保留认证设计依据/);
+  assert.match(page, /只提取其中与.*相关的主形、尺度、边缘、疏密、材料关系或文化意义/);
   assert.match(color, /配色在主风格、辅助风格和目标情绪确定后完成/);
   assert.match(color, /最终颜色、比例和落位必须共同强化主风格、辅助风格与目标情绪/);
   assert.match(color, /GRADUAL-LIBRARY-EXTENSION/);
@@ -59,7 +59,7 @@ test('old drafts keep their approved combination and expression remains subordin
   const route = read('app/api/design/route.ts');
   assert.match(page, /LIBRARY-RECOMBINATION\|GRADUAL-LIBRARY-EXTENSION/);
   assert.match(page, /现有稿不强制重新发明主题/);
-  assert.match(page, /表达方式候选=/);
+  assert.match(page, /唯一表面工艺=/);
   assert.match(route, /Expression methods are selected only after the design exists/);
   assert.match(route, /add unrelated filler merely to look complex/i);
 });

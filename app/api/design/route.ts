@@ -40,6 +40,7 @@ CORE IMAGE BOUNDARIES — concise and mandatory:
 - Keep every quick-lace, cord lock, elastic speed-lace and dial-cable system exactly as uploaded. A standard removable textile lace may change only as one complete lace color.
 - Use cultural meaning through the composition itself. Add a graphic or symbol only when the main style and meaning call for it. Never add filler decoration, arbitrary text, copied branded artwork, protected characters or explanatory labels.
 - Spray, painting, hand drawing, distressing, ink, gradient and finish are expression methods chosen after the style, color and composition are established. They must never override those decisions or create a second design.
+- Gold, silver, pearlescent, plated-looking, gradient, distressed and ink appearances are surface finishes, never material substitutions. EVA or PU midsole foam may be designed only on the non-ground-contact sidewall with a flexible-coating appearance while preserving pores, relief, flex grooves and cushioning geometry; never coat the bottom contact outsole, tread or high-wear flex edge.
 - Keep a clean pure white (#FFFFFF) background. Return the generated image even when it needs human review; do not hide or reject a successfully returned image through automatic aesthetic or geometry scoring.
 `;
 

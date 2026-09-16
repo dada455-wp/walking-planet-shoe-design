@@ -15,9 +15,11 @@ test('generation requires a designer material selection and has no automatic fal
   assert.match(page, /先看表面是否有网孔或绒毛，再判断是布面、皮面还是塑胶覆盖件/);
 });
 
-test('material selection uses five plain-language groups while retaining nine internal rules', () => {
+test('material selection uses five plain-language groups while retaining ten internal rules', () => {
   for (const group of ['透气软面', '可上色实体面', '特殊绒面', '塑胶与橡胶覆盖件', '复合鞋面']) assert.match(page, new RegExp(group));
-  for (const material of ['mesh', 'knit', 'woven', 'synthetic', 'leather', 'suede', 'film', 'rubber', 'composite']) assert.match(page, new RegExp(`${material}: \\{ group:`));
+  for (const material of ['mesh', 'knit', 'woven', 'synthetic', 'leather', 'suede', 'film', 'rubber', 'foam', 'composite']) assert.match(page, new RegExp(`${material}: \\{ group:`));
+  assert.match(page, /EVA \/ PU 中底泡棉/);
+  assert.match(route, /EVA or PU midsole foam may be designed only on the non-ground-contact sidewall/);
   assert.match(page, /怎么看：/);
   assert.match(page, /能怎么做：/);
   assert.doesNotMatch(page, /<small>\{material\.designLogic\}<\/small>/);
@@ -35,4 +37,10 @@ test('a restrained color or material concept is accepted without decorative fill
   assert.match(route, /Do not add unrelated filler merely to look complex/i);
   assert.match(route, /Add a graphic or symbol only when the main style and meaning call for it/i);
   assert.match(route, /expression methods chosen after the style, color and composition/i);
+});
+
+test('material and finish responsibilities stay separate', () => {
+  assert.match(page, /唯一表面工艺=/);
+  assert.match(page, /金色、银色、电镀观感、珠光、渐变、做旧和泼墨属于表面工艺/);
+  assert.match(route, /surface finishes, never material substitutions/i);
 });

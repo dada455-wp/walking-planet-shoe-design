@@ -11,6 +11,23 @@ export type DesignEmergenceAxis = {
   instruction: string;
 };
 
+function craftMethods(value: string) {
+  return value.split(/[、；]|(?:以及)|(?:并配合)|(?:与少量)/u).map(item => item.trim()).filter(Boolean);
+}
+
+export function chooseSingleSurfaceMethod(
+  primary: DesignStyleTheme | undefined,
+  supporting: readonly DesignStyleTheme[],
+  randomIndex: (length: number) => number,
+) {
+  const candidates = [primary, ...supporting].filter((item): item is DesignStyleTheme => Boolean(item))
+    .flatMap(item => craftMethods(item.craftDirection));
+  if (!candidates.length) return '局部遮罩喷色';
+  const raw = randomIndex(candidates.length);
+  const index = Number.isInteger(raw) ? Math.max(0, Math.min(candidates.length - 1, raw)) : 0;
+  return candidates[index];
+}
+
 export const designEmergenceAxes: readonly DesignEmergenceAxis[] = [
   { name: '尺度重组', instruction: '从风格种子提取一种核心形态，改变它的尺度与疏密关系，形成新的主次和留白比例' },
   { name: '路径转向', instruction: '从鞋体结构和风格意义中推导一条新的运动路径，让视觉重心沿不同裁片连续转移' },
