@@ -63,7 +63,7 @@ import { strapPhotoPrefilter, targetShoeStructurePrompt, type PhotoGroupSignal }
 import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, boundaryNotice, VIEW_CONTRACT_VERSION, draftViewLabels, isCurrentDraft, resetBoundaryChecks, leftInnerNeedsRendering, type BoundaryCheck, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
 import { compareSilhouettes, foregroundSilhouette } from '@/lib/design-geometry';
 import { changeMaskSimilarity } from '@/lib/design-diversity';
-import { buildBatchStylePlan, buildBatchSupportingStylePlan, choosePaintApplicationPlan, designCreationMode, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
+import { buildBatchStylePlan, buildBatchSupportingStylePlan, choosePaintApplicationPlan, decideOptionalStyleSymbol, designCreationMode, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
 import { buildBatchColorPlan, colorDnaPrompt, colorDistributionSimilarity, type ColorDna, type ShoeBaseTone } from '@/lib/color-dna';
 import { hasVisibleDesignTransfer, measureVisibleDesignTransfer } from '@/lib/design-transfer';
 import { buildBatchCompositionPlan, buildBatchReferencePlan, compositionUsesBroadColorField, referenceSemanticKey, type DesignCompositionIdentity } from '@/lib/design-randomization';
@@ -308,6 +308,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V3.07', date: '2026-09-17', title: '风格综合色系优先与非具象符号规则',
+    items: [
+      '风格先确定主色系、明暗、冷暖、饱和度和综合色彩关系，再从认证配色中增加相容辅助色与强调色；风格名称不再直接转换成固定图案',
+      '山系改为岩灰、苔绿、土棕、沙色、雾蓝与户外强调色的多色层级，明确禁止默认生成山峰、山脉、等高线、地貌和路径图',
+      '同步梳理森系、国风、户外、浪漫、繁花与公益关怀等容易被具象化的风格，改为综合色系和整体气质优先',
+      '每稿根据构图判断是否需要符号；多数稿不加符号，允许时也只使用一组简单抽象细节，禁止把风格名称画成对应物件',
+    ],
+  },
   {
     version: 'V3.06', date: '2026-09-17', title: '抽象符号、三至四风格与颜料工艺流程',
     items: [
@@ -1604,11 +1613,11 @@ function draftSeed(
       : '由认证风格与认证配色直接建立完整设计。';
     const baseToneLabel = baseTone === 'black' ? '黑／深色主底' : baseTone === 'white' ? '白／浅色主底' : '非纯黑白主底';
     const marketDirection = '款型方向=AI 根据上传原鞋的鞋楦量感、轮廓、比例和整体气质判断男款、女款或中性；证据不足时采用中性表达。该判断只调整主风格的力度、曲线、尺度和色彩重量，不套用“粉色等于女款、深色等于男款”等刻板模板。';
-    const colorBrief = color ? colorDnaPrompt(color, baseTone, wholePanelMode, baseColorEvidence) : `根据原鞋${baseToneLabel}选择能强化主风格及其意义的配色`;
+    const colorBrief = color ? colorDnaPrompt(color, baseTone, wholePanelMode, baseColorEvidence, theme?.paletteDirection || '') : `根据原鞋${baseToneLabel}和主风格色系“${theme?.paletteDirection || '综合色彩关系'}”先确定核心主色系，再增加相容辅助色与强调色`;
     const supportingRolePool = [
-      { name: '形态呼应', rule: '只补充一个次级轮廓、边缘、路径或疏密关系，不建立第二主形' },
+      { name: '面积与边界呼应', rule: '只影响一个次级色面、边缘、留白或疏密关系，不建立第二主形' },
       { name: '配色延伸', rule: '只影响综合色彩关系、明暗冷暖或强调色角色，不能另带一套独立色盘' },
-      { name: '近看细节', rule: '只贡献一个小尺度节奏、原创微型符号或表面细节，不能扩大成第二主题' },
+      { name: '近看层级', rule: '只贡献一个小尺度色彩、光泽、边界或表面层级，不能自动增加符号或扩大成第二主题' },
     ] as const;
     const supportingRoleOffset = supportingStyles.length ? randomIndex(supportingRolePool.length) : 0;
     const supportingAssignments = supportingStyles.map((style, styleIndex) => ({
@@ -1621,27 +1630,28 @@ function draftSeed(
     const expressionMethod = choosePaintApplicationPlan(randomIndex);
     const surfaceBoundary = `材质证据=${materialBrief || '由原图识别'}。材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图；所有允许区域、保护区域及纹理保留要求统一由生产边界执行。`;
     const fixedStyleBrief = fixedStyleExpression
-      ? `风格意义=${fixedStyleExpression.meaning}；可用形态线索=${fixedStyleExpression.fixedForms}；${fixedStyleExpression.symbolRule}。这些线索用于继续生长，不要求逐项出现。`
+      ? `风格意义=${fixedStyleExpression.meaning}；气质与比例参考=${fixedStyleExpression.fixedForms}。这些只用于控制色彩重量、面积、边界、节奏和留白，不是必须照画的固定形状。`
       : '';
-    const gothicCanUseMotif = theme?.name === '哥特'
-      || supportingAssignments.some(({ style, role }) => style.name === '哥特' && role.name === '近看细节');
+    const symbolDecision = decideOptionalStyleSymbol(compositionIdentity.key, randomIndex);
+    const gothicCanUseMotif = symbolDecision.enabled && (theme?.name === '哥特'
+      || supportingAssignments.some(({ style, role }) => style.name === '哥特' && role.name === '近看层级'));
     const gothicMotif = pickOptionalGothicMotif(gothicCanUseMotif ? ['哥特'] : [], randomIndex);
     const gothicMotifBrief = gothicCanUseMotif
       ? gothicMotif
         ? `本稿随机采用一个哥特素材家族=${gothicMotif.name}：${gothicMotif.forms}；落位=${gothicMotif.placement}；限制=${gothicMotif.forbidden}。只采用这一组，不叠加其他哥特符号。`
         : '本稿随机选择不增加哥特符号；只通过细长曲线、锐柔对照、垂坠节奏、局部对称、比例与表面反差表达哥特气质。'
       : '';
-    const symbolBrief = `图形与符号服从“${theme?.name || '认证风格'}”及其主题意义；可以不用，但必须通过形态、节奏、边界和层级体现设计，禁止退化成基础分色或用无关图形堆出复杂感。${gothicMotifBrief}`;
+    const symbolBrief = `符号决定=${symbolDecision.instruction}。风格名称只代表综合色系、气质、面积、边界、节奏和情绪，禁止字面画成对应物：山系／户外不画山峰、山脉、等高线、地貌或路径图；森系不默认画树木、叶片和藤蔓；国风不默认画山水、书法、云纹和印章；浪漫／繁花不默认画花朵、花瓣、爱心和缎带；军旅／工装／工业不画军徽、口袋、铆钉、机械零件和功能说明；赛博不画屏幕、电路和乱码；美式／街头不画国旗、球队、路牌或随机文字。${symbolDecision.enabled && fixedStyleExpression ? `如果最终确需符号，只能从以下边界提炼一组简单抽象细节：${fixedStyleExpression.symbolRule}` : ''}${gothicMotifBrief}`;
     const creationMode = isGradualExploration
       ? `创作模式=GRADUAL-LIBRARY-EXTENSION：以已选配色、风格、主题和参考资料为明确血缘，只沿“${emergenceAxis.name}”渐进变化一次：${emergenceAxis.instruction}。不得重做一套无关设计，其余认证要素按当前原鞋重新组合。`
       : `创作模式=LIBRARY-RECOMBINATION：完整使用已选配色、风格、主题和参考资料，但这些是可交叉重组的独立种子，不是固定整套模板；针对当前原鞋形成新的完整组合，不发明资料外的新体系。`;
     const compositionBrief = `本稿批次独占构图=${compositionIdentity.name}：${compositionIdentity.instruction}。材料或结构不适配时按以下方式落位：${compositionIdentity.fallback}。构图负责安排可设计表面和留白；Logo必须保持物理边界和品牌识别，但非金属Logo不是保护区，不能被留白逻辑排除；任何风格都不能越过材质或真正保护区域边界，不得退回同批其他稿的构图。`;
-    styleDirective = `${creationMode}主风格=${theme?.name || '自由风格'}；主风格情绪与个性=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立清楚的情绪主张和个人识别'}。认证视觉语言=${theme?.visualLanguage || '建立清楚的主形与层级'}。${compositionBrief}${supportingStyleBrief}${colorBrief}${fixedStyleBrief}${libraryIdea}${logoStrategy}${symbolBrief}成稿必须同时具备清楚主形、至少一处辅助呼应、Logo 或鞋帮与整体的设计关系，以及近看细节层级；仅给裁片换色、渐变或做普通颜色搭配属于未完成设计。颜料执行工艺=${expressionMethod}；喷、画、涂、撒是实际用颜料完成设计的基础动作，只负责把已确定的主辅风格、构图和配色做出来，不得重新决定构图，也不得改变原鞋材质。金色、银色、电镀观感、珠光、渐变、做旧和泼墨属于表面工艺，不得冒充或替换原鞋材质。风格安全边界=${theme?.forbidden || '不得复用同批其他款构图'}。`;
+    styleDirective = `${creationMode}主风格=${theme?.name || '自由风格'}；主风格情绪与个性=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立清楚的情绪主张和个人识别'}。主风格综合色系=${theme?.paletteDirection || '根据原鞋主色建立综合色彩关系'}。${colorBrief}设计气质参考=${theme?.visualLanguage || '建立清楚的主形与层级'}；设计气质优先通过主辅色比例、色块面积、明暗冷暖、饱和度、边界、留白和光泽表达，不得把风格名称直接画成具象图案。${compositionBrief}${supportingStyleBrief}${fixedStyleBrief}${libraryIdea}${logoStrategy}${symbolBrief}成稿必须同时具备清楚主色系、综合色彩层级、主形、至少一处辅助呼应、Logo 或鞋帮与整体的设计关系，以及近看层级；完整配色、色面比例、边界、留白和材质光泽可以独立完成设计，不强制增加图案。颜料执行工艺=${expressionMethod}；喷、画、涂、撒是实际用颜料完成设计的基础动作，只负责把已确定的主辅风格、构图和配色做出来，不得重新决定构图，也不得改变原鞋材质。金色、银色、电镀观感、珠光、渐变、做旧和泼墨属于表面工艺，不得冒充或替换原鞋材质。风格安全边界=${theme?.forbidden || '不得复用同批其他款构图'}。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
     const structureBrief = targetStructure ? targetShoeStructurePrompt(targetStructure) : '从上传左外侧原图分析鞋型结构、裁片、Logo和可设计区域';
-    const decisionSequence = `统一生成流程：1分析原始左外侧鞋型、材料、全部真实表面及保护边界；2确定主风格、消费者个性主张和需要表达的核心情绪，且全稿只有一个主风格；3按鞋型与制作边界确定构图、主设计位置、可修改区域和必须保持原样的区域，且全稿只有一个构图；4随机确定本稿总风格数为三至四种：加入二至三个彼此相容且与主风格相容的辅助风格；每个辅助风格只分配形态呼应、配色延伸、近看细节中的一个不同职责，不为凑数堆积；5读取原鞋主色，从每日趋势和认证配色资料中选择与主辅风格及情绪相容的一种或多种颜色；先确定原鞋主色在完整配色中的角色，只采用一套同色、邻近、对比或强调关系，确定主色、辅助色、强调色和面积比例，任何风格都不能锁死固定颜色；6设计主形、辅助呼应、Logo／鞋帮关系与近看细节，风格越多辅助权重越小且不需要每个辅助线索都出现；7最后从喷、画、涂、撒中选择一种主颜料方法，并可搭配至多一种不同的辅助方法；两种方法共同执行同一个构图和配色，不得形成第二套设计；8从鞋头到后跟、鞋面到侧墙检查越界、物理缝隙、风格争抢、配色重复和“只有配色、没有设计”的问题，同时删除配色冲突、重复构图和多余堆积；发生冲突时依次保留制作边界、原鞋结构、主风格、唯一构图和完整配色，删除冲突的辅助线索。`;
+    const decisionSequence = `统一生成流程：1分析原始左外侧鞋型、材料、全部真实表面及保护边界；2确定主风格、消费者个性主张和需要表达的核心情绪，且全稿只有一个主风格；3读取原鞋主色，按主风格先确定一个核心主色系，再从每日趋势和认证配色资料中增加相容的辅助色、强调色或缓冲色；只采用一套同色、邻近、冷暖明度对比或互补强调关系，确定综合色彩比例，风格名称不得变成固定图案；4按鞋型、制作边界和完整配色确定唯一构图、主设计位置、可修改区域和留白区域；5随机确定本稿总风格数为三至四种，加入二至三个彼此相容且与主风格相容的辅助风格；每个辅助风格只承担配色延伸、面积与边界呼应或近看层级中的一个职责，不另带独立色盘和具象图案；6设计主色面、辅助色面、Logo／鞋帮关系与近看层级，再按构图判断是否需要符号；符号不是必需，允许时也只用一组简单抽象细节；7最后从喷、画、涂、撒中选择一种主颜料方法，并可搭配至多一种不同的辅助方法；两种方法共同执行同一个构图和配色，不得形成第二套设计；8从鞋头到后跟、鞋面到侧墙检查越界、物理缝隙、风格争抢、配色重复、字面图案和装饰堆积，同时删除冲突线索；发生冲突时依次保留制作边界、原鞋结构、主风格主色系、完整配色和唯一构图。`;
     dna = `${decisionSequence}${structureBrief}；${marketDirection}；${surfaceBoundary}；批次构图区分=${compositionIdentity.name}；${leftInnerContinuity}；${toe}；${strapTreatment}；${innerViewRule}；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}${liveRuleText}`;
     productionPlan = makeProductionPlan({
       expression: theme?.visualLanguage || '',
@@ -3547,7 +3557,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.06</span>
+              开发日志 <span>V3.07</span>
           </Button>
         )}
         <Button

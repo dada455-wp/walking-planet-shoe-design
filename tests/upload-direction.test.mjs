@@ -61,12 +61,13 @@ test('generation follows one automatic decision chain and material only defines 
   assert.match(page, /hasEligibleWholePanelSurface/);
   assert.match(page, /统一生成流程：1分析原始左外侧鞋型、材料、全部真实表面及保护边界/);
   assert.match(page, /2确定主风格、消费者个性主张和需要表达的核心情绪/);
-  assert.match(page, /3按鞋型与制作边界确定构图、主设计位置、可修改区域和必须保持原样的区域/);
-  assert.match(page, /4随机确定本稿总风格数为三至四种/);
+  assert.match(page, /3读取原鞋主色，按主风格先确定一个核心主色系/);
+  assert.match(page, /4按鞋型、制作边界和完整配色确定唯一构图/);
+  assert.match(page, /5随机确定本稿总风格数为三至四种/);
   assert.match(page, /加入二至三个彼此相容且与主风格相容的辅助风格/);
-  assert.match(page, /先确定原鞋主色在完整配色中的角色/);
+  assert.match(page, /增加相容的辅助色、强调色或缓冲色/);
   assert.match(page, /7最后从喷、画、涂、撒中选择一种主颜料方法/);
-  assert.match(page, /8从鞋头到后跟、鞋面到侧墙检查越界、物理缝隙、风格争抢、配色重复和“只有配色、没有设计”的问题/);
+  assert.match(page, /8从鞋头到后跟、鞋面到侧墙检查越界、物理缝隙、风格争抢、配色重复、字面图案和装饰堆积/);
   assert.match(page, /材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图/);
   assert.doesNotMatch(page, /materialCompatibleTechniques|directionPrompt\(direction\)|audienceCandidatesForDirection/);
   assert.match(page, /任何品牌的快速鞋带、细绳锁扣、弹性速系与旋钮钢索系统都保持上传原样/);

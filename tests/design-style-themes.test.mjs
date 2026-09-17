@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildBatchStylePlan, buildBatchSupportingStylePlan, choosePaintApplicationPlan, designEmergenceAxes, designStyleThemes, gothicMotifLibrary, paintApplicationMethods, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleExpressionDna, styleNamesAreCompatible, styleReferenceDna } from '../lib/design-style-themes.ts';
+import { buildBatchStylePlan, buildBatchSupportingStylePlan, choosePaintApplicationPlan, decideOptionalStyleSymbol, designEmergenceAxes, designStyleThemes, gothicMotifLibrary, paintApplicationMethods, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleExpressionDna, styleNamesAreCompatible, styleReferenceDna } from '../lib/design-style-themes.ts';
 
 const cyclingRandom = () => {
   let value = 0;
@@ -79,6 +79,19 @@ test('paint execution uses spray, draw, coat and sprinkle with one primary and a
   assert.equal((paired.match(/辅助方法=/g) || []).length, 1);
 });
 
+test('styles lead with coordinated color systems and symbols remain composition-dependent', () => {
+  const mountain = designStyleThemes.find(style => style.name === '山系');
+  assert.match(mountain.paletteDirection, /确定一个主色系/);
+  assert.match(mountain.paletteDirection, /二至三种/);
+  assert.match(mountain.forbidden, /禁止画山峰、山脉、等高线、地貌/);
+  assert.doesNotMatch(mountain.visualLanguage, /地形层级|户外路径/);
+  assert.equal(decideOptionalStyleSymbol('single-hero', () => 0).enabled, false);
+  assert.equal(decideOptionalStyleSymbol('cluster-dispersal', () => 1).enabled, false);
+  const enabled = decideOptionalStyleSymbol('cluster-dispersal', () => 0);
+  assert.equal(enabled.enabled, true);
+  assert.match(enabled.instruction, /至多一组简单抽象符号/);
+});
+
 test('generation sets the primary style and emotion before compatible supporting styles and color', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   const migration = readFileSync(new URL('../drizzle/0015_v248_curated_style_reference_dna.sql', import.meta.url), 'utf8');
@@ -93,7 +106,7 @@ test('generation sets the primary style and emotion before compatible supporting
   assert.match(page, /const visualReferencePlan = buildBatchReferencePlan\(inspirationLibrary, count, randomIndex, recentlyUsedReferenceKeys, stylePlan\.map\(style => style\.name\)\)/);
   assert.match(page, /批次独占构图=/);
   assert.doesNotMatch(page, /rawColorReferencePlan|assignedColorReference|colorReferencePlan/);
-  assert.match(page, /从每日趋势和认证配色资料中选择与主辅风格及情绪相容的一种或多种颜色/);
+  assert.match(page, /按主风格先确定一个核心主色系，再从每日趋势和认证配色资料中增加相容的辅助色、强调色或缓冲色/);
   assert.doesNotMatch(page, /const compatibleReferences =/);
   assert.doesNotMatch(page, /buildBatchDiversityPlan\(count/);
   assert.match(page, /styleDirective/);

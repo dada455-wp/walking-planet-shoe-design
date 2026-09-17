@@ -25,7 +25,7 @@ test('approved style, color, theme and references remain the foundation', () => 
   const color = read('lib/color-dna.ts');
   assert.match(page, /认证参考=/);
   assert.match(page, /只提取其中与.*相关的主形、尺度、边缘、疏密、材料关系或文化意义/);
-  assert.match(color, /配色在主风格、辅助风格和目标情绪确定后完成/);
+  assert.match(color, /配色是风格落地的第一视觉层/);
   assert.match(color, /最终颜色、比例和落位必须共同强化主风格、辅助风格与目标情绪/);
   assert.match(color, /GRADUAL-LIBRARY-EXTENSION/);
   assert.doesNotMatch(page, /const conceptModes|const audienceProfiles|const symbolFamilies|const toeTreatments|const wholePanelUpperSystems|const styleSystems|const palettes/);
@@ -34,10 +34,10 @@ test('approved style, color, theme and references remain the foundation', () => 
 test('finished work must contain design structure beyond color matching', () => {
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
-  for (const phrase of ['清楚主形', '至少一处辅助呼应', 'Logo 或鞋帮与整体的设计关系', '近看细节层级', '仅给裁片换色、渐变或做普通颜色搭配属于未完成设计'])
+  for (const phrase of ['清楚主色系', '综合色彩层级', '至少一处辅助呼应', 'Logo 或鞋帮与整体的设计关系', '完整配色、色面比例、边界、留白和材质光泽可以独立完成设计'])
     assert.ok(page.includes(phrase), phrase);
-  assert.match(route, /a panel recolor, ordinary gradient or color combination alone is unfinished/i);
-  assert.match(route, /a clear primary form, a secondary response, an integrated Logo or sidewall relationship and close-view detail hierarchy/i);
+  assert.match(route, /A complete design may be resolved through color-area proportion, exact boundaries, negative space, finish and Logo relationship without any symbol/i);
+  assert.match(route, /a clear primary field, a secondary response, an integrated Logo or sidewall relationship and close-view hierarchy/i);
 });
 
 test('physical rules stay in one production boundary and do not choose creativity', () => {

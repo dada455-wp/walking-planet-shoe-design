@@ -23,7 +23,9 @@ test('black and white shoes each receive ten distinct premium color DNAs', () =>
   assert.ok(coloredShoePlan.every(item => item.ratio.startsWith('原鞋主色')));
   for (const name of ['黑底Tiffany蓝描边','黑底电光蓝','黑底古金','白底Tiffany蓝银','白底彩虹渐变'])
     assert.ok(colorDnaLibrary.some(item => item.name === name), name);
-  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /配色在主风格、辅助风格和目标情绪确定后完成/);
+  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /配色是风格落地的第一视觉层/);
+  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', false, '', '岩灰、苔绿与雾蓝综合色'), /风格主色系方向=岩灰、苔绿与雾蓝综合色/);
+  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /先从该方向与原鞋主色中确定一个核心主色系/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /原鞋主色是本稿配色体系的强制锚点/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /同色延伸、邻近色丰富、冷暖或明度对比、互补强调四类关系中的一种/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /风格数量也不等于颜色数量/);
@@ -78,8 +80,8 @@ test('generation uses shoe-base color planning directly instead of a second colo
   assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources, supportingStylePlan\.map/);
   assert.match(page, /const recentlyUsedColorSources = new Set/);
   assert.doesNotMatch(page, /target-unclassified', creativeNonce\(\)/);
-  assert.match(page, /\$\{creationMode\}主风格=.*\$\{colorBrief\}/);
-  assert.match(page, /colorDnaPrompt\(color, baseTone, wholePanelMode, baseColorEvidence\)/);
+  assert.match(page, /\$\{creationMode\}主风格=.*主风格综合色系=.*\$\{colorBrief\}/);
+  assert.match(page, /colorDnaPrompt\(color, baseTone, wholePanelMode, baseColorEvidence, theme\?\.paletteDirection \|\| ''\)/);
   assert.doesNotMatch(page, /crossDna|assignedColorReference|rawColorReferencePlan/);
   assert.match(page, /colorDistributionSimilarity\(existing, colorSignature\) >= 0\.985/);
   assert.match(page, /与同批方案可能相似；成图已直接展示/);

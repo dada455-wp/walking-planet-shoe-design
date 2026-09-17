@@ -23,6 +23,29 @@ export type PaintApplicationMethod = {
   instruction: string;
 };
 
+export type StyleSymbolDecision = {
+  enabled: boolean;
+  instruction: string;
+};
+
+const symbolFriendlyCompositionKeys = new Set(['cluster-dispersal', 'logo-orbit', 'paired-tension']);
+
+export function decideOptionalStyleSymbol(
+  compositionKey: string,
+  randomIndex: (length: number) => number,
+): StyleSymbolDecision {
+  if (!symbolFriendlyCompositionKeys.has(compositionKey) || randomIndex(3) !== 0) {
+    return {
+      enabled: false,
+      instruction: '本稿不增加任何风格符号；只用主色系、综合色彩比例、色块面积、边界、留白、明暗、光泽和原鞋结构完成设计',
+    };
+  }
+  return {
+    enabled: true,
+    instruction: '本稿可增加至多一组简单抽象符号作为近看细节；符号必须由当前构图自然需要并服务整体配色，不能把风格名称画成具象物件，也不能成为第二主视觉',
+  };
+}
+
 export const paintApplicationMethods: readonly PaintApplicationMethod[] = [
   { name: '喷', instruction: '用喷枪、喷笔或遮罩形成薄喷、雾化、渐变或硬边色层；网面只能低覆盖局部薄喷，必须保留孔隙和柔软度' },
   { name: '画', instruction: '用颜料笔或画笔完成容易落地的线、点、折角、轮廓和小符号，服从一处主形与清楚留白' },
@@ -85,9 +108,9 @@ export const designStyleThemes: readonly DesignStyleTheme[] = [
   { name: '废土', visualLanguage: '风蚀、补丁感分区与不规则残损边缘构成生存感', paletteDirection: '沙土、锈棕、灰绿、煤黑配少量警示色', craftDirection: '干擦、斑驳喷染、仿风化色层；只做表面视觉，不伪造破损', forbidden: '禁止真的破坏鞋体、增加危险尖锐件或把污渍平均铺满' },
   { name: '军旅', visualLanguage: '克制分区、方向标记和耐用秩序体现装备感', paletteDirection: '军绿、卡其、黑、灰与少量识别色', craftDirection: '哑光分色、模板喷绘和规整功能线', forbidden: '禁止复制军徽、部队标识、迷彩制式或增加虚假功能结构' },
   { name: '工装', visualLanguage: '材料分区、加固视觉与清楚车线节奏突出耐用感', paletteDirection: '靛蓝、卡其、棕、炭灰配铜色或橙色强调', craftDirection: '遮罩分色、磨旧边缘和缝线式表面描绘', forbidden: '禁止伪造新增口袋、铆钉、缝片或改变真实接缝' },
-  { name: '山系', visualLanguage: '地形层级、户外路径与留白表现轻量探索感', paletteDirection: '岩灰、苔绿、土棕、天空蓝配醒目户外强调色', craftDirection: '等高线、柔边地貌渐变和局部反光感色层', forbidden: '禁止复制户外品牌图形或添加不存在的功能部件' },
+  { name: '山系', visualLanguage: '以多重自然色的面积层级、轻重平衡、适量留白和一处户外强调色表现轻量探索感；这是配色与整体气质，不是山景图案', paletteDirection: '先从岩灰、苔绿、土棕、沙色、雾蓝或天空蓝中确定一个主色系，再选择二至三种邻近、冷暖对比或高可视强调色形成多色层级', craftDirection: '完整色面、柔和综合色过渡、局部反光色或克制边界处理', forbidden: '禁止画山峰、山脉、等高线、地貌、树林、路径图、户外品牌图形或不存在的功能部件；符号不是山系必需条件' },
   { name: '做旧', visualLanguage: '时间磨蚀、局部褪色和保留区形成真实使用层次', paletteDirection: '褪色原色、烟灰、旧白与低饱和强调色', craftDirection: '干刷、擦染、海绵拍染和受控边缘褪色', forbidden: '禁止遮没或损坏 Logo 识别、接缝和材质纹理；非金属 Logo 可按 Logo 材质规则参与配色；禁止把整鞋处理成均匀脏污' },
-  { name: '森系', visualLanguage: '叶脉、林间光影和自然非对称关系形成安静生命感', paletteDirection: '森林绿、苔藓、木棕、雾白与柔和花果色', craftDirection: '植物脉络、低密度喷染和透气留白', forbidden: '禁止直接贴花素材、满版卡通植物或塑料感荧光平涂' },
+  { name: '森系', visualLanguage: '以低至中饱和自然色、柔和明暗、非对称面积和安静留白形成生命感；不依赖植物图案', paletteDirection: '从森林绿、苔藓绿、木棕、雾白或柔和花果色确定一个主色系，再用邻近色和少量暖冷对照丰富层级', craftDirection: '柔边综合色、低密度薄喷、完整色块和透气留白', forbidden: '禁止默认画树木、叶片、叶脉、藤蔓、花朵或森林景观；禁止直接贴花和塑料感荧光平涂，符号只在整体设计确有需要时可选' },
   { name: '复古油滑风', visualLanguage: '流线轮廓、复古运动比例与光滑色带形成精致怀旧感', paletteDirection: '奶油白、酒红、焦糖、墨绿或复古蓝配亮面强调', craftDirection: '顺滑渐变、细边滚色和漆面感喷层', forbidden: '禁止油污脏感、现代数字故障或堆叠过多装饰' },
   { name: '波西米亚风', visualLanguage: '自由曲线、手工节奏与多层抽象纹样形成漫游感', paletteDirection: '陶土、靛蓝、暖黄、绿松石与自然米色', craftDirection: '手绘线纹、晕染与非文化挪用的原创重复节奏', forbidden: '禁止复制特定民族宗教图腾、服饰纹样或神圣符号' },
   { name: '朋克', visualLanguage: '破格斜线、冲突标记和强烈手势形成反叛张力', paletteDirection: '黑、红、银、荧光绿或高对比无彩色', craftDirection: '喷字感抽象笔触、撕裂式遮罩和金属色描边', forbidden: '禁止新增尖钉链条等危险结构，禁止复制乐队文字和商标' },
@@ -101,21 +124,21 @@ export const designStyleThemes: readonly DesignStyleTheme[] = [
   { name: '撞色', visualLanguage: '大面积色块以明度、冷暖或互补关系产生直接冲击', paletteDirection: '两至三种高辨识色建立主辅与强调比例', craftDirection: '硬边遮罩、跨裁片对位与少量过渡缓冲', forbidden: '禁止每块裁片平均一种颜色或只给 Logo 换色' },
   { name: '涂鸦', visualLanguage: '原创自由线条、喷绘节奏和层叠手势形成街头画面', paletteDirection: '高饱和多色或黑白底上的强强调色', craftDirection: '喷绘、马克笔感轮廓、飞溅和受控叠写', forbidden: '禁止复制艺术家作品、现成角色、商标、文字口号或随机乱码' },
   { name: '二次元', visualLanguage: '原创动画感速度、清楚色块和角色化情绪构成视觉叙事', paletteDirection: '明快高纯度主色配清楚阴影色和高光色', craftDirection: '赛璐璐式硬边分层、速度线与原创抽象表情符号', forbidden: '禁止复制任何动漫角色、IP服装、名称或标志' },
-  { name: '国风', visualLanguage: '以山水气韵、书画留白和传统色关系进行当代抽象转译', paletteDirection: '墨黑、宣纸白、朱砂、黛青、石绿或赭色', craftDirection: '水墨浓淡、飞白、印色小点和现代几何收束', forbidden: '禁止复制古画、书法文字、朝代纹样或不明含义传统符号' },
+  { name: '国风', visualLanguage: '以传统色的浓淡层级、虚实留白、克制节奏和当代比例表达东方气质；不要求山水、书法或传统纹样', paletteDirection: '从墨黑、宣纸白、朱砂、黛青、石绿或赭色确定主色系，再以一至两种传统综合色建立浓淡、冷暖或明度关系', craftDirection: '浓淡喷涂、飞白质感、完整色面、少量现代几何收束', forbidden: '禁止默认画山水、云纹、书法、印章、朝代纹样或不明含义传统符号；图形可完全不用' },
   { name: '泼墨', visualLanguage: '大尺度墨色流向、飞白和浓淡爆发形成唯一主势', paletteDirection: '墨黑灰阶配一个高强度彩墨色', craftDirection: '受控泼洒、晕染、干湿边界和留白', forbidden: '禁止平均小喷点、无方向污渍或让墨色覆盖保护区' },
   { name: '机能', visualLanguage: '模块信息、路径节点和视觉加固区形成精确装备感', paletteDirection: '黑灰、军绿、砂色配高可视橙黄或冷光色', craftDirection: '结构描边、功能分区、反光感色层和方向节奏', forbidden: '禁止新增虚假扣具、拉链、绑带、开孔或印刷功能说明' },
-  { name: '乳腺癌公益关怀', visualLanguage: '以粉红丝带的抽象曲线、拥抱关系和希望节奏表达支持与关怀', paletteDirection: '粉红、柔白、暖灰配少量坚定深色', craftDirection: '柔和渐变、连续关怀曲线和克制高光描边', forbidden: '禁止病理图像、身体器官图像、戏谑表达、医疗承诺或募捐文字' },
+  { name: '乳腺癌公益关怀', visualLanguage: '以柔和但坚定的粉色层级、拥抱式面积关系和希望感留白表达支持与关怀；丝带符号不是必选项', paletteDirection: '从粉红、柔白、暖灰中确定主色系，并用少量坚定深色或明亮强调色稳定重心', craftDirection: '柔和渐变、完整粉色层级、克制高光描边或可选的简单关怀曲线', forbidden: '禁止强制画粉红丝带，也禁止病理图像、身体器官图像、戏谑表达、医疗承诺或募捐文字' },
   { name: '街头', visualLanguage: '大尺度手势、城市切片和不对称重心形成鲜明态度', paletteDirection: '黑白基础、球场色或高饱和城市霓虹色', craftDirection: '喷绘、遮罩、粗线和局部磨旧叠层', forbidden: '禁止复制球队、潮牌、艺术家签名或把街头简化为随机文字' },
   { name: '美式', visualLanguage: '复古运动、学院色块或公路动势形成宽松直接的视觉感', paletteDirection: '海军蓝、红、奶油白、森林绿、棕或做旧原色', craftDirection: '宽条带、复古包边、块面喷色与轻磨旧', forbidden: '禁止复制大学、球队、国旗或品牌徽章' },
   { name: '法式', visualLanguage: '优雅比例、克制曲线和精细留白形成轻松高级感', paletteDirection: '黑、象牙白、海军蓝、酒红或低饱和粉色', craftDirection: '细边分色、柔和漆感、少量手绘曲线和材质反差', forbidden: '禁止直接堆砌文字、铁塔等符号或过量华丽装饰' },
   { name: '高街', visualLanguage: '大尺度品牌主形、低重心横向切分与少量强势细节形成秀场街头感', paletteDirection: '黑白灰主底配金属色、荧光色或单一高纯度强调色', craftDirection: '整片遮罩、放大 Logo、粗细对照线带和局部手绘喷层', forbidden: '禁止把高街简化为全黑或堆叠无关奢侈符号' },
-  { name: '户外', visualLanguage: '沿鞋体受力方向建立路径、地貌分区和可视化保护节奏', paletteDirection: '岩灰、沙色、苔绿、棕、黑配一个高可视强调色', craftDirection: '等高线、路径描边、地表斑驳和材质分区薄喷', forbidden: '禁止新增虚假户外扣具、绳索或改变鞋底功能结构' },
+  { name: '户外', visualLanguage: '以耐脏自然综合色、清楚面积分区、适量高可视色和原结构节奏形成实用探索感；不依赖地貌图案', paletteDirection: '从岩灰、沙色、苔绿、棕或黑确定主色系，再加入一至两种邻近自然色和一个小面积高可视强调色', craftDirection: '完整色块、材质分区薄喷、局部高可视描边和受控斑驳', forbidden: '禁止默认画山峰、等高线、地貌、指南针或路径图；禁止新增虚假扣具、绳索或改变鞋底功能结构' },
   { name: '硬核', visualLanguage: '高对比粗线、压迫性大块面和紧凑重心形成强力量感', paletteDirection: '黑、炭灰、骨白配锈红、古金或单一冷光色', craftDirection: '硬边遮罩、粗重轮廓、受控擦痕和金属感局部', forbidden: '禁止增加尖锐危险部件，也禁止用普通黑红换色代替力量构图' },
   { name: '幻彩', visualLanguage: '随曲面移动的多色光带与深底留白形成流动光学层次', paletteDirection: '黑或深灰底配紫、蓝、青、洋红的连续变彩', craftDirection: '透明叠色、虹彩渐变、局部高光和柔硬边交替', forbidden: '禁止平均彩虹铺满整鞋或把幻彩做成无层次的多色块' },
   { name: '多巴胺', visualLanguage: '高纯度快乐色以大块主色和小面积跳色建立直接情绪', paletteDirection: '粉、橙、黄、蓝、绿中选二至四种，以白或黑缓冲', craftDirection: '整片亮色、清楚撞色边界和少量圆润图形呼应', forbidden: '禁止所有裁片平均分色或用低饱和灰调削弱快乐主轴' },
   { name: '千禧', visualLanguage: '流线切片、数字时代光泽和偏心小图形形成 Y2K 速度感', paletteDirection: '银灰、冰蓝、粉、紫、黑白与酸性色点缀', craftDirection: '金属漆感、细锐线条、镜面高光和局部透明渐变', forbidden: '禁止复制年代品牌、随机英文和不存在的塑料结构' },
-  { name: '浪漫', visualLanguage: '柔软曲线、疏密花瓣感笔触与呼吸留白形成抒情层次', paletteDirection: '旧白、粉、酒红、淡紫、雾蓝或低饱和暖灰', craftDirection: '柔边晕染、轻做旧、手绘曲线和局部半透明叠色', forbidden: '禁止满版甜腻贴花、复制花卉素材或破坏 Logo 识别' },
-  { name: '繁花', visualLanguage: '花瓣与枝叶的抽象群落沿鞋帮形成一处繁盛主场并向前后疏散', paletteDirection: '深底配酒红、橙、紫、绿，或浅底配高纯度多色', craftDirection: '分层手绘、油画感点触、喷绘底层和清楚留白边界', forbidden: '禁止复制现成花布或把小花平均贴满所有裁片' },
+  { name: '浪漫', visualLanguage: '柔和综合色、轻重曲线、呼吸留白与细腻光泽形成抒情层次；浪漫不等于必须画花', paletteDirection: '从旧白、粉、酒红、淡紫、雾蓝或低饱和暖灰确定主色系，再增加一至两种邻近或柔和对比色', craftDirection: '柔边晕染、轻做旧、完整柔色面、可选手绘曲线和局部半透明叠色', forbidden: '禁止默认画花朵、爱心或缎带，禁止满版甜腻贴花、复制花卉素材或破坏 Logo 识别' },
+  { name: '繁花', visualLanguage: '以多色盛放感、综合色层级、疏密变化和明暗对照形成丰富主场；风格名称不等于必须画花瓣与枝叶', paletteDirection: '深底可配酒红、橙、紫、绿，浅底可配高纯度多色；先确定一个主综合色，再加入二至三种有主次的协调色', craftDirection: '分层色块、油画感点触、喷绘底层和清楚留白边界；具象花形仅在符号开关允许时可选', forbidden: '禁止默认生成花朵、花瓣、枝叶或现成花布，也禁止把小图案平均贴满所有裁片' },
   { name: '亚文化', visualLanguage: 'DIY 拼贴、错位层级、手工痕迹与不服从常规的重心表达群体身份', paletteDirection: '黑白基础配一至两种冲突强调色，或旧材料色配俱乐部霓虹', craftDirection: '撕贴感遮罩、手工边缘、补丁式色层和原创徽记', forbidden: '禁止复制具体社群标识、政治口号、乐队图案或把亚文化简化为随机贴纸' },
   { name: '丧系', visualLanguage: '低重心、停顿、缺口和大片安静留白表达疲惫、疏离与自我接纳', paletteDirection: '煤灰、雾蓝、旧白、灰紫或低饱和冷绿配一个微弱亮点', craftDirection: '擦除边缘、下坠线、未闭合轮廓和低覆盖雾化', forbidden: '禁止血腥、自伤、死亡煽动、悲情文字或把整鞋直接涂灰' },
   { name: '工业', visualLanguage: '模块栅格、警示分区、装配顺序与材料编号感形成理性制造秩序', paletteDirection: '钢灰、炭黑、旧白配安全黄、氧化橙或冷蓝', craftDirection: '硬边模块、表面铆点视觉、校准线和磨砂金属色层', forbidden: '禁止新增真实铆钉、金属板、机械结构、虚假功能文字或改变鞋体结构' },
