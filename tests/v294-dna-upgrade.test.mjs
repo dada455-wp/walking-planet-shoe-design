@@ -30,6 +30,6 @@ test('reference, composition, palette and finish roles cannot overwrite each oth
   assert.match(page, /本稿批次独占构图负责空间落位，认证参考不得另起第二套构图/);
   assert.match(page, /配色只由本稿配色DNA决定/);
   assert.match(page, /辅助风格不得.*增加第二套构图或自行叠加工艺/);
-  assert.match(page, /唯一表面工艺=/);
+  assert.match(page, /颜料执行工艺=/);
   assert.match(migration, /单一构图、单一表面工艺、独立配色/);
 });

@@ -41,7 +41,7 @@ test('a restrained color or material concept is accepted without decorative fill
 });
 
 test('material and finish responsibilities stay separate', () => {
-  assert.match(page, /唯一表面工艺=/);
+  assert.match(page, /颜料执行工艺=/);
   assert.match(page, /金色、银色、电镀观感、珠光、渐变、做旧和泼墨属于表面工艺/);
   assert.match(route, /surface finishes, never material substitutions/i);
 });

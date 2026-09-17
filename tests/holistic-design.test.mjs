@@ -59,7 +59,7 @@ test('old drafts keep their approved combination and expression remains subordin
   const route = read('app/api/design/route.ts');
   assert.match(page, /LIBRARY-RECOMBINATION\|GRADUAL-LIBRARY-EXTENSION/);
   assert.match(page, /现有稿不强制重新发明主题/);
-  assert.match(page, /唯一表面工艺=/);
+  assert.match(page, /颜料执行工艺=/);
   assert.match(route, /Expression methods are selected only after the design exists/);
   assert.match(route, /add unrelated filler merely to look complex/i);
 });
