@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildBatchStylePlan, buildBatchSupportingStylePlan, designEmergenceAxes, designStyleThemes, pickDesignEmergenceAxis, styleExpressionDna, styleNamesAreCompatible, styleReferenceDna } from '../lib/design-style-themes.ts';
+import { buildBatchStylePlan, buildBatchSupportingStylePlan, designEmergenceAxes, designStyleThemes, gothicMotifLibrary, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleExpressionDna, styleNamesAreCompatible, styleReferenceDna } from '../lib/design-style-themes.ts';
 
 const cyclingRandom = () => {
   let value = 0;
@@ -42,13 +42,27 @@ test('automatic style planning is independent from the nine legacy parent famili
   assert.ok(styles.some(item => ['波西米亚风','朋克','哥特','涂鸦','二次元','国风','泼墨','街头','浪漫','繁花','亚文化','重金属'].includes(item.name)));
 });
 
-test('each batch randomizes one to four pairwise-compatible styles with clear hierarchy', () => {
+test('each batch randomizes two to four pairwise-compatible styles with clear hierarchy', () => {
   const primaries = designStyleThemes.filter(style => ['甜美', '朋克', '山系', '街头', '国风', '甜酷', '日系', '机能'].includes(style.name));
   const plan = buildBatchSupportingStylePlan(primaries, cyclingRandom());
   assert.equal(plan.length, primaries.length);
-  assert.deepEqual(new Set(plan.slice(0, 4).map(styles => styles.length)), new Set([0, 1, 2, 3]));
-  assert.ok(plan.every((styles, index) => styles.length <= 3 && styles.every(style => style.name !== primaries[index].name && styleNamesAreCompatible(style.name, primaries[index].name))));
+  assert.deepEqual(new Set(plan.slice(0, 3).map(styles => styles.length)), new Set([1, 2, 3]));
+  assert.ok(plan.every((styles, index) => styles.length >= 1 && styles.length <= 3 && styles.every(style => style.name !== primaries[index].name && styleNamesAreCompatible(style.name, primaries[index].name))));
   assert.ok(plan.every(styles => styles.every((style, index) => styles.slice(index + 1).every(other => styleNamesAreCompatible(style.name, other.name)))));
+});
+
+test('Gothic is a color-open form language with optional varied motif families', () => {
+  const gothic = designStyleThemes.find(style => style.name === '哥特');
+  assert.match(gothic.visualLanguage, /不等于教堂建筑或固定图案/);
+  assert.match(gothic.paletteDirection, /颜色不固定/);
+  assert.match(gothic.forbidden, /禁止画教堂/);
+  assert.ok(gothicMotifLibrary.length >= 6);
+  for (const word of ['花苞', '叶片', '藤蔓', '蛾翼', '蝙蝠翼', '泪滴', '火焰', '钥匙孔', '宝石切面'])
+    assert.ok(gothicMotifLibrary.some(item => `${item.name}${item.forms}`.includes(word)), word);
+  assert.equal(pickOptionalGothicMotif(['哥特'], () => 0), undefined);
+  let calls = 0;
+  assert.ok(pickOptionalGothicMotif(['哥特'], () => calls++ === 0 ? 1 : 0));
+  assert.equal(pickOptionalGothicMotif(['浪漫'], () => 1), undefined);
 });
 
 test('generation sets the primary style and emotion before compatible supporting styles and color', () => {

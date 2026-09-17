@@ -63,7 +63,7 @@ import { strapPhotoPrefilter, targetShoeStructurePrompt, type PhotoGroupSignal }
 import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, boundaryNotice, VIEW_CONTRACT_VERSION, draftViewLabels, isCurrentDraft, resetBoundaryChecks, leftInnerNeedsRendering, type BoundaryCheck, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
 import { compareSilhouettes, foregroundSilhouette } from '@/lib/design-geometry';
 import { changeMaskSimilarity } from '@/lib/design-diversity';
-import { buildBatchStylePlan, buildBatchSupportingStylePlan, chooseSingleSurfaceMethod, designCreationMode, pickDesignEmergenceAxis, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
+import { buildBatchStylePlan, buildBatchSupportingStylePlan, chooseSingleSurfaceMethod, designCreationMode, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
 import { buildBatchColorPlan, colorDnaPrompt, colorDistributionSimilarity, type ColorDna, type ShoeBaseTone } from '@/lib/color-dna';
 import { hasVisibleDesignTransfer, measureVisibleDesignTransfer } from '@/lib/design-transfer';
 import { buildBatchCompositionPlan, buildBatchReferencePlan, compositionUsesBroadColorField, referenceSemanticKey, type DesignCompositionIdentity } from '@/lib/design-randomization';
@@ -291,7 +291,7 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
   做旧: ['旧日余温', '时间擦痕', '褪色纪行'], 森系: ['林间呼吸', '苔光漫步', '木影新芽'],
   复古油滑风: ['酒红旧梦', '丝路回眸', '焦糖年代'], 波西米亚风: ['旷野织梦', '陶土漫游', '自由花毯'],
   朋克: ['反骨金边', '黑夜宣言', '撕裂花火'], 暗黑: ['深夜隐纹', '黑曜余烬', '暮色暗语'],
-  赛博: ['霓虹梦游', '冷光迷城', '紫电幻境'], 哥特: ['尖拱夜曲', '酒红穹顶', '银月礼赞'],
+  赛博: ['霓虹梦游', '冷光迷城', '紫电幻境'], 哥特: ['荆棘夜曲', '暗花秘语', '银叶礼赞'],
   极简主义: ['一线留白', '静面之间', '无声比例'], 鸳鸯: ['双生异色', '左右成诗', '两面同心'],
   日系: ['日常微光', '风铃小径', '留白手札'], 简约: ['一抹成形', '清简日常', '轻线相逢'],
   撞色: ['色面交锋', '冷暖相遇', '两色宣言'], 涂鸦: ['墙面来信', '街角手势', '自由落笔'],
@@ -308,6 +308,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V3.05', date: '2026-09-17', title: '哥特形态语言与二至四风格融合',
+    items: [
+      '哥特从教堂、尖拱和固定暗色模板中解放出来，改为细长曲线、锐柔对照、垂坠节奏、局部对称与精细装饰构成的开放形态语言',
+      '哥特不再锁定黑、红、紫、银；颜色继续由原鞋主色、综合色彩资料、主风格情绪和相容辅助风格共同决定，可使用深色、浅色、粉彩、自然色、珠宝色或高纯度强调色',
+      '新增暗花花苞、叶片藤蔓、荆棘枝条、蛾翼蝙蝠翼、羽毛、泪滴、火焰、月牙弧、钥匙孔、镜框、缎带结、链节和宝石切面等哥特素材家族；每个合格稿随机不用或只用一个家族',
+      '每稿总风格数调整为二至四种：一个主风格加一至三个彼此相容的辅助风格，继续共用一个构图、一套配色与一种最终工艺',
+    ],
+  },
   {
     version: 'V3.04', date: '2026-09-17', title: '一至四种风格随机融合与原鞋主色锚定',
     items: [
@@ -1593,15 +1602,27 @@ function draftSeed(
       { name: '近看细节', rule: '只贡献一个小尺度节奏、原创微型符号或表面细节，不能扩大成第二主题' },
     ] as const;
     const supportingRoleOffset = supportingStyles.length ? randomIndex(supportingRolePool.length) : 0;
+    const supportingAssignments = supportingStyles.map((style, styleIndex) => ({
+      style,
+      role: supportingRolePool[(supportingRoleOffset + styleIndex) % supportingRolePool.length],
+    }));
     const supportingStyleBrief = supportingStyles.length
-      ? `本稿总风格数=${1 + supportingStyles.length}；辅助风格=${supportingStyles.map(style => style.name).join('＋')}。每个辅助风格只承担一个不重复职责：${supportingStyles.map((style, styleIndex) => { const role = supportingRolePool[(supportingRoleOffset + styleIndex) % supportingRolePool.length]; return `${style.name}【${role.name}】=${role.rule}；可用线索=${style.visualLanguage}；配色倾向=${style.paletteDirection}`; }).join('；')}。主风格仍决定主题、核心情绪、主形、主要覆盖关系和远看识别；辅助风格不得平均分权或另起主题，辅助风格不得增加第二套构图或自行叠加工艺，也不得分别加入独立色盘。风格越多，每个辅助风格的面积与细节权重越小；如果任一辅助线索破坏整体、制作边界或主风格识别，直接舍弃该线索，不为凑足风格数量而保留。辅助安全边界=${supportingStyles.map(style => style.forbidden).join('；')}。`
+      ? `本稿总风格数=${1 + supportingStyles.length}；辅助风格=${supportingStyles.map(style => style.name).join('＋')}。每个辅助风格只承担一个不重复职责：${supportingAssignments.map(({ style, role }) => `${style.name}【${role.name}】=${role.rule}；可用线索=${style.visualLanguage}；配色倾向=${style.paletteDirection}`).join('；')}。主风格仍决定主题、核心情绪、主形、主要覆盖关系和远看识别；辅助风格不得平均分权或另起主题，辅助风格不得增加第二套构图或自行叠加工艺，也不得分别加入独立色盘。风格越多，每个辅助风格的面积与细节权重越小；如果任一辅助线索破坏整体、制作边界或主风格识别，直接舍弃该线索，不为凑足风格数量而保留。辅助安全边界=${supportingStyles.map(style => style.forbidden).join('；')}。`
       : '本稿不叠加辅助风格，由主风格独立完成表达。';
     const expressionMethod = chooseSingleSurfaceMethod(theme, supportingStyles, randomIndex);
     const surfaceBoundary = `材质证据=${materialBrief || '由原图识别'}。材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图；所有允许区域、保护区域及纹理保留要求统一由生产边界执行。`;
     const fixedStyleBrief = fixedStyleExpression
       ? `风格意义=${fixedStyleExpression.meaning}；可用形态线索=${fixedStyleExpression.fixedForms}；${fixedStyleExpression.symbolRule}。这些线索用于继续生长，不要求逐项出现。`
       : '';
-    const symbolBrief = `图形与符号服从“${theme?.name || '认证风格'}”及其主题意义；可以不用，但必须通过形态、节奏、边界和层级体现设计，禁止退化成基础分色或用无关图形堆出复杂感。`;
+    const gothicCanUseMotif = theme?.name === '哥特'
+      || supportingAssignments.some(({ style, role }) => style.name === '哥特' && role.name === '近看细节');
+    const gothicMotif = pickOptionalGothicMotif(gothicCanUseMotif ? ['哥特'] : [], randomIndex);
+    const gothicMotifBrief = gothicCanUseMotif
+      ? gothicMotif
+        ? `本稿随机采用一个哥特素材家族=${gothicMotif.name}：${gothicMotif.forms}；落位=${gothicMotif.placement}；限制=${gothicMotif.forbidden}。只采用这一组，不叠加其他哥特符号。`
+        : '本稿随机选择不增加哥特符号；只通过细长曲线、锐柔对照、垂坠节奏、局部对称、比例与表面反差表达哥特气质。'
+      : '';
+    const symbolBrief = `图形与符号服从“${theme?.name || '认证风格'}”及其主题意义；可以不用，但必须通过形态、节奏、边界和层级体现设计，禁止退化成基础分色或用无关图形堆出复杂感。${gothicMotifBrief}`;
     const creationMode = isGradualExploration
       ? `创作模式=GRADUAL-LIBRARY-EXTENSION：以已选配色、风格、主题和参考资料为明确血缘，只沿“${emergenceAxis.name}”渐进变化一次：${emergenceAxis.instruction}。不得重做一套无关设计，其余认证要素按当前原鞋重新组合。`
       : `创作模式=LIBRARY-RECOMBINATION：完整使用已选配色、风格、主题和参考资料，但这些是可交叉重组的独立种子，不是固定整套模板；针对当前原鞋形成新的完整组合，不发明资料外的新体系。`;
@@ -1611,7 +1632,7 @@ function draftSeed(
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
     const structureBrief = targetStructure ? targetShoeStructurePrompt(targetStructure) : '从上传左外侧原图分析鞋型结构、裁片、Logo和可设计区域';
-    const decisionSequence = `统一生成流程：1分析原始左外侧鞋型、材料、全部真实表面及保护边界；2确定主风格、消费者个性主张和需要表达的核心情绪，且全稿只有一个主风格；3按鞋型与制作边界确定构图、主设计位置、可修改区域和必须保持原样的区域，且全稿只有一个构图；4随机确定本稿总风格数为一至四种：可以只用主风格，也可以加入零至三个彼此相容且与主风格相容的辅助风格；每个辅助风格只分配形态呼应、配色延伸、近看细节中的一个不同职责，不为凑数堆积；5读取原鞋主色，从每日趋势和认证配色资料中选择与主辅风格及情绪相容的一种或多种颜色；先确定原鞋主色在完整配色中的角色，只采用一套同色、邻近、对比或强调关系，确定主色、辅助色、强调色和面积比例；6设计主形、辅助呼应、Logo／鞋帮关系与近看细节，风格越多辅助权重越小且不需要每个辅助线索都出现；7最后选择适合实际材料且最能表达目标情绪的制作方式，并且全稿只使用一种最终表面工艺；8从鞋头到后跟、鞋面到侧墙检查越界、物理缝隙、风格争抢、配色重复和“只有配色、没有设计”的问题，同时删除配色冲突、重复构图和多余堆积；发生冲突时依次保留制作边界、原鞋结构、主风格、唯一构图和完整配色，删除冲突的辅助线索。`;
+    const decisionSequence = `统一生成流程：1分析原始左外侧鞋型、材料、全部真实表面及保护边界；2确定主风格、消费者个性主张和需要表达的核心情绪，且全稿只有一个主风格；3按鞋型与制作边界确定构图、主设计位置、可修改区域和必须保持原样的区域，且全稿只有一个构图；4随机确定本稿总风格数为二至四种：加入一至三个彼此相容且与主风格相容的辅助风格；每个辅助风格只分配形态呼应、配色延伸、近看细节中的一个不同职责，不为凑数堆积；5读取原鞋主色，从每日趋势和认证配色资料中选择与主辅风格及情绪相容的一种或多种颜色；先确定原鞋主色在完整配色中的角色，只采用一套同色、邻近、对比或强调关系，确定主色、辅助色、强调色和面积比例，任何风格都不能锁死固定颜色；6设计主形、辅助呼应、Logo／鞋帮关系与近看细节，风格越多辅助权重越小且不需要每个辅助线索都出现；7最后选择适合实际材料且最能表达目标情绪的制作方式，并且全稿只使用一种最终表面工艺；8从鞋头到后跟、鞋面到侧墙检查越界、物理缝隙、风格争抢、配色重复和“只有配色、没有设计”的问题，同时删除配色冲突、重复构图和多余堆积；发生冲突时依次保留制作边界、原鞋结构、主风格、唯一构图和完整配色，删除冲突的辅助线索。`;
     dna = `${decisionSequence}${structureBrief}；${marketDirection}；${surfaceBoundary}；批次构图区分=${compositionIdentity.name}；${leftInnerContinuity}；${toe}；${strapTreatment}；${innerViewRule}；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}${liveRuleText}`;
     productionPlan = makeProductionPlan({
       expression: theme?.visualLanguage || '',
@@ -3517,7 +3538,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.04</span>
+              开发日志 <span>V3.05</span>
           </Button>
         )}
         <Button
@@ -3660,7 +3681,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <h1>{ready ? 'AI 自动设计' : '等待原鞋照片'}</h1>
               <p>
                 {ready
-                  ? '只需确认实鞋材质；系统先确定主风格与唯一构图，再随机采用一至四种相容风格，并以原鞋主色为锚完成配色与表达。'
+                  ? '只需确认实鞋材质；系统先确定主风格与唯一构图，再随机采用二至四种相容风格，并以原鞋主色为锚完成开放配色。'
                   : '请先上传左外侧和另外三个角度。'}
               </p>
             </div>
@@ -3879,7 +3900,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 <div className="sf4-empty">
                   <i><Sparkles /></i>
                   <h2>请先上传四张或五张原鞋照片</h2>
-                  <p>照片就绪后只需选择实鞋材质；系统会先确定主风格与唯一构图，再随机采用一至四种相容风格，并以原鞋主色为锚完成配色与表达。</p>
+                  <p>照片就绪后只需选择实鞋材质；系统会先确定主风格与唯一构图，再随机采用二至四种相容风格，并以原鞋主色为锚完成开放配色。</p>
                 </div>
               ) : (
                 <>

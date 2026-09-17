@@ -11,6 +11,13 @@ export type DesignEmergenceAxis = {
   instruction: string;
 };
 
+export type StyleMotifSeed = {
+  name: string;
+  forms: string;
+  placement: string;
+  forbidden: string;
+};
+
 function craftMethods(value: string) {
   return value.split(/[、；]|(?:以及)|(?:并配合)|(?:与少量)/u).map(item => item.trim()).filter(Boolean);
 }
@@ -61,7 +68,7 @@ export const designStyleThemes: readonly DesignStyleTheme[] = [
   { name: '朋克', visualLanguage: '破格斜线、冲突标记和强烈手势形成反叛张力', paletteDirection: '黑、红、银、荧光绿或高对比无彩色', craftDirection: '喷字感抽象笔触、撕裂式遮罩和金属色描边', forbidden: '禁止新增尖钉链条等危险结构，禁止复制乐队文字和商标' },
   { name: '暗黑', visualLanguage: '深色层次、低照度纹理与隐现轮廓制造压迫和神秘感', paletteDirection: '黑、煤灰、深紫、暗红配少量冷光', craftDirection: '黑上黑叠层、哑光亮光反差和低密度暗纹', forbidden: '禁止纯黑一涂到底，必须有可读层次且不使用血腥内容' },
   { name: '赛博', visualLanguage: '数字断片、发光路径和精密节点形成未来城市感', paletteDirection: '深底配电蓝、紫、洋红、酸性绿或银色', craftDirection: '扫描线、错位遮罩、冷光渐变和节点描边', forbidden: '禁止随机乱码、型号文字、虚假屏幕或改变鞋体结构' },
-  { name: '哥特', visualLanguage: '尖拱曲率、纵向秩序和精细暗纹形成庄重戏剧感', paletteDirection: '黑、骨白、酒红、深紫与旧银', craftDirection: '对称线饰、深浅叠色和细密轮廓描绘', forbidden: '禁止直接复制宗教标志、墓碑图像或血腥恐怖内容' },
+  { name: '哥特', visualLanguage: '细长曲线、锐柔对照、垂坠节奏、局部对称与精细装饰形成暗浪漫、戏剧化或冷艳气质；这是形态语言，不等于教堂建筑或固定图案', paletteDirection: '颜色不固定：从原鞋主色和综合色系出发，可使用深色、浅色、粉彩、自然色、珠宝色、金属色或高纯度强调色，只需保持清楚层级与哥特形态气质', craftDirection: '细密轮廓、藤蔓式路径、花叶线描、蕾丝感层叠、金属色细边、透明叠色或哑亮反差中只选一种最终表面工艺', forbidden: '禁止画教堂、建筑立面、彩窗模板、固定宗教标志、墓碑或血腥恐怖内容；禁止把哥特固定为黑红紫银配色，也禁止每稿强行加入符号' },
   { name: '极简主义', visualLanguage: '单一主形、大留白和精确比例建立安静秩序', paletteDirection: '一至两种主色配极少强调色', craftDirection: '干净硬边、单段渐变或材质光泽差异', forbidden: '禁止多符号、满版纹样、零散点缀和逐裁片平均换色' },
   { name: '鸳鸯', visualLanguage: '左右鞋采用不同主色或互补构图，但共享同一视觉语法', paletteDirection: '左右明确异色，强调色彼此交换形成成对关系', craftDirection: '镜像错位、颜色角色互换和同工艺不同落位', forbidden: '禁止把两只鞋做成无关主题；五视图必须维持左右对应关系' },
   { name: '日系', visualLanguage: '克制留白、精细小比例和自然日常感形成耐看层次', paletteDirection: '米白、雾灰、藏蓝、鼠尾草绿或低饱和暖色', craftDirection: '细边分色、柔和材质对比和简洁小面积图形', forbidden: '禁止把日系等同动漫、直接使用日文或复制日本传统纹样' },
@@ -97,6 +104,7 @@ const compatibleStyleGroups: readonly (readonly string[])[] = [
   ['街头', '高街', '涂鸦', '赛博', '千禧', '幻彩', '多巴胺', '撞色', '二次元', '朋克'],
   ['国风', '泼墨', '做旧', '复古油滑风', '美式', '法式', '日系', '波西米亚风'],
   ['甜酷', '甜美', '多巴胺', '二次元', '幻彩', '鸳鸯', '撞色', '街头'],
+  ['哥特', '浪漫', '繁花', '森系', '法式', '甜酷', '做旧', '朋克', '暗黑', '重金属'],
 ] as const;
 
 function compatibleSupportingStyles(primary: DesignStyleTheme) {
@@ -115,13 +123,12 @@ export function buildBatchSupportingStylePlan(
   const usage = new Map<string, number>();
   const supportingCountPlan: number[] = [];
   while (supportingCountPlan.length < primaryStyles.length) {
-    // One shuffled cycle exposes totals of one, two, three and four styles without
-    // forcing every draft to become a fusion. The next cycle is reshuffled again.
-    supportingCountPlan.push(...shuffled([0, 1, 2, 3], randomIndex));
+    // One shuffled cycle exposes totals of two, three and four styles. The next
+    // cycle is reshuffled again so fusion depth does not follow a fixed slot.
+    supportingCountPlan.push(...shuffled([1, 2, 3], randomIndex));
   }
   return primaryStyles.map((primary, primaryIndex) => {
-    const wanted = Math.max(0, Math.min(3, supportingCountPlan[primaryIndex] || 0));
-    if (!wanted) return [];
+    const wanted = Math.max(1, Math.min(3, supportingCountPlan[primaryIndex] || 1));
     const eligibleGroups = compatibleStyleGroups.filter(group => group.includes(primary.name) && group.length > wanted);
     const selectedGroup = shuffled(eligibleGroups, randomIndex)
       .sort((left, right) => {
@@ -157,10 +164,33 @@ export const styleExpressionDnaLibrary: Readonly<Record<string, StyleExpressionD
   街头: { meaning: '强调被看见、个人态度、城市移动和穿搭身份', fixedForms: '大尺度单一手势、不对称低重心、城市切片、层叠遮罩和前后呼应的小标记', symbolRule: '可用原创箭头、路线、贴纸边框或抽象城市徽记；禁止潮牌、球队、艺术家签名和随机乱码' },
   工业: { meaning: '把制造、秩序、耐用和机械节奏转成表面视觉', fixedForms: '模块栅格、警示斜区、校准线、装配节点和材料表面之间的哑亮反差', symbolRule: '可用原创警示框、刻度、连接节点和非语义编号感短杠；禁止虚假功能说明、真实新增五金和机械结构' },
   重金属: { meaning: '表达力量、反叛、舞台存在感和音乐群体归属', fixedForms: '尖锐放射、厚重暗色主场、尖拱曲率、金属旧化高光与徽记式中心', symbolRule: '可用原创闪电折角、放射星芒、抽象翼形或荆棘节奏；禁止乐队 Logo、专辑图案、宗教符号、血腥内容和危险实体件' },
+  哥特: { meaning: '以暗浪漫、精致克制、脆弱与力量并存的气质表达个人审美，不依赖建筑或固定颜色', fixedForms: '细长曲线、尖柔对照、垂坠节奏、局部对称、密与疏的装饰层级；可向浪漫、自然、朋克、甜酷或未来方向转译', symbolRule: '符号完全可选；需要时只从一组原创素材中选一个家族：花朵与花苞、叶片与藤蔓、荆棘与枝条、蛾翼与蝙蝠翼、羽毛、泪滴、火焰、月牙弧、钥匙孔、镜框、缎带结、宝石切面、链节轮廓或抽象徽记。禁止固定只用星星、十字、教堂、彩窗、墓碑和宗教标志，也禁止把全部素材堆在同一稿。' },
 };
 
 export function styleExpressionDna(styleName: string) {
   return styleExpressionDnaLibrary[styleName];
+}
+
+export const gothicMotifLibrary: readonly StyleMotifSeed[] = [
+  { name: '暗花与花苞', forms: '原创玫瑰感层叠、未完全开放花苞、细长花瓣或局部凋落边缘', placement: '只在一个主场或一个近看细节区形成疏密变化，保留大片呼吸区', forbidden: '不复制真实花卉素材，不做满鞋均匀小花' },
+  { name: '叶片与藤蔓', forms: '细长叶、卷曲藤蔓、叶脉、荆棘枝条或向前后延伸的植物路径', placement: '沿原裁片边界或主形走势生长，在接缝前收束', forbidden: '不跨保护区，不把自然元素做成固定森系模板' },
+  { name: '夜行生物轮廓', forms: '蛾翼、蝙蝠翼、羽毛或昆虫翅脉的原创抽象局部', placement: '只截取一种轮廓或翅脉语言，不绘制完整写实动物图', forbidden: '不使用现成角色、标本恐怖感或重复满版翅膀' },
+  { name: '垂坠与泪滴', forms: '泪滴、下坠弧线、未闭合环、缎带结或细链节奏的二维表面图形', placement: '作为一处次级节奏或 Logo 周围的近看呼应', forbidden: '不新增真实链条、吊坠或影响穿着的实体结构' },
+  { name: '火焰与月牙弧', forms: '细长冷焰、月牙弧、光晕缺口或锐柔交替的流向形', placement: '以单一方向组织，不与其他大型符号争抢主视觉', forbidden: '不固定使用星星，不叠加占卜或宗教含义' },
+  { name: '镜框与宝石切面', forms: '原创椭圆镜框、钥匙孔、宝石切面、金属花丝或抽象徽记边框', placement: '用于一个小尺度焦点、Logo 外部框景或完整裁片内的中心留白', forbidden: '不复制珠宝品牌、家徽、宗教器物或建筑窗形' },
+] as const;
+
+export function pickOptionalGothicMotif(
+  activeStyleNames: readonly string[],
+  randomIndex: (length: number) => number,
+) {
+  if (!activeStyleNames.includes('哥特')) return undefined;
+  // One third of eligible Gothic drafts intentionally use no added motif so the
+  // style can be carried by silhouette, rhythm, proportion and surface contrast.
+  if (randomIndex(3) === 0) return undefined;
+  const raw = randomIndex(gothicMotifLibrary.length);
+  const index = Number.isInteger(raw) ? Math.max(0, Math.min(gothicMotifLibrary.length - 1, raw)) : 0;
+  return gothicMotifLibrary[index];
 }
 
 const curatedStyleReferenceDna: Readonly<Record<string, string>> = {
