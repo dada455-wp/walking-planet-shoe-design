@@ -115,7 +115,8 @@ test('generation sets the primary style and emotion before compatible supporting
   assert.match(page, /artisticNamesByStyle/);
   assert.match(page, /artisticNameFinishes/);
   assert.doesNotMatch(page, /nameStarts|nameEnds/);
-  assert.match(page, /统一生成流程：1分析原始左外侧鞋型、材料、全部真实表面及保护边界/);
+  assert.match(page, /统一生成流程：1分析原始左外侧鞋型和材料，逐块建立互斥表面地图/);
+  assert.match(page, /发生冲突时依次保留保护区与网面底色锁定、原鞋结构、骨架与Logo参与/);
   assert.match(page, /主风格情绪与个性=/);
   assert.match(page, /本稿总风格数=/);
   assert.match(page, /每个辅助风格只承担一个不重复职责/);

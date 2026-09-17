@@ -53,8 +53,12 @@ test('physical rules stay in one production boundary and do not choose creativit
   assert.match(route, /connected structural cage\/exoskeleton family/);
   assert.match(route, /never eligible for the intentionally-integrated-neutral exception/);
   assert.match(route, /connected cage with many strips counts as one family/);
+  assert.match(route, /True open mesh and open knit keep the uploaded base hue, lightness, saturation and overall color distribution/);
+  assert.match(route, /OPEN-MESH BASE-COLOR LOCK — FINAL MATERIAL PRIORITY/);
   assert.match(page, /全部相连条带按一组完整可设计表面计算/);
   assert.match(page, /不能成为整组原色留白/);
+  assert.match(page, /表面优先级固定为：A保护区完全复制原图/);
+  assert.match(page, /开放网面是否整体偏色/);
   assert.doesNotMatch(route, /surfaceCompletion|surfaceRecolorPriority|COMPLETE OUTER SURFACE MAP/);
   assert.doesNotMatch(active, /COMPLETE-OUTER-SURFACE-MAP/);
 });

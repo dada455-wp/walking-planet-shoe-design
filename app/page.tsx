@@ -186,7 +186,7 @@ const materialSystems: MaterialSystem[] = [
     examples: '工程网布、提花网布、三明治网、单层网布',
     traits: '轻、透气、运动感强',
     designLogic:
-      '保持网布原底色为主并保留网孔、纤维、透气感与柔软度；禁止整片、均匀、高覆盖改色和大面积渐变。只能在局部做低覆盖、低密度薄喷或稀疏手绘，让真实网面明显透出；大面积重点色面改用适合的皮革、合成革、TPU／塑件或非接地橡胶覆件。',
+      '锁定上传原图的网布底色、明暗、饱和度和整体色彩分布，保留网孔、纤维、透气感与柔软度；禁止整片改色、整体染色、全局综合色、统一变暗变亮、大面积渐变或为了配合骨架而整体偏色。只有构图明确点名网面局部时，才允许一个小范围低覆盖透明薄喷或稀疏手绘，其余网面复制原图；大面积重点色面改用适合的皮革、合成革、TPU／塑件或非接地橡胶覆件。',
   },
   {
     id: 'knit',
@@ -194,7 +194,7 @@ const materialSystems: MaterialSystem[] = [
     examples: 'Flyknit 类针织、经编、袜套针织',
     traits: '柔软、连续、包裹感强',
     designLogic:
-      '保持开放针织与 Flyknit 原底色为主，保留连续织纹、透气感和柔软度；禁止整片、均匀、高覆盖改色和大面积渐变，只允许局部低覆盖薄喷或稀疏手绘，让原织物明显透出。',
+      '锁定上传原图的开放针织与 Flyknit 底色、明暗、饱和度和整体色彩分布，保留连续织纹、透气感和柔软度；禁止整体改色、综合色偏色、统一变暗变亮和大面积渐变。只有构图明确点名某一小范围时才允许低覆盖透明薄喷或稀疏手绘，其余区域复制原图。',
   },
   {
     id: 'woven',
@@ -265,8 +265,8 @@ const materialGroupOrder = [
   { id: 'custom', name: '其他材质', help: '由管理员新增的特殊材质。' },
 ] as const;
 const materialPresentationById: Readonly<Record<string, MaterialPresentation>> = {
-  mesh: { group: 'soft', label: '网布', recognition: '能直接看到网孔，按压柔软、透气。', action: '保留原底色，只能局部薄喷或稀疏手绘。' },
-  knit: { group: 'soft', label: '飞织 / 针织', recognition: '像袜面或毛衣织纹，表面连续、有弹性。', action: '保留织纹和柔软度，只做局部低覆盖设计。' },
+  mesh: { group: 'soft', label: '网布', recognition: '能直接看到网孔，按压柔软、透气。', action: '锁定原图底色，只有明确点名的小范围可透明薄喷或稀疏手绘。' },
+  knit: { group: 'soft', label: '飞织 / 针织', recognition: '像袜面或毛衣织纹，表面连续、有弹性。', action: '锁定原图底色与织纹，只允许明确点名的小范围低覆盖处理。' },
   woven: { group: 'panel', label: '布面 / 帆布 / 尼龙', recognition: '表面较平整、没有开放网孔，可看到细密布纹。', action: '可整片薄喷、渐变或模板图形，并保留布纹。' },
   synthetic: { group: 'panel', label: '合成革', recognition: '表面连续均匀，常见于大块鞋身裁片。', action: '可整片改色、喷绘、渐变和清楚分色。' },
   leather: { group: 'panel', label: '天然皮革', recognition: '有自然皮纹、厚度和柔韧感，纹理不完全一致。', action: '可作为大面积主视觉，保留皮纹并先做附着试样。' },
@@ -308,6 +308,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V3.09', date: '2026-09-17', title: '网面原图底色锁定与流程优先级整理',
+    items: [
+      '修复综合色彩、大色面和复合鞋面规则把整块开放网面一起改色的问题；网面底色、明暗、饱和度与整体色彩分布现在锁定为上传原图',
+      '网面禁止整片改色、全局综合色、统一变暗变亮和大面积渐变；只有构图明确点名的小范围才允许低覆盖透明薄喷或稀疏手绘',
+      '复合鞋面本身不再自动开启大色面权限，必须同时确认皮革、合成革、闭合织物、TPU、橡胶或非接地泡棉等实体材料',
+      '流程优先级统一为保护区与网面底色锁定、骨架和非金属Logo参与、实体表面构图、风格配色、颜料工艺、最终冲突复查',
+    ],
+  },
   {
     version: 'V3.08', date: '2026-09-17', title: '外置骨架不再被留白规则排除',
     items: [
@@ -1577,7 +1586,7 @@ function draftSeed(
 ): Draft {
   const selectedMaterialEntries = materialCatalog.filter((item) => selectedMaterials.includes(item.id));
   const materialBrief = selectedMaterialEntries.map((item) => `${item.name}：${item.designLogic}`).join('；');
-  const hasEligibleWholePanelSurface = selectedMaterials.some(id => ['woven', 'synthetic', 'leather', 'film', 'rubber', 'foam', 'composite'].includes(id));
+  const hasEligibleWholePanelSurface = selectedMaterials.some(id => ['woven', 'synthetic', 'leather', 'film', 'rubber', 'foam'].includes(id));
   let fingerprint = '', name = '', dna = '';
   let savedDna: LibraryEntry['designDna'];
   let productionPlan: ProductionPlan | undefined;
@@ -1637,7 +1646,7 @@ function draftSeed(
       ? `本稿总风格数=${1 + supportingStyles.length}；辅助风格=${supportingStyles.map(style => style.name).join('＋')}。每个辅助风格只承担一个不重复职责：${supportingAssignments.map(({ style, role }) => `${style.name}【${role.name}】=${role.rule}；可用线索=${style.visualLanguage}；配色倾向=${style.paletteDirection}`).join('；')}。主风格仍决定主题、核心情绪、主形、主要覆盖关系和远看识别；辅助风格不得平均分权或另起主题，辅助风格不得增加第二套构图或自行叠加工艺，也不得分别加入独立色盘。风格越多，每个辅助风格的面积与细节权重越小；如果任一辅助线索破坏整体、制作边界或主风格识别，直接舍弃该线索，不为凑足风格数量而保留。辅助安全边界=${supportingStyles.map(style => style.forbidden).join('；')}。`
       : '本稿不叠加辅助风格，由主风格独立完成表达。';
     const expressionMethod = choosePaintApplicationPlan(randomIndex);
-    const surfaceBoundary = `材质证据=${materialBrief || '由原图识别'}。材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图；所有允许区域、保护区域及纹理保留要求统一由生产边界执行。`;
+    const surfaceBoundary = `材质证据=${materialBrief || '由原图识别'}。材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图。表面优先级固定为：A保护区完全复制原图；B真实开放网面／飞织／开放针织锁定原图底色、明暗、饱和度和整体色彩分布，仅在构图明确点名时允许一个小范围低覆盖透明薄喷或稀疏手绘；C覆盖网面的实体骨架与非金属Logo必须参与设计；D其余适配实体表面才接受构图与综合色彩。后一级不得覆盖前一级。`;
     const fixedStyleBrief = fixedStyleExpression
       ? `风格意义=${fixedStyleExpression.meaning}；气质与比例参考=${fixedStyleExpression.fixedForms}。这些只用于控制色彩重量、面积、边界、节奏和留白，不是必须照画的固定形状。`
       : '';
@@ -1660,7 +1669,7 @@ function draftSeed(
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
     const structureBrief = targetStructure ? targetShoeStructurePrompt(targetStructure) : '从上传左外侧原图分析鞋型结构、裁片、Logo和可设计区域';
-    const decisionSequence = `统一生成流程：1分析原始左外侧鞋型、材料、全部真实表面及保护边界；2确定主风格、消费者个性主张和需要表达的核心情绪，且全稿只有一个主风格；3读取原鞋主色，按主风格先确定一个核心主色系，再从每日趋势和认证配色资料中增加相容的辅助色、强调色或缓冲色；只采用一套同色、邻近、冷暖明度对比或互补强调关系，确定综合色彩比例，风格名称不得变成固定图案；4按鞋型、制作边界和完整配色确定唯一构图、主设计位置、可修改区域和留白区域；外置非金属骨架按一组完整可设计表面参与，不能成为整组原色留白；5随机确定本稿总风格数为三至四种，加入二至三个彼此相容且与主风格相容的辅助风格；每个辅助风格只承担配色延伸、面积与边界呼应或近看层级中的一个职责，不另带独立色盘和具象图案；6设计主色面、辅助色面、Logo／鞋帮关系与近看层级，再按构图判断是否需要符号；符号不是必需，允许时也只用一组简单抽象细节；7最后从喷、画、涂、撒中选择一种主颜料方法，并可搭配至多一种不同的辅助方法；两种方法共同执行同一个构图和配色，不得形成第二套设计；8从鞋头到后跟、鞋面到侧墙检查越界、物理缝隙、风格争抢、配色重复、字面图案和装饰堆积，同时删除冲突线索；发生冲突时依次保留制作边界、原鞋结构、主风格主色系、完整配色和唯一构图。`;
+    const decisionSequence = `统一生成流程：1分析原始左外侧鞋型和材料，逐块建立互斥表面地图：保护区、底色锁定的开放网面、必须参与的实体骨架／非金属Logo、其余适配实体面；2确定主风格、消费者个性主张和需要表达的核心情绪，且全稿只有一个主风格；3读取原鞋主色，按主风格先确定一个核心主色系，再从每日趋势和认证配色资料中增加相容的辅助色、强调色或缓冲色；只采用一套同色、邻近、冷暖明度对比或互补强调关系，确定综合色彩比例，风格名称不得变成固定图案；4按鞋型、实体制作边界和完整配色确定唯一构图、主设计位置、可修改区域和留白区域；开放网面不能承担整体色场，外置非金属骨架按一组完整可设计表面参与且不能成为整组原色留白；5随机确定本稿总风格数为三至四种，加入二至三个彼此相容且与主风格相容的辅助风格；每个辅助风格只承担配色延伸、面积与边界呼应或近看层级中的一个职责，不另带独立色盘和具象图案；6设计主色面、辅助色面、Logo／鞋帮关系与近看层级，再按构图判断是否需要符号；符号不是必需，允许时也只用一组简单抽象细节；7最后从喷、画、涂、撒中选择一种主颜料方法，并可搭配至多一种不同的辅助方法；两种方法共同执行同一个构图和配色，不得形成第二套设计；8从鞋头到后跟、鞋面到侧墙检查：保护区是否变化、开放网面是否整体偏色、骨架或Logo是否漏设计、物理缝隙是否被填平、风格是否争抢、配色是否重复、图案是否字面化；发生冲突时依次保留保护区与网面底色锁定、原鞋结构、骨架与Logo参与、唯一构图、主风格主色系和完整配色。`;
     dna = `${decisionSequence}${structureBrief}；${marketDirection}；${surfaceBoundary}；批次构图区分=${compositionIdentity.name}；${leftInnerContinuity}；${toe}；${strapTreatment}；${innerViewRule}；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}${liveRuleText}`;
     productionPlan = makeProductionPlan({
       expression: theme?.visualLanguage || '',
@@ -3566,7 +3575,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.08</span>
+              开发日志 <span>V3.09</span>
           </Button>
         )}
         <Button
