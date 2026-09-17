@@ -309,6 +309,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.08', date: '2026-09-17', title: '外置骨架不再被留白规则排除',
+    items: [
+      '修复综合色系与负形留白规则把萨洛蒙式外置骨架误判为有意留白，导致周边已设计而整组骨架仍保持原色的问题',
+      '非金属橡胶、硅胶、TPU、塑件、皮革或合成材料骨架统一按一组完整可设计表面计算，多条骨架不会消耗多个构图表面名额',
+      '整组骨架不能被列为保护区或整体中性留白；每条主要条带必须通过协调改色、渐变、交替配色、边缘或光泽关系参与同一设计',
+      '继续保留骨架原形、数量、开口、车线、厚度、层叠和网孔空隙，只改变允许的实体表面效果',
+    ],
+  },
+  {
     version: 'V3.07', date: '2026-09-17', title: '风格综合色系优先与非具象符号规则',
     items: [
       '风格先确定主色系、明暗、冷暖、饱和度和综合色彩关系，再从认证配色中增加相容辅助色与强调色；风格名称不再直接转换成固定图案',
@@ -1645,13 +1654,13 @@ function draftSeed(
     const creationMode = isGradualExploration
       ? `创作模式=GRADUAL-LIBRARY-EXTENSION：以已选配色、风格、主题和参考资料为明确血缘，只沿“${emergenceAxis.name}”渐进变化一次：${emergenceAxis.instruction}。不得重做一套无关设计，其余认证要素按当前原鞋重新组合。`
       : `创作模式=LIBRARY-RECOMBINATION：完整使用已选配色、风格、主题和参考资料，但这些是可交叉重组的独立种子，不是固定整套模板；针对当前原鞋形成新的完整组合，不发明资料外的新体系。`;
-    const compositionBrief = `本稿批次独占构图=${compositionIdentity.name}：${compositionIdentity.instruction}。材料或结构不适配时按以下方式落位：${compositionIdentity.fallback}。构图负责安排可设计表面和留白；Logo必须保持物理边界和品牌识别，但非金属Logo不是保护区，不能被留白逻辑排除；任何风格都不能越过材质或真正保护区域边界，不得退回同批其他稿的构图。`;
+    const compositionBrief = `本稿批次独占构图=${compositionIdentity.name}：${compositionIdentity.instruction}。材料或结构不适配时按以下方式落位：${compositionIdentity.fallback}。构图负责安排可设计表面和留白；Logo必须保持物理边界和品牌识别，但非金属Logo不是保护区，不能被留白逻辑排除。若原鞋存在覆盖网面的非金属支撑条、笼状骨架或外置框架，全部相连条带按一组完整可设计表面计算，不能被保护或留白逻辑排除；每条主要骨架必须以同一配色关系、渐变、边缘、明暗或光泽参与设计，而不是整组保留原色。任何风格都不能越过材质或真正保护区域边界，不得退回同批其他稿的构图。`;
     styleDirective = `${creationMode}主风格=${theme?.name || '自由风格'}；主风格情绪与个性=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立清楚的情绪主张和个人识别'}。主风格综合色系=${theme?.paletteDirection || '根据原鞋主色建立综合色彩关系'}。${colorBrief}设计气质参考=${theme?.visualLanguage || '建立清楚的主形与层级'}；设计气质优先通过主辅色比例、色块面积、明暗冷暖、饱和度、边界、留白和光泽表达，不得把风格名称直接画成具象图案。${compositionBrief}${supportingStyleBrief}${fixedStyleBrief}${libraryIdea}${logoStrategy}${symbolBrief}成稿必须同时具备清楚主色系、综合色彩层级、主形、至少一处辅助呼应、Logo 或鞋帮与整体的设计关系，以及近看层级；完整配色、色面比例、边界、留白和材质光泽可以独立完成设计，不强制增加图案。颜料执行工艺=${expressionMethod}；喷、画、涂、撒是实际用颜料完成设计的基础动作，只负责把已确定的主辅风格、构图和配色做出来，不得重新决定构图，也不得改变原鞋材质。金色、银色、电镀观感、珠光、渐变、做旧和泼墨属于表面工艺，不得冒充或替换原鞋材质。风格安全边界=${theme?.forbidden || '不得复用同批其他款构图'}。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
     const structureBrief = targetStructure ? targetShoeStructurePrompt(targetStructure) : '从上传左外侧原图分析鞋型结构、裁片、Logo和可设计区域';
-    const decisionSequence = `统一生成流程：1分析原始左外侧鞋型、材料、全部真实表面及保护边界；2确定主风格、消费者个性主张和需要表达的核心情绪，且全稿只有一个主风格；3读取原鞋主色，按主风格先确定一个核心主色系，再从每日趋势和认证配色资料中增加相容的辅助色、强调色或缓冲色；只采用一套同色、邻近、冷暖明度对比或互补强调关系，确定综合色彩比例，风格名称不得变成固定图案；4按鞋型、制作边界和完整配色确定唯一构图、主设计位置、可修改区域和留白区域；5随机确定本稿总风格数为三至四种，加入二至三个彼此相容且与主风格相容的辅助风格；每个辅助风格只承担配色延伸、面积与边界呼应或近看层级中的一个职责，不另带独立色盘和具象图案；6设计主色面、辅助色面、Logo／鞋帮关系与近看层级，再按构图判断是否需要符号；符号不是必需，允许时也只用一组简单抽象细节；7最后从喷、画、涂、撒中选择一种主颜料方法，并可搭配至多一种不同的辅助方法；两种方法共同执行同一个构图和配色，不得形成第二套设计；8从鞋头到后跟、鞋面到侧墙检查越界、物理缝隙、风格争抢、配色重复、字面图案和装饰堆积，同时删除冲突线索；发生冲突时依次保留制作边界、原鞋结构、主风格主色系、完整配色和唯一构图。`;
+    const decisionSequence = `统一生成流程：1分析原始左外侧鞋型、材料、全部真实表面及保护边界；2确定主风格、消费者个性主张和需要表达的核心情绪，且全稿只有一个主风格；3读取原鞋主色，按主风格先确定一个核心主色系，再从每日趋势和认证配色资料中增加相容的辅助色、强调色或缓冲色；只采用一套同色、邻近、冷暖明度对比或互补强调关系，确定综合色彩比例，风格名称不得变成固定图案；4按鞋型、制作边界和完整配色确定唯一构图、主设计位置、可修改区域和留白区域；外置非金属骨架按一组完整可设计表面参与，不能成为整组原色留白；5随机确定本稿总风格数为三至四种，加入二至三个彼此相容且与主风格相容的辅助风格；每个辅助风格只承担配色延伸、面积与边界呼应或近看层级中的一个职责，不另带独立色盘和具象图案；6设计主色面、辅助色面、Logo／鞋帮关系与近看层级，再按构图判断是否需要符号；符号不是必需，允许时也只用一组简单抽象细节；7最后从喷、画、涂、撒中选择一种主颜料方法，并可搭配至多一种不同的辅助方法；两种方法共同执行同一个构图和配色，不得形成第二套设计；8从鞋头到后跟、鞋面到侧墙检查越界、物理缝隙、风格争抢、配色重复、字面图案和装饰堆积，同时删除冲突线索；发生冲突时依次保留制作边界、原鞋结构、主风格主色系、完整配色和唯一构图。`;
     dna = `${decisionSequence}${structureBrief}；${marketDirection}；${surfaceBoundary}；批次构图区分=${compositionIdentity.name}；${leftInnerContinuity}；${toe}；${strapTreatment}；${innerViewRule}；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}${liveRuleText}`;
     productionPlan = makeProductionPlan({
       expression: theme?.visualLanguage || '',
@@ -3557,7 +3566,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.07</span>
+              开发日志 <span>V3.08</span>
           </Button>
         )}
         <Button

@@ -50,6 +50,11 @@ test('physical rules stay in one production boundary and do not choose creativit
   assert.match(route, /midsole\/cupsole side band called “鞋帮”/);
   assert.match(route, /upper-side non-metal Logos/);
   assert.match(route, /complete non-metal rubber, silicone, TPU or plastic cages and overlays/);
+  assert.match(route, /connected structural cage\/exoskeleton family/);
+  assert.match(route, /never eligible for the intentionally-integrated-neutral exception/);
+  assert.match(route, /connected cage with many strips counts as one family/);
+  assert.match(page, /全部相连条带按一组完整可设计表面计算/);
+  assert.match(page, /不能成为整组原色留白/);
   assert.doesNotMatch(route, /surfaceCompletion|surfaceRecolorPriority|COMPLETE OUTER SURFACE MAP/);
   assert.doesNotMatch(active, /COMPLETE-OUTER-SURFACE-MAP/);
 });

@@ -411,8 +411,10 @@ test('actual route isolates each target canvas from unrelated original angles', 
         assert.match(outbound.get('prompt'), /perforated closed leather, synthetic leather or textile midfoot backing is an editable design surface/);
         assert.match(outbound.get('prompt'), /keep every hole and physical gap open/);
         assert.match(outbound.get('prompt'), /Leather, suede, textile, TPU\/plastic and non-ground-contact rubber surfaces may carry the design/);
-        assert.match(outbound.get('prompt'), /structural cage\/overlay laid over mesh/);
-        assert.match(outbound.get('prompt'), /complete solid cage is a primary editable upper canvas/);
+        assert.match(outbound.get('prompt'), /structural cage, exoskeleton, support strip or overlay laid over mesh/);
+        assert.match(outbound.get('prompt'), /all connected strips as ONE editable surface family/);
+        assert.match(outbound.get('prompt'), /one-or-two-surface limit counts the complete cage family as one surface/);
+        assert.match(outbound.get('prompt'), /may never be classified as protected, omitted, or left as an untouched neutral\/negative-space island/);
         assert.match(outbound.get('prompt'), /Keep every original Logo and brand construction recognizable/);
         assert.match(outbound.get('prompt'), /midsole-sidewall embossed\/debossed Logos as separate editable surfaces/);
         assert.match(outbound.get('prompt'), /quick-lace, cord lock, elastic speed-lace and dial-cable system exactly as uploaded/);
