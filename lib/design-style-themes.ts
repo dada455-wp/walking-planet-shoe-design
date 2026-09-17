@@ -104,16 +104,39 @@ function compatibleSupportingStyles(primary: DesignStyleTheme) {
   return designStyleThemes.filter(style => style.name !== primary.name && names.has(style.name));
 }
 
+export function styleNamesAreCompatible(left: string, right: string) {
+  return compatibleStyleGroups.some(group => group.includes(left) && group.includes(right));
+}
+
 export function buildBatchSupportingStylePlan(
   primaryStyles: readonly DesignStyleTheme[],
   randomIndex: (length: number) => number,
 ) {
   const usage = new Map<string, number>();
-  return primaryStyles.map(primary => {
-    const candidates = shuffled(compatibleSupportingStyles(primary), randomIndex)
+  const supportingCountPlan: number[] = [];
+  while (supportingCountPlan.length < primaryStyles.length) {
+    // One shuffled cycle exposes totals of one, two, three and four styles without
+    // forcing every draft to become a fusion. The next cycle is reshuffled again.
+    supportingCountPlan.push(...shuffled([0, 1, 2, 3], randomIndex));
+  }
+  return primaryStyles.map((primary, primaryIndex) => {
+    const wanted = Math.max(0, Math.min(3, supportingCountPlan[primaryIndex] || 0));
+    if (!wanted) return [];
+    const eligibleGroups = compatibleStyleGroups.filter(group => group.includes(primary.name) && group.length > wanted);
+    const selectedGroup = shuffled(eligibleGroups, randomIndex)
+      .sort((left, right) => {
+        const leftUse = left.reduce((sum, name) => sum + (usage.get(name) || 0), 0);
+        const rightUse = right.reduce((sum, name) => sum + (usage.get(name) || 0), 0);
+        return leftUse - rightUse;
+      })[0];
+    const groupNames = new Set(selectedGroup || []);
+    const candidates = shuffled(compatibleSupportingStyles(primary).filter(style => groupNames.has(style.name)), randomIndex)
       .sort((left, right) => (usage.get(left.name) || 0) - (usage.get(right.name) || 0));
-    const wanted = Math.min(candidates.length, 1 + Math.max(0, Math.min(1, randomIndex(2))));
-    const selected = candidates.slice(0, wanted);
+    const selected: DesignStyleTheme[] = [];
+    for (const candidate of candidates) {
+      if (selected.every(style => styleNamesAreCompatible(candidate.name, style.name))) selected.push(candidate);
+      if (selected.length === wanted) break;
+    }
     selected.forEach(style => usage.set(style.name, (usage.get(style.name) || 0) + 1));
     return selected;
   });

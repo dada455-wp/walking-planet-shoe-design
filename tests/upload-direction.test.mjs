@@ -62,8 +62,9 @@ test('generation follows one automatic decision chain and material only defines 
   assert.match(page, /统一生成流程：1分析原始左外侧鞋型、材料、全部真实表面及保护边界/);
   assert.match(page, /2确定主风格、消费者个性主张和需要表达的核心情绪/);
   assert.match(page, /3按鞋型与制作边界确定构图、主设计位置、可修改区域和必须保持原样的区域/);
-  assert.match(page, /4在不改变主风格的前提下选择一至两个相容辅助风格/);
-  assert.match(page, /5读取原鞋主色，从每日趋势和认证配色资料中选择与主辅风格及情绪相容的一种或多种颜色/);
+  assert.match(page, /4随机确定本稿总风格数为一至四种/);
+  assert.match(page, /加入零至三个彼此相容且与主风格相容的辅助风格/);
+  assert.match(page, /先确定原鞋主色在完整配色中的角色/);
   assert.match(page, /7最后选择适合实际材料且最能表达目标情绪的制作方式/);
   assert.match(page, /8从鞋头到后跟、鞋面到侧墙检查越界、物理缝隙、风格争抢、配色重复和“只有配色、没有设计”的问题/);
   assert.match(page, /材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图/);

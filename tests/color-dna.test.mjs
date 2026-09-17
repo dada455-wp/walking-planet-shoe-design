@@ -24,6 +24,9 @@ test('black and white shoes each receive ten distinct premium color DNAs', () =>
   for (const name of ['黑底Tiffany蓝描边','黑底电光蓝','黑底古金','白底Tiffany蓝银','白底彩虹渐变'])
     assert.ok(colorDnaLibrary.some(item => item.name === name), name);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /配色在主风格、辅助风格和目标情绪确定后完成/);
+  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /原鞋主色是本稿配色体系的强制锚点/);
+  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /同色延伸、邻近色丰富、冷暖或明度对比、互补强调四类关系中的一种/);
+  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /风格数量也不等于颜色数量/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /已取得Tiffany蓝颜色使用许可/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /颜色许可不等于品牌标识许可/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', true), /当前构图允许大色面/);

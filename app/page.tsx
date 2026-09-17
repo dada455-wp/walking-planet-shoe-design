@@ -309,6 +309,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.04', date: '2026-09-17', title: '一至四种风格随机融合与原鞋主色锚定',
+    items: [
+      '每款随机采用一至四种风格：一个主风格加零至三个相容辅助风格；每四稿打乱一次风格数量，兼顾单一纯粹与多重融合',
+      '所有辅助风格必须与主风格及彼此相容，并分别只承担形态呼应、配色延伸或近看细节中的一个职责；发生冲突时直接删除辅助线索，不为凑数堆积',
+      '原鞋主色成为完整配色的强制锚点，可承担主色、辅助色、缓冲色或留白底色，再以同色、邻近、对比或强调中的一种关系延伸认证颜色',
+      '生成顺序固定为材料边界、主风格、唯一构图、随机风格数量、完整配色、设计层级、单一工艺和冲突检查，防止多风格、多配色与制作规则互相覆盖',
+    ],
+  },
+  {
     version: 'V3.03', date: '2026-09-16', title: '45°外侧设计保留与内侧双端边界',
     items: [
       '整双鞋45°先逐鞋、逐可见面识别左外侧、左内侧、右外侧和右内侧，外侧与内侧遮罩互不重叠',
@@ -1549,7 +1558,7 @@ function draftSeed(
   {
     const theme = styleTheme || buildBatchStylePlan(1, randomIndex)[0];
     primaryStyleName = theme?.name || '自由风格';
-    supportingStyles = supportingStyleThemes.filter(style => style.name !== theme?.name).slice(0, 2);
+    supportingStyles = supportingStyleThemes.filter(style => style.name !== theme?.name).slice(0, 3);
     const fixedStyleExpression = styleExpressionDna(theme?.name || '');
     const color = colorDna || buildBatchColorPlan(theme ? [theme] : [], baseTone, randomIndex)[0];
     const emergenceAxis = pickDesignEmergenceAxis(randomIndex);
@@ -1578,8 +1587,14 @@ function draftSeed(
     const baseToneLabel = baseTone === 'black' ? '黑／深色主底' : baseTone === 'white' ? '白／浅色主底' : '非纯黑白主底';
     const marketDirection = '款型方向=AI 根据上传原鞋的鞋楦量感、轮廓、比例和整体气质判断男款、女款或中性；证据不足时采用中性表达。该判断只调整主风格的力度、曲线、尺度和色彩重量，不套用“粉色等于女款、深色等于男款”等刻板模板。';
     const colorBrief = color ? colorDnaPrompt(color, baseTone, wholePanelMode, baseColorEvidence) : `根据原鞋${baseToneLabel}选择能强化主风格及其意义的配色`;
+    const supportingRolePool = [
+      { name: '形态呼应', rule: '只补充一个次级轮廓、边缘、路径或疏密关系，不建立第二主形' },
+      { name: '配色延伸', rule: '只影响综合色彩关系、明暗冷暖或强调色角色，不能另带一套独立色盘' },
+      { name: '近看细节', rule: '只贡献一个小尺度节奏、原创微型符号或表面细节，不能扩大成第二主题' },
+    ] as const;
+    const supportingRoleOffset = supportingStyles.length ? randomIndex(supportingRolePool.length) : 0;
     const supportingStyleBrief = supportingStyles.length
-      ? `辅助风格=${supportingStyles.map(style => style.name).join('＋')}。辅助风格只能分别贡献一种与主风格相容的形态关系或配色关系：${supportingStyles.map(style => `${style.name}=${style.visualLanguage}；配色倾向=${style.paletteDirection}`).join('；')}。主风格仍决定主题、情绪、主形和远看识别；辅助风格不得平均分权、另起主题、增加第二套构图或自行叠加工艺。辅助安全边界=${supportingStyles.map(style => style.forbidden).join('；')}。`
+      ? `本稿总风格数=${1 + supportingStyles.length}；辅助风格=${supportingStyles.map(style => style.name).join('＋')}。每个辅助风格只承担一个不重复职责：${supportingStyles.map((style, styleIndex) => { const role = supportingRolePool[(supportingRoleOffset + styleIndex) % supportingRolePool.length]; return `${style.name}【${role.name}】=${role.rule}；可用线索=${style.visualLanguage}；配色倾向=${style.paletteDirection}`; }).join('；')}。主风格仍决定主题、核心情绪、主形、主要覆盖关系和远看识别；辅助风格不得平均分权或另起主题，辅助风格不得增加第二套构图或自行叠加工艺，也不得分别加入独立色盘。风格越多，每个辅助风格的面积与细节权重越小；如果任一辅助线索破坏整体、制作边界或主风格识别，直接舍弃该线索，不为凑足风格数量而保留。辅助安全边界=${supportingStyles.map(style => style.forbidden).join('；')}。`
       : '本稿不叠加辅助风格，由主风格独立完成表达。';
     const expressionMethod = chooseSingleSurfaceMethod(theme, supportingStyles, randomIndex);
     const surfaceBoundary = `材质证据=${materialBrief || '由原图识别'}。材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图；所有允许区域、保护区域及纹理保留要求统一由生产边界执行。`;
@@ -1596,7 +1611,7 @@ function draftSeed(
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
     const structureBrief = targetStructure ? targetShoeStructurePrompt(targetStructure) : '从上传左外侧原图分析鞋型结构、裁片、Logo和可设计区域';
-    const decisionSequence = `统一生成流程：1分析原始左外侧鞋型、材料、全部真实表面及保护边界；2确定主风格、消费者个性主张和需要表达的核心情绪；3按鞋型与制作边界确定构图、主设计位置、可修改区域和必须保持原样的区域；4在不改变主风格的前提下选择一至两个相容辅助风格，分别补充形态、配色或表面语言；5读取原鞋主色，从每日趋势和认证配色资料中选择与主辅风格及情绪相容的一种或多种颜色，确定主色、辅助色、强调色和面积比例；6设计主形、辅助呼应、Logo／鞋帮关系与近看细节；7最后选择适合实际材料且最能表达目标情绪的制作方式；8从鞋头到后跟、鞋面到侧墙检查越界、物理缝隙、风格争抢、配色重复和“只有配色、没有设计”的问题。`;
+    const decisionSequence = `统一生成流程：1分析原始左外侧鞋型、材料、全部真实表面及保护边界；2确定主风格、消费者个性主张和需要表达的核心情绪，且全稿只有一个主风格；3按鞋型与制作边界确定构图、主设计位置、可修改区域和必须保持原样的区域，且全稿只有一个构图；4随机确定本稿总风格数为一至四种：可以只用主风格，也可以加入零至三个彼此相容且与主风格相容的辅助风格；每个辅助风格只分配形态呼应、配色延伸、近看细节中的一个不同职责，不为凑数堆积；5读取原鞋主色，从每日趋势和认证配色资料中选择与主辅风格及情绪相容的一种或多种颜色；先确定原鞋主色在完整配色中的角色，只采用一套同色、邻近、对比或强调关系，确定主色、辅助色、强调色和面积比例；6设计主形、辅助呼应、Logo／鞋帮关系与近看细节，风格越多辅助权重越小且不需要每个辅助线索都出现；7最后选择适合实际材料且最能表达目标情绪的制作方式，并且全稿只使用一种最终表面工艺；8从鞋头到后跟、鞋面到侧墙检查越界、物理缝隙、风格争抢、配色重复和“只有配色、没有设计”的问题，同时删除配色冲突、重复构图和多余堆积；发生冲突时依次保留制作边界、原鞋结构、主风格、唯一构图和完整配色，删除冲突的辅助线索。`;
     dna = `${decisionSequence}${structureBrief}；${marketDirection}；${surfaceBoundary}；批次构图区分=${compositionIdentity.name}；${leftInnerContinuity}；${toe}；${strapTreatment}；${innerViewRule}；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}${liveRuleText}`;
     productionPlan = makeProductionPlan({
       expression: theme?.visualLanguage || '',
@@ -3502,7 +3517,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.03</span>
+              开发日志 <span>V3.04</span>
           </Button>
         )}
         <Button
@@ -3645,7 +3660,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <h1>{ready ? 'AI 自动设计' : '等待原鞋照片'}</h1>
               <p>
                 {ready
-                  ? '只需确认实鞋材质；系统自动分析鞋型与边界，确定主风格和情绪，再组合相容辅助风格、构图、配色与表达方式。'
+                  ? '只需确认实鞋材质；系统先确定主风格与唯一构图，再随机采用一至四种相容风格，并以原鞋主色为锚完成配色与表达。'
                   : '请先上传左外侧和另外三个角度。'}
               </p>
             </div>
@@ -3864,7 +3879,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 <div className="sf4-empty">
                   <i><Sparkles /></i>
                   <h2>请先上传四张或五张原鞋照片</h2>
-                  <p>照片就绪后只需选择实鞋材质；系统会自动确定主风格和情绪，再按制作边界组合相容辅助风格、构图、配色与表达方式。</p>
+                  <p>照片就绪后只需选择实鞋材质；系统会先确定主风格与唯一构图，再随机采用一至四种相容风格，并以原鞋主色为锚完成配色与表达。</p>
                 </div>
               ) : (
                 <>

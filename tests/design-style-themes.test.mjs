@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildBatchStylePlan, buildBatchSupportingStylePlan, designEmergenceAxes, designStyleThemes, pickDesignEmergenceAxis, styleExpressionDna, styleReferenceDna } from '../lib/design-style-themes.ts';
+import { buildBatchStylePlan, buildBatchSupportingStylePlan, designEmergenceAxes, designStyleThemes, pickDesignEmergenceAxis, styleExpressionDna, styleNamesAreCompatible, styleReferenceDna } from '../lib/design-style-themes.ts';
 
 const cyclingRandom = () => {
   let value = 0;
@@ -42,12 +42,13 @@ test('automatic style planning is independent from the nine legacy parent famili
   assert.ok(styles.some(item => ['波西米亚风','朋克','哥特','涂鸦','二次元','国风','泼墨','街头','浪漫','繁花','亚文化','重金属'].includes(item.name)));
 });
 
-test('each primary style receives one or two compatible supporting styles with clear hierarchy', () => {
-  const primaries = designStyleThemes.filter(style => ['甜美', '朋克', '山系', '街头', '国风'].includes(style.name));
+test('each batch randomizes one to four pairwise-compatible styles with clear hierarchy', () => {
+  const primaries = designStyleThemes.filter(style => ['甜美', '朋克', '山系', '街头', '国风', '甜酷', '日系', '机能'].includes(style.name));
   const plan = buildBatchSupportingStylePlan(primaries, cyclingRandom());
   assert.equal(plan.length, primaries.length);
-  assert.ok(plan.every((styles, index) => styles.length >= 1 && styles.length <= 2 && styles.every(style => style.name !== primaries[index].name)));
-  assert.ok(plan[0].every(style => ['浪漫','法式','森系','日系','波西米亚风','繁花','极简主义','简约','乳腺癌公益关怀','甜酷','多巴胺','二次元','幻彩','鸳鸯','撞色','街头'].includes(style.name)));
+  assert.deepEqual(new Set(plan.slice(0, 4).map(styles => styles.length)), new Set([0, 1, 2, 3]));
+  assert.ok(plan.every((styles, index) => styles.length <= 3 && styles.every(style => style.name !== primaries[index].name && styleNamesAreCompatible(style.name, primaries[index].name))));
+  assert.ok(plan.every(styles => styles.every((style, index) => styles.slice(index + 1).every(other => styleNamesAreCompatible(style.name, other.name)))));
 });
 
 test('generation sets the primary style and emotion before compatible supporting styles and color', () => {
@@ -75,7 +76,8 @@ test('generation sets the primary style and emotion before compatible supporting
   assert.doesNotMatch(page, /nameStarts|nameEnds/);
   assert.match(page, /统一生成流程：1分析原始左外侧鞋型、材料、全部真实表面及保护边界/);
   assert.match(page, /主风格情绪与个性=/);
-  assert.match(page, /辅助风格只能分别贡献一种/);
+  assert.match(page, /本稿总风格数=/);
+  assert.match(page, /每个辅助风格只承担一个不重复职责/);
   assert.equal(designEmergenceAxes.length, 6);
   assert.equal(pickDesignEmergenceAxis(() => 5).name, '意义转译');
   assert.match(migration, /V2\.48 五十一组原鞋到成品参考提炼规则/);
