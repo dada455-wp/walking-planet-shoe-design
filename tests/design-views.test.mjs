@@ -348,10 +348,11 @@ test('45-degree generation ends with a mutually exclusive outer and inner face m
   assert.equal(response.status, 200);
   const result = await response.json();
   assert.match(result.prompt, /PAIR OUTER\/INNER FACE MAP — HIGHEST AND FINAL PRIORITY/);
-  assert.ok(result.prompt.lastIndexOf('PAIR OUTER/INNER FACE MAP') > result.prompt.lastIndexOf('Keep every original Logo and brand construction recognizable'));
+  assert.ok(result.prompt.lastIndexOf('PAIR OUTER/INNER FACE MAP') > result.prompt.lastIndexOf('DERIVED-VIEW PRODUCTION BOUNDARY'));
   assert.match(result.prompt, /outer and inner masks are mutually exclusive and may never overlap/);
   assert.match(result.prompt, /Never copy ORIGINAL_PAIR_45 appearance back over a visible outer face/);
   assert.match(result.prompt, /INNER LIMIT: every visible INNER\/MEDIAL face may change only inside two optional masks/);
+  assert.match(result.prompt, /FINAL 45-DEGREE OUTPUT AUDIT — LAST INSTRUCTION WINS/);
 });
 
 test('left-inner generation ends with an immutable two-end-only edit mask', async () => {
@@ -359,10 +360,31 @@ test('left-inner generation ends with an immutable two-end-only edit mask', asyn
   assert.equal(response.status, 200);
   const result = await response.json();
   assert.match(result.prompt, /LEFT-INNER TWO-END EDIT MASK — HIGHEST AND FINAL PRIORITY/);
-  assert.ok(result.prompt.lastIndexOf('LEFT-INNER TWO-END EDIT MASK') > result.prompt.lastIndexOf('Keep every original Logo and brand construction recognizable'));
+  assert.ok(result.prompt.lastIndexOf('LEFT-INNER TWO-END EDIT MASK') > result.prompt.lastIndexOf('DERIVED-VIEW PRODUCTION BOUNDARY'));
   assert.match(result.prompt, /only pixels that may change are inside two independently verified optional masks/);
   assert.match(result.prompt, /Outside the union of those two masks, copy ORIGINAL_LEFT_INNER exactly and make zero changes/);
   assert.match(result.prompt, /Do not continue or add any strap on this view/);
+  assert.match(result.prompt, /FINAL LEFT-INNER OUTPUT AUDIT — LAST INSTRUCTION WINS/);
+  assert.match(result.prompt, /toe must remain on the same side of the frame as ORIGINAL_LEFT_INNER/);
+  assert.match(result.prompt, /never horizontally flip, mirror, rotate, or substitute DESIGN_MASTER/);
+  assert.ok(result.prompt.lastIndexOf('FINAL LEFT-INNER OUTPUT AUDIT') > result.prompt.lastIndexOf('LEFT-INNER TWO-END EDIT MASK'));
+});
+
+test('rear and overhead prompts end with mandatory master-transfer audits', async () => {
+  const heelsResponse = await route.POST(makeRequest('view', 'pair_heels', { transport: 'prepare-direct', imageCount: '3' }));
+  assert.equal(heelsResponse.status, 200);
+  const heels = await heelsResponse.json();
+  assert.match(heels.prompt, /FINAL REAR-HEEL OUTPUT AUDIT — LAST INSTRUCTION WINS/);
+  assert.match(heels.prompt, /BOTH rear-facing heel panels must visibly carry that approved color/);
+  assert.match(heels.prompt, /returning either affected heel unchanged from ORIGINAL_PAIR_HEELS is an incomplete transfer/);
+
+  const topResponse = await route.POST(makeRequest('view', 'pair_top', { transport: 'prepare-direct', imageCount: '3' }));
+  assert.equal(topResponse.status, 200);
+  const top = await topResponse.json();
+  assert.match(top.prompt, /FINAL OVERHEAD OUTPUT AUDIT — LAST INSTRUCTION WINS/);
+  assert.match(top.prompt, /little-toe\/lateral half relative to its own lace centerline/);
+  assert.match(top.prompt, /BOTH shoes must show clear corresponding design evidence/);
+  assert.match(top.prompt, /returning ORIGINAL_PAIR_TOP or a near-unchanged copy is an incomplete transfer/);
 });
 
 test('logo restoration uses the original only as a tight logo donor and freezes the current design elsewhere', async () => {
@@ -400,29 +422,18 @@ test('actual route isolates each target canvas from unrelated original angles', 
         assert.equal(files[mode === 'view' ? 1 : 2].name, 'master.png');
         if (mode !== 'view') assert.equal(files[1].name, target + '.png');
         assert.match(outbound.get('prompt'), /IMAGE ROLE MANIFEST/);
-        assert.match(outbound.get('prompt'), /CORE IMAGE BOUNDARIES/);
-        assert.match(outbound.get('prompt'), /Preserve the uploaded shoe's exact physical structure/);
-        assert.match(outbound.get('prompt'), /Do not add, remove, reshape or replace any shoe component/);
-        assert.match(outbound.get('prompt'), /Apply the design to editable OUTER side surfaces/);
-        assert.match(outbound.get('prompt'), /Medial main panels remain original/);
-        assert.match(outbound.get('prompt'), /entire tongue and tongue label, collar\/foot-opening edge, lining\/interior/);
-        assert.match(outbound.get('prompt'), /toe upper may be recolored/);
-        assert.match(outbound.get('prompt'), /Material only defines editable surface boundaries/);
-        assert.match(outbound.get('prompt'), /perforated closed leather, synthetic leather or textile midfoot backing is an editable design surface/);
-        assert.match(outbound.get('prompt'), /keep every hole and physical gap open/);
-        assert.match(outbound.get('prompt'), /Leather, suede, closed textile, TPU\/plastic and non-ground-contact rubber surfaces may carry broad design fields/);
-        assert.match(outbound.get('prompt'), /structural cage, exoskeleton, support strip or overlay laid over mesh/);
-        assert.match(outbound.get('prompt'), /all connected strips as ONE editable surface family/);
-        assert.match(outbound.get('prompt'), /one-or-two-surface limit counts the complete cage family as one surface/);
-        assert.match(outbound.get('prompt'), /may never be classified as protected, omitted, or left as an untouched neutral\/negative-space island/);
+        assert.match(outbound.get('prompt'), /DERIVED-VIEW PRODUCTION BOUNDARY — TRANSFER ONLY/);
+        assert.match(outbound.get('prompt'), /first input named by the manifest is the sole output canvas/);
+        assert.match(outbound.get('prompt'), /ORIGINAL_LEFT_OUTER and DESIGN_MASTER are evidence only and can never become the output canvas/);
+        assert.match(outbound.get('prompt'), /Never mirror, rotate, swap, reconstruct or substitute a shoe/);
+        assert.match(outbound.get('prompt'), /Reproject those changes onto the same physical surfaces visible in the target angle/);
+        assert.match(outbound.get('prompt'), /Medial middle surfaces stay target-original/);
+        assert.match(outbound.get('prompt'), /Transfer cage, solid-overlay, non-metal Logo and eligible sidewall treatment only where the same physical designed surface is visible/);
+        assert.doesNotMatch(outbound.get('prompt'), /ORIGINAL_LEFT_OUTER is the only master input and the only master canvas/);
+        assert.doesNotMatch(outbound.get('prompt'), /CORE IMAGE BOUNDARIES/);
         assert.match(outbound.get('prompt'), /OPEN-MESH BASE-COLOR LOCK — FINAL MATERIAL PRIORITY/);
         assert.match(outbound.get('prompt'), /preserve the target original's base hue, lightness, saturation, tonal variation/);
         assert.match(outbound.get('prompt'), /never restores or erases the designed cage/);
-        assert.match(outbound.get('prompt'), /Keep every original Logo and brand construction recognizable/);
-        assert.match(outbound.get('prompt'), /midsole-sidewall embossed\/debossed Logos as separate editable surfaces/);
-        assert.match(outbound.get('prompt'), /quick-lace, cord lock, elastic speed-lace and dial-cable system exactly as uploaded/);
-        assert.match(outbound.get('prompt'), /expression methods chosen after the style, color and composition/);
-        assert.match(outbound.get('prompt'), /do not hide or reject a successfully returned image/);
         if (mode === 'modify') assert.match(outbound.get('prompt'), /CURRENT_TARGET is the one selected/);
       }
     }

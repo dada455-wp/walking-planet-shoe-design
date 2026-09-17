@@ -309,6 +309,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.10', date: '2026-09-17', title: '五视图画布冲突清理与角度映射收口',
+    items: [
+      '拆开左外侧主图规则与衍生五视图规则，移除五视图中会把左外侧误当输出画布的冲突指令',
+      '左内侧严格维持上传原图的方向、镜头和左脚内侧身份，只允许主稿真实存在的鞋头端与鞋跟端延续',
+      '主稿确实设计外后跟时，同一设计必须按左右鞋解剖关系延续到两只后跟，不能返回未设计后跟',
+      '俯视逐鞋识别鞋带中心线与小脚趾侧，把主稿可见外侧、鞋头与鞋跟设计映射到双鞋，同时锁定内侧中腰',
+    ],
+  },
+  {
     version: 'V3.09', date: '2026-09-17', title: '网面原图底色锁定与流程优先级整理',
     items: [
       '修复综合色彩、大色面和复合鞋面规则把整块开放网面一起改色的问题；网面底色、明暗、饱和度与整体色彩分布现在锁定为上传原图',
@@ -3575,7 +3584,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.09</span>
+              开发日志 <span>V3.10</span>
           </Button>
         )}
         <Button
