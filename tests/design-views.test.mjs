@@ -129,8 +129,9 @@ test('master keeps structure registered without asking for a minimal visual chan
   const prompt = views.targetViewContract('left_outer', 'master');
   assert.match(prompt, /STRUCTURE-REGISTRATION LOCK/);
   assert.match(prompt, /first map every visible outer surface as eligible primary, material-limited support or protected/);
-  assert.match(prompt, /select only one to three related eligible primary surface families as the edit mask/);
-  assert.match(prompt, /Unselected eligible primary surfaces remain exactly original and are not incomplete/);
+  assert.match(prompt, /build one coherent composition footprint/);
+  assert.match(prompt, /one substantial dominant field or complete long path/);
+  assert.match(prompt, /never reduce an expressive method to a tiny accent or cautious color touch/);
   assert.doesNotMatch(prompt, /perform a minimal in-place edit/);
 });
 

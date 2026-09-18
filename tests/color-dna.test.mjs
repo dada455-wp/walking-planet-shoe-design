@@ -32,8 +32,10 @@ test('black and white shoes each receive ten distinct premium color DNAs', () =>
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /已取得Tiffany蓝颜色使用许可/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /颜色许可不等于品牌标识许可/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', true), /当前构图允许大色面/);
-  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', true), /一至三块适配实体表面家族/);
-  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', false), /禁止把全鞋或全部皮革统一改色/);
+  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', true), /完整的整体设计版图/);
+  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', true), /不设固定表面数量/);
+  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', true), /禁止整片换色或作为主画布/);
+  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', false), /禁止只改小Logo、细边条或零散小色块/);
   assert.equal(colorDistributionSimilarity([1, 0, 0], [1, 0, 0]), 1);
   assert.equal(colorDistributionSimilarity([1, 0, 0], [0, 1, 0]), 0);
 });
@@ -82,7 +84,7 @@ test('generation uses shoe-base color planning directly instead of a second colo
   assert.doesNotMatch(page, /target-unclassified', creativeNonce\(\)/);
   assert.match(page, /\$\{creationMode\}主风格=.*主风格综合色系=.*\$\{colorBrief\}/);
   assert.match(page, /colorDnaPrompt\(color, baseTone, wholePanelMode, baseColorEvidence, theme\?\.paletteDirection \|\| ''\)/);
-  assert.match(readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8'), /大色面权限绝不适用于真实开放网布、飞织和开放针织/);
+  assert.match(readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8'), /真实开放网布、飞织和开放针织只作受限辅助延伸面/);
   assert.doesNotMatch(page, /crossDna|assignedColorReference|rawColorReferencePlan/);
   assert.match(page, /colorDistributionSimilarity\(existing, colorSignature\) >= 0\.985/);
   assert.match(page, /与同批方案可能相似；成图已直接展示/);

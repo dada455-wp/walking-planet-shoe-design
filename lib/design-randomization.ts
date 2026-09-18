@@ -11,10 +11,10 @@ export type DesignCompositionIdentity = {
 };
 
 export const designCompositionIdentities: readonly DesignCompositionIdentity[] = [
-  { key: 'hero-graphic-canvas', name: '大图形主场', interventionFamily: '图形主导', instruction: '在一至三块相邻适配实体表面建立一个远看完整的大尺度原创图形或抽象手势，跨缝处断开并准确对位；再以一处小回声收尾，不能退化为裁片换色', fallback: '连续实体面积不足时，把同一主形拆成前后有明确关系的两段，仍保持一个视觉动作', allowsColorOnly: false, symbolMode: 'required' },
+  { key: 'hero-graphic-canvas', name: '大图形主场', interventionFamily: '图形主导', instruction: '在一块大面积实体表面或多个相邻适配实体表面建立一个远看完整的大尺度原创图形或抽象手势，跨缝处断开并准确对位；再以一处小回声收尾，不能退化为裁片换色或谨慎小点缀', fallback: '连续实体面积不足时，把同一主形拆成前后有明确关系的两段，仍保持一个视觉动作', allowsColorOnly: false, symbolMode: 'required' },
   { key: 'gesture-spray', name: '喷绘手势', interventionFamily: '图形主导', instruction: '用一条有方向、粗细、浓淡和起止点的喷绘、泼墨或画笔主势贯穿允许区域，并用少量受控飞溅或线条形成近看层级', fallback: '不适合湿画效果时改用硬边遮罩模拟同一方向与聚散，不能只做均匀渐变', allowsColorOnly: false, symbolMode: 'required' },
   { key: 'panel-architecture', name: '整片分区构成', interventionFamily: '色面构成', instruction: '选择若干完整实体裁片建立大、中、小三级色面和清楚主辅比例，至少一处使用非平均的切分、套色或边界关系，使整体不是逐片换色', fallback: '裁片较少时用一个大色面、一个窄色面和原底留白形成三级关系', allowsColorOnly: false, symbolMode: 'optional' },
-  { key: 'logo-led-identity', name: 'Logo身份主导', interventionFamily: '品牌主导', instruction: '让原有非金属 Logo、字母或品牌条纹成为第一视觉：可完整改色、逐字／逐条配色、等比放大后的表面视觉延伸、描边或光泽反差，并让周围一至两块实体面承托品牌识别', fallback: '金属 Logo 保持原色，以完整包围色场、边缘反差和相邻图形放大其存在感', allowsColorOnly: false, symbolMode: 'optional' },
+  { key: 'logo-led-identity', name: 'Logo身份主导', interventionFamily: '品牌主导', instruction: '让原有非金属 Logo、字母或品牌条纹成为第一视觉：可完整改色、逐字／逐条配色、等比放大后的表面视觉延伸、描边或光泽反差，并用足够面积的实体承载面和相关辅助面托起品牌识别', fallback: '金属 Logo 保持原色，以完整包围色场、边缘反差和相邻图形放大其存在感', allowsColorOnly: false, symbolMode: 'optional' },
   { key: 'structural-cage-lead', name: '骨架路径主导', interventionFamily: '结构主导', instruction: '把外侧真实骨架、支撑条、品牌条纹或闭合包边作为完整连续主路径，使用交替配色、方向渐变、边缘、纹理或局部图形让每条主要实体共同完成设计', fallback: '没有外置骨架时使用最长的闭合覆片或品牌条纹承担路径，不伪造新结构', allowsColorOnly: false, symbolMode: 'optional' },
   { key: 'sidewall-story', name: '鞋帮侧墙叙事', interventionFamily: '侧墙主导', instruction: '让非接地中底侧墙或杯底宽带成为连续长画布，以色场、节奏图形、渐变或受控点层建立主势，并在上方外侧鞋面安排一个明确呼应', fallback: '侧墙过薄时让它只承担连续边线，上移到相邻实体鞋面完成主视觉', allowsColorOnly: false, symbolMode: 'optional' },
   { key: 'patina-layering', name: '做旧色层叠加', interventionFamily: '表面主导', instruction: '在适配实体面建立有方向的底色、磨蚀层和残留色层，边缘、折弯与主场密度有差异；必须同时出现一个干净对照区和一个精细焦点，不能均匀撒脏', fallback: '不适合重做旧的材料改为低覆盖擦色、干刷边缘与一处旧金属视觉高光', allowsColorOnly: false, symbolMode: 'optional' },

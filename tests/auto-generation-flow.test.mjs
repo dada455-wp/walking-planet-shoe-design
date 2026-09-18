@@ -54,5 +54,5 @@ test('non-metal logos and model wordmarks are optional coordinated surfaces', ()
   assert.match(route, /existing model wordmark/i);
   assert.match(route, /They are never mandatory/i);
   assert.match(route, /Never erase, rewrite, add, substitute or deform text/i);
-  assert.match(route, /never wash the entire upper or every leather panel into one replacement base color/i);
+  assert.match(route, /never wash the entire upper or every leather panel into one undifferentiated replacement base color/i);
 });

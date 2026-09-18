@@ -96,7 +96,7 @@ function shoeType(text: string, signal: PhotoGroupSignal) {
 export function targetShoeStructurePrompt(signal: PhotoGroupSignal) {
   const type = shoeType('', signal);
   const regions = (signal.regions || []).filter(item => item.region !== 'sole' && item.coverage >= 4).sort((a, b) => b.coverage - a.coverage).slice(0, 4);
-  return `当前上传原鞋结构：${type}；轮廓高宽比 ${signal.silhouette?.aspectRatio.toFixed(2) || '未确认'}；主要可见部位：${regions.map(item => `${regionLabels[item.region]}约${Math.round(item.coverage)}%`).join('、') || '按左外侧原图裁片判断'}。必须先以原始左外侧图建立互斥表面地图，分清保护区、受限辅助网面和可选主设计实体表面；再只选择一至三个有关联实体家族作为本稿主修改遮罩。网面不作主画布，也不占主表面名额；相邻主设计到达网面时可用局部低覆盖薄喷或稀疏手绘自然延续，避免突兀空白，同时保持原底色和网孔纹理占主导。高帮低帮与鞋帮厚薄只影响选择优先级，不要求全部修改。按当前鞋型的真实裁片、曲率、折弯、Logo 和材料边界重新分配历史部位基因；参考鞋型不同则保留关系、舍弃不匹配落位。`;
+  return `当前上传原鞋结构：${type}；轮廓高宽比 ${signal.silhouette?.aspectRatio.toFixed(2) || '未确认'}；主要可见部位：${regions.map(item => `${regionLabels[item.region]}约${Math.round(item.coverage)}%`).join('、') || '按左外侧原图裁片判断'}。必须先以原始左外侧图建立互斥表面地图，分清保护区、受限辅助网面和可选主设计实体表面；再按介入方法建立整体设计版图。除精准极简外，版图必须包含一个完整大主场或长路径，并联动必要辅助表面，不能只做少量颜色变化。网面不作主画布；相邻主设计到达网面时可用局部低覆盖薄喷或稀疏手绘自然延续，避免突兀空白，同时保持原底色和网孔纹理占主导。高帮低帮与鞋帮厚薄只影响主场选择，不要求全部表面修改。按当前鞋型的真实裁片、曲率、折弯、Logo 和材料边界重新分配历史部位基因；参考鞋型不同则保留关系、舍弃不匹配落位。`;
 }
 
 export function strapPhotoPrefilter(signal?: PhotoGroupSignal) {

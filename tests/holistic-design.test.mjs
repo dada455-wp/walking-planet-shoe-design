@@ -46,7 +46,9 @@ test('physical rules stay in one production boundary and do not choose creativit
   const active = page.slice(page.indexOf('function draftSeed('), page.indexOf('async function compressImage'));
   assert.match(route, /MASTER PRODUCTION BOUNDARY — this block controls physical truth only and must not choose the design/);
   assert.match(route, /classify every visible surface once as eligible primary, material-limited support or protected/i);
-  assert.match(route, /select only one to three related eligible primary surface families/i);
+  assert.match(route, /build one coherent COMPOSITION FOOTPRINT/i);
+  assert.match(route, /one substantial dominant field and enough related supporting surfaces/i);
+  assert.match(route, /Do not satisfy an expressive brief with a tiny accent/i);
   assert.match(route, /midsole\/cupsole side band called “鞋帮”/);
   assert.match(route, /upper-side non-metal Logos/);
   assert.match(route, /complete non-metal rubber, silicone, TPU or plastic cages and overlays/);
@@ -57,10 +59,11 @@ test('physical rules stay in one production boundary and do not choose creativit
   assert.match(route, /OPEN-MESH SUPPORTING-CONTINUATION LIMIT — FINAL MATERIAL PRIORITY/);
   assert.match(route, /Do not leave an artificial blank gap solely because the material changes to mesh/);
   assert.match(route, /never the primary canvas/);
-  assert.match(page, /实体骨架、非金属Logo、原有型号文字、品牌条纹、侧墙与其他适配实体面都是候选主设计面/);
-  assert.match(page, /未选中的候选完整保持原图，不算遗漏/);
+  assert.match(page, /实体骨架、非金属Logo、原有型号文字、品牌条纹、侧墙与其他适配实体面共同组成候选主设计面/);
+  assert.match(page, /按本稿介入方法建立一个整体设计版图/);
+  assert.match(page, /不能为了少改而把大图形、整片分区、跨裁片喷绘、骨架路径、Logo主导或侧墙叙事缩成小点缀/);
   assert.match(page, /表面优先级固定为：A鞋舌、鞋舌标签、鞋口包边与上沿/);
-  assert.match(page, /检查主修改只在选中实体面/);
+  assert.match(page, /检查缩略图和三米距离是否已有明显整体变化/);
   assert.doesNotMatch(route, /surfaceCompletion|surfaceRecolorPriority|COMPLETE OUTER SURFACE MAP/);
   assert.doesNotMatch(active, /COMPLETE-OUTER-SURFACE-MAP/);
 });

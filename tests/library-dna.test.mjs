@@ -58,6 +58,6 @@ test('prompt carries actual colors, proportions, expression and allowed boundari
   const d=entries[0].designDna, text=designDnaPrompt(d);
   for (const c of d.colors) assert.ok(text.includes(`${c.name} ${c.percent}%`));
   for (const part of ['Intervention Method → Expression / Composition → Color → Culture / Meaning → Commercial / Transferability','设计介入方法、改变区域、尺度、边缘、Logo角色和远近层级','颜色用于完成方法，不能代替方法','必须尽量直接使用这组色域','一种主工艺和一至两种相容辅助工艺','除明确的精准极简方法外，纯改色','一个远看主视觉',d.expression,d.logoStrategy]) assert.ok(text.includes(part),part);
-  for (const part of ['平台中“鞋帮”按设计者实图定义','中底外侧宽带／侧墙','只是可选画布','骨架按一个可选实体家族识别','本稿可以选择其中一至三个有关联的实体家族','未选中的 Logo、文字、骨架、侧墙和裁片保持原图不算遗漏','类似 XA PRO 3D 的原有非金属型号文字','可以随整体设计做完整改色、逐字配色、渐变、光泽反差或完整描边','也可以保持原样','禁止改写或增加文字','金属 Logo 保持原材质','后跟拉环／提带','鞋口线以上的后跟上沿延伸']) assert.ok(text.includes(part),part);
-  for (const part of ['建立互斥表面地图','保护区、受限辅助网面、可选主设计实体表面','一至三个有关联的表面家族作为本稿修改遮罩','网面不占主表面名额','不能因为网面材质规则把相邻构图硬切成突兀空白','丰富度来自主形、层级、尺度、边缘、工艺与配色关系','未选中的可选实体表面完整保持原图','检查选中主遮罩是否完成','不再执行要求整鞋所有可设计面参与的扫描']) assert.ok(text.includes(part),part);
+  for (const part of ['平台中“鞋帮”按设计者实图定义','中底外侧宽带／侧墙','骨架按一个完整实体家族识别','共同组成一个整体设计版图','除明确的精准极简外','有足够面积或路径长度的主设计场','不得用小Logo、细描边或零散小色块代替大图形','未进入当前整体构图的实体可以保持原图','类似 XA PRO 3D 的原有非金属型号文字','可以随整体设计做完整改色、逐字配色、渐变、光泽反差或完整描边','也可以保持原样','禁止改写或增加文字','金属 Logo 保持原材质','后跟拉环／提带','鞋口线以上的后跟上沿延伸']) assert.ok(text.includes(part),part);
+  for (const part of ['建立互斥表面地图','保护区、受限辅助网面、可选主设计实体表面','建立一个整体设计版图','足够大的主场或完整长路径','不得把有表现力的方法缩成谨慎的小点缀','未进入当前整体构图的实体可以保持原图','不能为了减少变化而缩小主场','检查主场是否达到方法要求','不要求无关表面全部参与']) assert.ok(text.includes(part),part);
 });
