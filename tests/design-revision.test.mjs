@@ -64,8 +64,7 @@ test('tongue and collar recovery also updates the current left-outer slot in pla
 test('left-inner always inspects the master while preserving the medial middle', () => {
   assert.match(page, /needsLeftInner = leftInnerNeedsRendering\(draft\.dna\)/);
   assert.doesNotMatch(page, /finishedViews\[index\]\.id === 'left_inner' && !needsLeftInner/);
-  assert.match(page, /左内侧可见延续：需要生成并检查左外侧主稿/);
-  assert.match(page, /左内侧鞋中间、内侧Logo、承载裁片、鞋眼片中段/);
+  assert.match(page, /mode: 'view',[\s\S]{0,180}styleDirective: '',[\s\S]{0,80}dna: ''/);
   assert.match(page, /leftInnerMode: index === 1 \? 'generated'/);
   assert.match(page, /index === 1 && d\.leftInnerMode !== 'generated'/);
 });
@@ -80,14 +79,15 @@ test('top view runs first and any returned image remains visible', () => {
   assert.match(page, /成图已直接展示，请人工判断是否采用/);
 });
 
-test('post-generation geometry and similarity checks never reject or regenerate a returned image', () => {
+test('post-generation design quality may trigger one bounded master retry', () => {
   assert.doesNotMatch(page, /QualityAttemptBudget/);
   assert.doesNotMatch(page, /PRIOR ATTEMPT REJECTED/);
   assert.match(page, /const image = await callDesignApi\(fields, files\)/);
   assert.match(page, /return image/);
-  assert.match(page, /系统检测到本稿与同批方案可能相似；成图已直接展示/);
+  assert.match(page, /REJECTED QUALITY ATTEMPT/);
+  assert.match(page, /REJECTED DUPLICATE ATTEMPT/);
   assert.doesNotMatch(page, /构图区域或实际强调色过于相似，已拒收/);
-  assert.match(page, /认证风格/);
+  assert.match(page, /自动质量重做未返回，已保留首稿/);
 });
 
 test('visible recovery preset and release log name every newly protected edge', () => {
@@ -117,7 +117,7 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
 });
 
 test('provider pressure is staggered and failures explain their actual stage', () => {
-  assert.match(page, /开发日志 <span>V3\.15<\/span>/);
+  assert.match(page, /开发日志 <span>V3\.16<\/span>/);
   assert.match(page, /RELAY_PRESSURE_COOLDOWN_MS = 30 \* 1000/);
   assert.match(page, /RELAY_PRESSURE_STAGGER_MS = 12 \* 1000/);
   assert.match(page, /noteRelayPressure\(response\.status, response\)/);

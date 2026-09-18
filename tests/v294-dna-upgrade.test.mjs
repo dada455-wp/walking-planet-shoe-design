@@ -27,10 +27,10 @@ test('the upgraded reference set restores the previously missing visual directio
 });
 
 test('reference evidence feeds one intervention while palette and craft preserve their roles', () => {
-  assert.match(page, /本稿批次独占设计介入方法=/);
+  assert.match(page, /主设计动作=/);
   assert.match(page, /配色只由本稿配色DNA决定/);
-  assert.match(page, /辅助风格可以贡献一个真实可见的次级形态、工艺层、Logo关系或近看细节/);
-  assert.match(page, /颜料执行工艺=/);
+  assert.match(page, /辅助风格职责/);
+  assert.match(page, /颜料工艺=/);
   const v311 = readFileSync(new URL('../drizzle/0038_v311_intervention_method_randomization.sql', import.meta.url), 'utf8');
   assert.match(v311, /一个主介入方法；一个远看主亮点；一个近看层级/);
 });

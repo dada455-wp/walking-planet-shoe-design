@@ -40,7 +40,10 @@ test('five and ten draft batches receive distinct intervention identities and br
   assert.equal(new Set(ten.map(item => item.key)).size, 10);
   assert.ok(new Set(five.map(item => item.interventionFamily)).size >= 4);
   assert.ok(new Set(ten.map(item => item.interventionFamily)).size >= 7);
-  assert.ok(five.filter(item => item.allowsColorOnly).length <= 1);
+  assert.equal(five.filter(item => item.allowsColorOnly).length, 0);
+  assert.ok(ten.filter(item => item.allowsColorOnly).length <= 1);
+  assert.equal(five.filter(compositionUsesBroadColorField).length, 3);
+  assert.equal(ten.filter(compositionUsesBroadColorField).length, 5);
   const next = buildBatchCompositionPlan(3, cyclingRandom(), new Set(five.map(item => item.key)));
   assert.ok(next.every(item => !five.some(previous => previous.key === item.key)));
 });

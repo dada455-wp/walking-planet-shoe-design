@@ -105,9 +105,9 @@ test('generation sets the primary style and emotion before compatible supporting
   assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources, supportingStylePlan\.map/);
   assert.match(page, /const compositionPlan = buildBatchCompositionPlan\(count, randomIndex, recentlyUsedCompositions\)/);
   assert.match(page, /const visualReferencePlan = buildBatchReferencePlan\(inspirationLibrary, count, randomIndex, recentlyUsedReferenceKeys, stylePlan\.map\(style => style\.name\)\)/);
-  assert.match(page, /批次独占设计介入方法=/);
+  assert.match(page, /主设计动作=/);
   assert.doesNotMatch(page, /rawColorReferencePlan|assignedColorReference|colorReferencePlan/);
-  assert.match(page, /再读取原鞋主色建立一套协调主辅强调色/);
+  assert.match(page, /compactColorDnaPrompt/);
   assert.doesNotMatch(page, /const compatibleReferences =/);
   assert.doesNotMatch(page, /buildBatchDiversityPlan\(count/);
   assert.match(page, /styleDirective/);
@@ -116,11 +116,10 @@ test('generation sets the primary style and emotion before compatible supporting
   assert.match(page, /artisticNamesByStyle/);
   assert.match(page, /artisticNameFinishes/);
   assert.doesNotMatch(page, /nameStarts|nameEnds/);
-  assert.match(page, /统一生成流程：1分析原始左外侧鞋型和材料，逐块建立互斥表面地图/);
-  assert.match(page, /冲突时在允许区域内重新放大或重新落位主形/);
-  assert.match(page, /主风格情绪与个性=/);
-  assert.match(page, /本稿总风格数=/);
-  assert.match(page, /每个辅助风格承担一个不重复的可见职责/);
+  assert.match(page, /主设计任务卡/);
+  assert.match(page, /成稿证据固定为三层/);
+  assert.match(page, /消费者个性与情绪=/);
+  assert.match(page, /辅助风格职责/);
   assert.equal(designEmergenceAxes.length, 6);
   assert.equal(pickDesignEmergenceAxis(() => 5).name, '意义转译');
   assert.match(migration, /V2\.48 五十一组原鞋到成品参考提炼规则/);

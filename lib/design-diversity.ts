@@ -73,3 +73,8 @@ export function changeMaskSimilarity(left: Uint8Array, right: Uint8Array) {
   }
   return union ? intersection / union : 1;
 }
+
+export function changeMaskCoverage(mask: Uint8Array) {
+  if (!mask.length) return 0;
+  return mask.reduce((sum, value) => sum + (value ? 1 : 0), 0) / mask.length;
+}

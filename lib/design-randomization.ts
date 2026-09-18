@@ -139,21 +139,23 @@ export function buildBatchCompositionPlan(
   const source = unused.length >= Math.min(count, designCompositionIdentities.length)
     ? unused
     : designCompositionIdentities;
-  const familyGroups = new Map<string, DesignCompositionIdentity[]>();
-  for (const item of shuffled(source, randomIndex)) {
-    const group = familyGroups.get(item.interventionFamily) || [];
-    group.push(item);
-    familyGroups.set(item.interventionFamily, group);
-  }
-  const familyOrder = shuffled([...familyGroups.keys()], randomIndex);
-  const selected: DesignCompositionIdentity[] = [];
-  for (const family of familyOrder) {
-    const candidate = familyGroups.get(family)?.shift();
-    if (candidate) selected.push(candidate);
-    if (selected.length === Math.min(count, source.length)) break;
-  }
-  const remaining = shuffled([...familyGroups.values()].flat(), randomIndex);
-  selected.push(...remaining.slice(0, Math.min(count, source.length) - selected.length));
+  const total = Math.max(0, Math.floor(count));
+  if (!total) return [];
+  const minimalLimit = total >= 10 ? Math.max(1, Math.floor(total / 10)) : 0;
+  const minimal = shuffled(source.filter(item => item.allowsColorOnly), randomIndex).slice(0, minimalLimit);
+  const expressive = source.filter(item => !item.allowsColorOnly);
+  // The agreed review ratio is three broad compositions in five drafts and five
+  // in ten. Larger and smaller batches keep the same roughly half-batch rule.
+  const broadTarget = Math.min(expressive.length, Math.ceil(total / 2));
+  const broad = shuffled(expressive.filter(compositionUsesBroadColorField), randomIndex);
+  const other = shuffled(expressive.filter(item => !compositionUsesBroadColorField(item)), randomIndex);
+  const selected: DesignCompositionIdentity[] = [
+    ...broad.slice(0, broadTarget),
+    ...other.slice(0, Math.max(0, total - minimal.length - broadTarget)),
+    ...minimal,
+  ];
+  const selectedKeys = new Set(selected.map(item => item.key));
+  selected.push(...shuffled(source.filter(item => !selectedKeys.has(item.key)), randomIndex).slice(0, total - selected.length));
   const result: DesignCompositionIdentity[] = [];
   while (result.length < count) result.push(...shuffled(selected, randomIndex).slice(0, count - result.length));
   return result;

@@ -58,24 +58,18 @@ test('manual design-direction controls and recovered direction overrides are rem
 
 test('generation follows one automatic decision chain and material only defines surface boundaries', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
-  assert.match(page, /hasEligibleWholePanelSurface/);
-  assert.match(page, /统一生成流程：1分析原始左外侧鞋型和材料，逐块建立互斥表面地图/);
-  assert.match(page, /最高保护区、受限辅助网面、可选主设计实体表面/);
-  assert.match(page, /2从批次计划确定一个独占设计介入方法/);
-  assert.match(page, /3确定主风格、消费者个性主张和核心情绪，再读取原鞋主色/);
-  assert.match(page, /4按介入方法建立整体设计版图/);
-  assert.match(page, /除精准极简外必须选择一个完整大主场或长路径/);
-  assert.match(page, /5相邻主设计经过网面时/);
-  assert.match(page, /6加入二至三个相容辅助风格/);
-  assert.match(page, /辅助风格，每个风格贡献一个可见的次级形态、配色、工艺层或近看细节/);
-  assert.match(page, /一套协调主辅强调色/);
-  assert.match(page, /8从喷、画、涂、撒中选择主方法和相容辅助方法/);
-  assert.match(page, /真实开放网面／飞织／开放针织是受限辅助延伸面/);
-  assert.match(page, /9检查缩略图和三米距离是否已有明显整体变化/);
-  assert.match(page, /冲突时在允许区域内重新放大或重新落位主形/);
-  assert.match(page, /材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图/);
+  const colors = readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8');
+  assert.match(page, /主设计任务卡/);
+  assert.match(page, /主设计动作=/);
+  assert.match(page, /成稿证据固定为三层/);
+  assert.match(page, /消费者个性与情绪=/);
+  assert.match(colors, /配色任务：原鞋主色=/);
+  assert.match(page, /辅助风格职责/);
+  assert.match(page, /颜料工艺=/);
+  assert.match(page, /设计者确认材质=/);
+  assert.doesNotMatch(page, /统一生成流程：1分析原始左外侧鞋型和材料/);
   assert.doesNotMatch(page, /materialCompatibleTechniques|directionPrompt\(direction\)|audienceCandidatesForDirection/);
-  assert.match(page, /任何品牌的快速鞋带、细绳锁扣、弹性速系与旋钮钢索系统都保持上传原样/);
+  assert.match(readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8'), /quick-lace systems remain original/);
 });
 
 test('compact upload styles remain after the obsolete direction workspace is deleted', () => {

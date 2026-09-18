@@ -183,6 +183,21 @@ export function colorDnaPrompt(
   return `配色是风格落地的第一视觉层。风格主色系方向=${styleColorDirection || '由主风格情绪与原鞋主色共同确定'}；这是一组可变化的综合色彩关系，不是每次照抄的固定色号。先从该方向与原鞋主色中确定一个核心主色系，再增加相容的辅助色、强调色或缓冲色，形成完整配色；禁止先画风格名称对应的物件再找颜色填充。配色来源=${color.sourceLabel || '认证配色库'}；配色种子=${color.name}；原鞋主色=${originalColorEvidence || (detectedBase === 'black' ? '黑／深色主底' : detectedBase === 'white' ? '白／浅色主底' : '从原图识别的非纯黑白主色')}。原鞋主色是本稿配色体系的强制锚点，也是允许直接使用、保留、加深或提亮的已知颜色；即使它没有列在参考资料中，也不属于资料外新色。先决定原鞋主色在本稿中承担主色、辅助色、缓冲色或留白底色，再从已认证候选色中选择兼容颜色；可采用同色延伸、邻近色丰富、冷暖或明度对比、互补强调四类关系中的一种，不能同时混用多套关系。候选色=${color.colors}；资料中的色彩关系=${color.colorRelation || color.ratio}；参考面积关系=${color.ratio}。${selection}颜色资料拥有独立来源，可以与相容风格交叉重组，但所有风格共用这一套完整配色；辅助风格不能各自带入一套新颜色，风格数量也不等于颜色数量。最终颜色、比例和落位必须共同强化主风格、辅助风格与目标情绪，不继承任何固定整套组合。落位原则=${color.placement}；可选表达线索=${color.finish}。普通资料重组除原鞋已存在颜色外不得发明资料外的新色；仅当本稿明确标记为 GRADUAL-LIBRARY-EXTENSION 时，才可增加一种与原鞋主色或候选色相邻的综合色，或只改变一次主辅、明暗关系，并保持资料血缘清楚。表达线索只用于实现已经形成的设计。${coverageRule}项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
 }
 
+export function compactColorDnaPrompt(
+  color: ColorDna,
+  detectedBase: ShoeBaseTone,
+  originalColorEvidence = '',
+  styleColorDirection = '',
+) {
+  const relation = color.selectionMode === 'single-accent'
+    ? '单一强调色：一个关键色，其余由原鞋色、明暗和材质承托'
+    : color.selectionMode === 'two-color'
+      ? '双色关系：明确主辅、冷暖或明度角色'
+      : '多色层级：三种或以上有依据的颜色，分清主色、辅助色和少量强调色';
+  const base = originalColorEvidence || (detectedBase === 'black' ? '黑／深色主底' : detectedBase === 'white' ? '白／浅色主底' : '从原图识别的主色');
+  return `配色任务：原鞋主色=${base}，风格色系=${styleColorDirection || '由主风格情绪确定'}，配色种子=${color.name}（${color.sourceLabel || '认证配色库'}），候选色=${color.colors}，关系=${color.colorRelation || color.ratio}，模式=${relation}。先决定原鞋主色承担主色、辅助、缓冲或留白，再只用这一套色盘完成构图；辅助风格不得另带色盘，禁止逐裁片平均分色。参考落位=${color.placement}；表面线索=${color.finish}。Tiffany蓝已获颜色使用许可，但不得添加对应品牌文字或商标。`;
+}
+
 export function colorDistributionSimilarity(left: ArrayLike<number>, right: ArrayLike<number>) {
   if (left.length !== right.length || !left.length) return 0;
   let dot = 0, leftNorm = 0, rightNorm = 0;

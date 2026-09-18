@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildBatchDiversityPlan, changeMaskSimilarity, designDiversityFamilies } from '../lib/design-diversity.ts';
+import { buildBatchDiversityPlan, changeMaskCoverage, changeMaskSimilarity, designDiversityFamilies } from '../lib/design-diversity.ts';
 
 const cyclingRandom = () => {
   let value = 0;
@@ -40,16 +40,18 @@ test('change-mask similarity ignores color names and compares where the design c
   assert.equal(changeMaskSimilarity(Uint8Array.from([1, 1, 0, 0]), Uint8Array.from([1, 1, 0, 0])), 1);
   assert.equal(changeMaskSimilarity(Uint8Array.from([1, 1, 0, 0]), Uint8Array.from([0, 0, 1, 1])), 0);
   assert.equal(changeMaskSimilarity(Uint8Array.from([1, 1, 1, 0]), Uint8Array.from([1, 1, 0, 0])), 2 / 3);
+  assert.equal(changeMaskCoverage(Uint8Array.from([1, 1, 0, 0])), 0.5);
 });
 
-test('generation keeps sibling similarity as a non-blocking advisory', () => {
+test('generation retries once when the result is too weak or duplicates both layout and color', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   const route = readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8');
   assert.doesNotMatch(page, /const diversityPlan = buildBatchDiversityPlan\(count, randomIndex\)/);
   assert.match(page, /认证风格/);
   assert.match(page, /changeMaskSimilarity\(existing, changeMask\) >= 0\.8/);
-  assert.match(page, /系统检测到本稿与同批方案可能相似；成图已直接展示/);
+  assert.match(page, /changeMaskCoverage\(changeMask\) < 0\.075/);
+  assert.match(page, /构图和配色同时近似，正在自动换构图重做一次/);
+  assert.match(page, /自动质量重做未返回，已保留首稿/);
   assert.doesNotMatch(page, /构图区域或实际强调色过于相似，已拒收/);
-  assert.match(route, /LIBRARY-GROUNDED DESIGN BRIEF/);
-  assert.match(route, /GRADUAL-LIBRARY-EXTENSION/);
+  assert.match(route, /MASTER CREATIVE TASK CARD/);
 });

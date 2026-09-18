@@ -16,8 +16,8 @@ test('certified designs lead each batch and exploration grows gradually', () => 
   assert.match(page, /创作模式=GRADUAL-LIBRARY-EXTENSION/);
   assert.match(page, /可交叉重组的独立种子/);
   assert.match(page, /渐进变化一次/);
-  assert.match(route, /LIBRARY-GROUNDED DESIGN BRIEF/);
-  assert.match(route, /keeps that lineage and changes the named axis/);
+  assert.match(route, /MASTER CREATIVE TASK CARD/);
+  assert.match(route, /execute this card visibly/);
 });
 
 test('approved style, color, theme and references remain the foundation', () => {
@@ -34,10 +34,10 @@ test('approved style, color, theme and references remain the foundation', () => 
 test('finished work must contain an intervention signature beyond color matching', () => {
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
-  for (const phrase of ['清楚主色系', '综合色彩层级', '远看主亮点', 'Logo或鞋帮与整体的关系', '本稿不具备纯改色资格'])
+  for (const phrase of ['远看主亮点', '清楚辅助关系', '近看边缘', '本稿不具备纯改色资格'])
     assert.ok(page.includes(phrase), phrase);
-  assert.match(route, /color-area proportion and finish alone are insufficient/i);
-  assert.match(route, /a distant signature and close-view evidence/i);
+  assert.match(route, /palette swap, ordinary panel recolor, uniform gradient, tiny accent or isolated outline is an unfinished result/i);
+  assert.match(route, /hero design action.*supporting surface relationship.*close-view evidence/is);
 });
 
 test('physical rules stay in one production boundary and do not choose creativity', () => {
@@ -59,11 +59,9 @@ test('physical rules stay in one production boundary and do not choose creativit
   assert.match(route, /OPEN-MESH SUPPORTING-CONTINUATION LIMIT — FINAL MATERIAL PRIORITY/);
   assert.match(route, /Do not leave an artificial blank gap solely because the material changes to mesh/);
   assert.match(route, /never the primary canvas/);
-  assert.match(page, /实体骨架、非金属Logo、原有型号文字、品牌条纹、侧墙与其他适配实体面共同组成候选主设计面/);
-  assert.match(page, /按本稿介入方法建立一个整体设计版图/);
-  assert.match(page, /不能为了少改而把大图形、整片分区、跨裁片喷绘、骨架路径、Logo主导或侧墙叙事缩成小点缀/);
-  assert.match(page, /表面优先级固定为：A鞋舌、鞋舌标签、鞋口包边与上沿/);
-  assert.match(page, /检查缩略图和三米距离是否已有明显整体变化/);
+  assert.match(page, /设计者确认材质=/);
+  assert.match(page, /不得用小Logo、细描边、少量喷点或几块小色块代替主设计动作/);
+  assert.doesNotMatch(page, /表面优先级固定为：A鞋舌/);
   assert.doesNotMatch(route, /surfaceCompletion|surfaceRecolorPriority|COMPLETE OUTER SURFACE MAP/);
   assert.doesNotMatch(active, /COMPLETE-OUTER-SURFACE-MAP/);
 });
@@ -73,7 +71,7 @@ test('old drafts keep their approved combination and expression remains subordin
   const route = read('app/api/design/route.ts');
   assert.match(page, /LIBRARY-RECOMBINATION\|GRADUAL-LIBRARY-EXTENSION/);
   assert.match(page, /现有稿不强制重新发明主题/);
-  assert.match(page, /颜料执行工艺=/);
-  assert.match(route, /Use a primary paint method plus the compatible supporting method/i);
-  assert.match(route, /may not become unrelated themes/i);
+  assert.match(page, /颜料工艺=/);
+  assert.match(route, /last apply the one coordinated palette and named paint methods/i);
+  assert.match(route, /Supporting styles enrich the same artwork/i);
 });

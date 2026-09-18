@@ -41,14 +41,14 @@ test('minimal work stays restrained while expressive interventions require a vis
 });
 
 test('material and finish responsibilities stay separate', () => {
-  assert.match(page, /颜料执行工艺=/);
-  assert.match(page, /金色、银色、电镀观感、珠光、渐变、做旧和泼墨属于表面工艺/);
+  assert.match(page, /颜料工艺=/);
+  assert.match(page, /先完成主设计动作，再用配色和工艺把它做完整/);
   assert.match(route, /surface finishes, never material substitutions/i);
 });
 
 test('non-metal logos and model wordmarks are optional coordinated surfaces', () => {
-  assert.match(page, /wholePanelMode = hasEligibleWholePanelSurface && compositionUsesBroadColorField\(compositionIdentity\)/);
-  assert.match(colorDna, /当前构图允许大色面/);
+  assert.match(page, /主设计动作=.*compositionIdentity\.name/);
+  assert.match(colorDna, /compactColorDnaPrompt/);
   assert.match(page, /类似XA PRO 3D的原有型号文字与品牌条纹是可选设计面/);
   assert.match(page, /未选中时完整复制原图，不算遗漏/);
   assert.match(route, /existing model wordmark/i);
