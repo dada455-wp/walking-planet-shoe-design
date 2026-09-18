@@ -66,9 +66,10 @@ test('Gothic is a color-open form language with optional simple abstract symbols
   assert.equal(pickOptionalGothicMotif(['浪漫'], () => 1), undefined);
 });
 
-test('paint execution uses spray, draw, coat and sprinkle with one primary and at most one helper', () => {
+test('paint execution uses spray, draw, coat and sprinkle with a primary and a supporting layer for expressive work', () => {
   assert.deepEqual(paintApplicationMethods.map(item => item.name), ['喷', '画', '涂', '撒']);
-  const primaryOnly = choosePaintApplicationPlan(() => 0);
+  let minimalCall = 0;
+  const primaryOnly = choosePaintApplicationPlan(() => minimalCall++ === 0 ? 0 : 1, true);
   assert.match(primaryOnly, /主方法=喷/);
   assert.match(primaryOnly, /无辅助方法/);
   let call = 0;
@@ -79,17 +80,17 @@ test('paint execution uses spray, draw, coat and sprinkle with one primary and a
   assert.equal((paired.match(/辅助方法=/g) || []).length, 1);
 });
 
-test('styles lead with coordinated color systems and symbols remain composition-dependent', () => {
+test('styles lead with coordinated color systems and symbols follow the intervention method', () => {
   const mountain = designStyleThemes.find(style => style.name === '山系');
   assert.match(mountain.paletteDirection, /确定一个主色系/);
   assert.match(mountain.paletteDirection, /二至三种/);
   assert.match(mountain.forbidden, /禁止画山峰、山脉、等高线、地貌/);
   assert.doesNotMatch(mountain.visualLanguage, /地形层级|户外路径/);
-  assert.equal(decideOptionalStyleSymbol('single-hero', () => 0).enabled, false);
-  assert.equal(decideOptionalStyleSymbol('cluster-dispersal', () => 1).enabled, false);
-  const enabled = decideOptionalStyleSymbol('cluster-dispersal', () => 0);
+  assert.equal(decideOptionalStyleSymbol('none', () => 0).enabled, false);
+  assert.equal(decideOptionalStyleSymbol('optional', () => 0).enabled, false);
+  const enabled = decideOptionalStyleSymbol('required', () => 0);
   assert.equal(enabled.enabled, true);
-  assert.match(enabled.instruction, /至多一组简单抽象符号/);
+  assert.match(enabled.instruction, /必须使用一组原创/);
 });
 
 test('generation sets the primary style and emotion before compatible supporting styles and color', () => {
@@ -104,9 +105,9 @@ test('generation sets the primary style and emotion before compatible supporting
   assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources, supportingStylePlan\.map/);
   assert.match(page, /const compositionPlan = buildBatchCompositionPlan\(count, randomIndex, recentlyUsedCompositions\)/);
   assert.match(page, /const visualReferencePlan = buildBatchReferencePlan\(inspirationLibrary, count, randomIndex, recentlyUsedReferenceKeys, stylePlan\.map\(style => style\.name\)\)/);
-  assert.match(page, /批次独占构图=/);
+  assert.match(page, /批次独占设计介入方法=/);
   assert.doesNotMatch(page, /rawColorReferencePlan|assignedColorReference|colorReferencePlan/);
-  assert.match(page, /按主风格先确定一个核心主色系，再从每日趋势和认证配色资料中增加相容的辅助色、强调色或缓冲色/);
+  assert.match(page, /再读取原鞋主色建立一套协调主辅强调色/);
   assert.doesNotMatch(page, /const compatibleReferences =/);
   assert.doesNotMatch(page, /buildBatchDiversityPlan\(count/);
   assert.match(page, /styleDirective/);
@@ -116,10 +117,10 @@ test('generation sets the primary style and emotion before compatible supporting
   assert.match(page, /artisticNameFinishes/);
   assert.doesNotMatch(page, /nameStarts|nameEnds/);
   assert.match(page, /统一生成流程：1分析原始左外侧鞋型和材料，逐块建立互斥表面地图/);
-  assert.match(page, /发生冲突时依次保留保护区与网面底色锁定、原鞋结构、骨架与Logo参与/);
+  assert.match(page, /冲突时保留真实结构和材质边界，再重做创意落位/);
   assert.match(page, /主风格情绪与个性=/);
   assert.match(page, /本稿总风格数=/);
-  assert.match(page, /每个辅助风格只承担一个不重复职责/);
+  assert.match(page, /每个辅助风格承担一个不重复的可见职责/);
   assert.equal(designEmergenceAxes.length, 6);
   assert.equal(pickDesignEmergenceAxis(() => 5).name, '意义转译');
   assert.match(migration, /V2\.48 五十一组原鞋到成品参考提炼规则/);

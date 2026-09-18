@@ -17,7 +17,7 @@ test('certified designs lead each batch and exploration grows gradually', () => 
   assert.match(page, /可交叉重组的独立种子/);
   assert.match(page, /渐进变化一次/);
   assert.match(route, /LIBRARY-GROUNDED DESIGN BRIEF/);
-  assert.match(route, /change only the one named axis/);
+  assert.match(route, /keeps that lineage and changes the named axis/);
 });
 
 test('approved style, color, theme and references remain the foundation', () => {
@@ -31,13 +31,13 @@ test('approved style, color, theme and references remain the foundation', () => 
   assert.doesNotMatch(page, /const conceptModes|const audienceProfiles|const symbolFamilies|const toeTreatments|const wholePanelUpperSystems|const styleSystems|const palettes/);
 });
 
-test('finished work must contain design structure beyond color matching', () => {
+test('finished work must contain an intervention signature beyond color matching', () => {
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
-  for (const phrase of ['清楚主色系', '综合色彩层级', '至少一处辅助呼应', 'Logo 或鞋帮与整体的设计关系', '完整配色、色面比例、边界、留白和材质光泽可以独立完成设计'])
+  for (const phrase of ['清楚主色系', '综合色彩层级', '远看主亮点', 'Logo或鞋帮与整体的关系', '本稿不具备纯改色资格'])
     assert.ok(page.includes(phrase), phrase);
-  assert.match(route, /A complete design may be resolved through color-area proportion, exact boundaries, negative space, finish and Logo relationship without any symbol/i);
-  assert.match(route, /a clear primary field, a secondary response, an integrated Logo or sidewall relationship and close-view hierarchy/i);
+  assert.match(route, /color-area proportion and finish alone are insufficient/i);
+  assert.match(route, /a distant signature and close-view evidence/i);
 });
 
 test('physical rules stay in one production boundary and do not choose creativity', () => {
@@ -55,10 +55,10 @@ test('physical rules stay in one production boundary and do not choose creativit
   assert.match(route, /connected cage with many strips counts as one family/);
   assert.match(route, /True open mesh and open knit keep the uploaded base hue, lightness, saturation and overall color distribution/);
   assert.match(route, /OPEN-MESH BASE-COLOR LOCK — FINAL MATERIAL PRIORITY/);
-  assert.match(page, /全部相连条带按一组完整可设计表面计算/);
-  assert.match(page, /不能成为整组原色留白/);
+  assert.match(page, /覆盖网面的非金属骨架按完整实体家族参与/);
+  assert.match(page, /必须参与设计/);
   assert.match(page, /表面优先级固定为：A保护区完全复制原图/);
-  assert.match(page, /开放网面是否整体偏色/);
+  assert.match(page, /检查生产边界、网面底色、骨架与Logo参与/);
   assert.doesNotMatch(route, /surfaceCompletion|surfaceRecolorPriority|COMPLETE OUTER SURFACE MAP/);
   assert.doesNotMatch(active, /COMPLETE-OUTER-SURFACE-MAP/);
 });
@@ -69,6 +69,6 @@ test('old drafts keep their approved combination and expression remains subordin
   assert.match(page, /LIBRARY-RECOMBINATION\|GRADUAL-LIBRARY-EXTENSION/);
   assert.match(page, /现有稿不强制重新发明主题/);
   assert.match(page, /颜料执行工艺=/);
-  assert.match(route, /Expression methods are selected only after the design exists/);
-  assert.match(route, /add unrelated filler merely to look complex/i);
+  assert.match(route, /Use a primary paint method plus the compatible supporting method/i);
+  assert.match(route, /may not become unrelated themes/i);
 });

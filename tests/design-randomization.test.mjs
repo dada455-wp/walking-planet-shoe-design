@@ -33,21 +33,24 @@ test('visual references use complete DNA and avoid repeated semantic composition
   assert.ok(plan.every(item => !['材质说明', '空结构'].includes(item.name)));
 });
 
-test('five and ten draft batches receive distinct shuffled composition identities', () => {
+test('five and ten draft batches receive distinct intervention identities and broad method coverage', () => {
   const five = buildBatchCompositionPlan(5, cyclingRandom());
   const ten = buildBatchCompositionPlan(10, cyclingRandom());
   assert.equal(new Set(five.map(item => item.key)).size, 5);
   assert.equal(new Set(ten.map(item => item.key)).size, 10);
+  assert.ok(new Set(five.map(item => item.interventionFamily)).size >= 4);
+  assert.ok(new Set(ten.map(item => item.interventionFamily)).size >= 7);
+  assert.ok(five.filter(item => item.allowsColorOnly).length <= 1);
   const next = buildBatchCompositionPlan(3, cyclingRandom(), new Set(five.map(item => item.key)));
   assert.ok(next.every(item => !five.some(previous => previous.key === item.key)));
 });
 
 test('broad color fields are authorized by composition instead of material availability alone', () => {
   const byKey = new Map(designCompositionIdentities.map(item => [item.key, item]));
-  for (const key of ['single-hero', 'midfoot-stage', 'upper-sidewall-stack', 'long-horizontal', 'negative-space', 'structural-path']) {
+  for (const key of ['panel-architecture', 'logo-led-identity', 'structural-cage-lead', 'sidewall-story', 'directional-gradient', 'negative-space-cut']) {
     assert.equal(compositionUsesBroadColorField(byKey.get(key)), true, key);
   }
-  for (const key of ['forefoot-launch', 'rear-gravity', 'diagonal-motion', 'logo-orbit', 'cluster-dispersal', 'paired-tension']) {
+  for (const key of ['hero-graphic-canvas', 'gesture-spray', 'patina-layering', 'material-finish-contrast', 'motif-field', 'fore-rear-dialogue', 'micro-macro-hierarchy', 'minimal-precision']) {
     assert.equal(compositionUsesBroadColorField(byKey.get(key)), false, key);
   }
 });

@@ -249,8 +249,8 @@ test('project DNA generator validates colors and preserves legacy parser safegua
   assert.match(dna.regionAnalysis.find((item) => item.region === '中腰／Logo 区').technique, /渐变|手绘|遮罩/);
   assert.match(dna.regionAnalysis.find((item) => item.region === '后腰外侧').technique, /做旧|喷点/);
   assert.match(dna.innovationDirections.join(''), /历史记录之外的新因素/);
-  assert.match(globalThis.__libraryDna.designDnaPrompt(dna.designDna), /一个主构图和一种材质表面修饰/);
-  assert.match(readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8'), /recombine the approved palette, style, theme and reference evidence/);
+  assert.match(globalThis.__libraryDna.designDnaPrompt(dna.designDna), /一种主工艺和一至两种相容辅助工艺/);
+  assert.match(readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8'), /transfer the reference's change logic, scale, region role/);
   assert.match(core.targetShoeStructurePrompt(signals.design), /当前上传原鞋结构.*主要可见部位/);
   assert.match(core.targetShoeStructurePrompt(signals.design), /以原始左外侧图逐块建立完整表面地图/);
   assert.match(core.targetShoeStructurePrompt(signals.design), /高帮低帮与鞋帮厚薄只改变主次，不改变可设计资格/);

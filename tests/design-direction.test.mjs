@@ -100,13 +100,13 @@ test('active generation uses eligible surfaces without old slot systems or techn
   const migration = readFileSync(new URL('../drizzle/0009_v242_bold_whole_panel_design.sql', import.meta.url), 'utf8');
   assert.match(page, /const wholePanelMode = hasEligibleWholePanelSurface/);
   for (const phrase of ['单区焦点系统', '双区主辅系统', '前中后三段系统', '材质焦点系统', '单区渐变系统']) assert.ok(!page.includes(phrase), phrase);
-  assert.match(page, /设计主色面、辅助色面、Logo／鞋帮关系与近看层级/);
+  assert.match(page, /确定主场、辅助、Logo／鞋帮关系和留白/);
   assert.match(page, /材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图/);
   for (const phrase of ['CLEAN TONAL', 'SIGNAL COLOR BREAK', 'PASTEL PANEL SPLIT', 'TONAL LUXURY', 'METALLIC SURFACE']) assert.ok(diversity.includes(phrase), phrase);
   for (const phrase of ['Leather, suede, closed textile, TPU/plastic and non-ground-contact rubber surfaces may carry broad design fields', 'complete central midfoot backing visible between and behind those stripes', 'Preserve the uploaded shoe\'s exact physical structure']) assert.ok(route.includes(phrase), phrase);
   assert.match(page, /\['woven', 'synthetic', 'leather', 'film', 'rubber', 'foam'\]/);
   assert.doesNotMatch(page, /\['woven', 'synthetic', 'leather', 'film', 'rubber', 'foam', 'composite'\]/);
-  for (const phrase of ['MASTER PRODUCTION BOUNDARY', 'must not choose the design', 'Shoe height and side-band thickness change emphasis only, never editable eligibility', 'Expression methods are selected only after the design exists']) assert.ok(route.includes(phrase), phrase);
+  for (const phrase of ['MASTER PRODUCTION BOUNDARY', 'must not choose the design', 'Shoe height and side-band thickness change emphasis only, never editable eligibility', 'Use the assigned INTERVENTION METHOD as the source of visual difference']) assert.ok(route.includes(phrase), phrase);
   for (const phrase of ['整片改色', '整片喷涂', '整片渐变', '跨裁片连续色场', '不能新增、删除或抹平结构']) assert.ok(migration.includes(phrase), phrase);
 });
 

@@ -28,21 +28,27 @@ export type StyleSymbolDecision = {
   instruction: string;
 };
 
-const symbolFriendlyCompositionKeys = new Set(['cluster-dispersal', 'logo-orbit', 'paired-tension']);
-
 export function decideOptionalStyleSymbol(
-  compositionKey: string,
+  symbolMode: 'required' | 'optional' | 'none',
   randomIndex: (length: number) => number,
 ): StyleSymbolDecision {
-  if (!symbolFriendlyCompositionKeys.has(compositionKey) || randomIndex(3) !== 0) {
+  if (symbolMode === 'none') {
     return {
       enabled: false,
-      instruction: '本稿不增加任何风格符号；只用主色系、综合色彩比例、色块面积、边界、留白、明暗、光泽和原鞋结构完成设计',
+      instruction: '本稿采用精准极简，不增加独立符号；必须用精确比例、边界、Logo关系与材质反差留下清楚设计证据，不能变成普通换色',
+    };
+  }
+  if (symbolMode === 'optional' && randomIndex(3) === 0) {
+    return {
+      enabled: false,
+      instruction: '本稿不增加独立符号，但指定设计方法中的主图形、路径、色层、Logo或材质反差仍必须完整实现，不能退回单纯改色',
     };
   }
   return {
     enabled: true,
-    instruction: '本稿可增加至多一组简单抽象符号作为近看细节；符号必须由当前构图自然需要并服务整体配色，不能把风格名称画成具象物件，也不能成为第二主视觉',
+    instruction: symbolMode === 'required'
+      ? '本稿必须使用一组原创、容易用颜料完成的图形或符号语言，按大小、疏密、裁切或方向形成主次；它属于指定设计方法的一部分，不能省略成纯色块'
+      : '本稿可使用一组原创、容易用颜料完成的图形或符号语言作为主形或近看层级；不得复制品牌、角色、艺术家作品或无意义文字',
   };
 }
 
@@ -53,11 +59,11 @@ export const paintApplicationMethods: readonly PaintApplicationMethod[] = [
   { name: '撒', instruction: '以受控甩点、滴点或颗粒喷溅形成局部疏密节奏，只落在指定可设计区域，不平均撒满整鞋' },
 ] as const;
 
-export function choosePaintApplicationPlan(randomIndex: (length: number) => number) {
+export function choosePaintApplicationPlan(randomIndex: (length: number) => number, allowsColorOnly = false) {
   const rawPrimary = randomIndex(paintApplicationMethods.length);
   const primaryIndex = Number.isInteger(rawPrimary) ? Math.max(0, Math.min(paintApplicationMethods.length - 1, rawPrimary)) : 0;
   const primary = paintApplicationMethods[primaryIndex];
-  const withSecondary = randomIndex(3) !== 0;
+  const withSecondary = !allowsColorOnly || randomIndex(2) === 0;
   if (!withSecondary) return `主方法=${primary.name}：${primary.instruction}；无辅助方法`;
   const secondaryCandidates = paintApplicationMethods.filter(method => method.name !== primary.name);
   const rawSecondary = randomIndex(secondaryCandidates.length);

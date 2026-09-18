@@ -294,7 +294,7 @@ test('full-panel master prompt permits one independent focus or several complete
   assert.match(result.prompt, /original brand stripes and their central\/surrounding carrier panels/);
   assert.match(result.prompt, /Closed perforated backing remains editable/);
   assert.match(result.prompt, /Split any permitted mark at gaps without filling or bridging voids/);
-  assert.match(result.prompt, /recombine the approved palette, style, theme and reference evidence/);
+  assert.match(result.prompt, /transfer the reference's change logic, scale, region role, edge language, Logo role and near\/far hierarchy/);
   assert.match(result.prompt, /FINAL NEGATIVE MASK — ZERO DESIGN IS ALLOWED HERE/);
   assert.match(result.prompt, /This negative mask outranks the palette, style, theme, composition and surface-completion instructions/);
 });

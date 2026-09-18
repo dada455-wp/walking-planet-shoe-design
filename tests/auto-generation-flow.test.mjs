@@ -34,10 +34,10 @@ test('temporary service and connection failures are automatically requeued once'
   assert.match(page, /已自动放回队列错峰续跑一次/);
 });
 
-test('a restrained color or material concept is accepted without decorative filler', () => {
-  assert.match(route, /Do not add unrelated filler merely to look complex/i);
-  assert.match(route, /Add a graphic or symbol only when the main style and meaning call for it/i);
-  assert.match(route, /expression methods chosen after the style, color and composition/i);
+test('minimal work stays restrained while expressive interventions require a visible signature', () => {
+  assert.match(route, /Unless it is explicitly MINIMAL-PRECISION/i);
+  assert.match(route, /A palette swap alone is incomplete/i);
+  assert.match(route, /safe original motifs may be abstracted/i);
 });
 
 test('material and finish responsibilities stay separate', () => {
