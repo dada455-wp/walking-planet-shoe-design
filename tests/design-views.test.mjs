@@ -128,10 +128,9 @@ test('legacy draft labels remain inner and all current views lock protected regi
 test('master keeps structure registered without asking for a minimal visual change', () => {
   const prompt = views.targetViewContract('left_outer', 'master');
   assert.match(prompt, /STRUCTURE-REGISTRATION LOCK/);
-  assert.match(prompt, /first map every visible outer surface as editable solid, material-limited or protected/);
-  assert.match(prompt, /Shoe height and side-band thickness change emphasis only, never editable eligibility/);
-  assert.match(prompt, /Assign every significant editable solid region a role as primary, secondary, connected continuation or intentional supporting neutral/);
-  assert.match(prompt, /Do not leave an obvious editable island untouched by omission/);
+  assert.match(prompt, /first map every visible outer surface as eligible solid, material-limited or protected/);
+  assert.match(prompt, /select only one to three related eligible surface families as the edit mask/);
+  assert.match(prompt, /Unselected eligible surfaces remain exactly original and are not incomplete/);
   assert.doesNotMatch(prompt, /perform a minimal in-place edit/);
 });
 
@@ -292,7 +291,7 @@ test('full-panel master prompt permits one independent focus or several complete
   assert.match(result.prompt, /MASTER PRODUCTION BOUNDARY/);
   assert.match(result.prompt, /must not choose the design/);
   assert.match(result.prompt, /original brand stripes and their central\/surrounding carrier panels/);
-  assert.match(result.prompt, /Closed perforated backing remains editable/);
+  assert.match(result.prompt, /Closed perforated backing remains eligible/);
   assert.match(result.prompt, /Split any permitted mark at gaps without filling or bridging voids/);
   assert.match(result.prompt, /transfer the reference's change logic, scale, region role, edge language, Logo role and near\/far hierarchy/);
   assert.match(result.prompt, /FINAL NEGATIVE MASK — ZERO DESIGN IS ALLOWED HERE/);

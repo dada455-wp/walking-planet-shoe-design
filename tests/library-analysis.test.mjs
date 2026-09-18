@@ -252,8 +252,8 @@ test('project DNA generator validates colors and preserves legacy parser safegua
   assert.match(globalThis.__libraryDna.designDnaPrompt(dna.designDna), /一种主工艺和一至两种相容辅助工艺/);
   assert.match(readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8'), /transfer the reference's change logic, scale, region role/);
   assert.match(core.targetShoeStructurePrompt(signals.design), /当前上传原鞋结构.*主要可见部位/);
-  assert.match(core.targetShoeStructurePrompt(signals.design), /以原始左外侧图逐块建立完整表面地图/);
-  assert.match(core.targetShoeStructurePrompt(signals.design), /高帮低帮与鞋帮厚薄只改变主次，不改变可设计资格/);
+  assert.match(core.targetShoeStructurePrompt(signals.design), /以原始左外侧图建立互斥表面地图/);
+  assert.match(core.targetShoeStructurePrompt(signals.design), /只选择一至三个有关联实体家族作为本稿修改遮罩/);
   const highTop = core.projectDesignDNA({ mode: 'paired', name: '高帮篮球鞋样本', note: '', rules: [], signals });
   assert.equal(highTop.shoeType, '高帮／篮球鞋型');
   assert.throws(() => core.projectDesignDNA({ mode: 'paired', name: '', note: '', rules: [], signals: { design: { ...signals.design, colors: [] } } }));

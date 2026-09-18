@@ -76,10 +76,10 @@ test('per-design making plan retains rules and materials, distinguishes spray an
   assert.match(outer, /皮革、合成革、TPU／塑件或非接地橡胶覆件可选择一块完整现有裁片做整片喷涂/);
   assert.match(outer, /网布、飞织和开放针织锁定上传原图底色及整体色彩分布/);
   assert.match(makeProductionPlan({...args, expression: 'Block'}).regions.find(r => r.region === '左右外侧鞋面区域').method, /网布、飞织和开放针织锁定上传原图底色及整体色彩分布/);
-  for (const word of ['麂皮不要大范围喷改色','网布与麂皮','网布 / 飞织 / 开放针织区域','锁定上传原图的网面底色、明暗、饱和度和整体色彩分布','禁止整片改色、全局综合色、统一变暗变亮、大面积渐变','手感、透气、附着和耐折','中底外侧宽带／侧墙','网面外侧实体覆盖骨架','不能整组保持原色，也不能只做极少点缀','外侧中腰中央承载面','不因打孔、条纹间隔或材料缝隙默认留白','跨缝色块、笔触或图形在空隙处断开','条件式前掌整体绑带','高帮、厚底、鞋底大纹路','前掌连续凹槽','任一项缺失、遮挡或不确定就取消绑带','鞋头前包边减少设计','接缝','不预设覆盖率','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
-  for (const word of ['外侧鞋面 Logo／文字','交叉品牌条纹','条纹之间及后方的中腰承载面','条纹周边皮革包边','中底侧墙压印／浮雕 Logo','可分别使用不同颜色','金属 Logo 保留原金属颜色','皮纹、表面纹路、车线','拼写、顺序、间距']) assert.ok(text.includes(word), word);
+  for (const word of ['麂皮不要大范围喷改色','网布与麂皮','网布 / 飞织 / 开放针织区域','锁定上传原图的网面底色、明暗、饱和度和整体色彩分布','禁止整片改色、全局综合色、统一变暗变亮、大面积渐变','只有设计师明确点名','手感、透气、附着和耐折','中底外侧宽带／侧墙','网面外侧实体覆盖骨架','未选中时整组复制原图','外侧中腰中央承载面','不因打孔、条纹间隔或材料缝隙默认留白','跨缝色块、笔触或图形在空隙处断开','条件式前掌整体绑带','高帮、厚底、鞋底大纹路','前掌连续凹槽','任一项缺失、遮挡或不确定就取消绑带','原裁片','后跟拉环／提带','不预设覆盖率','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
+  for (const word of ['外侧鞋面原有 Logo／型号文字','品牌条纹','可选设计表面','完整改色、逐字／逐条配色','金属 Logo 保留原材质','文字内容、拼写、顺序、间距']) assert.ok(text.includes(word), word);
   for (const word of ['先按可见厚度、高度和有效面积确定优先级','宽厚侧墙','细薄、低矮侧墙','不强制作为重点','不得为了扩大画布把细鞋帮画厚']) assert.ok(text.includes(word), word);
-  for (const word of ['整鞋可设计表面完整度','可设计实体、限制表达材质和保护区','高帮、低帮与鞋帮厚薄只决定主次','主视觉、辅助、连续衔接或有意支撑留白','不能因漏识别留下原色孤岛','成品不能呈现只完成一部分的状态']) assert.ok(text.includes(word), word);
+  for (const word of ['本稿选中表面遮罩','一至三个有关联表面家族','未选中的可选表面完整保持原图','丰富度由主形、尺度、边缘、工艺、配色与远近层级完成']) assert.ok(text.includes(word), word);
 });
 
 test('mixed leather and mesh plan keeps whole-panel color on eligible overlays only', () => {
@@ -100,13 +100,13 @@ test('active generation uses eligible surfaces without old slot systems or techn
   const migration = readFileSync(new URL('../drizzle/0009_v242_bold_whole_panel_design.sql', import.meta.url), 'utf8');
   assert.match(page, /const wholePanelMode = hasEligibleWholePanelSurface/);
   for (const phrase of ['单区焦点系统', '双区主辅系统', '前中后三段系统', '材质焦点系统', '单区渐变系统']) assert.ok(!page.includes(phrase), phrase);
-  assert.match(page, /确定主场、辅助、Logo／鞋帮关系和留白/);
+  assert.match(page, /确定主场、辅助和留白/);
   assert.match(page, /材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图/);
   for (const phrase of ['CLEAN TONAL', 'SIGNAL COLOR BREAK', 'PASTEL PANEL SPLIT', 'TONAL LUXURY', 'METALLIC SURFACE']) assert.ok(diversity.includes(phrase), phrase);
-  for (const phrase of ['Leather, suede, closed textile, TPU/plastic and non-ground-contact rubber surfaces may carry broad design fields', 'complete central midfoot backing visible between and behind those stripes', 'Preserve the uploaded shoe\'s exact physical structure']) assert.ok(route.includes(phrase), phrase);
+  for (const phrase of ['Leather, closed textile, TPU/plastic and non-ground-contact rubber surfaces may carry broad design fields when selected', 'original three-stripe or similar brand elements', 'Preserve the uploaded shoe\'s exact physical structure']) assert.ok(route.includes(phrase), phrase);
   assert.match(page, /\['woven', 'synthetic', 'leather', 'film', 'rubber', 'foam'\]/);
   assert.doesNotMatch(page, /\['woven', 'synthetic', 'leather', 'film', 'rubber', 'foam', 'composite'\]/);
-  for (const phrase of ['MASTER PRODUCTION BOUNDARY', 'must not choose the design', 'Shoe height and side-band thickness change emphasis only, never editable eligibility', 'Use the assigned INTERVENTION METHOD as the source of visual difference']) assert.ok(route.includes(phrase), phrase);
+  for (const phrase of ['MASTER PRODUCTION BOUNDARY', 'must not choose the design', 'Eligibility is permission, not an instruction to change every surface', 'Use the assigned INTERVENTION METHOD as the source of visual difference']) assert.ok(route.includes(phrase), phrase);
   for (const phrase of ['整片改色', '整片喷涂', '整片渐变', '跨裁片连续色场', '不能新增、删除或抹平结构']) assert.ok(migration.includes(phrase), phrase);
 });
 

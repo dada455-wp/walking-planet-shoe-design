@@ -32,7 +32,7 @@ test('black and white shoes each receive ten distinct premium color DNAs', () =>
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /已取得Tiffany蓝颜色使用许可/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black'), /颜色许可不等于品牌标识许可/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', true), /当前构图允许大色面/);
-  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', true), /一至两块适配实体裁片/);
+  assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', true), /一至三块适配实体表面家族/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', false), /禁止把全鞋或全部皮革统一改色/);
   assert.equal(colorDistributionSimilarity([1, 0, 0], [1, 0, 0]), 1);
   assert.equal(colorDistributionSimilarity([1, 0, 0], [0, 1, 0]), 0);

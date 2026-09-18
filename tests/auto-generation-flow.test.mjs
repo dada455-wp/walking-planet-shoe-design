@@ -46,12 +46,13 @@ test('material and finish responsibilities stay separate', () => {
   assert.match(route, /surface finishes, never material substitutions/i);
 });
 
-test('non-metal logos participate while broad recolor remains composition-scoped', () => {
+test('non-metal logos and model wordmarks are optional coordinated surfaces', () => {
   assert.match(page, /wholePanelMode = hasEligibleWholePanelSurface && compositionUsesBroadColorField\(compositionIdentity\)/);
   assert.match(colorDna, /当前构图允许大色面/);
-  assert.match(page, /不能因“保持品牌”“负形留白”或周围大面积改色而保留成未设计的原色岛/);
-  assert.match(page, /非金属Logo不是保护区/);
-  assert.match(route, /A prominent non-metal Logo must visibly participate/i);
-  assert.match(route, /never a protected blank or untouched original-color island/i);
+  assert.match(page, /类似XA PRO 3D的原有型号文字与品牌条纹是可选设计面/);
+  assert.match(page, /未选中时完整复制原图，不算遗漏/);
+  assert.match(route, /existing model wordmark/i);
+  assert.match(route, /They are never mandatory/i);
+  assert.match(route, /Never erase, rewrite, add, substitute or deform text/i);
   assert.match(route, /never wash the entire upper or every leather panel into one replacement base color/i);
 });
