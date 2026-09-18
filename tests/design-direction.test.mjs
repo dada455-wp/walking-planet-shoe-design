@@ -74,9 +74,9 @@ test('per-design making plan retains rules and materials, distinguishes spray an
   assert.equal(plan.status, '待制作评估 / 试样');
   const outer = plan.regions.find(r => r.region === '左右外侧鞋面区域').method;
   assert.match(outer, /皮革、合成革、TPU／塑件或非接地橡胶覆件可选择一块完整现有裁片做整片喷涂/);
-  assert.match(outer, /网布、飞织和开放针织锁定上传原图底色及整体色彩分布/);
-  assert.match(makeProductionPlan({...args, expression: 'Block'}).regions.find(r => r.region === '左右外侧鞋面区域').method, /网布、飞织和开放针织锁定上传原图底色及整体色彩分布/);
-  for (const word of ['麂皮不要大范围喷改色','网布与麂皮','网布 / 飞织 / 开放针织区域','锁定上传原图的网面底色、明暗、饱和度和整体色彩分布','禁止整片改色、全局综合色、统一变暗变亮、大面积渐变','只有设计师明确点名','手感、透气、附着和耐折','中底外侧宽带／侧墙','网面外侧实体覆盖骨架','未选中时整组复制原图','外侧中腰中央承载面','不因打孔、条纹间隔或材料缝隙默认留白','跨缝色块、笔触或图形在空隙处断开','条件式前掌整体绑带','高帮、厚底、鞋底大纹路','前掌连续凹槽','任一项缺失、遮挡或不确定就取消绑带','原裁片','后跟拉环／提带','不预设覆盖率','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
+  assert.match(outer, /网布、飞织和开放针织只能作为辅助延伸面/);
+  assert.match(makeProductionPlan({...args, expression: 'Block'}).regions.find(r => r.region === '左右外侧鞋面区域').method, /网布、飞织和开放针织只能作为辅助延伸面/);
+  for (const word of ['麂皮不要大范围喷改色','网布与麂皮','网布 / 飞织 / 开放针织区域','受限辅助延伸面','相邻选中实体面的图形、笔触、边缘或配色关系','不能因材质变化刻意留下突兀空白','禁止整片改色、全局综合色、统一变暗变亮、大面积渐变','手感、透气、附着和耐折','中底外侧宽带／侧墙','网面外侧实体覆盖骨架','未选中时整组复制原图','外侧中腰中央承载面','不因打孔、条纹间隔或材料缝隙默认留白','跨缝色块、笔触或图形在空隙处断开','条件式前掌整体绑带','高帮、厚底、鞋底大纹路','前掌连续凹槽','任一项缺失、遮挡或不确定就取消绑带','原裁片','后跟拉环／提带','不预设覆盖率','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
   for (const word of ['外侧鞋面原有 Logo／型号文字','品牌条纹','可选设计表面','完整改色、逐字／逐条配色','金属 Logo 保留原材质','文字内容、拼写、顺序、间距']) assert.ok(text.includes(word), word);
   for (const word of ['先按可见厚度、高度和有效面积确定优先级','宽厚侧墙','细薄、低矮侧墙','不强制作为重点','不得为了扩大画布把细鞋帮画厚']) assert.ok(text.includes(word), word);
   for (const word of ['本稿选中表面遮罩','一至三个有关联表面家族','未选中的可选表面完整保持原图','丰富度由主形、尺度、边缘、工艺、配色与远近层级完成']) assert.ok(text.includes(word), word);
@@ -87,10 +87,11 @@ test('mixed leather and mesh plan keeps whole-panel color on eligible overlays o
   const outer = plan.regions.find(r => r.region === '左右外侧鞋面区域').method;
   const mesh = plan.regions.find(r => r.region === '网布 / 飞织 / 开放针织区域');
   assert.match(outer, /皮革、合成革、TPU／塑件或非接地橡胶覆件/);
-  assert.match(outer, /不能成为均匀整片色面/);
-  assert.match(mesh.method, /锁定上传原图的网面底色、明暗、饱和度和整体色彩分布/);
-  assert.match(mesh.method, /其余网面复制原图/);
-  assert.match(mesh.check, /确认整体颜色未漂移/);
+  assert.match(outer, /不能成为主画布或均匀整片色面/);
+  assert.match(mesh.method, /作为受限辅助延伸面/);
+  assert.match(mesh.method, /小范围低覆盖透明薄喷、稀疏手绘、断续笔触或轻微呼应延续/);
+  assert.match(mesh.method, /不能因材质变化刻意留下突兀空白/);
+  assert.match(mesh.check, /只有局部辅助延伸/);
 });
 
 test('active generation uses eligible surfaces without old slot systems or technique-led choices', () => {

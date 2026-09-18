@@ -186,7 +186,7 @@ const materialSystems: MaterialSystem[] = [
     examples: '工程网布、提花网布、三明治网、单层网布',
     traits: '轻、透气、运动感强',
     designLogic:
-      '锁定上传原图的网布底色、明暗、饱和度和整体色彩分布，保留网孔、纤维、透气感与柔软度；禁止整片改色、整体染色、全局综合色、统一变暗变亮、大面积渐变或为了配合骨架而整体偏色。只有设计师明确点名具体网面小范围时，才允许低覆盖透明薄喷或稀疏手绘；自动风格、配色、构图、介入方法和完成度不能授权。其余网面复制原图，大面积重点色面改用适合的实体覆件。',
+      '网布是受限辅助延伸面，不是保护空白或主画布。相邻主设计到达网面时可自动用小范围低覆盖透明薄喷、稀疏手绘、断续笔触或轻微呼应自然承接，不能刻意留下突兀空白；原底色、明暗、饱和度、网孔、纤维、透气感与柔软度必须明显占主导。禁止整片改色、整体染色、全局综合色、统一变暗变亮、大面积渐变或密集填满，大面积重点色面改用适合的实体覆件。',
   },
   {
     id: 'knit',
@@ -194,7 +194,7 @@ const materialSystems: MaterialSystem[] = [
     examples: 'Flyknit 类针织、经编、袜套针织',
     traits: '柔软、连续、包裹感强',
     designLogic:
-      '锁定上传原图的开放针织与 Flyknit 底色、明暗、饱和度和整体色彩分布，保留连续织纹、透气感和柔软度；禁止整体改色、综合色偏色、统一变暗变亮和大面积渐变。只有设计师明确点名具体小范围时才允许低覆盖透明薄喷或稀疏手绘，自动规则不能授权，其余区域复制原图。',
+      '开放针织与 Flyknit 作为受限辅助延伸面，相邻主设计到达时可自动用局部低覆盖透明薄喷、稀疏手绘或断续笔触承接，避免突兀空白；原底色、连续织纹、透气感和柔软度必须明显占主导。禁止整体改色、综合色偏色、统一变暗变亮、大面积渐变或密集填满，不能作为主画布。',
   },
   {
     id: 'woven',
@@ -253,7 +253,7 @@ const materialSystems: MaterialSystem[] = [
     examples: '网布 + TPU、织物 + 热熔膜、皮革 + 网布、多层贴合',
     traits: '按不同材料分区解决结构、颜色与支撑',
     designLogic:
-      '先分开识别覆盖网面的实体胶类／TPU／塑件／合成材料支撑骨架和下方开放网面。骨架是可选实体家族，被本稿选中时统一设计相关条带，未选中时保持原图；网面默认完整保持原底色。保留各层材料的孔洞、缝隙、反光、边缘、厚度、层叠和真实质感。',
+      '先分开识别覆盖网面的实体胶类／TPU／塑件／合成材料支撑骨架和下方开放网面。骨架是可选实体家族，被本稿选中时统一设计相关条带，未选中时保持原图；网面可用局部低覆盖薄喷或轻画承接相邻设计，原底色与网孔仍明显占主导。保留各层材料的孔洞、缝隙、反光、边缘、厚度、层叠和真实质感。',
   },
 ];
 const materialGroupOrder = [
@@ -265,8 +265,8 @@ const materialGroupOrder = [
   { id: 'custom', name: '其他材质', help: '由管理员新增的特殊材质。' },
 ] as const;
 const materialPresentationById: Readonly<Record<string, MaterialPresentation>> = {
-  mesh: { group: 'soft', label: '网布', recognition: '能直接看到网孔，按压柔软、透气。', action: '锁定原图底色，只有明确点名的小范围可透明薄喷或稀疏手绘。' },
-  knit: { group: 'soft', label: '飞织 / 针织', recognition: '像袜面或毛衣织纹，表面连续、有弹性。', action: '锁定原图底色与织纹，只允许明确点名的小范围低覆盖处理。' },
+  mesh: { group: 'soft', label: '网布', recognition: '能直接看到网孔，按压柔软、透气。', action: '可用局部低覆盖薄喷或轻画承接相邻设计；原底色与网孔占主导，禁止整片换色。' },
+  knit: { group: 'soft', label: '飞织 / 针织', recognition: '像袜面或毛衣织纹，表面连续、有弹性。', action: '可作局部辅助延伸；保留原底色与织纹，禁止作为主画布或整片换色。' },
   woven: { group: 'panel', label: '布面 / 帆布 / 尼龙', recognition: '表面较平整、没有开放网孔，可看到细密布纹。', action: '可整片薄喷、渐变或模板图形，并保留布纹。' },
   synthetic: { group: 'panel', label: '合成革', recognition: '表面连续均匀，常见于大块鞋身裁片。', action: '可整片改色、喷绘、渐变和清楚分色。' },
   leather: { group: 'panel', label: '天然皮革', recognition: '有自然皮纹、厚度和柔韧感，纹理不完全一致。', action: '可作为大面积主视觉，保留皮纹并先做附着试样。' },
@@ -308,6 +308,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V3.13', date: '2026-09-18', title: '网面辅助延伸与空白断点修正',
+    items: [
+      '网布、工程网布、飞织与开放针织从近似保护区改为受限辅助延伸面；可以用局部透明薄喷、稀疏手绘、断续笔触或轻微呼应承接相邻主设计',
+      '网面不占一至三个主设计表面名额，也不能成为主画布；原底色、明暗、饱和度、网孔和纤维必须明显占主导',
+      '禁止整片换色、统一综合色、密集填满和大面积渐变，同时禁止因材质规则把连续构图硬切成突兀空白',
+      '五视图只转移主稿已经存在的局部网面延伸，不重新创造网面图案或扩大覆盖范围',
+    ],
+  },
   {
     version: 'V3.12', date: '2026-09-18', title: '设计遮罩收口与保护区冲突清理',
     items: [
@@ -1676,7 +1685,7 @@ function draftSeed(
       ? `本稿总风格数=${1 + supportingStyles.length}；辅助风格=${supportingStyles.map(style => style.name).join('＋')}。每个辅助风格承担一个不重复的可见职责：${supportingAssignments.map(({ style, role }) => `${style.name}【${role.name}】=${role.rule}；可用线索=${style.visualLanguage}；配色倾向=${style.paletteDirection}`).join('；')}。主风格决定主题、核心情绪和远看识别；辅助风格可以贡献一个真实可见的次级形态、工艺层、Logo关系或近看细节，但必须服从同一主设计方法和协调色盘，不能各做一套无关主题。至少落实一个辅助风格的可见贡献，不能只把辅助风格写进名称。辅助安全边界=${supportingStyles.map(style => style.forbidden).join('；')}。`
       : '本稿不叠加辅助风格，由主风格独立完成表达。';
     const expressionMethod = choosePaintApplicationPlan(randomIndex, compositionIdentity.allowsColorOnly);
-    const surfaceBoundary = `材质证据=${materialBrief || '由原图识别'}。材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图。表面优先级固定为：A鞋舌、鞋舌标签、鞋口包边与上沿、内里、后跟拉环／提带、鞋口线以上的后跟延伸、内侧主体和接地外底完全复制原图；B真实开放网面／飞织／开放针织锁定原图底色、明暗、饱和度和整体色彩分布，只有设计师明确点名的具体小范围才允许低覆盖透明薄喷或稀疏手绘，自动风格、配色、构图和完成度检查不能授权；C实体骨架、非金属Logo、原有型号文字、品牌条纹、侧墙与其他适配实体面都是候选；D本稿只从候选中选择一至三个有关联的表面家族，未选中的候选完整保持原图，不算遗漏。后一级不得覆盖前一级。`;
+    const surfaceBoundary = `材质证据=${materialBrief || '由原图识别'}。材质只划定真实表面和物理空隙，不选择风格、配色、主题或构图。表面优先级固定为：A鞋舌、鞋舌标签、鞋口包边与上沿、内里、后跟拉环／提带、鞋口线以上的后跟延伸、内侧主体和接地外底完全复制原图；B真实开放网面／飞织／开放针织是受限辅助延伸面，不是保护空白或主画布，相邻主设计到达时可自动以小范围低覆盖透明薄喷、稀疏手绘、断续笔触或轻微呼应自然承接，避免突兀空白，同时保持原底色、明暗、饱和度、网孔和纤维明显占主导，禁止整片改色、综合色、大面积渐变或密集填满；C实体骨架、非金属Logo、原有型号文字、品牌条纹、侧墙与其他适配实体面都是候选主设计面；D本稿只从候选主设计面中选择一至三个有关联的表面家族，未选中的候选完整保持原图，不算遗漏。后一级不得覆盖前一级。`;
     const fixedStyleBrief = fixedStyleExpression
       ? `风格意义=${fixedStyleExpression.meaning}；气质与比例参考=${fixedStyleExpression.fixedForms}。这些只用于控制色彩重量、面积、边界、节奏和留白，不是必须照画的固定形状。`
       : '';
@@ -1693,7 +1702,7 @@ function draftSeed(
     const creationMode = isGradualExploration
       ? `创作模式=GRADUAL-LIBRARY-EXTENSION：以已选配色、风格、主题和参考资料为明确血缘，只沿“${emergenceAxis.name}”渐进变化一次：${emergenceAxis.instruction}。不得重做一套无关设计，其余认证要素按当前原鞋重新组合。`
       : `创作模式=LIBRARY-RECOMBINATION：完整使用已选配色、风格、主题和参考资料，但这些是可交叉重组的独立种子，不是固定整套模板；针对当前原鞋形成新的完整组合，不发明资料外的新体系。`;
-    const compositionBrief = `本稿批次独占设计介入方法=${compositionIdentity.name}／${compositionIdentity.interventionFamily}：${compositionIdentity.instruction}。材料或结构不适配时按以下方式落位：${compositionIdentity.fallback}。这一方法先决定作品如何产生差异，再从候选实体中选择一至三个有关联表面安排主场、辅助和留白。非金属Logo、原有型号文字、品牌条纹和骨架只有在本稿选中时才参与；未选中时完整保持原图。鞋头或外后跟设计只在对应原裁片内完成，不能向鞋舌、鞋口上沿、后跟拉环／提带或鞋口线以上延伸。任何风格都不能越过材质或保护区域边界，也不能退回同批其他稿的介入方法。`;
+    const compositionBrief = `本稿批次独占设计介入方法=${compositionIdentity.name}／${compositionIdentity.interventionFamily}：${compositionIdentity.instruction}。材料或结构不适配时按以下方式落位：${compositionIdentity.fallback}。这一方法先决定作品如何产生差异，再从候选实体中选择一至三个有关联表面安排主场、辅助和留白。非金属Logo、原有型号文字、品牌条纹和骨架只有在本稿选中时才参与；未选中时完整保持原图。网面不占主表面名额，但相邻构图到达网面时要以局部低覆盖薄喷或轻画自然延伸，不能刻意挖出空白，也不能把网面变成主视觉或整片改色。鞋头或外后跟设计只在对应原裁片内完成，不能向鞋舌、鞋口上沿、后跟拉环／提带或鞋口线以上延伸。任何风格都不能越过材质或保护区域边界，也不能退回同批其他稿的介入方法。`;
     const signatureRequirement = compositionIdentity.allowsColorOnly
       ? '本稿属于精准极简资格，可以不增加独立图案，但必须有清楚的比例、边界、Logo关系或材质反差，不能只是普通换色。'
       : '本稿不具备纯改色资格：必须完整实现指定设计介入方法，并出现一个远看即可辨认的主亮点和一个近看层级；只改变裁片颜色、换一套配色或做均匀渐变均视为未完成。';
@@ -1702,7 +1711,7 @@ function draftSeed(
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
     const structureBrief = targetStructure ? targetShoeStructurePrompt(targetStructure) : '从上传左外侧原图分析鞋型结构、裁片、Logo和可设计区域';
-    const decisionSequence = `统一生成流程：1分析原始左外侧鞋型和材料，逐块建立互斥表面地图：最高保护区、锁定原底色的开放网面、可选实体表面；2从批次计划确定一个独占设计介入方法，明确远看主亮点、近看层级和与同批其他稿不同的设计动作；3确定主风格、消费者个性主张和核心情绪，再读取原鞋主色建立一套协调主辅强调色；4只选择一至三个相互关联的可选实体表面作为本稿修改遮罩，确定主场、辅助和留白，禁止全鞋统一换底色；未选中的Logo、型号文字、品牌条纹、骨架、侧墙和裁片保持原图；5加入二至三个相容辅助风格，每个风格贡献一个可见的次级形态、配色、工艺层或近看细节，至少落实一项，不扩大修改遮罩；6按本稿图形决定实现原创图形、符号、主路径、色层或材质反差，除精准极简外不得用纯改色交稿；7从喷、画、涂、撒中选择主方法和相容辅助方法，形成主层与辅助层；8检查只有选中遮罩发生变化，鞋舌、鞋口、后跟拉环与上沿、内里、网面原底色、物理缝隙和其他未选表面保持原图；冲突时先缩回选中实体面内，再重做创意落位。`;
+    const decisionSequence = `统一生成流程：1分析原始左外侧鞋型和材料，逐块建立互斥表面地图：最高保护区、受限辅助网面、可选主设计实体表面；2从批次计划确定一个独占设计介入方法，明确远看主亮点、近看层级和与同批其他稿不同的设计动作；3确定主风格、消费者个性主张和核心情绪，再读取原鞋主色建立一套协调主辅强调色；4只选择一至三个相互关联的可选实体表面作为本稿主修改遮罩，确定主场、辅助和留白，禁止全鞋统一换底色；未选中的Logo、型号文字、品牌条纹、骨架、侧墙和裁片保持原图；5相邻主设计经过网面时，用局部低覆盖薄喷、稀疏手绘或断续笔触自然延续，不能留下突兀空白，也不能让网面成为主视觉或整片换色；6加入二至三个相容辅助风格，每个风格贡献一个可见的次级形态、配色、工艺层或近看细节，至少落实一项，不扩大主修改遮罩；7按本稿图形决定实现原创图形、符号、主路径、色层或材质反差，除精准极简外不得用纯改色交稿；8从喷、画、涂、撒中选择主方法和相容辅助方法，形成主层与辅助层；9检查主修改只在选中实体面，网面延伸保持局部低覆盖且原色纹理占主导，鞋舌、鞋口、后跟拉环与上沿、内里、物理缝隙和其他未选实体保持原图；冲突时缩回对应材料边界并重做创意落位。`;
     dna = `${decisionSequence}${structureBrief}；${marketDirection}；${surfaceBoundary}；批次构图区分=${compositionIdentity.name}；${leftInnerContinuity}；${toe}；${strapTreatment}；${innerViewRule}；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}${liveRuleText}`;
     productionPlan = makeProductionPlan({
       expression: theme?.visualLanguage || '',
@@ -3608,7 +3617,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.12</span>
+              开发日志 <span>V3.13</span>
           </Button>
         )}
         <Button

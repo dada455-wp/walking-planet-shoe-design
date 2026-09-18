@@ -128,9 +128,9 @@ test('legacy draft labels remain inner and all current views lock protected regi
 test('master keeps structure registered without asking for a minimal visual change', () => {
   const prompt = views.targetViewContract('left_outer', 'master');
   assert.match(prompt, /STRUCTURE-REGISTRATION LOCK/);
-  assert.match(prompt, /first map every visible outer surface as eligible solid, material-limited or protected/);
-  assert.match(prompt, /select only one to three related eligible surface families as the edit mask/);
-  assert.match(prompt, /Unselected eligible surfaces remain exactly original and are not incomplete/);
+  assert.match(prompt, /first map every visible outer surface as eligible primary, material-limited support or protected/);
+  assert.match(prompt, /select only one to three related eligible primary surface families as the edit mask/);
+  assert.match(prompt, /Unselected eligible primary surfaces remain exactly original and are not incomplete/);
   assert.doesNotMatch(prompt, /perform a minimal in-place edit/);
 });
 
@@ -292,7 +292,7 @@ test('full-panel master prompt permits one independent focus or several complete
   assert.match(result.prompt, /must not choose the design/);
   assert.match(result.prompt, /original brand stripes and their central\/surrounding carrier panels/);
   assert.match(result.prompt, /Closed perforated backing remains eligible/);
-  assert.match(result.prompt, /Split any permitted mark at gaps without filling or bridging voids/);
+  assert.match(result.prompt, /Split every mark at holes and gaps without filling or bridging voids/);
   assert.match(result.prompt, /transfer the reference's change logic, scale, region role, edge language, Logo role and near\/far hierarchy/);
   assert.match(result.prompt, /FINAL NEGATIVE MASK — ZERO DESIGN IS ALLOWED HERE/);
   assert.match(result.prompt, /This negative mask outranks the palette, style, theme, composition and surface-completion instructions/);
@@ -430,7 +430,7 @@ test('actual route isolates each target canvas from unrelated original angles', 
         assert.match(outbound.get('prompt'), /Transfer cage, solid-overlay, non-metal Logo and eligible sidewall treatment only where the same physical designed surface is visible/);
         assert.doesNotMatch(outbound.get('prompt'), /ORIGINAL_LEFT_OUTER is the only master input and the only master canvas/);
         assert.doesNotMatch(outbound.get('prompt'), /CORE IMAGE BOUNDARIES/);
-        assert.match(outbound.get('prompt'), /OPEN-MESH BASE-COLOR LOCK — FINAL MATERIAL PRIORITY/);
+        assert.match(outbound.get('prompt'), /OPEN-MESH SUPPORTING-CONTINUATION LIMIT — FINAL MATERIAL PRIORITY/);
         assert.match(outbound.get('prompt'), /preserve the target original's base hue, lightness, saturation, tonal variation/);
         assert.match(outbound.get('prompt'), /never restores or erases the designed cage/);
         if (mode === 'modify') assert.match(outbound.get('prompt'), /CURRENT_TARGET is the one selected/);

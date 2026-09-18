@@ -59,5 +59,5 @@ test('prompt carries actual colors, proportions, expression and allowed boundari
   for (const c of d.colors) assert.ok(text.includes(`${c.name} ${c.percent}%`));
   for (const part of ['Intervention Method → Expression / Composition → Color → Culture / Meaning → Commercial / Transferability','设计介入方法、改变区域、尺度、边缘、Logo角色和远近层级','颜色用于完成方法，不能代替方法','必须尽量直接使用这组色域','一种主工艺和一至两种相容辅助工艺','除明确的精准极简方法外，纯改色','一个远看主视觉',d.expression,d.logoStrategy]) assert.ok(text.includes(part),part);
   for (const part of ['平台中“鞋帮”按设计者实图定义','中底外侧宽带／侧墙','只是可选画布','骨架按一个可选实体家族识别','本稿可以选择其中一至三个有关联的实体家族','未选中的 Logo、文字、骨架、侧墙和裁片保持原图不算遗漏','类似 XA PRO 3D 的原有非金属型号文字','可以随整体设计做完整改色、逐字配色、渐变、光泽反差或完整描边','也可以保持原样','禁止改写或增加文字','金属 Logo 保持原材质','后跟拉环／提带','鞋口线以上的后跟上沿延伸']) assert.ok(text.includes(part),part);
-  for (const part of ['建立互斥表面地图','保护区、必须保持原底色的开放网面、可选实体表面','一至三个有关联的表面家族作为本稿修改遮罩','丰富度来自主形、层级、尺度、边缘、工艺与配色关系','未选中的可选表面完整保持原图','不得因“整体性”“完成度”“呼应”或“不能留白”被自动加入','只检查选中遮罩是否完成','不再执行要求整鞋所有可设计面参与的扫描']) assert.ok(text.includes(part),part);
+  for (const part of ['建立互斥表面地图','保护区、受限辅助网面、可选主设计实体表面','一至三个有关联的表面家族作为本稿修改遮罩','网面不占主表面名额','不能因为网面材质规则把相邻构图硬切成突兀空白','丰富度来自主形、层级、尺度、边缘、工艺与配色关系','未选中的可选实体表面完整保持原图','检查选中主遮罩是否完成','不再执行要求整鞋所有可设计面参与的扫描']) assert.ok(text.includes(part),part);
 });
