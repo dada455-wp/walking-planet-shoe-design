@@ -309,6 +309,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.15', date: '2026-09-18', title: '五视图独立锁定合同与角度角色固化',
+    items: [
+      '根因是五视图请求仍叠加通用完整转移、可编辑表面和主设计构图说明；多个宽窄不同的规则使图片模型偶尔把左外侧主稿当成画布，或把整体设计延伸到45°内侧中腰',
+      '主设计与五视图提示彻底分流：五视图不再读取或执行风格、配色、DNA、整体构图、介入方法、创意强度或大胆设计规则，只转移主稿已经存在的表面效果',
+      '左内侧永久锁定上传左内侧画布，只允许主稿真实到达鞋头端或鞋跟端时在两端延续；整双鞋45°逐鞋划分互斥外侧与内侧，内侧中腰、Logo承载面、鞋眼、鞋带、鞋舌和侧墙中段保持原图',
+      '发送给图片服务的每张输入图改用INPUT序号与明确角度角色命名；角度协议升级，测试阻止主设计构图语言重新进入五视图请求',
+    ],
+  },
+  {
     version: 'V3.14', date: '2026-09-18', title: '大胆整体构图与保守遮罩纠偏',
     items: [
       '确认 V3.12 的一至三个表面限制与反复强调未选区域保持原图，让生图模型把大图形、整片分区、跨裁片喷绘、骨架路径和侧墙叙事缩成小点缀',
@@ -1912,12 +1921,24 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
     if (relay.apiKey) form.append('relayApiKey', relay.apiKey);
     if (relay.model) form.append('relayModel', relay.model);
   };
+  const roleNames = (() => {
+    try {
+      const parsed = JSON.parse(fields.imageRoles || '[]');
+      return Array.isArray(parsed) && parsed.every(role => typeof role === 'string') ? parsed as string[] : [];
+    } catch { return []; }
+  })();
+  const roleNamedFiles = files.map((file, index) => {
+    const role = roleNames[index];
+    if (!role) return file;
+    const extension = file.name.match(/\.([a-z0-9]+)$/i)?.[1] || (file.type.includes('png') ? 'png' : 'jpg');
+    return new File([file], `input-${index + 1}-${role.toLowerCase().replaceAll('_', '-')}.${extension}`, { type: file.type, lastModified: file.lastModified });
+  });
   async function prepareDirect(requestTag: string) {
     const form = new FormData();
     Object.entries(fields).forEach(([key, value]) => form.append(key, value));
     form.append('requestTag', requestTag);
     form.append('transport', 'prepare-direct');
-    form.append('imageCount', String(files.length));
+    form.append('imageCount', String(roleNamedFiles.length));
     appendRelay(form);
     const response = await fetch('/api/design', { method: 'POST', body: form });
     const result = await response.json() as { endpoint?: string; model?: string; prompt?: string; error?: string };
@@ -1935,7 +1956,7 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
     outbound.append('quality', 'medium');
     outbound.append('size', '1536x1024');
     outbound.append('output_format', 'png');
-    files.forEach((file) => outbound.append('image[]', file, file.name));
+    roleNamedFiles.forEach((file) => outbound.append('image[]', file, file.name));
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), CLIENT_DESIGN_TIMEOUT_MS);
     const startedAt = Date.now();
@@ -1987,7 +2008,7 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
     const requestTag = `${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}-${attempt}`;
     form.append('requestTag', requestTag);
     appendRelay(form);
-    files.forEach((file) => form.append('images', file, file.name));
+    roleNamedFiles.forEach((file) => form.append('images', file, file.name));
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), CLIENT_DESIGN_TIMEOUT_MS);
     const startedAt = Date.now();
@@ -3156,8 +3177,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             ...plan.fields,
             mode: 'view',
             theme: draft.name,
-            styleDirective: draftStyleDirective(draft),
-            dna: runtimeDesignDna(draft.dna, libraryEntries),
+            styleDirective: '',
+            dna: '',
             angle: draftViewLabels(draft.viewVersion)[index],
             targetView: finishedViews[index].id,
             nonce: `${draft.nonce}-${finishedViews[index].id}-${creativeNonce()}`,
@@ -3422,8 +3443,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             ...plan.fields,
             mode: revisionMode,
             theme: targetDraft.name,
-            styleDirective: draftStyleDirective(targetDraft),
-            dna: targetDraft.dna,
+            styleDirective: revisionMode === 'modify' ? '' : draftStyleDirective(targetDraft),
+            dna: revisionMode === 'modify' ? '' : targetDraft.dna,
             angle: draftViewLabels(targetDraft.viewVersion)[index],
             targetView: finishedViews[index].id,
             instruction,
@@ -3503,8 +3524,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             ...plan.fields,
             mode: 'view',
             theme: d.name,
-            styleDirective: draftStyleDirective(d),
-            dna: runtimeDesignDna(d.dna, libraryEntries),
+            styleDirective: '',
+            dna: '',
             angle: draftViewLabels(d.viewVersion)[index],
             targetView: target,
             nonce: `${d.nonce}-regenerate-${target}-${creativeNonce()}`,
@@ -3626,7 +3647,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.14</span>
+              开发日志 <span>V3.15</span>
           </Button>
         )}
         <Button

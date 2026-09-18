@@ -73,8 +73,12 @@ assert.equal(
 assert.ok(apiSource.includes('quick-lace, cord lock, elastic speed-lace and dial-cable system exactly as uploaded'), '任何品牌快速鞋带都必须保持原样');
 assert.ok(apiSource.includes('standard removable textile lace may change only as one complete lace color'), '普通鞋带只能整条改色');
 for (const view of finishedViews) {
-  assert.ok(targetViewContract(view.id, 'view').includes('medial main panels unchanged'), '所有角度必须保留内侧保护规则');
+  const prompt = targetViewContract(view.id, 'view');
+  assert.ok(prompt.includes('LOCKED FIVE-VIEW TRANSFER CONTRACT locked-five-view-transfer-v1'), '所有角度必须使用独立五视图锁定合同');
+  assert.ok(!/composition footprint|substantial dominant field|LIBRARY-GROUNDED DESIGN BRIEF/i.test(prompt), '五视图不得继承主设计构图规则');
 }
+assert.match(targetViewContract('left_inner', 'view'), /entire medial middle and quarter.*receive NO design, NO recolor and NO transferred outer artwork/, '左内侧中腰必须保持原图');
+assert.match(targetViewContract('pair_45', 'view'), /physical inner face is NOT a design canvas/, '45度内侧不得成为设计面');
 
 console.log(
   JSON.stringify({

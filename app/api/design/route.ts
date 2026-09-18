@@ -1,5 +1,5 @@
 import { requireInternalUser } from '@/lib/internal-auth';
-import { targetViewContract, validateViewRequest, type FinishedViewId, type ImageMode } from '@/lib/design-views';
+import { derivedViewContract, targetViewContract, validateViewRequest, type FinishedViewId, type ImageMode } from '@/lib/design-views';
 
 const DEFAULT_MODEL = 'gpt-image-2';
 const RELAY_TIMEOUT_MS = 15 * 60 * 1000;
@@ -145,14 +145,14 @@ ${manifest}`;
   if (mode === 'master')
     return `${identity}${exclusions}\nCreate exactly one resolved LEFT OUTER master image on the supplied ORIGINAL_LEFT_OUTER canvas. The result must visibly express the assigned approved design identity through composition, form, rhythm, color relationship and detail, while the production boundary below controls only structure, editable surfaces and protected regions.\n${targetViewContract(target, mode)}\n${masterHardRules}${noGraphicPriority}${finalOpenMeshLock}${finalProtectedAreaLock}`;
   if (mode === 'view')
-    return `${continuity}${topViewTransferPriority}${pairAngleTransferPriority}${geometryRetry}\nREFERENCE ISOLATION — FINAL CAMERA PRIORITY: only the matching TARGET ORIGINAL is supplied as the camera canvas. ORIGINAL_LEFT_OUTER, when separately supplied, is comparison evidence for detecting master changes and must never become the output angle. DESIGN_MASTER is appearance evidence only and can never replace the target camera canvas. A missing angle is intentionally absent and must never be inferred, recreated or returned. Complete a silent region-by-region transfer check before returning the image; never independently redesign, wrap artwork onto inner-middle panels or change the original pose to expose artwork.\n${targetViewContract(target, mode)}\n${derivedViewProductionBoundary}${finalOpenMeshLock}${medialFinalLock}${finalDerivedViewAudit}`;
+    return `FIVE-VIEW ANGLE TRANSFER ONLY. This request is independent from master design generation. Do not read or execute any style, palette, DNA, composition, intervention-method, creativity or boldness instruction. Use the visible DESIGN_MASTER only as evidence of an already approved surface treatment.\nIMAGE ROLE MANIFEST (exact attachment order):\n${manifest}${geometryRetry}\n${derivedViewContract(target, mode)}`;
   if (mode === 'redesign')
     return `${identity}\nCREATE A NEW MASTER DRAFT FROM CURRENT_TARGET according to this designer feedback: ${instruction}. CURRENT_TARGET is the generated LEFT OUTER draft to revise; ORIGINAL_LEFT_OUTER provides authoritative construction, material and protected-area evidence. Keep the exact current photo pose, shoe silhouette, pure white background and every unmentioned successful design feature. Change only what the feedback requests. This result is a separate new draft, not an overwrite of the old draft.\n${targetViewContract(target, mode)}\n${hardRules}${finalOpenMeshLock}`;
   const repairLead =
     mode === 'repair'
       ? 'This is a requested boundary correction. Correct the listed defects; no automatic visual review is implied.'
       : 'This is an in-place designer revision.';
-  return `${inPlaceRevision}${geometryRetry}\n${repairLead} CURRENT_TARGET is the one selected ${angle} image to revise and replace in its existing position. The matching TARGET ORIGINAL fixes this angle's camera and construction. DESIGN_MASTER fixes unchanged design features. ORIGINAL_LEFT_OUTER, when separately supplied, is comparison evidence only and must never replace CURRENT_TARGET. A missing angle is intentionally absent and must never be inferred, recreated or returned. Modify ONLY CURRENT_TARGET according to: ${instruction}. Keep unrequested elements unchanged; do not redesign or output any other angle. Correct side assignment from the matching target original. Never replace the target layout with another original or the design master.\n${targetViewContract(target, mode)}\n${derivedViewProductionBoundary}${revisionScopeGuard}${finalOpenMeshLock}${medialFinalLock}${finalDerivedViewAudit}`;
+  return `${inPlaceRevision}${geometryRetry}\n${repairLead} Modify ONLY CURRENT_TARGET according to: ${instruction}. Keep every unrequested pixel and design feature unchanged. This selected-angle correction is independent from master design generation and cannot execute style, DNA, palette, composition, intervention-method, creativity or boldness instructions.\n${derivedViewContract(target, mode)}${revisionScopeGuard}`;
 }
 
 export async function GET(request: Request) {

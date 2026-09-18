@@ -100,7 +100,7 @@ test('old clients, stale master-first ordering and invalid targets fail closed',
   assert.throws(() => views.validateViewRequest(plan.fields.referenceVersion, 'view', 'left_inner', JSON.stringify(stale), 6), /不匹配/);
 });
 
-test('legacy draft labels remain inner and all current views lock protected regions to original', () => {
+test('legacy draft labels remain inner and derived views use the isolated locked contract', () => {
   assert.equal(views.draftViewLabels()[1], '左内侧（旧稿）');
   assert.equal(views.draftViewLabels('target-canvas-v3')[1], '右外侧（旧稿）');
   assert.equal(views.draftViewLabels(views.VIEW_CONTRACT_VERSION)[1], '左内侧');
@@ -108,21 +108,19 @@ test('legacy draft labels remain inner and all current views lock protected regi
   assert.equal(views.isCurrentDraft('target-canvas-v4'), true);
   assert.equal(views.isCurrentDraft('target-canvas-v5'), true);
   assert.equal(views.isCurrentDraft('target-canvas-v7'), true);
-  for (const view of views.finishedViews) for (const mode of ['view', 'modify', 'repair', 'redesign']) {
+  for (const view of views.finishedViews) for (const mode of ['view', 'modify', 'repair']) {
     const prompt = views.targetViewContract(view.id, mode);
-    assert.match(prompt, /HARD LOCK/);
-    assert.match(prompt, /entire tongue including its label, trim and edges/);
-    assert.match(prompt, /complete collar\/foot-opening binding, piping and top rim nearest the lining/);
+    assert.match(prompt, /LOCKED FIVE-VIEW TRANSFER CONTRACT locked-five-view-transfer-v1/);
+    assert.match(prompt, /independent from master design generation/i);
+    assert.match(prompt, /Preserve the tongue, tongue label, collar and opening edge/);
     assert.ok(prompt.includes(`ORIGINAL_${view.id.toUpperCase()}`));
-    assert.match(prompt, mode === 'view' ? /REGISTERED DERIVED-VIEW TRANSFER/ : /PIXEL-REGISTRATION LOCK/);
-    assert.match(prompt, /Do not move, rotate, widen, narrow, lengthen, shorten, reshape, crop, add or remove/);
-    assert.match(prompt, /ANGLE IDENTITY LOCK/);
+    assert.match(prompt, /Never use any later evidence image as the canvas/);
+    assert.doesNotMatch(prompt, /composition footprint|substantial dominant field|LIBRARY-GROUNDED DESIGN BRIEF/i);
   }
-  assert.match(views.targetViewContract('left_outer', 'view'), /same toe direction.*Never mirror/);
-  assert.match(views.targetViewContract('left_inner', 'view'), /same toe direction.*Never mirror/);
-  assert.match(views.targetViewContract('pair_heels', 'view'), /rear view of TWO heels.*No overhead camera/);
-  assert.match(views.targetViewContract('pair_45', 'view'), /oblique 45-degree.*never output an overhead\/top view/);
-  assert.match(views.targetViewContract('pair_top', 'view'), /overhead\/top view.*Never output a 45-degree/);
+  assert.match(views.targetViewContract('left_inner', 'view'), /Never output a left-outer\/lateral view/);
+  assert.match(views.targetViewContract('pair_heels', 'view'), /straight rear view of exactly TWO heels/);
+  assert.match(views.targetViewContract('pair_45', 'view'), /uploaded oblique 45-degree arrangement/);
+  assert.match(views.targetViewContract('pair_top', 'view'), /same overhead view of exactly TWO complete shoes/);
 });
 
 test('master keeps structure registered without asking for a minimal visual change', () => {
@@ -153,57 +151,43 @@ test('delivery requires every manual approval; missing or failed checks cannot p
 test('45 degree and top respect occlusion, original pair arrangement and visible outer mapping', () => {
   const pair = views.targetViewContract('pair_45', 'view');
   assert.match(pair, /ORIGINAL_PAIR_45/);
-  assert.match(pair, /one physical left shoe and one physical right shoe/);
-  assert.match(pair, /classify each visible shoe face once as LEFT OUTER\/LATERAL, LEFT INNER\/MEDIAL, RIGHT OUTER\/LATERAL or RIGHT INNER\/MEDIAL/);
-  assert.match(pair, /Outer and inner masks must never overlap/);
-  assert.match(pair, /every visible OUTER\/LATERAL face.*must retain and fully transfer the approved left-outer master design/);
-  assert.match(pair, /never restore a visible outer face to ORIGINAL_PAIR_45/);
-  assert.match(pair, /every visible INNER\/MEDIAL face may receive only an actual toe-end wrap and actual heel-end wrap/);
-  assert.match(pair, /every other pixel on an inner face remains ORIGINAL_PAIR_45/);
-  assert.match(pair, /OUTER\/LATERAL design, TOE-END WRAP and HEEL-END WRAP/);
-  assert.match(pair, /Do not add or continue a strap on any inner face/);
-  assert.match(pair, /occluded design stays occluded/);
+  assert.match(pair, /same TWO physical shoes/);
+  assert.match(pair, /Classify each visible face once.*OUTER\/LATERAL or INNER\/MEDIAL/);
+  assert.match(pair, /masks are mutually exclusive/);
+  assert.match(pair, /physical outer face transfers the already approved master treatment/);
+  assert.match(pair, /physical inner face is NOT a design canvas/);
+  assert.match(pair, /only inside a verified TOE-END WRAP or HEEL-END WRAP/);
+  assert.match(pair, /entire inner middle.*remain exactly original/);
+  assert.match(pair, /Never extend the outer palette.*into an inner middle/);
   const top = views.targetViewContract('pair_top', 'view');
   assert.match(top, /ORIGINAL_PAIR_TOP/);
-  assert.match(top, /immutable overhead camera canvas/);
-  assert.match(top, /lace centerline and little-toe side/);
-  assert.match(top, /lateral top rim, outer eyestay, outer vamp\/quarter edge, outer-upper patch and visible midsole-sidewall edge/);
-  assert.match(top, /DESIGN_MASTER is the mandatory appearance source/);
-  assert.match(top, /MUST show clear master-derived design evidence on BOTH shoes/);
-  assert.match(top, /mirrored anatomically between left and right/);
-  assert.match(top, /Transfer the toe or heel mask only when DESIGN_MASTER visibly changed that exact region/);
-  assert.match(top, /Transfer complete laces only when the master actually changed ordinary removable laces/);
-  assert.match(top, /OUTER\/LATERAL, TOE-UPPER WRAP and EXTERIOR-HEEL WRAP masks/);
-  assert.match(top, /center medial midfoot, arch-side panels, medial Logos and their carrier panels/);
-  assert.match(top, /Never flatten or stretch artwork across unrelated surfaces/);
-  assert.match(top, /exact shoe lengths, widths, toe directions, rotations, left\/right spacing, crop, openings, lace geometry, overlap and asymmetry/);
-  assert.match(top, /MUST NOT return the untouched or near-untouched ORIGINAL_PAIR_TOP/);
+  assert.match(top, /same overhead view of exactly TWO complete shoes/);
+  assert.match(top, /physical lateral top portions/);
+  assert.match(top, /Both medial middles remain exactly original/);
+  assert.match(top, /Never invent a top-view composition/);
   const topRevision = views.targetViewContract('pair_top', 'modify');
-  assert.match(topRevision, /CURRENT_TARGET as the immutable overhead edit canvas/);
-  assert.match(topRevision, /ORIGINAL_PAIR_TOP only to verify its original geometry/);
+  assert.match(topRevision, /INPUT 1 CURRENT_TARGET is the immutable output canvas/);
+  assert.match(topRevision, /ORIGINAL_PAIR_TOP is geometry evidence only/);
 });
 
 test('rear view mirrors an actual heel design and stops before medial quarter', () => {
   const heels = views.targetViewContract('pair_heels', 'view');
-  assert.match(heels, /ORIGINAL_PAIR_HEELS as the immutable rear camera canvas/);
-  assert.match(heels, /EXTERIOR-HEEL WRAP mask only from visible master changes/);
-  assert.match(heels, /rear-facing heel panel of BOTH shoes, mirrored anatomically/);
-  assert.match(heels, /stop at the first original seam before the medial quarter/);
-  assert.match(heels, /do not leave an actually designed master heel unchanged/);
+  assert.match(heels, /INPUT 1 ORIGINAL_PAIR_HEELS is the immutable output canvas/);
+  assert.match(heels, /approved exterior-heel treatment that visibly reaches the physical rear panel/);
+  assert.match(heels, /mirrored anatomically onto both shoes and stopped before the medial quarter/);
+  assert.match(heels, /If the master did not visibly change the exterior heel, keep both heel uppers original/);
   assert.match(heels, /ground-contact outsole/);
 });
 
 test('left-inner stays on its matching original and permits only approved toe or heel continuity', () => {
   const inner = views.targetViewContract('left_inner', 'view');
   assert.match(inner, /ORIGINAL_LEFT_INNER/);
-  assert.match(inner, /Do not add or continue a strap, outer-side artwork, palette, gradient, spray, symbol, Logo treatment, panel recoloring or new design/);
-  assert.match(inner, /Create TOE-END WRAP only when.*create HEEL-END WRAP only when/);
-  assert.match(inner, /stop at the first original seam or transition toward the medial midfoot/);
-  assert.match(inner, /medial Logo and carrier panel/);
-  assert.match(inner, /union of only two optional end masks: TOE-END WRAP and HEEL-END WRAP/);
-  assert.match(inner, /Outside those two end masks, copy ORIGINAL_LEFT_INNER exactly with zero changes/);
-  assert.match(inner, /Do not add or continue a strap/);
-  assert.match(inner, /physical toe and heel ends only, never an independent inner-side design/);
+  assert.match(inner, /Never output a left-outer\/lateral view/);
+  assert.match(inner, /only two optional change masks are the physical TOE-END WRAP and the physical HEEL-END WRAP/);
+  assert.match(inner, /Stop each mask at the first original seam or transition toward the medial midfoot/);
+  assert.match(inner, /Every pixel outside those two end masks remains the output canvas/);
+  assert.match(inner, /entire medial middle and quarter.*receive NO design, NO recolor and NO transferred outer artwork/);
+  assert.match(inner, /never an independent design image/);
   assert.equal(views.leftInnerNeedsRendering('本款不增加绑带；左内侧可见延续：无需生成；鞋头策略：鞋头鞋面保留原色作为整体留白'), true);
   assert.equal(views.leftInnerNeedsRendering('本款不增加绑带；左内侧可见延续：需要生成；只延续主稿已经设计的鞋头鞋面'), true);
   assert.equal(views.leftInnerNeedsRendering('增加绑带；包绕鞋整体前半部分'), true);
@@ -216,7 +200,7 @@ test('left-inner stays on its matching original and permits only approved toe or
 globalThis.__shoeViews = views;
 let source = readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8');
 source = source.replace("import { requireInternalUser } from '@/lib/internal-auth';", 'const requireInternalUser = async () => globalThis.__shoeAuthDenied ? {response: Response.json({error:"denied"},{status:403})} : {};');
-source = source.replace("import { targetViewContract, validateViewRequest, type FinishedViewId, type ImageMode } from '@/lib/design-views';", 'const {targetViewContract,validateViewRequest} = globalThis.__shoeViews;');
+source = source.replace("import { derivedViewContract, targetViewContract, validateViewRequest, type FinishedViewId, type ImageMode } from '@/lib/design-views';", 'const {derivedViewContract,targetViewContract,validateViewRequest} = globalThis.__shoeViews;');
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
 const route = await import('data:text/javascript;base64,' + Buffer.from(compiled).toString('base64'));
 
@@ -272,10 +256,11 @@ test('route prepares a browser-direct request without starting the image relay',
     assert.equal(result.endpoint, 'https://relay.example/v1/images/edits');
     assert.equal(result.model, 'gpt-image-2');
     assert.match(result.prompt, /ORIGINAL_PAIR_TOP/);
-  assert.match(result.prompt, /DERIVED VIEW TRANSFER — HIGHEST PRIORITY/);
-  assert.match(result.prompt, /TOP-VIEW DESIGN TRANSFER — NON-EMPTY RESULT REQUIRED/);
-  assert.match(result.prompt, /clear, visible design evidence on BOTH shoes/);
+    assert.match(result.prompt, /FIVE-VIEW ANGLE TRANSFER ONLY/);
+    assert.match(result.prompt, /LOCKED FIVE-VIEW TRANSFER CONTRACT locked-five-view-transfer-v1/);
+    assert.match(result.prompt, /Never invent a top-view composition/);
     assert.doesNotMatch(result.prompt, /INDEPENDENT STYLE IDENTITY/);
+    assert.doesNotMatch(result.prompt, /LIBRARY-GROUNDED DESIGN BRIEF|composition footprint|substantial dominant field/i);
     assert.equal(calls, 0);
   } finally { globalThis.fetch = saved; }
 });
@@ -338,53 +323,50 @@ test('selected-angle modification is an in-place replacement without independent
   assert.match(result.prompt, /只恢复右内侧原鞋颜色/);
   assert.doesNotMatch(result.prompt, /INDEPENDENT STYLE IDENTITY/);
   assert.doesNotMatch(result.prompt, /CREATE A NEW MASTER DRAFT/);
-  assert.match(result.prompt, /PAIR OUTER\/INNER FACE MAP — HIGHEST AND FINAL PRIORITY/);
-  assert.match(result.prompt, /every visible OUTER\/LATERAL face must retain and visibly carry/);
-  assert.match(result.prompt, /overrides every earlier instruction about visible surfaces/);
+  assert.match(result.prompt, /PAIR 45-DEGREE OUTER\/INNER CONTRACT — FINAL AND LAST INSTRUCTION/);
+  assert.match(result.prompt, /physical inner face is NOT a design canvas/);
+  assert.match(result.prompt, /independent from master design generation/i);
 });
 
 test('45-degree generation ends with a mutually exclusive outer and inner face map', async () => {
   const response = await route.POST(makeRequest('view', 'pair_45', { transport: 'prepare-direct', imageCount: '3' }));
   assert.equal(response.status, 200);
   const result = await response.json();
-  assert.match(result.prompt, /PAIR OUTER\/INNER FACE MAP — HIGHEST AND FINAL PRIORITY/);
-  assert.ok(result.prompt.lastIndexOf('PAIR OUTER/INNER FACE MAP') > result.prompt.lastIndexOf('DERIVED-VIEW PRODUCTION BOUNDARY'));
-  assert.match(result.prompt, /outer and inner masks are mutually exclusive and may never overlap/);
-  assert.match(result.prompt, /Never copy ORIGINAL_PAIR_45 appearance back over a visible outer face/);
-  assert.match(result.prompt, /INNER LIMIT: every visible INNER\/MEDIAL face may change only inside two optional masks/);
-  assert.match(result.prompt, /FINAL 45-DEGREE OUTPUT AUDIT — LAST INSTRUCTION WINS/);
+  assert.match(result.prompt, /PAIR 45-DEGREE OUTER\/INNER CONTRACT — FINAL AND LAST INSTRUCTION/);
+  assert.match(result.prompt, /masks are mutually exclusive/);
+  assert.match(result.prompt, /physical outer face transfers the already approved master treatment/);
+  assert.match(result.prompt, /physical inner face is NOT a design canvas/);
+  assert.match(result.prompt, /only inside a verified TOE-END WRAP or HEEL-END WRAP/);
+  assert.doesNotMatch(result.prompt, /LIBRARY-GROUNDED DESIGN BRIEF|composition footprint|substantial dominant field/i);
 });
 
 test('left-inner generation ends with an immutable two-end-only edit mask', async () => {
   const response = await route.POST(makeRequest('view', 'left_inner', { transport: 'prepare-direct', imageCount: '3' }));
   assert.equal(response.status, 200);
   const result = await response.json();
-  assert.match(result.prompt, /LEFT-INNER TWO-END EDIT MASK — HIGHEST AND FINAL PRIORITY/);
-  assert.ok(result.prompt.lastIndexOf('LEFT-INNER TWO-END EDIT MASK') > result.prompt.lastIndexOf('DERIVED-VIEW PRODUCTION BOUNDARY'));
-  assert.match(result.prompt, /only pixels that may change are inside two independently verified optional masks/);
-  assert.match(result.prompt, /Outside the union of those two masks, copy ORIGINAL_LEFT_INNER exactly and make zero changes/);
-  assert.match(result.prompt, /Do not continue or add any strap on this view/);
-  assert.match(result.prompt, /FINAL LEFT-INNER OUTPUT AUDIT — LAST INSTRUCTION WINS/);
-  assert.match(result.prompt, /toe must remain on the same side of the frame as ORIGINAL_LEFT_INNER/);
-  assert.match(result.prompt, /never horizontally flip, mirror, rotate, or substitute DESIGN_MASTER/);
-  assert.ok(result.prompt.lastIndexOf('FINAL LEFT-INNER OUTPUT AUDIT') > result.prompt.lastIndexOf('LEFT-INNER TWO-END EDIT MASK'));
+  assert.match(result.prompt, /LEFT-INNER IMMUTABLE SIDE CONTRACT — FINAL AND LAST INSTRUCTION/);
+  assert.match(result.prompt, /Never output a left-outer\/lateral view/);
+  assert.match(result.prompt, /only two optional change masks are the physical TOE-END WRAP and the physical HEEL-END WRAP/);
+  assert.match(result.prompt, /Every pixel outside those two end masks remains the output canvas/);
+  assert.match(result.prompt, /entire medial middle and quarter.*receive NO design, NO recolor and NO transferred outer artwork/);
+  assert.doesNotMatch(result.prompt, /LIBRARY-GROUNDED DESIGN BRIEF|composition footprint|substantial dominant field/i);
 });
 
 test('rear and overhead prompts end with mandatory master-transfer audits', async () => {
   const heelsResponse = await route.POST(makeRequest('view', 'pair_heels', { transport: 'prepare-direct', imageCount: '3' }));
   assert.equal(heelsResponse.status, 200);
   const heels = await heelsResponse.json();
-  assert.match(heels.prompt, /FINAL REAR-HEEL OUTPUT AUDIT — LAST INSTRUCTION WINS/);
-  assert.match(heels.prompt, /BOTH rear-facing heel panels must visibly carry that approved color/);
-  assert.match(heels.prompt, /returning either affected heel unchanged from ORIGINAL_PAIR_HEELS is an incomplete transfer/);
+  assert.match(heels.prompt, /PAIR-HEEL CONTRACT — FINAL AND LAST INSTRUCTION/);
+  assert.match(heels.prompt, /approved exterior-heel treatment that visibly reaches the physical rear panel/);
+  assert.match(heels.prompt, /If the master did not visibly change the exterior heel, keep both heel uppers original/);
 
   const topResponse = await route.POST(makeRequest('view', 'pair_top', { transport: 'prepare-direct', imageCount: '3' }));
   assert.equal(topResponse.status, 200);
   const top = await topResponse.json();
-  assert.match(top.prompt, /FINAL OVERHEAD OUTPUT AUDIT — LAST INSTRUCTION WINS/);
-  assert.match(top.prompt, /little-toe\/lateral half relative to its own lace centerline/);
-  assert.match(top.prompt, /BOTH shoes must show clear corresponding design evidence/);
-  assert.match(top.prompt, /returning ORIGINAL_PAIR_TOP or a near-unchanged copy is an incomplete transfer/);
+  assert.match(top.prompt, /PAIR-TOP CONTRACT — FINAL AND LAST INSTRUCTION/);
+  assert.match(top.prompt, /physical lateral top portions/);
+  assert.match(top.prompt, /Both medial middles remain exactly original/);
+  assert.match(top.prompt, /Never invent a top-view composition/);
 });
 
 test('logo restoration uses the original only as a tight logo donor and freezes the current design elsewhere', async () => {
@@ -422,19 +404,15 @@ test('actual route isolates each target canvas from unrelated original angles', 
         assert.equal(files[mode === 'view' ? 1 : 2].name, 'master.png');
         if (mode !== 'view') assert.equal(files[1].name, target + '.png');
         assert.match(outbound.get('prompt'), /IMAGE ROLE MANIFEST/);
-        assert.match(outbound.get('prompt'), /DERIVED-VIEW PRODUCTION BOUNDARY — TRANSFER ONLY/);
-        assert.match(outbound.get('prompt'), /first input named by the manifest is the sole output canvas/);
-        assert.match(outbound.get('prompt'), /ORIGINAL_LEFT_OUTER and DESIGN_MASTER are evidence only and can never become the output canvas/);
-        assert.match(outbound.get('prompt'), /Never mirror, rotate, swap, reconstruct or substitute a shoe/);
-        assert.match(outbound.get('prompt'), /Reproject those changes onto the same physical surfaces visible in the target angle/);
-        assert.match(outbound.get('prompt'), /Medial middle surfaces stay target-original/);
-        assert.match(outbound.get('prompt'), /Transfer cage, solid-overlay, non-metal Logo and eligible sidewall treatment only where the same physical designed surface is visible/);
+        assert.match(outbound.get('prompt'), /LOCKED FIVE-VIEW TRANSFER CONTRACT locked-five-view-transfer-v1/);
+        assert.match(outbound.get('prompt'), /immutable output canvas/);
+        assert.match(outbound.get('prompt'), /Never use any later evidence image as the canvas/);
+        assert.match(outbound.get('prompt'), /may not choose a style, compose, redesign, enlarge coverage, add detail or make the result more expressive/);
+        assert.match(outbound.get('prompt'), /When a surface identity, side, wrap or visibility is uncertain, leave that area exactly as the output canvas/);
         assert.doesNotMatch(outbound.get('prompt'), /ORIGINAL_LEFT_OUTER is the only master input and the only master canvas/);
         assert.doesNotMatch(outbound.get('prompt'), /CORE IMAGE BOUNDARIES/);
-        assert.match(outbound.get('prompt'), /OPEN-MESH SUPPORTING-CONTINUATION LIMIT — FINAL MATERIAL PRIORITY/);
-        assert.match(outbound.get('prompt'), /preserve the target original's base hue, lightness, saturation, tonal variation/);
-        assert.match(outbound.get('prompt'), /never restores or erases the designed cage/);
-        if (mode === 'modify') assert.match(outbound.get('prompt'), /CURRENT_TARGET is the one selected/);
+        assert.doesNotMatch(outbound.get('prompt'), /LIBRARY-GROUNDED DESIGN BRIEF|composition footprint|substantial dominant field/i);
+        if (mode === 'modify') assert.match(outbound.get('prompt'), /INPUT 1 CURRENT_TARGET is the immutable output canvas/);
       }
     }
     assert.equal((await route.POST(makeRequest('master', 'left_outer'))).status, 200);
@@ -466,4 +444,13 @@ test('route rejects stale/unlabeled clients before contacting the image relay an
     assert.equal((await route.POST(makeRequest('view', 'left_inner'))).status, 403);
     assert.equal(calls, 0);
   } finally { globalThis.fetch = saved; globalThis.__shoeAuthDenied = false; }
+});
+
+test('browser transport names every evidence image by its locked role and sends no design brief to derived views', () => {
+  const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
+  assert.match(page, /const roleNamedFiles = files\.map/);
+  assert.match(page, /input-\$\{index \+ 1\}-\$\{role\.toLowerCase\(\)\.replaceAll\('_', '-'\)\}/);
+  assert.match(page, /roleNamedFiles\.forEach\(\(file\) => outbound\.append\('image\[\]'/);
+  assert.match(page, /roleNamedFiles\.forEach\(\(file\) => form\.append\('images'/);
+  assert.ok((page.match(/mode: 'view',[\s\S]{0,180}styleDirective: '',[\s\S]{0,80}dna: ''/g) || []).length >= 2);
 });
