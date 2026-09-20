@@ -18,11 +18,6 @@ export type StyleMotifSeed = {
   forbidden: string;
 };
 
-export type PaintApplicationMethod = {
-  name: '喷' | '画' | '涂' | '撒';
-  instruction: string;
-};
-
 export type StyleSymbolDecision = {
   enabled: boolean;
   instruction: string;
@@ -50,26 +45,6 @@ export function decideOptionalStyleSymbol(
       ? '本稿必须使用一组原创、容易用颜料完成的图形或符号语言，按大小、疏密、裁切或方向形成主次；它属于指定设计方法的一部分，不能省略成纯色块'
       : '本稿可使用一组原创、容易用颜料完成的图形或符号语言作为主形或近看层级；不得复制品牌、角色、艺术家作品或无意义文字',
   };
-}
-
-export const paintApplicationMethods: readonly PaintApplicationMethod[] = [
-  { name: '喷', instruction: '用喷枪、喷笔或遮罩形成薄喷、雾化、渐变或硬边色层；网面只能低覆盖局部薄喷，必须保留孔隙和柔软度' },
-  { name: '画', instruction: '用颜料笔或画笔完成容易落地的线、点、折角、轮廓和小符号，服从一处主形与清楚留白' },
-  { name: '涂', instruction: '在适合上色的皮革、合成革、TPU、塑料或非接地侧墙上做完整色块、刷涂或海绵拍涂，保留原纹理、车线和结构' },
-  { name: '撒', instruction: '以受控甩点、滴点或颗粒喷溅形成局部疏密节奏，只落在指定可设计区域，不平均撒满整鞋' },
-] as const;
-
-export function choosePaintApplicationPlan(randomIndex: (length: number) => number, allowsColorOnly = false) {
-  const rawPrimary = randomIndex(paintApplicationMethods.length);
-  const primaryIndex = Number.isInteger(rawPrimary) ? Math.max(0, Math.min(paintApplicationMethods.length - 1, rawPrimary)) : 0;
-  const primary = paintApplicationMethods[primaryIndex];
-  const withSecondary = !allowsColorOnly || randomIndex(2) === 0;
-  if (!withSecondary) return `主方法=${primary.name}：${primary.instruction}；无辅助方法`;
-  const secondaryCandidates = paintApplicationMethods.filter(method => method.name !== primary.name);
-  const rawSecondary = randomIndex(secondaryCandidates.length);
-  const secondaryIndex = Number.isInteger(rawSecondary) ? Math.max(0, Math.min(secondaryCandidates.length - 1, rawSecondary)) : 0;
-  const secondary = secondaryCandidates[secondaryIndex];
-  return `主方法=${primary.name}：${primary.instruction}；辅助方法=${secondary.name}：${secondary.instruction}`;
 }
 
 function craftMethods(value: string) {

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildBatchStylePlan, buildBatchSupportingStylePlan, choosePaintApplicationPlan, decideOptionalStyleSymbol, designEmergenceAxes, designStyleThemes, gothicMotifLibrary, paintApplicationMethods, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleExpressionDna, styleNamesAreCompatible, styleReferenceDna } from '../lib/design-style-themes.ts';
+import { buildBatchStylePlan, buildBatchSupportingStylePlan, decideOptionalStyleSymbol, designEmergenceAxes, designStyleThemes, gothicMotifLibrary, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleExpressionDna, styleNamesAreCompatible, styleReferenceDna } from '../lib/design-style-themes.ts';
 
 const cyclingRandom = () => {
   let value = 0;
@@ -64,20 +64,6 @@ test('Gothic is a color-open form language with optional simple abstract symbols
   let calls = 0;
   assert.ok(pickOptionalGothicMotif(['哥特'], () => calls++ === 0 ? 1 : 0));
   assert.equal(pickOptionalGothicMotif(['浪漫'], () => 1), undefined);
-});
-
-test('paint execution uses spray, draw, coat and sprinkle with a primary and a supporting layer for expressive work', () => {
-  assert.deepEqual(paintApplicationMethods.map(item => item.name), ['喷', '画', '涂', '撒']);
-  let minimalCall = 0;
-  const primaryOnly = choosePaintApplicationPlan(() => minimalCall++ === 0 ? 0 : 1, true);
-  assert.match(primaryOnly, /主方法=喷/);
-  assert.match(primaryOnly, /无辅助方法/);
-  let call = 0;
-  const paired = choosePaintApplicationPlan(length => call++ === 0 ? 1 % length : call === 2 ? 1 : 0);
-  assert.match(paired, /主方法=画/);
-  assert.match(paired, /辅助方法=/);
-  assert.equal((paired.match(/主方法=/g) || []).length, 1);
-  assert.equal((paired.match(/辅助方法=/g) || []).length, 1);
 });
 
 test('styles lead with coordinated color systems and symbols follow the intervention method', () => {
