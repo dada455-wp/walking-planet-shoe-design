@@ -72,6 +72,21 @@ export function compositionMakingTranslation(composition: Pick<DesignComposition
   return `按构图后置转译=${compositionMakingTranslations[baseKey] || '按当前构图与材料逐区选择相容制作方法'}。${gate}`;
 }
 
+const meaningCompositionGroups: readonly { styles: readonly string[]; keys: readonly string[] }[] = [
+  { styles: ['涂鸦', '泼墨', '街头', '朋克', '重金属', '二次元', '波西米亚风', '繁花'], keys: ['hero-graphic-canvas', 'gesture-spray', 'motif-field', 'micro-macro-hierarchy', 'sidewall-story'] },
+  { styles: ['机能', '工业', '军旅', '工装', '赛博', '户外', '高街', '硬核'], keys: ['structural-cage-lead', 'panel-architecture', 'logo-led-identity', 'sidewall-story', 'negative-space-cut', 'directional-gradient'] },
+  { styles: ['山系', '撞色', '多巴胺', '幻彩', '甜酷', '乳腺癌公益关怀', '鸳鸯'], keys: ['cross-panel-color-field', 'panel-inlay', 'panel-architecture', 'directional-gradient', 'fore-rear-dialogue', 'logo-led-identity'] },
+  { styles: ['甜美', '森系', '浪漫', '法式', '日系', '简约', '极简主义'], keys: ['panel-inlay', 'cross-panel-color-field', 'material-finish-contrast', 'negative-space-cut', 'directional-gradient', 'micro-macro-hierarchy'] },
+  { styles: ['废土', '做旧', '复古油滑风', '暗黑', '哥特', '国风', '美式'], keys: ['patina-layering', 'material-finish-contrast', 'logo-led-identity', 'cross-panel-color-field', 'fore-rear-dialogue', 'negative-space-cut'] },
+] as const;
+
+export function styleMeaningCompositionKeys(styleName: string) {
+  return meaningCompositionGroups.find(group => group.styles.includes(styleName))?.keys || [
+    'hero-graphic-canvas', 'panel-architecture', 'cross-panel-color-field',
+    'negative-space-cut', 'fore-rear-dialogue', 'micro-macro-hierarchy',
+  ];
+}
+
 export function compositionUsesBroadColorField(composition: Pick<DesignCompositionIdentity, 'key'>) {
   return broadColorFieldCompositionKeys.has(composition.key.split('::')[0]);
 }
@@ -121,15 +136,6 @@ const visualRhythms: readonly CompositionGrammarAxis[] = [
   { key: 'still-burst', instruction: '大片安静色场与一个高能量局部形成突然反差' },
 ] as const;
 
-const paletteArchitectures: readonly CompositionGrammarAxis[] = [
-  { key: 'original-negative', instruction: '原鞋主色作为主动负形和呼吸区，新色集中成一个强主场' },
-  { key: 'new-dominant', instruction: '一个获准新主色承担最大视觉面积，原鞋主色退为边框、缓冲或结构线' },
-  { key: 'inversion', instruction: '在主场与辅助面交换深浅、冷暖或饱和度角色，形成一次明确反转' },
-  { key: 'counterweights', instruction: '两种主辅色落在距离较远且面积不等的区域，中间由原色隔开' },
-  { key: 'accent-burst', instruction: '综合色保持稳定，只让一个高辨识强调色在焦点处爆发并快速减弱' },
-  { key: 'tonal-depth', instruction: '同一综合色通过三档明暗或哑亮差建立深度，再用极少强调色收尾' },
-] as const;
-
 function grammarAt(axis: readonly CompositionGrammarAxis[], index: number, offset: number) {
   return axis[(offset + index) % axis.length];
 }
@@ -154,8 +160,7 @@ function decorateComposition(
   const compatibleEdges = edgeLanguages.filter(item => compatibleEdgeKeys.has(item.key));
   const edge = grammarAt(compatibleEdges, index * 5 + Math.floor(index / 6), offsets[2]);
   const rhythm = grammarAt(visualRhythms, index * 3 + Math.floor(index / 4), offsets[3]);
-  const palette = grammarAt(paletteArchitectures, index * 5 + Math.floor(index / 3), offsets[4]);
-  const grammarKey = [topology.key, focal.key, edge.key, rhythm.key, palette.key].join('-');
+  const grammarKey = [topology.key, focal.key, edge.key, rhythm.key].join('-');
   return {
     ...base,
     baseKey: base.key,
@@ -163,7 +168,6 @@ function decorateComposition(
     name: `${base.name} · ${topology.key.toUpperCase()}`,
     instruction: `${base.instruction}。本稿空间语法=${topology.instruction}；重心=${focal.instruction}；边缘=${edge.instruction}；节奏=${rhythm.instruction}。这些维度共同生成新构图，不得回落到常见的“中腰主色块＋鞋头小呼应＋后跟小呼应”范式`,
     compositionFingerprint: grammarKey,
-    paletteArchitecture: palette.instruction,
   };
 }
 
@@ -261,6 +265,7 @@ export function buildBatchCompositionPlan(
   count: number,
   randomIndex: (length: number) => number,
   excludedKeys: ReadonlySet<string> = new Set(),
+  primaryStyleNames: readonly string[] = [],
 ) {
   const excludedBaseKeys = new Set([...excludedKeys].map(key => key.split('::')[0]));
   const unused = designCompositionIdentities.filter(item => !excludedBaseKeys.has(item.key));
@@ -286,16 +291,25 @@ export function buildBatchCompositionPlan(
   selected.push(...shuffled(source.filter(item => !selectedKeys.has(item.key)), randomIndex).slice(0, total - selected.length));
   const result: DesignCompositionIdentity[] = [];
   while (result.length < count) result.push(...shuffled(selected, randomIndex).slice(0, count - result.length));
-  const offsets = [spatialTopologies, focalPlacements, edgeLanguages, visualRhythms, paletteArchitectures]
+  const pending = [...result];
+  const styleOrdered = result.map((fallback, index) => {
+    const preferredKeys = styleMeaningCompositionKeys(primaryStyleNames[index] || '');
+    const matchingIndexes = pending.flatMap((item, pendingIndex) => preferredKeys.includes(item.key) ? [pendingIndex] : []);
+    const selectedIndex = matchingIndexes.length
+      ? matchingIndexes[Math.max(0, Math.min(matchingIndexes.length - 1, randomIndex(matchingIndexes.length)))]
+      : Math.max(0, pending.indexOf(fallback));
+    return pending.splice(selectedIndex, 1)[0];
+  });
+  const offsets = [spatialTopologies, focalPlacements, edgeLanguages, visualRhythms]
     .map(axis => randomIndex(axis.length));
   const decorated: DesignCompositionIdentity[] = [];
   const usedKeys = new Set<string>();
-  for (let index = 0; index < result.length; index++) {
+  for (let index = 0; index < styleOrdered.length; index++) {
     let recipeIndex = index;
-    let candidate = decorateComposition(result[index], recipeIndex, offsets);
+    let candidate = decorateComposition(styleOrdered[index], recipeIndex, offsets);
     while ((usedKeys.has(candidate.key) || excludedKeys.has(candidate.key)) && recipeIndex < index + 96) {
       recipeIndex++;
-      candidate = decorateComposition(result[index], recipeIndex, offsets);
+      candidate = decorateComposition(styleOrdered[index], recipeIndex, offsets);
     }
     usedKeys.add(candidate.key);
     decorated.push(candidate);

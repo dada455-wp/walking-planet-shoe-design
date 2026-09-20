@@ -61,9 +61,9 @@ test('generation follows one automatic decision chain and material only defines 
   const colors = readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8');
   assert.match(page, /主设计任务卡/);
   assert.match(page, /主设计动作=/);
-  assert.match(page, /成稿证据固定为三层/);
+  assert.match(page, /成稿证据分为三层观看距离/);
   assert.match(page, /消费者个性与情绪=/);
-  assert.match(colors, /配色任务：原鞋主色=/);
+  assert.match(colors, /配色任务：配色只负责表现风格意义/);
   assert.match(page, /多风格真实融合/);
   assert.match(page, /颜料工艺=/);
   assert.match(page, /设计者确认材质=/);

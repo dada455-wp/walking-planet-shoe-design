@@ -282,7 +282,8 @@ test('full-panel master prompt permits one independent focus or several complete
   assert.match(result.prompt, /Split every mark at holes and gaps without filling or bridging voids/);
   assert.match(result.prompt, /MASTER CREATIVE TASK CARD/);
   assert.match(result.prompt, /COMPOSITION FREEDOM/);
-  assert.match(result.prompt, /establish the unique composition footprint/);
+  assert.match(result.prompt, /derive one memorable design idea from that meaning/);
+  assert.match(result.prompt, /A making effect is never the design highlight/);
   assert.match(result.prompt, /FINAL NEGATIVE MASK — ZERO DESIGN IS ALLOWED HERE/);
   assert.match(result.prompt, /COMPLETE PADDED COLLAR-WRAP PANEL/);
   assert.match(result.prompt, /Its location at the rear quarter does not make it an exterior-heel design surface/);

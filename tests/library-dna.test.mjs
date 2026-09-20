@@ -57,7 +57,7 @@ test('migration preserves existing records, status, images and creation dates; d
 test('prompt carries actual colors, proportions, expression and allowed boundaries', () => {
   const d=entries[0].designDna, text=designDnaPrompt(d);
   for (const c of d.colors) assert.ok(text.includes(`${c.name} ${c.percent}%`));
-  for (const part of ['Intervention Method → Expression / Composition → Color → Culture / Meaning → Commercial / Transferability','设计介入方法、改变区域、尺度、边缘、Logo角色和远近层级','颜色用于完成方法，不能代替方法','必须尽量直接使用这组色域','整体设计确定后再按不同部位和材料选择一至多种相容制作方式','不设置全鞋统一主工艺','除明确的精准极简方法外，纯改色','一个远看主视觉',d.expression,d.logoStrategy]) assert.ok(text.includes(part),part);
+  for (const part of ['Material Boundary → Style Meaning → Composition → Color → Supporting Style → Optional Detail → Making Translation','设计介入、区域、尺度、边缘、Logo角色和观看层级','颜色负责表现意义','不是当前稿的固定色盘、固定比例或固定落位','整体设计确定后再按不同部位和材料选择一至多种相容制作方式','不设置全鞋统一主工艺','除明确的精准极简方法外，纯改色','由风格意义产生的远看设计记忆点',d.expression,d.logoStrategy]) assert.ok(text.includes(part),part);
   for (const part of ['平台中“鞋帮”按设计者实图定义','中底外侧宽带／侧墙','骨架按一个完整实体家族识别','共同组成一个整体设计版图','除明确的精准极简外','有足够面积或路径长度的主设计场','不得用小Logo、细描边或零散小色块代替大图形','未进入当前整体构图的实体可以保持原图','类似 XA PRO 3D 的原有非金属型号文字','可以随整体设计做完整改色、逐字配色、渐变、光泽反差或完整描边','也可以保持原样','禁止改写或增加文字','金属 Logo 保持原材质','后跟拉环／提带','鞋口线以上的后跟上沿延伸']) assert.ok(text.includes(part),part);
   for (const part of ['建立互斥表面地图','保护区、受限辅助网面、可选主设计实体表面','建立一个整体设计版图','足够大的主场或完整长路径','不得把有表现力的方法缩成谨慎的小点缀','未进入当前整体构图的实体可以保持原图','不能为了减少变化而缩小主场','检查主场是否达到方法要求','不要求无关表面全部参与']) assert.ok(text.includes(part),part);
 });

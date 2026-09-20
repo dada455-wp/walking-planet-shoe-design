@@ -29,7 +29,7 @@ test('the upgraded reference set restores the previously missing visual directio
 
 test('reference evidence feeds one intervention while palette and craft preserve their roles', () => {
   assert.match(page, /主设计动作=/);
-  assert.match(color, /多风格融合色域/);
+  assert.match(color, /主风格与辅助风格的意义色域/);
   assert.match(page, /多风格真实融合/);
   assert.match(page, /颜料工艺=/);
   const v311 = readFileSync(new URL('../drizzle/0038_v311_intervention_method_randomization.sql', import.meta.url), 'utf8');

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildBatchCompositionPlan, buildBatchReferencePlan, compositionMakingTranslation, compositionUsesBroadColorField, designCompositionIdentities, referenceSemanticKey, usableVisualReference } from '../lib/design-randomization.ts';
+import { buildBatchCompositionPlan, buildBatchReferencePlan, compositionMakingTranslation, compositionUsesBroadColorField, designCompositionIdentities, referenceSemanticKey, styleMeaningCompositionKeys, usableVisualReference } from '../lib/design-randomization.ts';
 
 const cyclingRandom = () => {
   let value = 0;
@@ -48,11 +48,11 @@ test('five and ten draft batches receive distinct intervention identities and br
   assert.ok(next.every(item => !five.some(previous => previous.key === item.key)));
 });
 
-test('thirty drafts receive unique free-composition fingerprints and varied color roles', () => {
+test('thirty drafts receive unique free-composition fingerprints without fixed color roles', () => {
   const plan = buildBatchCompositionPlan(30, cyclingRandom());
   assert.equal(new Set(plan.map(item => item.key)).size, 30);
   assert.equal(new Set(plan.map(item => item.compositionFingerprint)).size, 30);
-  assert.equal(new Set(plan.map(item => item.paletteArchitecture)).size, 6);
+  assert.ok(plan.every(item => item.paletteArchitecture === undefined));
   assert.ok(plan.every(item => item.key.includes('::')));
   assert.ok(plan.every(item => /空间语法=/.test(item.instruction)));
 });
@@ -73,6 +73,15 @@ test('generic splatter is gated while each composition keeps its own making tran
   assert.match(compositionMakingTranslation(byKey.get('panel-architecture'), '山系'), /禁止泼墨、飞溅、斜向扫刷、星芒、速度线和随机喷点/);
   assert.match(compositionMakingTranslation(byKey.get('panel-architecture'), '山系'), /精确遮罩、完整色面、套色边界/);
   assert.match(compositionMakingTranslation(byKey.get('cross-panel-color-field'), '泼墨'), /明确允许手势型颜料语言/);
+});
+
+test('style meaning guides composition without collapsing styles into one fixed layout', () => {
+  assert.ok(styleMeaningCompositionKeys('山系').includes('cross-panel-color-field'));
+  assert.ok(styleMeaningCompositionKeys('工业').includes('structural-cage-lead'));
+  assert.ok(styleMeaningCompositionKeys('泼墨').includes('gesture-spray'));
+  assert.ok(styleMeaningCompositionKeys('甜美').includes('panel-inlay'));
+  assert.ok(styleMeaningCompositionKeys('哥特').includes('patina-layering'));
+  assert.ok(styleMeaningCompositionKeys('未知风格').length >= 6);
 });
 
 test('visual reference planning prefers DNA that explicitly supports the assigned style', () => {

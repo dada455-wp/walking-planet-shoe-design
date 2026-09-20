@@ -310,6 +310,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.26', date: '2026-09-20', title: '风格意义驱动亮点与开放配色',
+    items: [
+      '亮点重新定义为由风格意义与构图产生的视觉记忆点、空间关系或主题巧思，禁止把泼墨、渐变、金属感等制作效果本身当成设计亮点。',
+      '主风格意义现在参与构图方法匹配；同一构图池仍保持批次分流，但会优先选择能表达当前风格意义的空间方法。',
+      '配色从固定综合色、固定比例、固定落位和单色／双色／多色模式中解锁；资料色只作为色样证据，可按风格意义保留、替换、拆分、混合或扩展。',
+      '辅助风格只增加次级形态、构图反差、配色延伸或结构细节，不再提前引入制作质感；细节从鞋体结构、综合色彩和主构图中生长，制作转译最后执行。',
+    ],
+  },
+  {
     version: 'V3.25', date: '2026-09-20', title: '大片构图恢复与泼墨门控',
     items: [
       '找到设计趋同的根因：公共提示词向每稿重复提供喷绘、笔触、飞溅等完成手段，模型会用同一种斜刷泼墨补足不同构图。',
@@ -1797,7 +1806,7 @@ function draftSeed(
     const supportingRolePool = [
       { name: '次级形态', rule: '贡献一个与主设计方法相容的次级形、路径、边缘或小尺度图形，并与主形共享方向和意义' },
       { name: '配色延伸', rule: '扩展综合色彩关系、明暗冷暖或强调色角色，仍使用同一协调色盘' },
-      { name: '制作质感', rule: '在整体构图与配色确定后，只把该风格转译成适合对应材料的厚薄、光泽、边缘、密度或颜料触感；不得反过来改变主次与构图' },
+      { name: '构图反差', rule: '增加一个与主形相容的尺度、疏密、曲直、虚实或正负形反差，让设计更丰富但不另起主题' },
       { name: 'Logo与近看层级', rule: '通过Logo配色、完整描边、微型原创标记、线条粗细或局部细节加强近看识别' },
     ] as const;
     const supportingRoleOffset = supportingStyles.length ? randomIndex(supportingRolePool.length) : 0;
@@ -1811,8 +1820,8 @@ function draftSeed(
             ? style.visualLanguage
             : role.name === '配色延伸'
               ? style.paletteDirection
-              : role.name === '制作质感'
-                ? `${style.visualLanguage}；可制作线索=${style.craftDirection}，只在相容材料与已定构图范围内选择使用`
+            : role.name === '构图反差'
+                ? `${style.visualLanguage}；只提取尺度、疏密、曲直、虚实或正负形关系，不提前选择工艺`
                 : style.visualLanguage;
           return `${style.name}/${role.name}：来源=${source}；执行=${role.rule}；禁用=${style.forbidden}`;
         }).join('；')}。每个列出的辅助风格都必须留下可见但从属的证据；若某一贡献与主形冲突，重新转译其尺度或工艺，不能把全部风格平均稀释成普通描边和小色块。`
@@ -1844,7 +1853,7 @@ function draftSeed(
     const cageParticipation = compositionBaseKey === 'structural-cage-lead'
       ? '外置骨架角色=本稿明确选择骨架主导；必须把整组相关实体支撑条组织成新的连续视觉路径，并同时在骨架之外建立一个清楚的辅助关系，不能只给每根骨架统一描边。'
       : '外置骨架角色=本稿没有选择骨架主导。禁止把每根支撑条逐条统一改色、描边或做成整组重复节奏；骨架保持原样，或仅在主图形真实跨过的位置被局部带入。远看主亮点必须建立在骨架之外的可设计实体面、侧墙、Logo关系或低覆盖网面延伸上。';
-    const compositionBrief = `主设计动作=${compositionIdentity.name}/${compositionIdentity.interventionFamily}。自由构图指纹=${compositionIdentity.compositionFingerprint || compositionIdentity.key}；${compositionIdentity.instruction}。配色空间角色=${compositionIdentity.paletteArchitecture || '由当前构图自由决定主辅与留白'}。结构不适配时=${compositionIdentity.fallback}，但必须重新构造同等强度的视觉关系，不能退回普通裁片换色。成稿证据固定为三层观看距离：远看主亮点、一个清楚辅助关系和一处近看边缘／笔触／表面反差或原创细节；这不是固定区域，三者的位置、数量、方向和连接方式不得固定。不得用小Logo、细描边、少量喷点或几块小色块代替主设计动作。`;
+    const compositionBrief = `设计亮点定义=亮点必须源于主风格意义被转译成的主题巧思、视觉记忆点、空间关系、尺度反差、负形、Logo关系或结构色彩关系；泼墨、喷绘、渐变、金属感、做旧等制作手法本身不是亮点。主设计动作=${compositionIdentity.name}/${compositionIdentity.interventionFamily}，该动作必须服务主风格意义而不是独立随机套用。自由构图指纹=${compositionIdentity.compositionFingerprint || compositionIdentity.key}；${compositionIdentity.instruction}。配色空间角色=${compositionIdentity.paletteArchitecture || '由当前构图自由决定主辅与留白'}。结构不适配时=${compositionIdentity.fallback}，但必须重新构造同等强度的视觉关系，不能退回普通裁片换色。成稿证据分为三层观看距离：远看是由风格意义产生的设计记忆点，中距离是构图与结构颜色关系，近看细节从原鞋裁片、接缝、Logo、边缘和综合色彩中生长；制作效果不能单独充当任一层。三层的位置、数量、方向和连接方式不得固定。不得用小Logo、细描边、少量喷点或几块小色块代替主设计动作。`;
     const signatureRequirement = compositionIdentity.allowsColorOnly || compositionIdentity.graphicFreeCompletion
       ? '本稿可以不增加独立图案，但必须完整实现指定的面积、比例、边界、Logo关系、表面层级或负形关系；这是整体设计，不是普通逐片换色，也禁止为证明“有设计”再追加泼墨和飞溅。'
       : '本稿不具备纯改色资格：必须完整实现指定设计介入方法，并出现一个远看即可辨认的主亮点和一个近看层级；只改变裁片颜色、换一套配色或做均匀渐变均视为未完成。';
@@ -1861,13 +1870,13 @@ function draftSeed(
       sourceProduction: reference?.designDna?.production,
       rules: liveRules.map(rule => `${rule.name}：${rule.summary}`),
     });
-    fingerprint = [theme?.name, supportingStyles.map(style => style.name).join('+'), compositionIdentity.key, compositionIdentity.paletteArchitecture, color?.sourceKey || color?.name, color?.selectionMode, isOpenExploration ? `${emergenceAxis.name}+${secondEmergenceAxis.name}` : 'library-recombination', reference ? referenceSemanticKey(reference) : 'no-library', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified'].join('|');
+    fingerprint = [theme?.name, supportingStyles.map(style => style.name).join('+'), compositionIdentity.key, color?.sourceKey || color?.name, fusionPaletteDirection, isOpenExploration ? `${emergenceAxis.name}+${secondEmergenceAxis.name}` : 'library-recombination', reference ? referenceSemanticKey(reference) : 'no-library', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified'].join('|');
     name = `${randomPick(artisticNamesByStyle[theme?.name || ''] || ['足下成诗', '色彩漫步', '外侧画境'])} · ${randomPick(artisticNameFinishes)}`;
     designStyle = `${theme?.name || '自由风格'}（主）${supportingStyles.length ? `＋${supportingStyles.map(style => style.name).join('／')}（辅）` : ''} · ${isOpenExploration ? `开放创作/${emergenceAxis.name}＋${secondEmergenceAxis.name}` : '资料交叉重组'}`;
-    designPalette = `${color?.name || '按原鞋主色适配'} · ${color?.selectionMode === 'single-accent' ? '单一强调' : color?.selectionMode === 'two-color' ? '双色关系' : '多色层级'}`;
+    designPalette = `${color?.name || '按原鞋主色适配'} · 风格意义开放配色`;
     colorSourceKey = color?.sourceKey || color?.name || '';
     colorFamilyKey = color ? colorDnaFamilyKey(color) : '';
-    diversityKey = `${theme?.name || '独立随机'}＋${supportingStyles.map(style => style.name).join('＋') || '无辅助'}｜${compositionIdentity.name}｜${compositionIdentity.compositionFingerprint || '独立空间语法'}｜${color?.name || '适配配色'}｜${color?.selectionMode || '综合色彩'}｜${isOpenExploration ? `${emergenceAxis.name}＋${secondEmergenceAxis.name}` : '资料重组'}｜${reference?.name || '自由构图'}`;
+    diversityKey = `${theme?.name || '独立随机'}＋${supportingStyles.map(style => style.name).join('＋') || '无辅助'}｜${compositionIdentity.name}｜${compositionIdentity.compositionFingerprint || '独立空间语法'}｜${color?.name || '适配配色'}｜风格意义开放配色｜${isOpenExploration ? `${emergenceAxis.name}＋${secondEmergenceAxis.name}` : '资料重组'}｜${reference?.name || '自由构图'}`;
   }
   if (used.has(fingerprint)) fingerprint = `${fingerprint}|batch-${batch}|slot-${index}`;
   used.add(fingerprint);
@@ -3135,7 +3144,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     try { baseColorAnalysis = await analyzeShoeBaseColor(originals.find(item => item.viewId === 'left_outer')?.file || originals[0]?.file); } catch { /* the image model still reads the original directly */ }
     const baseTone = baseColorAnalysis.tone;
     const colorPlan = buildBatchColorPlan(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources, supportingStylePlan.map(styles => styles.map(style => style.name)), recentlyUsedColorFamilies);
-    const compositionPlan = buildBatchCompositionPlan(count, randomIndex, recentlyUsedCompositions);
+    const compositionPlan = buildBatchCompositionPlan(count, randomIndex, recentlyUsedCompositions, stylePlan.map(style => style.name));
     const visualReferencePlan = buildBatchReferencePlan(inspirationLibrary, count, randomIndex, recentlyUsedReferenceKeys, stylePlan.map(style => style.name));
     const seeds = Array.from({ length: count }, (_, index) => ({
       ...draftSeed(

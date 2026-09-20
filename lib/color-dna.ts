@@ -190,7 +190,6 @@ export function buildBatchColorPlan(
   const unusedLive = liveAll.filter(item => !excludedSourceKeys.has(item.sourceKey || ''));
   const live = unusedLive.length ? unusedLive : liveAll;
   const result: ColorDna[] = [];
-  const selectionModes = shuffled(['single-accent', 'two-color', 'multi-color'] as const, randomIndex);
   const usedPaletteNames = new Set<string>();
   const usedFamilyKeys = new Set(excludedFamilyKeys);
   let liveAvailable = [...live];
@@ -223,7 +222,6 @@ export function buildBatchColorPlan(
     usedFamilyKeys.add(colorDnaFamilyKey(selected));
     result.push({
       ...adaptToBase(selected, baseTone),
-      selectionMode: selectionModes[index % selectionModes.length],
     });
   }
   return result;
@@ -237,14 +235,9 @@ export function colorDnaPrompt(
   styleColorDirection = '',
 ) {
   const coverageRule = wholePanel
-    ? '当前构图允许大色面：按介入方法建立完整的整体设计版图，用一个完整大主场、多个相连实体色面或一条完整长路径形成有分量的主视觉，不设固定表面数量。不得把全部鞋面、全部皮革或所有可设计裁片统一改成同一综合色；原鞋色应作为有意的呼吸区，而不是迫使设计缩成小点缀。非金属Logo、原有型号文字与品牌条纹可在构图需要时参与配色并与承载面形成关系。真实开放网布、飞织和开放针织只作受限辅助延伸面，可用局部低覆盖薄喷、轻画或断续笔触承接相邻主设计；原底色与纹理必须占主导，禁止整片换色或作为主画布。'
-    : '当前构图不是全鞋统一换底色方案：按设计介入方法建立一个完整大主场或长路径，并用相关辅助表面形成清楚的主辅面积、冷暖、明暗和强调色关系；除精准极简外，禁止只改小Logo、细边条或零散小色块。原鞋底色可以作为有意留白，但不能让成品看起来几乎没设计。非金属Logo、原有型号文字与品牌条纹可按当前整体构图参与。真实开放网布、飞织和开放针织只作为受限辅助延伸面，以局部低覆盖薄喷、轻画或断续笔触承接相邻主设计；原底色与纹理必须占主导，禁止整片换色或作为主画布。';
-  const selection = color.selectionMode === 'single-accent'
-    ? '本稿采用单一强调色关系：从资料候选色中选择一个最适合原鞋主色的关键色，其余依靠原鞋色、明暗和材质建立层级。'
-    : color.selectionMode === 'two-color'
-      ? '本稿采用双色关系：从资料候选色中选择两个兼容色，明确主辅、冷暖或明度关系。'
-      : '本稿采用多色层级：使用资料中三种或以上有依据的颜色，建立主色、辅助色和少量强调色，禁止逐裁片平均分色。';
-  return `配色是风格落地的第一视觉层。风格主色系方向=${styleColorDirection || '由主风格情绪与原鞋主色共同确定'}；这是一组可变化的综合色彩关系，不是每次照抄的固定色号。先从该方向与原鞋主色中确定一个核心主色系，再增加相容的辅助色、强调色或缓冲色，形成完整配色；禁止先画风格名称对应的物件再找颜色填充。配色来源=${color.sourceLabel || '认证配色库'}；配色种子=${color.name}；原鞋主色=${originalColorEvidence || (detectedBase === 'black' ? '黑／深色主底' : detectedBase === 'white' ? '白／浅色主底' : '从原图识别的非纯黑白主色')}。原鞋主色是本稿配色体系的强制锚点，也是允许直接使用、保留、加深或提亮的已知颜色；即使它没有列在参考资料中，也不属于资料外新色。先决定原鞋主色在本稿中承担主色、辅助色、缓冲色或留白底色，再从已认证候选色中选择兼容颜色；可采用同色延伸、邻近色丰富、冷暖或明度对比、互补强调四类关系中的一种，不能同时混用多套关系。候选色=${color.colors}；资料中的色彩关系=${color.colorRelation || color.ratio}；参考面积关系=${color.ratio}。${selection}颜色资料拥有独立来源，可以与相容风格交叉重组，但所有风格共用这一套完整配色；辅助风格不能各自带入一套新颜色，风格数量也不等于颜色数量。最终颜色、比例和落位必须共同强化主风格、辅助风格与目标情绪，不继承任何固定整套组合。落位原则=${color.placement}；可选表达线索=${color.finish}。普通资料重组除原鞋已存在颜色外不得发明资料外的新色；仅当本稿明确标记为 GRADUAL-LIBRARY-EXTENSION 时，才可增加一种与原鞋主色或候选色相邻的综合色，或只改变一次主辅、明暗关系，并保持资料血缘清楚。表达线索只用于实现已经形成的设计。${coverageRule}项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为明确配色直接呈现；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
+    ? '当前构图允许大色面：用完整主场、相连实体色面或完整长路径承载风格意义，面积由构图决定，不套固定比例。原鞋色可成为主色、辅助色、边界、缓冲或主动留白。非金属Logo、型号文字与品牌条纹可按构图参与。真实开放网布、飞织和开放针织只作低覆盖辅助延伸，原底色与纹理必须占主导，禁止整片换色或作为主画布。'
+    : '当前构图必须形成完整主场或长路径，颜色跟随构图的主次、方向、负形和结构关系分配；禁止只改小Logo、细边条或零散小色块。原鞋色可作为有意留白，也可进入主辅关系。真实开放网布、飞织和开放针织只作低覆盖辅助延伸，原底色与纹理必须占主导。';
+  return `配色是完成风格意义的表现形式，不是独立模板，也不负责制造设计亮点。先读取主风格意义、情绪和视觉语言=${styleColorDirection || '由主风格意义与当前鞋型共同推导'}，再根据已经确定的构图决定需要的色温、明度、饱和度、反差、色数和面积。配色来源=${color.sourceLabel || '认证配色库'}；色彩资料种子=${color.name}；资料色样=${color.colors}；历史关系与比例=${color.colorRelation || color.ratio} / ${color.ratio}，这些只说明来源作品如何用色，不是当前稿的固定组合、固定比例或固定落位。原鞋主色=${originalColorEvidence || (detectedBase === 'black' ? '黑／深色主底' : detectedBase === 'white' ? '白／浅色主底' : '从原图识别的非纯黑白主色')}，它必须被识别并与新色协调，但可承担主色、辅助色、缓冲、边界或主动留白，不强制成为最大面积。可保留、替换、拆分或混合资料色样，并从主风格与辅助风格的综合色彩方向推导新的邻近色、综合色、反差色和过渡色；色数由风格意义与构图需要决定，不预设单色、双色或三色上限。辅助风格可以改变综合色彩层次、冷暖、明暗或一组从属色，但不能另起无关主题。最终色盘必须明显服务主风格意义，并与本批其他方案拉开综合色彩差异；禁止逐裁片平均分色。${coverageRule}项目已取得Tiffany蓝颜色使用许可，可把Tiffany蓝作为普通颜色自由参与综合色彩关系；颜色许可不等于品牌标识许可，不添加Tiffany文字或商标。`;
 }
 
 export function compactColorDnaPrompt(
@@ -254,16 +247,11 @@ export function compactColorDnaPrompt(
   styleColorDirection = '',
   openCreative = false,
 ) {
-  const relation = color.selectionMode === 'single-accent'
-    ? '单一强调色：一个关键色，其余由原鞋色、明暗和材质承托'
-    : color.selectionMode === 'two-color'
-      ? '双色关系：明确主辅、冷暖或明度角色'
-      : '多色层级：三种或以上有依据的颜色，分清主色、辅助色和少量强调色';
   const base = originalColorEvidence || (detectedBase === 'black' ? '黑／深色主底' : detectedBase === 'white' ? '白／浅色主底' : '从原图识别的主色');
   const freedom = openCreative
-    ? '开放配色：资料色是起点而不是封闭清单。可从全部参与风格的色彩语言中推导一至两种综合色、反差色或过渡色，并可重新分配主色、辅助色、强调色、缓冲色和原鞋留白；不得退回本批已出现的同一综合色彩关系。'
-    : '资料重组配色：从候选色与全部参与风格的综合色彩方向中取舍，不照抄参考比例；允许改变主辅、冷暖、明暗和饱和度角色，但保持资料血缘可辨。';
-  return `配色任务：原鞋主色=${base}，多风格融合色域=${styleColorDirection || '由全部参与风格与原鞋主色共同推导'}，配色种子=${color.name}（${color.sourceLabel || '认证配色库'}），候选色=${color.colors}，关系=${color.colorRelation || color.ratio}，模式=${relation}。${freedom}原鞋主色必须进入体系，但可承担主色、辅助、缓冲、边界或主动留白中的任一角色，不得每稿都固定为最大面积背景。辅助风格不另起互不相关的第二套色盘，但它们的综合色彩方向必须真实改变最终色盘。禁止逐裁片平均分色。参考落位只作为可改写证据=${color.placement}；表面线索=${color.finish}。Tiffany蓝已获颜色使用许可，但不得添加对应品牌文字或商标。`;
+    ? '开放配色：色彩资料只是色样来源，可以被保留、替换、拆分、混合或扩展；允许从主风格意义和辅助风格中推导新的邻近色、综合色、反差色与过渡色。'
+    : '资料重组配色：至少保留一条可辨的色彩血缘，其余颜色、角色与面积仍由主风格意义和当前构图重新决定。';
+  return `配色任务：配色只负责表现风格意义，不负责产生设计亮点。主风格与辅助风格的意义色域=${styleColorDirection || '由全部参与风格的意义、情绪与当前鞋型共同推导'}；先由意义确定综合色彩气质，再由已经确定的构图分配颜色。原鞋主色=${base}，它必须被识别并协调，但不固定为最大面积背景。色彩资料种子=${color.name}（${color.sourceLabel || '认证配色库'}），资料色样=${color.colors}；历史关系、比例、落位与表面线索只作为观察证据，不得照抄或锁定当前稿。${freedom}色数不预设为单色、双色或多色，按风格意义与构图所需自由决定；允许辅助风格贡献从属颜色变化，但不能另起无关主题。必须改变综合色彩气质、色温、明暗、饱和度、反差或面积角色中的多项，使本批方案真正不同；禁止逐裁片平均分色。Tiffany蓝已获颜色使用许可，可作为普通颜色参与任意相容色盘，但不得添加对应品牌文字或商标。`;
 }
 
 export function colorDistributionSimilarity(left: ArrayLike<number>, right: ArrayLike<number>) {
