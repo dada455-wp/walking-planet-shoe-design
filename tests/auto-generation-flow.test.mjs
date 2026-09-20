@@ -34,9 +34,10 @@ test('temporary service and connection failures are automatically requeued once'
   assert.match(page, /已自动放回队列错峰续跑一次/);
 });
 
-test('minimal work stays restrained while expressive interventions require a visible signature', () => {
-  assert.match(route, /Unless it is explicitly MINIMAL-PRECISION/i);
-  assert.match(route, /A palette swap alone is incomplete/i);
+test('non-graphic systems can finish through composition while generic splatter remains gated', () => {
+  assert.match(route, /large color-field architecture, cross-panel wrapping, panel inlay/i);
+  assert.match(route, /A plain palette swap with no deliberate area, boundary, hierarchy or surface relationship remains incomplete/i);
+  assert.match(route, /gesture effects are permitted only when the task card explicitly assigns 喷绘手势/i);
   assert.match(route, /safe original motifs may be abstracted/i);
 });
 

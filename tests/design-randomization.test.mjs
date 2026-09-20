@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildBatchCompositionPlan, buildBatchReferencePlan, compositionUsesBroadColorField, designCompositionIdentities, referenceSemanticKey, usableVisualReference } from '../lib/design-randomization.ts';
+import { buildBatchCompositionPlan, buildBatchReferencePlan, compositionMakingTranslation, compositionUsesBroadColorField, designCompositionIdentities, referenceSemanticKey, usableVisualReference } from '../lib/design-randomization.ts';
 
 const cyclingRandom = () => {
   let value = 0;
@@ -59,12 +59,20 @@ test('thirty drafts receive unique free-composition fingerprints and varied colo
 
 test('broad color fields are authorized by composition instead of material availability alone', () => {
   const byKey = new Map(designCompositionIdentities.map(item => [item.key, item]));
-  for (const key of ['panel-architecture', 'logo-led-identity', 'structural-cage-lead', 'sidewall-story', 'directional-gradient', 'negative-space-cut']) {
+  for (const key of ['panel-architecture', 'cross-panel-color-field', 'panel-inlay', 'logo-led-identity', 'structural-cage-lead', 'sidewall-story', 'directional-gradient', 'negative-space-cut']) {
     assert.equal(compositionUsesBroadColorField(byKey.get(key)), true, key);
   }
   for (const key of ['hero-graphic-canvas', 'gesture-spray', 'patina-layering', 'material-finish-contrast', 'motif-field', 'fore-rear-dialogue', 'micro-macro-hierarchy', 'minimal-precision']) {
     assert.equal(compositionUsesBroadColorField(byKey.get(key)), false, key);
   }
+});
+
+test('generic splatter is gated while each composition keeps its own making translation', () => {
+  const byKey = new Map(designCompositionIdentities.map(item => [item.key, item]));
+  assert.match(compositionMakingTranslation(byKey.get('gesture-spray'), '街头'), /明确允许手势型颜料语言/);
+  assert.match(compositionMakingTranslation(byKey.get('panel-architecture'), '山系'), /禁止泼墨、飞溅、斜向扫刷、星芒、速度线和随机喷点/);
+  assert.match(compositionMakingTranslation(byKey.get('panel-architecture'), '山系'), /精确遮罩、完整色面、套色边界/);
+  assert.match(compositionMakingTranslation(byKey.get('cross-panel-color-field'), '泼墨'), /明确允许手势型颜料语言/);
 });
 
 test('visual reference planning prefers DNA that explicitly supports the assigned style', () => {

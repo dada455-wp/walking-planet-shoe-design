@@ -8,6 +8,7 @@ export type DesignCompositionIdentity = {
   instruction: string;
   fallback: string;
   allowsColorOnly: boolean;
+  graphicFreeCompletion?: boolean;
   symbolMode: 'required' | 'optional' | 'none';
   compositionFingerprint?: string;
   paletteArchitecture?: string;
@@ -16,28 +17,60 @@ export type DesignCompositionIdentity = {
 export const designCompositionIdentities: readonly DesignCompositionIdentity[] = [
   { key: 'hero-graphic-canvas', name: '大图形主场', interventionFamily: '图形主导', instruction: '在一块大面积实体表面或多个相邻适配实体表面建立一个远看完整的大尺度原创图形或抽象手势，跨缝处断开并准确对位；再以一处小回声收尾，不能退化为裁片换色或谨慎小点缀', fallback: '连续实体面积不足时，把同一主形拆成前后有明确关系的两段，仍保持一个视觉动作', allowsColorOnly: false, symbolMode: 'required' },
   { key: 'gesture-spray', name: '喷绘手势', interventionFamily: '图形主导', instruction: '用一条有方向、粗细、浓淡和起止点的喷绘、泼墨或画笔主势贯穿允许区域，并用少量受控飞溅或线条形成近看层级', fallback: '不适合湿画效果时改用硬边遮罩模拟同一方向与聚散，不能只做均匀渐变', allowsColorOnly: false, symbolMode: 'required' },
-  { key: 'panel-architecture', name: '整片分区构成', interventionFamily: '色面构成', instruction: '选择若干完整实体裁片建立大、中、小三级色面和清楚主辅比例，至少一处使用非平均的切分、套色或边界关系，使整体不是逐片换色', fallback: '裁片较少时用一个大色面、一个窄色面和原底留白形成三级关系', allowsColorOnly: false, symbolMode: 'optional' },
-  { key: 'logo-led-identity', name: 'Logo身份主导', interventionFamily: '品牌主导', instruction: '让原有非金属 Logo、字母或品牌条纹成为第一视觉：可完整改色、逐字／逐条配色、等比放大后的表面视觉延伸、描边或光泽反差，并用足够面积的实体承载面和相关辅助面托起品牌识别', fallback: '金属 Logo 保持原色，以完整包围色场、边缘反差和相邻图形放大其存在感', allowsColorOnly: false, symbolMode: 'optional' },
-  { key: 'structural-cage-lead', name: '骨架路径主导', interventionFamily: '结构主导', instruction: '把外侧真实骨架、支撑条、品牌条纹或闭合包边作为完整连续主路径，使用交替配色、方向渐变、边缘、纹理或局部图形让每条主要实体共同完成设计', fallback: '没有外置骨架时使用最长的闭合覆片或品牌条纹承担路径，不伪造新结构', allowsColorOnly: false, symbolMode: 'optional' },
-  { key: 'sidewall-story', name: '鞋帮侧墙叙事', interventionFamily: '侧墙主导', instruction: '让非接地中底侧墙或杯底宽带成为连续长画布，以色场、节奏图形、渐变或受控点层建立主势，并在上方外侧鞋面安排一个明确呼应', fallback: '侧墙过薄时让它只承担连续边线，上移到相邻实体鞋面完成主视觉', allowsColorOnly: false, symbolMode: 'optional' },
-  { key: 'patina-layering', name: '做旧色层叠加', interventionFamily: '表面主导', instruction: '在适配实体面建立有方向的底色、磨蚀层和残留色层，边缘、折弯与主场密度有差异；必须同时出现一个干净对照区和一个精细焦点，不能均匀撒脏', fallback: '不适合重做旧的材料改为低覆盖擦色、干刷边缘与一处旧金属视觉高光', allowsColorOnly: false, symbolMode: 'optional' },
-  { key: 'material-finish-contrast', name: '材质光泽反差', interventionFamily: '表面主导', instruction: '在保持原材质的前提下，让两至三块适配实体面形成哑光／亮光、金属感／普通色、透明叠色／实色的层级，并加入一处边缘或微型图形作为设计证据', fallback: '表面效果受限时用明暗、综合色与边缘密度模拟反差，保留原纹理', allowsColorOnly: false, symbolMode: 'optional' },
-  { key: 'directional-gradient', name: '方向渐变路径', interventionFamily: '渐变主导', instruction: '建立有明确起点、终点、方向和宽度变化的一条渐变路径，让它穿过适配实体表面并在 Logo、骨架或侧墙处产生一次可见转折；禁止全鞋统一综合色', fallback: '无法连续跨面时在相邻实体面按同一方向分别落色并对位', allowsColorOnly: false, symbolMode: 'optional' },
+  { key: 'panel-architecture', name: '整片分区构成', interventionFamily: '色面构成', instruction: '选择若干完整实体裁片建立大、中、小三级色面和清楚主辅比例，至少一处使用非平均的切分、套色或边界关系，使整体不是逐片换色', fallback: '裁片较少时用一个大色面、一个窄色面和原底留白形成三级关系', allowsColorOnly: false, graphicFreeCompletion: true, symbolMode: 'optional' },
+  { key: 'cross-panel-color-field', name: '跨裁片整片色场', interventionFamily: '大片色场', instruction: '把两至四块相邻适配实体裁片组织成一个面积明确的综合色场，色场跨缝准确对位并在一个非常规边界收束；用远处一块小面积反色形成平衡，不追加笔刷或喷点', fallback: '连续实体不足时改为两块距离较远、面积明显不等的完整裁片对位，仍保持一个大色场关系', allowsColorOnly: false, graphicFreeCompletion: true, symbolMode: 'none' },
+  { key: 'panel-inlay', name: '整片嵌色构成', interventionFamily: '大片色场', instruction: '在一块或多块完整适配裁片内用遮罩建立一个大面积嵌色形，保留一圈或一侧原材质作为主动边框，再让相邻完整裁片承担第二色；依靠面积、套色和负形完成设计', fallback: '裁片过窄时把嵌色形拆成两段，并在接缝两侧准确对位', allowsColorOnly: false, graphicFreeCompletion: true, symbolMode: 'none' },
+  { key: 'logo-led-identity', name: 'Logo身份主导', interventionFamily: '品牌主导', instruction: '让原有非金属 Logo、字母或品牌条纹成为第一视觉：可完整改色、逐字／逐条配色、等比放大后的表面视觉延伸、描边或光泽反差，并用足够面积的实体承载面和相关辅助面托起品牌识别', fallback: '金属 Logo 保持原色，以完整包围色场、边缘反差和相邻图形放大其存在感', allowsColorOnly: false, graphicFreeCompletion: true, symbolMode: 'optional' },
+  { key: 'structural-cage-lead', name: '骨架路径主导', interventionFamily: '结构主导', instruction: '把外侧真实骨架、支撑条、品牌条纹或闭合包边作为完整连续主路径，使用交替配色、方向渐变、边缘、纹理或局部图形让每条主要实体共同完成设计', fallback: '没有外置骨架时使用最长的闭合覆片或品牌条纹承担路径，不伪造新结构', allowsColorOnly: false, graphicFreeCompletion: true, symbolMode: 'optional' },
+  { key: 'sidewall-story', name: '鞋帮侧墙叙事', interventionFamily: '侧墙主导', instruction: '让非接地中底侧墙或杯底宽带成为连续长画布，以色场、节奏图形、渐变或受控点层建立主势，并在上方外侧鞋面安排一个明确呼应', fallback: '侧墙过薄时让它只承担连续边线，上移到相邻实体鞋面完成主视觉', allowsColorOnly: false, graphicFreeCompletion: true, symbolMode: 'optional' },
+  { key: 'patina-layering', name: '做旧色层叠加', interventionFamily: '表面主导', instruction: '在适配实体面建立有方向的底色、磨蚀层和残留色层，边缘、折弯与主场密度有差异；必须同时出现一个干净对照区和一个精细焦点，不能均匀撒脏', fallback: '不适合重做旧的材料改为低覆盖擦色、干刷边缘与一处旧金属视觉高光', allowsColorOnly: false, graphicFreeCompletion: true, symbolMode: 'optional' },
+  { key: 'material-finish-contrast', name: '材质光泽反差', interventionFamily: '表面主导', instruction: '在保持原材质的前提下，让两至三块适配实体面形成哑光／亮光、金属感／普通色、透明叠色／实色的层级，并加入一处精确边缘变化作为设计证据', fallback: '表面效果受限时用明暗、综合色与边缘密度模拟反差，保留原纹理', allowsColorOnly: false, graphicFreeCompletion: true, symbolMode: 'optional' },
+  { key: 'directional-gradient', name: '方向渐变路径', interventionFamily: '渐变主导', instruction: '建立有明确起点、终点、方向和宽度变化的一条渐变路径，让它穿过适配实体表面并在 Logo、骨架或侧墙处产生一次可见转折；禁止全鞋统一综合色', fallback: '无法连续跨面时在相邻实体面按同一方向分别落色并对位', allowsColorOnly: false, graphicFreeCompletion: true, symbolMode: 'optional' },
   { key: 'motif-field', name: '原创符号场', interventionFamily: '图形主导', instruction: '选择一个简单原创符号家族，通过大小、旋转、疏密和裁切形成一处主簇与一处稀疏回声；不能平均贴满，也不能复制角色、品牌或现成艺术图案', fallback: '复杂曲面改用更简单的点、短线、缺口弧、折角或色块边框', allowsColorOnly: false, symbolMode: 'required' },
   { key: 'fore-rear-dialogue', name: '鞋头后跟对话', interventionFamily: '双焦主导', instruction: '只在鞋头鞋面原裁片与鞋口线以下的外后跟原裁片建立大小不同但语言一致的两个视觉焦点；中腰可用一条低密度路径连接。两端都必须在第一条原接缝停止，不得进入鞋舌、鞋口、后跟拉环／提带或鞋口线以上延伸', fallback: '任一端面积不足时取消该端并把另一端作为主焦点，不得为凑双焦跨入保护区', allowsColorOnly: false, symbolMode: 'optional' },
-  { key: 'negative-space-cut', name: '负形切片', interventionFamily: '色面构成', instruction: '用一处轮廓明确的原底留白切入大色面，再以描边、错位色层或小图形让留白成为主动构图；不能把未处理区域解释成留白', fallback: '表面较碎时让负形沿原接缝折转并在相邻实体面继续', allowsColorOnly: false, symbolMode: 'optional' },
+  { key: 'negative-space-cut', name: '负形切片', interventionFamily: '色面构成', instruction: '用一处轮廓明确的原底留白切入大色面，再以描边或错位色层让留白成为主动构图；不能把未处理区域解释成留白', fallback: '表面较碎时让负形沿原接缝折转并在相邻实体面继续', allowsColorOnly: false, graphicFreeCompletion: true, symbolMode: 'optional' },
   { key: 'micro-macro-hierarchy', name: '远近双层巧思', interventionFamily: '层级主导', instruction: '先完成一个远看清楚的大色场、Logo关系或大图形，再加入一组近看才能发现的原创细线、粗描边、小标记或点层；两层必须共享同一主题而非互相堆积', fallback: '面积不足时保留远看主场，并把近看层集中到 Logo 边缘或一块小实体裁片', allowsColorOnly: false, symbolMode: 'required' },
   { key: 'minimal-precision', name: '精准极简', interventionFamily: '极简主导', instruction: '只在一至两块适配实体面用精确比例、干净边界、完整 Logo 关系和一处细微材质反差完成克制设计；简单不等于遗漏或随意换色', fallback: '用一条高质量描边或一个完整低对比色区完成焦点', allowsColorOnly: true, symbolMode: 'none' },
 ] as const;
 
 const broadColorFieldCompositionKeys = new Set([
   'panel-architecture',
+  'cross-panel-color-field',
+  'panel-inlay',
   'logo-led-identity',
   'structural-cage-lead',
   'sidewall-story',
   'directional-gradient',
   'negative-space-cut',
 ]);
+
+const compositionMakingTranslations: Readonly<Record<string, string>> = {
+  'hero-graphic-canvas': '先把一个完整原创大图形落到实体主场，再按材料分别用手绘、模板或分层色面实现；细节只服务同一主形',
+  'gesture-spray': '允许定向喷画、泼洒、画笔和少量飞溅，但必须有唯一方向、明确起止与受控密度',
+  'panel-architecture': '以精确遮罩、完整色面、套色边界和局部透明叠层实现大中小面积关系',
+  'cross-panel-color-field': '以分段遮罩和跨缝对位完成连续大片色场，接缝两侧保持同一边界逻辑',
+  'panel-inlay': '以硬边遮罩、嵌色、原材质边框和相邻整片配色完成，不追加装饰性笔触',
+  'logo-led-identity': '以Logo本体改色、逐字逐条配色、完整描边、承载面反差和局部光泽完成品牌主场',
+  'structural-cage-lead': '以实体骨架逐段遮罩、交替色层、方向渐变或局部纹理完成连续路径',
+  'sidewall-story': '以侧墙长色带、分段遮罩、渐变、节奏图形或低密度点层完成连续叙事',
+  'patina-layering': '以底色、擦染、干刷、拍染和保留区建立有方向的旧化层次，禁止平均撒脏',
+  'material-finish-contrast': '以哑亮、金属感、透明与实色的表面差完成层级，保持材料本体与纹理',
+  'directional-gradient': '以分区渐变、透明叠色和跨缝对位完成明确起止的色流',
+  'motif-field': '先建立一个原创符号母题，再用模板、点绘或手绘按大小与疏密形成主簇和回声',
+  'fore-rear-dialogue': '在鞋头与后跟分别使用相容的色面、图形或边缘处理完成同一主题的双焦关系',
+  'negative-space-cut': '以遮罩留白、错位套色和精确描边塑造主动负形，不用随机痕迹填充空白',
+  'micro-macro-hierarchy': '先完成大尺度主场，再用细线、点绘、Logo边缘或小标记形成近看层级',
+  'minimal-precision': '以精确遮罩、完整低对比色面、Logo关系和材质光泽差完成克制设计',
+};
+
+export function compositionMakingTranslation(composition: Pick<DesignCompositionIdentity, 'key'>, primaryStyle = '') {
+  const baseKey = composition.key.split('::')[0];
+  const gestureEnabled = baseKey === 'gesture-spray' || primaryStyle === '泼墨' || primaryStyle === '涂鸦';
+  const gate = gestureEnabled
+    ? '本稿明确允许手势型颜料语言；仍不得把整个设计缩成普通斜刷和零散喷点。'
+    : '本稿禁止泼墨、飞溅、斜向扫刷、星芒、速度线和随机喷点；不得用这些通用效果补足设计感。';
+  return `按构图后置转译=${compositionMakingTranslations[baseKey] || '按当前构图与材料逐区选择相容制作方法'}。${gate}`;
+}
 
 export function compositionUsesBroadColorField(composition: Pick<DesignCompositionIdentity, 'key'>) {
   return broadColorFieldCompositionKeys.has(composition.key.split('::')[0]);

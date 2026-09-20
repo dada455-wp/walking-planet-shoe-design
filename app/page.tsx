@@ -66,7 +66,7 @@ import { changeMaskCoverage, changeMaskSimilarity } from '@/lib/design-diversity
 import { buildBatchStylePlan, buildBatchSupportingStylePlan, decideOptionalStyleSymbol, designCreationMode, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
 import { buildBatchColorPlan, colorDnaFamilyKey, compactColorDnaPrompt, colorDistributionSimilarity, type ColorDna, type ShoeBaseTone } from '@/lib/color-dna';
 import { hasVisibleDesignTransfer, measureVisibleDesignTransfer } from '@/lib/design-transfer';
-import { buildBatchCompositionPlan, buildBatchReferencePlan, referenceSemanticKey, type DesignCompositionIdentity } from '@/lib/design-randomization';
+import { buildBatchCompositionPlan, buildBatchReferencePlan, compositionMakingTranslation, referenceSemanticKey, type DesignCompositionIdentity } from '@/lib/design-randomization';
 
 type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId; assignedBy?: 'name' | 'order' | 'manual' };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
@@ -187,7 +187,7 @@ const materialSystems: MaterialSystem[] = [
     examples: '工程网布、提花网布、三明治网、单层网布',
     traits: '轻、透气、运动感强',
     designLogic:
-      '网布是受限辅助延伸面，不是保护空白或主画布。相邻主设计到达网面时可自动用小范围低覆盖透明薄喷、稀疏手绘、断续笔触或轻微呼应自然承接，不能刻意留下突兀空白；原底色、明暗、饱和度、网孔、纤维、透气感与柔软度必须明显占主导。禁止整片改色、整体染色、全局综合色、统一变暗变亮、大面积渐变或密集填满，大面积重点色面改用适合的实体覆件。',
+      '网布是受限辅助延伸面，不是保护空白或主画布。相邻主设计到达网面时可用小范围低覆盖透明色域、断续色面、稀疏短线或负形关系自然承接，不能刻意留下突兀空白；原底色、明暗、饱和度、网孔、纤维、透气感与柔软度必须明显占主导。禁止整片改色、整体染色、全局综合色、统一变暗变亮、大面积渐变或密集填满，大面积重点色面改用适合的实体覆件。',
   },
   {
     id: 'knit',
@@ -195,7 +195,7 @@ const materialSystems: MaterialSystem[] = [
     examples: 'Flyknit 类针织、经编、袜套针织',
     traits: '柔软、连续、包裹感强',
     designLogic:
-      '开放针织与 Flyknit 作为受限辅助延伸面，相邻主设计到达时可自动用局部低覆盖透明薄喷、稀疏手绘或断续笔触承接，避免突兀空白；原底色、连续织纹、透气感和柔软度必须明显占主导。禁止整体改色、综合色偏色、统一变暗变亮、大面积渐变或密集填满，不能作为主画布。',
+      '开放针织与 Flyknit 作为受限辅助延伸面，相邻主设计到达时可用局部低覆盖透明色域、断续色面或稀疏短线承接，避免突兀空白；原底色、连续织纹、透气感和柔软度必须明显占主导。禁止整体改色、综合色偏色、统一变暗变亮、大面积渐变或密集填满，不能作为主画布。',
   },
   {
     id: 'woven',
@@ -203,7 +203,7 @@ const materialSystems: MaterialSystem[] = [
     examples: 'Ripstop、尼龙、涤纶、Canvas、Cordura 类织物',
     traits: '更平整、户外与机能感强',
     designLogic:
-      '可对完整的现有织物裁片使用薄层柔边喷色、整片渐变、模板图形和结构线，保留织纹、折痕与纤维吸收感。',
+      '完整现有织物裁片可承担整片综合色、分区、渐变、模板图形或结构路径；具体制作方式由本稿构图后置决定，并保留织纹、折痕与纤维吸收感。',
   },
   {
     id: 'synthetic',
@@ -211,7 +211,7 @@ const materialSystems: MaterialSystem[] = [
     examples: 'PU、超纤、Synthetic Leather',
     traits: '表面完整、易做颜色与纹理、稳定性高',
     designLogic:
-      '适合整块现有裁片大胆改色、跨裁片连续喷绘、清晰硬边分色、渐变喷绘和可控手绘，突出整体色域与颜料表面感。',
+      '适合用完整现有裁片承担大胆色场、跨裁片连续构图、清晰硬边分区、方向渐变、Logo关系或原创图形；具体制作方式由本稿构图后置决定。',
   },
   {
     id: 'leather',
@@ -219,7 +219,7 @@ const materialSystems: MaterialSystem[] = [
     examples: '光面牛皮、Nappa',
     traits: '自然、高级、有厚度与质感',
     designLogic:
-      '可把完整的现有皮革裁片作为大面积主视觉，使用整片改色、喷绘或清晰遮罩；顺应原皮纹、不换材，颜料适配、附着和耐折仍需实物试样。',
+      '可把完整现有皮革裁片作为大面积主视觉，承担整片综合色、嵌色、负形、Logo关系、渐变或原创图形；顺应原皮纹、不换材，具体制作方法在构图完成后确定，颜料适配、附着和耐折仍需实物试样。',
   },
   {
     id: 'suede', name: '麂皮 / 反绒', examples: 'Suede、反绒皮', traits: '绒面必须保留；禁止整体改色', designLogic: suedeRule,
@@ -254,7 +254,7 @@ const materialSystems: MaterialSystem[] = [
     examples: '网布 + TPU、织物 + 热熔膜、皮革 + 网布、多层贴合',
     traits: '按不同材料分区解决结构、颜色与支撑',
     designLogic:
-      '先分开识别覆盖网面的实体胶类／TPU／塑件／合成材料支撑骨架和下方开放网面。骨架是可选实体家族，被本稿选中时统一设计相关条带，未选中时保持原图；网面可用局部低覆盖薄喷或轻画承接相邻设计，原底色与网孔仍明显占主导。保留各层材料的孔洞、缝隙、反光、边缘、厚度、层叠和真实质感。',
+      '先分开识别覆盖网面的实体胶类／TPU／塑件／合成材料支撑骨架和下方开放网面。骨架是可选实体家族，被本稿选中时统一设计相关条带，未选中时保持原图；网面只用局部低覆盖透明色域、断续色面或稀疏线层承接相邻设计，原底色与网孔仍明显占主导。保留各层材料的孔洞、缝隙、反光、边缘、厚度、层叠和真实质感。',
   },
 ];
 const materialGroupOrder = [
@@ -309,6 +309,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V3.25', date: '2026-09-20', title: '大片构图恢复与泼墨门控',
+    items: [
+      '找到设计趋同的根因：公共提示词向每稿重复提供喷绘、笔触、飞溅等完成手段，模型会用同一种斜刷泼墨补足不同构图。',
+      '泼墨、飞溅、斜向扫刷、星芒、速度线与随机喷点改为门控表达，只允许喷绘手势构图或以泼墨、涂鸦为主风格的稿件使用。',
+      '新增跨裁片整片色场与整片嵌色构成；五款至少三款、十款至少五款继续使用大片方案，并允许凭面积、边界、负形、Logo、光泽或渐变完成设计，不再被迫追加装饰笔刷。',
+      '制作方式继续位于构图和配色之后，不恢复单一主工艺；每种构图只获得与自身视觉机制相符的后置制作转译。',
+    ],
+  },
   {
     version: 'V3.24', date: '2026-09-20', title: '版本显示自动同步',
     items: [
@@ -1687,11 +1696,11 @@ function creativeNonce() {
   return `${Date.now().toString(36)}-${crypto.randomUUID()}`;
 }
 const meshContinuationModes = [
-  '薄雾切入：让相邻主形的一段透明薄喷进入一块网面后逐渐露出原色，边缘不沿龙骨平行描边',
-  '断续穿行：让同一方向的宽窄笔触跨过实体覆件并在网孔处断开，在另一段纤维上继续',
-  '偏心色岛：在网面建立一块不居中的低覆盖综合色岛，保留大量原色网孔，并与实体主场形成尺度反差',
-  '稀疏手绘：用少量粗细不等的线面穿过网面真实纤维，形成看得见但不密填的次级动作',
-  '边缘渗化：只在实体主形与网面的交界形成一侧清楚、一侧消散的薄喷延伸，避免整圈描边',
+  '透明色域切入：让相邻主形的一段低覆盖透明色进入一块网面后逐渐露出原色，不沿龙骨平行描边',
+  '断续色面穿行：让同一方向的宽窄色面跨过实体覆件并在网孔处断开，在另一段纤维上继续',
+  '偏心综合色岛：在网面建立一块不居中的低覆盖综合色岛，保留大量原色网孔，并与实体主场形成尺度反差',
+  '稀疏短线层：用少量粗细不等的短线落在真实纤维上，形成看得见但不密填的次级动作',
+  '边缘透明消散：只在实体主形与网面的交界形成一侧清楚、一侧消散的低覆盖延伸，避免整圈描边',
   '负形留网：让两个分离的低覆盖色层夹出一块原色网面负形，使网面主动参与构图而不是空白背景',
 ] as const;
 function draftStyleDirective(draft: Draft) {
@@ -1808,7 +1817,7 @@ function draftSeed(
           return `${style.name}/${role.name}：来源=${source}；执行=${role.rule}；禁用=${style.forbidden}`;
         }).join('；')}。每个列出的辅助风格都必须留下可见但从属的证据；若某一贡献与主形冲突，重新转译其尺度或工艺，不能把全部风格平均稀释成普通描边和小色块。`
       : '本稿不叠加辅助风格，由主风格独立完成表达。';
-    const expressionMethod = '颜料工艺=后置制作转译：先完成风格、构图、配色与主次关系，再按真实材料和不同部位分别选择喷、画、涂、撒、遮罩、擦染、渐变或表面效果；一款可组合多种相容方法，但不设全鞋统一主工艺，不为了丰富而随机叠加，也不能让工艺反过来改写构图。';
+    const expressionMethod = `颜料工艺=后置制作转译：先完成风格、构图、配色与主次关系，再执行“${compositionMakingTranslation(compositionIdentity, theme?.name || '')}”不同部位可以使用多种相容方法，但不设全鞋统一主工艺，不从通用工艺菜单随机补效果，也不能让制作方式反过来改写构图。`;
     const fixedStyleBrief = fixedStyleExpression
       ? isOpenExploration
         ? `风格意义=${fixedStyleExpression.meaning}；开放稿不得调用该风格过去的固定构图或固定形状，由当前鞋结构和创意轴生成全新视觉语法。`
@@ -1836,8 +1845,8 @@ function draftSeed(
       ? '外置骨架角色=本稿明确选择骨架主导；必须把整组相关实体支撑条组织成新的连续视觉路径，并同时在骨架之外建立一个清楚的辅助关系，不能只给每根骨架统一描边。'
       : '外置骨架角色=本稿没有选择骨架主导。禁止把每根支撑条逐条统一改色、描边或做成整组重复节奏；骨架保持原样，或仅在主图形真实跨过的位置被局部带入。远看主亮点必须建立在骨架之外的可设计实体面、侧墙、Logo关系或低覆盖网面延伸上。';
     const compositionBrief = `主设计动作=${compositionIdentity.name}/${compositionIdentity.interventionFamily}。自由构图指纹=${compositionIdentity.compositionFingerprint || compositionIdentity.key}；${compositionIdentity.instruction}。配色空间角色=${compositionIdentity.paletteArchitecture || '由当前构图自由决定主辅与留白'}。结构不适配时=${compositionIdentity.fallback}，但必须重新构造同等强度的视觉关系，不能退回普通裁片换色。成稿证据固定为三层观看距离：远看主亮点、一个清楚辅助关系和一处近看边缘／笔触／表面反差或原创细节；这不是固定区域，三者的位置、数量、方向和连接方式不得固定。不得用小Logo、细描边、少量喷点或几块小色块代替主设计动作。`;
-    const signatureRequirement = compositionIdentity.allowsColorOnly
-      ? '本稿属于精准极简资格，可以不增加独立图案，但必须有清楚的比例、边界、Logo关系或材质反差，不能只是普通换色。'
+    const signatureRequirement = compositionIdentity.allowsColorOnly || compositionIdentity.graphicFreeCompletion
+      ? '本稿可以不增加独立图案，但必须完整实现指定的面积、比例、边界、Logo关系、表面层级或负形关系；这是整体设计，不是普通逐片换色，也禁止为证明“有设计”再追加泼墨和飞溅。'
       : '本稿不具备纯改色资格：必须完整实现指定设计介入方法，并出现一个远看即可辨认的主亮点和一个近看层级；只改变裁片颜色、换一套配色或做均匀渐变均视为未完成。';
     styleDirective = `主设计任务卡。执行顺序固定为：材料边界→主风格意义→构图→配色→辅助风格→可选细节→制作转译，后一步不得覆盖前一步。${creationMode}主风格=${theme?.name || '自由风格'}；主风格视觉语言=${theme?.visualLanguage || '建立清楚的个人识别'}；消费者个性与情绪=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立清楚的个人识别'}。${compositionBrief}${signatureRequirement}${cageParticipation}${colorBrief}${supportingStyleBrief}${fixedStyleBrief}${libraryIdea}${meshParticipation}${logoStrategy}${symbolBrief}${expressionMethod}先完成一个整体、有主次、有综合色彩关系的设计，再按不同材料与部位选择制作方式；制作方式只能实现设计，不能主导设计。每一道色、线、点和边缘都必须属于同一主视觉系统，不能随意画。不得把所有设计压缩成龙骨描边、结构线改色或相同综合色彩。主设计动作必须使用独立构图，不要套用任何过去批次的固定三段式、固定落位或固定比例。参考库只提供可拆解的基础证据，绝不是必须复现的成品模板。`;
     const liveRuleText = liveRules.length

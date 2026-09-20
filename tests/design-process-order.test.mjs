@@ -15,13 +15,14 @@ test('automatic design no longer selects a primary craft before color and suppor
 
 test('making methods are chosen by material and region after the coherent design exists', () => {
   assert.match(page, /先完成风格、构图、配色与主次关系/);
-  assert.match(page, /按真实材料和不同部位分别选择喷、画、涂、撒、遮罩、擦染、渐变或表面效果/);
+  assert.match(page, /compositionMakingTranslation\(compositionIdentity, theme\?\.name \|\| ''\)/);
+  assert.match(page, /不从通用工艺菜单随机补效果/);
   assert.match(page, /制作方式只能实现设计，不能主导设计/);
-  assert.match(route, /translate that finished design into material-appropriate making methods by region/);
-  assert.match(route, /technique must never redesign the composition/);
+  assert.match(route, /follow the task card's composition-specific making translation by region/);
+  assert.match(route, /Do not consult a shared menu of effects/);
 });
 
 test('removing the craft lock does not restore generic splatter decoration', () => {
-  assert.match(route, /Stars, starbursts, speed lines and splatter are not universal completion marks/);
+  assert.match(route, /Stars, starbursts, speed lines and splatter are never universal completion marks/);
   assert.match(page, /不使用跨风格通用符号菜单/);
 });

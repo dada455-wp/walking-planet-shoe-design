@@ -52,7 +52,7 @@ test('multi-style color and mesh participation are executable instead of label-o
   assert.match(page, /style\.craftDirection/);
   assert.match(color, /资料色是起点而不是封闭清单/);
   assert.match(color, /原鞋主色.*不得每稿都固定为最大面积背景/);
-  for (const mode of ['薄雾切入', '断续穿行', '偏心色岛', '稀疏手绘', '边缘渗化', '负形留网']) assert.match(page, new RegExp(mode));
+  for (const mode of ['透明色域切入', '断续色面穿行', '偏心综合色岛', '稀疏短线层', '边缘透明消散', '负形留网']) assert.match(page, new RegExp(mode));
   assert.match(page, /网面参与方案（必须可见但不能成为主画布）/);
   assert.match(route, /task card's named mesh-participation scheme is an execution requirement/i);
   assert.match(route, /Do not reduce the whole design to cage recoloring with untouched mesh/i);
