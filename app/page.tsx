@@ -310,6 +310,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.21', date: '2026-09-20', title: 'Design DNA 增量供给连接',
+    items: [
+      '外部候选可通过受认证保护的供给入口，按配色比例、落位、构图、表达、表面与文化情绪查重后进入现有设计库',
+      '已有 DNA 只补趋势证据与权重，近似变体附到原记录；重复批次不会重复新增，管理员停用状态保留',
+      '每批返回分类、写入记录和 Creator 读取验证；测试资料有专门标记及限定清理入口',
+      '沿用现有数据库和 Creator 读取方式，原鞋边界、制作规则、审稿与生成流程不变；本地接口和回归验证通过',
+    ],
+  },
+  {
     version: 'V3.20', date: '2026-09-20', title: '整块领口皮片保护与原位恢复',
     items: [
       '根据白色皮鞋实测确认：旧规则只保护鞋口包边、靠内里的上沿和鞋口线以上延伸，模型会把边缘下方整块带填充的外侧领口皮片误判为可设计外后跟，造成整片青色或酒红色改色',
@@ -3794,7 +3803,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.20</span>
+              开发日志 <span>V3.21</span>
           </Button>
         )}
         <Button
