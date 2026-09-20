@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildBatchColorPlan, colorDnaLibrary, colorDnaPrompt, compactColorDnaPrompt, colorDistributionSimilarity } from '../lib/color-dna.ts';
+import { buildBatchColorPlan, colorDnaFamilyKey, colorDnaLibrary, colorDnaPrompt, compactColorDnaPrompt, colorDistributionSimilarity } from '../lib/color-dna.ts';
 import { designStyleThemes } from '../lib/design-style-themes.ts';
 
 const cyclingRandom = () => {
@@ -77,11 +77,29 @@ test('curated colors may match a compatible supporting style', () => {
   assert.ok(selected.styleAffinity.includes('朋克'));
 });
 
+test('semantic palette families collapse differently named olive and orange records', () => {
+  const libraryPalette = {
+    name: '设计资料 · 荒野信号', colors: '灰白 / 军绿 / 安全橙',
+    structuredColors: [
+      { role: '主色', name: '橄榄军绿', hex: '#667044', percent: 70 },
+      { role: '强调色', name: '高亮橙', hex: '#F36A21', percent: 30 },
+    ],
+  };
+  const curated = colorDnaLibrary.find(item => item.name === '白底橄榄亮橙');
+  assert.equal(colorDnaFamilyKey(libraryPalette), colorDnaFamilyKey(curated));
+});
+
+test('batch color planning avoids an excluded visual color family even when source ids differ', () => {
+  const excluded = new Set([colorDnaFamilyKey(colorDnaLibrary.find(item => item.name === '白底橄榄亮橙'))]);
+  const plan = buildBatchColorPlan(designStyleThemes.slice(0, 3), 'white', cyclingRandom(), [], new Set(), [], excluded);
+  assert.ok(plan.every(item => !excluded.has(colorDnaFamilyKey(item))));
+});
+
 test('generation uses shoe-base color planning directly instead of a second color reference', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   assert.match(page, /await analyzeShoeBaseColor/);
   assert.match(page, /原图像素初步识别/);
-  assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources, supportingStylePlan\.map/);
+  assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources, supportingStylePlan\.map\(styles => styles\.map\(style => style\.name\)\), recentlyUsedColorFamilies\)/);
   assert.match(page, /const recentlyUsedColorSources = new Set/);
   assert.doesNotMatch(page, /target-unclassified', creativeNonce\(\)/);
   assert.match(page, /主设计任务卡.*\$\{creationMode\}主风格=.*\$\{compositionBrief\}.*\$\{colorBrief\}/s);
@@ -90,7 +108,7 @@ test('generation uses shoe-base color planning directly instead of a second colo
   assert.match(readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8'), /资料色是起点而不是封闭清单/);
   assert.match(readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8'), /真实开放网布、飞织和开放针织只作受限辅助延伸面/);
   assert.doesNotMatch(page, /crossDna|assignedColorReference|rawColorReferencePlan/);
-  assert.match(page, /colorDistributionSimilarity\(existing, colorSignature\) >= 0\.985/);
-  assert.match(page, /构图落位近似，正在自动换空间关系重做一次/);
-  assert.match(page, /综合色彩关系近似，正在自动换主辅角色重做一次/);
+  assert.match(page, /colorDistributionSimilarity\(existing, colorSignature\) >= 0\.94/);
+  assert.match(page, /本鞋历史／本批方案的构图落位近似/);
+  assert.match(page, /本鞋历史／本批方案的综合色彩关系近似/);
 });

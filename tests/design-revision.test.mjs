@@ -79,16 +79,16 @@ test('top view runs first and any returned image remains visible', () => {
   assert.match(page, /成图已直接展示，请人工判断是否采用/);
 });
 
-test('post-generation design quality may trigger one bounded master retry', () => {
+test('post-generation design quality may trigger two bounded master retries', () => {
   assert.doesNotMatch(page, /QualityAttemptBudget/);
   assert.doesNotMatch(page, /PRIOR ATTEMPT REJECTED/);
   assert.match(page, /const image = await callDesignApi\(fields, files\)/);
   assert.match(page, /return image/);
   assert.match(page, /REJECTED QUALITY ATTEMPT/);
   assert.match(page, /REJECTED COMPOSITION DUPLICATE/);
-  assert.match(page, /REJECTED COLOR-ROLE DUPLICATE/);
+  assert.match(page, /REJECTED COLOR-FAMILY DUPLICATE/);
   assert.doesNotMatch(page, /构图区域或实际强调色过于相似，已拒收/);
-  assert.match(page, /自动质量重做未返回，已保留首稿/);
+  assert.match(page, /自动差异化重做未返回，已保留当前成图/);
 });
 
 test('visible recovery preset and release log name every newly protected edge', () => {
@@ -118,7 +118,7 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
 });
 
 test('provider pressure is staggered and failures explain their actual stage', () => {
-  assert.match(page, /开发日志 <span>V3\.18<\/span>/);
+  assert.match(page, /开发日志 <span>V3\.19<\/span>/);
   assert.match(page, /RELAY_PRESSURE_COOLDOWN_MS = 30 \* 1000/);
   assert.match(page, /RELAY_PRESSURE_STAGGER_MS = 12 \* 1000/);
   assert.match(page, /noteRelayPressure\(response\.status, response\)/);

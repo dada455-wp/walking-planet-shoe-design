@@ -64,7 +64,7 @@ import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapsho
 import { compareSilhouettes, foregroundSilhouette } from '@/lib/design-geometry';
 import { changeMaskCoverage, changeMaskSimilarity } from '@/lib/design-diversity';
 import { buildBatchStylePlan, buildBatchSupportingStylePlan, choosePaintApplicationPlan, decideOptionalStyleSymbol, designCreationMode, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
-import { buildBatchColorPlan, compactColorDnaPrompt, colorDistributionSimilarity, type ColorDna, type ShoeBaseTone } from '@/lib/color-dna';
+import { buildBatchColorPlan, colorDnaFamilyKey, compactColorDnaPrompt, colorDistributionSimilarity, type ColorDna, type ShoeBaseTone } from '@/lib/color-dna';
 import { hasVisibleDesignTransfer, measureVisibleDesignTransfer } from '@/lib/design-transfer';
 import { buildBatchCompositionPlan, buildBatchReferencePlan, referenceSemanticKey, type DesignCompositionIdentity } from '@/lib/design-randomization';
 
@@ -85,6 +85,7 @@ type Draft = {
   designPalette?: string;
   designComposition?: string;
   colorSourceKey?: string;
+  colorFamilyKey?: string;
   compositionKey?: string;
   referenceKey?: string;
   styleDirective?: string;
@@ -308,6 +309,16 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V3.19', date: '2026-09-20', title: '跨批撞稿拦截与综合色系解锁',
+    items: [
+      '根据同一原鞋连续批次实测确认：旧逻辑每开一批都会清空成图构图与颜色特征，因此不同批次之间即使重复龙骨改色也无法识别；现在按原鞋文件身份载入最近二十四张历史成图参与比较',
+      '配色排重从资料名称和记录编号升级为实际综合色系家族；军绿／橄榄、橙色、金色等即使来自不同名称或不同资料记录，也会被识别为相同视觉关系并优先避开',
+      '构图相似阈值与颜色分布阈值收紧，重复稿最多进行两次有上限的差异化重做；第二次仍接近时明确标记为不可当作独立设计采用',
+      '新增外置骨架角色锁：只有骨架路径主导方案可以把整组支撑条作为主视觉，其他构图禁止默认逐条改色、描边；主亮点必须落到骨架之外的实体面、侧墙、Logo关系或受限网面延伸',
+      '参考图、风格与颜色库被明确降为可拆解的创作基础，不能作为必须复现的成品模板；开放创作继续允许产生库中没有的新主形、空间关系与配色关系',
+    ],
+  },
   {
     version: 'V3.18', date: '2026-09-20', title: '解除风格、色盘与网面参与的底层锁定',
     items: [
@@ -1688,6 +1699,7 @@ function draftSeed(
   let designStyle = '';
   let designPalette = '';
   let colorSourceKey = '';
+  let colorFamilyKey = '';
   let styleDirective = '';
   let compositionIdentity: DesignCompositionIdentity;
   let referenceKey: string | undefined;
@@ -1775,11 +1787,15 @@ function draftSeed(
     const meshParticipation = hasOpenMesh
       ? `网面参与方案（必须可见但不能成为主画布）=${meshContinuationModes[randomIndex(meshContinuationModes.length)]}。至少让一块与主构图相邻的真实网面承担这一低覆盖延伸，原网面底色、孔隙和纤维仍占主导；不能只处理龙骨而把所有网面刻意留空，也不能整片换色。`
       : '';
+    const compositionBaseKey = compositionIdentity.baseKey || compositionIdentity.key.split('::')[0];
+    const cageParticipation = compositionBaseKey === 'structural-cage-lead'
+      ? '外置骨架角色=本稿明确选择骨架主导；必须把整组相关实体支撑条组织成新的连续视觉路径，并同时在骨架之外建立一个清楚的辅助关系，不能只给每根骨架统一描边。'
+      : '外置骨架角色=本稿没有选择骨架主导。禁止把每根支撑条逐条统一改色、描边或做成整组重复节奏；骨架保持原样，或仅在主图形真实跨过的位置被局部带入。远看主亮点必须建立在骨架之外的可设计实体面、侧墙、Logo关系或低覆盖网面延伸上。';
     const compositionBrief = `主设计动作=${compositionIdentity.name}/${compositionIdentity.interventionFamily}。自由构图指纹=${compositionIdentity.compositionFingerprint || compositionIdentity.key}；${compositionIdentity.instruction}。配色空间角色=${compositionIdentity.paletteArchitecture || '由当前构图自由决定主辅与留白'}。结构不适配时=${compositionIdentity.fallback}，但必须重新构造同等强度的视觉关系，不能退回普通裁片换色。成稿证据固定为三层观看距离：远看主亮点、一个清楚辅助关系和一处近看边缘／笔触／表面反差或原创细节；这不是固定区域，三者的位置、数量、方向和连接方式不得固定。不得用小Logo、细描边、少量喷点或几块小色块代替主设计动作。`;
     const signatureRequirement = compositionIdentity.allowsColorOnly
       ? '本稿属于精准极简资格，可以不增加独立图案，但必须有清楚的比例、边界、Logo关系或材质反差，不能只是普通换色。'
       : '本稿不具备纯改色资格：必须完整实现指定设计介入方法，并出现一个远看即可辨认的主亮点和一个近看层级；只改变裁片颜色、换一套配色或做均匀渐变均视为未完成。';
-    styleDirective = `主设计任务卡。${creationMode}主风格=${theme?.name || '自由风格'}；主风格视觉语言=${theme?.visualLanguage || '建立清楚的个人识别'}；消费者个性与情绪=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立清楚的个人识别'}。${compositionBrief}${signatureRequirement}${colorBrief}${supportingStyleBrief}${fixedStyleBrief}${libraryIdea}${meshParticipation}${logoStrategy}${symbolBrief}颜料工艺=${expressionMethod}。先完成主设计动作，再用多风格融合、配色和工艺把它做完整；不得把所有设计压缩成龙骨描边、结构线改色或相同综合色彩。主设计动作必须使用独立构图，不要套用任何过去批次的固定三段式、固定落位或固定比例。`;
+    styleDirective = `主设计任务卡。${creationMode}主风格=${theme?.name || '自由风格'}；主风格视觉语言=${theme?.visualLanguage || '建立清楚的个人识别'}；消费者个性与情绪=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立清楚的个人识别'}。${compositionBrief}${signatureRequirement}${cageParticipation}${colorBrief}${supportingStyleBrief}${fixedStyleBrief}${libraryIdea}${meshParticipation}${logoStrategy}${symbolBrief}颜料工艺=${expressionMethod}。先完成主设计动作，再用多风格融合、配色和工艺把它做完整；不得把所有设计压缩成龙骨描边、结构线改色或相同综合色彩。主设计动作必须使用独立构图，不要套用任何过去批次的固定三段式、固定落位或固定比例。参考库只提供可拆解的基础证据，绝不是必须复现的成品模板。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
@@ -1797,13 +1813,14 @@ function draftSeed(
     designStyle = `${theme?.name || '自由风格'}（主）${supportingStyles.length ? `＋${supportingStyles.map(style => style.name).join('／')}（辅）` : ''} · ${isOpenExploration ? `开放创作/${emergenceAxis.name}＋${secondEmergenceAxis.name}` : '资料交叉重组'}`;
     designPalette = `${color?.name || '按原鞋主色适配'} · ${color?.selectionMode === 'single-accent' ? '单一强调' : color?.selectionMode === 'two-color' ? '双色关系' : '多色层级'}`;
     colorSourceKey = color?.sourceKey || color?.name || '';
+    colorFamilyKey = color ? colorDnaFamilyKey(color) : '';
     diversityKey = `${theme?.name || '独立随机'}＋${supportingStyles.map(style => style.name).join('＋') || '无辅助'}｜${compositionIdentity.name}｜${compositionIdentity.compositionFingerprint || '独立空间语法'}｜${color?.name || '适配配色'}｜${color?.selectionMode || '综合色彩'}｜${expressionMethod}｜${isOpenExploration ? `${emergenceAxis.name}＋${secondEmergenceAxis.name}` : '资料重组'}｜${reference?.name || '自由构图'}`;
   }
   if (used.has(fingerprint)) fingerprint = `${fingerprint}|batch-${batch}|slot-${index}`;
   used.add(fingerprint);
   return {
     id: `B${String(batch).padStart(2, '0')}-${String(index + 1).padStart(2, '0')}`,
-    name, dna, fingerprint, diversityKey, designStyle, designPalette, colorSourceKey,
+    name, dna, fingerprint, diversityKey, designStyle, designPalette, colorSourceKey, colorFamilyKey,
     primaryStyle: primaryStyleName,
     supportingStyles: supportingStyles.map(style => style.name),
     designComposition: compositionIdentity.name,
@@ -2217,6 +2234,14 @@ async function designAccentColorSignature(image: string) {
 
 function draftAvoidanceSummary(draft: Draft) {
   return `${draft.name}：${draft.diversityKey || draft.dna.slice(0, 180)}`;
+}
+
+function sameOriginalFile(left?: File, right?: File) {
+  return Boolean(left && right
+    && left.name === right.name
+    && left.size === right.size
+    && left.lastModified === right.lastModified
+    && left.type === right.type);
 }
 
 async function readSilhouette(source: File | string) {
@@ -3029,12 +3054,26 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     const inspirationLibrary = activeLibrary.filter(
       (item) => item.category !== 'rule',
     );
+    const currentLeftOriginal = originals.find(item => item.viewId === 'left_outer')?.file || originals[0]?.file;
+    const comparableDrafts = drafts.filter((item) => {
+      const historicalOriginal = item.originals?.find(photo => photo.viewId === 'left_outer')?.file || item.originals?.[0]?.file;
+      return item.status === 'ready' && Boolean(item.imageUrl) && sameOriginalFile(historicalOriginal, currentLeftOriginal);
+    }).slice(0, 24);
     let targetStructure: PhotoGroupSignal | undefined;
     try { targetStructure = await analyzeTargetShoeStructure(originals.map(item => item.file)); } catch { /* generation still reads the original images directly */ }
-    designChangeMasks.current = [];
-    designColorSignatures.current = [];
+    const historicalVisualMetrics = await Promise.allSettled(comparableDrafts.map(async item => ({
+      changeMask: await designChangeMask(currentLeftOriginal, item.imageUrl as string),
+      colorSignature: await designAccentColorSignature(item.imageUrl as string),
+    })));
+    designChangeMasks.current = historicalVisualMetrics.flatMap(result => result.status === 'fulfilled' ? [result.value.changeMask] : []);
+    designColorSignatures.current = historicalVisualMetrics.flatMap(result => result.status === 'fulfilled' ? [result.value.colorSignature] : []);
     const recentlyUsedStyles = new Set(drafts.flatMap(item => item.primaryStyle ? [item.primaryStyle] : item.designStyle ? [item.designStyle.split(' · ')[0].replace(/（主）.*$/, '')] : []));
     const recentlyUsedColorSources = new Set(drafts.flatMap(item => item.colorSourceKey ? [item.colorSourceKey] : []));
+    const recentlyUsedColorFamilies = new Set(comparableDrafts.flatMap(item => item.colorFamilyKey
+      ? [item.colorFamilyKey]
+      : item.designPalette
+        ? [colorDnaFamilyKey({ name: item.designPalette, colors: '' })]
+        : []));
     const recentlyUsedCompositions = new Set(drafts.flatMap(item => item.compositionKey ? [item.compositionKey] : []));
     const recentlyUsedReferenceKeys = new Set(drafts.flatMap(item => item.referenceKey ? [item.referenceKey] : []));
     const stylePlan = buildBatchStylePlan(count, randomIndex, recentlyUsedStyles);
@@ -3042,7 +3081,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     let baseColorAnalysis: ShoeBaseColorAnalysis = { tone: 'other', evidence: '由原图直接识别主色与辅助色' };
     try { baseColorAnalysis = await analyzeShoeBaseColor(originals.find(item => item.viewId === 'left_outer')?.file || originals[0]?.file); } catch { /* the image model still reads the original directly */ }
     const baseTone = baseColorAnalysis.tone;
-    const colorPlan = buildBatchColorPlan(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources, supportingStylePlan.map(styles => styles.map(style => style.name)));
+    const colorPlan = buildBatchColorPlan(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources, supportingStylePlan.map(styles => styles.map(style => style.name)), recentlyUsedColorFamilies);
     const compositionPlan = buildBatchCompositionPlan(count, randomIndex, recentlyUsedCompositions);
     const visualReferencePlan = buildBatchReferencePlan(inspirationLibrary, count, randomIndex, recentlyUsedReferenceKeys, stylePlan.map(style => style.name));
     const seeds = Array.from({ length: count }, (_, index) => ({
@@ -3118,24 +3157,24 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               designChangeMask(plan.files[0], image),
               designAccentColorSignature(image),
             ]);
-            let visuallyRepeated = designChangeMasks.current.some(existing => changeMaskSimilarity(existing, changeMask) >= 0.8);
-            let colorRepeated = designColorSignatures.current.some(existing => colorDistributionSimilarity(existing, colorSignature) >= 0.985);
-            const weakExpressiveDraft = !seed.compositionKey?.startsWith('minimal-precision') && changeMaskCoverage(changeMask) < 0.075;
-            if (weakExpressiveDraft || visuallyRepeated || colorRepeated) {
+            let visuallyRepeated = designChangeMasks.current.some(existing => changeMaskSimilarity(existing, changeMask) >= 0.64);
+            let colorRepeated = designColorSignatures.current.some(existing => colorDistributionSimilarity(existing, colorSignature) >= 0.94);
+            let weakExpressiveDraft = !seed.compositionKey?.startsWith('minimal-precision') && changeMaskCoverage(changeMask) < 0.075;
+            for (let qualityAttempt = 0; qualityAttempt < 2 && (weakExpressiveDraft || visuallyRepeated || colorRepeated); qualityAttempt++) {
               reportDesignProgress(
                 { theme: seed.name },
                 weakExpressiveDraft
-                  ? '首稿变化过小，未达到主设计动作，正在自动重做一次'
+                  ? `成图变化过小，未达到主设计动作，正在进行第 ${qualityAttempt + 1} 次差异化重做`
                   : visuallyRepeated
-                    ? '首稿与同批方案的构图落位近似，正在自动换空间关系重做一次'
-                    : '首稿与同批方案的综合色彩关系近似，正在自动换主辅角色重做一次',
+                    ? `成图与本鞋历史／本批方案的构图落位近似，正在进行第 ${qualityAttempt + 1} 次差异化重做`
+                    : `成图与本鞋历史／本批方案的综合色彩关系近似，正在进行第 ${qualityAttempt + 1} 次差异化重做`,
               );
               try {
                 const qualityReason = weakExpressiveDraft
                   ? 'REJECTED QUALITY ATTEMPT: the previous result changed too little and looked nearly original. Enlarge and fully execute the assigned hero move, support relationship and close detail on eligible solid surfaces.'
                   : visuallyRepeated
-                    ? 'REJECTED COMPOSITION DUPLICATE: the changed-region footprint repeated another draft. Keep the approved ingredients but rebuild the spatial topology with a different dominant location, negative-space shape, direction, scale jump, edge behavior and density rhythm.'
-                    : 'REJECTED COLOR-ROLE DUPLICATE: the overall color distribution repeated another draft. Keep the approved color candidates but exchange which color is dominant, supporting, accent, buffer or negative space, and relocate those roles through the assigned composition grammar.';
+                    ? 'REJECTED COMPOSITION DUPLICATE: the changed-region footprint repeated this shoe\'s earlier drafts. Do not trace or recolor the support cage as the default solution. Move the hero to a different eligible non-cage surface or sidewall, rebuild the spatial topology, negative space, direction, scale jump, edge behavior and density rhythm, and keep the cage original except where the new hero physically crosses it.'
+                    : 'REJECTED COLOR-FAMILY DUPLICATE: the visible result repeated the earlier olive/khaki/orange/gold-like relationship or another previously used hue family. Abandon that repeated family and derive a visibly different dominant/support/accent relationship from the assigned multi-style palette. Role exchange alone is insufficient.';
                 const replacementImage = await callDesignApiWithGeometry(
                   {
                     ...plan.fields,
@@ -3145,7 +3184,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                     dna: runtimeDesignDna(seed.dna, freshLibrary),
                     angle: '左鞋外侧主图',
                     targetView: 'left_outer',
-                    nonce: `${seed.nonce}-quality-${creativeNonce()}`,
+                    nonce: `${seed.nonce}-quality-${qualityAttempt + 1}-${creativeNonce()}`,
                     avoid: [avoid, qualityReason].filter(Boolean).join(' | '),
                   },
                   plan.files,
@@ -3157,17 +3196,19 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 ]);
                 image = replacementImage;
                 [signature, changeMask, colorSignature] = replacementMetrics;
-                visuallyRepeated = designChangeMasks.current.some(existing => changeMaskSimilarity(existing, changeMask) >= 0.8);
-                colorRepeated = designColorSignatures.current.some(existing => colorDistributionSimilarity(existing, colorSignature) >= 0.985);
+                visuallyRepeated = designChangeMasks.current.some(existing => changeMaskSimilarity(existing, changeMask) >= 0.64);
+                colorRepeated = designColorSignatures.current.some(existing => colorDistributionSimilarity(existing, colorSignature) >= 0.94);
+                weakExpressiveDraft = !seed.compositionKey?.startsWith('minimal-precision') && changeMaskCoverage(changeMask) < 0.075;
               } catch {
-                reportDesignProgress({ theme: seed.name }, '自动质量重做未返回，已保留首稿，避免整款丢失。');
+                reportDesignProgress({ theme: seed.name }, '自动差异化重做未返回，已保留当前成图，避免整款丢失。');
+                break;
               }
             }
             imageSignatures.current.add(signature);
             designChangeMasks.current.push(changeMask);
             designColorSignatures.current.push(colorSignature);
             if (visuallyRepeated || colorRepeated)
-              reportDesignProgress({ theme: seed.name }, '系统复查仍发现局部相似，成图已保留供人工判断。');
+              reportDesignProgress({ theme: seed.name }, '连续差异化重做后仍与本鞋历史方案接近，已明确标记，请勿作为独立设计采用。');
           } catch {
             reportDesignProgress({ theme: seed.name }, '成图已直接展示；浏览器未能完成批次相似度比较，请人工判断。');
           }
@@ -3744,7 +3785,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.18</span>
+              开发日志 <span>V3.19</span>
           </Button>
         )}
         <Button

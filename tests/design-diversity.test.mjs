@@ -43,17 +43,21 @@ test('change-mask similarity ignores color names and compares where the design c
   assert.equal(changeMaskCoverage(Uint8Array.from([1, 1, 0, 0])), 0.5);
 });
 
-test('generation retries once when the result is too weak or duplicates layout or color roles', () => {
+test('generation compares history and retries twice when a result is weak or visually repetitive', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   const route = readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8');
   assert.doesNotMatch(page, /const diversityPlan = buildBatchDiversityPlan\(count, randomIndex\)/);
   assert.match(page, /认证风格/);
-  assert.match(page, /changeMaskSimilarity\(existing, changeMask\) >= 0\.8/);
+  assert.match(page, /historicalVisualMetrics = await Promise\.allSettled/);
+  assert.match(page, /sameOriginalFile\(historicalOriginal, currentLeftOriginal\)/);
+  assert.match(page, /changeMaskSimilarity\(existing, changeMask\) >= 0\.64/);
   assert.match(page, /changeMaskCoverage\(changeMask\) < 0\.075/);
   assert.match(page, /weakExpressiveDraft \|\| visuallyRepeated \|\| colorRepeated/);
-  assert.match(page, /构图落位近似，正在自动换空间关系重做一次/);
-  assert.match(page, /综合色彩关系近似，正在自动换主辅角色重做一次/);
-  assert.match(page, /自动质量重做未返回，已保留首稿/);
+  assert.match(page, /qualityAttempt < 2/);
+  assert.match(page, /REJECTED COMPOSITION DUPLICATE:[\s\S]*Do not trace or recolor the support cage/);
+  assert.match(page, /REJECTED COLOR-FAMILY DUPLICATE/);
+  assert.match(page, /自动差异化重做未返回，已保留当前成图/);
   assert.doesNotMatch(page, /构图区域或实际强调色过于相似，已拒收/);
   assert.match(route, /MASTER CREATIVE TASK CARD/);
+  assert.match(route, /never trace, recolor or outline every strip as the default design/i);
 });

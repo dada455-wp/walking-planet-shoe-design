@@ -115,6 +115,55 @@ function adaptToBase(color: ColorDna, baseTone: ShoeBaseTone): ColorDna {
   };
 }
 
+function hueFamily(hex: string) {
+  const value = hex.replace('#', '');
+  if (!/^[\da-f]{6}$/i.test(value)) return '';
+  const [red, green, blue] = [0, 2, 4].map(offset => parseInt(value.slice(offset, offset + 2), 16) / 255);
+  const maximum = Math.max(red, green, blue);
+  const minimum = Math.min(red, green, blue);
+  const delta = maximum - minimum;
+  if (delta < 0.12) return 'achromatic';
+  let hue = maximum === red
+    ? ((green - blue) / delta) % 6
+    : maximum === green
+      ? (blue - red) / delta + 2
+      : (red - green) / delta + 4;
+  hue = (hue * 60 + 360) % 360;
+  if (hue < 15 || hue >= 345) return 'red';
+  if (hue < 45) return maximum < 0.55 ? 'brown' : 'orange';
+  if (hue < 70) return 'yellow-gold';
+  if (hue < 165) return 'green';
+  if (hue < 195) return 'cyan';
+  if (hue < 255) return 'blue';
+  if (hue < 300) return 'purple';
+  return 'pink';
+}
+
+/** Groups differently named DNA rows by the color relationship people actually see. */
+export function colorDnaFamilyKey(color: Pick<ColorDna, 'name' | 'colors' | 'structuredColors'>) {
+  const evidence = `${color.name} ${color.colors} ${(color.structuredColors || []).map(item => `${item.name} ${item.hex}`).join(' ')}`.toLocaleLowerCase();
+  const families = new Set<string>();
+  const keywordFamilies: Array<[string, RegExp]> = [
+    ['red', /红|朱砂|猩红|绯|赤|burgundy|crimson|\bred\b/u],
+    ['orange', /橙|橘|陶土|珊瑚|orange|terracotta/u],
+    ['yellow-gold', /黄|金|香槟|琥珀|柠檬|gold|yellow|champagne/u],
+    ['green', /绿|橄榄|苔|森林|酸性绿|olive|moss|forest|lime/u],
+    ['cyan', /tiffany|蒂芙尼|青绿|绿松石|湖蓝|cyan|turquoise|teal/u],
+    ['blue', /蓝|靛|钴|海军|blue|indigo|navy|cobalt/u],
+    ['purple', /紫|薰衣草|purple|violet|lavender/u],
+    ['pink', /粉|洋红|玫红|pink|magenta/u],
+    ['brown', /棕|木色|焦糖|咖啡|brown|tan|caramel/u],
+  ];
+  for (const [family, pattern] of keywordFamilies)
+    if (pattern.test(evidence)) families.add(family);
+  for (const item of color.structuredColors || []) {
+    const family = hueFamily(item.hex);
+    if (family) families.add(family);
+  }
+  const chromatic = [...families].filter(family => family !== 'achromatic').sort();
+  return chromatic.length ? chromatic.join('+') : 'achromatic';
+}
+
 export function buildBatchColorPlan(
   themes: readonly DesignStyleTheme[],
   baseTone: ShoeBaseTone,
@@ -122,6 +171,7 @@ export function buildBatchColorPlan(
   librarySeeds: readonly ColorLibrarySeed[] = [],
   excludedSourceKeys: ReadonlySet<string> = new Set(),
   supportingStyleNames: readonly (readonly string[])[] = [],
+  excludedFamilyKeys: ReadonlySet<string> = new Set(),
 ) {
   const baseMatched = baseTone === 'other' ? [...colorDnaLibrary] : colorDnaLibrary.filter(item => item.base === baseTone);
   const unusedCurated = baseMatched.filter(item => !excludedSourceKeys.has(item.sourceKey || ''));
@@ -142,6 +192,7 @@ export function buildBatchColorPlan(
   const result: ColorDna[] = [];
   const selectionModes = shuffled(['single-accent', 'two-color', 'multi-color'] as const, randomIndex);
   const usedPaletteNames = new Set<string>();
+  const usedFamilyKeys = new Set(excludedFamilyKeys);
   let liveAvailable = [...live];
   let curatedAvailable = shuffled(preferred, randomIndex);
   for (let index = 0; index < themes.length; index++) {
@@ -151,6 +202,8 @@ export function buildBatchColorPlan(
     // but neither source is permanently bound to a style or theme.
     const useLive = Boolean(liveAvailable.length) && (index % 2 === 0 || !curatedAvailable.length);
     let pool = useLive ? liveAvailable : curatedAvailable;
+    const freshByFamily = pool.filter(item => !usedFamilyKeys.has(colorDnaFamilyKey(item)));
+    if (freshByFamily.length) pool = freshByFamily;
     const freshByName = pool.filter(item => !usedPaletteNames.has(item.name.replace(/^(?:每日趋势|设计资料)\s*·\s*/u, '')));
     if (freshByName.length) pool = freshByName;
     const activeStyleNames = new Set([themes[index]?.name, ...(supportingStyleNames[index] || [])].filter(Boolean));
@@ -167,6 +220,7 @@ export function buildBatchColorPlan(
     if (useLive) liveAvailable = liveAvailable.filter(item => item.sourceKey !== selected.sourceKey);
     else curatedAvailable = curatedAvailable.filter(item => item.sourceKey !== selected.sourceKey);
     usedPaletteNames.add(selected.name.replace(/^(?:每日趋势|设计资料)\s*·\s*/u, ''));
+    usedFamilyKeys.add(colorDnaFamilyKey(selected));
     result.push({
       ...adaptToBase(selected, baseTone),
       selectionMode: selectionModes[index % selectionModes.length],
