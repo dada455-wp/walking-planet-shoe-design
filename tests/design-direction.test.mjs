@@ -101,12 +101,12 @@ test('active generation uses eligible surfaces without old slot systems or techn
   const migration = readFileSync(new URL('../drizzle/0009_v242_bold_whole_panel_design.sql', import.meta.url), 'utf8');
   assert.doesNotMatch(page, /const wholePanelMode = hasEligibleWholePanelSurface/);
   for (const phrase of ['单区焦点系统', '双区主辅系统', '前中后三段系统', '材质焦点系统', '单区渐变系统']) assert.ok(!page.includes(phrase), phrase);
-  assert.match(page, /成稿证据分为三层观看距离/);
+  assert.match(page, /远看有记忆点，中距离有构图与颜色关系，近看细节来自真实结构/);
   assert.match(page, /设计者确认材质=/);
   for (const phrase of ['CLEAN TONAL', 'SIGNAL COLOR BREAK', 'PASTEL PANEL SPLIT', 'TONAL LUXURY', 'METALLIC SURFACE']) assert.ok(diversity.includes(phrase), phrase);
-  for (const phrase of ['Leather, closed textile, TPU/plastic and non-ground-contact rubber surfaces may carry broad design fields when selected', 'original three-stripe or similar brand elements', 'Preserve the uploaded shoe\'s exact physical structure']) assert.ok(route.includes(phrase), phrase);
+  for (const phrase of ['leather, closed textile, synthetic panels', 'recognizable non-metal Logos and wordmarks', 'Preserve its left-outer camera, silhouette, structure']) assert.ok(route.includes(phrase), phrase);
   assert.doesNotMatch(page, /hasEligibleWholePanelSurface/);
-  for (const phrase of ['MASTER PRODUCTION BOUNDARY', 'must not choose the design', 'Eligibility is permission to compose boldly inside real boundaries', 'Use the assigned INTERVENTION METHOD as the source of visual difference']) assert.ok(route.includes(phrase), phrase);
+  for (const phrase of ['MASTER PRODUCTION BOUNDARY', 'Execute the assigned main action at full readable scale', 'Unselected eligible surfaces may remain original']) assert.ok(route.includes(phrase), phrase);
   for (const phrase of ['整片改色', '整片喷涂', '整片渐变', '跨裁片连续色场', '不能新增、删除或抹平结构']) assert.ok(migration.includes(phrase), phrase);
 });
 

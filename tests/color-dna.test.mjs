@@ -36,7 +36,7 @@ test('black and white shoes each receive ten distinct premium color DNAs', () =>
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', true), /禁止整片换色或作为主画布/);
   assert.match(colorDnaPrompt(colorDnaLibrary[0], 'black', false), /禁止只改小Logo、细边条或零散小色块/);
   assert.match(compactColorDnaPrompt(colorDnaLibrary[0], 'black', '原图像素识别为黑色', '冷暖对比'), /原鞋主色=原图像素识别为黑色/);
-  assert.match(compactColorDnaPrompt(colorDnaLibrary[0], 'black'), /禁止逐裁片平均分色/);
+  assert.match(compactColorDnaPrompt(colorDnaLibrary[0], 'black'), /避免逐裁片平均分色/);
   assert.equal(colorDistributionSimilarity([1, 0, 0], [1, 0, 0]), 1);
   assert.equal(colorDistributionSimilarity([1, 0, 0], [0, 1, 0]), 0);
 });
@@ -101,10 +101,10 @@ test('generation uses shoe-base color planning directly instead of a second colo
   assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources, supportingStylePlan\.map\(styles => styles\.map\(style => style\.name\)\), recentlyUsedColorFamilies\)/);
   assert.match(page, /const recentlyUsedColorSources = new Set/);
   assert.doesNotMatch(page, /target-unclassified', creativeNonce\(\)/);
-  assert.match(page, /主设计任务卡.*\$\{creationMode\}主风格=.*\$\{compositionBrief\}.*\$\{colorBrief\}/s);
+  assert.match(page, /任务顺序=.*\$\{creationMode\}主风格=.*\$\{compositionBrief\}.*\$\{colorBrief\}/s);
   assert.match(page, /compactColorDnaPrompt\(color, baseTone, baseColorEvidence, fusionPaletteDirection, isOpenExploration\)/);
   assert.match(page, /item\.name}=\$\{item\.paletteDirection/);
-  assert.match(readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8'), /色彩资料只是色样来源/);
+  assert.match(readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8'), /资料色可保留、替换、拆分、混合或扩展/);
   assert.match(readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8'), /真实开放网布、飞织和开放针织只作低覆盖辅助延伸/);
   assert.doesNotMatch(page, /crossDna|assignedColorReference|rawColorReferencePlan/);
   assert.match(page, /colorDistributionSimilarity\(existing, colorSignature\) >= 0\.94/);

@@ -20,11 +20,11 @@ test('material selection uses five plain-language groups while retaining ten int
   for (const group of ['透气软面', '可上色实体面', '特殊绒面', '塑胶与橡胶覆盖件', '复合鞋面']) assert.match(page, new RegExp(group));
   for (const material of ['mesh', 'knit', 'woven', 'synthetic', 'leather', 'suede', 'film', 'rubber', 'foam', 'composite']) assert.match(page, new RegExp(`${material}: \\{ group:`));
   assert.match(page, /EVA \/ PU 中底泡棉/);
-  assert.match(route, /EVA or PU midsole foam may be designed only on the non-ground-contact sidewall/);
+  assert.match(page, /仅设计非接地中底侧墙/);
   assert.match(page, /怎么看：/);
   assert.match(page, /能怎么做：/);
   assert.doesNotMatch(page, /<small>\{material\.designLogic\}<\/small>/);
-  assert.match(page, /materialBrief = selectedMaterialEntries\.map\(\(item\) => `\$\{item\.name\}：\$\{item\.designLogic\}`\)/);
+  assert.match(page, /materialBrief = selectedMaterialEntries\.map\(\(item\) => `\$\{item\.name\}：\$\{conciseMaterialRule\[item\.id\]/);
 });
 
 test('temporary service and connection failures are automatically requeued once', () => {
@@ -35,17 +35,15 @@ test('temporary service and connection failures are automatically requeued once'
 });
 
 test('non-graphic systems can finish through composition while generic splatter remains gated', () => {
-  assert.match(route, /large color-field architecture, cross-panel wrapping, panel inlay/i);
-  assert.match(route, /A plain palette swap with no deliberate area, boundary, hierarchy or surface relationship remains incomplete/i);
-  assert.match(route, /gesture effects are permitted only when the task card explicitly assigns 喷绘手势/i);
-  assert.match(route, /safe original motifs may be abstracted/i);
+  assert.match(page, /本稿可以不增加独立图案/);
+  assert.match(page, /这是整体设计，不是普通逐片换色/);
+  assert.match(route, /Gesture effects appear only when the task explicitly allows them/i);
 });
 
 test('material and finish responsibilities stay separate', () => {
-  assert.match(page, /颜料工艺=/);
-  assert.match(page, /先完成一个整体、有主次、有综合色彩关系的设计，再按不同材料与部位选择制作方式/);
-  assert.match(page, /制作方式只能实现设计，不能主导设计/);
-  assert.match(route, /surface finishes, never material substitutions/i);
+  assert.match(page, /制作转译=/);
+  assert.match(page, /任务顺序=材质边界→风格意义→构图→配色→辅助风格→可选细节→制作转译/);
+  assert.match(route, /Preserve their exact geometry, text identity, grain, fibers, holes, stitching and relief/i);
 });
 
 test('non-metal logos and model wordmarks are optional coordinated surfaces', () => {
@@ -53,8 +51,7 @@ test('non-metal logos and model wordmarks are optional coordinated surfaces', ()
   assert.match(colorDna, /compactColorDnaPrompt/);
   assert.match(page, /类似XA PRO 3D的原有型号文字与品牌条纹是可选设计面/);
   assert.match(page, /未选中时完整复制原图，不算遗漏/);
-  assert.match(route, /existing model wordmark/i);
-  assert.match(route, /They are never mandatory/i);
-  assert.match(route, /Never erase, rewrite, add, substitute or deform text/i);
-  assert.match(route, /never wash the entire upper or every leather panel into one undifferentiated replacement base color/i);
+  assert.match(route, /recognizable non-metal Logos and wordmarks/i);
+  assert.match(route, /Preserve their exact geometry, text identity/);
+  assert.match(route, /uniform whole-upper wash is incomplete/i);
 });

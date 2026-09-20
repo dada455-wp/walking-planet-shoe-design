@@ -310,6 +310,14 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.27', date: '2026-09-20', title: '生成指令去重与缩短',
+    items: [
+      '主设计任务卡只保留风格意义、构图、开放配色、辅助风格、可选细节与制作转译，不再重复解释完成度和设计哲学。',
+      '材质说明改为短边界标签；Logo、保护区、网面和鞋体结构规则统一由服务端生产边界维护，不在前端任务卡重复发送。',
+      '只有确实存在开放网面时才附加网面规则；主稿不再同时叠加三套相同的保护区与画布规则。',
+    ],
+  },
+  {
     version: 'V3.26', date: '2026-09-20', title: '风格意义驱动亮点与开放配色',
     items: [
       '亮点重新定义为由风格意义与构图产生的视觉记忆点、空间关系或主题巧思，禁止把泼墨、渐变、金属感等制作效果本身当成设计亮点。',
@@ -1752,7 +1760,19 @@ function draftSeed(
   baseColorEvidence = '',
 ): Draft {
   const selectedMaterialEntries = materialCatalog.filter((item) => selectedMaterials.includes(item.id));
-  const materialBrief = selectedMaterialEntries.map((item) => `${item.name}：${item.designLogic}`).join('；');
+  const conciseMaterialRule: Readonly<Record<string, string>> = {
+    mesh: '开放网面只作低覆盖延伸，保留底色、孔隙与柔软度',
+    knit: '开放针织只作低覆盖延伸，保留底色、织纹与柔软度',
+    woven: '闭合织物可设计，保留织纹与折痕',
+    synthetic: '合成革可承担完整色面与图形，保留裁片结构',
+    leather: '天然皮革可承担完整设计，保留皮纹、接缝与材质感',
+    suede: '麂皮仅限小面积低覆盖处理，先做实物试样',
+    film: 'TPU／薄膜实体覆件可设计，保留透明度、开口与厚度',
+    rubber: '非接地橡胶／硅胶覆件可设计，保留边缘与厚度',
+    foam: '仅设计非接地中底侧墙，接地外底与底纹保持原样',
+    composite: '实体骨架与开放网面分开处理，网面只作低覆盖延伸',
+  };
+  const materialBrief = selectedMaterialEntries.map((item) => `${item.name}：${conciseMaterialRule[item.id] || '按原材质边界制作'}`).join('；');
   let fingerprint = '', name = '', dna = '';
   let savedDna: LibraryEntry['designDna'];
   let productionPlan: ProductionPlan | undefined;
@@ -1793,8 +1813,8 @@ function draftSeed(
     sourceDnaIds = [...new Set([reference?.id, color?.sourceId].filter((id): id is string => Boolean(id)))];
     const libraryIdea = reference
       ? isOpenExploration
-        ? `认证参考=${reference.name}：开放稿只读取其消费者意义、材料经验或工艺风险，不继承主形、区域分配、尺度、边缘、节奏和配色；这些必须针对当前鞋型重新发明。`
-        : `认证参考=${reference.name}：只提取其中与“${theme?.name || '主风格'}”相关的意义、材料经验和一种可转译视觉关系，并针对当前鞋型重新生成；本稿批次独占构图负责空间落位，认证参考不得另起第二套构图或照搬具体作品。`
+        ? `参考=${reference.name}；只借用意义与材料经验，不沿用其版式和配色。`
+        : `参考=${reference.name}；只提取一条与主风格相容的关系，并按当前鞋型重组。`
       : '由认证风格与认证配色直接建立完整设计。';
     const baseToneLabel = baseTone === 'black' ? '黑／深色主底' : baseTone === 'white' ? '白／浅色主底' : '非纯黑白主底';
     const marketDirection = '款型方向=AI 根据上传原鞋的鞋楦量感、轮廓、比例和整体气质判断男款、女款或中性；证据不足时采用中性表达。该判断只调整主风格的力度、曲线、尺度和色彩重量，不套用“粉色等于女款、深色等于男款”等刻板模板。';
@@ -1826,11 +1846,11 @@ function draftSeed(
           return `${style.name}/${role.name}：来源=${source}；执行=${role.rule}；禁用=${style.forbidden}`;
         }).join('；')}。每个列出的辅助风格都必须留下可见但从属的证据；若某一贡献与主形冲突，重新转译其尺度或工艺，不能把全部风格平均稀释成普通描边和小色块。`
       : '本稿不叠加辅助风格，由主风格独立完成表达。';
-    const expressionMethod = `颜料工艺=后置制作转译：先完成风格、构图、配色与主次关系，再执行“${compositionMakingTranslation(compositionIdentity, theme?.name || '')}”不同部位可以使用多种相容方法，但不设全鞋统一主工艺，不从通用工艺菜单随机补效果，也不能让制作方式反过来改写构图。`;
+    const expressionMethod = `制作转译=${compositionMakingTranslation(compositionIdentity, theme?.name || '')}`;
     const fixedStyleBrief = fixedStyleExpression
       ? isOpenExploration
-        ? `风格意义=${fixedStyleExpression.meaning}；开放稿不得调用该风格过去的固定构图或固定形状，由当前鞋结构和创意轴生成全新视觉语法。`
-        : `风格意义=${fixedStyleExpression.meaning}；可转译气质=${fixedStyleExpression.fixedForms}。只能选取其中一种关系重新组织，不得整套照搬成固定范式。`
+        ? `风格意义=${fixedStyleExpression.meaning}；按当前鞋型重新构图。`
+        : `风格意义=${fixedStyleExpression.meaning}；可借用气质=${fixedStyleExpression.fixedForms}，但重新组织。`
       : '';
     const symbolDecision = decideOptionalStyleSymbol(compositionIdentity.symbolMode, randomIndex);
     const gothicCanUseMotif = symbolDecision.enabled && (theme?.name === '哥特'
@@ -1841,23 +1861,23 @@ function draftSeed(
         ? `本稿随机采用一个哥特素材家族=${gothicMotif.name}：${gothicMotif.forms}；落位=${gothicMotif.placement}；限制=${gothicMotif.forbidden}。只采用这一组，不叠加其他哥特符号。`
         : '本稿随机选择不增加哥特符号；只通过细长曲线、锐柔对照、垂坠节奏、局部对称、比例与表面反差表达哥特气质。'
       : '';
-    const symbolBrief = `图形与符号决定=${symbolDecision.instruction}。符号必须由当前主风格意义、构图和综合色彩共同推导，不使用跨风格通用符号菜单。星形、星芒、速度线、墨迹、箭头、花叶和徽记都不是默认装饰，只有整体设计确实需要时才可选择其中一种；不得用几个小符号补救不完整的主构图。始终禁止复制角色、受保护图案、具体品牌、艺术家作品、政治／宗教标志、球队标志和无意义文字。${symbolDecision.enabled && fixedStyleExpression ? `当前风格可用边界=${fixedStyleExpression.symbolRule}` : ''}${gothicMotifBrief}`;
+    const symbolBrief = `可选细节=${symbolDecision.instruction}；只能服务主构图，不得复制受保护角色、品牌图案或无意义文字。${symbolDecision.enabled && fixedStyleExpression ? `边界=${fixedStyleExpression.symbolRule}` : ''}${gothicMotifBrief}`;
     const creationMode = isOpenExploration
-      ? `创作模式=OPEN-CREATIVE-SYNTHESIS：风格、配色与认证参考只提供情绪、材料经验和文化血缘，不是要复刻的样板。必须同时沿“${emergenceAxis.name}”（${emergenceAxis.instruction}）与“${secondEmergenceAxis.name}”（${secondEmergenceAxis.instruction}）完成明显创意跳跃；允许产生资料库中没有出现过的新主形、新空间关系和新节奏，但颜色仍从当前色盘出发，制作仍服从真实材料边界。`
-      : `创作模式=LIBRARY-RECOMBINATION：保留已选资料血缘，但只继承可转译的意义、工艺经验或色彩关系；构图必须由当前鞋的独立空间语法重新生成，禁止照搬参考的区域分配和固定版式。`;
+      ? `模式=开放创作；创意轴=${emergenceAxis.name}＋${secondEmergenceAxis.name}，产生新的主形、空间关系和节奏。`
+      : `模式=资料重组；保留可转译血缘，按当前鞋型重新构图。`;
     const hasOpenMesh = selectedMaterialEntries.some(item => ['mesh', 'knit', 'composite'].includes(item.id));
     const meshParticipation = hasOpenMesh
-      ? `网面参与方案（必须可见但不能成为主画布）=${meshContinuationModes[randomIndex(meshContinuationModes.length)]}。至少让一块与主构图相邻的真实网面承担这一低覆盖延伸，原网面底色、孔隙和纤维仍占主导；不能只处理龙骨而把所有网面刻意留空，也不能整片换色。`
+      ? `网面参与方案=${meshContinuationModes[randomIndex(meshContinuationModes.length)]}；只作可见的低覆盖延伸，保留原底色、孔隙和纤维。`
       : '';
     const compositionBaseKey = compositionIdentity.baseKey || compositionIdentity.key.split('::')[0];
     const cageParticipation = compositionBaseKey === 'structural-cage-lead'
-      ? '外置骨架角色=本稿明确选择骨架主导；必须把整组相关实体支撑条组织成新的连续视觉路径，并同时在骨架之外建立一个清楚的辅助关系，不能只给每根骨架统一描边。'
-      : '外置骨架角色=本稿没有选择骨架主导。禁止把每根支撑条逐条统一改色、描边或做成整组重复节奏；骨架保持原样，或仅在主图形真实跨过的位置被局部带入。远看主亮点必须建立在骨架之外的可设计实体面、侧墙、Logo关系或低覆盖网面延伸上。';
-    const compositionBrief = `设计亮点定义=亮点必须源于主风格意义被转译成的主题巧思、视觉记忆点、空间关系、尺度反差、负形、Logo关系或结构色彩关系；泼墨、喷绘、渐变、金属感、做旧等制作手法本身不是亮点。主设计动作=${compositionIdentity.name}/${compositionIdentity.interventionFamily}，该动作必须服务主风格意义而不是独立随机套用。自由构图指纹=${compositionIdentity.compositionFingerprint || compositionIdentity.key}；${compositionIdentity.instruction}。配色空间角色=${compositionIdentity.paletteArchitecture || '由当前构图自由决定主辅与留白'}。结构不适配时=${compositionIdentity.fallback}，但必须重新构造同等强度的视觉关系，不能退回普通裁片换色。成稿证据分为三层观看距离：远看是由风格意义产生的设计记忆点，中距离是构图与结构颜色关系，近看细节从原鞋裁片、接缝、Logo、边缘和综合色彩中生长；制作效果不能单独充当任一层。三层的位置、数量、方向和连接方式不得固定。不得用小Logo、细描边、少量喷点或几块小色块代替主设计动作。`;
+      ? '骨架角色=主导；把整组实体支撑条组织成连续路径，并在骨架外建立辅助关系。'
+      : '骨架角色=非主导；保持原样，或只在主构图真实跨过处局部参与。';
+    const compositionBrief = `亮点必须来自风格意义形成的设计巧思，不得把制作效果当成亮点。主设计动作=${compositionIdentity.name}/${compositionIdentity.interventionFamily}；${compositionIdentity.instruction}。结构不适配时=${compositionIdentity.fallback}。远看有记忆点，中距离有构图与颜色关系，近看细节来自真实结构。`;
     const signatureRequirement = compositionIdentity.allowsColorOnly || compositionIdentity.graphicFreeCompletion
       ? '本稿可以不增加独立图案，但必须完整实现指定的面积、比例、边界、Logo关系、表面层级或负形关系；这是整体设计，不是普通逐片换色，也禁止为证明“有设计”再追加泼墨和飞溅。'
       : '本稿不具备纯改色资格：必须完整实现指定设计介入方法，并出现一个远看即可辨认的主亮点和一个近看层级；只改变裁片颜色、换一套配色或做均匀渐变均视为未完成。';
-    styleDirective = `主设计任务卡。执行顺序固定为：材料边界→主风格意义→构图→配色→辅助风格→可选细节→制作转译，后一步不得覆盖前一步。${creationMode}主风格=${theme?.name || '自由风格'}；主风格视觉语言=${theme?.visualLanguage || '建立清楚的个人识别'}；消费者个性与情绪=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立清楚的个人识别'}。${compositionBrief}${signatureRequirement}${cageParticipation}${colorBrief}${supportingStyleBrief}${fixedStyleBrief}${libraryIdea}${meshParticipation}${logoStrategy}${symbolBrief}${expressionMethod}先完成一个整体、有主次、有综合色彩关系的设计，再按不同材料与部位选择制作方式；制作方式只能实现设计，不能主导设计。每一道色、线、点和边缘都必须属于同一主视觉系统，不能随意画。不得把所有设计压缩成龙骨描边、结构线改色或相同综合色彩。主设计动作必须使用独立构图，不要套用任何过去批次的固定三段式、固定落位或固定比例。参考库只提供可拆解的基础证据，绝不是必须复现的成品模板。`;
+    styleDirective = `任务顺序=材质边界→风格意义→构图→配色→辅助风格→可选细节→制作转译。${creationMode}主风格=${theme?.name || '自由风格'}；意义=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立个人识别'}。${compositionBrief}${signatureRequirement}${cageParticipation}${colorBrief}${supportingStyleBrief}${fixedStyleBrief}${libraryIdea}${meshParticipation}${symbolBrief}${expressionMethod}`;
     const liveRuleText = liveRules.length
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';

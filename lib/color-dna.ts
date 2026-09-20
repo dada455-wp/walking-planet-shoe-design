@@ -249,9 +249,9 @@ export function compactColorDnaPrompt(
 ) {
   const base = originalColorEvidence || (detectedBase === 'black' ? '黑／深色主底' : detectedBase === 'white' ? '白／浅色主底' : '从原图识别的主色');
   const freedom = openCreative
-    ? '开放配色：色彩资料只是色样来源，可以被保留、替换、拆分、混合或扩展；允许从主风格意义和辅助风格中推导新的邻近色、综合色、反差色与过渡色。'
-    : '资料重组配色：至少保留一条可辨的色彩血缘，其余颜色、角色与面积仍由主风格意义和当前构图重新决定。';
-  return `配色任务：配色只负责表现风格意义，不负责产生设计亮点。主风格与辅助风格的意义色域=${styleColorDirection || '由全部参与风格的意义、情绪与当前鞋型共同推导'}；先由意义确定综合色彩气质，再由已经确定的构图分配颜色。原鞋主色=${base}，它必须被识别并协调，但不固定为最大面积背景。色彩资料种子=${color.name}（${color.sourceLabel || '认证配色库'}），资料色样=${color.colors}；历史关系、比例、落位与表面线索只作为观察证据，不得照抄或锁定当前稿。${freedom}色数不预设为单色、双色或多色，按风格意义与构图所需自由决定；允许辅助风格贡献从属颜色变化，但不能另起无关主题。必须改变综合色彩气质、色温、明暗、饱和度、反差或面积角色中的多项，使本批方案真正不同；禁止逐裁片平均分色。Tiffany蓝已获颜色使用许可，可作为普通颜色参与任意相容色盘，但不得添加对应品牌文字或商标。`;
+    ? '资料色可保留、替换、拆分、混合或扩展'
+    : '保留一条可辨色彩血缘，其余颜色与角色可重组';
+  return `配色用于表达风格意义。综合色彩方向=${styleColorDirection || '由参与风格与当前鞋型推导'}；原鞋主色=${base}，需协调但不固定为最大面积。色样种子=${color.name}／${color.colors}；历史比例和落位只作参考。${freedom}；色数、比例、冷暖、明暗、饱和度、反差与面积角色由当前构图决定，避免逐裁片平均分色，并与本批其他方案明显不同。Tiffany蓝可作为普通颜色使用，但不得添加对应品牌文字或商标。`;
 }
 
 export function colorDistributionSimilarity(left: ArrayLike<number>, right: ArrayLike<number>) {

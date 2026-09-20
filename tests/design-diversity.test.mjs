@@ -58,6 +58,6 @@ test('generation compares history and retries twice when a result is weak or vis
   assert.match(page, /REJECTED COLOR-FAMILY DUPLICATE/);
   assert.match(page, /自动差异化重做未返回，已保留当前成图/);
   assert.doesNotMatch(page, /构图区域或实际强调色过于相似，已拒收/);
-  assert.match(route, /MASTER CREATIVE TASK CARD/);
-  assert.match(route, /never trace, recolor or outline every strip as the default design/i);
+  assert.match(route, /MASTER DESIGN TASK/);
+  assert.match(route, /make it dominant only for a cage-led task/i);
 });

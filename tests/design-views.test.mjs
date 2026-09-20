@@ -276,18 +276,13 @@ test('full-panel master prompt permits one independent focus or several complete
   assert.equal(response.status, 200);
   const result = await response.json();
   assert.match(result.prompt, /MASTER PRODUCTION BOUNDARY/);
-  assert.match(result.prompt, /must not choose the design/);
-  assert.match(result.prompt, /original brand stripes and their central\/surrounding carrier panels/);
-  assert.match(result.prompt, /Closed perforated backing remains eligible/);
-  assert.match(result.prompt, /Split every mark at holes and gaps without filling or bridging voids/);
-  assert.match(result.prompt, /MASTER CREATIVE TASK CARD/);
-  assert.match(result.prompt, /COMPOSITION FREEDOM/);
-  assert.match(result.prompt, /derive one memorable design idea from that meaning/);
-  assert.match(result.prompt, /A making effect is never the design highlight/);
-  assert.match(result.prompt, /FINAL NEGATIVE MASK — ZERO DESIGN IS ALLOWED HERE/);
-  assert.match(result.prompt, /COMPLETE PADDED COLLAR-WRAP PANEL/);
-  assert.match(result.prompt, /Its location at the rear quarter does not make it an exterior-heel design surface/);
-  assert.match(result.prompt, /This negative mask outranks the palette, style, theme, composition and surface-completion instructions/);
+  assert.match(result.prompt, /MASTER DESIGN TASK/);
+  assert.match(result.prompt, /Eligible when selected by the task/);
+  assert.match(result.prompt, /solid non-metal cages\/overlays/);
+  assert.match(result.prompt, /recognizable non-metal Logos and wordmarks/);
+  assert.match(result.prompt, /Execute the assigned main action at full readable scale/);
+  assert.match(result.prompt, /Protected: tongue and label/);
+  assert.doesNotMatch(result.prompt, /COMPOSITION FREEDOM|FINAL NEGATIVE MASK|targetViewContract/);
 });
 
 test('tongue and collar recovery uses the original only as a tight protected-area donor', async () => {
@@ -445,9 +440,8 @@ test('actual route isolates each target canvas from unrelated original angles', 
     assert.equal(redesign.getAll('image[]')[1].name, 'left_outer.png');
     assert.equal(redesign.getAll('image[]').some(file => file.name === 'master.png'), false);
     assert.match(redesign.get('prompt'), /CREATE A NEW MASTER DRAFT FROM CURRENT_TARGET/);
-    assert.match(redesign.get('prompt'), /entire tongue and tongue label/);
-    assert.match(redesign.get('prompt'), /collar\/foot-opening edge/);
-    assert.match(redesign.get('prompt'), /separate new draft, not an overwrite/);
+    assert.match(redesign.get('prompt'), /Protect tongue, collar and lining/);
+    assert.match(redesign.get('prompt'), /This is a separate draft/);
   } finally { globalThis.fetch = saved; }
 });
 

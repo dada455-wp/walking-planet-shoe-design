@@ -59,17 +59,17 @@ test('manual design-direction controls and recovered direction overrides are rem
 test('generation follows one automatic decision chain and material only defines surface boundaries', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   const colors = readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8');
-  assert.match(page, /主设计任务卡/);
+  assert.match(page, /任务顺序=材质边界→风格意义→构图→配色→辅助风格→可选细节→制作转译/);
   assert.match(page, /主设计动作=/);
-  assert.match(page, /成稿证据分为三层观看距离/);
-  assert.match(page, /消费者个性与情绪=/);
-  assert.match(colors, /配色任务：配色只负责表现风格意义/);
+  assert.match(page, /远看有记忆点，中距离有构图与颜色关系，近看细节来自真实结构/);
+  assert.match(page, /主风格=.*意义=/);
+  assert.match(colors, /配色用于表达风格意义/);
   assert.match(page, /多风格真实融合/);
-  assert.match(page, /颜料工艺=/);
+  assert.match(page, /制作转译=/);
   assert.match(page, /设计者确认材质=/);
   assert.doesNotMatch(page, /统一生成流程：1分析原始左外侧鞋型和材料/);
   assert.doesNotMatch(page, /materialCompatibleTechniques|directionPrompt\(direction\)|audienceCandidatesForDirection/);
-  assert.match(readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8'), /quick-lace systems remain original/);
+  assert.match(readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8'), /Quick-lace systems remain original/);
 });
 
 test('compact upload styles remain after the obsolete direction workspace is deleted', () => {

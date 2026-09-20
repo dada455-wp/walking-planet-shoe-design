@@ -87,7 +87,7 @@ test('generation sets the primary style and emotion before compatible supporting
   assert.match(page, /const supportingStylePlan = buildBatchSupportingStylePlan\(stylePlan, randomIndex\)/);
   assert.match(page, /stylePlan\[index\]/);
   assert.match(page, /认证风格/);
-  assert.match(page, /认证参考=/);
+  assert.match(page, /参考=\$\{reference\.name\}/);
   assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources, supportingStylePlan\.map\(styles => styles\.map\(style => style\.name\)\), recentlyUsedColorFamilies\)/);
   assert.match(page, /const compositionPlan = buildBatchCompositionPlan\(count, randomIndex, recentlyUsedCompositions, stylePlan\.map\(style => style\.name\)\)/);
   assert.match(page, /const visualReferencePlan = buildBatchReferencePlan\(inspirationLibrary, count, randomIndex, recentlyUsedReferenceKeys, stylePlan\.map\(style => style\.name\)\)/);
@@ -102,10 +102,10 @@ test('generation sets the primary style and emotion before compatible supporting
   assert.match(page, /artisticNamesByStyle/);
   assert.match(page, /artisticNameFinishes/);
   assert.doesNotMatch(page, /nameStarts|nameEnds/);
-  assert.match(page, /主设计任务卡/);
-  assert.match(page, /成稿证据分为三层观看距离/);
-  assert.match(page, /消费者个性与情绪=/);
-  assert.match(page, /设计亮点定义=亮点必须源于主风格意义/);
+  assert.match(page, /任务顺序=材质边界→风格意义→构图→配色→辅助风格→可选细节→制作转译/);
+  assert.match(page, /远看有记忆点，中距离有构图与颜色关系，近看细节来自真实结构/);
+  assert.match(page, /主风格=.*意义=/);
+  assert.match(page, /亮点必须来自风格意义形成的设计巧思/);
   assert.match(page, /多风格真实融合/);
   assert.match(page, /来源=\$\{source}/);
   assert.equal(designEmergenceAxes.length, 6);
