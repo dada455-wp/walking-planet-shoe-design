@@ -172,7 +172,7 @@ type MaterialPresentation = {
   action: string;
 };
 const uploadAngles = originalViews.map(view => view.label);
-const RESTORE_TONGUE_COLLAR_PROMPT = '只修复当前左外侧主设计稿：严格恢复上传原鞋中的整片鞋舌（含标签、边缘与车线）、完整鞋口包边/滚边、靠近内里的上沿、鞋内/内里、后跟拉环／提带、鞋口线以上的后跟上沿延伸、最底部接地外底与底纹、内侧主体。上述区域必须恢复为上传原图的颜色、纹理、结构、文字和磨损状态；中底外侧宽带／侧墙（设计者称为鞋帮）及其非金属压印 Logo 只有在当前稿已经设计时才保留，不得新增或扩大；其余当前外侧设计的配色、图案、构图、Logo、材质表现、鞋带、鞋型、角度、光线和纯白背景全部保持不变。';
+const RESTORE_TONGUE_COLLAR_PROMPT = '只修复当前左外侧主设计稿：严格恢复上传原鞋中的整片鞋舌（含标签、边缘与车线）、完整鞋口包边/滚边、靠近内里的上沿、鞋内/内里、后跟拉环／提带，以及上边直接构成鞋口并包住填充物的整块外侧领口皮片／合成革皮片（从前端接缝沿鞋口一直到后跟接缝，包含其原有文字与 Logo）。这整块领口皮片不是可设计的外后跟裁片，必须恢复原图颜色、纹理、车线、文字和磨损状态。外后跟只有在它位于该领口皮片下方、并由清楚接缝分开的独立裁片时才可保留当前设计。最底部接地外底与底纹、内侧主体也恢复原图；中底外侧宽带／侧墙及其非金属压印 Logo 只有在当前稿已经设计时才保留，不得新增或扩大；其余当前外侧设计的配色、图案、构图、Logo、材质表现、鞋带、鞋型、角度、光线和纯白背景全部保持不变。';
 const generationCounts = [1, 3, 5, 10, 15, 20, 30];
 const CLIENT_DESIGN_TIMEOUT_MS = 16 * 60 * 1000;
 const QUICK_RELAY_RETRY_MAX_MS = 45 * 1000;
@@ -309,6 +309,15 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V3.20', date: '2026-09-20', title: '整块领口皮片保护与原位恢复',
+    items: [
+      '根据白色皮鞋实测确认：旧规则只保护鞋口包边、靠内里的上沿和鞋口线以上延伸，模型会把边缘下方整块带填充的外侧领口皮片误判为可设计外后跟，造成整片青色或酒红色改色',
+      '新增整块领口皮片负遮罩：凡上边直接构成鞋口并包住领口填充物的皮革或合成革裁片，从前端接缝沿鞋口到后跟接缝全部保持原图，包括原有文字、Logo、颜色、纹理与车线',
+      '外后跟只允许设计位于领口皮片下方且由清楚接缝分开的独立裁片；领口皮片不能因为同时位于后腰或后跟区域而获得设计权限',
+      '“恢复鞋舌与领口皮片”现在会在原位置恢复这整块皮片，同时保持鞋身花卉、线条、中底侧墙等其他现有设计不变；五视图也继承同一保护范围',
+    ],
+  },
   {
     version: 'V3.19', date: '2026-09-20', title: '跨批撞稿拦截与综合色系解锁',
     items: [
@@ -3564,7 +3573,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       return { ...item, viewStatus: state };
     });
     setMessage(protectedAreaRestore
-      ? 'GPT 正在只恢复鞋舌、鞋口边缘与内里，当前设计的其他区域保持不变。'
+      ? 'GPT 正在只恢复鞋舌、整块领口皮片与内里，当前设计的其他区域保持不变。'
       : `GPT 正在原位返修 ${selected.length} 张图片，参考本款原鞋与主稿。`);
     const workingViews = [...targetDraft.views];
     let failed = 0;
@@ -3785,7 +3794,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.19</span>
+              开发日志 <span>V3.20</span>
           </Button>
         )}
         <Button
@@ -4318,8 +4327,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                   <b>左外侧锁定区快速恢复</b>
                   <span>只更新当前稿的左外侧原位置</span>
                 </div>
-                <Button variant="outline" disabled={d.viewStatus[0] === 'generating'} onClick={() => void revise([0], RESTORE_TONGUE_COLLAR_PROMPT)}>恢复鞋舌与鞋口边缘</Button>
-                <small>直接替换当前稿的左外侧图片，只恢复上传原鞋的鞋舌、鞋口边缘等锁定区，其他设计保持不变，不会新增修改稿。</small>
+                <Button variant="outline" disabled={d.viewStatus[0] === 'generating'} onClick={() => void revise([0], RESTORE_TONGUE_COLLAR_PROMPT)}>恢复鞋舌与领口皮片</Button>
+                <small>直接替换当前稿的左外侧图片，恢复鞋舌、鞋口以及整块外侧领口皮片，其他设计保持不变，不会新增修改稿。</small>
               </section>
               <div className="sf4-adjust-divider"><span>成品视图原位修改</span></div>
               <div className="sf4-angle-section">
@@ -4339,7 +4348,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <small>只删除所选衍生角度，删除后仍保持选中，可直接重新生成。不会删除左外侧主设计或其他带设计的成品图。</small>
               <div className="sf4-inline-revise">
                 <label htmlFor="inline-revision">修改要求（原位置替换）</label>
-                <Button variant="outline" onClick={() => setPrompt("恢复锁定区：整片鞋舌（含标签、边缘与车线）、鞋口包边/滚边、靠近内里的上沿、后跟拉环／提带、鞋口线以上的后跟上沿延伸、最底部接地外底与底纹、鞋内/内里和内侧主体按该角度原鞋恢复，去除主题色扩散；仅保留当前稿已经存在且位于保护区外的设计，其余构图和摆位不变。")}>恢复锁定区</Button>
+                <Button variant="outline" onClick={() => setPrompt("恢复锁定区：整片鞋舌（含标签、边缘与车线）、鞋口包边/滚边、靠近内里的上沿、后跟拉环／提带，以及上边直接构成鞋口并包住填充物的整块领口皮片，从前端接缝沿鞋口到后跟接缝都按该角度原鞋恢复；同时恢复最底部接地外底与底纹、鞋内/内里和内侧主体，去除主题色扩散。仅保留当前稿已经存在且位于保护区外的设计，其余构图和摆位不变。")}>恢复锁定区</Button>
                 <Textarea id="inline-revision" rows={6} value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="例如：45°图保留原鞋摆位，左外侧与可见右外侧延续主稿；右内侧恢复原鞋，鞋头鞋跟仅保留必要衔接。" />
                 <small>当前所选图片就是修改画布。生成成功后直接在原位置替换，只改所选图片，不新增设计稿，也不改变未选图片。</small>
                 <Button disabled={!picks.length || !prompt.trim() || picks.some(index => !d.views[index] || d.viewStatus[index] === 'generating')} onClick={() => void revise()}><MessageSquareText />按修改要求重新生成并原位替换</Button>

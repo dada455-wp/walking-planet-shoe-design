@@ -56,7 +56,8 @@ test('tongue and collar recovery also updates the current left-outer slot in pla
   assert.match(page, /revise\(\[0\], RESTORE_TONGUE_COLLAR_PROMPT\)/);
   assert.match(page, /protectedAreaRestore \? 'restore_protected' as const : 'modify' as const/);
   assert.match(page, /protectedAreaRestore \? undefined : await dataUrlToFile/);
-  assert.match(page, /只恢复鞋舌、鞋口边缘与内里/);
+  assert.match(page, /只恢复鞋舌、整块领口皮片与内里/);
+  assert.match(page, /恢复鞋舌与领口皮片/);
   assert.match(page, /不会新增修改稿/);
   assert.match(page, /只更新当前稿的左外侧原位置/);
 });
@@ -92,7 +93,7 @@ test('post-generation design quality may trigger two bounded master retries', ()
 });
 
 test('visible recovery preset and release log name every newly protected edge', () => {
-  for (const text of ['整片鞋舌', '鞋口包边/滚边', '靠近内里的上沿']) {
+  for (const text of ['整片鞋舌', '鞋口包边/滚边', '靠近内里的上沿', '整块领口皮片']) {
     assert.match(page, new RegExp(text.replace('/', '\\/')));
     assert.match(log, new RegExp(text.replace('/', '\\/')));
   }
@@ -118,7 +119,7 @@ test('slow generation bypasses the Sites request limit and reports elapsed time'
 });
 
 test('provider pressure is staggered and failures explain their actual stage', () => {
-  assert.match(page, /开发日志 <span>V3\.19<\/span>/);
+  assert.match(page, /开发日志 <span>V3\.20<\/span>/);
   assert.match(page, /RELAY_PRESSURE_COOLDOWN_MS = 30 \* 1000/);
   assert.match(page, /RELAY_PRESSURE_STAGGER_MS = 12 \* 1000/);
   assert.match(page, /noteRelayPressure\(response\.status, response\)/);

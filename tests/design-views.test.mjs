@@ -173,9 +173,10 @@ test('45 degree and top respect occlusion, original pair arrangement and visible
 test('rear view mirrors an actual heel design and stops before medial quarter', () => {
   const heels = views.targetViewContract('pair_heels', 'view');
   assert.match(heels, /INPUT 1 ORIGINAL_PAIR_HEELS is the immutable output canvas/);
-  assert.match(heels, /approved exterior-heel treatment that visibly reaches the physical rear panel/);
+  assert.match(heels, /approved INDEPENDENT-LOWER-HEEL WRAP/);
+  assert.match(heels, /complete padded collar-wrap panel/);
   assert.match(heels, /mirrored anatomically onto both shoes and stopped before the medial quarter/);
-  assert.match(heels, /If the master did not visibly change the exterior heel, keep both heel uppers original/);
+  assert.match(heels, /If the master did not visibly change that separate lower heel panel, keep both heel uppers original/);
   assert.match(heels, /ground-contact outsole/);
 });
 
@@ -283,6 +284,8 @@ test('full-panel master prompt permits one independent focus or several complete
   assert.match(result.prompt, /COMPOSITION FREEDOM/);
   assert.match(result.prompt, /establish the unique composition footprint/);
   assert.match(result.prompt, /FINAL NEGATIVE MASK — ZERO DESIGN IS ALLOWED HERE/);
+  assert.match(result.prompt, /COMPLETE PADDED COLLAR-WRAP PANEL/);
+  assert.match(result.prompt, /Its location at the rear quarter does not make it an exterior-heel design surface/);
   assert.match(result.prompt, /This negative mask outranks the palette, style, theme, composition and surface-completion instructions/);
 });
 
@@ -295,9 +298,23 @@ test('tongue and collar recovery uses the original only as a tight protected-are
   assert.match(result.prompt, /PROTECTED-AREA DONOR RESTORE — HIGHEST AND FINAL PRIORITY/);
   assert.match(result.prompt, /INPUT 1 CURRENT_TARGET is the only output canvas/);
   assert.match(result.prompt, /INPUT 2 ORIGINAL_LEFT_OUTER is a donor for ONLY/);
+  assert.match(result.prompt, /complete padded leather or synthetic collar-wrap panel/);
+  assert.match(result.prompt, /whole collar-wrap panel as one tight seam-bounded donor mask/);
   assert.match(result.prompt, /Outside that composite mask, preserve INPUT 1 nearly pixel-for-pixel/);
   assert.match(result.prompt, /Do not use INPUT 2 as a whole-shoe replacement/);
   assert.doesNotMatch(result.prompt, /LIBRARY-GROUNDED DESIGN BRIEF/);
+});
+
+test('derived views protect the full padded collar wrap and transfer only a separate lower heel panel', async () => {
+  const top = await route.POST(makeRequest('view', 'pair_top', { transport: 'prepare-direct', imageCount: '3' }));
+  const heels = await route.POST(makeRequest('view', 'pair_heels', { transport: 'prepare-direct', imageCount: '3' }));
+  assert.equal(top.status, 200);
+  assert.equal(heels.status, 200);
+  const topPrompt = (await top.json()).prompt;
+  const heelPrompt = (await heels.json()).prompt;
+  assert.match(topPrompt, /Never recolor the complete padded collar-wrap panel/);
+  assert.match(heelPrompt, /INDEPENDENT-LOWER-HEEL WRAP/);
+  assert.match(heelPrompt, /copy each complete padded collar-wrap panel/i);
 });
 
 test('derived-view geometry retry returns an explicit original-canvas correction prompt', async () => {
@@ -359,8 +376,8 @@ test('rear and overhead prompts end with mandatory master-transfer audits', asyn
   assert.equal(heelsResponse.status, 200);
   const heels = await heelsResponse.json();
   assert.match(heels.prompt, /PAIR-HEEL CONTRACT — FINAL AND LAST INSTRUCTION/);
-  assert.match(heels.prompt, /approved exterior-heel treatment that visibly reaches the physical rear panel/);
-  assert.match(heels.prompt, /If the master did not visibly change the exterior heel, keep both heel uppers original/);
+  assert.match(heels.prompt, /INDEPENDENT-LOWER-HEEL WRAP/);
+  assert.match(heels.prompt, /If the master did not visibly change that separate lower heel panel, keep both heel uppers original/);
 
   const topResponse = await route.POST(makeRequest('view', 'pair_top', { transport: 'prepare-direct', imageCount: '3' }));
   assert.equal(topResponse.status, 200);
