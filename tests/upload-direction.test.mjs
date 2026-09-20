@@ -69,7 +69,7 @@ test('generation follows one automatic decision chain and material only defines 
   assert.match(page, /设计者确认材质=/);
   assert.doesNotMatch(page, /统一生成流程：1分析原始左外侧鞋型和材料/);
   assert.doesNotMatch(page, /materialCompatibleTechniques|directionPrompt\(direction\)|audienceCandidatesForDirection/);
-  assert.match(readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8'), /Quick-lace systems remain original/);
+  assert.match(readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8'), /quick-lace, cord lock, elastic speed-lace and dial-cable system exactly as uploaded/);
 });
 
 test('compact upload styles remain after the obsolete direction workspace is deleted', () => {

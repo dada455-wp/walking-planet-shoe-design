@@ -281,7 +281,9 @@ test('full-panel master prompt permits one independent focus or several complete
   assert.match(result.prompt, /solid non-metal cages\/overlays/);
   assert.match(result.prompt, /recognizable non-metal Logos and wordmarks/);
   assert.match(result.prompt, /Execute the assigned main action at full readable scale/);
-  assert.match(result.prompt, /Protected: tongue and label/);
+  assert.match(result.prompt, /IMMUTABLE UPPER-OPENING MASK — FINAL PRIORITY/);
+  assert.match(result.prompt, /A loop remains protected even when it rises above the heel/);
+  assert.match(result.prompt, /Only a separate exterior-heel panel BELOW this wrap/);
   assert.doesNotMatch(result.prompt, /COMPOSITION FREEDOM|FINAL NEGATIVE MASK|targetViewContract/);
 });
 
@@ -440,7 +442,8 @@ test('actual route isolates each target canvas from unrelated original angles', 
     assert.equal(redesign.getAll('image[]')[1].name, 'left_outer.png');
     assert.equal(redesign.getAll('image[]').some(file => file.name === 'master.png'), false);
     assert.match(redesign.get('prompt'), /CREATE A NEW MASTER DRAFT FROM CURRENT_TARGET/);
-    assert.match(redesign.get('prompt'), /Protect tongue, collar and lining/);
+    assert.match(redesign.get('prompt'), /IMMUTABLE UPPER-OPENING MASK — FINAL PRIORITY/);
+    assert.match(redesign.get('prompt'), /No tint, gradient, overspray or design continuation may enter these regions/);
     assert.match(redesign.get('prompt'), /This is a separate draft/);
   } finally { globalThis.fetch = saved; }
 });

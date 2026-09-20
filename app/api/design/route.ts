@@ -30,7 +30,7 @@ function getCompatibleConfig(overrides?: {
 const hardRules = `
 REDESIGN BOUNDARY:
 - CURRENT_TARGET is the edit canvas. Keep its exact left-outer pose, geometry, camera, materials, lighting and every unmentioned successful design feature.
-- Use ORIGINAL_LEFT_OUTER only to verify structure and protected regions. Protect tongue, collar and lining, complete padded collar-wrap panel, pull tabs, metal hardware, medial surfaces, ground-contact outsole and tread. Quick-lace systems remain original.
+- Use ORIGINAL_LEFT_OUTER only to verify structure and protected regions. Protect lining, metal hardware, medial surfaces, ground-contact outsole and tread.
 - Eligible solid panels, cages, sidewalls and recognizable non-metal Logos may change only when the requested redesign uses them. Preserve all seams, texture, holes, text identity and relief.
 - Apply the requested new design at readable scale; do not alter shoe construction or use generic effects as filler. Return one image on pure white without labels or watermark.
 `;
@@ -38,11 +38,18 @@ REDESIGN BOUNDARY:
 const masterHardRules = `
 MASTER PRODUCTION BOUNDARY:
 - Edit the supplied ORIGINAL_LEFT_OUTER in place. Preserve its left-outer camera, silhouette, structure, seams, materials, lighting and shadow; never mirror or rebuild the shoe.
-- Protected: tongue and label, collar edge and lining, complete padded collar-wrap panel forming the opening, pull tabs and rear top extensions, metal hardware, medial surfaces, ground-contact outsole and tread. Quick-lace systems remain original; an ordinary removable lace may change only as one complete lace color.
+- Protected: lining, metal hardware, medial surfaces, ground-contact outsole and tread.
 - Eligible when selected by the task: leather, closed textile, synthetic panels, solid non-metal cages/overlays, non-ground-contact rubber and sidewall, plus recognizable non-metal Logos and wordmarks. Preserve their exact geometry, text identity, grain, fibers, holes, stitching and relief.
 - Execute the assigned main action at full readable scale on one coherent footprint. Except for MINIMAL-PRECISION, a tiny accent, thin outline, cautious recolor or uniform whole-upper wash is incomplete. Unselected eligible surfaces may remain original.
 - A connected cage is one family: make it dominant only for a cage-led task; otherwise keep it original except where the actual main composition crosses it. Gesture effects appear only when the task explicitly allows them.
 - Return one image on pure white with no caption, label or watermark.
+`;
+
+const immutableUpperOpeningLock = `
+IMMUTABLE UPPER-OPENING MASK — FINAL PRIORITY:
+- Copy from the active original without any color or artwork change: the entire tongue including label, trim, edges and stitching; every heel pull tab, fabric/leather loop and rear top extension including all visible inner and outer faces; and the complete padded leather/synthetic collar-wrap panel whose upper edge directly forms the foot opening, from its forward seam around the opening to its rear seam, including original color, grain, stitching, wordmark and Logo. No tint, gradient, overspray or design continuation may enter these regions.
+- Position never changes this protection. A loop remains protected even when it rises above the heel; the padded collar-wrap remains protected even when it occupies the rear quarter or resembles an exterior heel panel. Only a separate exterior-heel panel BELOW this wrap and divided from it by a clear original seam may be designed.
+- Keep every quick-lace, cord lock, elastic speed-lace and dial-cable system exactly as uploaded; a standard removable textile lace may change only as one complete lace color.
 `;
 
 const finalOpenMeshLock = `
@@ -121,11 +128,11 @@ Do not use INPUT 2 as a whole-shoe replacement. Do not restore any surrounding e
 IMAGE ROLE MANIFEST:
 ${manifest}`;
   if (mode === 'master')
-    return `${identity}${exclusions}\nCreate one resolved LEFT OUTER master on ORIGINAL_LEFT_OUTER.\n${masterHardRules}${noGraphicPriority}${/网面参与方案/.test(styleDirective) ? finalOpenMeshLock : ''}`;
+    return `${identity}${exclusions}\nCreate one resolved LEFT OUTER master on ORIGINAL_LEFT_OUTER.\n${masterHardRules}${noGraphicPriority}${/网面参与方案/.test(styleDirective) ? finalOpenMeshLock : ''}${immutableUpperOpeningLock}`;
   if (mode === 'view')
     return `FIVE-VIEW ANGLE TRANSFER ONLY. This request is independent from master design generation. Do not read or execute any style, palette, DNA, composition, intervention-method, creativity or boldness instruction. Use the visible DESIGN_MASTER only as evidence of an already approved surface treatment.\nIMAGE ROLE MANIFEST (exact attachment order):\n${manifest}${geometryRetry}\n${derivedViewContract(target, mode)}`;
   if (mode === 'redesign')
-    return `${identity}\nCREATE A NEW MASTER DRAFT FROM CURRENT_TARGET according to: ${instruction}. This is a separate draft; keep unmentioned successful features.\n${hardRules}${/网面参与方案/.test(styleDirective) ? finalOpenMeshLock : ''}`;
+    return `${identity}\nCREATE A NEW MASTER DRAFT FROM CURRENT_TARGET according to: ${instruction}. This is a separate draft; keep unmentioned successful features.\n${hardRules}${/网面参与方案/.test(styleDirective) ? finalOpenMeshLock : ''}${immutableUpperOpeningLock}`;
   const repairLead =
     mode === 'repair'
       ? 'This is a requested boundary correction. Correct the listed defects; no automatic visual review is implied.'

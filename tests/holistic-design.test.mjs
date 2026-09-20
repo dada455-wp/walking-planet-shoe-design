@@ -59,6 +59,7 @@ test('generation prompt keeps one design layer and one production boundary layer
   assert.match(page, /const conciseMaterialRule/);
   assert.match(route, /MASTER DESIGN TASK/);
   assert.match(route, /MASTER PRODUCTION BOUNDARY/);
+  assert.match(route, /IMMUTABLE UPPER-OPENING MASK — FINAL PRIORITY/);
   assert.equal(route.includes('finalProtectedAreaLock'), false);
   assert.equal(route.includes('COMPOSITION FREEDOM'), false);
   assert.equal(route.includes('CORE IMAGE BOUNDARIES'), false);
@@ -70,7 +71,9 @@ test('physical rules stay in one production boundary and do not choose creativit
   const route = read('app/api/design/route.ts');
   const active = page.slice(page.indexOf('function draftSeed('), page.indexOf('async function compressImage'));
   assert.match(route, /MASTER PRODUCTION BOUNDARY/);
-  assert.match(route, /Protected: tongue and label/);
+  assert.match(route, /the entire tongue including label, trim, edges and stitching/);
+  assert.match(route, /every heel pull tab, fabric\/leather loop and rear top extension/);
+  assert.match(route, /Position never changes this protection/);
   assert.match(route, /Eligible when selected by the task/);
   assert.match(route, /Execute the assigned main action at full readable scale/);
   assert.match(route, /A connected cage is one family/);
