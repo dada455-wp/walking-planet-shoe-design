@@ -7,7 +7,7 @@
 - `POST /api/library/ingest`：提交 JSON；每批 1–20 个候选，最多 256KB。
 - `GET /api/library/ingest?source=...&batchId=...`：查询原批次结果及当前 Creator 可读性。
 - `DELETE` 同一查询地址：仅清理由 `testRun:true` 批次新建、且之后未被管理员编辑的测试记录。正式记录不可通过这个入口删除。
-- 身份：站内现有管理员会话，或专用 `X-Design-DNA-Token`。专用凭据保存为 Sites secret `DESIGN_DNA_INGEST_TOKEN`，只授权这个同步路由，不授予账号管理或通用库删除权限。
+- 身份：站内现有管理员会话，或专用 `Authorization: Bearer …`。专用凭据保存为 Sites secret `DESIGN_DNA_INGEST_TOKEN`，只授权这个同步路由，不授予账号管理或通用库删除权限。
 - 站点仍私有；外部服务另外使用已获授权的 Sites 访问凭据，头为 `OAI-Sites-Authorization: Bearer …`。不要把这两种凭据放进候选、网页代码、仓库或日志。
 
 调用脚本：`node scripts/sync-design-dna.mjs batch.json`。调用环境设置 `DESIGN_DNA_INGEST_TOKEN` 与 `DESIGN_DNA_SITES_AUTH`；可设置 `DESIGN_DNA_SITE_URL`。第二参数支持 `dry-run`、`status`、`cleanup`。凭据从安全环境注入，不作为命令参数。遇到超时先 `status`，再用完全相同的 batchId 和正文重试；409 busy 或 503 可稍后重试。409 payload conflict 必须检查批次 ID，不能盲目换 ID。

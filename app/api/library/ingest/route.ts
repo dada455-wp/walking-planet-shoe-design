@@ -7,8 +7,9 @@ import { SupplyError } from '@/lib/dna-supply';
 export const dynamic = 'force-dynamic';
 const headers={'cache-control':'no-store'};
 async function authorize(request:Request) {
-  const token=request.headers.get('x-design-dna-token');
-  if(token!==null) {
+  const authorization=request.headers.get('authorization');
+  if(authorization!==null) {
+    const token=authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
     const expected=(env as unknown as {DESIGN_DNA_INGEST_TOKEN?:string}).DESIGN_DNA_INGEST_TOKEN;
     if(!expected || expected.length<32 || token.length>512) return Response.json({error:'Invalid supply credential'},{status:401,headers});
     const hash=async(s:string)=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));

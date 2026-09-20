@@ -7,8 +7,8 @@ const batch=JSON.parse(await fs.readFile(file,'utf8'));
 const origin=process.env.DESIGN_DNA_SITE_URL || 'https://shoe-design-flow-v1.dada455653290.chatgpt.site';
 const url=new URL('/api/library/ingest',origin);
 if(url.protocol!=='https:' && !['localhost','127.0.0.1'].includes(url.hostname))throw new Error('HTTPS required');
-const headers={'content-type':'application/json','x-design-dna-token':process.env.DESIGN_DNA_INGEST_TOKEN || ''};
-if(!headers['x-design-dna-token'])throw new Error('Set DESIGN_DNA_INGEST_TOKEN in the calling environment');
+if(!process.env.DESIGN_DNA_INGEST_TOKEN)throw new Error('Set DESIGN_DNA_INGEST_TOKEN in the calling environment');
+const headers={'content-type':'application/json',authorization:`Bearer ${process.env.DESIGN_DNA_INGEST_TOKEN}`};
 if(process.env.DESIGN_DNA_SITES_AUTH)headers['OAI-Sites-Authorization']=`Bearer ${process.env.DESIGN_DNA_SITES_AUTH}`;
 const read=mode==='status',cleanup=mode==='cleanup';
 if(read || cleanup){url.searchParams.set('source',batch.source);url.searchParams.set('batchId',batch.batchId);}

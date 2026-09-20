@@ -33,7 +33,7 @@ const candidate=(overrides={})=>({id:'example-1',name:'TEST ONLY — dry palette
 const batch=(candidates,batchId='test-1',extra={})=>({source:'test-supplier',batchId,candidates,...extra});
 test('HTTP -> validate -> write -> reread -> unchanged Creator selector -> replay and cleanup',async()=>{
   const db=database();globalThis.__supplyTestEnv.DB=db;
-  const send=body=>POST(new Request('https://site.test/api/library/ingest',{method:'POST',headers:{'content-type':'application/json','x-design-dna-token':globalThis.__supplyTestEnv.DESIGN_DNA_INGEST_TOKEN},body:JSON.stringify(body)}));
+  const send=body=>POST(new Request('https://site.test/api/library/ingest',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+globalThis.__supplyTestEnv.DESIGN_DNA_INGEST_TOKEN},body:JSON.stringify(body)}));
   try{
     let response=await send(batch([candidate()]));assert.equal(response.status,200);const result=await response.json();
     assert.equal(result.newDnaAdded,1);assert.equal(result.successfulWriteIds.length,1);assert.equal(result.creatorVerification[0].selectable,true);
@@ -41,7 +41,7 @@ test('HTTP -> validate -> write -> reread -> unchanged Creator selector -> repla
     response=await send(batch([candidate()]));const replay=await response.json();assert.equal(replay.replayed,true);assert.equal(replay.newDnaAdded,0);assert.deepEqual(replay.successfulWriteIds,[]);
     assert.equal(db.sql.prepare('SELECT count(*) n FROM design_library_entries').get().n,1);
     response=await send(batch([candidate({name:'Changed label'})],'test-1'));assert.equal(response.status,409);
-    response=await GET(new Request('https://site.test/api/library/ingest?source=test-supplier&batchId=test-1',{headers:{'x-design-dna-token':globalThis.__supplyTestEnv.DESIGN_DNA_INGEST_TOKEN}}));assert.equal((await response.json()).creatorVerification[0].readable,true);
+    response=await GET(new Request('https://site.test/api/library/ingest?source=test-supplier&batchId=test-1',{headers:{authorization:'Bearer '+globalThis.__supplyTestEnv.DESIGN_DNA_INGEST_TOKEN}}));assert.equal((await response.json()).creatorVerification[0].readable,true);
   }finally{db.sql.close();}
 });
 test('new evidence updates weight only; alias IDs and renamed records do not create DNA',async()=>{
@@ -91,7 +91,7 @@ test('archived match remains archived; simultaneous sync and failed atomic write
   }finally{db.sql.close();}
 });
 test('unauthorized, wrong credential, non-admin, cross-origin, malformed and oversized requests fail',async()=>{
-  for(const headers of [{},{'x-design-dna-token':'wrong'},{'x-test-admin':'yes',origin:'https://evil.test'}]){
+  for(const headers of [{},{authorization:'Bearer wrong'},{'x-test-admin':'yes',origin:'https://evil.test'}]){
     const r=await POST(new Request('https://site.test/api/library/ingest',{method:'POST',headers,body:'{}'}));assert.ok([401,403].includes(r.status));
   }
   const headers={'x-test-admin':'yes','content-type':'application/json'};
