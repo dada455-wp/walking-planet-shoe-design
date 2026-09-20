@@ -63,10 +63,11 @@ import { targetShoeStructureEvidence, type PhotoGroupSignal } from '@/lib/design
 import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, boundaryNotice, VIEW_CONTRACT_VERSION, draftViewLabels, isCurrentDraft, resetBoundaryChecks, leftInnerNeedsRendering, type BoundaryCheck, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
 import { compareSilhouettes, foregroundSilhouette } from '@/lib/design-geometry';
 import { changeMaskCoverage, changeMaskSimilarity } from '@/lib/design-diversity';
-import { buildBatchStylePlan, buildBatchSupportingStylePlan, choosePaintApplicationPlan, decideOptionalStyleSymbol, designCreationMode, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
+import { buildBatchStylePlan, buildBatchSupportingStylePlan, decideOptionalStyleSymbol, designCreationMode, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
 import { buildBatchColorPlan, colorDnaFamilyKey, compactColorDnaPrompt, colorDistributionSimilarity, type ColorDna, type ShoeBaseTone } from '@/lib/color-dna';
 import { hasVisibleDesignTransfer, measureVisibleDesignTransfer } from '@/lib/design-transfer';
 import { buildBatchCompositionPlan, buildBatchReferencePlan, referenceSemanticKey, type DesignCompositionIdentity } from '@/lib/design-randomization';
+import { craftContractForComposition, craftContractPrompt } from '@/lib/design-craft';
 
 type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId; assignedBy?: 'name' | 'order' | 'manual' };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
@@ -87,6 +88,7 @@ type Draft = {
   colorSourceKey?: string;
   colorFamilyKey?: string;
   compositionKey?: string;
+  craftFamilyKey?: string;
   referenceKey?: string;
   styleDirective?: string;
   nonce: string;
@@ -309,6 +311,16 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 };
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {
+    version: 'V3.21', date: '2026-09-20', title: '主工艺互斥合同与视觉范式去重',
+    items: [
+      '确认趋同根因不是风格和颜色数量不足，而是构图完成后又统一追加喷、画、涂、撒、喷点、笔触和通用符号菜单，导致色块、Logo、渐变、做旧等不同方案最终都被模型翻译成斜向大笔刷、飞溅点和星芒',
+      '十四种主设计介入分别绑定独立工艺合同：完整主图形、定向喷画、遮罩色面、Logo与承载面、结构路径、侧墙叙事、擦染做旧、表面反差、受控渐变、模板符号、前后双焦、负形切片、大场微细节和精准边界，不再共享同一收尾画法',
+      '只有明确抽到定向喷画的少数方案允许把笔刷和飞溅作为主语言；其他方案禁止自动追加泼墨、斜刷、星芒、速度线或随机小符号，辅助风格只能改变已选主工艺的厚薄、光泽、边缘或密度',
+      '边缘语法按主设计方法兼容分配：色块、Logo、负形、符号和表面反差不会再随机抽到笔刷软边；风格决定情绪，构图决定空间，工艺决定画法，配色最后服务整体且不能覆盖前面选择',
+      '成稿要求改为一个完整、可解释的主视觉系统；每一道色、线、点和边缘都必须属于同一系统，避免为显得丰富而随意画或用通用装饰补救不完整构图',
+    ],
+  },
   {
     version: 'V3.20', date: '2026-09-20', title: '整块领口皮片保护与原位恢复',
     items: [
@@ -1709,6 +1721,7 @@ function draftSeed(
   let designPalette = '';
   let colorSourceKey = '';
   let colorFamilyKey = '';
+  let craftFamilyKey = '';
   let styleDirective = '';
   let compositionIdentity: DesignCompositionIdentity;
   let referenceKey: string | undefined;
@@ -1753,7 +1766,7 @@ function draftSeed(
     const supportingRolePool = [
       { name: '次级形态', rule: '贡献一个与主设计方法相容的次级形、路径、边缘或小尺度图形，并与主形共享方向和意义' },
       { name: '配色延伸', rule: '扩展综合色彩关系、明暗冷暖或强调色角色，仍使用同一协调色盘' },
-      { name: '表面工艺层', rule: '增加一种与主方法相容的做旧、渐变、喷点、笔触、光泽或遮罩层，用来丰富层级而不覆盖主形' },
+      { name: '表面工艺层', rule: '只调整主工艺合同已经允许的厚薄、光泽、边缘或密度，不能另加喷点、笔触、泼墨或第二套画法' },
       { name: 'Logo与近看层级', rule: '通过Logo配色、完整描边、微型原创标记、线条粗细或局部细节加强近看识别' },
     ] as const;
     const supportingRoleOffset = supportingStyles.length ? randomIndex(supportingRolePool.length) : 0;
@@ -1768,12 +1781,14 @@ function draftSeed(
             : role.name === '配色延伸'
               ? style.paletteDirection
               : role.name === '表面工艺层'
-                ? style.craftDirection
-                : `${style.visualLanguage}；${style.craftDirection}`;
+                ? `${style.visualLanguage}；工艺血缘=${style.craftDirection}，但只转译成主工艺合同允许的表面差异，合同禁止的工艺词不执行`
+                : style.visualLanguage;
           return `${style.name}/${role.name}：来源=${source}；执行=${role.rule}；禁用=${style.forbidden}`;
         }).join('；')}。每个列出的辅助风格都必须留下可见但从属的证据；若某一贡献与主形冲突，重新转译其尺度或工艺，不能把全部风格平均稀释成普通描边和小色块。`
       : '本稿不叠加辅助风格，由主风格独立完成表达。';
-    const expressionMethod = choosePaintApplicationPlan(randomIndex, compositionIdentity.allowsColorOnly);
+    const craftContract = craftContractForComposition(compositionIdentity);
+    craftFamilyKey = craftContract.key;
+    const expressionMethod = `颜料工艺=${craftContractPrompt(craftContract)}`;
     const fixedStyleBrief = fixedStyleExpression
       ? isOpenExploration
         ? `风格意义=${fixedStyleExpression.meaning}；开放稿不得调用该风格过去的固定构图或固定形状，由当前鞋结构和创意轴生成全新视觉语法。`
@@ -1788,7 +1803,7 @@ function draftSeed(
         ? `本稿随机采用一个哥特素材家族=${gothicMotif.name}：${gothicMotif.forms}；落位=${gothicMotif.placement}；限制=${gothicMotif.forbidden}。只采用这一组，不叠加其他哥特符号。`
         : '本稿随机选择不增加哥特符号；只通过细长曲线、锐柔对照、垂坠节奏、局部对称、比例与表面反差表达哥特气质。'
       : '';
-    const symbolBrief = `图形与符号决定=${symbolDecision.instruction}。风格名称不是必须照画的物件，但允许从其意义、动作、节奏和文化气质中提炼原创抽象形态；避免陈词滥调，而不是把所有可识别视觉语言一律禁止。可以使用简单花形、叶片节奏、方向箭头、点线、缺口弧、色块边框、速度线、墨迹或原创徽记，只选择与本稿设计方法真正相关的一组。始终禁止复制角色、受保护图案、具体品牌、艺术家作品、政治／宗教标志、球队标志和无意义文字。${symbolDecision.enabled && fixedStyleExpression ? `当前风格可用边界=${fixedStyleExpression.symbolRule}` : ''}${gothicMotifBrief}`;
+    const symbolBrief = `图形与符号决定=${symbolDecision.instruction}。符号必须由当前主风格的意义和主工艺合同共同推导，不使用跨风格通用符号菜单。星形、星芒、速度线、墨迹、箭头、花叶和徽记都不是默认装饰，只有当前工艺合同和风格表达明确需要时才可选择其中一种；不得用几个小符号补救不完整的主构图。始终禁止复制角色、受保护图案、具体品牌、艺术家作品、政治／宗教标志、球队标志和无意义文字。${symbolDecision.enabled && fixedStyleExpression ? `当前风格可用边界=${fixedStyleExpression.symbolRule}` : ''}${gothicMotifBrief}`;
     const creationMode = isOpenExploration
       ? `创作模式=OPEN-CREATIVE-SYNTHESIS：风格、配色与认证参考只提供情绪、材料经验和文化血缘，不是要复刻的样板。必须同时沿“${emergenceAxis.name}”（${emergenceAxis.instruction}）与“${secondEmergenceAxis.name}”（${secondEmergenceAxis.instruction}）完成明显创意跳跃；允许产生资料库中没有出现过的新主形、新空间关系和新节奏，但颜色仍从当前色盘出发，制作仍服从真实材料边界。`
       : `创作模式=LIBRARY-RECOMBINATION：保留已选资料血缘，但只继承可转译的意义、工艺经验或色彩关系；构图必须由当前鞋的独立空间语法重新生成，禁止照搬参考的区域分配和固定版式。`;
@@ -1804,7 +1819,7 @@ function draftSeed(
     const signatureRequirement = compositionIdentity.allowsColorOnly
       ? '本稿属于精准极简资格，可以不增加独立图案，但必须有清楚的比例、边界、Logo关系或材质反差，不能只是普通换色。'
       : '本稿不具备纯改色资格：必须完整实现指定设计介入方法，并出现一个远看即可辨认的主亮点和一个近看层级；只改变裁片颜色、换一套配色或做均匀渐变均视为未完成。';
-    styleDirective = `主设计任务卡。${creationMode}主风格=${theme?.name || '自由风格'}；主风格视觉语言=${theme?.visualLanguage || '建立清楚的个人识别'}；消费者个性与情绪=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立清楚的个人识别'}。${compositionBrief}${signatureRequirement}${cageParticipation}${colorBrief}${supportingStyleBrief}${fixedStyleBrief}${libraryIdea}${meshParticipation}${logoStrategy}${symbolBrief}颜料工艺=${expressionMethod}。先完成主设计动作，再用多风格融合、配色和工艺把它做完整；不得把所有设计压缩成龙骨描边、结构线改色或相同综合色彩。主设计动作必须使用独立构图，不要套用任何过去批次的固定三段式、固定落位或固定比例。参考库只提供可拆解的基础证据，绝不是必须复现的成品模板。`;
+    styleDirective = `主设计任务卡。执行顺序固定为：材料边界→主风格意义→构图→主工艺合同→配色→辅助风格→可选细节，后一步不得覆盖前一步。${creationMode}主风格=${theme?.name || '自由风格'}；主风格视觉语言=${theme?.visualLanguage || '建立清楚的个人识别'}；消费者个性与情绪=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立清楚的个人识别'}。${compositionBrief}${signatureRequirement}${expressionMethod}${cageParticipation}${colorBrief}${supportingStyleBrief}${fixedStyleBrief}${libraryIdea}${meshParticipation}${logoStrategy}${symbolBrief}先完成主设计动作，再用多风格融合、配色和工艺把它做完整；这里的“做完整”只能服从已经选定的主工艺合同，不能打开通用工艺菜单。每一道色、线、点和边缘都必须属于同一主视觉系统，不能随意画。不得把所有设计压缩成龙骨描边、结构线改色或相同综合色彩。主设计动作必须使用独立构图，不要套用任何过去批次的固定三段式、固定落位或固定比例。参考库只提供可拆解的基础证据，绝不是必须复现的成品模板。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
@@ -1817,13 +1832,13 @@ function draftSeed(
       sourceProduction: reference?.designDna?.production,
       rules: liveRules.map(rule => `${rule.name}：${rule.summary}`),
     });
-    fingerprint = [theme?.name, supportingStyles.map(style => style.name).join('+'), compositionIdentity.key, compositionIdentity.paletteArchitecture, color?.sourceKey || color?.name, color?.selectionMode, expressionMethod, isOpenExploration ? `${emergenceAxis.name}+${secondEmergenceAxis.name}` : 'library-recombination', reference ? referenceSemanticKey(reference) : 'no-library', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified'].join('|');
+    fingerprint = [theme?.name, supportingStyles.map(style => style.name).join('+'), compositionIdentity.key, craftContract.key, compositionIdentity.paletteArchitecture, color?.sourceKey || color?.name, color?.selectionMode, isOpenExploration ? `${emergenceAxis.name}+${secondEmergenceAxis.name}` : 'library-recombination', reference ? referenceSemanticKey(reference) : 'no-library', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified'].join('|');
     name = `${randomPick(artisticNamesByStyle[theme?.name || ''] || ['足下成诗', '色彩漫步', '外侧画境'])} · ${randomPick(artisticNameFinishes)}`;
     designStyle = `${theme?.name || '自由风格'}（主）${supportingStyles.length ? `＋${supportingStyles.map(style => style.name).join('／')}（辅）` : ''} · ${isOpenExploration ? `开放创作/${emergenceAxis.name}＋${secondEmergenceAxis.name}` : '资料交叉重组'}`;
     designPalette = `${color?.name || '按原鞋主色适配'} · ${color?.selectionMode === 'single-accent' ? '单一强调' : color?.selectionMode === 'two-color' ? '双色关系' : '多色层级'}`;
     colorSourceKey = color?.sourceKey || color?.name || '';
     colorFamilyKey = color ? colorDnaFamilyKey(color) : '';
-    diversityKey = `${theme?.name || '独立随机'}＋${supportingStyles.map(style => style.name).join('＋') || '无辅助'}｜${compositionIdentity.name}｜${compositionIdentity.compositionFingerprint || '独立空间语法'}｜${color?.name || '适配配色'}｜${color?.selectionMode || '综合色彩'}｜${expressionMethod}｜${isOpenExploration ? `${emergenceAxis.name}＋${secondEmergenceAxis.name}` : '资料重组'}｜${reference?.name || '自由构图'}`;
+    diversityKey = `${theme?.name || '独立随机'}＋${supportingStyles.map(style => style.name).join('＋') || '无辅助'}｜${compositionIdentity.name}｜主工艺=${craftContract.name}｜${compositionIdentity.compositionFingerprint || '独立空间语法'}｜${color?.name || '适配配色'}｜${color?.selectionMode || '综合色彩'}｜${isOpenExploration ? `${emergenceAxis.name}＋${secondEmergenceAxis.name}` : '资料重组'}｜${reference?.name || '自由构图'}`;
   }
   if (used.has(fingerprint)) fingerprint = `${fingerprint}|batch-${batch}|slot-${index}`;
   used.add(fingerprint);
@@ -1834,6 +1849,7 @@ function draftSeed(
     supportingStyles: supportingStyles.map(style => style.name),
     designComposition: compositionIdentity.name,
     compositionKey: compositionIdentity.key,
+    craftFamilyKey,
     referenceKey,
     styleDirective,
     designDna: savedDna, productionPlan, sourceDnaIds, nonce: creativeNonce(), batch,

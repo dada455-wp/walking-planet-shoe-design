@@ -111,7 +111,15 @@ function decorateComposition(
   // The other axes move at unrelated rates to avoid visible lockstep patterns.
   const topology = grammarAt(spatialTopologies, index % spatialTopologies.length, offsets[0]);
   const focal = grammarAt(focalPlacements, Math.floor(index / spatialTopologies.length), offsets[1]);
-  const edge = grammarAt(edgeLanguages, index * 5 + Math.floor(index / 6), offsets[2]);
+  const compatibleEdgeKeys = base.key === 'gesture-spray'
+    ? new Set(['brush', 'fade', 'soft-hard'])
+    : base.key === 'patina-layering'
+      ? new Set(['brush', 'fade', 'fracture'])
+      : base.key === 'directional-gradient'
+        ? new Set(['fade', 'soft-hard'])
+        : new Set(['hard', 'fade', 'fracture', 'outline']);
+  const compatibleEdges = edgeLanguages.filter(item => compatibleEdgeKeys.has(item.key));
+  const edge = grammarAt(compatibleEdges, index * 5 + Math.floor(index / 6), offsets[2]);
   const rhythm = grammarAt(visualRhythms, index * 3 + Math.floor(index / 4), offsets[3]);
   const palette = grammarAt(paletteArchitectures, index * 5 + Math.floor(index / 3), offsets[4]);
   const grammarKey = [topology.key, focal.key, edge.key, rhythm.key, palette.key].join('-');
