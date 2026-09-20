@@ -310,6 +310,13 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.24', date: '2026-09-20', title: '版本显示自动同步',
+    items: [
+      '修复页面标题旁版本号独立写死为 V3.21，导致功能已更新但界面仍显示旧版本的问题。',
+      '版本显示改为自动读取最新开发日志记录，后续发布时随版本记录同步更新。',
+    ],
+  },
+  {
     version: 'V3.23', date: '2026-09-20', title: '移除主工艺前置锁定',
     items: [
       '移除构图绑定唯一主工艺的机制，避免完整主图形、色面、Logo、渐变、做旧等方案被各自工艺合同再次限制成单一画法',
@@ -3822,7 +3829,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.21</span>
+              开发日志 <span>{developmentLog[0]?.version}</span>
           </Button>
         )}
         <Button
