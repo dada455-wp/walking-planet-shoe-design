@@ -5,17 +5,17 @@ import { designCreationMode } from '../lib/design-style-themes.ts';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
-test('certified designs lead each batch and exploration grows gradually', () => {
+test('each batch mixes anchored lineage with open creative synthesis', () => {
   assert.deepEqual(Array.from({ length: 10 }, (_, index) => designCreationMode(index)), [
-    'certified', 'certified', 'certified', 'certified', 'gradual',
-    'certified', 'certified', 'certified', 'certified', 'gradual',
+    'anchored', 'open', 'open', 'anchored', 'open',
+    'anchored', 'open', 'open', 'anchored', 'open',
   ]);
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
   assert.match(page, /创作模式=LIBRARY-RECOMBINATION/);
-  assert.match(page, /创作模式=GRADUAL-LIBRARY-EXTENSION/);
-  assert.match(page, /可交叉重组的独立种子/);
-  assert.match(page, /渐进变化一次/);
+  assert.match(page, /创作模式=OPEN-CREATIVE-SYNTHESIS/);
+  assert.match(page, /独立空间语法重新生成/);
+  assert.match(page, /完成明显创意跳跃/);
   assert.match(route, /MASTER CREATIVE TASK CARD/);
   assert.match(route, /execute this card visibly/);
 });
@@ -38,6 +38,7 @@ test('finished work must contain an intervention signature beyond color matching
     assert.ok(page.includes(phrase), phrase);
   assert.match(route, /palette swap, ordinary panel recolor, uniform gradient, tiny accent or isolated outline is an unfinished result/i);
   assert.match(route, /hero design action.*supporting surface relationship.*close-view evidence/is);
+  assert.match(route, /not a house template/i);
 });
 
 test('physical rules stay in one production boundary and do not choose creativity', () => {
@@ -69,7 +70,7 @@ test('physical rules stay in one production boundary and do not choose creativit
 test('old drafts keep their approved combination and expression remains subordinate', () => {
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
-  assert.match(page, /LIBRARY-RECOMBINATION\|GRADUAL-LIBRARY-EXTENSION/);
+  assert.match(page, /LIBRARY-RECOMBINATION\|OPEN-CREATIVE-SYNTHESIS\|GRADUAL-LIBRARY-EXTENSION/);
   assert.match(page, /现有稿不强制重新发明主题/);
   assert.match(page, /颜料工艺=/);
   assert.match(route, /last apply the one coordinated palette and named paint methods/i);

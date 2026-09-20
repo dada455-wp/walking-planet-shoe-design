@@ -43,14 +43,16 @@ test('change-mask similarity ignores color names and compares where the design c
   assert.equal(changeMaskCoverage(Uint8Array.from([1, 1, 0, 0])), 0.5);
 });
 
-test('generation retries once when the result is too weak or duplicates both layout and color', () => {
+test('generation retries once when the result is too weak or duplicates layout or color roles', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   const route = readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8');
   assert.doesNotMatch(page, /const diversityPlan = buildBatchDiversityPlan\(count, randomIndex\)/);
   assert.match(page, /认证风格/);
   assert.match(page, /changeMaskSimilarity\(existing, changeMask\) >= 0\.8/);
   assert.match(page, /changeMaskCoverage\(changeMask\) < 0\.075/);
-  assert.match(page, /构图和配色同时近似，正在自动换构图重做一次/);
+  assert.match(page, /weakExpressiveDraft \|\| visuallyRepeated \|\| colorRepeated/);
+  assert.match(page, /构图落位近似，正在自动换空间关系重做一次/);
+  assert.match(page, /综合色彩关系近似，正在自动换主辅角色重做一次/);
   assert.match(page, /自动质量重做未返回，已保留首稿/);
   assert.doesNotMatch(page, /构图区域或实际强调色过于相似，已拒收/);
   assert.match(route, /MASTER CREATIVE TASK CARD/);

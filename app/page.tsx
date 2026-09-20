@@ -309,6 +309,16 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.17', date: '2026-09-20', title: '自由构图语法与单项撞稿重做',
+    items: [
+      '确认风格已经随机但成品仍像同一范式的根因：每稿仍抽取一张写死落位、比例和收尾方式的完整构图卡，认证参考与单一配色关系又把不同风格压回相似版式',
+      '构图改为独立组合设计方法、空间拓扑、视觉重心、边缘语言、疏密节奏和配色空间角色；同一风格再次出现时也不会自动复用同一中腰、鞋头和后跟布局',
+      '每五稿三稿进入开放创作，在认证风格和材料经验基础上同时改变两个创意维度，允许生成资料库没有出现过的新主形、新空间关系和新节奏',
+      '构图落位相似或综合色彩分布相似任一项成立便自动重做一次；五视图继续使用独立锁定合同，不读取本次自由构图规则',
+      '143项回归测试、30款构图指纹检查、队列测试、类型检查和正式构建通过',
+    ],
+  },
+  {
     version: 'V3.16', date: '2026-09-18', title: '主设计任务卡、整体构图配额与弱稿重做',
     items: [
       '确认设计退化的根因是主设计请求重复叠加风格、配色、九步流程、材质、结构和保护边界；模型优先执行多次出现的保守限制，主设计动作反而被埋没',
@@ -1612,7 +1622,7 @@ function creativeNonce() {
 }
 function draftStyleDirective(draft: Draft) {
   const saved = draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
-  if (/LIBRARY-RECOMBINATION|GRADUAL-LIBRARY-EXTENSION|CERTIFIED-DESIGN-EXECUTION|GRADUAL-DESIGN-EXPLORATION/.test(saved)) return saved;
+  if (/LIBRARY-RECOMBINATION|OPEN-CREATIVE-SYNTHESIS|GRADUAL-LIBRARY-EXTENSION|CERTIFIED-DESIGN-EXECUTION|GRADUAL-DESIGN-EXPLORATION/.test(saved)) return saved;
   const common = ' 创作方式=LIBRARY-RECOMBINATION：保留本稿已经选定的资料血缘，将颜色、风格、主题和参考关系按当前原鞋重新组合，完成主形、辅助呼应、Logo／鞋帮关系和细节层级；只换颜色不算设计。现有稿不强制重新发明主题。';
   return `${saved}${common}`;
 }
@@ -1670,8 +1680,12 @@ function draftSeed(
     supportingStyles = supportingStyleThemes.filter(style => style.name !== theme?.name).slice(0, 3);
     const fixedStyleExpression = styleExpressionDna(theme?.name || '');
     const color = colorDna || buildBatchColorPlan(theme ? [theme] : [], baseTone, randomIndex)[0];
+    const creationTrack = designCreationMode(index);
     const emergenceAxis = pickDesignEmergenceAxis(randomIndex);
-    const isGradualExploration = designCreationMode(index) === 'gradual';
+    let secondEmergenceAxis = pickDesignEmergenceAxis(randomIndex);
+    for (let attempt = 0; attempt < 4 && secondEmergenceAxis.name === emergenceAxis.name; attempt++)
+      secondEmergenceAxis = pickDesignEmergenceAxis(randomIndex);
+    const isOpenExploration = creationTrack === 'open';
     const reference = assignedReference || (library.length ? library[randomIndex(library.length)] : undefined);
     compositionIdentity = assignedComposition || buildBatchCompositionPlan(1, randomIndex)[0];
     referenceKey = reference ? referenceSemanticKey(reference) : undefined;
@@ -1718,14 +1732,14 @@ function draftSeed(
         : '本稿随机选择不增加哥特符号；只通过细长曲线、锐柔对照、垂坠节奏、局部对称、比例与表面反差表达哥特气质。'
       : '';
     const symbolBrief = `图形与符号决定=${symbolDecision.instruction}。风格名称不是必须照画的物件，但允许从其意义、动作、节奏和文化气质中提炼原创抽象形态；避免陈词滥调，而不是把所有可识别视觉语言一律禁止。可以使用简单花形、叶片节奏、方向箭头、点线、缺口弧、色块边框、速度线、墨迹或原创徽记，只选择与本稿设计方法真正相关的一组。始终禁止复制角色、受保护图案、具体品牌、艺术家作品、政治／宗教标志、球队标志和无意义文字。${symbolDecision.enabled && fixedStyleExpression ? `当前风格可用边界=${fixedStyleExpression.symbolRule}` : ''}${gothicMotifBrief}`;
-    const creationMode = isGradualExploration
-      ? `创作模式=GRADUAL-LIBRARY-EXTENSION：以已选配色、风格、主题和参考资料为明确血缘，只沿“${emergenceAxis.name}”渐进变化一次：${emergenceAxis.instruction}。不得重做一套无关设计，其余认证要素按当前原鞋重新组合。`
-      : `创作模式=LIBRARY-RECOMBINATION：完整使用已选配色、风格、主题和参考资料，但这些是可交叉重组的独立种子，不是固定整套模板；针对当前原鞋形成新的完整组合，不发明资料外的新体系。`;
-    const compositionBrief = `主设计动作=${compositionIdentity.name}/${compositionIdentity.interventionFamily}：${compositionIdentity.instruction}。结构不适配时=${compositionIdentity.fallback}。成稿证据固定为三层：①远看主亮点完整达到该方法应有尺度；②一个相关实体表面、Logo、骨架或侧墙形成清楚辅助关系；③一处近看边缘、笔触、表面反差或原创小细节。不得用小Logo、细描边、少量喷点或几块小色块代替主设计动作。`;
+    const creationMode = isOpenExploration
+      ? `创作模式=OPEN-CREATIVE-SYNTHESIS：风格、配色与认证参考只提供情绪、材料经验和文化血缘，不是要复刻的样板。必须同时沿“${emergenceAxis.name}”（${emergenceAxis.instruction}）与“${secondEmergenceAxis.name}”（${secondEmergenceAxis.instruction}）完成明显创意跳跃；允许产生资料库中没有出现过的新主形、新空间关系和新节奏，但颜色仍从当前色盘出发，制作仍服从真实材料边界。`
+      : `创作模式=LIBRARY-RECOMBINATION：保留已选资料血缘，但只继承可转译的意义、工艺经验或色彩关系；构图必须由当前鞋的独立空间语法重新生成，禁止照搬参考的区域分配和固定版式。`;
+    const compositionBrief = `主设计动作=${compositionIdentity.name}/${compositionIdentity.interventionFamily}。自由构图指纹=${compositionIdentity.compositionFingerprint || compositionIdentity.key}；${compositionIdentity.instruction}。配色空间角色=${compositionIdentity.paletteArchitecture || '由当前构图自由决定主辅与留白'}。结构不适配时=${compositionIdentity.fallback}，但必须重新构造同等强度的视觉关系，不能退回普通裁片换色。成稿证据固定为三层观看距离：远看主亮点、一个清楚辅助关系和一处近看边缘／笔触／表面反差或原创细节；这不是固定区域，三者的位置、数量、方向和连接方式不得固定。不得用小Logo、细描边、少量喷点或几块小色块代替主设计动作。`;
     const signatureRequirement = compositionIdentity.allowsColorOnly
       ? '本稿属于精准极简资格，可以不增加独立图案，但必须有清楚的比例、边界、Logo关系或材质反差，不能只是普通换色。'
       : '本稿不具备纯改色资格：必须完整实现指定设计介入方法，并出现一个远看即可辨认的主亮点和一个近看层级；只改变裁片颜色、换一套配色或做均匀渐变均视为未完成。';
-    styleDirective = `主设计任务卡。${creationMode}主风格=${theme?.name || '自由风格'}；消费者个性与情绪=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立清楚的个人识别'}。${compositionBrief}${signatureRequirement}${colorBrief}${supportingStyleBrief}${fixedStyleBrief}${libraryIdea}${logoStrategy}${symbolBrief}颜料工艺=${expressionMethod}。先完成主设计动作，再用配色和工艺把它做完整；禁止把任务卡简化成换色、普通渐变或几个谨慎点缀。`;
+    styleDirective = `主设计任务卡。${creationMode}主风格=${theme?.name || '自由风格'}；消费者个性与情绪=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立清楚的个人识别'}。${compositionBrief}${signatureRequirement}${colorBrief}${supportingStyleBrief}${fixedStyleBrief}${libraryIdea}${logoStrategy}${symbolBrief}颜料工艺=${expressionMethod}。先完成主设计动作，再用配色和工艺把它做完整；主设计动作必须使用独立构图，不要套用任何过去批次的固定三段式、固定落位或固定比例。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
@@ -1738,12 +1752,12 @@ function draftSeed(
       sourceProduction: reference?.designDna?.production,
       rules: liveRules.map(rule => `${rule.name}：${rule.summary}`),
     });
-    fingerprint = [theme?.name, supportingStyles.map(style => style.name).join('+'), compositionIdentity.key, color?.sourceKey || color?.name, color?.selectionMode, expressionMethod, isGradualExploration ? emergenceAxis.name : 'library-recombination', reference ? referenceSemanticKey(reference) : 'no-library', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified'].join('|');
+    fingerprint = [theme?.name, supportingStyles.map(style => style.name).join('+'), compositionIdentity.key, compositionIdentity.paletteArchitecture, color?.sourceKey || color?.name, color?.selectionMode, expressionMethod, isOpenExploration ? `${emergenceAxis.name}+${secondEmergenceAxis.name}` : 'library-recombination', reference ? referenceSemanticKey(reference) : 'no-library', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified'].join('|');
     name = `${randomPick(artisticNamesByStyle[theme?.name || ''] || ['足下成诗', '色彩漫步', '外侧画境'])} · ${randomPick(artisticNameFinishes)}`;
-    designStyle = `${theme?.name || '自由风格'}（主）${supportingStyles.length ? `＋${supportingStyles.map(style => style.name).join('／')}（辅）` : ''} · ${isGradualExploration ? `资料渐进扩充/${emergenceAxis.name}` : '资料交叉重组'}`;
+    designStyle = `${theme?.name || '自由风格'}（主）${supportingStyles.length ? `＋${supportingStyles.map(style => style.name).join('／')}（辅）` : ''} · ${isOpenExploration ? `开放创作/${emergenceAxis.name}＋${secondEmergenceAxis.name}` : '资料交叉重组'}`;
     designPalette = `${color?.name || '按原鞋主色适配'} · ${color?.selectionMode === 'single-accent' ? '单一强调' : color?.selectionMode === 'two-color' ? '双色关系' : '多色层级'}`;
     colorSourceKey = color?.sourceKey || color?.name || '';
-    diversityKey = `${theme?.name || '独立随机'}＋${supportingStyles.map(style => style.name).join('＋') || '无辅助'}｜${compositionIdentity.name}｜${color?.name || '适配配色'}｜${color?.selectionMode || '综合色彩'}｜${expressionMethod}｜${isGradualExploration ? emergenceAxis.name : '资料重组'}｜${reference?.name || '自由构图'}`;
+    diversityKey = `${theme?.name || '独立随机'}＋${supportingStyles.map(style => style.name).join('＋') || '无辅助'}｜${compositionIdentity.name}｜${compositionIdentity.compositionFingerprint || '独立空间语法'}｜${color?.name || '适配配色'}｜${color?.selectionMode || '综合色彩'}｜${expressionMethod}｜${isOpenExploration ? `${emergenceAxis.name}＋${secondEmergenceAxis.name}` : '资料重组'}｜${reference?.name || '自由构图'}`;
   }
   if (used.has(fingerprint)) fingerprint = `${fingerprint}|batch-${batch}|slot-${index}`;
   used.add(fingerprint);
@@ -3066,18 +3080,22 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             ]);
             let visuallyRepeated = designChangeMasks.current.some(existing => changeMaskSimilarity(existing, changeMask) >= 0.8);
             let colorRepeated = designColorSignatures.current.some(existing => colorDistributionSimilarity(existing, colorSignature) >= 0.985);
-            const weakExpressiveDraft = seed.compositionKey !== 'minimal-precision' && changeMaskCoverage(changeMask) < 0.075;
-            if (weakExpressiveDraft || (visuallyRepeated && colorRepeated)) {
+            const weakExpressiveDraft = !seed.compositionKey?.startsWith('minimal-precision') && changeMaskCoverage(changeMask) < 0.075;
+            if (weakExpressiveDraft || visuallyRepeated || colorRepeated) {
               reportDesignProgress(
                 { theme: seed.name },
                 weakExpressiveDraft
                   ? '首稿变化过小，未达到主设计动作，正在自动重做一次'
-                  : '首稿与同批方案的构图和配色同时近似，正在自动换构图重做一次',
+                  : visuallyRepeated
+                    ? '首稿与同批方案的构图落位近似，正在自动换空间关系重做一次'
+                    : '首稿与同批方案的综合色彩关系近似，正在自动换主辅角色重做一次',
               );
               try {
                 const qualityReason = weakExpressiveDraft
                   ? 'REJECTED QUALITY ATTEMPT: the previous result changed too little and looked nearly original. Enlarge and fully execute the assigned hero move, support relationship and close detail on eligible solid surfaces.'
-                  : 'REJECTED DUPLICATE ATTEMPT: the previous result repeated another draft in both changed-region layout and color distribution. Use the same assigned identity but choose a visibly different hero location, scale, edge rhythm and support relationship.';
+                  : visuallyRepeated
+                    ? 'REJECTED COMPOSITION DUPLICATE: the changed-region footprint repeated another draft. Keep the approved ingredients but rebuild the spatial topology with a different dominant location, negative-space shape, direction, scale jump, edge behavior and density rhythm.'
+                    : 'REJECTED COLOR-ROLE DUPLICATE: the overall color distribution repeated another draft. Keep the approved color candidates but exchange which color is dominant, supporting, accent, buffer or negative space, and relocate those roles through the assigned composition grammar.';
                 const replacementImage = await callDesignApiWithGeometry(
                   {
                     ...plan.fields,
@@ -3686,7 +3704,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.16</span>
+              开发日志 <span>V3.17</span>
           </Button>
         )}
         <Button

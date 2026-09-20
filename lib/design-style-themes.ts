@@ -104,8 +104,13 @@ export function pickDesignEmergenceAxis(randomIndex: (length: number) => number)
   return designEmergenceAxes[index];
 }
 
-export function designCreationMode(index: number): 'certified' | 'gradual' {
-  return (Math.max(0, Math.floor(index)) + 1) % 5 === 0 ? 'gradual' : 'certified';
+export function designCreationMode(index: number): 'anchored' | 'open' {
+  // Three of every five drafts receive permission to make a larger creative
+  // leap. The remaining two keep a closer library lineage, but both modes use
+  // the independent composition grammar rather than a fixed visual template.
+  return [false, true, true, false, true][Math.max(0, Math.floor(index)) % 5]
+    ? 'open'
+    : 'anchored';
 }
 
 export const designStyleThemes: readonly DesignStyleTheme[] = [

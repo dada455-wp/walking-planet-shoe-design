@@ -2,12 +2,15 @@ import type { LibraryEntry } from './library-db';
 
 export type DesignCompositionIdentity = {
   key: string;
+  baseKey?: string;
   name: string;
   interventionFamily: string;
   instruction: string;
   fallback: string;
   allowsColorOnly: boolean;
   symbolMode: 'required' | 'optional' | 'none';
+  compositionFingerprint?: string;
+  paletteArchitecture?: string;
 };
 
 export const designCompositionIdentities: readonly DesignCompositionIdentity[] = [
@@ -37,7 +40,90 @@ const broadColorFieldCompositionKeys = new Set([
 ]);
 
 export function compositionUsesBroadColorField(composition: Pick<DesignCompositionIdentity, 'key'>) {
-  return broadColorFieldCompositionKeys.has(composition.key);
+  return broadColorFieldCompositionKeys.has(composition.key.split('::')[0]);
+}
+
+type CompositionGrammarAxis = { key: string; instruction: string };
+
+// These axes are deliberately independent. A draft no longer selects a complete
+// ready-made layout template: it combines a method with a spatial topology,
+// focal position, edge language, rhythm and color role. The cross product is
+// large enough that a style or palette can reappear without recreating the same
+// visual solution.
+const spatialTopologies: readonly CompositionGrammarAxis[] = [
+  { key: 'monument', instruction: '一个不居中的巨大主形压住画面，辅助关系只负责托住它' },
+  { key: 'ribbon', instruction: '一条宽度明显变化的长势穿过允许区域，在接缝处分段对位' },
+  { key: 'islands', instruction: '一个主色岛与两个大小悬殊的远距离回声形成张力，禁止均匀散点' },
+  { key: 'collision', instruction: '两块方向相反、面积不等的形体发生一次碰撞，交界处成为视觉焦点' },
+  { key: 'frame', instruction: '利用原底留白形成主动负形，新的色层从外缘包围、切入或错位' },
+  { key: 'cascade', instruction: '从高密度焦点向一个方向逐级变疏、变细或消失，形成清楚流向' },
+  { key: 'stack', instruction: '把大、中、小三个尺度的形态上下或前后错位叠置，避免沿裁片平均排布' },
+  { key: 'split', instruction: '以一条非常规斜向、弧向或折向分界重组允许表面，保留明显不对称' },
+] as const;
+
+const focalPlacements: readonly CompositionGrammarAxis[] = [
+  { key: 'toe', instruction: '视觉重心由鞋头鞋面或前掌外侧发起，向中腰快速收束' },
+  { key: 'mid', instruction: '视觉重心落在外侧中腰与 Logo 邻近实体面，前后只做低密度呼应' },
+  { key: 'rear', instruction: '视觉重心落在外后腰或鞋口线以下后跟实体面，向前形成长尾' },
+  { key: 'low', instruction: '视觉重心压低到外侧下缘、宽侧墙或非接地中底侧带，上方鞋面承担反向小焦点' },
+  { key: 'offset', instruction: '主焦点故意偏离 Logo 和裁片中心，用空白把视线再导回品牌构成' },
+  { key: 'distributed', instruction: '不设传统中心点，以一个连续规则控制前、中、后三段的强弱变化' },
+] as const;
+
+const edgeLanguages: readonly CompositionGrammarAxis[] = [
+  { key: 'hard', instruction: '主边缘采用干净硬遮罩与少量错位套色' },
+  { key: 'brush', instruction: '主边缘采用可见手势、干刷断口与粗细变化' },
+  { key: 'fade', instruction: '主边缘由实到虚、由密到疏，原材质从边缘重新显露' },
+  { key: 'fracture', instruction: '主边缘被少量缺口、切片或不等长断点打破' },
+  { key: 'outline', instruction: '主形由一粗一细两层边界定义，内部保留大块安静色面' },
+  { key: 'soft-hard', instruction: '同一主形的一侧为精确硬边，另一侧为薄喷或笔触软边' },
+] as const;
+
+const visualRhythms: readonly CompositionGrammarAxis[] = [
+  { key: 'dense-open', instruction: '形成一端密、一端空的强烈疏密差' },
+  { key: 'one-break', instruction: '长连续关系中只设置一次明显中断，再在远处恢复' },
+  { key: 'large-small', instruction: '主形与细节的尺度至少相差四倍，拒绝一串同样大小元素' },
+  { key: 'counter', instruction: '主形方向与一个小型反向动作互相制衡' },
+  { key: 'pulse', instruction: '沿同一路径出现不等距的宽窄或明暗脉冲' },
+  { key: 'still-burst', instruction: '大片安静色场与一个高能量局部形成突然反差' },
+] as const;
+
+const paletteArchitectures: readonly CompositionGrammarAxis[] = [
+  { key: 'original-negative', instruction: '原鞋主色作为主动负形和呼吸区，新色集中成一个强主场' },
+  { key: 'new-dominant', instruction: '一个获准新主色承担最大视觉面积，原鞋主色退为边框、缓冲或结构线' },
+  { key: 'inversion', instruction: '在主场与辅助面交换深浅、冷暖或饱和度角色，形成一次明确反转' },
+  { key: 'counterweights', instruction: '两种主辅色落在距离较远且面积不等的区域，中间由原色隔开' },
+  { key: 'accent-burst', instruction: '综合色保持稳定，只让一个高辨识强调色在焦点处爆发并快速减弱' },
+  { key: 'tonal-depth', instruction: '同一综合色通过三档明暗或哑亮差建立深度，再用极少强调色收尾' },
+] as const;
+
+function grammarAt(axis: readonly CompositionGrammarAxis[], index: number, offset: number) {
+  return axis[(offset + index) % axis.length];
+}
+
+function decorateComposition(
+  base: DesignCompositionIdentity,
+  index: number,
+  offsets: readonly number[],
+): DesignCompositionIdentity {
+  // Topology + focal placement form a mixed-radix pair, so at least the first
+  // 48 recipes are unique even with a pathological deterministic random source.
+  // The other axes move at unrelated rates to avoid visible lockstep patterns.
+  const topology = grammarAt(spatialTopologies, index % spatialTopologies.length, offsets[0]);
+  const focal = grammarAt(focalPlacements, Math.floor(index / spatialTopologies.length), offsets[1]);
+  const edge = grammarAt(edgeLanguages, index * 5 + Math.floor(index / 6), offsets[2]);
+  const rhythm = grammarAt(visualRhythms, index * 3 + Math.floor(index / 4), offsets[3]);
+  const palette = grammarAt(paletteArchitectures, index * 5 + Math.floor(index / 3), offsets[4]);
+  const grammarKey = [topology.key, focal.key, edge.key, rhythm.key, palette.key].join('-');
+  return {
+    ...base,
+    baseKey: base.key,
+    key: `${base.key}::${grammarKey}`,
+    name: `${base.name} · ${topology.key.toUpperCase()}`,
+    instruction: `${base.instruction}。本稿空间语法=${topology.instruction}；重心=${focal.instruction}；边缘=${edge.instruction}；节奏=${rhythm.instruction}。这些维度共同生成新构图，不得回落到常见的“中腰主色块＋鞋头小呼应＋后跟小呼应”范式`,
+    compositionFingerprint: grammarKey,
+    paletteArchitecture: palette.instruction,
+  };
 }
 
 function shuffled<T>(items: readonly T[], randomIndex: (length: number) => number) {
@@ -135,7 +221,8 @@ export function buildBatchCompositionPlan(
   randomIndex: (length: number) => number,
   excludedKeys: ReadonlySet<string> = new Set(),
 ) {
-  const unused = designCompositionIdentities.filter(item => !excludedKeys.has(item.key));
+  const excludedBaseKeys = new Set([...excludedKeys].map(key => key.split('::')[0]));
+  const unused = designCompositionIdentities.filter(item => !excludedBaseKeys.has(item.key));
   const source = unused.length >= Math.min(count, designCompositionIdentities.length)
     ? unused
     : designCompositionIdentities;
@@ -158,5 +245,19 @@ export function buildBatchCompositionPlan(
   selected.push(...shuffled(source.filter(item => !selectedKeys.has(item.key)), randomIndex).slice(0, total - selected.length));
   const result: DesignCompositionIdentity[] = [];
   while (result.length < count) result.push(...shuffled(selected, randomIndex).slice(0, count - result.length));
-  return result;
+  const offsets = [spatialTopologies, focalPlacements, edgeLanguages, visualRhythms, paletteArchitectures]
+    .map(axis => randomIndex(axis.length));
+  const decorated: DesignCompositionIdentity[] = [];
+  const usedKeys = new Set<string>();
+  for (let index = 0; index < result.length; index++) {
+    let recipeIndex = index;
+    let candidate = decorateComposition(result[index], recipeIndex, offsets);
+    while ((usedKeys.has(candidate.key) || excludedKeys.has(candidate.key)) && recipeIndex < index + 96) {
+      recipeIndex++;
+      candidate = decorateComposition(result[index], recipeIndex, offsets);
+    }
+    usedKeys.add(candidate.key);
+    decorated.push(candidate);
+  }
+  return decorated;
 }

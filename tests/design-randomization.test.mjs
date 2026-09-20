@@ -48,6 +48,15 @@ test('five and ten draft batches receive distinct intervention identities and br
   assert.ok(next.every(item => !five.some(previous => previous.key === item.key)));
 });
 
+test('thirty drafts receive unique free-composition fingerprints and varied color roles', () => {
+  const plan = buildBatchCompositionPlan(30, cyclingRandom());
+  assert.equal(new Set(plan.map(item => item.key)).size, 30);
+  assert.equal(new Set(plan.map(item => item.compositionFingerprint)).size, 30);
+  assert.equal(new Set(plan.map(item => item.paletteArchitecture)).size, 6);
+  assert.ok(plan.every(item => item.key.includes('::')));
+  assert.ok(plan.every(item => /空间语法=/.test(item.instruction)));
+});
+
 test('broad color fields are authorized by composition instead of material availability alone', () => {
   const byKey = new Map(designCompositionIdentities.map(item => [item.key, item]));
   for (const key of ['panel-architecture', 'logo-led-identity', 'structural-cage-lead', 'sidewall-story', 'directional-gradient', 'negative-space-cut']) {

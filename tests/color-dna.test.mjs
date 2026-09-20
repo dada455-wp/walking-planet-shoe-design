@@ -89,5 +89,6 @@ test('generation uses shoe-base color planning directly instead of a second colo
   assert.match(readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8'), /真实开放网布、飞织和开放针织只作受限辅助延伸面/);
   assert.doesNotMatch(page, /crossDna|assignedColorReference|rawColorReferencePlan/);
   assert.match(page, /colorDistributionSimilarity\(existing, colorSignature\) >= 0\.985/);
-  assert.match(page, /构图和配色同时近似，正在自动换构图重做一次/);
+  assert.match(page, /构图落位近似，正在自动换空间关系重做一次/);
+  assert.match(page, /综合色彩关系近似，正在自动换主辅角色重做一次/);
 });

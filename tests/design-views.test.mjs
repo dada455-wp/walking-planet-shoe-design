@@ -280,7 +280,8 @@ test('full-panel master prompt permits one independent focus or several complete
   assert.match(result.prompt, /Closed perforated backing remains eligible/);
   assert.match(result.prompt, /Split every mark at holes and gaps without filling or bridging voids/);
   assert.match(result.prompt, /MASTER CREATIVE TASK CARD/);
-  assert.match(result.prompt, /first resolve the assigned hero design action/);
+  assert.match(result.prompt, /COMPOSITION FREEDOM/);
+  assert.match(result.prompt, /establish the unique composition footprint/);
   assert.match(result.prompt, /FINAL NEGATIVE MASK — ZERO DESIGN IS ALLOWED HERE/);
   assert.match(result.prompt, /This negative mask outranks the palette, style, theme, composition and surface-completion instructions/);
 });
