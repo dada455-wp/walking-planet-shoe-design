@@ -7,8 +7,8 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 
 test('each batch mixes anchored lineage with open creative synthesis', () => {
   assert.deepEqual(Array.from({ length: 10 }, (_, index) => designCreationMode(index)), [
-    'anchored', 'open', 'open', 'anchored', 'open',
-    'anchored', 'open', 'open', 'anchored', 'open',
+    'open', 'open', 'open', 'anchored', 'open',
+    'open', 'open', 'open', 'anchored', 'open',
   ]);
   const page = read('app/page.tsx');
   const route = read('app/api/design/route.ts');
@@ -24,7 +24,8 @@ test('approved style, color, theme and references remain the foundation', () => 
   const page = read('app/page.tsx');
   const color = read('lib/color-dna.ts');
   assert.match(page, /认证参考=/);
-  assert.match(page, /只提取其中与.*相关的主形、尺度、边缘、疏密、材料关系或文化意义/);
+  assert.match(page, /开放稿只读取其消费者意义、材料经验或工艺风险/);
+  assert.match(page, /不继承主形、区域分配、尺度、边缘、节奏和配色/);
   assert.match(color, /配色是风格落地的第一视觉层/);
   assert.match(color, /最终颜色、比例和落位必须共同强化主风格、辅助风格与目标情绪/);
   assert.match(color, /GRADUAL-LIBRARY-EXTENSION/);
@@ -39,6 +40,22 @@ test('finished work must contain an intervention signature beyond color matching
   assert.match(route, /palette swap, ordinary panel recolor, uniform gradient, tiny accent or isolated outline is an unfinished result/i);
   assert.match(route, /hero design action.*supporting surface relationship.*close-view evidence/is);
   assert.match(route, /not a house template/i);
+});
+
+test('multi-style color and mesh participation are executable instead of label-only permissions', () => {
+  const page = read('app/page.tsx');
+  const color = read('lib/color-dna.ts');
+  const route = read('app/api/design/route.ts');
+  assert.match(page, /多风格真实融合/);
+  assert.match(page, /style\.visualLanguage/);
+  assert.match(page, /style\.paletteDirection/);
+  assert.match(page, /style\.craftDirection/);
+  assert.match(color, /资料色是起点而不是封闭清单/);
+  assert.match(color, /原鞋主色.*不得每稿都固定为最大面积背景/);
+  for (const mode of ['薄雾切入', '断续穿行', '偏心色岛', '稀疏手绘', '边缘渗化', '负形留网']) assert.match(page, new RegExp(mode));
+  assert.match(page, /网面参与方案（必须可见但不能成为主画布）/);
+  assert.match(route, /task card's named mesh-participation scheme is an execution requirement/i);
+  assert.match(route, /Do not reduce the whole design to cage recoloring with untouched mesh/i);
 });
 
 test('physical rules stay in one production boundary and do not choose creativity', () => {
@@ -56,10 +73,10 @@ test('physical rules stay in one production boundary and do not choose creativit
   assert.match(route, /Select it only when the assigned intervention uses the cage/);
   assert.match(route, /if not selected, keep the entire family original/i);
   assert.match(route, /connected cage with many strips counts as one family/);
-  assert.match(route, /True open mesh and open knit keep the uploaded base hue, lightness, saturation and visible fiber distribution dominant/);
+  assert.match(route, /True open mesh and open knit keep their uploaded color and visible fibers dominant/);
   assert.match(route, /OPEN-MESH SUPPORTING-CONTINUATION LIMIT — FINAL MATERIAL PRIORITY/);
-  assert.match(route, /Do not leave an artificial blank gap solely because the material changes to mesh/);
-  assert.match(route, /never the primary canvas/);
+  assert.match(route, /active support surfaces rather than default blank zones/);
+  assert.match(route, /never becomes a continuous replacement base/);
   assert.match(page, /设计者确认材质=/);
   assert.match(page, /不得用小Logo、细描边、少量喷点或几块小色块代替主设计动作/);
   assert.doesNotMatch(page, /表面优先级固定为：A鞋舌/);

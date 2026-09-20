@@ -309,6 +309,17 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.18', date: '2026-09-20', title: '解除风格、色盘与网面参与的底层锁定',
+    items: [
+      '根据龙骨网面鞋实测确认V3.17只拆开了构图组合，辅助风格仍只有名称和通用职责，配色仍只读取主风格并锁在单一资料色盘，网面限制又重复出现，模型因此继续收敛为浅色鞋身、龙骨描边和少量金色',
+      '辅助风格现在携带自己的形态、综合色彩方向、工艺与禁区进入任务卡，并按次级形态、配色延伸、工艺层或Logo细节承担一项真实可见贡献；每稿总风格数随机为二至四种，避免每稿都被三四种风格平均稀释',
+      '最终色域由主风格与全部辅助风格共同推导；开放稿可在资料色基础上增加综合色、反差色或过渡色，并随机重排主色、辅助色、强调色、缓冲色和原鞋留白角色，不再把原鞋白色或黑色固定为最大背景',
+      '开放创作比例由每五稿三稿提高到四稿，只有一稿保留较强资料血缘，避免整批继续长成参考库的近似变体',
+      '网面从通用可选权限改为六种可执行低覆盖参与方案；选择网面、针织或复合鞋面时，至少一块相关网面必须明显承接薄喷、断续笔触、偏心色岛、边缘渗化或负形关系，同时继续保留原底色、孔隙与纤维为主',
+      '开放稿不再继承参考DNA的主形、区域、尺度、边缘、节奏和配色，只读取消费者意义、材料经验与工艺风险；五视图独立锁定规则不变',
+    ],
+  },
+  {
     version: 'V3.17', date: '2026-09-20', title: '自由构图语法与单项撞稿重做',
     items: [
       '确认风格已经随机但成品仍像同一范式的根因：每稿仍抽取一张写死落位、比例和收尾方式的完整构图卡，认证参考与单一配色关系又把不同风格压回相似版式',
@@ -1620,6 +1631,14 @@ function randomPick<T>(items: readonly T[]) {
 function creativeNonce() {
   return `${Date.now().toString(36)}-${crypto.randomUUID()}`;
 }
+const meshContinuationModes = [
+  '薄雾切入：让相邻主形的一段透明薄喷进入一块网面后逐渐露出原色，边缘不沿龙骨平行描边',
+  '断续穿行：让同一方向的宽窄笔触跨过实体覆件并在网孔处断开，在另一段纤维上继续',
+  '偏心色岛：在网面建立一块不居中的低覆盖综合色岛，保留大量原色网孔，并与实体主场形成尺度反差',
+  '稀疏手绘：用少量粗细不等的线面穿过网面真实纤维，形成看得见但不密填的次级动作',
+  '边缘渗化：只在实体主形与网面的交界形成一侧清楚、一侧消散的薄喷延伸，避免整圈描边',
+  '负形留网：让两个分离的低覆盖色层夹出一块原色网面负形，使网面主动参与构图而不是空白背景',
+] as const;
 function draftStyleDirective(draft: Draft) {
   const saved = draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
   if (/LIBRARY-RECOMBINATION|OPEN-CREATIVE-SYNTHESIS|GRADUAL-LIBRARY-EXTENSION|CERTIFIED-DESIGN-EXECUTION|GRADUAL-DESIGN-EXPLORATION/.test(saved)) return saved;
@@ -1699,11 +1718,17 @@ function draftSeed(
     } : undefined;
     sourceDnaIds = [...new Set([reference?.id, color?.sourceId].filter((id): id is string => Boolean(id)))];
     const libraryIdea = reference
-      ? `认证参考=${reference.name}：只提取其中与“${theme?.name || '主风格'}”相关的主形、尺度、边缘、疏密、材料关系或文化意义，并针对当前鞋型重新生成；本稿批次独占构图负责空间落位，认证参考不得另起第二套构图，配色只由本稿配色DNA决定，不照搬具体作品。`
+      ? isOpenExploration
+        ? `认证参考=${reference.name}：开放稿只读取其消费者意义、材料经验或工艺风险，不继承主形、区域分配、尺度、边缘、节奏和配色；这些必须针对当前鞋型重新发明。`
+        : `认证参考=${reference.name}：只提取其中与“${theme?.name || '主风格'}”相关的意义、材料经验和一种可转译视觉关系，并针对当前鞋型重新生成；本稿批次独占构图负责空间落位，认证参考不得另起第二套构图或照搬具体作品。`
       : '由认证风格与认证配色直接建立完整设计。';
     const baseToneLabel = baseTone === 'black' ? '黑／深色主底' : baseTone === 'white' ? '白／浅色主底' : '非纯黑白主底';
     const marketDirection = '款型方向=AI 根据上传原鞋的鞋楦量感、轮廓、比例和整体气质判断男款、女款或中性；证据不足时采用中性表达。该判断只调整主风格的力度、曲线、尺度和色彩重量，不套用“粉色等于女款、深色等于男款”等刻板模板。';
-    const colorBrief = color ? compactColorDnaPrompt(color, baseTone, baseColorEvidence, theme?.paletteDirection || '') : `配色任务：以原鞋${baseToneLabel}为锚，按“${theme?.paletteDirection || '综合色彩关系'}”确定一个核心主色系和相容辅助色、强调色。`;
+    const fusionPaletteDirection = [theme, ...supportingStyles]
+      .filter((item): item is DesignStyleTheme => Boolean(item))
+      .map(item => `${item.name}=${item.paletteDirection}`)
+      .join('；');
+    const colorBrief = color ? compactColorDnaPrompt(color, baseTone, baseColorEvidence, fusionPaletteDirection, isOpenExploration) : `配色任务：以原鞋${baseToneLabel}为锚，从全部参与风格的色彩语言“${fusionPaletteDirection || '综合色彩关系'}”重新推导主色、辅助色、强调色与留白角色。`;
     const supportingRolePool = [
       { name: '次级形态', rule: '贡献一个与主设计方法相容的次级形、路径、边缘或小尺度图形，并与主形共享方向和意义' },
       { name: '配色延伸', rule: '扩展综合色彩关系、明暗冷暖或强调色角色，仍使用同一协调色盘' },
@@ -1716,11 +1741,22 @@ function draftSeed(
       role: supportingRolePool[(supportingRoleOffset + styleIndex) % supportingRolePool.length],
     }));
     const supportingStyleBrief = supportingStyles.length
-      ? `辅助风格职责（只取其形态或工艺，不另起主题）：${supportingAssignments.map(({ style, role }) => `${style.name}/${role.name}=${role.rule}`).join('；')}。至少落实一项可见贡献，全部共用主风格色盘。`
+      ? `多风格真实融合（每种只贡献一个清楚维度，不平均分权）：${supportingAssignments.map(({ style, role }) => {
+          const source = role.name === '次级形态'
+            ? style.visualLanguage
+            : role.name === '配色延伸'
+              ? style.paletteDirection
+              : role.name === '表面工艺层'
+                ? style.craftDirection
+                : `${style.visualLanguage}；${style.craftDirection}`;
+          return `${style.name}/${role.name}：来源=${source}；执行=${role.rule}；禁用=${style.forbidden}`;
+        }).join('；')}。每个列出的辅助风格都必须留下可见但从属的证据；若某一贡献与主形冲突，重新转译其尺度或工艺，不能把全部风格平均稀释成普通描边和小色块。`
       : '本稿不叠加辅助风格，由主风格独立完成表达。';
     const expressionMethod = choosePaintApplicationPlan(randomIndex, compositionIdentity.allowsColorOnly);
     const fixedStyleBrief = fixedStyleExpression
-      ? `风格意义=${fixedStyleExpression.meaning}；气质与比例参考=${fixedStyleExpression.fixedForms}。这些只用于控制色彩重量、面积、边界、节奏和留白，不是必须照画的固定形状。`
+      ? isOpenExploration
+        ? `风格意义=${fixedStyleExpression.meaning}；开放稿不得调用该风格过去的固定构图或固定形状，由当前鞋结构和创意轴生成全新视觉语法。`
+        : `风格意义=${fixedStyleExpression.meaning}；可转译气质=${fixedStyleExpression.fixedForms}。只能选取其中一种关系重新组织，不得整套照搬成固定范式。`
       : '';
     const symbolDecision = decideOptionalStyleSymbol(compositionIdentity.symbolMode, randomIndex);
     const gothicCanUseMotif = symbolDecision.enabled && (theme?.name === '哥特'
@@ -1735,11 +1771,15 @@ function draftSeed(
     const creationMode = isOpenExploration
       ? `创作模式=OPEN-CREATIVE-SYNTHESIS：风格、配色与认证参考只提供情绪、材料经验和文化血缘，不是要复刻的样板。必须同时沿“${emergenceAxis.name}”（${emergenceAxis.instruction}）与“${secondEmergenceAxis.name}”（${secondEmergenceAxis.instruction}）完成明显创意跳跃；允许产生资料库中没有出现过的新主形、新空间关系和新节奏，但颜色仍从当前色盘出发，制作仍服从真实材料边界。`
       : `创作模式=LIBRARY-RECOMBINATION：保留已选资料血缘，但只继承可转译的意义、工艺经验或色彩关系；构图必须由当前鞋的独立空间语法重新生成，禁止照搬参考的区域分配和固定版式。`;
+    const hasOpenMesh = selectedMaterialEntries.some(item => ['mesh', 'knit', 'composite'].includes(item.id));
+    const meshParticipation = hasOpenMesh
+      ? `网面参与方案（必须可见但不能成为主画布）=${meshContinuationModes[randomIndex(meshContinuationModes.length)]}。至少让一块与主构图相邻的真实网面承担这一低覆盖延伸，原网面底色、孔隙和纤维仍占主导；不能只处理龙骨而把所有网面刻意留空，也不能整片换色。`
+      : '';
     const compositionBrief = `主设计动作=${compositionIdentity.name}/${compositionIdentity.interventionFamily}。自由构图指纹=${compositionIdentity.compositionFingerprint || compositionIdentity.key}；${compositionIdentity.instruction}。配色空间角色=${compositionIdentity.paletteArchitecture || '由当前构图自由决定主辅与留白'}。结构不适配时=${compositionIdentity.fallback}，但必须重新构造同等强度的视觉关系，不能退回普通裁片换色。成稿证据固定为三层观看距离：远看主亮点、一个清楚辅助关系和一处近看边缘／笔触／表面反差或原创细节；这不是固定区域，三者的位置、数量、方向和连接方式不得固定。不得用小Logo、细描边、少量喷点或几块小色块代替主设计动作。`;
     const signatureRequirement = compositionIdentity.allowsColorOnly
       ? '本稿属于精准极简资格，可以不增加独立图案，但必须有清楚的比例、边界、Logo关系或材质反差，不能只是普通换色。'
       : '本稿不具备纯改色资格：必须完整实现指定设计介入方法，并出现一个远看即可辨认的主亮点和一个近看层级；只改变裁片颜色、换一套配色或做均匀渐变均视为未完成。';
-    styleDirective = `主设计任务卡。${creationMode}主风格=${theme?.name || '自由风格'}；消费者个性与情绪=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立清楚的个人识别'}。${compositionBrief}${signatureRequirement}${colorBrief}${supportingStyleBrief}${fixedStyleBrief}${libraryIdea}${logoStrategy}${symbolBrief}颜料工艺=${expressionMethod}。先完成主设计动作，再用配色和工艺把它做完整；主设计动作必须使用独立构图，不要套用任何过去批次的固定三段式、固定落位或固定比例。`;
+    styleDirective = `主设计任务卡。${creationMode}主风格=${theme?.name || '自由风格'}；主风格视觉语言=${theme?.visualLanguage || '建立清楚的个人识别'}；消费者个性与情绪=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立清楚的个人识别'}。${compositionBrief}${signatureRequirement}${colorBrief}${supportingStyleBrief}${fixedStyleBrief}${libraryIdea}${meshParticipation}${logoStrategy}${symbolBrief}颜料工艺=${expressionMethod}。先完成主设计动作，再用多风格融合、配色和工艺把它做完整；不得把所有设计压缩成龙骨描边、结构线改色或相同综合色彩。主设计动作必须使用独立构图，不要套用任何过去批次的固定三段式、固定落位或固定比例。`;
     const liveRuleText = liveRules.length
       ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
       : '';
@@ -3704,7 +3744,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             onClick={() => setLogDialog(true)}
           >
             <BookOpen />
-              开发日志 <span>V3.17</span>
+              开发日志 <span>V3.18</span>
           </Button>
         )}
         <Button

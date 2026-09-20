@@ -64,7 +64,7 @@ test('generation follows one automatic decision chain and material only defines 
   assert.match(page, /成稿证据固定为三层/);
   assert.match(page, /消费者个性与情绪=/);
   assert.match(colors, /配色任务：原鞋主色=/);
-  assert.match(page, /辅助风格职责/);
+  assert.match(page, /多风格真实融合/);
   assert.match(page, /颜料工艺=/);
   assert.match(page, /设计者确认材质=/);
   assert.doesNotMatch(page, /统一生成流程：1分析原始左外侧鞋型和材料/);

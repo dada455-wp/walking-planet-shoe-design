@@ -140,6 +140,8 @@ export function buildBatchColorPlan(
   const unusedLive = liveAll.filter(item => !excludedSourceKeys.has(item.sourceKey || ''));
   const live = unusedLive.length ? unusedLive : liveAll;
   const result: ColorDna[] = [];
+  const selectionModes = shuffled(['single-accent', 'two-color', 'multi-color'] as const, randomIndex);
+  const usedPaletteNames = new Set<string>();
   let liveAvailable = [...live];
   let curatedAvailable = shuffled(preferred, randomIndex);
   for (let index = 0; index < themes.length; index++) {
@@ -148,7 +150,9 @@ export function buildBatchColorPlan(
     // Current library evidence enters every batch. Curated palettes remain in use,
     // but neither source is permanently bound to a style or theme.
     const useLive = Boolean(liveAvailable.length) && (index % 2 === 0 || !curatedAvailable.length);
-    const pool = useLive ? liveAvailable : curatedAvailable;
+    let pool = useLive ? liveAvailable : curatedAvailable;
+    const freshByName = pool.filter(item => !usedPaletteNames.has(item.name.replace(/^(?:每日趋势|设计资料)\s*·\s*/u, '')));
+    if (freshByName.length) pool = freshByName;
     const activeStyleNames = new Set([themes[index]?.name, ...(supportingStyleNames[index] || [])].filter(Boolean));
     const matchingIndexes = useLive
       ? []
@@ -157,9 +161,15 @@ export function buildBatchColorPlan(
       ? matchingIndexes[Math.max(0, Math.min(matchingIndexes.length - 1, randomIndex(matchingIndexes.length)))]
       : Math.max(0, Math.min(pool.length - 1, randomIndex(pool.length)));
     const [selected] = pool.splice(selectedIndex, 1);
+    // When a filtered view was used, remove the same record from its source
+    // queue too. This prevents a library copy and curated copy of the same
+    // palette from appearing twice in one batch.
+    if (useLive) liveAvailable = liveAvailable.filter(item => item.sourceKey !== selected.sourceKey);
+    else curatedAvailable = curatedAvailable.filter(item => item.sourceKey !== selected.sourceKey);
+    usedPaletteNames.add(selected.name.replace(/^(?:每日趋势|设计资料)\s*·\s*/u, ''));
     result.push({
       ...adaptToBase(selected, baseTone),
-      selectionMode: (['single-accent', 'two-color', 'multi-color'] as const)[index % 3],
+      selectionMode: selectionModes[index % selectionModes.length],
     });
   }
   return result;
@@ -188,6 +198,7 @@ export function compactColorDnaPrompt(
   detectedBase: ShoeBaseTone,
   originalColorEvidence = '',
   styleColorDirection = '',
+  openCreative = false,
 ) {
   const relation = color.selectionMode === 'single-accent'
     ? '单一强调色：一个关键色，其余由原鞋色、明暗和材质承托'
@@ -195,7 +206,10 @@ export function compactColorDnaPrompt(
       ? '双色关系：明确主辅、冷暖或明度角色'
       : '多色层级：三种或以上有依据的颜色，分清主色、辅助色和少量强调色';
   const base = originalColorEvidence || (detectedBase === 'black' ? '黑／深色主底' : detectedBase === 'white' ? '白／浅色主底' : '从原图识别的主色');
-  return `配色任务：原鞋主色=${base}，风格色系=${styleColorDirection || '由主风格情绪确定'}，配色种子=${color.name}（${color.sourceLabel || '认证配色库'}），候选色=${color.colors}，关系=${color.colorRelation || color.ratio}，模式=${relation}。先决定原鞋主色承担主色、辅助、缓冲或留白，再只用这一套色盘完成构图；辅助风格不得另带色盘，禁止逐裁片平均分色。参考落位=${color.placement}；表面线索=${color.finish}。Tiffany蓝已获颜色使用许可，但不得添加对应品牌文字或商标。`;
+  const freedom = openCreative
+    ? '开放配色：资料色是起点而不是封闭清单。可从全部参与风格的色彩语言中推导一至两种综合色、反差色或过渡色，并可重新分配主色、辅助色、强调色、缓冲色和原鞋留白；不得退回本批已出现的同一综合色彩关系。'
+    : '资料重组配色：从候选色与全部参与风格的综合色彩方向中取舍，不照抄参考比例；允许改变主辅、冷暖、明暗和饱和度角色，但保持资料血缘可辨。';
+  return `配色任务：原鞋主色=${base}，多风格融合色域=${styleColorDirection || '由全部参与风格与原鞋主色共同推导'}，配色种子=${color.name}（${color.sourceLabel || '认证配色库'}），候选色=${color.colors}，关系=${color.colorRelation || color.ratio}，模式=${relation}。${freedom}原鞋主色必须进入体系，但可承担主色、辅助、缓冲、边界或主动留白中的任一角色，不得每稿都固定为最大面积背景。辅助风格不另起互不相关的第二套色盘，但它们的综合色彩方向必须真实改变最终色盘。禁止逐裁片平均分色。参考落位只作为可改写证据=${color.placement}；表面线索=${color.finish}。Tiffany蓝已获颜色使用许可，但不得添加对应品牌文字或商标。`;
 }
 
 export function colorDistributionSimilarity(left: ArrayLike<number>, right: ArrayLike<number>) {

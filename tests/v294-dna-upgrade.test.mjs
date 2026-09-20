@@ -7,6 +7,7 @@ import { productionEligibility } from '../lib/design-direction.ts';
 const entries = JSON.parse(readFileSync(new URL('../lib/curated-reference-dna-v294.json', import.meta.url), 'utf8'));
 const migration = readFileSync(new URL('../drizzle/0021_v294_material_reference_dna_upgrade.sql', import.meta.url), 'utf8');
 const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
+const color = readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8');
 
 test('the nine original 51-photo reference groups and thirteen missing sub-DNAs are complete', () => {
   assert.equal(entries.length, 22);
@@ -28,8 +29,8 @@ test('the upgraded reference set restores the previously missing visual directio
 
 test('reference evidence feeds one intervention while palette and craft preserve their roles', () => {
   assert.match(page, /主设计动作=/);
-  assert.match(page, /配色只由本稿配色DNA决定/);
-  assert.match(page, /辅助风格职责/);
+  assert.match(color, /多风格融合色域/);
+  assert.match(page, /多风格真实融合/);
   assert.match(page, /颜料工艺=/);
   const v311 = readFileSync(new URL('../drizzle/0038_v311_intervention_method_randomization.sql', import.meta.url), 'utf8');
   assert.match(v311, /一个主介入方法；一个远看主亮点；一个近看层级/);

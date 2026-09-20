@@ -105,10 +105,10 @@ export function pickDesignEmergenceAxis(randomIndex: (length: number) => number)
 }
 
 export function designCreationMode(index: number): 'anchored' | 'open' {
-  // Three of every five drafts receive permission to make a larger creative
-  // leap. The remaining two keep a closer library lineage, but both modes use
-  // the independent composition grammar rather than a fixed visual template.
-  return [false, true, true, false, true][Math.max(0, Math.floor(index)) % 5]
+  // Four of every five drafts make a larger creative leap. One anchored draft
+  // preserves a visible library lineage without turning the whole batch into
+  // reference-shaped variations.
+  return [true, true, true, false, true][Math.max(0, Math.floor(index)) % 5]
     ? 'open'
     : 'anchored';
 }
@@ -182,12 +182,12 @@ export function buildBatchSupportingStylePlan(
   const usage = new Map<string, number>();
   const supportingCountPlan: number[] = [];
   while (supportingCountPlan.length < primaryStyles.length) {
-    // One shuffled cycle exposes totals of three and four styles. The next
-    // cycle is reshuffled again so fusion depth does not follow a fixed slot.
-    supportingCountPlan.push(...shuffled([2, 3], randomIndex));
+    // Total style depth now varies from two to four. Requiring three or four
+    // styles on every draft diluted every identity into the same compromise.
+    supportingCountPlan.push(...shuffled([1, 2, 3], randomIndex));
   }
   return primaryStyles.map((primary, primaryIndex) => {
-    const wanted = Math.max(2, Math.min(3, supportingCountPlan[primaryIndex] || 2));
+    const wanted = Math.max(1, Math.min(3, supportingCountPlan[primaryIndex] || 1));
     const eligibleGroups = compatibleStyleGroups.filter(group => group.includes(primary.name) && group.length > wanted);
     const selectedGroup = shuffled(eligibleGroups, randomIndex)
       .sort((left, right) => {

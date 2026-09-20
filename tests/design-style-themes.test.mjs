@@ -42,12 +42,12 @@ test('automatic style planning is independent from the nine legacy parent famili
   assert.ok(styles.some(item => ['波西米亚风','朋克','哥特','涂鸦','二次元','国风','泼墨','街头','浪漫','繁花','亚文化','重金属'].includes(item.name)));
 });
 
-test('each batch randomizes three to four pairwise-compatible styles with clear hierarchy', () => {
+test('each batch randomizes two to four pairwise-compatible styles with clear hierarchy', () => {
   const primaries = designStyleThemes.filter(style => ['甜美', '朋克', '山系', '街头', '国风', '甜酷', '日系', '机能'].includes(style.name));
   const plan = buildBatchSupportingStylePlan(primaries, cyclingRandom());
   assert.equal(plan.length, primaries.length);
-  assert.deepEqual(new Set(plan.slice(0, 2).map(styles => styles.length)), new Set([2, 3]));
-  assert.ok(plan.every((styles, index) => styles.length >= 2 && styles.length <= 3 && styles.every(style => style.name !== primaries[index].name && styleNamesAreCompatible(style.name, primaries[index].name))));
+  assert.deepEqual(new Set(plan.slice(0, 3).map(styles => styles.length)), new Set([1, 2, 3]));
+  assert.ok(plan.every((styles, index) => styles.length >= 1 && styles.length <= 3 && styles.every(style => style.name !== primaries[index].name && styleNamesAreCompatible(style.name, primaries[index].name))));
   assert.ok(plan.every(styles => styles.every((style, index) => styles.slice(index + 1).every(other => styleNamesAreCompatible(style.name, other.name)))));
 });
 
@@ -119,7 +119,8 @@ test('generation sets the primary style and emotion before compatible supporting
   assert.match(page, /主设计任务卡/);
   assert.match(page, /成稿证据固定为三层/);
   assert.match(page, /消费者个性与情绪=/);
-  assert.match(page, /辅助风格职责/);
+  assert.match(page, /多风格真实融合/);
+  assert.match(page, /来源=\$\{source}/);
   assert.equal(designEmergenceAxes.length, 6);
   assert.equal(pickDesignEmergenceAxis(() => 5).name, '意义转译');
   assert.match(migration, /V2\.48 五十一组原鞋到成品参考提炼规则/);

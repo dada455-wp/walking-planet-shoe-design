@@ -42,7 +42,7 @@ test('minimal work stays restrained while expressive interventions require a vis
 
 test('material and finish responsibilities stay separate', () => {
   assert.match(page, /颜料工艺=/);
-  assert.match(page, /先完成主设计动作，再用配色和工艺把它做完整/);
+  assert.match(page, /先完成主设计动作，再用多风格融合、配色和工艺把它做完整/);
   assert.match(route, /surface finishes, never material substitutions/i);
 });
 

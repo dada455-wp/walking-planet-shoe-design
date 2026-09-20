@@ -58,7 +58,7 @@ test('active daily trend palettes enter generation and mix independently from st
   assert.equal(plan.length, 6);
   assert.ok(plan.some(item => item.sourceId === trend.id));
   assert.ok(plan.some(item => item.sourceKind === 'curated'));
-  assert.deepEqual(plan.slice(0, 3).map(item => item.selectionMode), ['single-accent', 'two-color', 'multi-color']);
+  assert.deepEqual(new Set(plan.slice(0, 3).map(item => item.selectionMode)), new Set(['single-accent', 'two-color', 'multi-color']));
   const trendPrompt = colorDnaPrompt(plan.find(item => item.sourceId === trend.id), 'white');
   assert.match(trendPrompt, /每日趋势资料/);
   assert.match(trendPrompt, /潮汐蓝/);
@@ -85,7 +85,9 @@ test('generation uses shoe-base color planning directly instead of a second colo
   assert.match(page, /const recentlyUsedColorSources = new Set/);
   assert.doesNotMatch(page, /target-unclassified', creativeNonce\(\)/);
   assert.match(page, /主设计任务卡.*\$\{creationMode\}主风格=.*\$\{compositionBrief\}.*\$\{colorBrief\}/s);
-  assert.match(page, /compactColorDnaPrompt\(color, baseTone, baseColorEvidence, theme\?\.paletteDirection \|\| ''\)/);
+  assert.match(page, /compactColorDnaPrompt\(color, baseTone, baseColorEvidence, fusionPaletteDirection, isOpenExploration\)/);
+  assert.match(page, /item\.name}=\$\{item\.paletteDirection/);
+  assert.match(readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8'), /资料色是起点而不是封闭清单/);
   assert.match(readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8'), /真实开放网布、飞织和开放针织只作受限辅助延伸面/);
   assert.doesNotMatch(page, /crossDna|assignedColorReference|rawColorReferencePlan/);
   assert.match(page, /colorDistributionSimilarity\(existing, colorSignature\) >= 0\.985/);
