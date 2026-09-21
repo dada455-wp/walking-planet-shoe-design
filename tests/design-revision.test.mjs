@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
 const css = readFileSync(new URL('../app/design-revision.css', import.meta.url), 'utf8');
+const workflowCss = readFileSync(new URL('../app/workflow-v4.css', import.meta.url), 'utf8');
 const log = readFileSync(new URL('../DEVELOPMENT_LOG.md', import.meta.url), 'utf8');
 
 test('every selected five-view revision replaces the image in its existing draft and slot', () => {
@@ -23,13 +24,13 @@ test('each design card can revise only its own left-outer master in place', () =
   assert.match(page, /只修改这款左外侧主图并在原位置替换/);
 });
 
-test('each design card directly displays and manages its own supplied view set', () => {
-  assert.match(page, /const itemViewIndexes = providedViewIndexes\(item\)/);
-  assert.match(page, /className="sf4-card-views-grid"/);
-  assert.match(page, /item\.views\[index\] \|\| \(index === 0 \? item\.imageUrl : undefined\)/);
-  assert.match(page, /setActiveId\(item\.id\); setPicks\(\[\]\); setCenterTab\('views'\)/);
-  assert.match(page, /管理、修改与下载/);
-  assert.match(page, /不用先到上方选择鞋款/);
+test('compact design cards open their own finished views in one click', () => {
+  assert.match(page, /onClick=\{\(\) => \{ selectDraft\(item\.id\); if \(item\.imageUrl\) setCenterTab\('views'\); \}\}/);
+  assert.match(page, /点击查看五视图/);
+  assert.match(page, /className="sf4-card-revise" onClick=\{\(event\) => event\.stopPropagation\(\)\}/);
+  assert.doesNotMatch(page, /className="sf4-card-views-grid"/);
+  assert.match(workflowCss, /\.sf4-grid\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.doesNotMatch(workflowCss, /\/\* V3\.32 — each design card owns and displays its full view set \*\//);
 });
 
 test('finished images support visible single and selected-only downloads', () => {

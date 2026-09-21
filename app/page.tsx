@@ -310,6 +310,14 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.33', date: '2026-09-21', title: '恢复紧凑设计卡片并一键查看五视图',
+    items: [
+      '设计稿列表恢复原有三列小卡片布局，移除卡片内占空间的五视图缩略图',
+      '点击任一已生成的设计卡片或主图，直接打开该鞋的成品视图页面，无需再点右上角入口',
+      '开始、暂停、删除和本款主图修改继续留在卡片内，彼此操作不触发视图跳转',
+    ],
+  },
+  {
     version: 'V3.32', date: '2026-09-21', title: '每款设计稿直接显示自身五视图',
     items: [
       '设计稿列表改为每双鞋一张完整卡片，主图下方直接显示该鞋本次实际提供的四张或五张成品视图',
@@ -4136,8 +4144,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 onClick={() => setCenterTab('designs')}
               >
                 <span>页面 02</span>
-                <b>设计稿与五视图</b>
-                <small>{drafts.length || amount} 款设计与成品角度</small>
+                <b>设计稿选择</b>
+                <small>{drafts.length || amount} 款单图设计</small>
               </button>
               <i />
               <button
@@ -4157,7 +4165,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                   {centerTab === 'materials'
                     ? '鞋面材质分类'
                     : centerTab === 'designs'
-                      ? '每款设计及自身成品视图'
+                      ? '白底左外侧主图'
                       : d?.name || '成品视图'}
                 </b>
                 <span>
@@ -4275,8 +4283,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <div className="sf4-page-title">
                 <div>
                   <span>页面 02 / 设计方案</span>
-                  <h2 id="designs-page-title">设计稿与五视图</h2>
-                  <p>每双鞋都在自己的卡片内直接显示本次实际提供的全部角度；成图可直接放大，不用先到上方选择鞋款。</p>
+                  <h2 id="designs-page-title">选择设计稿</h2>
+                  <p>每款显示一张左鞋外侧主图；点击已生成的设计卡片，直接查看这双鞋的成品视图。</p>
                 </div>
                 <Button variant="outline" onClick={() => setCenterTab('materials')}>返回材质选择</Button>
               </div>
@@ -4293,23 +4301,23 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                     <span>{message || '材质确认后，AI 将按鞋型与制作边界、主风格与情绪、辅助风格、构图、配色和工艺顺序自动设计。'}</span>
                   </div>
                   <div className="sf4-grid">
-                    {drafts.map((item) => {
-                      const itemViewIndexes = providedViewIndexes(item);
-                      const readyItemViews = itemViewIndexes.filter((index) => Boolean(item.views[index])).length;
-                      return (
+                    {drafts.map((item) => (
                       <article
                         className={`${item.id === d?.id ? 'active' : ''} ${item.status} ${pausedDraftIds.includes(item.id) ? 'paused' : ''}`}
-                        onClick={() => selectDraft(item.id)}
+                        onClick={() => { selectDraft(item.id); if (item.imageUrl) setCenterTab('views'); }}
+                        onKeyDown={(event) => {
+                          if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
+                            event.preventDefault();
+                            selectDraft(item.id);
+                            if (item.imageUrl) setCenterTab('views');
+                          }
+                        }}
+                        tabIndex={item.imageUrl ? 0 : undefined}
                         key={item.id}
                       >
-                        <div className="sf4-card-primary">
                           <GeneratedImage
                             src={item.imageUrl}
                             label={`${item.name}左鞋外侧主图`}
-                            onZoom={item.imageUrl ? () => {
-                              setActiveId(item.id);
-                              setZoom({ src: item.imageUrl!, label: `${item.name} · 左外侧` });
-                            } : undefined}
                           />
                           <div className="sf4-card-copy">
                             <span>{item.id} · 第 {item.batch} 批{item.revised ? ' · 修改稿' : ''}</span>
@@ -4334,50 +4342,14 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                                         ? '等待进入生成队列'
                                         : '已发送中转站，网站会持续等待最多 15 分钟'}
                               </b>
-                              {item.status === 'ready' && <em><Maximize2 /> 点击放大人工检查</em>}
+                              {item.status === 'ready' && <em><FileImage /> 点击查看五视图</em>}
                             </div>
                             {item.status === 'error' && item.failureMessage && (
                               <small title={item.failureMessage}>{item.failureMessage}</small>
                             )}
                           </div>
-                        </div>
-                        <section className="sf4-card-views" aria-label={`${item.name}的成品视图`} onClick={(event) => event.stopPropagation()}>
-                          <div className="sf4-card-views-head">
-                            <div>
-                              <b>本款成品视图</b>
-                              <span>{readyItemViews}/{itemViewIndexes.length} 张已生成</span>
-                            </div>
-                            <button type="button" disabled={!item.imageUrl} onClick={() => { setActiveId(item.id); setPicks([]); setCenterTab('views'); }}>
-                              <FileImage />管理、修改与下载
-                            </button>
-                          </div>
-                          <div className="sf4-card-views-grid">
-                            {draftViewLabels(item.viewVersion).map((angle, index) => ({ angle, index })).filter(({ index }) => itemViewIndexes.includes(index)).map(({ angle, index }) => {
-                              const source = item.views[index] || (index === 0 ? item.imageUrl : undefined);
-                              const status = item.viewStatus[index] || (source ? 'ready' : 'waiting');
-                              return (
-                                <button
-                                  type="button"
-                                  className={`${source ? 'ready' : 'empty'} ${status}`}
-                                  aria-label={source ? `放大查看${item.name}${angle}` : `${item.name}${angle}${status === 'error' ? '生成失败' : status === 'generating' ? '生成中' : '等待生成'}`}
-                                  onClick={() => {
-                                    setActiveId(item.id);
-                                    if (source) setZoom({ src: source, label: `${item.name} · ${angle}` });
-                                  }}
-                                  key={angle}
-                                >
-                                  <span className="sf4-card-view-image">
-                                    {source ? <img src={source} alt={`${item.name}${angle}`} /> : status === 'generating' ? <LoaderCircle /> : <FileImage />}
-                                  </span>
-                                  <b>{angle}</b>
-                                  <small>{source ? '点击放大' : status === 'error' ? '生成失败' : status === 'generating' ? '生成中' : '等待生成'}</small>
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </section>
                         {item.imageUrl && (
-                          <details className="sf4-card-revise">
+                          <details className="sf4-card-revise" onClick={(event) => event.stopPropagation()}>
                             <summary><MessageSquareText />修改本款设计稿</summary>
                             <Textarea
                               rows={3}
@@ -4411,8 +4383,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                           </button>
                         </div>
                       </article>
-                      );
-                    })}
+                    ))}
                   </div>
                 </>
               )}

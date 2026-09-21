@@ -219,36 +219,3 @@
 
 /* V2.93 — plain-language material groups */
 .sf4-material-groups{display:grid;gap:16px}.sf4-material-group{display:grid;gap:8px}.sf4-material-group-head{display:flex;align-items:baseline;gap:10px;padding:0 2px}.sf4-material-group-head b{font-size:15px;color:#20241f}.sf4-material-group-head span{font-size:12px;line-height:1.45;color:#6d736c}.sf4-material-group .sf4-material-grid>button{min-height:128px}.sf4-material-group .sf4-material-grid>button p{margin:0 0 7px;color:#555c55}.sf4-material-group .sf4-material-grid>button p strong{color:#222720}.sf4-material-group .sf4-material-grid>button .sf4-material-action{margin-bottom:0;padding-top:7px;border-top:1px solid #e1e3dd;color:#354536}@media(max-width:700px){.sf4-material-group-head{display:grid;gap:3px}}
-
-/* V3.32 — each design card owns and displays its full view set */
-.sf4-grid{grid-template-columns:1fr}
-.sf4-grid>article{overflow:hidden}
-.sf4-card-primary{display:grid;grid-template-columns:minmax(340px,.92fr) minmax(300px,1.08fr);border-bottom:1px solid #dedfd9}
-.sf4-grid .sf4-card-primary>.sf4-shoe{height:320px;border-radius:0;border-right:1px solid #dedfd9}
-.sf4-grid .sf4-card-primary>.sf4-card-copy{padding:16px}
-.sf4-card-views{padding:14px 16px 16px;background:#f4f5f0;border-bottom:1px solid #dedfd9}
-.sf4-card-views-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-.sf4-card-views-head>div{display:flex;align-items:baseline;gap:8px}
-.sf4-card-views-head b{font-size:14px}
-.sf4-card-views-head span{font-size:11px;color:#6c726b}
-.sf4-card-views-head>button{height:32px;padding:0 11px;border:1px solid #c9cbc4;border-radius:7px;background:#fff;color:#252a25;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;cursor:pointer}
-.sf4-card-views-head>button:hover,.sf4-card-views-head>button:focus-visible{border-color:#244fe8;color:#244fe8;outline:none}
-.sf4-card-views-head>button:disabled{opacity:.4;cursor:not-allowed}
-.sf4-card-views-head>button svg{width:14px}
-.sf4-card-views-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.sf4-card-views-grid>button{min-width:0;padding:0 0 8px;border:1px solid #d2d4cd;border-radius:8px;background:#fff;color:#232722;text-align:left;overflow:hidden;cursor:pointer}
-.sf4-card-views-grid>button:hover,.sf4-card-views-grid>button:focus-visible{border-color:#244fe8;box-shadow:0 0 0 2px #244fe817;outline:none}
-.sf4-card-views-grid>button.empty{color:#7a8079;background:#eceee8}
-.sf4-card-views-grid>button.error{border-color:#d99a90;background:#fff3f0;color:#9b382c}
-.sf4-card-view-image{height:104px;display:grid;place-items:center;background:#fff;border-bottom:1px solid #e0e1dc;overflow:hidden}
-.sf4-card-view-image img{width:100%;height:100%;object-fit:contain;transition:transform .2s ease}
-.sf4-card-views-grid>button.ready:hover .sf4-card-view-image img{transform:scale(1.06)}
-.sf4-card-view-image svg{width:23px;color:#8a9089}
-.sf4-card-views-grid>button.generating .sf4-card-view-image svg{color:#244fe8;animation:sf-auth-spin 1s linear infinite}
-.sf4-card-views-grid>button>b,.sf4-card-views-grid>button>small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px}
-.sf4-card-views-grid>button>b{margin-top:7px;font-size:11px}
-.sf4-card-views-grid>button>small{margin-top:3px;font-size:9px;color:#717770}
-.sf4-card-views-grid>button.error>small{color:#9b382c}
-@media(max-width:1450px){.sf4-card-primary{grid-template-columns:minmax(300px,.9fr) minmax(280px,1.1fr)}.sf4-card-view-image{height:92px}}
-@media(max-width:900px){.sf4-card-primary{grid-template-columns:1fr}.sf4-grid .sf4-card-primary>.sf4-shoe{height:320px;border-right:0;border-bottom:1px solid #dedfd9}.sf4-card-views-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sf4-card-view-image{height:130px}}
-@media(max-width:560px){.sf4-card-views-head{align-items:flex-start;flex-direction:column}.sf4-card-views-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sf4-card-view-image{height:118px}}
