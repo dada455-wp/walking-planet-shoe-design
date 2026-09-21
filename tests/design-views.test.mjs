@@ -50,13 +50,13 @@ test('each generation receives only its target canvas and minimum comparison evi
   assert.deepEqual(JSON.parse(master.fields.imageRoles), ['ORIGINAL_LEFT_OUTER']);
 
   const derived = views.planDesignImages('view', originals(), 'master', undefined, 'pair_45');
-  assert.deepEqual(derived.files, ['file:pair_45', 'master', 'file:left_outer']);
-  assert.deepEqual(JSON.parse(derived.fields.imageRoles), ['ORIGINAL_PAIR_45', 'DESIGN_MASTER', 'ORIGINAL_LEFT_OUTER']);
+  assert.deepEqual(derived.files, ['file:pair_45', 'master']);
+  assert.deepEqual(JSON.parse(derived.fields.imageRoles), ['ORIGINAL_PAIR_45', 'DESIGN_MASTER']);
 
   for (const mode of ['modify', 'repair']) {
     const plan = views.planDesignImages(mode, originals(), 'master', 'current', 'pair_45');
-    assert.deepEqual(plan.files, ['current', 'file:pair_45', 'master', 'file:left_outer']);
-    assert.deepEqual(JSON.parse(plan.fields.imageRoles), ['CURRENT_TARGET', 'ORIGINAL_PAIR_45', 'DESIGN_MASTER', 'ORIGINAL_LEFT_OUTER']);
+    assert.deepEqual(plan.files, ['current', 'file:pair_45', 'master']);
+    assert.deepEqual(JSON.parse(plan.fields.imageRoles), ['CURRENT_TARGET', 'ORIGINAL_PAIR_45', 'DESIGN_MASTER']);
   }
 
   const redesign = views.planDesignImages('redesign', originals(), 'master', 'current');
@@ -80,7 +80,7 @@ test('one optional angle may be absent and only supplied target canvases are gen
   assert.doesNotMatch(master.fields.imageRoles, /ORIGINAL_LEFT_INNER/);
   assert.equal(views.validateViewRequest(master.fields.referenceVersion, 'master', 'left_outer', master.fields.imageRoles, master.files.length), 'INPUT 1: ORIGINAL_LEFT_OUTER');
   const top = views.planDesignImages('view', supplied, 'master', undefined, 'pair_top');
-  assert.equal(top.files.length, 3);
+  assert.equal(top.files.length, 2);
   assert.throws(() => views.planDesignImages('view', supplied, 'master', undefined, 'left_inner'), /不会补造/);
 });
 
@@ -110,7 +110,7 @@ test('legacy draft labels remain inner and derived views use the isolated locked
   assert.equal(views.isCurrentDraft('target-canvas-v7'), true);
   for (const view of views.finishedViews) for (const mode of ['view', 'modify', 'repair']) {
     const prompt = views.targetViewContract(view.id, mode);
-    assert.match(prompt, /LOCKED FIVE-VIEW TRANSFER CONTRACT locked-five-view-transfer-v1/);
+    assert.match(prompt, /LOCKED FIVE-VIEW TRANSFER CONTRACT locked-five-view-transfer-v2/);
     assert.match(prompt, /independent from master design generation/i);
     assert.match(prompt, /Preserve the tongue, tongue label, collar and opening edge/);
     assert.ok(prompt.includes(`ORIGINAL_${view.id.toUpperCase()}`));
@@ -173,10 +173,10 @@ test('45 degree and top respect occlusion, original pair arrangement and visible
 test('rear view mirrors an actual heel design and stops before medial quarter', () => {
   const heels = views.targetViewContract('pair_heels', 'view');
   assert.match(heels, /INPUT 1 ORIGINAL_PAIR_HEELS is the immutable output canvas/);
-  assert.match(heels, /approved INDEPENDENT-LOWER-HEEL WRAP/);
+  assert.match(heels, /every approved master treatment that visibly reaches the physical exterior heel end/i);
   assert.match(heels, /complete padded collar-wrap panel/);
-  assert.match(heels, /mirrored anatomically onto both shoes and stopped before the medial quarter/);
-  assert.match(heels, /If the master did not visibly change that separate lower heel panel, keep both heel uppers original/);
+  assert.match(heels, /mirrored anatomically, and stop at the first seam before the medial quarter/);
+  assert.match(heels, /If no approved master treatment reaches a matching physical heel-end surface/i);
   assert.match(heels, /ground-contact outsole/);
 });
 
@@ -250,7 +250,7 @@ test('route prepares a browser-direct request without starting the image relay',
   let calls = 0;
   globalThis.fetch = async () => { calls++; throw new Error('must not relay during preparation'); };
   try {
-    const request = makeRequest('view', 'pair_top', { transport: 'prepare-direct', imageCount: '3' });
+    const request = makeRequest('view', 'pair_top', { transport: 'prepare-direct', imageCount: '2' });
     const response = await route.POST(request);
     assert.equal(response.status, 200);
     const result = await response.json();
@@ -258,7 +258,7 @@ test('route prepares a browser-direct request without starting the image relay',
     assert.equal(result.model, 'gpt-image-2');
     assert.match(result.prompt, /ORIGINAL_PAIR_TOP/);
     assert.match(result.prompt, /FIVE-VIEW ANGLE TRANSFER ONLY/);
-    assert.match(result.prompt, /LOCKED FIVE-VIEW TRANSFER CONTRACT locked-five-view-transfer-v1/);
+    assert.match(result.prompt, /LOCKED FIVE-VIEW TRANSFER CONTRACT locked-five-view-transfer-v2/);
     assert.match(result.prompt, /Never invent a top-view composition/);
     assert.doesNotMatch(result.prompt, /INDEPENDENT STYLE IDENTITY/);
     assert.doesNotMatch(result.prompt, /LIBRARY-GROUNDED DESIGN BRIEF|composition footprint|substantial dominant field/i);
@@ -303,21 +303,21 @@ test('tongue and collar recovery uses the original only as a tight protected-are
   assert.doesNotMatch(result.prompt, /LIBRARY-GROUNDED DESIGN BRIEF/);
 });
 
-test('derived views protect the full padded collar wrap and transfer only a separate lower heel panel', async () => {
-  const top = await route.POST(makeRequest('view', 'pair_top', { transport: 'prepare-direct', imageCount: '3' }));
-  const heels = await route.POST(makeRequest('view', 'pair_heels', { transport: 'prepare-direct', imageCount: '3' }));
+test('derived views protect the collar wrap and transfer every approved lower heel-end continuation', async () => {
+  const top = await route.POST(makeRequest('view', 'pair_top', { transport: 'prepare-direct', imageCount: '2' }));
+  const heels = await route.POST(makeRequest('view', 'pair_heels', { transport: 'prepare-direct', imageCount: '2' }));
   assert.equal(top.status, 200);
   assert.equal(heels.status, 200);
   const topPrompt = (await top.json()).prompt;
   const heelPrompt = (await heels.json()).prompt;
   assert.match(topPrompt, /Never recolor the complete padded collar-wrap panel/);
-  assert.match(heelPrompt, /INDEPENDENT-LOWER-HEEL WRAP/);
+  assert.match(heelPrompt, /every approved master treatment that visibly reaches the physical exterior heel end/i);
   assert.match(heelPrompt, /copy each complete padded collar-wrap panel/i);
 });
 
 test('derived-view geometry retry returns an explicit original-canvas correction prompt', async () => {
   const request = makeRequest('view', 'pair_45', {
-    transport: 'prepare-direct', imageCount: '3',
+    transport: 'prepare-direct', imageCount: '2',
     geometryCorrection: 'Previous pair moved and changed scale.',
   });
   const response = await route.POST(request);
@@ -330,7 +330,7 @@ test('derived-view geometry retry returns an explicit original-canvas correction
 
 test('selected-angle modification is an in-place replacement without independent redesign', async () => {
   const request = makeRequest('modify', 'pair_45', {
-    transport: 'prepare-direct', imageCount: '4', instruction: '只恢复右内侧原鞋颜色',
+    transport: 'prepare-direct', imageCount: '3', instruction: '只恢复右内侧原鞋颜色',
   });
   const response = await route.POST(request);
   assert.equal(response.status, 200);
@@ -346,7 +346,7 @@ test('selected-angle modification is an in-place replacement without independent
 });
 
 test('45-degree generation ends with a mutually exclusive outer and inner face map', async () => {
-  const response = await route.POST(makeRequest('view', 'pair_45', { transport: 'prepare-direct', imageCount: '3' }));
+  const response = await route.POST(makeRequest('view', 'pair_45', { transport: 'prepare-direct', imageCount: '2' }));
   assert.equal(response.status, 200);
   const result = await response.json();
   assert.match(result.prompt, /PAIR 45-DEGREE OUTER\/INNER CONTRACT — FINAL AND LAST INSTRUCTION/);
@@ -358,7 +358,7 @@ test('45-degree generation ends with a mutually exclusive outer and inner face m
 });
 
 test('left-inner generation ends with an immutable two-end-only edit mask', async () => {
-  const response = await route.POST(makeRequest('view', 'left_inner', { transport: 'prepare-direct', imageCount: '3' }));
+  const response = await route.POST(makeRequest('view', 'left_inner', { transport: 'prepare-direct', imageCount: '2' }));
   assert.equal(response.status, 200);
   const result = await response.json();
   assert.match(result.prompt, /LEFT-INNER IMMUTABLE SIDE CONTRACT — FINAL AND LAST INSTRUCTION/);
@@ -370,14 +370,14 @@ test('left-inner generation ends with an immutable two-end-only edit mask', asyn
 });
 
 test('rear and overhead prompts end with mandatory master-transfer audits', async () => {
-  const heelsResponse = await route.POST(makeRequest('view', 'pair_heels', { transport: 'prepare-direct', imageCount: '3' }));
+  const heelsResponse = await route.POST(makeRequest('view', 'pair_heels', { transport: 'prepare-direct', imageCount: '2' }));
   assert.equal(heelsResponse.status, 200);
   const heels = await heelsResponse.json();
   assert.match(heels.prompt, /PAIR-HEEL CONTRACT — FINAL AND LAST INSTRUCTION/);
-  assert.match(heels.prompt, /INDEPENDENT-LOWER-HEEL WRAP/);
-  assert.match(heels.prompt, /If the master did not visibly change that separate lower heel panel, keep both heel uppers original/);
+  assert.match(heels.prompt, /every approved master treatment that visibly reaches the physical exterior heel end/i);
+  assert.match(heels.prompt, /independent lower-heel panel, an outer heel overlay, or the continuous rear portion of a designed midsole sidewall/i);
 
-  const topResponse = await route.POST(makeRequest('view', 'pair_top', { transport: 'prepare-direct', imageCount: '3' }));
+  const topResponse = await route.POST(makeRequest('view', 'pair_top', { transport: 'prepare-direct', imageCount: '2' }));
   assert.equal(topResponse.status, 200);
   const top = await topResponse.json();
   assert.match(top.prompt, /PAIR-TOP CONTRACT — FINAL AND LAST INSTRUCTION/);
@@ -414,14 +414,14 @@ test('actual route isolates each target canvas from unrelated original angles', 
         assert.equal(response.status, 200, await response.clone().text());
         const outbound = sent.at(-1);
         const files = outbound.getAll('image[]');
-        const expectedOriginals = target === 'left_outer' ? [target + '.png'] : [target + '.png', 'left_outer.png'];
-        assert.equal(files.length, mode === 'view' ? (target === 'left_outer' ? 2 : 3) : (target === 'left_outer' ? 3 : 4));
+        const expectedOriginals = [target + '.png'];
+        assert.equal(files.length, mode === 'view' ? 2 : 3);
         assert.deepEqual(files.filter(f => !['master.png','current.png'].includes(f.name)).map(f => f.name).sort(), expectedOriginals.sort());
         assert.equal(files[0].name, mode === 'view' ? target + '.png' : 'current.png');
         assert.equal(files[mode === 'view' ? 1 : 2].name, 'master.png');
         if (mode !== 'view') assert.equal(files[1].name, target + '.png');
         assert.match(outbound.get('prompt'), /IMAGE ROLE MANIFEST/);
-        assert.match(outbound.get('prompt'), /LOCKED FIVE-VIEW TRANSFER CONTRACT locked-five-view-transfer-v1/);
+        assert.match(outbound.get('prompt'), /LOCKED FIVE-VIEW TRANSFER CONTRACT locked-five-view-transfer-v2/);
         assert.match(outbound.get('prompt'), /immutable output canvas/);
         assert.match(outbound.get('prompt'), /Never use any later evidence image as the canvas/);
         assert.match(outbound.get('prompt'), /may not choose a style, compose, redesign, enlarge coverage, add detail or make the result more expressive/);

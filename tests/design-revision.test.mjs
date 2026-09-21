@@ -77,7 +77,7 @@ test('top view runs first and any returned image remains visible', () => {
   assert.doesNotMatch(page, /QUALITY_AUTO_RETRY_MAX_MS/);
   assert.match(page, /超过 16 分钟/);
   assert.match(page, /assertVisibleTopTransfer\(files\[originalIndex\], image\)/);
-  assert.match(page, /成图已直接展示，请人工判断是否采用/);
+  assert.match(page, /正在按上传原图的角度和比例自动纠正一次/);
 });
 
 test('post-generation design quality may trigger two bounded master retries', () => {
@@ -166,7 +166,8 @@ test('finished views can regenerate selected derived angles without a repair pro
   assert.match(page, /重新生成所选角度/);
   assert.match(page, /无需填写返修要求/);
   assert.match(page, /未选角度保持不变/);
-  assert.doesNotMatch(page, /geometryCorrection = error\.correction/);
-  assert.match(page, /成图已直接展示，请人工判断是否采用/);
+  assert.match(page, /geometryCorrection: error\.correction/);
+  assert.match(page, /正在按上传原图的角度和比例自动纠正一次/);
+  assert.match(page, /自动比例纠正仍未通过/);
   assert.match(page, /轮廓重合 \$\{overlap\}%/);
 });

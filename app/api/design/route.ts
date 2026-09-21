@@ -128,7 +128,7 @@ Do not use INPUT 2 as a whole-shoe replacement. Do not restore any surrounding e
 IMAGE ROLE MANIFEST:
 ${manifest}`;
   if (mode === 'master')
-    return `${identity}${exclusions}\nCreate one resolved LEFT OUTER master on ORIGINAL_LEFT_OUTER.\n${masterHardRules}${noGraphicPriority}${/网面参与方案/.test(styleDirective) ? finalOpenMeshLock : ''}${immutableUpperOpeningLock}`;
+    return `${identity}${exclusions}${geometryRetry}\nCreate one resolved LEFT OUTER master on ORIGINAL_LEFT_OUTER. Keep the original shoe's exact four silhouette bounds and occupied-canvas ratio; do not zoom, enlarge, shrink or recrop the shoe.\n${masterHardRules}${noGraphicPriority}${/网面参与方案/.test(styleDirective) ? finalOpenMeshLock : ''}${immutableUpperOpeningLock}`;
   if (mode === 'view')
     return `FIVE-VIEW ANGLE TRANSFER ONLY. This request is independent from master design generation. Do not read or execute any style, palette, DNA, composition, intervention-method, creativity or boldness instruction. Use the visible DESIGN_MASTER only as evidence of an already approved surface treatment.\nIMAGE ROLE MANIFEST (exact attachment order):\n${manifest}${geometryRetry}\n${derivedViewContract(target, mode)}`;
   if (mode === 'redesign')

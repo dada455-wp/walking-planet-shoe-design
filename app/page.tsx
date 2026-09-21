@@ -310,6 +310,14 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.31', date: '2026-09-21', title: '五视图侧别、比例与后跟延续修正',
+    items: [
+      '左内侧与双鞋角度移除重复左外侧原图，只保留目标画布和设计主稿，避免模型切回外侧',
+      '主稿与五视图发现鞋体比例、位置或画幅变化时自动按原画布纠正重做一次',
+      '后跟按主稿实际到达的外后跟端部、独立后跟裁片和连续中底侧墙延续，不再只认一种后跟结构',
+    ],
+  },
+  {
     version: 'V3.30', date: '2026-09-21', title: '四至五视角高精度鞋体结构地图',
     items: [
       '每个已上传角度分别分析轮廓、区域、颜色与纹理强度，再以左外侧作为主设计画布汇总',
@@ -2444,7 +2452,20 @@ async function callDesignApiWithGeometry(fields: Record<string, string>, files: 
       await assertVisibleTopTransfer(files[originalIndex], image);
   } catch (error) {
     if (error instanceof GeometryMismatchError || error instanceof TopViewDesignTransferError) {
-      reportDesignProgress(fields, `${error.message} 成图已直接展示，请人工判断是否采用。`);
+      reportDesignProgress(fields, `${error.message} 正在按上传原图的角度和比例自动纠正一次。`);
+      try {
+        const corrected = await callDesignApi({
+          ...fields,
+          geometryCorrection: error.correction,
+          nonce: `${fields.nonce || 'geometry'}-registered-${creativeNonce()}`,
+        }, files);
+        await assertGeneratedGeometry(files[originalIndex], corrected, fields.targetView);
+        if (fields.mode === 'view' && fields.targetView === 'pair_top')
+          await assertVisibleTopTransfer(files[originalIndex], corrected);
+        return corrected;
+      } catch {
+        reportDesignProgress(fields, '自动比例纠正仍未通过，已保留第一次成图供人工判断，没有覆盖其他角度。');
+      }
     } else {
       reportDesignProgress(fields, '成图已直接展示；浏览器未能完成辅助质量比较，请人工检查。');
     }

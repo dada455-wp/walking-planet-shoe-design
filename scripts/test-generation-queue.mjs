@@ -74,7 +74,7 @@ assert.ok(apiSource.includes('quick-lace, cord lock, elastic speed-lace and dial
 assert.ok(apiSource.includes('standard removable textile lace may change only as one complete lace color'), '普通鞋带只能整条改色');
 for (const view of finishedViews) {
   const prompt = targetViewContract(view.id, 'view');
-  assert.ok(prompt.includes('LOCKED FIVE-VIEW TRANSFER CONTRACT locked-five-view-transfer-v1'), '所有角度必须使用独立五视图锁定合同');
+  assert.ok(prompt.includes('LOCKED FIVE-VIEW TRANSFER CONTRACT locked-five-view-transfer-v2'), '所有角度必须使用独立五视图锁定合同');
   assert.ok(!/composition footprint|substantial dominant field|LIBRARY-GROUNDED DESIGN BRIEF/i.test(prompt), '五视图不得继承主设计构图规则');
 }
 assert.match(targetViewContract('left_inner', 'view'), /entire medial middle and quarter.*receive NO design, NO recolor and NO transferred outer artwork/, '左内侧中腰必须保持原图');

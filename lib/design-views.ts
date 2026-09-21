@@ -1,5 +1,5 @@
 // Upload evidence and delivered images are different contracts. Never join by index.
-export const VIEW_CONTRACT_VERSION = 'target-canvas-v14';
+export const VIEW_CONTRACT_VERSION = 'target-canvas-v15';
 export const originalViews = [
   { id: 'left_outer', label: '左外侧' },
   { id: 'left_inner', label: '左内侧' },
@@ -47,11 +47,11 @@ export function planBatchUploads<T extends { name: string }>(files: T[]) {
 export const boundaryNotice = '只生成本款实际提供的原鞋角度，每个成品都使用对应原图作为画布，缺失角度不猜测、不补造。设计者所说的鞋帮特指鞋面下方、接地外底上方的中底外侧宽带／侧墙；整条宽带及其非金属压印 Logo 可以改色、渐变、喷绘或画图。只保护最底部真实接地外底和底纹。内侧主体、鞋舌、鞋口、鞋内，以及上边直接构成鞋口并包住填充物的整块领口皮片保持原图。主稿若设计了鞋头鞋面或与领口皮片分开的独立外后跟裁片，其他已提供角度只在真实可见的同一部位延续；未设计时保持对应原图。系统会辅助比对原图轮廓，但不拦截或隐藏任何已返回成图，最终由设计师逐角度人工判断。';
 export type BoundaryCheck = 'pending' | 'passed' | 'failed';
 export function draftViewLabels(version?: string) {
-  if (version === VIEW_CONTRACT_VERSION || version === 'target-canvas-v12' || version === 'target-canvas-v11' || version === 'target-canvas-v10' || version === 'target-canvas-v9' || version === 'target-canvas-v8' || version === 'target-canvas-v7' || version === 'target-canvas-v6' || version === 'target-canvas-v5' || version === 'target-canvas-v4') return finishedViews.map(v => v.label);
+  if (version === VIEW_CONTRACT_VERSION || version === 'target-canvas-v14' || version === 'target-canvas-v12' || version === 'target-canvas-v11' || version === 'target-canvas-v10' || version === 'target-canvas-v9' || version === 'target-canvas-v8' || version === 'target-canvas-v7' || version === 'target-canvas-v6' || version === 'target-canvas-v5' || version === 'target-canvas-v4') return finishedViews.map(v => v.label);
   if (version === 'target-canvas-v3') return ['左外侧', '右外侧（旧稿）', '双脚后跟', '整双鞋 45°', '整双鞋俯视'];
   return ['左外侧', '左内侧（旧稿）', '双脚后跟', '整双鞋 45°', '整双鞋俯视'];
 }
-export function isCurrentDraft(version?: string) { return version === VIEW_CONTRACT_VERSION || version === 'target-canvas-v12' || version === 'target-canvas-v11' || version === 'target-canvas-v10' || version === 'target-canvas-v9' || version === 'target-canvas-v8' || version === 'target-canvas-v7' || version === 'target-canvas-v6' || version === 'target-canvas-v5' || version === 'target-canvas-v4'; }
+export function isCurrentDraft(version?: string) { return version === VIEW_CONTRACT_VERSION || version === 'target-canvas-v14' || version === 'target-canvas-v12' || version === 'target-canvas-v11' || version === 'target-canvas-v10' || version === 'target-canvas-v9' || version === 'target-canvas-v8' || version === 'target-canvas-v7' || version === 'target-canvas-v6' || version === 'target-canvas-v5' || version === 'target-canvas-v4'; }
 export function resetBoundaryChecks(checks: BoundaryCheck[] | undefined, index: number): BoundaryCheck[] { const next: BoundaryCheck[] = index === 0 ? Array(5).fill('pending') : [...(checks || Array(5).fill('pending'))]; next[index] = 'pending'; return next; }
 export function isDeliverable(images: Array<unknown>, checks?: BoundaryCheck[], providedViewIds: readonly string[] = finishedViews.map(view => view.id)) {
   const required = finishedViews.map((view, index) => ({ view, index })).filter(item => providedViewIds.includes(item.view.id));
@@ -85,15 +85,14 @@ export function snapshotOriginals<T>(photos: Array<{ viewId?: string; file: T } 
 }
 export function expectedImageRoles(mode: ImageMode, target: FinishedViewId = 'left_outer', availableOriginalIds: readonly string[] = originalViews.map(view => view.id)): string[] {
   const targetRole = `ORIGINAL_${target.toUpperCase()}`;
-  const available = new Set(availableOriginalIds);
-  const outerComparison = target !== 'left_outer' && available.has('left_outer') ? ['ORIGINAL_LEFT_OUTER'] : [];
-  // Every generation request receives only its own canvas and the minimum comparison
-  // evidence. Unrelated angle photos make image models switch canvas or camera.
+  void availableOriginalIds;
+  // DESIGN_MASTER already contains the approved left-outer appearance. Sending the
+  // original left-outer photo again makes the model outvote an inner or pair canvas.
   return mode === 'master' ? [targetRole]
-    : mode === 'view' ? [targetRole, 'DESIGN_MASTER', ...outerComparison]
+    : mode === 'view' ? [targetRole, 'DESIGN_MASTER']
     : mode === 'redesign' ? ['CURRENT_TARGET', targetRole]
     : mode === 'restore_protected' ? ['CURRENT_TARGET', targetRole]
-    : ['CURRENT_TARGET', targetRole, 'DESIGN_MASTER', ...outerComparison];
+    : ['CURRENT_TARGET', targetRole, 'DESIGN_MASTER'];
 }
 export function planDesignImages<T>(mode: ImageMode, photos: OriginalPhoto<T>[], master?: T, current?: T, target: FinishedViewId = 'left_outer') {
   if (!validOriginalSet(photos)) throw new Error('该设计缺少左外侧或没有达到至少四个已确认角度；旧设计仍可查看下载。');
@@ -124,7 +123,7 @@ export function validateViewRequest(version: string, mode: string, target: strin
   return expected.map((role, index) => `INPUT ${index + 1}: ${role}`).join('\n');
 }
 
-export const DERIVED_VIEW_CONTRACT_ID = 'locked-five-view-transfer-v1';
+export const DERIVED_VIEW_CONTRACT_ID = 'locked-five-view-transfer-v2';
 
 export function derivedViewContract(target: FinishedViewId, mode: Extract<ImageMode, 'view' | 'modify' | 'repair'>) {
   const canvas = mode === 'view'
@@ -132,21 +131,21 @@ export function derivedViewContract(target: FinishedViewId, mode: Extract<ImageM
     : `INPUT 1 CURRENT_TARGET is the immutable output canvas; ORIGINAL_${target.toUpperCase()} is geometry evidence only.`;
   const common = `
 LOCKED FIVE-VIEW TRANSFER CONTRACT ${DERIVED_VIEW_CONTRACT_ID} — THIS BLOCK IS INDEPENDENT FROM MASTER DESIGN GENERATION AND OVERRIDES EVERY EARLIER SENTENCE:
-- ${canvas} Return exactly this same camera, angle, physical shoe side, shoe count, toe direction, crop, pose, overlap, silhouette, seams, materials, lighting and shadow. Never use any later evidence image as the canvas.
+- ${canvas} Return exactly this same camera, angle, physical shoe side, shoe count, toe direction, crop, pose, overlap, silhouette, seams, materials, lighting and shadow. Keep every shoe's left, top, right and bottom silhouette coordinates fixed; its width, height and occupied-canvas ratio may not increase or decrease. Never use any later evidence image as the canvas.
 - DESIGN_MASTER is appearance evidence only. This request may transfer an already visible approved treatment onto the same physical surface; it may not choose a style, compose, redesign, enlarge coverage, add detail or make the result more expressive.
 - Preserve the tongue, tongue label, collar and opening edge, the complete padded leather/synthetic collar-wrap panel whose upper edge forms the opening, lining, heel pull tab or top extension, quick-lace system, ground-contact outsole and tread exactly from the output canvas. Preserve open mesh except for a local low-coverage continuation already visible on the master at the same physical location.
 - When a surface identity, side, wrap or visibility is uncertain, leave that area exactly as the output canvas. Never solve uncertainty by turning the camera, mirroring a shoe or copying the outer design into an inner middle.
 `;
   if (target === 'left_inner') return common + `
 LEFT-INNER IMMUTABLE SIDE CONTRACT — FINAL AND LAST INSTRUCTION:
-- Output exactly ONE physical LEFT shoe viewed from its INNER/MEDIAL side, with the toe and heel on the same sides of the frame as ORIGINAL_LEFT_INNER. Never output a left-outer/lateral view and never mirror, flip, rotate or substitute the master.
+- INPUT 1 ORIGINAL_LEFT_INNER is the sole source of shoe identity, camera and geometry. Output exactly this ONE physical LEFT shoe viewed from its INNER/MEDIAL side, with its arch-side construction, medial seams and medial Logo positions retained. DESIGN_MASTER supplies colors and marks only inside the two end masks below; it is never a replacement shoe. Never output a left-outer/lateral view and never mirror, flip, rotate or substitute the master.
 - The only two optional change masks are the physical TOE-END WRAP and the physical HEEL-END WRAP. A mask exists only when the approved master treatment visibly reaches that exact end of the shoe. Stop each mask at the first original seam or transition toward the medial midfoot.
 - Every pixel outside those two end masks remains the output canvas. The entire medial middle and quarter, arch-side panels, medial Logo and carrier, eyestays, laces, tongue, collar and inner-side sidewall middle receive NO design, NO recolor and NO transferred outer artwork.
 - If neither verified end wrap exists, return ORIGINAL_LEFT_INNER unchanged. This is never an independent design image.
 `;
   if (target === 'pair_45') return common + `
 PAIR 45-DEGREE OUTER/INNER CONTRACT — FINAL AND LAST INSTRUCTION:
-- Output exactly the same TWO physical shoes in the uploaded oblique 45-degree arrangement. Never output an overhead, rear or side-profile replacement.
+- Output exactly the same TWO physical shoes in the uploaded oblique 45-degree arrangement. Keep each shoe's original bounding box, occupied-canvas ratio, spacing and overlap; do not enlarge either shoe to make artwork easier to see. Never output an overhead, rear or side-profile replacement.
 - Classify each visible face once from the target canvas as OUTER/LATERAL or INNER/MEDIAL; the masks are mutually exclusive. A physical outer face transfers the already approved master treatment on the corresponding visible outer surfaces, mirrored anatomically for the right shoe.
 - A physical inner face is NOT a design canvas. It may differ from the output canvas only inside a verified TOE-END WRAP or HEEL-END WRAP, stopped at the first seam toward the medial midfoot. Its entire inner middle, quarter, arch-side panel, medial Logo and carrier, eyestays, laces, tongue, collar and sidewall middle remain exactly original.
 - Never extend the outer palette, broad color field, Logo treatment, cage treatment, spray, gradient, motif, strap or supporting style into an inner middle. Do not erase a true outer-face design while protecting an inner face.
@@ -154,8 +153,8 @@ PAIR 45-DEGREE OUTER/INNER CONTRACT — FINAL AND LAST INSTRUCTION:
   if (target === 'pair_heels') return common + `
 PAIR-HEEL CONTRACT — FINAL AND LAST INSTRUCTION:
 - Output the same straight rear view of exactly TWO heels. Copy each complete padded collar-wrap panel from the output canvas, including its original color, grain, stitching, wordmark and Logo.
-- Transfer only an approved INDEPENDENT-LOWER-HEEL WRAP from a separate panel below the protected collar wrap and divided from it by a clear seam, mirrored anatomically onto both shoes and stopped before the medial quarter.
-- If the master did not visibly change that separate lower heel panel, keep both heel uppers original. Never create a rear motif or alter heel tabs, collar-wrap panels or tread.
+- Transfer every approved master treatment that visibly reaches the physical exterior heel end below the protected collar-wrap panel: an independent lower-heel panel, an outer heel overlay, or the continuous rear portion of a designed midsole sidewall. Reproject the same color, boundary, finish and mark onto the matching rear-facing surface of BOTH shoes, mirrored anatomically, and stop at the first seam before the medial quarter.
+- If no approved master treatment reaches a matching physical heel-end surface, keep that surface original. Never create a new rear motif or alter heel tabs, collar-wrap panels or tread.
 `;
   if (target === 'pair_top') return common + `
 PAIR-TOP CONTRACT — FINAL AND LAST INSTRUCTION:
@@ -186,7 +185,7 @@ export function targetViewContract(target: FinishedViewId, mode: ImageMode) {
         : target === 'pair_45'
           ? 'ANGLE IDENTITY LOCK: output the exact uploaded oblique 45-degree camera view of the pair. It must remain an eye-level three-quarter view with visible side walls; never output an overhead/top view, flat lay, rear view or side-profile replacement.'
           : 'ANGLE IDENTITY LOCK: output the exact uploaded overhead/top view of the pair. Never output a 45-degree, rear or side camera.';
-  const common = `FIRST INPUT IS THE EDIT CANVAS: ${remainingMode === 'modify' || remainingMode === 'repair' || remainingMode === 'redesign' || remainingMode === 'restore_protected' ? 'CURRENT_TARGET; retain its pose and edit in place' : 'the named TARGET ORIGINAL; preserve its exact layout'}. ${angleIdentity} ${masterRule} ${editIntensity} The output shoe outline must overlay the target original exactly. Do not move, rotate, widen, narrow, lengthen, shorten, reshape, crop, add or remove any shoe. Preserve every silhouette edge, sole contour, toe direction, heel width, opening, lace path, eyelet, original panel seam, logo identity/direction, spacing, overlap, shadow and visible occlusion. If the master conflicts with the target pose or hides a region, preserve the target and omit the hidden design instead of changing geometry. EDITABLE MIDSOLE-SIDEWALL RULE: the long broad vertical cupsole/midsole side band below the upper and above the ground-contact outsole, plus a non-metal embossed Logo on it, may carry the approved design only when it belongs to the approved master mask; otherwise copy it from the target original. HARD LOCK: copy the entire tongue including its label, trim and edges; the complete collar/foot-opening binding, piping and top rim nearest the lining; the complete padded leather or synthetic collar-wrap panel whose upper edge directly forms the opening, bounded by its forward and rear seams and including its wordmark/Logo; every heel pull tab, rear loop and extension above the collar line; interior/lining; bottom ground-contact outsole and tread; and medial main panels unchanged from this target original. The protected collar-wrap panel remains locked even when it occupies the rear quarter; only a separate exterior-heel panel below it and divided by a clear seam may transfer a master heel design. These locked areas are NOT design panels. The system checks gross silhouette registration after generation; fine boundaries still require human review. Use named image roles from the manifest, never infer a side from its list index. LEFT/RIGHT identify the wearer's physical shoes; OUTER/LATERAL is the little-toe side, INNER/MEDIAL the arch side. A view does not authorize new artwork. Only show the approved design on physically visible surfaces; occluded design stays occluded.\n`;
+  const common = `FIRST INPUT IS THE EDIT CANVAS: ${remainingMode === 'modify' || remainingMode === 'repair' || remainingMode === 'redesign' || remainingMode === 'restore_protected' ? 'CURRENT_TARGET; retain its pose and edit in place' : 'the named TARGET ORIGINAL; preserve its exact layout'}. ${angleIdentity} ${masterRule} ${editIntensity} The output shoe outline must overlay the target original exactly. Freeze each shoe's four silhouette bounds and occupied-canvas ratio: never zoom, enlarge or shrink the product to make the design more visible. Do not move, rotate, widen, narrow, lengthen, shorten, reshape, crop, add or remove any shoe. Preserve every silhouette edge, sole contour, toe direction, heel width, opening, lace path, eyelet, original panel seam, logo identity/direction, spacing, overlap, shadow and visible occlusion. If the master conflicts with the target pose or hides a region, preserve the target and omit the hidden design instead of changing geometry. EDITABLE MIDSOLE-SIDEWALL RULE: the long broad vertical cupsole/midsole side band below the upper and above the ground-contact outsole, plus a non-metal embossed Logo on it, may carry the approved design only when it belongs to the approved master mask; otherwise copy it from the target original. HARD LOCK: copy the entire tongue including its label, trim and edges; the complete collar/foot-opening binding, piping and top rim nearest the lining; the complete padded leather or synthetic collar-wrap panel whose upper edge directly forms the opening, bounded by its forward and rear seams and including its wordmark/Logo; every heel pull tab, rear loop and extension above the collar line; interior/lining; bottom ground-contact outsole and tread; and medial main panels unchanged from this target original. The protected collar-wrap panel remains locked even when it occupies the rear quarter; only a separate exterior-heel surface below it may transfer an approved heel-end design. These locked areas are NOT design panels. The system checks gross silhouette registration after generation; fine boundaries still require human review. Use named image roles from the manifest, never infer a side from its list index. LEFT/RIGHT identify the wearer's physical shoes; OUTER/LATERAL is the little-toe side, INNER/MEDIAL the arch side. A view does not authorize new artwork. Only show the approved design on physically visible surfaces; occluded design stays occluded.\n`;
   const original = finishedViews.find(view => view.id === target)!.originalId!;
   const base = `TARGET ORIGINAL: ORIGINAL_${original.toUpperCase()}. Preserve this original's camera, crop, shoe count, exact pose, overlap, perspective, structure, seams, materials, lighting and white background. `;
   if (target === 'pair_45') return common + base + `Output exactly TWO shoes (one physical left shoe and one physical right shoe), never two left shoes, two right shoes or two pairs. Start from ORIGINAL_PAIR_45 and keep every shoe in its uploaded position; never substitute the master image or rearrange the pair to expose artwork. Before transferring anything, classify each visible shoe face once as LEFT OUTER/LATERAL, LEFT INNER/MEDIAL, RIGHT OUTER/LATERAL or RIGHT INNER/MEDIAL using toe direction, arch, little-toe side, overlap and original construction. Outer and inner masks must never overlap. Compare DESIGN_MASTER with ORIGINAL_LEFT_OUTER and derive three separate approved masks: OUTER/LATERAL design, TOE-END WRAP and HEEL-END WRAP. Apply this per-shoe map: (A) every visible OUTER/LATERAL face of either physical shoe must retain and fully transfer the approved left-outer master design, mirrored anatomically for the right shoe; never restore a visible outer face to ORIGINAL_PAIR_45 and never leave it unchanged from the original; (B) every visible INNER/MEDIAL face may receive only an actual toe-end wrap and actual heel-end wrap, each stopped at the first seam toward the medial midfoot; (C) every other pixel on an inner face remains ORIGINAL_PAIR_45, including medial middle, quarter, sidewall middle, arch-side Logo and carrier, eyestays, laces, tongue and collar. A changed outer panel adjacent to an end does not authorize a wrap: the master change must visibly reach that physical toe or heel end. Do not add or continue a strap on any inner face. Occlusion remains exactly as uploaded. Before returning, verify separately that each visible outer face still carries the master design and each visible inner face differs from the original only at approved toe and heel ends.`;
