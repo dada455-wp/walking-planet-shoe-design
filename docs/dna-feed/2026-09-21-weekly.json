@@ -1,0 +1,191 @@
+{
+  "source": "weekly-footwear-color-intelligence",
+  "batchId": "weekly-footwear-color-2026-09-21",
+  "candidates": [
+    {
+      "id": "2026w38-cocoa-butter-contrast",
+      "name": "COCOA BUTTER CONTRAST｜可可黄油对比",
+      "pool": "season",
+      "sourceDate": "2026-09-21",
+      "season": "2026 FW",
+      "sourceLineage": [
+        {
+          "url": "https://www.glamour.com/story/brown-skirts-for-fall-2026",
+          "title": "The Brown Skirt Is About to Have a Very Good Fall",
+          "category": "时装街拍趋势"
+        },
+        {
+          "url": "https://people.com/lily-collins-mandy-moore-gigi-hadid-brown-sneakers-nordstrom-12124870",
+          "title": "Brown Sneakers for Fall 2026",
+          "category": "鞋履零售观察"
+        }
+      ],
+      "colors": [
+        { "role": "dominant", "name": "可可棕", "hex": "#4B3026", "percent": 52 },
+        { "role": "secondary", "name": "黄油黄", "hex": "#E4C96A", "percent": 22 },
+        { "role": "accent", "name": "赤陶红", "hex": "#B84C36", "percent": 16 },
+        { "role": "highlight", "name": "燕麦白", "hex": "#EEE5D7", "percent": 10 }
+      ],
+      "colorRelation": "深可可作稳定底盘，黄油黄提供高明度暖反差，赤陶红只作为第二暖色的节奏节点；区别于棕色同色系纵深与黑金幽纹。",
+      "colorTension": 3,
+      "trendWeight": 0.84,
+      "creativeRisk": 0.28,
+      "portability": 0.9,
+      "fabricationModes": ["遮罩分色", "低覆盖薄喷", "局部干刷"],
+      "materialFit": ["天然皮革", "合成革", "TPU", "非接地中底侧墙"],
+      "evidence": "2026-09-20—21 的秋季街拍与鞋履报道共同显示，深棕已从单一复古中性色转为秋冬鞋履主色。本 DNA 仅转译可执行的“可可棕大面积 + 黄油黄明亮反差 + 赤陶节点”关系；HEX 与比例为屏幕设计建议，并非品牌测色。",
+      "placement": "可可棕放在一至两块宽阔外侧实体裁片；黄油黄用于原 Logo 本体或邻接支撑条、鞋眼片边缘中的一处；赤陶红只落在后腰或中底侧墙的一条收束带。网面不承接黄油黄整片改色。",
+      "composition": "低重心暖色块构图：可可棕为主场，黄油黄在前中段形成一块清晰亮区，赤陶红在后段或侧墙形成第二节拍；留出原鞋色避免满暖色。",
+      "expression": "哑光深棕与半哑黄油黄的明度对话，边缘以清晰裁片分界为主，不做花纹化处理。",
+      "finish": "可可棕薄喷或改色；黄油黄小面积遮罩喷色；赤陶红可用低密度干刷收边。",
+      "logoStrategy": "非金属原 Logo 可在原轮廓内使用黄油黄或燕麦白；金属 Logo 保持原金属色。",
+      "culture": ["秋冬城市质感", "暖色复兴", "低调运动复古"],
+      "emotion": ["温暖", "成熟", "轻松", "有质感"],
+      "attributes": {
+        "temperature": "warm",
+        "saturation": 52,
+        "reflectivity": "matte-to-satin",
+        "graphicDensity": "low",
+        "containmentZone": ["外侧宽裁片", "原 Logo", "非接地中底侧墙"]
+      }
+    },
+    {
+      "id": "2026w38-primary-parade",
+      "name": "PRIMARY PARADE｜明彩主色编排",
+      "pool": "daily",
+      "sourceDate": "2026-09-21",
+      "season": "2027 SS 前瞻",
+      "sourceLineage": [
+        {
+          "url": "https://www.vogue.com/article/goodbye-90s-minimalism-color-is-so-back",
+          "title": "Goodbye, '90s Minimalism—Color Is So Back",
+          "category": "时装秀场趋势"
+        }
+      ],
+      "colors": [
+        { "role": "dominant", "name": "泳池蓝", "hex": "#167DCA", "percent": 38 },
+        { "role": "secondary", "name": "番茄红", "hex": "#E84336", "percent": 27 },
+        { "role": "accent", "name": "酸柠黄绿", "hex": "#B8D82E", "percent": 17 },
+        { "role": "highlight", "name": "软白", "hex": "#F5F1E7", "percent": 10 },
+        { "role": "accent", "name": "黑莓紫", "hex": "#512449", "percent": 8 }
+      ],
+      "colorRelation": "三种高纯度主色采用非等面积编排：蓝稳定画面，红建立第一冲突，黄绿只制造视觉跳点，紫色负责深度收束；不是常见蓝红对半撞色。",
+      "colorTension": 5,
+      "trendWeight": 0.86,
+      "creativeRisk": 0.56,
+      "portability": 0.72,
+      "fabricationModes": ["硬边遮罩分色", "透明叠色", "局部喷色"],
+      "materialFit": ["合成革", "天然皮革", "TPU", "致密闭合织物"],
+      "evidence": "Vogue 于 2026-07-21 报道 2027 春夏男装从极简中性色转向全身色彩及非常规搭配。本 DNA 不复制任何品牌造型，只把“多主色、不平均分权、以一个深色收束”的关系转成鞋面可生产配色。HEX 与比例为屏幕设计建议。",
+      "placement": "泳池蓝承担外侧最大实体裁片；番茄红只处理第二大裁片或中底侧墙主段；黄绿限定为原 Logo、鞋带替换或一条短结构路径；黑莓紫仅在后腰收束，不进入网面大面积。",
+      "composition": "沿鞋头至后跟建立蓝—红—紫的三段节奏，黄绿作为不连续的两到三个视觉节点；每种颜色只按原裁片边界落位。",
+      "expression": "清晰硬边与少量透明色交叠并存；主色区远看清楚，黄绿不扩展成全鞋描边。",
+      "finish": "遮罩分色为主，红蓝交界可留一条低覆盖过渡；网面仅允许局部薄雾式辅助延伸。",
+      "logoStrategy": "非金属原 Logo 以黄绿或软白完成高对比，不重画字形或外轮廓。",
+      "culture": ["2027 春夏色彩回归", "城市运动", "表达型配色"],
+      "emotion": ["乐观", "主动", "高能量", "不从众"],
+      "attributes": {
+        "temperature": "mixed",
+        "saturation": 83,
+        "graphicDensity": "medium",
+        "seriesUseCase": "话题款 / 内容传播",
+        "containmentZone": ["外侧实体裁片", "原 Logo", "非接地中底侧墙"]
+      }
+    },
+    {
+      "id": "2026w38-purple-trail",
+      "name": "PURPLE TRAIL｜紫绿步道",
+      "pool": "daily",
+      "sourceDate": "2026-09-21",
+      "season": "2026 FW / 2027 SS 过渡",
+      "sourceLineage": [
+        {
+          "url": "https://www.marieclaire.com/fashion/fall-fashion/purple-fashion-trend-2027/",
+          "title": "Purple Is Fashion's Newest Neutral",
+          "category": "时装街拍趋势"
+        },
+        {
+          "url": "https://www.gq.com/story/sorel-needles-collaboration-09-17-2026",
+          "title": "Sorel × Needles Fall Footwear Collaboration",
+          "category": "户外鞋履联名观察"
+        }
+      ],
+      "colors": [
+        { "role": "dominant", "name": "葡萄紫", "hex": "#60335F", "percent": 43 },
+        { "role": "secondary", "name": "松针绿", "hex": "#49664B", "percent": 24 },
+        { "role": "accent", "name": "烟薰薰衣草", "hex": "#B4A0BB", "percent": 18 },
+        { "role": "highlight", "name": "沙砾米白", "hex": "#E4D8C8", "percent": 10 },
+        { "role": "accent", "name": "燧石橙", "hex": "#C65A37", "percent": 5 }
+      ],
+      "colorRelation": "将紫色作为成熟中性色而非甜美点缀，以松针绿建立自然深度，薰衣草提亮，橙色只作极小的行动标记；与现有灰紫雾、化石深梅和苔绿金属的综合色结构不同。",
+      "colorTension": 4,
+      "trendWeight": 0.82,
+      "creativeRisk": 0.4,
+      "portability": 0.85,
+      "fabricationModes": ["哑光分色", "低覆盖雾化", "局部干刷"],
+      "materialFit": ["天然皮革", "合成革", "TPU", "非接地橡胶", "闭合织物"],
+      "evidence": "Marie Claire 于 2026-09-16 观察到紫色正在被当作可与多种衣橱色搭配的中性色；GQ 于 2026-09-17 的户外鞋履联名报道提供紫色进入机能鞋语境的佐证。本 DNA 仅保留紫色中性化与户外绿色对照，不使用品牌图样。HEX 与比例为屏幕设计建议。",
+      "placement": "葡萄紫覆盖外侧宽裁片或后腰主片；松针绿用于外侧支撑条、原 Logo 承载面或非接地中底侧墙；薰衣草停在相邻小裁片；橙色最多两个小节点。",
+      "composition": "从前掌低饱和紫过渡至中腰松针绿，再由后腰薰衣草抬亮；橙色只作为路径终点，保留足够原鞋材质呼吸。",
+      "expression": "户外色彩关系但不画山、地形、叶片或迷彩；用裁片边界与哑光层级建立方向。",
+      "finish": "皮革和合成革可哑光改色；TPU 保留透明或半透明属性；网面仅允许低覆盖、稀疏雾化延续。",
+      "logoStrategy": "非金属原 Logo 在原形内使用沙砾米白或烟薰薰衣草；金属 Logo 保持原状。",
+      "culture": ["紫色中性化", "城市户外", "机能轻奢"],
+      "emotion": ["冷静", "韧性", "探索", "高级"],
+      "attributes": {
+        "temperature": "cool-warm balanced",
+        "saturation": 48,
+        "reflectivity": "matte",
+        "patternVisibility": "none",
+        "seriesUseCase": "城市户外 / 中性款"
+      }
+    },
+    {
+      "id": "2026w38-blue-roast-orange",
+      "name": "BLUE ROAST ORANGE｜海蓝烘橙",
+      "pool": "season",
+      "sourceDate": "2026-09-21",
+      "season": "2026 FW",
+      "sourceLineage": [
+        {
+          "url": "https://www.vogue.com/article/goodbye-90s-minimalism-color-is-so-back",
+          "title": "Goodbye, '90s Minimalism—Color Is So Back",
+          "category": "时装秀场趋势"
+        },
+        {
+          "url": "https://people.com/lily-collins-mandy-moore-gigi-hadid-brown-sneakers-nordstrom-12124870",
+          "title": "Brown Sneakers for Fall 2026",
+          "category": "鞋履零售观察"
+        }
+      ],
+      "colors": [
+        { "role": "dominant", "name": "深海蓝", "hex": "#1C5873", "percent": 50 },
+        { "role": "secondary", "name": "烘焙棕", "hex": "#74503A", "percent": 20 },
+        { "role": "accent", "name": "烤橙", "hex": "#D66A32", "percent": 18 },
+        { "role": "highlight", "name": "米浆白", "hex": "#EFE4CF", "percent": 12 }
+      ],
+      "colorRelation": "深海蓝占据冷静大面，烘焙棕承担过渡，烤橙以接近两成的可见强调拉开明度与温度；区别于现有冰蓝朱红、墨蓝泥炭橙和暖土冷强调的比例及冷暖结构。",
+      "colorTension": 4,
+      "trendWeight": 0.78,
+      "creativeRisk": 0.34,
+      "portability": 0.88,
+      "fabricationModes": ["遮罩分色", "半透明薄喷", "小面积擦色"],
+      "materialFit": ["天然皮革", "合成革", "TPU", "非接地中底侧墙"],
+      "evidence": "本候选交叉提炼 2026 秋季棕色鞋履的稳定性与 2027 春夏高彩对照的趋势信号，形成更适合秋冬城市运动鞋的“海蓝大面 + 烤橙可见强调”。来源不提供精确商品色号；HEX 与比例是可生产设计建议。",
+      "placement": "深海蓝放在外侧最大可设计裁片；烘焙棕用于邻接结构片或后腰；烤橙覆盖一条明确的中底侧墙带、非金属原 Logo或完整鞋带三者之一；米浆白只做边缘高光。",
+      "composition": "以蓝色主场建立纵深，棕色作为承上启下的实体分区，烤橙只形成一个连续但不过度包裹的动作方向；不做同宽平行条纹。",
+      "expression": "深海蓝哑光主面配烤橙半哑光强调；橙色边界可以轻微擦色，但不得变成脏灰或无依据喷点。",
+      "finish": "先遮罩完成蓝棕实体分色，再薄喷烤橙；中底仅限非接地侧墙，保留压纹、弯折槽与底纹。",
+      "logoStrategy": "非金属原 Logo 用米浆白或烤橙在原轮廓内提升；若 Logo 是金属，使用相邻深海蓝建立反差。",
+      "culture": ["城市运动", "秋冬色彩", "复古性能感"],
+      "emotion": ["沉稳", "温度", "行动感", "耐看"],
+      "attributes": {
+        "temperature": "cool-dominant with warm accent",
+        "saturation": 58,
+        "reflectivity": "matte-to-satin",
+        "seriesUseCase": "商业稳妥款 / 男款或中性款",
+        "containmentZone": ["外侧实体裁片", "原 Logo", "非接地中底侧墙"]
+      }
+    }
+  ]
+}
