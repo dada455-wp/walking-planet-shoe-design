@@ -23,6 +23,15 @@ test('each design card can revise only its own left-outer master in place', () =
   assert.match(page, /只修改这款左外侧主图并在原位置替换/);
 });
 
+test('each design card directly displays and manages its own supplied view set', () => {
+  assert.match(page, /const itemViewIndexes = providedViewIndexes\(item\)/);
+  assert.match(page, /className="sf4-card-views-grid"/);
+  assert.match(page, /item\.views\[index\] \|\| \(index === 0 \? item\.imageUrl : undefined\)/);
+  assert.match(page, /setActiveId\(item\.id\); setPicks\(\[\]\); setCenterTab\('views'\)/);
+  assert.match(page, /管理、修改与下载/);
+  assert.match(page, /不用先到上方选择鞋款/);
+});
+
 test('finished images support visible single and selected-only downloads', () => {
   assert.match(page, /下载此图/);
   assert.match(page, /async function downloadSelectedViews\(\)/);
