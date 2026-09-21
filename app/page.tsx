@@ -310,6 +310,14 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.30', date: '2026-09-21', title: '四至五视角高精度鞋体结构地图',
+    items: [
+      '每个已上传角度分别分析轮廓、区域、颜色与纹理强度，再以左外侧作为主设计画布汇总',
+      '结构分析由96×72提升到224×168，工作图最长边由1400提升到1800像素',
+      '设计端只读取一份精简结构证据和一份材质分区，避免重复边界互相覆盖',
+    ],
+  },
+  {
     version: 'V3.29', date: '2026-09-21', title: '原鞋立体纹路成为可设计结构语言',
     items: [
       '修复只有抽到“骨架路径主导”才会考虑原鞋浮雕纹路的问题；重复凸条、锯齿、沟槽、模压带和实体骨架会先作为一个结构特色家族识别。',
@@ -1935,7 +1943,7 @@ function draftSeed(
 
 async function compressImage(file: File): Promise<File> {
   const bitmap = await createImageBitmap(file);
-  const ratio = Math.min(1, 1400 / Math.max(bitmap.width, bitmap.height));
+  const ratio = Math.min(1, 1800 / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(bitmap.width * ratio);
   canvas.height = Math.round(bitmap.height * ratio);
@@ -3160,7 +3168,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       return item.status === 'ready' && Boolean(item.imageUrl) && sameOriginalFile(historicalOriginal, currentLeftOriginal);
     }).slice(0, 24);
     let targetStructure: PhotoGroupSignal | undefined;
-    try { targetStructure = await analyzeTargetShoeStructure(originals.map(item => item.file)); } catch { /* generation still reads the original images directly */ }
+    try { targetStructure = await analyzeTargetShoeStructure(originals); } catch { /* generation still reads the original images directly */ }
     const historicalVisualMetrics = await Promise.allSettled(comparableDrafts.map(async item => ({
       changeMask: await designChangeMask(currentLeftOriginal, item.imageUrl as string),
       colorSignature: await designAccentColorSignature(item.imageUrl as string),

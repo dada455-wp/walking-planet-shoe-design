@@ -1,6 +1,6 @@
 'use client';
 
-import type { PhotoColorSignal, PhotoGroupSignal, PhotoRegionSignal, ShoeRegionId } from './design-dna';
+import type { PhotoColorSignal, PhotoGroupSignal, PhotoRegionSignal, PhotoViewSignal, ShoeRegionId } from './design-dna';
 
 export async function readJsonResponse<T>(response: Response): Promise<T> {
   const raw = await response.text();
@@ -79,30 +79,40 @@ function addPixel(value: PixelStats, hex: string, light: number, saturation: num
   if ((horizontalDiff || 0) > .12 && (verticalDiff || 0) > .12) value.speckles += 1;
 }
 
-export async function extractPhotoStructure(blobs: Blob[]): Promise<PhotoGroupSignal> {
-  const overall = stats(), structure = stats(), regions = new Map(regionIds.map(id => [id, stats()]));
-  let aspectRatio = .45, upperPixels = 0, structureFound = false;
-  for (const blob of blobs.slice(0, 5)) {
+type StructurePhoto = Blob | { viewId: string; file: Blob };
+const ANALYSIS_WIDTH = 224;
+const ANALYSIS_HEIGHT = 168;
+function photoInput(value: StructurePhoto, index: number) {
+  return value instanceof Blob ? { viewId: `photo_${index + 1}`, file: value } : value;
+}
+
+export async function extractPhotoStructure(inputs: StructurePhoto[]): Promise<PhotoGroupSignal> {
+  const overall = stats();
+  const viewSignals: PhotoViewSignal[] = [];
+  for (const [photoIndex, input] of inputs.slice(0, 5).entries()) {
+    const { viewId, file } = photoInput(input, photoIndex);
+    const blob = file;
     const bitmap = await createImageBitmap(blob).catch(() => undefined);
     if (!bitmap) continue;
     try {
-      const width = 96, height = 72, canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+      const width = ANALYSIS_WIDTH, height = ANALYSIS_HEIGHT, canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
       const ctx = canvas.getContext('2d', { willReadFrequently: true }); if (!ctx) continue;
       ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, width, height); ctx.drawImage(bitmap, 0, 0, width, height);
       const data = ctx.getImageData(0, 0, width, height).data;
+      const structure = stats(), regions = new Map(regionIds.map(id => [id, stats()]));
+      let upperPixels = 0;
       let minX = width, maxX = -1, minY = height, maxY = -1;
       const visible = (index: number) => data[index + 3] >= 128 && !(data[index] > 242 && data[index + 1] > 242 && data[index + 2] > 242);
-      for (let index = 0; index < data.length; index += 16) {
+      for (let index = 0; index < data.length; index += 8) {
         if (!visible(index)) continue;
         const pixel = index / 4, x = pixel % width, y = Math.floor(pixel / width);
         minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
       }
       if (maxX <= minX || maxY <= minY) continue;
       const boxWidth = maxX - minX + 1, boxHeight = maxY - minY + 1;
-      const useForStructure = !structureFound;
-      if (useForStructure) { aspectRatio = boxHeight / boxWidth; structureFound = true; }
+      const aspectRatio = boxHeight / boxWidth;
       let leftMin = height, leftMax = -1, rightMin = height, rightMax = -1;
-      for (let index = 0; index < data.length; index += 16) {
+      for (let index = 0; index < data.length; index += 8) {
         if (!visible(index)) continue;
         const pixel = index / 4, x = pixel % width, y = Math.floor(pixel / width), u = (x - minX) / Math.max(1, boxWidth - 1);
         if (u < .22) { leftMin = Math.min(leftMin, y); leftMax = Math.max(leftMax, y); }
@@ -110,28 +120,30 @@ export async function extractPhotoStructure(blobs: Blob[]): Promise<PhotoGroupSi
       }
       const leftSpan = leftMax >= leftMin ? leftMax - leftMin : boxHeight, rightSpan = rightMax >= rightMin ? rightMax - rightMin : boxHeight;
       const toeAtLeft = leftSpan <= rightSpan;
-      for (let index = 0; index < data.length; index += 16) {
+      for (let index = 0; index < data.length; index += 8) {
         if (!visible(index)) continue;
         const r = data[index], g = data[index + 1], b = data[index + 2], max = Math.max(r, g, b), min = Math.min(r, g, b);
         const pixel = index / 4, x = pixel % width, y = Math.floor(pixel / width);
         const u = (x - minX) / Math.max(1, boxWidth - 1), longitudinal = toeAtLeft ? u : 1 - u, vertical = (y - minY) / Math.max(1, boxHeight - 1);
         const region: ShoeRegionId = vertical > .82 ? 'sole' : longitudinal < .2 ? 'toe' : longitudinal < .4 ? 'forefoot' : longitudinal < .65 ? 'midfoot' : longitudinal < .82 ? 'quarter' : 'heel';
         const light = (r + g + b) / 765, saturation = max ? (max - min) / max : 0, hex = quantizedHex(r, g, b);
-        const left = index >= 16 && Math.floor((index - 16) / 4 / width) === y && visible(index - 16) ? (Math.abs(r - data[index - 16]) + Math.abs(g - data[index - 15]) + Math.abs(b - data[index - 14])) / 765 : undefined;
-        const aboveIndex = index - width * 16;
+        const leftIndex = index - 8;
+        const left = leftIndex >= 0 && Math.floor(leftIndex / 4 / width) === y && visible(leftIndex) ? (Math.abs(r - data[leftIndex]) + Math.abs(g - data[leftIndex + 1]) + Math.abs(b - data[leftIndex + 2])) / 765 : undefined;
+        const aboveIndex = index - width * 8;
         const above = aboveIndex >= 0 && visible(aboveIndex) ? (Math.abs(r - data[aboveIndex]) + Math.abs(g - data[aboveIndex + 1]) + Math.abs(b - data[aboveIndex + 2])) / 765 : undefined;
         addPixel(overall, hex, light, saturation, left, above);
-        if (useForStructure) {
-          addPixel(structure, hex, light, saturation, left, above); addPixel(regions.get(region)!, hex, light, saturation, left, above);
-          if (vertical < .35) upperPixels += 1;
-        }
+        addPixel(structure, hex, light, saturation, left, above); addPixel(regions.get(region)!, hex, light, saturation, left, above);
+        if (vertical < .35) upperPixels += 1;
       }
+      const structureBase = signalOf(structure);
+      const candidate = aspectRatio > .62 && upperPixels / Math.max(1, structure.count) > .18 ? 'high_top' : structureBase.edgeDensity > .24 ? 'technical_layered' : aspectRatio < .4 ? 'low_profile' : 'balanced';
+      const regionSignals: PhotoRegionSignal[] = regionIds.map(region => ({ region, ...signalOf(regions.get(region)!), coverage: structure.count ? regions.get(region)!.count / structure.count * 100 : 0 }));
+      viewSignals.push({ viewId, colors: structureBase.colors, brightness: structureBase.brightness, saturation: structureBase.saturation, contrast: structureBase.contrast, regions: regionSignals, silhouette: { aspectRatio, upperCoverage: upperPixels / Math.max(1, structure.count), edgeDensity: structureBase.edgeDensity, candidate } });
     } finally { bitmap.close(); }
   }
-  const base = signalOf(overall), structureBase = signalOf(structure);
-  const candidate = aspectRatio > .62 && upperPixels / Math.max(1, structure.count) > .18 ? 'high_top' : structureBase.edgeDensity > .24 ? 'technical_layered' : aspectRatio < .4 ? 'low_profile' : 'balanced';
-  const regionSignals: PhotoRegionSignal[] = regionIds.map(region => ({ region, ...signalOf(regions.get(region)!), coverage: structure.count ? regions.get(region)!.count / structure.count * 100 : 0 }));
-  return { colors: base.colors, brightness: base.brightness, saturation: base.saturation, contrast: base.contrast, regions: regionSignals, silhouette: { aspectRatio, upperCoverage: upperPixels / Math.max(1, structure.count), edgeDensity: structureBase.edgeDensity, candidate } };
+  const base = signalOf(overall);
+  const primary = viewSignals.find(view => view.viewId === 'left_outer') || viewSignals[0];
+  return { colors: base.colors, brightness: base.brightness, saturation: base.saturation, contrast: base.contrast, regions: primary?.regions || [], silhouette: primary?.silhouette, analysisResolution: { width: ANALYSIS_WIDTH, height: ANALYSIS_HEIGHT }, views: viewSignals };
 }
 
 async function photoSignals(keys: string[]) {
@@ -143,7 +155,7 @@ async function photoSignals(keys: string[]) {
   return extractPhotoStructure(blobs);
 }
 
-export async function analyzeTargetShoeStructure(files: File[]) { return extractPhotoStructure(files); }
+export async function analyzeTargetShoeStructure(photos: Array<{ viewId: string; file: File }>) { return extractPhotoStructure(photos); }
 
 export async function analyzeLibraryPhotos(entryId: string, onProgress: (message: string) => void) {
   onProgress('正在读取照片并提炼渐变、做旧、喷点、笔触、遮罩与部位结构…');

@@ -50,6 +50,17 @@ export type PhotoGroupSignal = {
   contrast: number;
   regions?: PhotoRegionSignal[];
   silhouette?: { aspectRatio: number; upperCoverage: number; edgeDensity: number; candidate: 'high_top' | 'low_profile' | 'technical_layered' | 'balanced' };
+  analysisResolution?: { width: number; height: number };
+  views?: PhotoViewSignal[];
+};
+export type PhotoViewSignal = {
+  viewId: string;
+  colors: PhotoColorSignal[];
+  brightness: number;
+  saturation: number;
+  contrast: number;
+  regions: PhotoRegionSignal[];
+  silhouette: NonNullable<PhotoGroupSignal['silhouette']>;
 };
 export type PhotoSignals = {
   design: PhotoGroupSignal;
@@ -100,7 +111,18 @@ export function targetShoeStructurePrompt(signal: PhotoGroupSignal) {
 export function targetShoeStructureEvidence(signal: PhotoGroupSignal) {
   const type = shoeType('', signal);
   const regions = (signal.regions || []).filter(item => item.region !== 'sole' && item.coverage >= 4).sort((a, b) => b.coverage - a.coverage).slice(0, 4);
-  return `当前上传原鞋结构：${type}；轮廓高宽比 ${signal.silhouette?.aspectRatio.toFixed(2) || '未确认'}；主要可见部位：${regions.map(item => `${regionLabels[item.region]}约${Math.round(item.coverage)}%`).join('、') || '按左外侧原图裁片判断'}`;
+  const views = signal.views || [];
+  const resolution = signal.analysisResolution ? `${signal.analysisResolution.width}×${signal.analysisResolution.height}` : '基础精度';
+  const viewLabels: Readonly<Record<string, string>> = { left_outer: '左外侧', left_inner: '左内侧', pair_heels: '后跟', pair_45: '45°', pair_top: '俯视' };
+  const supplied = views.map(view => viewLabels[view.viewId] || view.viewId).join('、');
+  const detailed = views
+    .filter(view => ['left_outer', 'left_inner', 'pair_heels', 'pair_top'].includes(view.viewId))
+    .map(view => {
+      const active = view.regions.filter(item => item.region !== 'sole' && item.coverage >= 5).sort((a, b) => b.edgeDensity - a.edgeDensity)[0];
+      return `${viewLabels[view.viewId] || view.viewId}${active ? `的${regionLabels[active.region]}纹理较强` : '已核对轮廓'}`;
+    })
+    .join('、');
+  return `当前上传原鞋结构：${type}；已逐张分析${views.length || 1}个视角（${supplied || '左外侧'}，${resolution}）；轮廓高宽比 ${signal.silhouette?.aspectRatio.toFixed(2) || '未确认'}；左外侧主要可见部位：${regions.map(item => `${regionLabels[item.region]}约${Math.round(item.coverage)}%`).join('、') || '按原图裁片判断'}${detailed ? `；跨视角核对：${detailed}` : ''}`;
 }
 
 export function strapPhotoPrefilter(signal?: PhotoGroupSignal) {

@@ -286,17 +286,22 @@ test('unanalysed uploads cannot be enabled through status or editor endpoints', 
 
 function installPhotoSamplingDom(textured = false) {
   globalThis.createImageBitmap = async () => ({ width: 2, height: 2, close() {} });
-  const pixels = new Uint8ClampedArray(96 * 72 * 4);
-  for (let index = 0; index < pixels.length; index += 4) pixels.set([255, 255, 255, 255], index);
-  for (let y = 22; y <= 56; y++) for (let x = 8; x <= 87; x++) {
-    const index = (y * 96 + x) * 4;
-    const color = textured && (Math.floor(x / 4) + Math.floor(y / 4)) % 2 ? [224, 96, 32, 255] : x > 60 ? [224, 96, 32, 255] : [96, 112, 128, 255];
-    pixels.set(color, index);
-  }
-  globalThis.document = { ['createElement']: () => ({
-    width: 0, height: 0,
-    getContext: () => ({ fillStyle: '', fillRect() {}, drawImage() {}, getImageData: () => ({ data: pixels }) }),
-  }) };
+  globalThis.document = { ['createElement']: () => {
+    const canvas = {
+      width: 0, height: 0,
+      getContext: () => ({ fillStyle: '', fillRect() {}, drawImage() {}, getImageData: () => {
+        const pixels = new Uint8ClampedArray(canvas.width * canvas.height * 4);
+        for (let index = 0; index < pixels.length; index += 4) pixels.set([255, 255, 255, 255], index);
+        for (let y = Math.round(canvas.height * .3); y <= Math.round(canvas.height * .78); y++) for (let x = Math.round(canvas.width * .08); x <= Math.round(canvas.width * .91); x++) {
+          const index = (y * canvas.width + x) * 4;
+          const color = textured && (Math.floor(x / 5) + Math.floor(y / 5)) % 2 ? [224, 96, 32, 255] : x > canvas.width * .63 ? [224, 96, 32, 255] : [96, 112, 128, 255];
+          pixels.set(color, index);
+        }
+        return { data: pixels };
+      } }),
+    };
+    return canvas;
+  } };
 }
 
 test('client detects obvious mottled and speckled surface treatment from photo pixels', async () => {
@@ -305,6 +310,21 @@ test('client detects obvious mottled and speckled surface treatment from photo p
   const midfoot = signal.regions.find((item) => item.region === 'midfoot');
   assert.ok(midfoot.technique.speckle > .1);
   assert.ok(midfoot.technique.distress > .2);
+});
+
+test('target shoe analysis keeps every supplied view at the higher analysis resolution', async () => {
+  installPhotoSamplingDom(true);
+  const signal = await client.analyzeTargetShoeStructure([
+    { viewId: 'left_outer', file: new Blob(['outer']) },
+    { viewId: 'left_inner', file: new Blob(['inner']) },
+    { viewId: 'pair_heels', file: new Blob(['heels']) },
+    { viewId: 'pair_top', file: new Blob(['top']) },
+  ]);
+  assert.deepEqual(signal.analysisResolution, { width: 224, height: 168 });
+  assert.deepEqual(signal.views.map((view) => view.viewId), ['left_outer', 'left_inner', 'pair_heels', 'pair_top']);
+  assert.equal(signal.views.every((view) => view.regions.length === 6), true);
+  assert.match(core.targetShoeStructureEvidence(signal), /逐张分析4个视角/);
+  assert.match(core.targetShoeStructureEvidence(signal), /224×168/);
 });
 
 test('client reads project photos, sends extracted signals, and handles split completion events', async () => {
