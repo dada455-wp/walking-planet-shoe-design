@@ -24,9 +24,12 @@ test('each design card can revise only its own left-outer master in place', () =
   assert.match(page, /只修改这款左外侧主图并在原位置替换/);
 });
 
-test('compact design cards open their own finished views in one click', () => {
-  assert.match(page, /onClick=\{\(\) => \{ selectDraft\(item\.id\); if \(item\.imageUrl\) setCenterTab\('views'\); \}\}/);
-  assert.match(page, /点击查看五视图/);
+test('compact cards zoom the master while a separate button opens finished views', () => {
+  assert.match(page, /onClick=\{\(\) => selectDraft\(item\.id\)\}/);
+  assert.match(page, /setZoom\(\{ src: item\.imageUrl!, label: `\$\{item\.name\} · 左外侧` \}\)/);
+  assert.match(page, /className="sf4-card-view-button" type="button" disabled=\{!item\.imageUrl\}/);
+  assert.match(page, /selectDraft\(item\.id\); setCenterTab\('views'\)/);
+  assert.match(page, /点击主图放大检查/);
   assert.match(page, /className="sf4-card-revise" onClick=\{\(event\) => event\.stopPropagation\(\)\}/);
   assert.doesNotMatch(page, /className="sf4-card-views-grid"/);
   assert.match(workflowCss, /\.sf4-grid\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);

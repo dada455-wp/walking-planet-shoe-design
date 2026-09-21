@@ -310,6 +310,14 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.34', date: '2026-09-21', title: '主图放大与五视图入口分开',
+    items: [
+      '设计列表保留紧凑小卡片，点击主图直接放大当前设计稿供人工检查',
+      '每款卡片保留独立“查看五视图”按钮，只有点击该按钮才进入对应鞋款的成品视图',
+      '点击卡片其他位置只选中当前设计，不自动跳转；修改、开始、暂停和删除继续独立操作',
+    ],
+  },
+  {
     version: 'V3.33', date: '2026-09-21', title: '恢复紧凑设计卡片并一键查看五视图',
     items: [
       '设计稿列表恢复原有三列小卡片布局，移除卡片内占空间的五视图缩略图',
@@ -4284,7 +4292,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 <div>
                   <span>页面 02 / 设计方案</span>
                   <h2 id="designs-page-title">选择设计稿</h2>
-                  <p>每款显示一张左鞋外侧主图；点击已生成的设计卡片，直接查看这双鞋的成品视图。</p>
+                  <p>点击主图可直接放大检查；查看本款五视图请使用卡片下方的独立按钮。</p>
                 </div>
                 <Button variant="outline" onClick={() => setCenterTab('materials')}>返回材质选择</Button>
               </div>
@@ -4304,20 +4312,16 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                     {drafts.map((item) => (
                       <article
                         className={`${item.id === d?.id ? 'active' : ''} ${item.status} ${pausedDraftIds.includes(item.id) ? 'paused' : ''}`}
-                        onClick={() => { selectDraft(item.id); if (item.imageUrl) setCenterTab('views'); }}
-                        onKeyDown={(event) => {
-                          if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
-                            event.preventDefault();
-                            selectDraft(item.id);
-                            if (item.imageUrl) setCenterTab('views');
-                          }
-                        }}
-                        tabIndex={item.imageUrl ? 0 : undefined}
+                        onClick={() => selectDraft(item.id)}
                         key={item.id}
                       >
                           <GeneratedImage
                             src={item.imageUrl}
                             label={`${item.name}左鞋外侧主图`}
+                            onZoom={item.imageUrl ? () => {
+                              setActiveId(item.id);
+                              setZoom({ src: item.imageUrl!, label: `${item.name} · 左外侧` });
+                            } : undefined}
                           />
                           <div className="sf4-card-copy">
                             <span>{item.id} · 第 {item.batch} 批{item.revised ? ' · 修改稿' : ''}</span>
@@ -4342,7 +4346,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                                         ? '等待进入生成队列'
                                         : '已发送中转站，网站会持续等待最多 15 分钟'}
                               </b>
-                              {item.status === 'ready' && <em><FileImage /> 点击查看五视图</em>}
+                              {item.status === 'ready' && <em><Maximize2 /> 点击主图放大检查</em>}
                             </div>
                             {item.status === 'error' && item.failureMessage && (
                               <small title={item.failureMessage}>{item.failureMessage}</small>
@@ -4372,6 +4376,9 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                           </details>
                         )}
                         <div className="sf4-card-actions">
+                          <button className="sf4-card-view-button" type="button" disabled={!item.imageUrl} onClick={(event) => { event.stopPropagation(); selectDraft(item.id); setCenterTab('views'); }}>
+                            <FileImage />查看五视图
+                          </button>
                           <button type="button" onClick={(event) => { event.stopPropagation(); startDraft(item); }}>
                             <Play />{item.status === 'error' ? '重试' : pausedDraftIds.includes(item.id) ? '继续' : '开始'}
                           </button>
