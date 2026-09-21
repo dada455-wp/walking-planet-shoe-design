@@ -310,6 +310,14 @@ const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
 const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
   {
+    version: 'V3.29', date: '2026-09-21', title: '原鞋立体纹路成为可设计结构语言',
+    items: [
+      '修复只有抽到“骨架路径主导”才会考虑原鞋浮雕纹路的问题；重复凸条、锯齿、沟槽、模压带和实体骨架会先作为一个结构特色家族识别。',
+      '每稿随机采用纹路主导、纹路辅助或纹路导向：可以沿凸起实体表面喷、画、分段配色或做渐变，也可以保留原色但让主构图回应其方向、疏密与节奏。',
+      '纹路设计只落在真实凸起表面，保留凹槽、缝隙、交叠、厚度及下方网面，禁止把立体纹路抹平成普通色块。',
+    ],
+  },
+  {
     version: 'V3.28', date: '2026-09-20', title: '鞋舌、拉环与整块领口皮片不可修改遮罩',
     items: [
       '整片鞋舌（含标签、边缘与车线）、所有后跟拉环／提带／顶部延伸，以及直接构成鞋口的整块软包领口皮片统一为不可修改遮罩。',
@@ -1775,10 +1783,10 @@ function draftSeed(
     synthetic: '合成革可承担完整色面与图形，保留裁片结构',
     leather: '天然皮革可承担完整设计，保留皮纹、接缝与材质感',
     suede: '麂皮仅限小面积低覆盖处理，先做实物试样',
-    film: 'TPU／薄膜实体覆件可设计，保留透明度、开口与厚度',
-    rubber: '非接地橡胶／硅胶覆件可设计，保留边缘与厚度',
+    film: 'TPU／薄膜实体覆件及重复凸纹可沿真实结构喷画，保留透明度、凹槽、开口与厚度',
+    rubber: '非接地橡胶／硅胶覆件及浮雕纹路可沿凸起表面设计，保留凹槽、边缘与厚度',
     foam: '仅设计非接地中底侧墙，接地外底与底纹保持原样',
-    composite: '实体骨架与开放网面分开处理，网面只作低覆盖延伸',
+    composite: '实体骨架／重复立体纹路与开放网面分开处理；凸起实体可沿纹路喷画，网面只作低覆盖延伸',
   };
   const materialBrief = selectedMaterialEntries.map((item) => `${item.name}：${conciseMaterialRule[item.id] || '按原材质边界制作'}`).join('；');
   let fingerprint = '', name = '', dna = '';
@@ -1879,8 +1887,10 @@ function draftSeed(
       : '';
     const compositionBaseKey = compositionIdentity.baseKey || compositionIdentity.key.split('::')[0];
     const cageParticipation = compositionBaseKey === 'structural-cage-lead'
-      ? '骨架角色=主导；把整组实体支撑条组织成连续路径，并在骨架外建立辅助关系。'
-      : '骨架角色=非主导；保持原样，或只在主构图真实跨过处局部参与。';
+      ? '立体纹路角色=主导；先识别重复凸条、锯齿、沟槽、模压带或实体骨架，把整组真实凸起表面作为连续主路径，可逐段喷画、交替配色、方向渐变或局部图形，并在纹路外建立辅助关系。'
+      : (index + batch) % 2 === 0
+        ? '立体纹路角色=辅助；先识别重复凸条、锯齿、沟槽、模压带或实体骨架，选择相连的部分真实凸起表面沿原节奏喷画、分段配色或承接主构图；不平均逐条换色。'
+        : '立体纹路角色=导向；先识别重复凸条、锯齿、沟槽、模压带或实体骨架，可保留原色，但主构图必须顺应、切入或反向对照其方向、疏密和节奏，不能把这些结构当作普通平面忽略。';
     const compositionBrief = `亮点必须来自风格意义形成的设计巧思，不得把制作效果当成亮点。主设计动作=${compositionIdentity.name}/${compositionIdentity.interventionFamily}；${compositionIdentity.instruction}。结构不适配时=${compositionIdentity.fallback}。远看有记忆点，中距离有构图与颜色关系，近看细节来自真实结构。`;
     const signatureRequirement = compositionIdentity.allowsColorOnly || compositionIdentity.graphicFreeCompletion
       ? '本稿可以不增加独立图案，但必须完整实现指定的面积、比例、边界、Logo关系、表面层级或负形关系；这是整体设计，不是普通逐片换色，也禁止为证明“有设计”再追加泼墨和飞溅。'

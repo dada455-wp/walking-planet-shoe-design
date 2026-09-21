@@ -41,7 +41,7 @@ MASTER PRODUCTION BOUNDARY:
 - Protected: lining, metal hardware, medial surfaces, ground-contact outsole and tread.
 - Eligible when selected by the task: leather, closed textile, synthetic panels, solid non-metal cages/overlays, non-ground-contact rubber and sidewall, plus recognizable non-metal Logos and wordmarks. Preserve their exact geometry, text identity, grain, fibers, holes, stitching and relief.
 - Execute the assigned main action at full readable scale on one coherent footprint. Except for MINIMAL-PRECISION, a tiny accent, thin outline, cautious recolor or uniform whole-upper wash is incomplete. Unselected eligible surfaces may remain original.
-- A connected cage is one family: make it dominant only for a cage-led task; otherwise keep it original except where the actual main composition crosses it. Gesture effects appear only when the task explicitly allows them.
+- Before composing, identify any repeated raised solid ridges, zigzags, grooves, molded bands or cage strips as one EXISTING STRUCTURAL-SIGNATURE family. Follow the task card's dominant, supporting or guide-only role: paint/spray only on their real raised surfaces, preserve every ridge, recess, gap, overlap and underlying mesh, and never flatten the rhythm into a plain panel. Gesture effects appear only when the task explicitly allows them.
 - Return one image on pure white with no caption, label or watermark.
 `;
 

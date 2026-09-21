@@ -76,7 +76,7 @@ test('physical rules stay in one production boundary and do not choose creativit
   assert.match(route, /Position never changes this protection/);
   assert.match(route, /Eligible when selected by the task/);
   assert.match(route, /Execute the assigned main action at full readable scale/);
-  assert.match(route, /A connected cage is one family/);
+  assert.match(route, /repeated raised solid ridges, zigzags, grooves, molded bands or cage strips/);
   assert.match(route, /OPEN-MESH LIMIT/);
   assert.match(page, /设计者确认材质=/);
   assert.match(page, /这是整体设计，不是普通逐片换色/);

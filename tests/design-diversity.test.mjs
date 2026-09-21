@@ -59,5 +59,9 @@ test('generation compares history and retries twice when a result is weak or vis
   assert.match(page, /自动差异化重做未返回，已保留当前成图/);
   assert.doesNotMatch(page, /构图区域或实际强调色过于相似，已拒收/);
   assert.match(route, /MASTER DESIGN TASK/);
-  assert.match(route, /make it dominant only for a cage-led task/i);
+  assert.match(route, /EXISTING STRUCTURAL-SIGNATURE family/);
+  assert.match(route, /dominant, supporting or guide-only role/);
+  for (const role of ['立体纹路角色=主导', '立体纹路角色=辅助', '立体纹路角色=导向'])
+    assert.match(page, new RegExp(role));
+  assert.match(page, /凸起实体可沿纹路喷画/);
 });
