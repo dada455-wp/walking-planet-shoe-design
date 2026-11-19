@@ -1,0 +1,4 @@
+export const DESIGN_PAGE_SIZE=12;
+export function designPage<T extends {id:string;batch?:number}>(drafts:readonly T[],batch:string,page:number){const filtered=batch==='all'?drafts:drafts.filter(d=>String(d.batch||0)===batch),pages=Math.max(1,Math.ceil(filtered.length/DESIGN_PAGE_SIZE)),current=Math.min(Math.max(0,page),pages-1);return{items:filtered.slice(current*DESIGN_PAGE_SIZE,(current+1)*DESIGN_PAGE_SIZE),total:filtered.length,pages,page:current};}
+export function pageForDraft(drafts:readonly {id:string;batch?:number}[],id:string){return Math.max(0,Math.floor(drafts.findIndex(d=>d.id===id)/DESIGN_PAGE_SIZE));}
+export function locateDesign(drafts:readonly {id:string;batch?:number}[],id:string,batch:string){const filtered=batch==='all'?drafts:drafts.filter(d=>String(d.batch||0)===batch);return filtered.some(d=>d.id===id)?{batch,page:pageForDraft(filtered,id)}:{batch:'all',page:pageForDraft(drafts,id)};}

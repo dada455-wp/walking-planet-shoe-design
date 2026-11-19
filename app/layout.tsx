@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'SOLE/FORM · 鞋类定制设计工作台',
-  description: 'V3.34 · 设计主图放大与五视图入口分开',
+  description: 'V3.52 · 宽厚鞋帮识别与强制完整设计',
 };
 
 export default function RootLayout({

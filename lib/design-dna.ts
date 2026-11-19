@@ -1,7 +1,7 @@
 import { parseDesignDna, sourceCategories, type DesignDna, type RegionStrategy } from './library-dna';
 
 export type DesignDNA = {
-  version: 1 | 2 | 3;
+  version: 1 | 2 | 3 | 4 | 5;
   mode: 'paired' | 'design_only';
   referenceType: 'shoe' | 'cross_category';
   summary: string;
@@ -25,7 +25,7 @@ export type DesignDNA = {
 };
 
 export type PhotoColorSignal = { hex: string; percent: number };
-export type ShoeRegionId = 'toe' | 'forefoot' | 'midfoot' | 'quarter' | 'heel' | 'sole';
+export type ShoeRegionId = 'toe' | 'forefoot' | 'midfoot' | 'quarter' | 'heel' | 'sidewall' | 'sole';
 export type PhotoRegionSignal = {
   region: ShoeRegionId;
   colors: PhotoColorSignal[];
@@ -52,6 +52,7 @@ export type PhotoGroupSignal = {
   silhouette?: { aspectRatio: number; upperCoverage: number; edgeDensity: number; candidate: 'high_top' | 'low_profile' | 'technical_layered' | 'balanced' };
   analysisResolution?: { width: number; height: number };
   views?: PhotoViewSignal[];
+  sourceImageCount?: number;
 };
 export type PhotoViewSignal = {
   viewId: string;
@@ -105,7 +106,7 @@ function shoeType(text: string, signal: PhotoGroupSignal) {
 }
 
 export function targetShoeStructurePrompt(signal: PhotoGroupSignal) {
-  return `${targetShoeStructureEvidence(signal)}。必须先以原始左外侧图建立互斥表面地图，分清保护区、受限辅助网面和可选主设计实体表面；再按介入方法建立整体设计版图。除精准极简外，版图必须包含一个完整大主场或长路径，并联动必要辅助表面，不能只做少量颜色变化。网面不作主画布；相邻主设计到达网面时可用局部低覆盖薄喷或稀疏手绘自然延续，避免突兀空白，同时保持原底色和网孔纹理占主导。高帮低帮与鞋帮厚薄只影响主场选择，不要求全部表面修改。按当前鞋型的真实裁片、曲率、折弯、Logo 和材料边界重新分配历史部位基因；参考鞋型不同则保留关系、舍弃不匹配落位。`;
+  return `${targetShoeStructureEvidence(signal)}。把七个纵向部位只当作找图证据，不当作材质识别结果或设计遮罩。原图本身是裁片、接缝、材质、底色与保护区的唯一依据；粗分析不能授权换材、改底色或扩大边界。先结合全部视图逐面确认锁定层、可设计实体层、条件参与层及真实连续关系；再按本稿覆盖强度建立一张动态构图关系图：一个主锚点承担完整焦点、Logo与承载面关系或长路径，连续节点与回声节点只在构图需要时出现。点睛、单主面、局部分组、跨区联动和长幅全景都可成为完整方案；未进入构图、不确定、材质不匹配和保护表面保持原材质、底色、纹理、光泽、Logo与边界。鞋头、后跟、骨架与鞋帮不再分别追加FRONT、REAR、LOWER任务。参考鞋只转译主辅比例、方向、色彩关系和连续机制，不移植部位。`;
 }
 
 export function targetShoeStructureEvidence(signal: PhotoGroupSignal) {
@@ -122,7 +123,18 @@ export function targetShoeStructureEvidence(signal: PhotoGroupSignal) {
       return `${viewLabels[view.viewId] || view.viewId}${active ? `的${regionLabels[active.region]}纹理较强` : '已核对轮廓'}`;
     })
     .join('、');
-  return `当前上传原鞋结构：${type}；已逐张分析${views.length || 1}个视角（${supplied || '左外侧'}，${resolution}）；轮廓高宽比 ${signal.silhouette?.aspectRatio.toFixed(2) || '未确认'}；左外侧主要可见部位：${regions.map(item => `${regionLabels[item.region]}约${Math.round(item.coverage)}%`).join('、') || '按原图裁片判断'}${detailed ? `；跨视角核对：${detailed}` : ''}`;
+  return `当前上传原鞋粗略视觉证据：轮廓候选=${type}，不是鞋型、材质或接缝识别结论；已按比例观察${views.length || 1}个视角（${supplied || '左外侧'}，${resolution}）；轮廓高宽比 ${signal.silhouette?.aspectRatio.toFixed(2) || '未确认'}；左外侧数值分区（仅用于寻找区域）：${regions.map(item => `${regionLabels[item.region]}约${Math.round(item.coverage)}%`).join('、') || '无可靠数值'}${detailed ? `；跨视角粗略证据：${detailed}` : ''}；最终裁片、接缝、材质、底色与保护区必须以原图逐面确认`;
+}
+
+function crossViewEvidence(signal: PhotoGroupSignal) {
+  const views = signal.views || [];
+  if (views.length < 2) return '仅一个可用视图，无法确认跨视图延续关系。';
+  const summaries = views.slice(0, 12).map((view, index) => {
+    const colors = view.colors.slice(0, 3).map(color => `${color.hex} ${color.percent}%`).join(' / ');
+    const active = view.regions.filter(region => region.region !== 'sole' && region.coverage >= 4).sort((a, b) => b.coverage - a.coverage).slice(0, 2);
+    return `视图${index + 1}（${view.viewId}）：${colors}；重点=${active.map(region => regionLabels[region.region]).join('＋') || '低覆盖'}`;
+  });
+  return `已拆分并保持比例分析 ${views.length} 个画面（来源图片 ${signal.sourceImageCount || 1} 张）。${summaries.join('；')}`;
 }
 
 export function strapPhotoPrefilter(signal?: PhotoGroupSignal) {
@@ -131,18 +143,16 @@ export function strapPhotoPrefilter(signal?: PhotoGroupSignal) {
   const thickSole = Boolean(sole && sole.coverage >= 14);
   const largeTread = Boolean(sole && sole.edgeDensity >= .18 && sole.contrast >= .3);
   return {
-    eligible: highTop && thickSole && largeTread,
+    eligible: false,
     highTop,
     thickSole,
     largeTread,
-    note: highTop && thickSole && largeTread
-      ? '照片初筛同时符合高帮、厚底和大纹路；仍须从五视角确认鞋底前半部存在可嵌入绑带的连续凹槽，确认后才可加绑带'
-      : '照片未同时确认高帮、厚底和大纹路，本款禁止增加绑带',
+    note: '照片粗筛不自动授权新增结构绑带。高帮、鞋底厚度与纹路不能证明普通鞋带锚点可行；普通鞋带、前后双带及新增孔完整第二带仅按当前明确动作与实体鞋带合同执行，不能移植参考鞋的孔位或新缝承载片。',
   };
 }
 
 const regionLabels: Record<ShoeRegionId, string> = {
-  toe: '鞋头', forefoot: '前掌外侧', midfoot: '中腰／Logo 区', quarter: '后腰外侧', heel: '外后跟', sole: '鞋底候选区',
+  toe: '鞋头', forefoot: '前掌外侧', midfoot: '中腰／Logo 区', quarter: '后腰外侧', heel: '外后跟', sidewall: '非接地中底侧墙／鞋帮', sole: '接地外底',
 };
 
 function visualTechniqueCandidates(item: PhotoRegionSignal, before?: PhotoRegionSignal) {
@@ -175,11 +185,12 @@ function regionStrategies(signals: PhotoSignals, type: string): RegionStrategy[]
       : item.contrast > .5 ? '局部叠色或分区改色候选；照片未检出明确特殊表面手段，需人工核对'
       : '低覆盖层次与留白候选；照片未检出明确特殊表面手段，需人工核对';
     const transfers: Record<ShoeRegionId, string> = {
-      toe: `保护${type}鞋头前包边并减少设计；鞋头鞋面可按曲率与折弯区转译为一个独立大图案，或延续外侧主设计的新图案`,
+      toe: `保护${type}鞋头前包边；闭合实体鞋头若属于同一表面家族可完整加入主形；开放网面只作局部低覆盖连续，不建立孤立端部装饰`,
       forefoot: `顺应${type}前掌弯折与裁片边缘，避免跨越高磨损正面`,
-      midfoot: `作为左外侧主设计区，按${type}真实裁片、Logo 和材料边界重排`,
+      midfoot: `作为连续表面家族的候选证据；按${type}真实材料、Logo承载面和接缝决定是否成为主场`,
       quarter: `连接中腰与后跟，按${type}后腰裁片控制密度和视觉重心`,
-      heel: `沿用同一主设计语言，可形成新的延续图案，但不改变后跟结构`,
+      heel: `同一实体后包、独立下后跟或侧墙若真实绕向后方，可把同一关系延续到后方中心并在真实接缝结束`,
+      sidewall: `仅在已确认EVA／PU或其他适配实体材质时，把${type}的主形、路径、边缘或密度节奏转译到非接地中底侧墙；保留轮廓、压纹、沟槽和结构分区`,
       sole: '锁定鞋底形状、颜色、纹理和边缘，不把历史成品鞋底变化转译到新鞋',
     };
     return { region: regionLabels[item.region], observed, technique, transfer: transfers[item.region], confidence: item.region === 'sole' ? 'low' : 'medium' };
@@ -210,25 +221,25 @@ export function projectDesignDNA(input: { mode: DesignDNA['mode']; name: string;
   const structured: DesignDna = {
     tier: 'daily', aliases: [], sourceCategories: [source], season: '实时照片参考',
     sourceNote: `${input.mode === 'paired' ? '原鞋＋设计成品' : '单组灵感图'}；${input.note || '未补充说明'}`,
-    evidence: '由本项目直接读取已保存照片，采样非白区域颜色、比例、明暗、饱和度、软硬边变化、局部斑驳、方向差异、鞋体纵向部位与轮廓比例；渐变、遮罩、做旧、喷点和笔触均为视觉工艺候选，材料与实际制作步骤仍需人工核对。',
+    evidence: `由本项目直接读取已保存照片，并对长图中的原鞋、成品、外侧、内侧、俯视与后跟画面分帧保持比例分析；采样非白区域颜色、比例、明暗、饱和度、软硬边变化、局部斑驳、方向差异、鞋体纵向部位与轮廓比例。${crossViewEvidence(input.signals.design)} 渐变、遮罩、做旧、喷点和笔触均为视觉工艺候选，材料与实际制作步骤仍需人工核对。`,
     colors, colorRelation: `${tone}、${intensity}；${colors.map(color => `${color.name}${color.percent}%`).join(' / ')}`,
     colorTension: input.signals.design.contrast > .62 ? 5 : input.signals.design.contrast > .42 ? 4 : input.signals.design.contrast > .25 ? 3 : 2,
     expression, logoStrategy: '先判断 Logo 本体材质；非金属 Logo 是可设计表面，可整面换色、渐变、喷色或描边，大 Logo 可成为主视觉，多字母可逐字母配色；金属 Logo 保留原金属色泽。所有 Logo 保持原位置、轮廓、比例、字形、拼写、顺序、间距、方向、构成数量和识别性，不默认放大。',
     meaning: noteMeaning,
-    transferability: '将采样所得主辅色比例重新映射到左外侧可设计裁片；左内侧、鞋舌、鞋口、内里、鞋底和原鞋结构保持不变，配对视角仅在真实可见外侧延续同一设计状态。',
+    transferability: '把参考作品的主色、辅色、强调色、原色留白比例与构图方向作为同一套关系转译；先形成外侧主叙事，再分别规划前端衔接、俯视可见边缘、后跟收口和允许区域内的内侧弱响应。生成仍遵守当前网站保护区，不因参考图越界而改变原鞋结构。',
     production: `${detectedTechniques.length ? `照片检出的视觉工艺候选：${detectedTechniques.join('、')}` : '照片未检出明确特殊表面手段，以低覆盖改色为候选'}；先核对材料、曲面接缝、遮罩可达性及左右复现，颜料附着、耐折与耐磨必须实鞋试样。`,
     commercialTags: ['项目内照片解构', source, type, tone, intensity], commercialEvidence: '未验证销售、转化或市场表现。',
     shoeType: type, regionStrategies: regions, innovationDirections: innovations,
   };
   return {
-    version: 3, mode: input.mode, referenceType: source === '鞋类' ? 'shoe' : 'cross_category',
+    version: 5, mode: input.mode, referenceType: source === '鞋类' ? 'shoe' : 'cross_category',
     summary: `${input.name}：识别为${type}；项目内照片采样得到${colors.map(color => `${color.name} ${color.percent}%`).join('、')}；完成 ${regions.length} 个鞋部位的视觉与工艺提炼。`,
     confidence: input.mode === 'paired' ? 'medium' : 'low', observedChanges: observed,
-    boundaries: ['原图观察：仅记录照片中可计算的颜色、比例、明暗、饱和度和对比关系。', '网站可用范围：只转译到左外侧允许区域；左内侧和全部锁定区保持上传原鞋。'],
+    boundaries: ['原图观察：仅记录照片中可计算的颜色、比例、明暗、饱和度和对比关系。', '网站适配：本记录只提供照片观察与可迁移关系；目标鞋的部位许可、内侧策略、五视图和固定保护区由统一球鞋规则及当前冻结方案决定，不在参考记录内另定权限。'],
     palette: colors.map(color => `${color.name} ${color.hex} ${color.percent}%`), composition: expression,
     techniques: detectedTechniques.length ? detectedTechniques : ['局部叠色', '低覆盖改色', '保留材质纹理'], materialFit: ['材料类型无法由照片视觉特征可靠确认，制作前需按实鞋分区试样。'],
     emotion: [tone, intensity], cultureElements: [], meaning: noteMeaning,
-    reusablePatterns: [...regions.filter(item => item.region !== '鞋底候选区').slice(0, 5).map(item => `${item.region}：${item.transfer}`), '复用部位之间的主次、呼应、密度和工艺关系，不复制原作品具体图形。'],
+    reusablePatterns: [...regions.filter(item => item.region !== '鞋底候选区').slice(0, 5).map(item => `${item.region}：${item.transfer}`), crossViewEvidence(input.signals.design), '复用部位之间的主次、呼应、密度、方向和配色角色关系，不复制原作品具体图形。'],
     avoidCopying: ['不复制品牌、角色、文字、编号和具体作品图形。', '不把左外侧图案复制到左内侧。'],
     uncertainties: ['鞋头方向、部位分区和鞋型由轮廓比例启发式判断，使用前应结合照片角度人工核对。', '项目内自动解构不推断无法由像素采样确认的文化来源、材料种类和制作参数。', ...input.rules.slice(0, 2).map(rule => `当前启用规则：${rule}`)],
     shoeType: type, regionAnalysis: regions, innovationDirections: innovations, designDna: structured,
@@ -253,7 +264,7 @@ export function parseDesignDNA(content: string, mode: DesignDNA['mode']): Design
   if (!structured || !structured.sourceCategories.length || structured.sourceCategories.some(category => !sourceCategories.includes(category as typeof sourceCategories[number])))
     throw new Error('解构结果的跨品类 DNA 结构不完整：颜色比例、HEX 色值、来源类别或转译信息有误，尚未更新设计库，请重试。');
   const dna: DesignDNA = {
-    version: value.version === 3 ? 3 : value.version === 2 ? 2 : 1, mode, referenceType, summary: string(value.summary),
+    version: value.version === 5 ? 5 : value.version === 4 ? 4 : value.version === 3 ? 3 : value.version === 2 ? 2 : 1, mode, referenceType, summary: string(value.summary),
     confidence: value.confidence === 'high' ? 'high' : value.confidence === 'low' ? 'low' : 'medium',
     observedChanges: list(value.observedChanges), boundaries: list(value.boundaries),
     palette: list(value.palette), composition: string(value.composition),

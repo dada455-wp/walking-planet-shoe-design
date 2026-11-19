@@ -1,8 +1,57 @@
 'use client';
+import {reviewSelectedRegionImage,type RegionImageReview} from '@/lib/selected-region-review';
+import {imageDimensions} from '@/lib/mask-png';
+import {partMaskTransportMode,decodePartEditMask} from '@/lib/part-edit-mask';
+import {DeferredDetails} from '@/components/deferred-details';
+import {SneakerRulebookPanel} from '@/components/sneaker-rulebook-panel';
+import {selectedSidewallExecutionPrompt} from '@/lib/selected-surface-participation';
+import {lockedLiveRuleReferences} from '@/lib/sneaker-rulebook';
+import {AUTOMATIC_PROTECTED_RESTORE_FORMAT,AUTOMATIC_PROTECTED_RESTORE_SIZE,prepareAutomaticProtectedRestore,compositeAutomaticProtectedRestore,protectedRestoreBase,protectedRestoreOriginal,reportProtectedRestore,getProtectedRestoreNotice,PROTECTED_RESTORE_RULE_TEXT} from '@/lib/protected-restore';
+import {ProtectedRestoreStatus} from '@/components/protected-restore-status';
+import {compilePanelAccentsBatch,isPanelAccentPlan} from '@/lib/panel-color-accent';
+import {isPanelColorProgram,isPanelColorPlan} from '@/lib/structural-panel-color';
+import {isVisualExecutionDetail} from '../lib/visual-execution-detail';
+import {compileWholeShoeDesign,isWholeShoeDesignPlan} from '@/lib/whole-shoe-design';
+import {laceMaterialActionIssue,laceMaterialPolicyLabel,laceTreatmentLabels,fixedLaceMaterialContext,laceSettingsHelp} from '@/lib/d-lace-evidence';
+import {executedMethodDna,selectedMethodLabel,type ExecutedMethodDna} from '@/lib/executed-method-dna';
+import {researchDnaPrograms,researchDnaProgramLabel,researchDnaCapabilities} from '@/lib/research-dna';
+
+import {openStyleIntentText,replaceOpenStyleIntentText} from '@/lib/open-style-plan';
+import {DESIGN_REQUEST_REVISION,VISUAL_REFERENCE_POLICY,referenceChoice,referenceIntentText,replaceReferenceChoice,visualReferenceSources,selectedReferencePalette,visualReferenceFields,newMasterSourceFields,visualReferenceInstruction} from '@/lib/visual-reference-policy';
+import {VisualReferencePicker} from '@/components/visual-reference-picker';
+import {DesignDnaMethodPicker} from '@/components/design-dna-method-picker';
+import {compileOriginalLaceMethod} from '@/lib/original-lace-method';
+import {ORIGINAL_LACE_SOURCES} from '@/lib/original-lace-data';
+import {imageRequestQueue} from '@/lib/image-request-queue';
+import {parseRegionDesignIntent} from '@/lib/region-design-intent';
+import { prepareReferenceImagePlan, prepareSelectedReferenceImagePlan, preparedReferenceFile, validateReferenceImagePlan, type ReferenceImagePlan } from '@/lib/reference-image-plan';
+import {compileReferenceTransfer} from '@/lib/reference-transfer-plan';
+import { materialDesignContract } from '@/lib/material-design-contract';
+import { RelayDiagnostics } from '@/components/relay-diagnostics';
+import { emptyRelay, readRelayProfiles, serializeRelayProfiles, type RelaySlot } from '@/lib/relay-profiles';
+import { classifyGenerationFailure, failureKindLabel, generationFailureGuidance, imagePlaceholder, isTransientRelayFailure, RelayGenerationError, type GenerationFailureKind } from '@/lib/generation-failure';
+import { hasRevisedMaster, masterRevisionOf, revisionSurfaceState, viewMasterDesignFields, revisionMaterialRequestFields } from '@/lib/revised-master-authority';
+import { designExpressionSummary } from '@/lib/design-presentation';
+import { createAutomaticMixPicker, resolveExplicitLaceOnlyAction, type AutomaticDesignMix, type AutomaticMixHistory } from '@/lib/automatic-design-mix';
+import {validLaceZones, type LaceEntityPlan, type LaceZonePlan} from '@/lib/lace-entity-plan';
+import type { LaceDesignNeed } from '@/lib/lace-design-need';
+
+import { OriginalDetailReviewDialog, type DetailReviewInput } from '@/components/original-detail-review';
+import { detailEvidenceHash, reviewDisposition, reviewRepairInstruction, type OriginalDetailReview } from '@/lib/original-detail-review';
+import { prepareOriginalDetailEvidence } from '@/lib/original-detail-evidence';
+import { prepareLaceMethodGuide } from '@/lib/lace-method-guide';
+import { APPROVED_LACE_PHOTO_URL } from '@/lib/lace-photo-reference';
 
 import { safeDesignName } from '@/lib/design-export';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useMemo } from 'react';
+import {readWorkspace,readOtherWorkspaces,writeWorkspace,forgetWorkspaceWriter} from '@/lib/workspace-storage';
+import {capturePageLeftImages,savePageLeftImages,clearSavedPageLeftImages,leftExportFolderName,pageLeftExportBlockReason,type DirectoryPickerWindow,type PendingPageLeftExport} from '@/lib/page-left-export';
+import {WorkspaceTransferDialog} from '@/components/workspace-transfer-dialog';
+import {mergeTransferredWorkspace,type TransferWorkspace} from '@/lib/workspace-transfer';
+import {newLibraryReadState,readLibrary} from '@/lib/library-refresh';
+import {designPage,locateDesign} from '@/lib/draft-pagination';
+import {DesignThumbnail} from '@/components/design-thumbnail';
 import {
   BookOpen,
   Check,
@@ -58,47 +107,130 @@ import {
   type AccountInfo,
 } from '@/components/internal-access';
 import type { LibraryEntry } from '@/lib/library-db';
+import { analysisSha256, parseShoePhotoAnalysis, type ShoePhotoAnalysis } from '@/lib/shoe-photo-analysis';
 import { uploadLibraryPhotos, analyzeLibraryPhotos, analyzeTargetShoeStructure, readJsonResponse } from '@/lib/library-client';
 import { targetShoeStructureEvidence, type PhotoGroupSignal } from '@/lib/design-dna';
-import { originalViews, finishedViews, validOriginalSet, uploadedViewId, snapshotOriginals, planDesignImages, planBatchUploads, boundaryNotice, VIEW_CONTRACT_VERSION, draftViewLabels, isCurrentDraft, resetBoundaryChecks, leftInnerNeedsRendering, type BoundaryCheck, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
+import { originalViews, finishedViews, validOriginalSet, validMasterOriginalSet, uploadedViewId, snapshotOriginals, snapshotMasterOriginals, fiveViewOriginalsNotice, supplementMasterOriginals, planDesignImages, planBatchUploads, boundaryNotice, VIEW_CONTRACT_VERSION, draftViewLabels, isCurrentDraft, canUpgradeFiveViewDraft, resetBoundaryChecks, leftInnerNeedsRendering, innerSourceKey, innerAuthorityRevisionCurrent, readyInnerDesign, viewSourcesStillCurrent, settleViewRun, revisionSourcesStillCurrent, buildRevisionInstruction, type BoundaryCheck, type OriginalViewId, type OriginalPhoto } from '@/lib/design-views';
 import { compareSilhouettes, foregroundSilhouette } from '@/lib/design-geometry';
-import { changeMaskCoverage, changeMaskSimilarity } from '@/lib/design-diversity';
-import { buildBatchStylePlan, buildBatchSupportingStylePlan, decideOptionalStyleSymbol, designCreationMode, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
-import { buildBatchColorPlan, colorDnaFamilyKey, compactColorDnaPrompt, colorDistributionSimilarity, type ColorDna, type ShoeBaseTone } from '@/lib/color-dna';
-import { hasVisibleDesignTransfer, measureVisibleDesignTransfer } from '@/lib/design-transfer';
-import { buildBatchCompositionPlan, buildBatchReferencePlan, compositionMakingTranslation, referenceSemanticKey, type DesignCompositionIdentity } from '@/lib/design-randomization';
+import { designStyleThemes, buildBatchStylePlan, buildBatchSupportingStylePlan, decideOptionalStyleSymbol, designCreationMode, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleCombinationKey, styleExpressionDna, type DesignStyleTheme } from '@/lib/design-style-themes';
+import { resolveDesignRulePolicy, assertDesignRuleRequest } from '@/lib/design-rule-policy';
+import { parseDesignIntentContract } from '@/lib/design-intent-contract';
+import { yieldToInterface } from '@/lib/cooperative-work';
+import { buildBatchColorPlan, buildBatchColorPlanAsync, colorDnaLibrary, paletteFingerprint, colorChromaticFamilyCount, colorDnaFamilyKey, colorRelationFamilies, compactColorDnaPrompt, type ColorDna, type PaletteEvidence, type ShoeBaseTone } from '@/lib/color-dna';
+import { designCompositionIdentities, buildBatchCompositionPlan, buildBatchReferencePlan, compositionMakingTranslation, referenceLedComposition, referenceSemanticKey, styleMeaningCompositionKeys, type DesignCompositionIdentity, type OptionalSidewallLogoRelation } from '@/lib/design-randomization';
+import { designNameColours, executedDesignNameMotifs, explicitDesignName } from '@/lib/design-name-evidence';
+import { LogoReferencePicker } from '@/components/logo-reference-picker';
+import {ManualShoePartPicker} from '@/components/manual-shoe-part-picker';
+import {assertManualPartSource,freezeManualPartMap,selectedPartMask,manualPartSelection,manualPartMaterialScope,manualPartColorIntent,PART_MATERIALS,manualPartExecutionIssues,drawnRegionCount,manualPartDetailGuide,withManualPartEvidence,parseManualPartMap,type ManualPartMap} from '@/lib/manual-shoe-parts';
+import {PositionMaterialPicker} from '@/components/position-material-picker';
+import {designScopeChoice,changeDesignScope,activeManualPartMap,freezePositionSelection,positionMaterialScope,positionDesignSurfaces,positionDesignMaterials,positionColorIntent,designInputCount,positionPlanRequestFields,type PositionSelection} from '@/lib/position-design';
+import {compileConcreteSurfaceExecution,sourceExecutionFor} from '@/lib/concrete-surface-execution';
+import { assertLogoPlanSource, logoPlanRequestFields, parseOriginalLogoPlan, type OriginalLogoPlan } from '@/lib/shoe-logo-plan';
+import { buildDesignNaming, buildDistinctDesignName } from '@/lib/design-naming';
+import { normalizeNameHistory, mergeNameHistory } from '@/lib/design-name-history';
+import { constructionCraftBrief } from '@/lib/construction-craft';
+import { sampleOriginalAccents, type OriginalColorAccent } from '@/lib/original-color-context';
+import { buildBatchShoeOpportunityPlan, defaultDesignSurfaceIds, designSurfaceCatalog, type DesignSurfaceId, type ShoeDesignOpportunity } from '@/lib/shoe-design-opportunity';
+import { executedExpressionFamily } from '@/lib/design-expression-supply';
+import { primaryDesignCoreKey, primaryVisualFamilyKey, surfaceLayerExecutionKey, classifyCreativeFreedom, creativeCreationTrack, creativeFreedomPrompt, selectDesignGenomeCandidates, type CreativeFreedom, type DesignGenomeCandidate } from '@/lib/design-genome';
+import { isExecutedComicHandDrawn } from '@/lib/comic-line-expression';
+import { explicitLineMainRequest, lineDominantPlan } from '@/lib/design-visual-strategy';
+import { designChangeSignature, designChangeSimilarity, isRepeatedThumbnailComposition, type DesignChangeSignature } from '@/lib/design-image-review';
+import { surfaceCraftLanguages, buildBatchSurfaceCraftPlan, surfaceCraftPrompt, type SurfaceCraftLanguage } from '@/lib/surface-craft-language';
+import { visualFormDnaLibrary, buildBatchVisualFormPlan, visualFormPrompt, type VisualFormDna } from '@/lib/visual-form-dna';
+const referenceProgramsData = {"schemaVersion":"","buildStage":"","generatedAt":"","programs":[],"grammarCapabilities":{},"sourceMapping":[],"completeSourceCoverage":false,"sourceCoverageCount":0,"distinctSourceImageCount":0,"programCount":0,"programsAreNotSourceTemplates":false,"semanticCapabilityComplete":false,"implementationVerificationPending":false,"policy":{"noFrequencyWeights":false,"sourceColorNamesAreEvidenceNotMandatoryPalette":false,"observedFactsVsTransferInferenceSeparate":false,"coverageAllowedDescribesExtentBaseRoleDescribesVisibleOriginalColor":false,"unsupportedRelationsMustNotBeSilentlyDeleted":false,"physicalLayersNeedIndependentActionContract":false,"unknownKeyFailsClosed":false,"sourceIdNeverProvesExecution":false,"actualImageValidation":false},"schemaNotes":{"grammarCapabilities":"","carrierRoles":"","sourceBindings":"","optional":"","unsupported":"","variantEvidence":"","primaryRoleCompatibility":"","programBindings":""},"dataFrozenAt":"","remainingVariantChecks":[]} as unknown as {"schemaVersion":string;"buildStage":string;"generatedAt":string;"programs":({"id":string;"sourceIds":(string)[];"mechanismKeys":(string)[];"grammar":({"id":string;"key":string;"role":string;"dependsOn":any[];"instruction":string;"medium":string;"supported":boolean;"optional":boolean;"requiredWhen":any[];"carrierRoles":(string)[]} | {"id":string;"key":string;"role":string;"dependsOn":(string)[];"instruction":string;"medium":string;"supported":boolean;"optional":boolean;"requiredWhen":any[];"carrierRoles":(string)[]})[];"palette":{"relationKeys":(string)[];"spatialRoles":({"region":string;"role":string;"instruction":string})[];"instruction":string};"coverage":{"allowed":(string)[];"sourceObserved":string;"baseRole":string};"density":{"kind":string;"instruction":string};"closure":{"role":string;"compatibleActions":(string)[];"instruction":string};"carrierConditions":(string)[];"sideRoles":any[];"unknowns":any[];"exclusions":(string)[];"evidence":{"observed":string;"interpretation":string;"sourceRefs":({"sourceId":string;"canonicalImageId":string;"sha256":string;"libraryFileId":string})[];"notMarketProof":boolean;"visualEvidenceAttribution":string};"capabilityStatus":string;"schemaVersion":string;"selectable":boolean;"compiledExecutionVerified":boolean;"unsupportedRelations":any[];"activationPolicy":string;"sourceBindings":({"sourceId":string;"canonicalImageId":string;"mappingIndex":number;"selectionRule":string;"primaryRoleCompatibilityReview":string})[];"programKind":string})[];"grammarCapabilities":Record<string, any>;"sourceMapping":({"sourceId":string;"canonicalImageId":string;"sha256":string;"libraryFileId":string;"programIds":(string)[];"observedFacets":{"base_and_palette_roles":{"source_evidence":{"base":string;"field":string;"accent":string;"coverage":string};"source_locator":string;"runtime_summary_status":string;"selection_status":string;"image_execution_status":string;"prompt_status":string};"placement_area_and_face_roles":{"source_evidence":{"grouping":string;"direction":string;"negative_space":string;"medial_lateral":string;"heel_closure":string};"source_locator":string;"runtime_summary_status":string;"selection_status":string;"image_execution_status":string;"prompt_status":string};"rendering_grammar":{"source_evidence":{"method":string;"scale":string;"density":string};"source_locator":string;"runtime_summary_status":string;"selection_status":string;"image_execution_status":string;"prompt_status":string};"material_lace_interaction":{"source_evidence":{"translatable":string;"order":string;"unknowns":string;"tests":string};"source_locator":string;"runtime_summary_status":string;"selection_status":string;"image_execution_status":string;"prompt_status":string}};"fit":string;"notCompleteCaseReproduction":boolean;"sourceSpecificExclusions":{"case_specific":{"baseline":string;"case_specific":string};"global":(string)[]};"sourceUnknowns":{"explicit_production_and_ip_unknowns":any;"verbatim_notes":any;"evidence_confidence":{"confirmed":string;"likely":string;"unknown":string}};"currentExecutionGaps":string;"registryPointer":string;"sourceFrequencyWeight":any;"observedVariantFacts":{"originalResources":{"silhouette":string;"panels":string;"base_color":string;"material_as_visible":string;"branding":string;"sole":string};"visibleChanges":(string)[];"evidenceType":string};"analystVariantRelations":{"structuredLayerNotes":{"hierarchy":{"first_read":string;"second_read":string};"composition":{"grouping":string;"direction":string;"negative_space":string;"medial_lateral":string;"heel_closure":string};"palette_roles":{"base":string;"field":string;"accent":string;"coverage":string};"formal_grammar":{"method":string;"scale":string;"density":string}};"verbatimLayerNotes":any;"transferRelation":{"rule":string;"shoe_dependency":string;"platform_change":string};"counterexample":{"reference_failure_seen":boolean;"theoretical_failure_mode":string};"status":string};"observedFacetsAreAnalystSynthesis":boolean;"actualReviewedViews":(string)[];"programBindings":({"programId":string;"roleOverrides":{"physical-color-carrier":string;"surface-color-response":string};"closureRole":string;"evidence":string;"grammarOverrides":{"surface-color-response":{"key":string;"instruction":string};"physical-color-carrier":{"key":string;"instruction":string}};"bindingEvidenceType":string})[]} | {"sourceId":string;"canonicalImageId":string;"sha256":string;"libraryFileId":string;"programIds":(string)[];"observedFacets":{"base_and_palette_roles":{"source_evidence":{"base":string;"structure":string;"accent":string;"coverage":string};"source_locator":string;"runtime_summary_status":string;"selection_status":string;"image_execution_status":string;"prompt_status":string};"placement_area_and_face_roles":{"source_evidence":{"grouping":string;"direction":string;"negative_space":string;"medial_lateral":string};"source_locator":string;"runtime_summary_status":string;"selection_status":string;"image_execution_status":string;"prompt_status":string};"rendering_grammar":{"source_evidence":{"method":string;"line_logic":string;"material_relation":string};"source_locator":string;"runtime_summary_status":string;"selection_status":string;"image_execution_status":string;"prompt_status":string};"material_lace_interaction":{"source_evidence":{"translatable":string;"order":string;"unknowns":string;"tests":string};"source_locator":string;"runtime_summary_status":string;"selection_status":string;"image_execution_status":string;"prompt_status":string}};"fit":string;"notCompleteCaseReproduction":boolean;"sourceSpecificExclusions":{"case_specific":{"baseline":string;"case_specific":string};"global":(string)[]};"sourceUnknowns":{"explicit_production_and_ip_unknowns":any;"verbatim_notes":any;"evidence_confidence":{"confirmed":string;"likely":string;"unknown":string}};"currentExecutionGaps":string;"registryPointer":string;"sourceFrequencyWeight":any;"observedVariantFacts":{"originalResources":{"silhouette":string;"panels":string;"base_color":string;"material_as_visible":string;"branding":string;"sole":string};"visibleChanges":(string)[];"evidenceType":string};"analystVariantRelations":{"structuredLayerNotes":{"hierarchy":{"first_read":string;"second_read":string};"composition":{"grouping":string;"direction":string;"negative_space":string;"medial_lateral":string};"palette_roles":{"base":string;"structure":string;"accent":string;"coverage":string};"formal_grammar":{"method":string;"line_logic":string;"material_relation":string}};"verbatimLayerNotes":any;"transferRelation":{"rule":string;"shoe_dependency":string;"platform_change":string};"counterexample":{"reference_failure_seen":boolean;"theoretical_failure_mode":string};"status":string};"observedFacetsAreAnalystSynthesis":boolean;"actualReviewedViews":(string)[];"programBindings":any[]})[];"completeSourceCoverage":boolean;"sourceCoverageCount":number;"distinctSourceImageCount":number;"programCount":number;"programsAreNotSourceTemplates":boolean;"semanticCapabilityComplete":boolean;"implementationVerificationPending":boolean;"policy":{"noFrequencyWeights":boolean;"sourceColorNamesAreEvidenceNotMandatoryPalette":boolean;"observedFactsVsTransferInferenceSeparate":boolean;"coverageAllowedDescribesExtentBaseRoleDescribesVisibleOriginalColor":boolean;"unsupportedRelationsMustNotBeSilentlyDeleted":boolean;"physicalLayersNeedIndependentActionContract":boolean;"unknownKeyFailsClosed":boolean;"sourceIdNeverProvesExecution":boolean;"actualImageValidation":boolean};"schemaNotes":{"grammarCapabilities":string;"carrierRoles":string;"sourceBindings":string;"optional":string;"unsupported":string;"variantEvidence":string;"primaryRoleCompatibility":string;"programBindings":string};"dataFrozenAt":string;"remainingVariantChecks":(string)[]};
+import type { ReferenceDesignProgram, GrammarCapability, SourceRelationVariant } from '@/lib/design-reference-program';
+const referenceRelationshipsV420 = {"schemaVersion":"","sourceRegistry":"","sourceScope":"","representativeSourceCount":0,"evidenceMeaning":"","usageConstraints":[],"relationships":[]} as unknown as {"schemaVersion":string;"sourceRegistry":string;"sourceScope":string;"representativeSourceCount":number;"evidenceMeaning":string;"usageConstraints":(string)[];"relationships":({"id":string;"label":string;"evidence":string;"canonicalImageId":string;"sha256":string;"libraryFileId":string;"reviewedViews":(string)[];"observed":string;"interpretation":string;"relationship":string;"unknowns":(string)[];"mechanismKeys":(string)[]})[]};
+import { fineClosureOverlayPreset, type DesignPriority } from '@/lib/design-body-plan';
+import type { LaceAttachmentContract } from '@/lib/lace-design';
+import { EMPTY_STRUCTURE_PROFILE, STRUCTURE_FAMILY_OPTIONS, SPATIAL_GOAL_OPTIONS, parseStructureProfile, parseSpatialGoal, type StructureProfile, type SpatialGoal, type StructureFamilyId } from '@/lib/structure-space-plan';
+import { resolveIntentScope, buildShoeDesignBrief, buildCoherentDesignCandidates, buildCoherentDesignCandidatesAsync, designHypothesisPrompt, type DesignHypothesis, type RelationshipSource } from '@/lib/design-hypothesis';
+import { compileDesignExecutionPlan, isDesignExecutionPlan } from '@/lib/design-execution-plan';
+import { compilePixelSubjects, compileIllustratedSubjects } from '@/lib/pixel-subject-plan';
+import { compileSurfaceGraphicComposition } from '@/lib/surface-graphic-composition';
+import { compileOriginalComponentPlan } from '@/lib/original-component-plan';
+import {materialColorActionLines} from '@/lib/material-design-contract';
+import { appendImageEditFidelity } from '@/lib/image-edit-fidelity';
+import { conflictsWithOriginalLogo, replacesOriginalLogo } from '@/lib/new-master-surface-policy';
+import { laceTreatmentChangesSurface, laceTreatmentPrompt, migrateLaceTreatment, hasLaceTransfer, instructionChangesLacing, type LaceTreatment } from '@/lib/lace-design';
 
 type Upload = { file: File; url: string; name: string; viewId?: OriginalViewId; assignedBy?: 'name' | 'order' | 'manual' };
 type Status = 'waiting' | 'generating' | 'ready' | 'error';
 type RunState = 'idle' | 'running' | 'paused' | 'ended';
 type LiveUpdateMode = 'rule' | 'paired' | 'design_only';
-type GenerationFailureKind = 'service_busy' | 'connection' | 'quality' | 'configuration' | 'unknown';
+type InnerDesignMode = 'mirror_outer' | 'end_wrap_only';
+type LogoTreatment = 'original' | 'recolor' | 'promote' | 'echo';
+type InnerTreatment = 'none' | InnerDesignMode;
+type RevisionSnapshot = { imageUrl: string; instruction: string; createdAt: string; restoreVersion?:string; laceEdited?: boolean; revised?: boolean; revisionDesignSurfaceIds?: string[]; revisionScopeStatus?: 'recorded-edits' | 'legacy-review-required' };
 type Draft = {
+  executedDesignDna?: ExecutedMethodDna;
   id: string;
   name: string;
+  generationTheme?: string;
   dna: string;
   fingerprint: string;
   diversityKey?: string;
+  regionImageReview?: RegionImageReview;
+  thumbnailReview?: { status: 'distinct' | 'similar' | 'unchecked'; matchedName?: string };
   designStyle?: string;
   primaryStyle?: string;
   supportingStyles?: string[];
   designPalette?: string;
   designComposition?: string;
+  designFocus?: string;
+  completionFocus?: string;
+  focusKey?: string;
+  visualFormKey?: string;
+  visualFormName?: string;
+  sidewallScale?: ShoeDesignOpportunity['sidewallScale'];
   colorSourceKey?: string;
+  paletteContract?: ColorDna;
+  targetOriginalHash?: string;
   colorFamilyKey?: string;
+  colorRelationKey?: string;
   compositionKey?: string;
   referenceKey?: string;
+  referenceImageKey?: string;
+  referenceImagePlan?: ReferenceImagePlan;
+  referenceInputPolicy?: 'relationship-only-v482'|'visual-reference-v4139';
   styleDirective?: string;
+  designHypothesis?: DesignHypothesis;
+  shoeAnalysis?: ShoePhotoAnalysis;
+  laceAttachment?: LaceAttachmentContract;
+  automaticMix?: AutomaticDesignMix;
+  laceDesignNeed?: LaceDesignNeed;
+  laceEntityPlan?: LaceEntityPlan;
+  clientBuild?: string;
+  laceMaterialSelections?: string[];
+  materialDirective?: string;
   nonce: string;
   batch: number;
   status: Status;
   imageUrl?: string;
+  leftOuterDownload?:{savedAt:string;folderName:string;files:{name:string;bytes:number;sha256:string}[]};
+  protectedRestoreAttempt?: { imageUrl:string; sourceImage:string; sourceRevision:number; format:string; createdAt:string; status:'returned'|'applied'|'rejected'|'unchanged'; reason?:string };
   views: Array<string | undefined>;
   viewStatus: Array<Status>;
+  viewFailureMessages?: Array<string | undefined>;
   viewVersion?: string;
   boundaryChecks?: BoundaryCheck[];
+  originalDetailReviews?: Array<OriginalDetailReview | undefined>;
   leftInnerMode?: 'original' | 'generated';
+  innerDesignSourceKey?: string;
+  innerDesignMode?: InnerDesignMode;
+  logoTreatment?: LogoTreatment;
+  originalPartMap?: ManualPartMap;
+  positionSelection?:PositionSelection;
+  originalLogoPlan?: OriginalLogoPlan;
+  laceTreatment?: LaceTreatment;
+  laceEdited?: boolean;
+  innerTreatment?: InnerTreatment;
+  designSurfaceIds?: DesignSurfaceId[];
   revised?: boolean;
+  masterRevision?: number;
+  revisionDesignSurfaceIds?: string[];
+  revisionScopeStatus?: 'recorded-edits' | 'legacy-review-required';
+  revisionHistory?: RevisionSnapshot[];
   designDna?: LibraryEntry['designDna'];
   sourceDnaIds?: string[];
   productionPlan?: ProductionPlan;
@@ -107,57 +239,119 @@ type Draft = {
   // In-memory original evidence is fixed per design; never borrow later uploads.
   originals?: OriginalPhoto<File>[];
 };
+function draftInnerPolicy(draft: Pick<Draft, 'innerDesignMode' | 'innerTreatment'>) {
+  return draft.innerDesignMode === 'mirror_outer' ? 'mirror_outer' : draft.innerTreatment === 'none' ? 'none' : 'end_wrap_only';
+}
+
+function invalidateOriginalDetailReviews(previous: Draft, next: Draft): Draft {
+  const masterChanged = masterRevisionOf(previous) !== masterRevisionOf(next) || previous.imageUrl !== next.imageUrl || previous.views[0] !== next.views[0] || previous.viewStatus[0] !== 'generating' && next.viewStatus[0] === 'generating';
+  const innerChanged = previous.views[1] !== next.views[1] || previous.viewStatus[1] !== 'generating' && next.viewStatus[1] === 'generating';
+  const policyChanged = draftInnerPolicy(previous) !== draftInnerPolicy(next) || previous.viewVersion !== next.viewVersion;
+  const originalChanged = (index: number) => previous.originals?.find(photo => photo.viewId === finishedViews[index].id)?.file !== next.originals?.find(photo => photo.viewId === finishedViews[index].id)?.file;
+  const sourceChanged = masterChanged || originalChanged(0) || originalChanged(1) || policyChanged;
+  const invalid = finishedViews.map((_, index) => sourceChanged || index >= 1 && innerChanged || previous.views[index] !== next.views[index] || previous.viewStatus[index] !== 'generating' && next.viewStatus[index] === 'generating' || originalChanged(index));
+  if (!invalid.some(Boolean)) return next;
+  return { ...next,
+    regionImageReview: (masterChanged||originalChanged(0))&&next.regionImageReview===previous.regionImageReview?undefined:next.regionImageReview,
+    originalDetailReviews: finishedViews.map((_, index) => invalid[index] ? undefined : next.originalDetailReviews?.[index]),
+    boundaryChecks: finishedViews.map((_, index) => invalid[index] ? 'pending' : next.boundaryChecks?.[index] || 'pending'),
+  };
+}
+async function detailImageBlob(image: string) {
+  const response = await fetch(image);
+  if (!response.ok) throw new Error('无法读取当前图片，细节核对保持未完成。');
+  return response.blob();
+}
+async function draftDetailReviewBinding(draft: Draft, index: number) {
+  const target = finishedViews[index].id;
+  const original = draft.originals?.find(photo => photo.viewId === target)?.file;
+  const result = draft.views[index];
+  if (!original || !result || draft.viewStatus[index] !== 'ready') throw new Error('该角度缺少可读原图或生成尚未完成，不能核对。');
+  const [originalHash, resultHash, masterHash, innerHash, originalMasterHash, originalInnerHash] = await Promise.all([
+    detailEvidenceHash(original), detailImageBlob(result).then(detailEvidenceHash),
+    draft.imageUrl ? detailImageBlob(draft.imageUrl).then(detailEvidenceHash) : Promise.resolve('missing'),
+    index >= 2 && draft.views[1] ? detailImageBlob(draft.views[1]).then(detailEvidenceHash) : Promise.resolve('not-applicable'),
+    draft.originals?.find(photo => photo.viewId === 'left_outer')?.file ? detailEvidenceHash(draft.originals.find(photo => photo.viewId === 'left_outer')!.file) : Promise.resolve('missing'),
+    index >= 1 && draft.originals?.find(photo => photo.viewId === 'left_inner')?.file ? detailEvidenceHash(draft.originals.find(photo => photo.viewId === 'left_inner')!.file) : Promise.resolve('not-applicable'),
+  ]);
+  return { protocol: VIEW_CONTRACT_VERSION, target, originalHash, resultHash,
+    authorityKey: JSON.stringify({ masterHash, innerHash, originalMasterHash, originalInnerHash, policy: draftInnerPolicy(draft), protocol: draft.viewVersion, revision: masterRevisionOf(draft) }),
+  };
+}
+function detailGateSnapshotCurrent(snapshot: Draft, current: Draft | undefined) {
+  return Boolean(current && current.imageUrl === snapshot.imageUrl && current.views[1] === snapshot.views[1]
+    && masterRevisionOf(current) === masterRevisionOf(snapshot)
+    && current.viewVersion === snapshot.viewVersion && draftInnerPolicy(current) === draftInnerPolicy(snapshot)
+    && [0, 1].every(index => current.viewStatus[index] === snapshot.viewStatus[index]
+      && current.boundaryChecks?.[index] === snapshot.boundaryChecks?.[index]
+      && current.originalDetailReviews?.[index] === snapshot.originalDetailReviews?.[index]
+      && current.originals?.find(photo => photo.viewId === finishedViews[index].id)?.file === snapshot.originals?.find(photo => photo.viewId === finishedViews[index].id)?.file));
+}
+function hasRecordedDetailReview(draft: Draft, index: number) {
+  const review = draft.originalDetailReviews?.[index];
+  if (!review || review.protocol !== VIEW_CONTRACT_VERSION || draft.viewVersion !== VIEW_CONTRACT_VERSION || index > 0 && !innerAuthorityRevisionCurrent(draft.innerDesignSourceKey, masterRevisionOf(draft))) return false;
+  try { return JSON.parse(review.authorityKey).revision === masterRevisionOf(draft); } catch { return false; }
+}
+async function upstreamOriginalDetailGate(draft: Draft, currentDraft?: () => Draft | undefined): Promise<string | undefined> {
+  for (const index of [0, 1]) {
+    const label = finishedViews[index].label;
+    if (draft.viewStatus[index] !== 'ready') return `${label}尚未完成`;
+    if (draft.boundaryChecks?.[index] === 'failed') return `${label}已明确标记细节不一致`;
+    // A missing or uncertain human review is not a generation failure. Old drafts
+    // have no review record; they may continue, while their images stay unverified.
+    if (!draft.originalDetailReviews?.[index]) continue;
+    try {
+      const binding = await draftDetailReviewBinding(draft, index);
+      if (currentDraft && !detailGateSnapshotCurrent(draft, currentDraft())) return '来源或细节核对记录已经变化';
+      const verdict = reviewDisposition(draft.originalDetailReviews?.[index], binding);
+      if (verdict === 'failed') return `${label}存在已记录、尚未修复的细节错误`;
+    } catch { return `${label}的原图或结果无法读取，无法确认已有问题是否修复`; }
+  }
+}
+
 type RecoveryWorkspace = {
-  version: 1;
+  originalPartMap?: unknown;
+  originalLogoPlan?: unknown;
+  shoeAnalysis?: ShoePhotoAnalysis;
+  version: 1 | 2 | 3;
+  designNameHistory?: unknown;
   savedAt: string;
   drafts: Draft[];
   uploads: Array<Omit<Upload, 'url'> | undefined>;
   selectedMaterials: string[];
+  selectedDesignSurfaces?: DesignSurfaceId[];
+  logoTreatment?: LogoTreatment;
+  laceTreatment?: LaceTreatment;
+  innerTreatment?: InnerTreatment;
+  designIntent?: string;
+  designPriority?: DesignPriority;
+  closureSystem?: 'ordinary'|'quicklace'|'dial'|'none'|'unknown';
+  laceZones?:LaceZonePlan;
+  structureProfile?: StructureProfile;
+  spatialGoal?: SpatialGoal;
   batch: number;
   amount: number;
   activeId: string;
 };
 function providedViewIndexes(draft?: Pick<Draft, 'originals' | 'viewVersion'>) {
-  if (!draft || !isCurrentDraft(draft.viewVersion) || !draft.originals) return finishedViews.map((_, index) => index);
+  if (!draft || !draft.originals || !canUpgradeFiveViewDraft(draft.viewVersion, draft.originals)) return finishedViews.map((_, index) => index);
   const ids = new Set(draft.originals.map(photo => photo.viewId));
   return finishedViews.flatMap((view, index) => ids.has(view.originalId) ? [index] : []);
 }
-const RECOVERY_DB = 'soleform-design-recovery-v1';
-const RECOVERY_STORE = 'workspaces';
-
-function openRecoveryDb() {
-  return new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open(RECOVERY_DB, 1);
-    request.onupgradeneeded = () => {
-      if (!request.result.objectStoreNames.contains(RECOVERY_STORE))
-        request.result.createObjectStore(RECOVERY_STORE);
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error || new Error('无法打开设计恢复存储。'));
-  });
+async function recordDiversityUsage(entries: Array<{ dimension: string; key?: string }>) {
+  const valid = entries.filter((item): item is { dimension: string; key: string } => Boolean(item.key));
+  if (!valid.length) return;
+  await fetch('/api/diversity', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ entries: valid }),
+  }).catch(() => undefined);
 }
 
-async function readRecoveryWorkspace(userId: string) {
-  const database = await openRecoveryDb();
-  try {
-    return await new Promise<RecoveryWorkspace | undefined>((resolve, reject) => {
-      const request = database.transaction(RECOVERY_STORE, 'readonly').objectStore(RECOVERY_STORE).get(userId);
-      request.onsuccess = () => resolve(request.result as RecoveryWorkspace | undefined);
-      request.onerror = () => reject(request.error || new Error('无法读取设计恢复记录。'));
-    });
-  } finally { database.close(); }
-}
+async function readRecoveryWorkspace(userId: string) { return await readWorkspace(userId) as RecoveryWorkspace | undefined; }
+async function readOtherRecoveryWorkspaces(userId: string) { return await readOtherWorkspaces(userId) as Array<{storageKey:string;workspace:RecoveryWorkspace}>; }
+async function writeRecoveryWorkspace(userId: string, workspace: RecoveryWorkspace) { await writeWorkspace(userId, workspace); }
 
-async function writeRecoveryWorkspace(userId: string, workspace: RecoveryWorkspace) {
-  const database = await openRecoveryDb();
-  try {
-    await new Promise<void>((resolve, reject) => {
-      const request = database.transaction(RECOVERY_STORE, 'readwrite').objectStore(RECOVERY_STORE).put(workspace, userId);
-      request.onsuccess = () => resolve();
-      request.onerror = () => reject(request.error || new Error('无法保存设计恢复记录。'));
-    });
-  } finally { database.close(); }
-}
 type MaterialSystem = {
   id: string;
   name: string;
@@ -171,8 +365,30 @@ type MaterialPresentation = {
   recognition: string;
   action: string;
 };
+const designSurfaceGroups: readonly {
+  id: string;
+  name: string;
+  help: string;
+  surfaceIds: readonly DesignSurfaceId[];
+}[] = [
+  { id: 'upper', name: '主要鞋面', help: '鞋头之后的前掌、中腰和后腰实体鞋面；不含最前端鞋头盖片。', surfaceIds: ['forefoot', 'midfoot', 'quarter'] },
+  { id: 'toe', name: '鞋头顶面／包头', help: '包括朝上的鞋头面和前端包头；选鞋头只开放位置，能否改色仍按该处真实材质判断。', surfaceIds: ['toe'] },
+  { id: 'heel', name: '后跟', help: '鞋口下方、与领口分开的独立后跟表面；左外侧主稿设计到端部时，五视图按真实后跟结构延续。', surfaceIds: ['heel'] },
+  { id: 'sidewall', name: '中底侧面', help: '中底上方可见的非接地泡棉／橡胶侧墙，不包含接地外底、底纹或鞋帮裁片。', surfaceIds: ['sidewall'] },
+  { id: 'logo', name: 'Logo', help: '勾选可改非金属原标颜色、渐变及表面细节，用已选周围区域的图形突出它；整排字标和独立图标都保留，不覆盖、替换或改形。金属、鞋舌、鞋口和拉环小标识保持原样。', surfaceIds: ['logo'] },
+] as const;
+// Every design location requires an explicit user opt-in. Empty means no
+// surface is authorized; Logo additionally requires a concrete treatment.
+const initialDesignSurfaceIds: DesignSurfaceId[] = [];
+
+function expandDesignSurfaceGroups(ids: readonly DesignSurfaceId[]) {
+  const expanded = new Set(ids);
+  for (const group of designSurfaceGroups)
+    if (group.surfaceIds.some(id => expanded.has(id))) group.surfaceIds.forEach(id => expanded.add(id));
+  return defaultDesignSurfaceIds.filter(id => expanded.has(id));
+}
 const uploadAngles = originalViews.map(view => view.label);
-const RESTORE_TONGUE_COLLAR_PROMPT = '只修复当前左外侧主设计稿：严格恢复上传原鞋中的整片鞋舌（含标签、边缘与车线）、完整鞋口包边/滚边、靠近内里的上沿、鞋内/内里、后跟拉环／提带，以及上边直接构成鞋口并包住填充物的整块外侧领口皮片／合成革皮片（从前端接缝沿鞋口一直到后跟接缝，包含其原有文字与 Logo）。这整块领口皮片不是可设计的外后跟裁片，必须恢复原图颜色、纹理、车线、文字和磨损状态。外后跟只有在它位于该领口皮片下方、并由清楚接缝分开的独立裁片时才可保留当前设计。最底部接地外底与底纹、内侧主体也恢复原图；中底外侧宽带／侧墙及其非金属压印 Logo 只有在当前稿已经设计时才保留，不得新增或扩大；其余当前外侧设计的配色、图案、构图、Logo、材质表现、鞋带、鞋型、角度、光线和纯白背景全部保持不变。';
+const RESTORE_TONGUE_COLLAR_PROMPT = '仅在当前稿左外侧图片原位置恢复这些部位，其他内容保持当前设计：1）完整鞋舌，包括舌面、标签、边缘、包边和车线；特别恢复鞋舌顶部向上凸出的织带／提环及其品牌织标小片（图中位于鞋舌后端、独立凸起的标签/织带），按原鞋图恢复其原色、形状、文字或标识、缝线和方向，不得沿用当前稿改过的颜色，也不能只恢复标签文字而漏掉织带本体；2）完整鞋口边缘与包边；3）上沿直接围成鞋口的整片领口包裹皮片／合成革片，从前端原接缝沿鞋口至后跟原接缝，恢复原鞋的颜色、皮质纹理、磨损、文字、Logo、车线和形状；它与下方由独立接缝分开的后跟裁片不是同一部位，下方后跟设计保留当前稿；4）原鞋图中真实存在的后跟拉环／提带；5）只恢复原鞋图中真实存在的快速鞋带系统及其细绳、锁扣和固定点，按原图逐件还原，不改普通鞋带、不增加旋钮或新零件；6）可见鞋内里；7）完整接地外底，包括底纹、凸齿、侧面可见外底边圈及上翻边，恢复其原色与分界；8）原有装饰细绳、交叉缝绳、固定细带、彩色滚边和对比色车线，恢复原色、可见段数量、穿孔走向和立体遮挡；它们不属于普通鞋带，图案从其下面或周围经过。所有恢复细节必须来自对应左外侧原鞋图。除以上区域外，当前设计稿中的颜色、图案、构图、Logo、材质表现、鞋带和外后跟裁片都保持不变；中底侧墙不属于接地外底，保持当前稿。输出一张与当前稿同角度、同鞋型、同画幅的图片，原位替换当前左外侧图，不新增修改稿。';
 const generationCounts = [1, 3, 5, 10, 15, 20, 30];
 const CLIENT_DESIGN_TIMEOUT_MS = 16 * 60 * 1000;
 const QUICK_RELAY_RETRY_MAX_MS = 45 * 1000;
@@ -187,7 +403,7 @@ const materialSystems: MaterialSystem[] = [
     examples: '工程网布、提花网布、三明治网、单层网布',
     traits: '轻、透气、运动感强',
     designLogic:
-      '网布是受限辅助延伸面，不是保护空白或主画布。相邻主设计到达网面时可用小范围低覆盖透明色域、断续色面、稀疏短线或负形关系自然承接，不能刻意留下突兀空白；原底色、明暗、饱和度、网孔、纤维、透气感与柔软度必须明显占主导。禁止整片改色、整体染色、全局综合色、统一变暗变亮、大面积渐变或密集填满，大面积重点色面改用适合的实体覆件。',
+      '按原图确认开放网面。获准小范围可用低覆盖色形、小图案或小符号，轮廓清楚，原底、网孔和纤维可见。网面不整片换色、不大面积渐变或密集填孔。',
   },
   {
     id: 'knit',
@@ -195,7 +411,7 @@ const materialSystems: MaterialSystem[] = [
     examples: 'Flyknit 类针织、经编、袜套针织',
     traits: '柔软、连续、包裹感强',
     designLogic:
-      '开放针织与 Flyknit 作为受限辅助延伸面，相邻主设计到达时可用局部低覆盖透明色域、断续色面或稀疏短线承接，避免突兀空白；原底色、连续织纹、透气感和柔软度必须明显占主导。禁止整体改色、综合色偏色、统一变暗变亮、大面积渐变或密集填满，不能作为主画布。',
+      '已选针织可作小范围低覆盖色形、小图案或小符号，轮廓清楚，原底、织纹和柔软感可见。',
   },
   {
     id: 'woven',
@@ -230,7 +446,7 @@ const materialSystems: MaterialSystem[] = [
     examples: 'TPU Film、PU Film、热熔膜、透明膜',
     traits: '薄、现代、科技感，可做透明效果',
     designLogic:
-      '完整现有 TPU／塑件覆盖骨架可作为主要设计画布，使用整片改色、分段渐变、连续路径或图形；保留透明度、反光、厚度、开口、边界和贴合结构。',
+      '原图确认的塑料／TPU／薄膜覆件，包括附着在网面上的实体层，可在已选区域按设计整片改色、渐变或承载图案；下方网面仅作小范围低覆盖处理。保留覆件形状、厚度、开口、纹理与贴合结构。',
   },
   {
     id: 'rubber',
@@ -238,7 +454,7 @@ const materialSystems: MaterialSystem[] = [
     examples: 'Rubber Skin、Silicone Print、橡胶贴片',
     traits: '防护、立体、耐磨、视觉冲击强',
     designLogic:
-      '完整现有非接地橡胶／硅胶覆盖骨架可成为主要设计画布，承接相邻设计或主导设计并延续到中底侧墙或其他实体裁片；保留厚度、开口、边缘和哑光弹性质感，不伪造新增结构。',
+      '已选非接地橡胶／硅胶覆件或中底侧墙可整区或局部喷色、做旧、渐变、绘制图案，保留原浮雕、凹槽、厚度和边界。',
   },
   {
     id: 'foam',
@@ -246,7 +462,7 @@ const materialSystems: MaterialSystem[] = [
     examples: 'EVA 中底、PU 泡棉、外露缓震侧墙',
     traits: '轻、可压缩、经常位于鞋面下方与接地外底上方',
     designLogic:
-      '仅把非接地的中底外侧宽带／泡棉侧墙作为可设计表面，可使用柔性底漆与面漆做改色、渐变或图形；必须保留原轮廓、压纹、弯折槽和泡棉质感。最底部接地外底、底纹及高磨损弯折边保持原样；附着、耐折、耐磨和返工风险必须先做同材质试样。',
+      '已选且确认的非接地泡棉侧墙可用相容柔性涂层整区或局部喷色、做旧、渐变、绘制图案，保留泡孔、压纹、弯折槽和缓震结构。',
   },
   {
     id: 'composite',
@@ -254,7 +470,7 @@ const materialSystems: MaterialSystem[] = [
     examples: '网布 + TPU、织物 + 热熔膜、皮革 + 网布、多层贴合',
     traits: '按不同材料分区解决结构、颜色与支撑',
     designLogic:
-      '先分开识别覆盖网面的实体胶类／TPU／塑件／合成材料支撑骨架和下方开放网面。骨架是可选实体家族，被本稿选中时统一设计相关条带，未选中时保持原图；网面只用局部低覆盖透明色域、断续色面或稀疏线层承接相邻设计，原底色与网孔仍明显占主导。保留各层材料的孔洞、缝隙、反光、边缘、厚度、层叠和真实质感。',
+      '在已选位置按原图逐层确认：皮革、合成革、闭合织物、塑料／TPU／薄膜及非接地橡胶实体覆片可按相容工艺完整设计；网布、开放针织和绒面按各自局部低覆盖限制处理，未知层保留。多材质组合不将各层混成一张画布，也不因网面存在而缩小上方实体覆片；保留边界、孔隙、纹理、厚度和层叠。',
   },
 ];
 const materialGroupOrder = [
@@ -262,20 +478,20 @@ const materialGroupOrder = [
   { id: 'panel', name: '可上色实体面', help: '表面连续、裁片边界清楚，适合承担主要色面和图形。' },
   { id: 'special', name: '特殊绒面', help: '摸起来有明显绒毛，制作限制比普通皮面更多。' },
   { id: 'structure', name: '塑胶与橡胶覆盖件', help: '较硬、较厚或有反光，常用于支撑、包边和外侧骨架。' },
-  { id: 'mixed', name: '复合鞋面', help: '同一双鞋同时出现多种材料，需要分别选择和分别设计。' },
+  { id: 'mixed', name: '复合鞋面', help: '同一双鞋有多种材料时逐层设计；已知具体材质可分别补选。' },
   { id: 'custom', name: '其他材质', help: '由管理员新增的特殊材质。' },
 ] as const;
 const materialPresentationById: Readonly<Record<string, MaterialPresentation>> = {
-  mesh: { group: 'soft', label: '网布', recognition: '能直接看到网孔，按压柔软、透气。', action: '可用局部低覆盖薄喷或轻画承接相邻设计；原底色与网孔占主导，禁止整片换色。' },
-  knit: { group: 'soft', label: '飞织 / 针织', recognition: '像袜面或毛衣织纹，表面连续、有弹性。', action: '可作局部辅助延伸；保留原底色与织纹，禁止作为主画布或整片换色。' },
+  mesh: { group: 'soft', label: '网布', recognition: '能看到开放网孔、织眼或柔软透气织面；不能只凭孔洞判断为皮革。', action: '小面积低覆盖，可加轮廓清楚的小图案或小符号，保留原底与网孔。' },
+  knit: { group: 'soft', label: '飞织 / 针织', recognition: '像袜面或毛衣织纹，表面连续、有弹性。', action: '小面积低覆盖，可加轮廓清楚的小图案或小符号，保留原底与织纹。' },
   woven: { group: 'panel', label: '布面 / 帆布 / 尼龙', recognition: '表面较平整、没有开放网孔，可看到细密布纹。', action: '可整片薄喷、渐变或模板图形，并保留布纹。' },
   synthetic: { group: 'panel', label: '合成革', recognition: '表面连续均匀，常见于大块鞋身裁片。', action: '可整片改色、喷绘、渐变和清楚分色。' },
   leather: { group: 'panel', label: '天然皮革', recognition: '有自然皮纹、厚度和柔韧感，纹理不完全一致。', action: '可作为大面积主视觉，保留皮纹并先做附着试样。' },
   suede: { group: 'special', label: '麂皮 / 反绒', recognition: '表面有短绒，顺逆方向颜色深浅会变化。', action: '禁止整体改色，只允许小面积、低覆盖处理。' },
-  film: { group: 'structure', label: 'TPU / 塑料覆件', recognition: '较硬或有反光，常形成条带、框架和支撑骨架。', action: '可整片改色或做连续路径，但必须保留厚度和开口。' },
-  rubber: { group: 'structure', label: '橡胶 / 硅胶覆件', recognition: '有弹性、较厚、通常呈哑光或立体覆盖。', action: '非接地部位可改色和做主视觉，底部接地区保持原样。' },
-  foam: { group: 'structure', label: 'EVA / PU 中底泡棉', recognition: '轻且可压缩，通常是鞋面下方、接地外底上方的中底侧墙。', action: '非接地侧墙可用柔性涂层设计；底纹、弯折槽和接地区保持原样。' },
-  composite: { group: 'mixed', label: '多材质组合', recognition: '同一鞋面同时有网布、皮面、TPU或橡胶等不同区域。', action: '把实际包含的材质分别选上，系统按区域执行各自规则。' },
+  film: { group: 'structure', label: 'TPU / 塑料覆件', recognition: '较硬或有反光，常形成条带、框架和支撑骨架。', action: '已选实体覆件可按设计整片改色或渐变，包括网面上方的覆件；保留形状、厚度、纹理和开口，网面另按低覆盖规则处理。' },
+  rubber: { group: 'structure', label: '橡胶 / 硅胶覆件', recognition: '有弹性、较厚、通常呈哑光或立体覆盖。', action: '已选非接地覆件和中底侧墙可整区或局部喷色、做旧、渐变、绘制图案，保留浮雕、凹槽与厚度。' },
+  foam: { group: 'structure', label: 'EVA / PU 中底泡棉', recognition: '轻且可压缩，通常是鞋面下方、接地外底上方的中底侧墙。', action: '已选非接地侧墙可用柔性涂层整区或局部喷色、做旧、渐变、绘制图案，保留泡孔、压纹与弯折槽。' },
+  composite: { group: 'mixed', label: '多材质组合', recognition: '同一鞋面同时有网布、皮面、TPU或橡胶等不同区域。', action: '已选位置逐层设计：相容实体覆片可完整改色、渐变或绘图；网面可适当局部改色，不整片换色或填孔；无法确认的层保留。' },
 };
 function materialPresentation(material: MaterialSystem): MaterialPresentation {
   return materialPresentationById[material.id] || {
@@ -286,29 +502,1251 @@ function materialPresentation(material: MaterialSystem): MaterialPresentation {
   };
 }
 const artisticNamesByStyle: Readonly<Record<string, readonly string[]>> = {
-  甜酷: ['糖霜锋芒', '软刺玫瑰', '甜味铠甲'], 甜美: ['奶油花园', '云朵糖纸', '柔光花信'],
-  废土: ['荒原余温', '风沙遗迹', '锈色旅人'], 军旅: ['旷野行军', '沙盘路径', '静默装备'],
-  工装: ['靛蓝作坊', '铜扣旧梦', '耐行日记'], 山系: ['山雾行迹', '苔原小径', '岩层晴空'],
-  做旧: ['旧日余温', '时间擦痕', '褪色纪行'], 森系: ['林间呼吸', '苔光漫步', '木影新芽'],
-  复古油滑风: ['酒红旧梦', '丝路回眸', '焦糖年代'], 波西米亚风: ['旷野织梦', '陶土漫游', '自由花毯'],
-  朋克: ['反骨金边', '黑夜宣言', '撕裂花火'], 暗黑: ['深夜隐纹', '黑曜余烬', '暮色暗语'],
-  赛博: ['霓虹梦游', '冷光迷城', '紫电幻境'], 哥特: ['断线夜曲', '缺口回声', '冷光节点'],
-  极简主义: ['一线留白', '静面之间', '无声比例'], 鸳鸯: ['双生异色', '左右成诗', '两面同心'],
-  日系: ['日常微光', '风铃小径', '留白手札'], 简约: ['一抹成形', '清简日常', '轻线相逢'],
-  撞色: ['色面交锋', '冷暖相遇', '两色宣言'], 涂鸦: ['墙面来信', '街角手势', '自由落笔'],
-  二次元: ['跃动分镜', '晴空速度', '幻想开场'], 国风: ['山水入履', '朱砂行云', '墨色远游'],
-  泼墨: ['墨浪初开', '飞白踏歌', '一笔山河'], 机能: ['路径装备', '城市行装', '模块远征'],
-  乳腺癌公益关怀: ['粉色守望', '拥抱微光', '希望相伴'], 街头: ['巷口主场', '城市步调', '街面态度'],
-  美式: ['公路午后', '球场旧梦', '自由看台'], 法式: ['左岸微光', '酒红漫步', '象牙午后'],
-  高街: ['秀场宣言', '焦点出场', '廓形主角'], 户外: ['越野行记', '山径坐标', '旷野同行'],
-  硬核: ['重力宣言', '铁灰锋线', '强音落点'], 幻彩: ['虹光游弋', '变彩浮影', '流光折面'],
-  多巴胺: ['快乐色场', '晴日跳糖', '彩色心情'], 千禧: ['千禧闪片', '银蓝旧梦', '偏心流光'],
-  浪漫: ['柔雾情书', '花影慢舞', '暮粉絮语'], 繁花: ['花群盛放', '枝叶成诗', '春色行走'],
-  亚文化: ['边缘来信', '自制徽记', '异色同盟'], 丧系: ['低空散步', '未完句点', '雾灰停顿'],
-  工业: ['铸影秩序', '工场构成', '钢灰节拍'], 重金属: ['黑银轰鸣', '尖拱强音', '暗金舞台'],
+  甜酷: ['糖霜锋芒', '软刺玫瑰', '甜味铠甲', '温柔有刃', '生来耀眼', '主角登场'], 甜美: ['奶油花园', '云朵糖纸', '柔光花信', '被爱包围', '柔软发光', '今日晴甜'],
+  废土: ['荒原余温', '风沙遗迹', '锈色旅人', '余烬重生', '逆风存活', '向荒野生长'], 军旅: ['旷野行军', '沙盘路径', '静默装备', '坚定坐标', '无畏前行', '守住锋芒'],
+  工装: ['靛蓝作坊', '铜扣旧梦', '耐行日记', '认真生活', '可靠同行', '把路走宽'], 山系: ['山雾行迹', '苔原小径', '岩层晴空', '奔赴山海', '自在呼吸', '向野而生'],
+  做旧: ['旧日余温', '时间擦痕', '褪色纪行', '岁月有声', '故事未完', '旧梦新生'], 森系: ['林间呼吸', '苔光漫步', '木影新芽', '自然醒来', '万物生长', '与风相拥'],
+  复古油滑风: ['酒红旧梦', '丝路回眸', '焦糖年代', '经典正当时', '昨日新章', '优雅回场'], 波西米亚风: ['旷野织梦', '陶土漫游', '自由花毯', '灵魂漫游', '不被定义', '随心而往'],
+  朋克: ['反骨金边', '黑夜宣言', '撕裂花火', '拒绝设限', '天生反骨', '做自己主场'], 暗黑: ['深夜隐纹', '黑曜余烬', '暮色暗语', '暗夜自持', '沉默锋芒', '独行有光'],
+  赛博: ['霓虹梦游', '冷光迷城', '紫电幻境', '未来已来', '穿越边界', '点亮未知'], 哥特: ['断线夜曲', '缺口回声', '冷光节点', '冷艳盛放', '夜色永恒', '孤傲成诗'],
+  极简主义: ['一线留白', '静面之间', '无声比例', '少即丰盛', '内心有序', '自在留白'], 鸳鸯: ['双生异色', '左右成诗', '两面同心', '不同同频', '双向心动', '成双出彩'],
+  日系: ['日常微光', '风铃小径', '留白手札', '平凡闪光', '慢慢欢喜', '好日常在'], 简约: ['一抹成形', '清简日常', '轻线相逢', '轻装出发', '刚好自在', '从容日常'],
+  撞色: ['色面交锋', '冷暖相遇', '两色宣言', '一眼心动', '大胆出彩', '碰撞新生'], 涂鸦: ['墙面来信', '街角手势', '自由落笔', '表达无界', '自在发声', '把态度穿上'],
+  二次元: ['跃动分镜', '晴空速度', '幻想开场', '热爱开场', '次元出发', '梦想加速'], 国风: ['山水入履', '朱砂行云', '墨色远游', '东方新生', '心有山河', '自成风骨'],
+  泼墨: ['墨浪初开', '飞白踏歌', '一笔山河', '落笔生风', '自在成章', '气韵出场'], 机能: ['路径装备', '城市行装', '模块远征', '掌控节奏', '随时出发', '城市行动派'],
+  乳腺癌公益关怀: ['粉色守望', '拥抱微光', '希望相伴', '温柔力量', '为爱同行', '向光而生'], 街头: ['巷口主场', '城市步调', '街面态度', '我的主场', '热爱上场', '走出自己'],
+  美式: ['公路午后', '球场旧梦', '自由看台', '自由上路', '青春不散场', '公路正当时'], 法式: ['左岸微光', '酒红漫步', '象牙午后', '优雅由我', '松弛入场', '浪漫日常'],
+  高街: ['秀场宣言', '焦点出场', '廓形主角', '气场全开', '天生焦点', '现在我登场'], 户外: ['越野行记', '山径坐标', '旷野同行', '去往更远', '探索无界', '天地作伴'],
+  硬核: ['重力宣言', '铁灰锋线', '强音落点', '力量觉醒', '迎难而上', '强者无界'], 幻彩: ['虹光游弋', '变彩浮影', '流光折面', '追光而行', '每步生辉', '万象流光'],
+  多巴胺: ['快乐色场', '晴日跳糖', '彩色心情', '快乐满格', '好运发生', '今天要发光'], 千禧: ['千禧闪片', '银蓝旧梦', '偏心流光', '闪耀回潮', '青春重启', '高光时刻'],
+  浪漫: ['柔雾情书', '花影慢舞', '暮粉絮语', '心动未央', '浪漫有约', '爱意随行'], 繁花: ['花群盛放', '枝叶成诗', '春色行走', '热烈盛放', '步步生花', '好事花生'],
+  亚文化: ['边缘来信', '自制徽记', '异色同盟', '同类相遇', '我自成群', '拒绝被定义'], 丧系: ['低空散步', '未完句点', '雾灰停顿', '允许慢一点', '疲惫也自由', '和自己和解'],
+  工业: ['铸影秩序', '工场构成', '钢灰节拍', '秩序之上', '精准前行', '稳稳掌控'], 重金属: ['黑银轰鸣', '尖拱强音', '暗金舞台', '热血不熄', '为热爱轰鸣', '声浪登场'],
 };
-const artisticNameFinishes = ['行走篇', '手作款', '外侧构成', '鞋履画面', '定制章'] as const;
 const developmentLog = [
+  {version:'V4.153',date:'2026-11-16',title:'设计库、返修与鞋带规则贯通',items:['返修继承本款材质与保护边界，允许明确点名新增范围；未点名设计继续保持。','D库按实际表面能力参与规划，配色、构图与实体改造分开判断，并显示可用范围和未支持原因。','打孔只看实际固定支撑，原孔双带单独判断；菜单与生成统一黑绳固定环规则，网面针织仍禁止打孔。','保留旧稿冻结与五视图自动接续；187项联合回归、228主图及15五视图指令审计通过，规则重新锁定R22。程序验证不等于成图验收。']},
+  {version:'V4.152',date:'2026-11-13',title:'按原鞋部件点选材质',items:['按位置设计优先从原图提候选，点选后每片确认材质和是否参与。相邻覆件和网面分别处理。','可以框选补充，或改用「按大位置设计」；已有设置可切回。确认后的部件进入逐区生成与成图核对。']},
+  {version:'V4.150',date:'2026-11-13',title:'素材表 V10 接入设计库',items:['同步羊年、新春、季节鞋款、符号和117组配色研究，保留来源、版权及待核标记。','配色去重并排除明确限制后，101组候选与6条原创符号方向接入现有DNA；开始新设计实时读取，旧稿不改变。','原图只供研究，不作为生成模板；新增素材参考入口。原结构、材质、Logo和R20规则不变。未调用收费生图。']},
+  {version:'V4.149',date:'2026-11-12',title:'手选参考后的独立设计',items:['手选参考提炼设计方式、配色关系与相近部位，生图使用原鞋及同鞋细节。','逐稿安排新色系与构图，按材质匹配原创主形、小图案或点缀。明确指定色优先。','原鞋结构、选区和保护规则继续适用。可在设计稿查看参考来源。']},
+  {version:'V4.148',date:'2026-11-12',title:'手选参考按配色和相近位置适配',items:['固定发送手选图片。相近鞋型可用，按原鞋已选位置和材质迁移主辅配色与相近落位。','缺少对应部件时，按可用区域转译配色关系；明确指定色优先。']},
+  {version:'V4.147',date:'2026-11-11',title:'主鞋面补查与材质工艺',items:['主鞋面缺失时补查真实边界，复测恢复样鞋前掌和鞋侧中部。','网面与针织可做清楚的小图案或小符号；已选非接地橡胶、硅胶与泡棉可整区或局部喷色、做旧、渐变、绘制图案。','按位置的中底选项与生成校验一致，独立皮革嵌片用圈选。']},
+  {version:'V4.146',date:'2026-11-11',title:'鞋帮分类与材质入口',items:['误标为接地外底的区域可直接更正为非接地鞋帮，再核对边界、选材质、确认参与。','保护区单独查看，材质列表使用「橡胶」，鞋帮或鞋面覆件由部位确认。']},
+  {version:'V4.145',date:'2026-11-11',title:'原图编号与单区高亮',items:['图上编号落在对应范围内，图上和列表可点选，同一区使用同一颜色。','点选后只显示当前范围，查看全部编号可回到总览。','单区旁列出实际相交的编号，方便逐个核对边界。']},
+  {version:'V4.144',date:'2026-11-11',title:'样鞋结构复查与锁定范围排除',items:['用多种样鞋核对完整裁片、相邻覆片和中底边界，重查嵌套与交叠，未能分清的范围先修边。','已标保护和保留范围先从未确认鞋身选区扣除，锁定部位不再询问鞋身材质。','同范围多材质可借用已有内片边界或圈出一块，分别确认，选择需要设计的子区。']},
+  {version:'V4.143',date:'2026-11-11',title:'连续鞋面候选与厚底边界核对',items:['自动分区随实际部件调整搜索范围，保留超出初始框的完整鞋面，遗漏时补查。','厚底候选若疑似合并围条、侧面或接地底齿，会提示拆分或修边，完成后再逐区确认。','麂皮小图案、固定保护、Logo与鞋带规则继续适用。用原鞋照片复查分区，验证不调用付费生图。']},
+  {version:'V4.142',date:'2026-11-11',title:'按整部件提取与本鞋已核8区',items:['默认从整块结构范围提取再细化边界，密集网格只作高级辅助；按实际结构数显示，不再固定截成6块。','这张已认可原鞋可应用已核8区，增加黑色非接地橡胶大身和独立皮革嵌片，逐区确认参与；已有分区需明确替换，可撤销。','非接地皮革嵌片贯通规划和两路生成，必须有本款已确认像素范围；不把鞋面皮革或无框材质授权整侧墙。','原图身份、接地外底、原标、鞋带和旧稿保持；新增模型真实照片检查及指令、类型与构建验证，不调用付费生图。']},
+  {version:'V4.141',date:'2026-11-10',title:'主要候选去重与确认时处理范围重叠',items:['六类位置仅归组，边界沿每双鞋真实裁片；默认最多6个主要不重复候选，其他轮廓收进高级备选，连续鞋面不强拆。','材质逐区确认，多材质拆1A/1B；确认时检查冲突并提供减去重叠或相容联动处理，不等到开始生成才报错。','已确认范围和旧稿保留，LOGO与鞋带仍独立；完成回归、指令、类型及构建后锁定R14并更新原站。']},
+  {version:'V4.140',date:'2026-11-10',title:'资料展示并入简洁设计DNA入口',items:['移除资料设计DNA和非节日开放参考两块资料展示，已有方法合并到设计参考中的简洁DNA选项。','保留构图变化、色面与原创符号选择及取消入口；方法仍进入实际任务，原生成候选、保护规则和历史稿保持。']},
+  {version:'V4.139',date:'2026-11-10',title:'参考驱动、候选材质子区与原始黑绳打孔方式',items:['先提候选编号，你确认实际材质；混材拆为1A/1B并分别授权，修边与细位置放高级。','新主稿实际发送冻结视觉参考，保留不同主形和工艺；修复保留原色、局部指定颜色与独立分区的冲突。','一张左外侧可先设计；补齐同一双原鞋角度后生成五视图，原稿与下载保存方式保持。','新打孔方案恢复早期独立黑固定细绳连接，撤销全站强制金属眼扣、固定站数与统一回程；历史稿保持。','两条发送路径、来源摘要、原图/子区、长度、类型与构建逐项核对；不调用付费模型，成图质量仍待人工验收。']},
+  {version:'V4.138',date:'2026-11-10',title:'新增按位置设计，无需画框',items:['增加“按位置设计”入口，由你逐项选择位置和材质，网站按原鞋真实结构安排设计；圈选入口及两边设置保留。','每个所选位置保存实际底色、图形／工艺和覆盖任务并进入两种发送路径；不把位置名称当成精确遮罩，不自动切换模式。','包含本次逐编号填色与麂皮小图案修正；固定保护、Logo／鞋带独立权限、旧稿与费用边界保持，确认后锁定R12。']},
+  {version:'V4.137',date:'2026-11-10',title:'逐编号填色与材质设计落实',items:['每个圈选编号分别保存底色、形状、材质、覆盖及联动／单独任务；相容实体面先完整填色，再按本稿安排图形或工艺，不再共用旧底侧比例。','麂皮／反绒不能大范围改色，可增加适配鞋型的小图案、小符号并保留原色与绒毛；明确整片填色冲突会指出编号并在调用前停止。','卡片逐区显示实际底色与形状；保护件、接地外底、Logo／鞋带独立权限、旧稿和收费边界保持，确认后锁定R11。']},
+  {version:'V4.136',date:'2026-11-10',title:'修复设计指令超长导致无法出图',items:['缩短逐区动作的重复说明，共同约束只发送一次；各编号的具体绘画动作、材质和覆盖范围完整保留。','保留5900字符检查、原保护边界和R10规则，不截断用户要求，不自动追加生图；原保存稿保持。','增加5911字符边界及两种发送路径回归；新生成使用精简后的指令。']},
+  {version:'V4.135',date:'2026-11-10',title:'修复已选区域被消极模板替代',items:['逐编号绑定可见绘画动作，移除旧模板以原结构体量代替设计及一律弱化从属区的要求；原DNA观察与历史稿保持。','调用前检查实际动作进入指令，只有图层编号而无动作或仍带旧冲突任务会拦截。','新稿出图后本机逐区比较：未见明确变化提示疑似未落实，无法对齐／光线不可靠记无法判断；像素有变化不代表设计已验收。','不自动增加收费修图，继续允许相容区满涂、局部或留白，原保护／材料和独立Logo鞋带保持；按本次要求锁定R10。']},
+  {version:'V4.134',date:'2026-11-10',title:'逐区落实设计与放大定位',items:['每双鞋各编号分别保存颜色、表现、覆盖和实际图层；已确认独立中底按本区执行，下方未选外底仍保护。','同原鞋查找图增加逐编号放大定位；结合接缝、轮廓和材质交界判断，相容实体面可整块涂满，也可局部或留白，联动与单独要求保持。','卡片列出每区待核对内容并可放大查看定位；独立Logo／鞋带及历史稿保持，未自动验收图片或追加收费生图。','按本次确认重新锁定R9；取消拖入保存文件夹，保留原下载、核验清理和迁移。']},
+  {version:'V4.133',date:'2026-11-10',title:'大体积设计迁移分段读写',items:['修复准备迁移文件时报Invalid string length：逐段写入一个完整迁移文件，不再把全部图片拼成一个超大字符串。','夸克导入也逐段读取并校验；显示逐图片进度，缺段、乱序、损坏或未下载完整的文件不导入。','保持原图、五视图、历史和名称；仍是普通文件下载，Edge原稿保留，原目录保存及R8设计规则保持。','74稿约621MB文件已通过大体积导出与导入回归；真实Edge到夸克的迁移仍需用户重试，两边须刷新至本版。']},
+  {version:'V4.132',date:'2026-11-10',title:'Edge 与夸克之间迁移设计',items:['设计页新增跨浏览器迁移：普通下载一个迁移文件，在另一浏览器选择该文件核对后导入，不依赖目录选择器。','携带全部现存原图、五视图、名称、修改记录和原鞋，图片去重并核验；不携带中转站密钥，不清理来源浏览器。','目标已有设计时追加保留，同稿跳过、同编号不同稿另编号；存储提交成功后沿用原恢复流程重新载入。','保留V4.131性能调整及R8规则；夸克目录授权仍须用户独立检查，不能因迁移通过就认定保存故障已解决。']},
+  {version:'V4.131',date:'2026-11-10',title:'开始全部不再集中阻塞页面',items:['复用重复配色比较，把候选准备拆成小段，开始后立即显示准备进度；计算期间仍可操作页面。','同一原图与分区的查找图、遮罩只处理一次，范围变化自动重做；设计规则、候选和随机结果保持。','准备期间也可暂停/结束，旧任务不会覆盖新批次的状态；原保存目录及核验后清理方式保持。','配色及完整方案与改动前基准一致，浏览器已验证计算中的点击响应；测试不调用付费生图。']},
+  {version:'V4.130',date:'2026-11-10',title:'拖入目录直接保存',items:['增加拖入目标文件夹的目录入口，仍直接建立北京时间文件夹、按设计名保存本页原图。','拖入后点击写入授权，再复用V4.120的写入、关闭、读回核对和核验后清理，不增加压缩包。','仅取得用户拖入的目录句柄，不遍历或上传目标目录已有文件，不绕过浏览器授权；原选择文件夹入口保留。','Edge 157.0.4341.42的原生选择器中止原因尚未确定；新入口的实际用户端效果仍需验证。']},
+  {version:'V4.129',date:'2026-11-10',title:'独立保存检查',items:['同网站新增独立保存检查页，分别核对原生目录选择、写入授权、时间目录与测试文件读回。','检查页不读取设计历史、不清理设计图片，原账号访问范围和V4.120保存方式保持。','H盘普通NTFS目录及D盘对照均被用户报告相同AbortError；尚不能认定浏览器故障或网站交互是唯一原因，须通过独立页面继续核对。']},
+  {version:'V4.128',date:'2026-11-09',title:'修复选区图片发送顺序与下载授权',items:['修复原鞋细节图与选区图追加顺序不一致导致整批发送前被拦的问题；保留原有严格角色核对。','选择保存目录与写入授权分开，需授权时显示继续保存按钮；获准后建立北京时间文件夹，按设计名写入当前页原图并读回核对。','不再将目录拒绝、写文件或本机事务中止一律显示为用户取消；失败显示真实阶段，未核对成功不清理图片。','专项包含实际页面细节图追加环节，双路检查不调用付费生图；浏览器原生保存尚待实际验证，规则保持R8。']},
+  {version:'V4.127',date:'2026-11-09',title:'逐区圈选与文件夹保存反馈',items:['圈出完整区域后独立编号，逐块确认位置和材质，再画下一块；取消鞋身大区域开关。','实际生成按每区材质落实，含三块三材质及同位置皮革/网面组合；Logo和鞋带仍独立，确认后重锁R8。','保存继续V4.120的命名、时间目录和核对后清理；新增权限/建目录/写文件/核对阶段提示和超时错误，结果留在下载按钮旁。','未调用付费生图；本轮浏览器操作被地址识别保护中止，原生文件夹保存未完成实测，实际磁盘保存和离线请求按检查记录验证。']},
+  {version:'V4.126',date:'2026-11-09',title:'修复下载按钮的忙碌状态',items:['设计提前退出或报错后统一释放忙碌状态；五视图、重试和修改结束时刷新按钮。','下载按钮旁直接显示暂不可用原因；全部结束且本页有图片时恢复可用。','保留先保存、读回核对、再清理的顺序；取消或失败不清理。设计规则与生成协议保持R7。']},
+  {version:'V4.125',date:'2026-11-09',title:'直接画选区与逐区设计任务',items:['直接画笔或圈选多个范围，按照片边缘保守小幅修正，支持补减、撤销；无需先寻找候选。','每区可联动或独立设计，分组和具体要求随本稿保存并进入实际生成；独立鞋带、Logo选择继续执行。','新稿内侧由选择确定：勾选适配外侧设计，未勾选只延续实际到达的鞋头和后跟；五视图保留真实结构与已确认鞋带。','修复通用口令清理误删具体要求，补齐PNG完整性、原图尺寸和选区像素校验；经本次确认重锁R7，历史稿保留原协议。']},
+  {version:'V4.124',date:'2026-11-09',title:'本机候选分区与可修正的原鞋选区',items:['原图本机寻找边界候选，点选后确认位置与材质；框选补选/减选、加减点及画笔修边，支持合并、拆分、撤销和复用。','已确认部件进入实际任务；鞋身单独设计另发透明PNG编辑遮罩，含独立Logo或鞋带动作时明确沿用部件查找图模式。','分区模型按需加载并在后台运行，鞋图不交给额外识别服务；不调用付费生图。候选不等于可靠部件或材质识别，成图仍需核对。','本次按用户确认重锁R6，固定保护区、材质、Logo尺寸和鞋带边界保持，旧稿不自动重做。']},
+  {version:'V4.123',date:'2026-11-09',title:'按原鞋部件点选与具体主形执行',items:['原图人工画部件轮廓，保存后反复点选；所选部件进入生成指令，未选片和固定保护件保留原鞋。','新稿去掉自动追加的通用方向口令；按具体部件、形状、着色范围和本稿色组执行。','补充152条ABCD既有分析的部件、边界、主形、面积关系与工艺；来源观察与目标提案分开，经确认重锁R5。','指令与选区检查独立于成图核对，不自动重做旧稿；验证不调用付费生图。']},
+  {version:'V4.122',date:'2026-11-06',title:'完整鞋舌分界与原色保护',items:['鞋舌根部至顶部、鞋带间露出面、舌侧包边及全部标签织带按原鞋保护，改色和做旧不得进入。','明确要求设计鞋舌时先提示冲突；普通鞋带和相容鞋身设计权限保留。','生成、派生及主动恢复共用细化边界，经确认重锁R4；指令通过与成图核对分开，旧稿不自动重做。']},
+  {version:'V4.121',date:'2026-11-06',title:'设计任务切换减负',items:['关闭的设计库和开发日志不再随任务切换构建完整列表。','卡片中的长篇只读详情改为展开后渲染，保留原内容、选区和设计规则。','原图、保存记录及下载后清理流程保留；实际设备切换耗时仍需观察。']},
+  {version:'V4.120',date:'2026-11-05',title:'当前页左外侧原图下载后清理',items:['当前页一键选择保存位置，按北京时间建文件夹、按设计名称保存原图；重名自动加序号。','全部文件关闭并读回核对成功后，才清理本页对应左外侧图片；其他视图和设计资料保留。','取消、写入失败、保存核对失败或本机记录保存失败时不清理；不支持文件夹保存的浏览器明确提示。设计规则保持R3。']},
+  {version:'V4.119',date:'2026-11-05',title:'逐部件原色与设计范围落实',items:['每稿保存鞋身具体配色与效果绑定，未安排设计的部件和落笔范围外保持原鞋各自颜色。','生成与主动恢复共用完整保护件动作清单，领口皮件仍保护，不统一改成主题色。','已授权非金属独立底侧圆章勾标可改色，圆章及周围外底保留；经确认重锁R3。旧稿不自动重做，成图仍待核对。']},
+  {version:'V4.118',date:'2026-11-05',title:'已选中底侧墙具体执行',items:['每稿为已选中底侧面绑定本稿色组、表现、相对尺度与非接地边界。','两种传输核对具体任务与实际设计层一致；已知材质冲突不静默跳过。','经用户明确确认调整并重锁R2；接地外底及其他保护范围保持，旧稿不自动重做。成图仍待核对。']},
+  {version:'V4.117',date:'2026-11-05',title:'统一设计规则并锁定',items:['归并原鞋分析、部位权限、材质、Logo、鞋带及恢复边界，页面可查看同一套R1规则。','新请求鞋带由一个编译入口输出，固定保护部件与恢复共用清单；历史稿保持冻结路径。','规则及执行文件校验后锁定，后续更改须先展示差异并取得明确确认；检查通过不等于成图验收。']},
+  {version:'V4.116',date:'2026-11-04',title:'一根完整新增带与孔位局部认可',items:['新增粗带B按唯一首端到唯一尾端追踪，每个中间回弯归属同一根带，不增减根数、不补短段或中间绳头。','只改走线的返修保留当前已认可孔位、孔数及其他设计，接回中段与后端同一根B。','图5仅认可本鞋孔位，图6、7为待修走线，继续使用完整正确参考。请求检查不替代成图验收。']},
+  {version:'V4.115',date:'2026-11-04',title:'修复已有双鞋带回程顺序',items:['找回已确认方案及旧版两路跨舌、前端连通代码，修复被逐排遍历替换的走线。','原孔原带独立保留，新孔排有清楚皮面间隔；新增带始终在原带上方，隐藏侧按视角遮挡。','旧页面新建打孔稿会在调用前要求刷新，已保存稿重试继续原记录。实际成图仍待核对。']},
+  {version:'V4.114',date:'2026-11-04',title:'按认可实物照片执行新增鞋带',items:['新打孔外层带改用用户认可照片的真实走线及固定点裁切，检查照片校验与双传输发送。','孔数依据原孔排与系带区条件规划，取消按鞋身绘画面积决定孔数；固定环处回弯，粗带在原带上方形成宽弧。新设计菜单撤下旧独立挂扣及前掌绕带。','卡片可查看认可原照。旧稿保留原协议，实际成图仍须看图核对。']},
+  {version:'V4.113',date:'2026-11-04',title:'新增鞋带固定与连续走线',items:['新增打孔方案随请求发送按本稿站位生成的连接示意图，细黑绳环承接一整根跨脚背外层带。','固定点限定原系带区，取消只加挂件、沿鞋侧绕后跟的表达；来源穿法不再覆盖本稿连接方案。自动新增使用已确认的打孔外层带或原孔前后双带方法。','检查双传输、历史稿兼容及构建，实际成图待核对。']},
+  {version:'V4.112',date:'2026-11-03',title:'英文与轮廓原标分型上色',items:['侧面与鞋头英文原标可统一填色、整排渐变或逐字配色。','圈选新增空心轮廓／斜纹原标类型，原轮廓保留纹理，内部按授权安排色面或留空。核对实际生成请求。']},
+  {version:'V4.111',date:'2026-11-03',title:'适度提高局部点睛比例',items:['一般合格候选的局部点睛目标由约一半调为约六成，优先安排符号与图形。','保留干净配色稿，按材质、区域和用户要求筛选。审计核对生成请求。']},
+  {version:'V4.110',date:'2026-11-03',title:'原标加入整鞋配色与构图',items:['逐枚原标使用本稿配色，侧标可做整排渐变，小标与侧标呼应。','部分有相容侧面长字标的方案加入沿鞋结构落位的原创小角色。实际成图待核对。']},
+  {version:'V4.109',date:'2026-11-03',title:'逐枚原标放大比对',items:['主图发送已勾选原标的编号放大裁切，旧颜色作为比对。','独立保护部件按原鞋核对，一键恢复沿用当前轮廓和纹理。','检查双传输与图像角色，实际成图待核对。']},
+  {version:'V4.108',date:'2026-11-03',title:'圈选原标直接设计',items:['逐枚勾选参与后直接安排设计，自动搭配改色、渐变或表面效果。','核对原图归属和双传输请求，成图待实际查看。']},
+  {version:'V4.107',date:'2026-11-03',title:'选项绑定到实际设计',items:['Logo 下拉动作进入批量请求，混合设计包含独立原标层，要求可编辑原标有可见外观变化。','Logo 周围延伸缺少选区，以及指定鞋带动作无法落实时，在生图前说明。四组鞋身位置按实际执行层核对。','核对最终请求与位置保护，成图待实际查看。']},
+  {version:'V4.106',date:'2026-11-01',title:'配色发散与风格实际执行',items:['扩展有明确色值的主辅配色组合，最近配色跨鞋款、跨批次避重；明确指定色和保留原色仍优先。','相容的资料方法可参与辅助符号设计，符号明确轮廓、对比和落位；纯色、禁图案及未选位置保持各自权限。','风格按实际表面工艺筛选并写入执行层，资料构图与风格细节分别负责；原鞋结构、原标和材质保护保持。功能和指令检查以发布记录为准，未付费生图，成图仍需人工核对。']},
+  {version:'V4.105',date:'2026-10-30',title:'连续鞋面宽形与构图落色',items:['修复整块配色的两层过度偏置：候选权重由8降为2，最终筛选取消80%先只看配色类；明确只做配色仍按用户要求执行。','连续闭合织物与皮革不再只有抽象裁片标签：每稿保存具体宽形、面积提案及主辅色落位；真实多裁片整片上色，网面仍按局部低覆盖许可，不扩大范围。','整鞋计划统一负责面积与落位，配色合同只给认证色种和颜色关系；旧黑底比例、走向与星芒等不再成为第二套构图。核心功能、范围、指令审计及类型构建检查通过；旧稿保留，未付费生图，计划与实际成图分开核对。']},
+  {version:'V4.104',date:'2026-10-30',title:'ABCD借鉴与连续鞋面构图',items:['核对四组171份文件、152张去重原图，补充12款完成图的放大复核与逐鞋执行分析，保留原观察；学习主形、图底、聚散与留白，目标图案和轮廓重新创作，不复制参考鞋型或Logo。','连续皮革宽面按一张画布组织既定色域和图形，前掌、中腰、后腰标签不再暗示新增裁片；绘画分界与真实结构缝分开。整片配色、指定区域色和局部点睛继续遵守原合同。','开放网面增加局部透明色岛、透底负形、疏密点簇三种可执行形态，原底、孔隙和纤维占主导，不扩大改色面积。卡片显示实际所选形状与方法借鉴，旧稿不重规划；测试不调用付费生图。']},
+  {version:'V4.103',date:'2026-10-30',title:'恢复按钮取消特殊定位图要求',items:['修正返回成功却因八色部件图格式被拒绝的问题：直接发送当前设计照片及本款原鞋，按完整锁定清单局部恢复原色；不要求手选或特殊定位图。','返回照片只提供稳定颜色变化，回填到当前照片纹理；当前轮廓、背景与未改变颜色的位置保持，不拼接生成鞋片。明显移位或大范围改动仍保留原稿。','服务返回图在处理前保存在本稿，未采用时可查看和下载；无变化、范围拒绝与接口失败分开提示，不自动追加生图。离线验证不冒称真实图片服务已通过，未调用付费生图。']},
+  {version:'V4.102',date:'2026-10-30',title:'完整锁定区与原鞋原色恢复',items:['完整鞋舌及原标、整片领口与内衬、拉环、原速开系统、原眼圈与金属件、原装饰绳与滚边车线、完整接地外底统一锁定；新设计和派生在全部创作与鞋带指令之后执行同一边界。','快速恢复自动定位当前设计与本款原鞋的对应部件，直接读取原鞋颜色回填；不再要求模型猜精确原色。当前轮廓、纹理、普通鞋带及范围外设计保持，不拼接生成鞋片，不要求手选。','遗漏关键部件、定位不成对、偏移及旧协议明确报错；无变化不记恢复成功，保留原图、撤销和迟到结果保护。单模型单次请求；验证不调用付费生图，实际定位质量仍需逐图核对。']},
+  {version:'V4.101',date:'2026-10-30',title:'历史设计与保存提速',items:['历史稿每页12款，可按批查看；列表按需显示缩略图，放大、下载和生成保留完整原图。原有设计和资料不删除。','本机保险箱分开保存稿件、图片与页面信息；切换只写小索引，改名只写该稿，重复图片复用。旧记录原子升级，未知记录、缺图与保存失败不覆盖。','设计库每60秒检查一次，生成时跳过定时刷新；相同内容不重传、不重绘，开始设计仍完整读取最新资料。已完成500款合成稿浏览器保存/恢复验证，无付费生图。','当前长期规则与交接已精简，完整历史另存归档；系统级聊天压缩需要在支持的输入框执行/compact，不冒称自动完成。检查、构建与原站发布以最终记录为准。']},
+  {version:'V4.100',date:'2026-10-29',title:'修复设计库读取阻断',items:['系统参考只补缺失记录，不在每次读取时重复批量写入；补齐失败时仍读取实时已有资料，并明确提示。真正读取失败继续在生图前停止，不用空库或旧缓存冒充成功。','保留设计库的具体错误信息；读取失败不再空增批次，空闲错误提示不显示持续生成图标。原鞋、设计方法、恢复原色与既有数据规则保持。','按实际接口模拟写入失败、读取失败、权限、缺项补齐及已有资料保留；审计、类型、构建及原站发布以最终记录为准，未调用付费生图。']},
+  {version:'V4.99',date:'2026-10-29',title:'固定原色规则与边缘误拦截修正',items:['界面和恢复指令共同使用用户确认的原文：只恢复列出的固定部件原色，保留当前外侧的轮廓、纹理、普通鞋带及其他设计；不翻转、不换外侧。整片领口包括原有网布与针织材料。','返回图白色背景不再当作恢复区域；少量贴近当前鞋边的溢出自动裁掉，背景不改、不平移鞋片；明显错位、过度越界及整鞋涂色仍拦截。','88项相关检查及用户照片离线边缘回归通过，未调用付费生图；没有取得两次原始返回图，不冒称实际自动定位已验收。审计、类型、构建和发布以最终工具记录为准。']},
+  {version:'V4.98',date:'2026-10-29',title:'旧稿恢复兼容与按钮旁进度',items:['恢复只需本款保存的左外侧原鞋，不再要求升级为新版四视图；旧稿只有主图时也可恢复，不借用其他鞋款原图。','按钮旁显示读取、等待计时、核对、采用结果或具体未采用原因；返回无变化时保留原图和原视图，不计为恢复成功。空闲旧暂停标记不会卡住主动恢复。','82项相关检查、类型及浏览器状态反馈检查通过；未调用付费生图。实际颜色恢复仍沿用V4.97，真实成图效果待核对；指令审计、构建和发布以最终记录为准。']},
+  {version:'V4.97',date:'2026-10-29',title:'恢复原色，保留当前设计轮廓',items:['修正旧恢复造成的重影：删除双帧鞋片拼接，只恢复规定保护部件的原鞋颜色，保留当前照片的轮廓、纹理、孔隙和其他设计。','原鞋颜色从本稿冻结原图核对；恢复图偏入背景、非局部颜色图或出现不相容颜色时保留当前稿。紧接旧版恢复且仍有历史记录时，自动从恢复前设计重新处理，无需框选。','相关检查和用户图片离线颜色回归已执行；不调用付费生图。自动部件定位和实际新生图效果尚未验收；指令审计、构建及发布以最终记录为准。']},
+  {version:'V4.96',date:'2026-10-29',title:'一键自动恢复规定的保护部件',items:['取消手动框选、画笔和选区步骤；点击一键恢复后自动按本款原鞋恢复规定不能设计的部件。','同一次图片编辑自动定位保护部件并恢复，网站仅回填部件范围；普通鞋带、独立后跟设计片、中底和其他设计保留当前稿，支持撤回。','69项相关检查、类型和指令审计通过；浏览器验证一键无选区、范围外像素保留及异常不替换。无付费生图测试，真实部件定位和恢复仍需看图；发布以Sites为准。']},
+  {version:'V4.95',date:'2026-10-29',title:'圈定锁定区恢复，保留圈外设计',items:['恢复前可框选、画笔标记、擦除和对照原鞋；只恢复圈内锁定部件。','网站将恢复结果仅回填到标记范围，圈外直接使用当前设计像素；范围绑定当前图，失败不替换，保留撤回，不触发整鞋轮廓自动重生。','67项相关检查、类型与指令审计通过；浏览器框选、画笔、擦除和撤回验证圈外像素不变。未调用付费生图，圈内恢复质量仍需看图；发布以Sites为准。']},
+  {version:'V4.94',date:'2026-10-28',title:'跨鞋型图形落位与诗意命名',items:['图形叠画接入其他相容色面方法，部分稿增加清楚符号或图形，做旧另计；不再只依赖原裁片配色入口。','让当前图片模型从已绑定改色面中选择一处合格宽面，窄条不挤图形、不添彩边；重复细笔束不作为默认主表达，保留单一图片模型。','名称换成诗意短名和意境词库，去掉日常口语，继续随机避重；旧名旧图保留。72项相关检查、指令审计和类型通过，成图待核对；发布以Sites为准，无付费生图。']},
+  {version:'V4.93',date:'2026-10-28',title:'在已改色面上落实叠画',items:['选中点睛后先完成整片改色，再在同一实体片上画出已选符号、图形或磨耗效果；移除主层的禁装饰冲突。','图形可取本稿已有其他片面的颜色，与承载底色形成对比；优先合格鞋身面，原标与结构继续避让。','简约不再自动等于禁止符号，明确只做配色或禁装饰仍保持；仅部分稿安排点睛，旧稿不重编译。34项相关检查、指令审计和类型通过，实际成图待核对；发布以Sites为准，无付费生图。']},
+  {version:'V4.92',date:'2026-10-28',title:'扩大随机命名与调回已有符号图形',items:['扩大完整名称与自然句式储备，显示命名单独随机；已有名字和图片生成身份保持。','点睛接回A/B/C辅助符号、已有非像素轮廓词汇和工艺细分；相容批次部分安排可辨符号/图形，做旧擦痕不冒充图形。','卡片显示计划使用的具体形状和原总结依据，仍需看成图核对。119项相关检查和指令审计通过，实际成图待核对；发布以Sites为准，无付费生图。']},
+
+  {version:'V4.91',date:'2026-10-28',title:'部分整片配色增加点睛',items:['保留整片配色主体，部分新方案增加一处原创小符号、局部做旧或短促刮蹭；其余保持干净。','点睛只在本稿已有可绘面，沿用既定色组，避让原标和原件；不铺满、不增加第二主视觉。','明确纯色、简洁与禁用要求继续优先，历史稿及重试冻结。28项相关检查和指令审计通过，实图待核对；发布以Sites为准，无付费生图。']},
+
+  {version:'V4.90',date:'2026-10-28',title:'利用原鞋结构整片配色',items:['自动设计优先原裁片整块配色；颜色沿原片边界落位，绗缝不逐格分色，减少额外条纹和纹样。','增加前后/中央配重与同色明暗等整片安排，保留现有色组；整片配色即可成为完整设计，不强制补图形。','明确资料方法、图形、局部和材质要求仍优先；历史稿冻结，无付费生图。46项相关检查、指令审计与构建通过，实图待核对；发布以Sites记录为准。']},
+
+  {version:'V4.89',date:'2026-10-28',title:'逐鞋视觉执行细节',items:['在原46项资料分析中补充轮廓、开口、端部、大小关系、面积建议及辨识要点，不照搬参考鞋比例。','最终主层按当前鞋可绘面安排尺度、密度和裁切；卡片可展开查看实际发送的视觉执行细节。','保留原鞋、材质、Logo、鞋带及五视图边界；历史稿冻结，不调用付费生图。验证与发布以本版记录为准。']},
+
+  {version:'V4.88',date:'2026-10-27',title:'资料方法进入实际设计DNA与实心鞋带菜单',items:['文字要求编辑保留已选资料方法；资料DNA与开放方法每批只设一个主方法。','按实际最终设计层保存方法、构图、工艺、区域及同一配色，卡片名称与DNA血缘不再沿用被替换的候选。','修正开放方法工艺映射与逐选区材料校验；鞋带菜单实心白底与中文当前项。121项相关检查、指令审计及构建通过，未做付费出图验收。']},
+  {version:'V4.87',date:'2026-10-27',title:'逐选区执行与鞋带材质规则',items:['主要鞋面按前掌、中足、后腰逐处安排可见主辅变化；未勾选区保持原样，材质冲突不再静默跳过。','选网面、布面、飞织即禁打孔和新增鞋带，混合皮面也一样；普通鞋带整根换色保留，全皮面可按实际支撑打孔加带。','鞋带动作移到常用区且直接生效，新增选区安排可查；无付费出图或实物验收。']},
+  {version:'V4.86',date:'2026-10-27',title:'整鞋构图先行与指令职责统一',items:['收紧描边主导筛选，侧底少量肌理不能掩盖主视觉仍是线条。','整鞋计划统一基底、主体、辅助、留白和具体色役落位；完整构图先匹配鞋身载体，再执行图层。','移除重复全局工艺和通用构图的二次控制；保留原鞋、材质、原标与独立鞋带合同，旧稿和五视图不重规划。']},
+  {version:'V4.85',date:'2026-10-27',title:'59张资料逐图核读与可调用设计DNA',items:['两包29+30张已校验；46方法、42来源项目，逐图事实与独立设计步骤分开。','138个构图变体接入实际候选与材质筛选，支持指定方法和构图；不是仅换色改名。','原图仅本地研究，禁止作为生图参考输入；未调用付费生图，出图和实物效果待验收。']},
+  {version:'V4.84',date:'2026-10-27',title:'原鞋 LOGO 资料与逐项位置核对',items:['整理13品牌、7类标识与8类位置，附官方参考和结构混淆提醒。','可选在左外侧原图圈选，逐项确认材质与设计权限；换图清除标注，方案及重试保留各自记录。','金属与小标识继续保护；框只辅助模型查找，尚无自动识别或像素蒙版，未调用付费出图验收。']},
+  {version:'V4.83',date:'2026-10-26',title:'非节日开放参考与原创方法接入',items:['新增10案例14原图、10种方法及30条变化轴，可筛选查看出处与权利范围。','选中的方法、变量和作用区域进入实际任务卡，随稿保存；原图只供研究展示。','不调用付费生图；实图效果与实体耐久仍未验收。']},
+  { version:'V4.82', date:'2026-10-26', title:'移除完整参考鞋输入，防止换鞋与外来品牌混入', items:[
+    '新方案仍保留完整来源构图、主辅、尺度与工艺分析；实际生图只发送本款原鞋及其局部证据，不再把另一整只参考鞋当图片编辑输入。',
+    '原品牌身份只来自上传原鞋；勾选Logo只授权本鞋原标外观，不允许新增参考鞋的勾形、箭头徽记、字标、签名、型号或编号。',
+    '卡片明确显示来源图仅供设计分析，未作为生图图片。新稿保存输入策略，重试沿用；历史稿与旧图保留，不自动重画。',
+  ]},
+  { version:'V4.81', date:'2026-10-22', title:'通用皮面黑环外层带与原孔双鞋带', items:[
+    '新增孔方法适用于有合格皮革或合成革支撑面的鞋款，不限Dunk；金属孔只穿细黑绳固定环，完整外层带经黑环形成连续大弧线、前端跨接与回弯，不直接穿孔、不画成常规短X。',
+    '按本鞋结构规划锚点，四锚点不再作为所有鞋款固定模板；网面、针织禁止新增打孔，原孔与原闭合独立保留，原鞋型及品牌结构继续锁定。',
+    '不打孔双鞋带仍区分原孔共用及确认孔排后的前后独立双带；主图、重试和五视图保存各自实体身份，旧图不自动重画。',
+  ]},
+  { version:'V4.80', date:'2026-10-22', title:'生图参考只迁移设计，锁定上传原鞋', items:[
+    '原鞋身份优先于参考相似度：保留鞋帮高度、鞋头、鞋底与缓震结构、原裁片及Logo位置，不能把原鞋生成成参考款。',
+    '参考主辅构图重新适配原鞋已有获准表面；缺少的参考载体不能靠换鞋、加高鞋帮、补裁片或换底实现。',
+    '主图直连与转发共用同一原鞋身份合同；保留V4.79鞋带修正，旧图不自动重画，实际成图仍需对照原鞋检查。',
+  ]},
+  { version:'V4.79', date:'2026-10-22', title:'新增孔黑绳环固定与双鞋带原孔分区', items:[
+    '按A组四张参考核对：新增孔先穿小黑绳形成独立固定环，外层粗带只穿黑环，不直接穿孔；实体路线绑定每个黑环身份。',
+    '普通鞋新增原孔总排数与前段排数选择，前后两根鞋带各占连续原孔区段，各自穿系收尾；未知计数不自动安排前后双带，换原图清除旧计数。',
+    '服务端检查黑环连接与孔排合同，五视图保留身份；旧稿不自动重画。原速开系统、材料、原标与每鞋每侧新增穿透≤5继续保留。',
+  ]},
+  { version:'V4.78', date:'2026-10-22', title:'参考构图统一主导与B72三款偏差修正', items:[
+    '参考方案由来源关系统一决定主次、尺度、方向和疏密，不再叠加另一套通用鞋身构图；没有证据的工艺细分不随机补入。',
+    'N064明确实色向碎裂消散，N165保留底色与微点场，N084/N126保留外围少量长边和低位旧化；卡片列出对应审稿问题。',
+    '只用于新方案，不自动改写B72成图。流程验证不等于实图已通过；原鞋结构、材料、原标、鞋带和五视图权限保留。',
+  ]},
+  { version:'V4.77', date:'2026-10-22', title:'完成稿整鞋与原像素局部参考', items:[
+    'A/B/C/D参考按来源和原文件摘要锁定完成帧，使用整鞋大图与同稿局部，不再整张长图缩小。',
+    '新方案保存实际参考图并可展开查看；主图重试沿用同一图，读取或校验失败时先停止生图。旧稿不自动重画。',
+    '参考只迁移选中设计关系，原鞋结构、材质、鞋带、原标与五视图边界继续生效；实图仍须人工审稿。',
+  ]},
+  { version:'V4.76', date:'2026-10-22', title:'动物卡通改为随鞋型融合的非像素插画', items:[
+    '新自动方案的动物、卡通图画采用自然连续轮廓和手绘插画；参考图中的像素主体只转译主体与负形关系，不照搬像素表现。',
+    '先按当前鞋的裁片、长向和转折安排姿态、尺度、透视及真实遮挡；空间不足用同题特写或局部显露，不能硬塞贴纸、改造原标或抹平结构。',
+    '颜色、明暗和肌理随鞋身主场，默认不自动追加周边小图；保留明确要求及已有呼应。旧稿与五视图不重编译，没有新增分析模型或付费重试。',
+  ]},
+  { version:'V4.75', date:'2026-10-22', title:'A/B/C/D逐图复核与鞋型、鞋带适配', items:[
+    '逐张放大复核152张去重设计图，区分原款、完成稿、内外侧和不同方案；整片色面、主图、笔刷、肌理分别落实主场尺度，不强制多色或满版。',
+    '未确认鞋带类型时保留原系统；普通可拆带确认后可整根换色，左右鞋A/B共享颜色身份，速开细绳与新增绳分别处理。',
+    '没有当前鞋骨架证据不抽骨架路线；新增孔先对齐原孔排与实面支撑，跨视角保持孔身份。保留当前五视图流程，不增加独立分析或付费审美重试。',
+  ]},
+  { version:'V4.74', date:'2026-10-22', title:'整鞋设计方法落实为逐款执行步骤', items:[
+    '新方案按真实载体、主要变化、配色与原色、主辅工艺、边界收束和成图检查六步保存；每卡可展开查看，生成后仍需人工看图。',
+    '步骤由最终图层编译并进入实际主图请求，缺主层、越界或依赖错误在调用前停止；完整色面、图形及肌理不得压成骨架细描边。',
+    '保留最新五视图、前后分区双色带、原标和材料规则；历史稿及旧请求不改写，不增加独立分析或自动付费审美重试。',
+  ]},
+  { version:'V4.73', date:'2026-10-21', title:'左内侧自动接续五视图', items:[
+    '五视图左内侧生成后自动校验当前主图、来源版本和状态，直接接续后跟、45°、俯视；不新增手动确定步骤。',
+    '单独重新生成左内侧时，在同一轮自动更新有原图的依赖视角，避免清除旧图后还要再次点击继续。',
+    '页面将原鞋细节人工核对明确标为生成后的可选检查；自动来源检查不冒充图像细节验收。已运行流程回归、类型检查、构建和提示词审计；上线状态以 Sites 发布记录为准。',
+  ]},
+  { version:'V4.72', date:'2026-10-21', title:'旧设计五视图续生成', items:[
+    '旧设计缺少新版人工核对记录时，左内侧完成后继续生成尚缺的后跟、45°和俯视图；已明确标记失败的来源图仍先修复。',
+    '继续生成会复用与当前主图一致的左内侧定稿，不因缺少核对记录重复生成。单张失败展示具体错误，并可重试未完成角度。',
+    '人工核对仍用于标明概念图是否已检查，不会把未核对的结果误标为通过。已运行五视图回归、类型检查、构建和指令审计；上线状态以 Sites 发布记录为准。',
+  ]},
+  { version:'V4.71', date:'2026-10-21', title:'五视图双画布与核对返修', items:[
+    '左外侧为主画布、左内侧为第二画布；未勾选适配时在真实相连的鞋头和鞋跟表面延续已有设计，不再强制缩成窄端点。',
+    '后跟、45°、俯视各用上传的对应原图做画布，外侧读取左外侧定稿，内侧读取左内侧定稿；右内侧只镜像已批准设计层。',
+    '人工核对衍生视角发现不一致且写明部位后，直接依据本角度原鞋与两侧定稿返修，返修后重新核对；左外侧主图问题仍在设计阶段调整。',
+    '上传提示明确左右侧必传，其他三个角度最多缺一张；缺失角度不生成。',
+  ]},
+  { version:'V4.70', date:'2026-10-20', title:'自然命名与单独换名', items:[
+    '按“落日余温、薄荷假日、白昼之外、未央”的方向，以完整、自然、有画面的名称替换颜色、口号和术语的生硬拼接，长短有变化。',
+    '结合本稿配色、实际图案与风格选名；检查同批与本账号当前浏览器的历史名称，并减少换色套名、相似词尾和连续同字数。',
+    '设计调整区新增“换个名字”，已有设计可单独更名并保存，图片和已定方案不变；手动输入的名称继续优先。',
+    '验证连续10批100个名称、换名保存、历史兼容与主图双传输/五视图指令；不增加模型调用，不堆积生图要求。',
+  ]},
+  { version:'V4.69', date:'2026-10-20', title:'双色鞋带按前后孔区独立穿系', items:[
+    '自动双色改为前后两根完整单色鞋带：鞋头前3排原孔为一区，后3或4排为另一区，按实际孔数适配；不交替穿色或共享同排。',
+    '增加前后分区手动选项；每根独立收尾、不新增孔、不改变鞋眼结构。原孔不够分区时使用单根整色方案；快速、旋钮和无带闭合仍保护。',
+    '修正旧参考案例门禁，分区与逐根配色存入方案；五视图继续继承当前批准主图，不从旧记录重新配色或穿系。',
+    '核对主图双传输、历史合同、五视图和请求长度；精简重复说明，不提高字符上限。已保存图片不自动重画，成图仍需对照原鞋验收。',
+  ]},
+  { version:'V4.68', date:'2026-10-19', title:'单一图片模型设计，取消独立分析前置', items:[
+    '按用户确认取消独立看图调用、自动分析等待与分析模型设置；原鞋照片和材质、位置就绪后即可安排新设计。',
+    '原鞋及局部细节图继续进入实际生图请求；保留全部原标、结构、材料分区、普通鞋带和接地外底边界，不把粗采样称为结构识别完成。',
+    '新稿、重试与五视图不再依赖另一个模型；历史稿的已保存方案和有效观察记录保留。五视图继续只迁移已批准设计。',
+    '中底侧面缺相容材质时保持原样，其他相容选区继续设计；文字明确要求改中底时提示核对材质。',
+    '持续检查多选、请求长度和重复指令，不新增收费分析或自动出图验收；最终 LOGO、结构和细节仍需人工对照。',
+  ]},
+  { version:'V4.67', date:'2026-10-19', title:'先看图分析原鞋，再按真实载体设计', items:[
+    '照片和材质就绪后先调用独立看图分析，记录整体结构、真实裁片、材质候选、全部可见原标及原装细节；失败不退回粗采样直接生成。',
+    '设计规划使用实际裁片与分层证据；每层对应具体载体，网面与覆件分别处理。换照片或材质后旧分析失效，同组照片复用；历史稿继续保存自己的状态。',
+    '五视图复用对应角度观察，只转移已批准设计，不重抽风格或用原色观察覆盖批准改色。中转站需另填支持看图的分析模型。',
+    '观察事实只发送一次，替换冗长的通用看图要求；主图、五视图及多选指令持续执行长度、重复与冲突检查。看图分析仍需核对，不是像素蒙版或实物制作验收。',
+  ]},
+  { version:'V4.66', date:'2026-10-19', title:'保留全部原标，围绕Logo组织设计', items:[
+    '逐项保留整排品牌字标、独立图标、组合徽记及品牌条纹，平面印字也属于原标；不能只保留徽记而抹去品牌字。',
+    '图形依附原标周围，借遮挡、空隙、配色和少量点缀突出Logo；原字形、笔画和辨识度保持，勾选仍允许非金属原标改色及渐变。',
+    '新主图先扣除原标本体再安排姿态与落位，清理旧纹样载体文案；五视图及局部修改共用原标边界，不继续传播漏标。',
+    '主稿与五视图指令审计通过，未提高长度上限；检查记录区分新增回归与历史测试失败。本轮未调用真实生图，最终效果仍须对照原鞋核验。',
+  ]},
+  { version:'V4.65', date:'2026-10-19', title:'补足辅助符号设计，减少名称雷同', items:[
+    "对照A/B/C成稿提炼辅助符号，按主题、主次、材质和已选位置使用；D组按用户要求跳过。",
+    "符号明确到具体形态与绘制位置，复用本稿配色；已有主图或纹样不重复叠加，留白与原Logo、原件结构保持。",
+    "名称增加真实构图表达，结合近期词头、词尾及近似模板去重；旧稿名称和用户指定名称保留。",
+    "104项相关检查通过，136款主稿与15组五视图指令审计通过；未调用付费生图，实际视觉效果仍需出图核对。正式发布以Sites结果为准。",
+  ]},
+  { version:'V4.64', date:'2026-10-19', title:'精简重复设计指令，修复字符超限', items:[
+    '确认提示来自单款设计指令的5900字符检查，触发时尚未调用图片服务。合并重复的区域原文、形态、主次与空间职责，设计理由留在保存记录中。',
+    '保留用户完整原文、分区颜色、材质与原件保护；来源置信度不再充当绘图指令，独立限制完整保留。已有图形落位不再追加冲突的大图形模板。',
+    '不提高长度上限、不截断指令、不新增付费重试；真正超长时显示实际字符数。旧稿重试和五视图继续沿用已保存方案及批准图片。',
+    '720个模拟方案无字符超限，复现稿由5901缩至5588字符；127项相关检查通过。检查见docs/prompt-length-v464.md，未进行真实付费生图，正式发布以Sites结果为准。',
+  ]},
+  { version:'V4.63', date:'2026-10-19', title:'恢复普通鞋带整根改色与双色双带搭配', items:[
+    '普通整根鞋带改色重新独立参与搭配；双色双带明确为两根完整单色鞋带，一根一种颜色，共用适配的原鞋孔，不把同一根分段换色。',
+    '鞋带颜色从本稿配色或明确点名颜色中选择，作为鞋身设计的呼应；提高单色和双色搭配的选择机会，不设每批固定名额。',
+    '快速鞋带、旋钮和无鞋带系统保持原样；双带不授权改孔、加环或改变原标与鞋身结构。旧稿重试保持原计划，五视图逐根迁移已批准图中的鞋带。',
+    '相关176项检查通过，另有9项历史测试失败已在V4.62复现；精简重复表述而不放宽请求长度。检查见docs/ordinary-lace-color-v463.md；未做真实生图验收，发布以Sites结果为准。',
+  ]},
+  { version:'V4.62', date:'2026-10-18', title:'原件与绘画分工，保留Logo与鞋眼细节', items:[
+    '新稿先区分原件与可绘鞋面：图案绕开原Logo、鞋眼圈、孔口、车线及装饰绳，利用剩余真实裁片和遮挡安排姿态，不为放下图案重画原件。',
+    '勾选Logo只允许原标改色、渐变及表面效果；保留字形、负形、尺寸与浮雕，图案不能替换原标。主题配色不联动鞋舌、领口内里、拉环或原鞋眼。',
+    '五视图只迁移获准变化，不把删标、改孔或重画裁片当作设计。新稿分工随保存与重试冻结，像素与非像素共用，不增加自动付费重试。',
+    '核对新稿、保存后重试、双传输、多选与五视图，并精简重复指令；兼容模型使用高输入保真。检查见docs/original-components-v462.md；尚未做真实生图验收，发布以Sites结果为准。',
+  ]},
+  { version:'V4.61', date:'2026-10-18', title:'图案顺应原鞋结构，像素与非像素共用落位规则', items:[
+    '先按真实裁片与遮挡安排图案，再定姿态与尺度；网面、凸起覆条和空隙不作为一块拼接画布，不为画全主体抹平原结构。',
+    '鼓励借原结构形成探出、局部显露、负形与同题周边绘制；核心特征落在相容可绘面，无结构或题材关系处留白，不靠满鞋小图案补齐。',
+    '像素只是一种画法；平涂、手绘、几何或漫画图形沿用所选表达。五视图保留原遮挡与图案中断，不补画隐藏部位。',
+    '核对双传输、多材质多选、图形风格和五视图；合并重复职责，不提高请求长度上限。真实成图效果仍须看图核验。',
+  ]},
+  { version:'V4.60', date:'2026-10-18', title:'新增漫画手绘：连续皮革面、统一笔触与多色尝试', items:[
+    '新增漫画手绘风格：疏朗线稿、局部强调色、反差墨线三种处理，以原鞋体量、转折短笔和留白形成整体，可彩底彩线，不固定黑白黄。',
+    '按大面积连续皮革或合成革鞋面适配，网面、针织与窄骨架不套用。自动批次与其他完整风格共同择优，不预留名额；设计要求填写“漫画手绘”可集中尝试。',
+    '原标只按独立授权设计，鞋舌等小标、外底、原细绳和未选区域继续保留；五视图沿用批准的笔触与颜色。含V4.59平面主图与同题周边绘制。',
+    '核对真实请求组装、材质组合和五视图；本地请求测试不替代真实成图效果验收。',
+  ]},
+  { version:'V4.59', date:'2026-10-17', title:'平面主图形与同题周边绘制，按真实鞋面组合', items:[
+    '图形直接绘制在真实材质上，服从曲率、透视、纹理和遮挡；不生成贴片、悬浮剪贴、厚黑底板或立体像素块。',
+    '图形主导方案落实主图与同题周边绘制，原有裁片和色面参与构图；小图形与符号从属于主体，不是满鞋描线。已有辅助图层复用，不重复堆加。',
+    '明确要求原创平面剪影时实际选择图形表达；图形可大可小，不靠放大单个动物撑满鞋面。周边留白或仅改Logo等明确要求继续优先。',
+    '五视图沿用当前主图及其周边图案，不再创作；材质、选区、原标、原鞋细绳及外底保护保留。请求检查不替代真实成图验收。',
+  ]},
+  { version:'V4.58', date:'2026-10-17', title:'多选不挤占创意任务卡，精简主图与五视图指令', items:[
+    '修复材质和位置多选时重复材料说明触发长度错误：每稿独立保存材质合同，首发和重试完整发送；不提高原长度上限，不删设计关系或保护条件。',
+    '材质逐层适用，网面局部改色与实体覆片完整设计互不牵制；材质不相容的位置仍明确提示，不能用多选扩大真实权限。',
+    '五视图只迁移当前批准图，去掉重复来源和新增鞋带选项；局部返修不自动还原未点名部件，不因未使用的旧创意文字过长而阻止派生。',
+    '核对全选、31种位置组合、三种内侧策略和双传输；检查记录随版本保存。未调用真实图片服务，不把指令测试当作成图验收。',
+  ]},
+  { version:'V4.57', date:'2026-10-17', title:'按真实材料分层设计，修复复合鞋面被压成局部改色', items:[
+    '统一材质与位置判断：多材质组合中的相容实体覆片可完整设计，不再整体限制成局部低覆盖；原图逐层核对，未知层保留。',
+    '网面允许根据设计适当局部改色，保留原底色、网孔和纤维；不整片换色或密集涂满。只选网布也能进行受限局部设计。',
+    '完整色面、渐变、图形与做旧按所选位置和相容材料组织；中底、Logo、鞋带与保护部件的独立权限继续有效，旧稿不自动改写。',
+    '发布前检查多材质、多位置及真实指令准备与转发的一致性，并复查长度和重复；检查记录见项目文档，实际成图仍需审稿。',
+  ]},
+  { version:'V4.56', date:'2026-10-17', title:'LOGO勾选即开放外观设计，同构只延伸周围形态', items:[
+    "勾选LOGO后，非金属标识可随整体设计改色、渐变或处理表面；不勾选保持原样。全选包含LOGO，不再被隐藏的原样动作覆盖。",
+    "同构是在已选周围区域延伸相似形态，原LOGO本体形状、尺寸、位置及文字身份不变；金属标识以及鞋舌、鞋口、拉环上的小标识仍保持原样。",
+    "初次生成、补视图和局部修改统一外观与形状边界；补视图沿用当前母版已批准的LOGO效果，不重放旧颜色。历史任务卡保留。",
+    "47项针对性检查通过；28份实际双传输指令审计无重复和超长问题，未提高限制或增加生图次数。旧测试夹具的既有问题另记，真实成图仍需同条件核对。",
+  ]},
+  { version:'V4.55', date:'2026-10-17', title:'完整设计关系与整鞋上色，减少线条和擦痕重复', items:[
+    '新稿将所选参考的主次、构图留白、色彩角色与迁移条件一起用于出图；同批按实际主形平衡选择，宽笔触和做旧擦痕归为相近类型，不靠换颜色或来源名冒充不同设计。',
+    '二次元整鞋上色由完整色面、轮廓、阴影和高光共同执行；相容工艺可以分层配合，补充海绵拍染、干擦褪色、遮罩分色和颗粒渐变的具体表现。',
+    '原鞋底缘显色另作粗配色依据，原外底、装饰细绳和滚边的颜色计入整体关系；保护要求继续有效，不将粗采样当作部件识别。',
+    '检查多鞋型批次、全选位置和实际双传输指令，合并重复配色与图层约束；不增加生图次数。旧稿沿用原任务，新生成稿使用本版；实图效果仍需同条件验证。',
+  ]},
+  { version:'V4.54', date:'2026-10-17', title:'保留原鞋细绳与外底原色，简化像素图形', items:[
+    '原鞋照片在2400像素内保留原文件，超出时等比缩小并无损编码；细节证据图提高分辨率，减少细绳和边缘颜色的信息损失。',
+    '初次生图、补视图和返修明确保护原装饰绳、彩色滚边及完整接地外底原色；外底侧边不误当作可改色中底。锁定区恢复也覆盖这些细节。',
+    '像素主图先形成简单可辨识剪影，阶梯轮廓配少量连续色面，去掉鼓励细密马赛克和碎像素背景的描述。',
+    '验证上传、像素任务卡、双传输请求与构建；实际成图仍需原鞋同条件复核，不把模拟检查当作实图验收。',
+  ]},
+  { version:'V4.53', date:'2026-10-15', title:'区分网面与上方实体覆件改色', items:[
+    '取消塑料、TPU、薄膜默认保原色限制；已选且相容的实际覆件可按设计局部或整片改色，包括贴合在网面上的覆件。',
+    '网面本体可小范围低覆盖改色，原底色、网孔与纤维占主导；禁止大范围统一换色，不把覆件和网面混成同一层。',
+    '材料界面、创意任务卡及最终双传输指令同步修正，原鞋结构、未选区、Logo及五视图保护继续有效。',
+  ]},
+  { version:'V4.52', date:'2026-10-15', title:'恢复同鞋参考的完整设计关系', items:[
+    '复核昨日萨洛蒙11份文件、10份不同设计，补回整面渐变、块面、上下肌理与侧墙主场；完整覆片设计保留，自动不再预留单纯骨架描边名额。',
+    '修复选中参考后误取同类其他图片的问题，实际附图严格匹配当前所选来源；无同源图时保留文字参考，不拿兄弟案例代替。',
+    '保留原鞋、网面、Logo、鞋带与视角约束。计划和请求验证不等于真实成图审美通过，旧稿不自动重编译。',
+  ]},
+  { version:'V4.51', date:'2026-10-15', title:'保留原中转站并增加新站切换', items:[
+    '中转站设置增加原中转站、新中转站两套独立配置，原有地址、密钥和模型自动保留。',
+    '选择配置后保存并启用，后续设计与返修使用该站；配置仅保存在本浏览器，保存不代表连接测试成功。',
+    '基于Sites279最新官方源码；配置迁移、切换、类型、提示词审计和构建验证以发布记录为准。',
+  ]},
+  { version:'V4.50', date:'2026-10-15', title:'统一参考照片输入并增加实测诊断', items:[
+    '设计库参考照片按真实JPEG编码、白底及最长边2400像素处理；重试主图恢复同一参考照片，避免首次和重试输入不一致。',
+    '中转设置新增单图与三图两次基础调用对照；已保存配置不再显示为已连接。诊断结果仅代表当次测试，不等同于原鞋任务已经恢复。',
+  ]},
+  { version:'V4.49', date:'2026-10-15', title:'修复失败状态与上游错误重试', items:[
+    '生成失败、排队和暂停分别显示真实状态，失败稿不再假显示创作中；已保存的旧错误也能识别。',
+    '404 upstream_error 纳入45秒内最多一次快速重试；477任务失败或需审核停止自动重试并提示按请求编号核查。避免队列重复叠加服务重试，原设计方案保留。',
+  ]},
+  { version:'V4.48', date:'2026-10-15', title:'显示图片服务失败状态', items:[
+    '图片生成失败时在原有提示后显示中转站 HTTP 状态及其返回的错误类型或代码，便于单张测试定位问题。',
+    '不改变生图模型、提示词、原鞋上传、设计方案与自动重试次数；不在提示中显示中转站密钥。',
+  ]},
+  { version:'V4.47', date:'2026-10-15', title:'减少线条换色，优先完整设计成图', items:[
+    '普通批次在调用图片服务前优先挑选有完整色面、图形、肌理或拼接关系的方案；骨架换色和线描主导不再占据大部分名额。明确要求线描时仍可使用。',
+    '相容的设计库参考图会随其对应的参考方案送入生图；非线条主方案明确要求画出主色面或成片视觉效果，去掉自动附加的无关近看细线。',
+    '设计卡片去掉大段设计理由与制作预案，以图片为主；原鞋、材质、Logo、鞋带和五视图边界继续保留。成图效果以实际图片复核。',
+  ]},
+  { version:'V4.46', date:'2026-10-14', title:'合并生图指令并保留完整设计层次', items:[
+    '参考稿的主层与从属层按已编译的同一关系一起执行；不再用“只迁移一种关系”误导模型省掉工艺和层次。',
+    '左内侧策略只在五视图使用；新主图重复的品牌、材质保护由服务端统一持有。鞋带新版本门槛按版本顺序承接，不逐版复制判断。',
+    '保留原鞋结构、Logo、选区、材质和完整鞋带合同；用真实请求装配、指令审计、类型和构建复查。图片审美与实体制作仍须看图核对。',
+  ]},
+  { version:'V4.45', date:'2026-10-14', title:'修复全选位置时的设计说明超长', items:[
+    '全选设计位置且没有额外文字要求时，部分五稿批次会在生图前被内部说明长度拦截；合并参考关系稿重复的范围、载体、主形和鞋带角色句，不要求取消选区。',
+    '保留每个有效选中组、实际执行层、区域颜色、材料与保护边界；复测完整五稿批次并检查指令冲突。未调用真实图片服务，成图仍需目视核对。',
+  ]},
+  { version:'V4.44', date:'2026-10-14', title:'D组新增孔材质边界', items:[
+    '按D组实拍区分外层鞋带的可见路线与实际可打孔载体：网布、针织不能打新增孔，不能把外层绳跨过网面误解成孔打在网面。',
+    '新稿只有选择皮革或合成革，并在原鞋眼邻近逐孔核对到真实实体补强裁片时，才保留新增孔概念；纯网布／针织鞋自动改用不打孔方案，明确选择新增孔时在生成前提示。',
+    '新主图请求再次核对材质选择并明确禁止孔落在网面；旧稿、原图、五视图和设计库不迁移，实物边距与承力仍需打样核验。',
+  ]},
+  { version:'V4.43', date:'2026-10-14', title:'新增孔位规律与拉绳固定', items:[
+    '新增孔默认沿原鞋眼邻近的既有闭合补强边缘，以前中段与后中段的少量内外对应站位安排；不随构图在鞋侧空白任意打孔。',
+    '常规新增孔用一根连续、整色辅助拉绳固定；金属眼扣不再默认出现，只有明确要求且当前鞋结构与材料条件相容才作为局部选项。',
+    '新稿生成前检查孔位、对称、孔数与完整绳路；旧稿和五视图保持保存的连接状态。成图仍须逐鞋目视核对，效果图不代表实体承力已验证。',
+  ]},
+  { version:'V4.42', date:'2026-10-13', title:'D组鞋带方法、整色与对称孔位', items:[
+    '新设计的鞋带方法按D组照片审阅记录核对；自动增加外层鞋带须有对应可见案例和已确认的本鞋结构，不能凭想象补新穿法。',
+    '每只鞋分别追踪完整鞋带；新增或替换的每根整色，偶尔可整根均匀染色。当前方案最多两根；新增孔在同一只鞋内外两侧按站位成对且孔数相同。',
+    '修正外层绳路与锚点对应，并对新主图进行指令复查。成图仍需人工核对，照片不能证明隐藏固定、染色牢度或实物强度；旧稿和五视图不迁移。',
+  ]},
+  { version:'V4.41', date:'2026-10-13', title:'生图指令冲突与长度复查', items:[
+    '主图任务合并重复画布、保护区和鞋带边界；材质未知时只要求对应部位保留原状，不再要求只返回图片的模型另写未完成说明。设计主形、配色和必要保护不裁切。',
+    '新增每次网站更新前必跑的主图指令审计：用实际准备及转发链路检查章节重复、图像输出冲突和长度，并包含已审核规则快照。20个本地模拟请求均通过，正式图片仍需目视核对。',
+    '该审计不把图片服务排队或上版相似稿补生误判为站点文字处理；线上等待时间仍需结合实际生图服务判断。无数据库、旧稿或五视图迁移。',
+  ]},
+  { version:'V4.40', date:'2026-10-13', title:'同批主形拉开与缩略图重复复核', items:[
+    '五款选稿优先使用不同的主视觉形态家族；换配色、换来源或细小修边不再单独占用独立主设计名额，适配候选不足时允许诚实复用。',
+    '生成后对照同一原鞋，检查改动落位是否与本批已完成图过近；发现高相似时，最多用另一主形方案补生一次，并保留更有差异的结果。仍接近的卡片明确提示人工审稿。',
+    '只影响新批次；现有五张图片、历史设计库、账号、材质与五视图不迁移或覆盖。已通过定向规划、重复检测与工作流测试及类型检查；真实图片效果仍需同鞋重新生成目视验证。',
+  ]},
+  { version:'V4.39', date:'2026-10-13', title:'中足真实参与与表达供给、主构图避重', items:[
+    '主要鞋面选中时，获准可设计的中足裁片实际承担色场、主形或同源构成；不再只以前后边缘满足整组。明确中部保留、仅鞋头或后跟及材质限制仍优先，Logo保护不扩大为整片中足弃用。',
+    '默认先在合格主语法家族间软抽样，再选来源关系；近期同鞋已执行表达参与软平衡。二次元按相容形态编译线描、原创图形、块面、叙事等具体表达，像素近看仍从属；不设每批必出名额。',
+    '新稿按真实主形、主要载体、工艺与主构成优先避重；辅助层、空间标签、来源或换色不单独算新主构图。合法候选不足时诚实标复用，不改历史母版。',
+    '仅有限纯规划、实际本地任务卡、状态保护、类型及构建验证；未运行受限HTTP模拟、整套回归或实际网站生图。原Logo/材质、鞋带辅助、连续返修五视图及独立命名保持，无数据库与历史图片迁移。',
+  ]},
+  { version:'V4.38', date:'2026-10-13', title:'设计语义命名与跨批避重', items:[
+    '名称依据本稿实际主色与配色关系、已执行图案意象和风格语气生成，简短表达积极寓意；不强行拼齐全部字段，未执行的动物或符号不借来命名。当前为语义构词，不新增文字模型服务。',
+    '同批同步预留名称，跨批在当前账号、当前浏览器工作区保存最近1024个规范化名称，优先避开近似模板；不是跨设备永久去重。手动名称优先，旧名称不自动重写。',
+    '展示名与原生成身份分开保存，所有生图/返修/五视图沿用原生成身份；候选、配色、构图、随机与母版不因商品名改变。无数据库或历史图片迁移。',
+    '有限纯函数、实际本地任务卡、并发/恢复与类型构建复核；未运行受限HTTP模拟、整套回归或新成图，不能据命名测试宣称审美或销售效果。',
+  ]},
+  { version:'V4.37', date:'2026-10-13', title:'连续返修母版权威与独立保护件', items:[
+    '每款对话基于该款最新主图连续修改；旧快照、旧撤销、初稿重生和迟到任务不能覆盖最新修稿，已确认修稿不按初始描述重生。',
+    '五视图读取当前主图和有效内侧定稿，累计修改范围取代初始选区；历史记录不足时标待核对，不以旧鞋带或旧选区复活撤掉的设计。旧派生仍可查看下载，下一次继续时按当前母版权威更新。',
+    '鞋舌Logo原色与原形独立保护，鞋带改色不联动；后跟拉环保原色，不因后跟选中而开放。塑料默认尽量避免整片覆色，明确部件和相容工艺才条件允许，已批准处理不因无关返修或派生重置。',
+    '有限纯状态、字符串组装、本地任务卡、类型与构建检查；未运行受限HTTP模拟、整套回归或真实生图，未做自动像素保护及生产验证。无DB、历史图片迁移和权限变更。',
+  ]},
+  { version:'V4.36', date:'2026-10-13', title:'像素形象结合原鞋落位', items:[
+    '像素小形象在既定载体内，按原图可见的裁片边、车缝、覆片转折、材质方向、空隙或Logo外围留白安排姿态和起止。',
+    '按本稿关系择用，不要求全部互动或逐边描线；不改原缝线、材质或Logo，也不借结构联动扩大选区。',
+    '只补实际像素层的落位指令，不改题材选择、颜色、主次、其他风格或历史母版；图片效果仍需人工核对。',
+  ] },
+  { version:'V4.35', date:'2026-10-13', title:'开放像素题材与轮廓', items:[
+    '像素仍是表达方式：实际像素层可采用动物、原创小形象、符号或简单原创图样，明确题材优先，不默认重复恐龙。',
+    '既定选稿后补充主体剪影和构造，同批优先不同轮廓；近看层仍从属，不提高像素比例或强制每稿有角色。',
+    '按本次明确要求，所有新图案保原材质纹理、Logo完整原样；获准改底色及合法鞋带照旧。其他选择和历史母版不改。',
+    '验收限纯规划、本地任务卡和正式构建，未进行新的图片或制作验证。',
+  ] },
+  { version:'V4.34', date:'2026-10-13', title:'精简重复生成指令', items:[
+    '仅整理新主图文字：重复的主读、载体、底色职责与动作说明合并；独特层图、配色、材质和来源关系完整保留。',
+    '新稿逐根鞋带与连接合同继续独立完整传递，创意卡不再附一份被逐段截断的重复副本；旧稿与重试保持原卡。',
+    '不改变候选、权重、随机、区域、覆盖、颜色或数据库；保每个所选位置、鞋身主导、Logo、鞋带孔数与五视图权威。',
+    '验证限纯规划、本地任务卡与构建；受限HTTP及整套回归未跑，成图效果仍需目视核对。',
+  ] },
+  { version:'V4.33', date:'2026-10-13', title:'恢复所选位置实际参与', items:[
+    '按确认的十项范围修复：每个勾选位置在新稿中都有真实主场或同源辅助层，主要鞋面组不要求每片满涂；文字明确不改某处优先。',
+    '材料或工艺不能满足的位置在规划时明确提示，不再静默漏选；局部受限材料如实标局部概念，保持鞋身主设计和原有自由表达。',
+    '主辅、载体和未执行记录按最终层图核对；清理重复收域和候选化指令，旧隐藏鞋带选区不再冒充新任务授权。',
+    '保自动搭配、鞋带修正、新风格、品牌材质与五视图保护；旧稿与数据库不迁移。本版为有限纯规划验证，成图仍需人工检查。',
+  ] },
+  { version:'V4.32', date:'2026-10-13', title:'鞋身主设计与真实面积落位', items:[
+    '新整鞋稿先完成鞋身主色场和完整主形，鞋带只作辅助；旧动作控件或参考不能把鞋身降成背景。',
+    '大面积与跨裁片范围绑定实际相容区域，丰富请求不随机删从属层；明确局部、连续线描和合理留白仍可成立。',
+    '同鞋近期已执行构成参与新候选选择，避免只换名字或鞋带；历史稿、重试与五视图不重新规划。',
+    '验证为纯规划和本地任务卡，不代表新成图审美或制作已通过；受限HTTP模拟与整套回归未运行。本轮无数据库改动。',
+  ] },
+  { version:'V4.31', date:'2026-10-13', title:'实际表达与整鞋关系计划', items:[
+    '结果卡展示已执行层图中的主形、辅助与近看表现；常规解释移除全库累计未执行列表，底层资料与制作提醒保留。',
+    '二次元明确体积需求编排轮廓、明暗和高光；漫画线描可独立成立，原底或获准整体改底均开放。像素主形与近看层分开，明确排除时不执行。',
+    '主设计、原资产、留白与前后响应绑定实际获准载体；局部权限诚实显示局部概念，不凭层数或标签宣称成图完成。',
+    '本版通过纯规划、本地任务卡、类型与构建检查；受限的模拟请求及整套HTTP回归未复跑，图像效果仍需实际目视验收。',
+  ] },
+  { version:'V4.30', date:'2026-10-13', title:'新稿自动适配与软比例混合', items:[
+    '常规生成不再逐项选择七组动作；系统从相容候选中加权变化空间、主次、Logo、鞋带与内侧延续，并软避重、随机排序。',
+    '文字要求优先，未知构造保持未知；没有硬配额，不为凑比例加带打孔，也不随机改变五视图映射。',
+    '每稿保存实际选定方案，重试、已确认母版和五视图不重抽；历史创意菜单不会隐形锁住新自动批次。',
+    '保留可留空的文字要求和可选专业覆盖；程序测试不代表返回图已通过审美或制作验收。',
+  ] },
+  { version:'V4.29', date:'2026-10-13', title:'完整鞋带实体与设计需要', items:[
+    '每根鞋带独立编号与连续路线；整根替换覆盖横档、斜交、入孔、回折和结尾，不保留旧色碎段。',
+    '自动新增带体先有具体空间用途或相容实体参考；保留原带仍能完成完整鞋身设计。',
+    '小环与新缝制承载片分开，禁止借原品牌条折环或修改鞋结构；保留多种合理独立穿带方法。',
+    '计划校验不代表成图已合格，仍须逐根目视核对；历史稿与批准图权威保留。',
+  ] },
+  { version:'V4.28', date:'2026-10-13', title:'既有设计资产与规则、配色统一执行', items:[
+    '在最新五视图与返修版本上整合：旧规则按身份和适用范围解析，两条已被后续要求取代的禁带／固定家族规则可恢复停用；Logo、材质与原图保护保留。',
+    '启用的文字主题、文化和风格资料提供有证据的表达线索，先影响相容选择，再落实到实际层；来源不足与不适配明确列出，不补造结构。',
+    '原色职责先于配色选择，开放全库相容色种；实际色值和角色决定关系，近期同鞋色组软避重，不设高饱和或多色配额。',
+    '恢复读取失败、未知版本或不完整工作区不允许自动保存覆盖；没有修改历史数据或证明已找回旧稿。',
+    '既有设计资产与最新五视图合同共同执行；程序回归不等于新成图审美或生产验收。',
+  ]},
+  { version:'V4.27', date:'2026-10-12', title:'结构证据与空间关系共同选择设计方法', items:[
+    '当前原图构造与空间目标进入候选、鞋身构成及实际鞋带路线；比较保留、调整原有与新增，而非见空就加带。',
+    '参考矩阵覆盖60来源、54张独立图、11类关系；结构确认与参考推断分开，未知保持条件概念，不宣称自动识别锚点。',
+    '空间目标允许丰富或克制、局部或全改色；原孔换带、原宽带与独立外层区分，未支持底腔／整鞋包绕等不冒充实现。',
+    '保留逐鞋逐侧≤5、配对跨舌、原Logo材质及五视图合同；新增选择保存并随换鞋清除，实际生图仍须人工审查。',
+  ] },
+  {
+    version: 'V4.26', date: '2026-10-12', title: '换鞋后清除本鞋外层动作预设',
+    items: [
+      '成功换入或移除原鞋照片后，鞋带动作与原闭合确认、设计主次一起回到按新鞋判断；上一鞋的小环外层预设不再带到下一鞋。解码失败与已保存旧稿不变。',
+      '一般任务仍按完整设计关系自动选择，鞋带只是可选方法；不适配可保持原带并完成鞋身设计。明确保持原样或明确鞋带主角继续受到尊重。',
+    ],
+  },
+  {
+    version: 'V4.25', date: '2026-10-12', title: '鞋带造型先行与逐鞋逐侧孔数上限',
+    items: [
+      '先完成鞋身构成，再确定外层鞋带造型与空间路线，最后派生必要的内外配对支撑点；不同主体位置得到不同实际站位，不先排固定四环或五孔。',
+      '每只鞋每一侧新增穿透最多5个，原孔不计、一环多穿透逐孔计、同孔跨视图只计一次；背面未知保留有限安装额度，不能当0孔，也不阻碍合理概念设计。',
+      '同一鞋鞋舌两侧按功能站位配对跨舌，保护原细闭合；N016的4个可见承接点是来源观察，不等于4个实际穿孔，不套成所有鞋模板。',
+      '新预算随计划、Draft、恢复、重试及五视图共同保存；已知超限或相冲突的明确请求在调用前提示。出图仍须人工检查实际孔数和独立承接，本轮未新增付费生图。',
+    ],
+  },
+  {
+    version: 'V4.24', date: '2026-10-12', title: '鞋身构成与独立外层鞋带协同修复',
+    items: [
+      '本鞋可一键选择鞋身主设计、原细闭合保留和小环外层辅助；普通任务仍按设计关系选择，明确鞋带主角与历史稿保持有效。材料、作用面和改色范围不被预设重置。',
+      '区分原孔换粗细、小环、独立挂环和新增局部加固孔；保存可见锚点、独立完整路径与原系统合同，隐藏背面固定由制作者落实，不作为概念出图阻碍。',
+      'N016的鞋身色场、轮廓和低位回应与外层带共同编排；候选按实际鞋身构成和实体路径避重，局部、全改色、丰富与留白仍开放。',
+      '真实计划→Draft→两种请求路径及原五视图/细节保护回归通过后同步发布；未另行收费生图，新的实际成图效果和实体承力尚未验证。',
+    ],
+  },
+  {
+    version: 'V4.23', date: '2026-10-12', title: '参考设计能力与左外侧附件合同修复',
+    items: [
+      '左外侧迁移仅使用实际发送的原图和批准母版，不再引用未发送的当前稿；修改与返修继续保留当前图片权威，禁止重新设计。',
+      '完整接续V4.20–V4.22参考关系、旧库安全转译和范围合同；用户确认先发布当前成果，另一侧未取得的五视图代码不包含在本版。',
+      '全量386/386、类型、目标lint、1/3/5/10/15/20/30队列和正式构建通过；没有新图片生成或视觉验收。后续修改须基于本版最新源码融合。',
+    ],
+  },
+  {
+    version: 'V4.22', date: '2026-10-12', title: '修复材料合同冲突并接续旧行为回归（本地检查点）',
+    items: [
+      '逐项调查28个旧失败：16项静态文案检查、8项过时要求、3项涉及同一材料合同冲突、1项旧参考库因果断点；未修问题保留红项，没有删测试或跳过假绿。',
+      '鞋头闭合皮革规则不再误压获准侧墙；其他材料仍须已选位置、原图材质确认和相容工艺，未知、不适配及保护区保持原样。自动橡胶侧墙不再被写成泡棉。',
+      '安全关系编译接通旧库：52条历史记录45条形成19组去重语法，7条不相容关系明确提示；新来源和原27方法仍开放。旧库语法实际改变构图与层，不靠末尾拼文案。五视图API边缘缺图引用等待另一任务核对。',
+      '本地全量386项385通过，原28项已处理，新增五视图API边缘问题1项待协调；类型、lint、队列和构建通过。没有推送、发布或真实图片生成，图像质量与生产可行性仍待验证。',
+    ],
+  },
+  {
+    version: 'V4.21', date: '2026-10-12', title: '参考关系编译为可执行能力（本地检查点）',
+    items: [
+      '完整上传171来源对应152图像，整理42组开放关系与逐源观察；参考关系先约束语法、颜色职责、分层与鞋带，来源不是市场或制作证明。',
+      '局部、大面积、全部可施工区域和原色保留／替换分别选择，丰富度独立；区域颜色绑定，不把内侧颜色应用到整鞋。',
+      '漫画轮廓、阴影和高光可协同；像素主角与像素发现层分开，有机网络可执行。原27种相容方法仍参与开放探索，不是42模板白名单。',
+      '本地专项128/128、22项实际请求反事实、类型、队列和构建通过；全量377项349通过、28个原有失败。未发布或真实生图，不宣称171变体均已完整实现或图片质量已提高。',
+      '五视图、原细节哈希与完整鞋带安全合同保留；独立内侧、鸳鸯与未支持实体动作明确提示能力边界。',
+    ],
+  },
+  {
+    version: 'V4.20', date: '2026-10-12', title: '原鞋资源、主辅表达层与案例关系（本地检查点）',
+    items: [
+      '完成171来源、152不同图像哈希的逐图资料核对，45条代表关系进入生成流程；重复图和拼图不当独立市场样本，案例原图事实、分析解释和未知工艺分别保留。',
+      '先选原鞋可用区域和相容关系，再匹配风格；保留原Logo也能组织周围构图。支持相依的背景、主层、近看层，鞋带可作实体主角，骨架明暗与分片合并由本鞋决定。',
+      '明确颜色、禁用工艺、只改某部位和保持鞋带贯穿实际请求。锁定配色可比较不同方法，没有全局极简、色数、符号或线条配额。',
+      '原鞋粗采样不能确认真实裁片、材质和标志；原细节、完整鞋带与五视图来源闸门保留。独立鸳鸯设计需要两只脚母版，当前不以镜像冒充支持。',
+      '本地专项106/106、类型、队列和构建通过；全量337项309通过、28个既有失败。未发布，未调用真实生图，尚无新成图质量或生产可行性的证明。',
+    ],
+  },
+  {
+    version: 'V4.20', date: '2026-10-12', title: '返修窗口改为不透明，并让纠错与内侧来源真正进入生成',
+    items: [
+      '成品返修采用独立不透明白底窗口，选择具体已生成视图，再写明错误部位与正确结果；不再把返修默认解释为增加、加粗或补色。点名问题作为明确验收条件，原位置替换且只改指定范围。',
+      '鞋头轮廓、鞋头盖片接缝、孔位、缝线、覆盖层、网面、鞋带起点和材质边界按对应角度原鞋锁定。恢复细节只由同角度原鞋提供。',
+      '后跟、45°和俯视返修同时发送当前左内侧定稿和对应左内侧原图；右鞋内侧只把获批左内侧设计层按解剖方向映射到右鞋自身可见且适配的裁片。缺少有效内侧定稿则停止返修并提示补齐。',
+      '验证与发布：返修与五视图来源回归、类型检查和生产构建完成后记录；Sites 部署完成后更新结果。',
+    ],
+  },
+  {
+    version: 'V4.19', date: '2026-10-12', title: '逐鞋保留原细节证据，拦住未核对来源继续扩散',
+    items: [
+      '主图、五视图与返修请求都增加一张目标原鞋四区放大证据板；两只原鞋的不同小字、Logo 与所在裁片独立保留，只镜像新增设计。',
+      '新增原鞋／结果独立放大对照、逐项观察与一致／不一致／无法判断记录。主图与生成内侧未完成细节核对时暂停后跟、45°和俯视，返修与草稿下载仍可用。',
+      '人工核对绑定原图、结果、母版、内侧、策略与协议；改图、撤销、重生或撤回核对会使相关记录失效，在途旧结果不能继续传播。ZIP 附概念级与细节核对状态。',
+      '验证：专项55/55、类型、生成队列和生产构建通过；全量313项通过285项，28项与基线同名，无新增失败。未调用真实生图。预览受网络接口错误阻断，浏览器交互未验收。证据板不是保护蒙版，仍需人工核对。',
+    ],
+  },
+  {
+    version: 'V4.18', date: '2026-10-12', title: '按完整实体鞋带修正穿系、打孔与五视图',
+    items: [
+      '新增前后分区两条独立鞋带；每条新增鞋带整条同色、完整穿系并独立收尾，禁止按横档或前后段伪造换色。',
+      '保留原带加完整覆层带可按原裁片定位新增孔及局部金属孔眼；不另造鞋眼片，孔位承力须实物核验。无鞋带与快速系统保持原样。',
+      '局部改鞋带状态随保存与撤销同步；五视图从当前主图延续同一穿法，未设计内侧也只迁移必要可见鞋带。保持原样选项刷新后不再被改为自动。',
+      '验证：专项45/45、TypeScript、生成队列与生产构建通过；全量294项通过266项，28项为原有失败，无新增失败。未调用真实付费生图，仍需人工检查效果与实物工艺。',
+    ],
+  },
+  {
+    version: 'V4.17', date: '2026-10-12', title: '固定五视图脚别、内外侧与同源设计依赖',
+    items: [
+      '脚别、内外侧与照片方向独立；左内侧只沿自身结构适配，右内侧只镜像设计层并保留目标原鞋细节。',
+      '45°、俯视和后跟统一使用当前有效内侧定稿；失败、旧版本或母版变化会阻止下游继续，避免缓存混用。',
+      '原位返修不再引用未发送的内侧图片；鞋头／后跟按真实可见端点延续。当前输出明确为概念效果图。',
+      '验证：新增29项专项回归、类型检查、生产构建与队列检查通过；全量282项通过254项，28项为既有失败，未新增失败。输出仍为概念效果图。',
+    ],
+  },
+  {
+    version: 'V4.16', date: '2026-10-12', title: '扩展鞋带结构设计并强化暗花星空表达',
+    items: [
+      '普通鞋带新增自动多样化、整条换色、双鞋带共用原孔、新增加固孔及前掌绕带；每款保留明确动作，批次自动分散动作类型。',
+      '新增孔只用于经图像确认结实且闭合的授权鞋面，双鞋带不打新孔；快速鞋带、钢索和旋钮系统保护，遇到不适合的材质自动跳过该项并继续生成。',
+      '设计语言加入同色暗花／原创符号纹样与暗底星空高低对比；主色块或渐变先成立，符号点缀可选，不让细线或随机星点盖过主设计。',
+      '验证：专项测试、类型检查和生产构建待完成；尚未发布。',
+    ],
+  },
+  {
+    version: 'V4.15', date: '2026-10-10', title: '打破线条主导与保守配色，扩展设计命名',
+    items: [
+      '候选筛选把多彩配色直接纳入批次配额：条件允许时至少六成方案组合两个以上综合色家族；路径型构图与丝带式空间动作合并计入线条主导，并限制在约15%。',
+      '主图任务把完整色面、异形色块、拼贴、宽笔触和肌理场明确放在细线、描边之前；参考库中的窄路径和单一强调色不再覆盖本稿的综合色场主形。',
+      '商品名扩展为大规模色彩意象与潮流场景组合，并继续在当前稿件中避重；名称只描述成品，不影响设计指令。',
+      '验证与发布：设计相关回归48/48通过，TypeScript检查和生产构建通过；全量247项中217项通过、30项未通过，涉及其他现有流程断言；Sites版本242已部署。',
+    ],
+  },
+  {
+    version: 'V4.14', date: '2026-10-10', title: '让主题主形和符号真正进入成稿',
+    items: [
+      '最终候选选择确保每批至少30%采用原创符号场；线条主导构图在存在其他适配候选时最多占25%，主风格优先匹配相容构图。',
+      '每稿将主风格意义转成远看可辨的主形，并在另一处已选且材质适配区域加入同源回声；只有一个可设计面时在本区域内做尺度呼应。',
+      '涂鸦／街头符号优先形成原创粗笔刷徽记，短字仅作可选从属层；辅助风格贡献同源形状或综合色回声。',
+    ],
+  },
+  {
+    version: 'V4.13', date: '2026-10-10', title: '补齐鞋舌顶部织带和织标恢复',
+    items: [
+      '把鞋舌后端凸出的顶部织带／提环及其品牌织标作为独立部件，连同本体颜色、形状、方向、缝线与标识一起按左外侧原鞋图恢复。',
+      '避免只恢复标签文字而漏掉织带本体或沿用设计稿改色；其他恢复边界和未点名设计保持原规则。',
+    ],
+  },
+  {
+    version: 'V4.12', date: '2026-10-10', title: '锁定区恢复范围与原图对齐',
+    items: [
+      '“恢复左外侧锁定区”明确逐项从左外侧原鞋图恢复鞋舌、鞋舌顶部凸出的织带／提环与品牌织标、鞋口与整片领口包裹皮片、后跟拉环、快速鞋带系统、可见内里、接地外底和底纹；普通鞋带与独立后跟裁片不误纳入。',
+      '恢复任务把当前设计稿作为唯一画布、原鞋图作为局部细节来源；恢复区域外（含中底侧墙和全部鞋身设计）保留当前稿，并在左外侧原位替换。',
+    ],
+  },
+  {
+    version: 'V4.11', date: '2026-10-10', title: '旧设计稿安全追加恢复',
+    items: [
+      '设计稿恢复后即使当前没有完整原鞋照片也会显示，可查看和下载；补齐原图后再继续修改或生成五视图。',
+      '只读扫描当前浏览器其他账号的本机保险箱，设计师手动选择后将旧稿追加到当前列表；当前新稿和源保险箱记录均保留，不自动导入或覆盖。',
+    ],
+  },
+  {
+    version: 'V4.10', date: '2026-10-10', title: '修复第3版设计保险箱无法恢复',
+    items: [
+      '设计保险箱此前已保存第3版工作区，但恢复入口只接受第1、2版，导致刷新后整批设计被跳过。',
+      '恢复入口现在接受第1、2、3版记录，兼容并恢复原有设计稿与上传资料；不清除或覆盖保险箱内容。',
+    ],
+  },
+  {
+    version: 'V4.09', date: '2026-10-10', title: '鞋头区域授权与材质权限分开',
+    items: [
+      '“鞋头”明确包含朝上的鞋头面与前端包头，但选择位置不等于允许改色；改色权限仍由该处实际材质决定。',
+      '透气网布、针织与透气织物保留底色，只允许构图到达时小范围低覆盖延续；只有实图确认且已选材质的闭合皮革／合成革可大面积改色。',
+      '提示词禁止仅凭小孔把织面判作皮革，避免误改鞋头顶面底色。',
+    ],
+  },
+  {
+    version: 'V4.08', date: '2026-10-10', title: '提示词去重与设计授权对齐',
+    items: [
+      '整理主图、五视图、返修与保护区指令，删除重复的位置授权、Logo 规则、结构锁定和多层重复审查。',
+      '设计范围内每个已选位置都有对应设计节点；未选位置和未授权 Logo 继续保持原样，避免“必须覆盖每项”与“只选少数重点”互相冲突。',
+      '五视图只在共用规则中记录一次主稿差异和结构保护；角度专属部分仅保留该视图独有的迁移要求。',
+    ],
+  },
+  {
+    version: 'V4.07', date: '2026-10-10', title: '五视图沿用主稿位置授权',
+    items: [
+      '五视图生成与重试都携带左外侧主稿的设计位置和 Logo 授权；只迁移主稿中已实际完成的允许设计，不从参考、DNA 或角度提示另起设计。',
+      '后跟位置授权只涵盖独立后跟实体片，不含鞋口、内里、拉环或提带；未选后跟时，侧面端点和参考图不能使它自动出现设计。',
+      '未授权 Logo 在左内侧、后跟、45°和俯视中保持原稿；已授权 Logo 仅精确延续主稿差异，不新增、复制或重绘。',
+    ],
+  },
+  {
+    version: 'V4.06', date: '2026-10-10', title: '设计位置逐项授权与后跟、Logo锁定',
+    items: [
+      '所有设计位置默认未选；未勾选的位置不参与生成，后跟需要单独勾选。',
+      'Logo 必须同时勾选 Logo 位置并选择具体动作才允许修改；默认保持原样，后跟拉环始终保护。',
+      '旧版自动全选状态迁移为空选择，避免历史默认勾选被误认为用户授权。',
+      '生图接口增加服务端位置白名单硬约束，风格、参考图、构图和设计 DNA 不能越过未选位置。',
+    ],
+  },
+  {
+    version: 'V4.05', date: '2026-10-10', title: 'Logo 默认锁定与设计位置硬授权',
+    items: [
+      'Logo 不再包含在默认可设计位置，默认动作改为保持原样；旧版本地恢复设置自动迁移为不设计 Logo。',
+      'Logo 必须同时被选为设计位置并选择非“保持原样”动作，才进入候选表面和构图；未满足双条件时不作为主视觉或辅助设计面。',
+      '左外侧主图生图接口收到独立的设计面与 Logo 动作字段，并在最终提示中执行服务端硬锁；通用风格、参考、DNA 和 Logo 主导构图不能覆盖未授权状态。',
+      '已选设计位置继续作为构图候选与任务卡合同，未选位置按原图保留。',
+    ],
+  },
+  {
+    version: 'V4.04', date: '2026-10-10', title: '开放色面与多样设计优先',
+    items: [
+      '取消空白画布默认保留最大原色留白、鞋头不能做主场及自动点睛覆盖模式；批次候选改为单区、成组、联动与全景多档探索。',
+      '提升开放创作进入候选和优选的概率，完整裁片改色、大色场、强边界分色可成为设计主形，不再被两色碰撞或细线限制压低。',
+      '天然皮革、合成革的配色提示改为优先探索整片改色和大色场；原鞋颜色只作分析证据，保留与替换均可。',
+      '鞋型、真实裁片接缝、未选部位、材质不匹配表面和明确保护区仍作为唯一硬边界。',
+    ],
+  },
+  {
+    version: 'V4.03', date: '2026-10-10', title: '未勾选镜像时隔离内侧生成图',
+    items: [
+      '镜像未勾选时，45°、俯视和后跟请求把左内侧原图同时作为内侧基准，不再把可能误生的左内侧图传作设计来源。',
+      '明确仅镜像选项开启时才传递左内侧定稿；首次生成和逐角度重新生成共用同一输入策略。',
+      '镜像关闭时，下游只按外侧主稿与原鞋视图核对真实鞋头／后跟接缝延续，未设计的内侧保持原样。',
+    ],
+  },
+  {
+    version: 'V4.02', date: '2026-10-09', title: '五视图内侧镜像授权与端点校验',
+    items: [
+      '镜像未勾选时，左内侧和后续角度禁止复制外侧图案、Logo、鞋头标记或综合色块；只允许原图证实跨缝的窄端点延续。',
+      '45°、俯视和后跟生成前按左内侧策略复核原图与定稿差异，误生内侧内容不得作为后续角度设计来源。',
+      '勾选镜像时，每个内侧变化必须对应外侧真实设计，禁止新增补偿装饰或独立图形。',
+    ],
+  },
+  {
+    version: 'V4.01', date: '2026-10-09', title: '视觉形态 DNA 与首屏设计面硬合同',
+    items: [
+      '首屏确认的材质和设计位置现在进入每张候选 DNA 的硬合同：主锚点、连续面和回声只能从已选区域产生。',
+      '把 A/B/C 中的完整色场、宽笔触、肌理密度、Logo/符号焦点、裁片拼贴和前后端叙事整理成可调取视觉形态库。',
+      '手绘、涂鸦、泼墨和图案参考不再默认转成细线工艺；候选择优额外避开重复视觉形态。',
+    ],
+  },
+  {
+    version: 'V4.00', date: '2026-10-09', title: '综合色彩命名与产品情绪提升',
+    items: [
+      '设计名称优先读取成稿的主色、综合色彩关系与强调色，生成更有画面感和购买欲的中文产品名。',
+      '颜色命名只影响产品标题，不改变设计颜色、风格、结构或生成规则；颜色未识别时继续使用原有艺术化名称。',
+    ],
+  },
+  {
+    version: 'V3.99', date: '2026-10-09', title: '叠加式多次返修与锁定区恢复',
+    items: [
+      '二次、三次、四次及后续修改默认只增加、加粗、补色或小范围增强，不删除或重做已有设计。',
+      '左外侧返修以原鞋作为鞋舌、鞋口、领口、拉环／提带、快速鞋带、内里和接地外底的锁定恢复证据。',
+      '“恢复左外侧锁定区”可恢复近期误改的后跟拉环等保护部位，同时保留设计区内容。',
+    ],
+  },
+  {
+    version: 'V3.98', date: '2026-10-09', title: '主图修改历史与撤销',
+    items: [
+      '每次左外侧主图修改前保存上一版主图，最多保留 5 版。',
+      '设计卡新增撤销上次修改并恢复上一版的按钮。',
+      '恢复后清除依赖旧主图的五视图，后续修改继续保留新的历史记录。',
+    ],
+  },
+  {
+    version: 'V3.97', date: '2026-10-09', title: '局部修改反馈与指令收紧',
+    items: [
+      '主图生成中时，修改按钮显示主图生成中并给出原因提示。',
+      '提交局部修改后立即显示状态；空白要求或旧稿原鞋证据不足时明确说明。',
+      '修改要求统一限定为当前主图的点名变化，未点名区域和结构保持原样。',
+    ],
+  },
+  {
+    version: 'V3.96', date: '2026-10-09', title: '局部修改集中到设计卡',
+    items: [
+      '移除左侧单款细节修改／新设计面板，避免修改要求走新设计流程。',
+      '每张设计卡的“修改本款设计稿”成为唯一局部修改入口。',
+      '增加符号、局部换色、增加颜色模板，并明确只替换当前主图，五视图按需生成。',
+    ],
+  },
+  {
+    version: 'V3.95', date: '2026-10-08', title: '单款细节修改入口',
+    items: [
+      '新增单款细节修改／新设计面板，可选择已有鞋款原位修改左外侧主图。',
+      '提供增加符号、局部换色、增加颜色三个快速填写模板，也可直接写明部位和颜色。',
+      '局部修改只作用于点名区域，未点名区域、鞋型、Logo和保护区保持不变。',
+    ],
+  },
+  {
+    version: 'V3.94', date: '2026-10-08', title: '选中设计面强制形成可见重点',
+    items: [
+      '已选实体面不再只是允许候选；每稿至少一个已选面必须成为主锚点或连续节点并出现清楚设计变化。',
+      '选中的非接地中底侧面在点睛和单区稿中不再默认保持原样，只有材质或边界证据不确定时才延后核验。',
+      '不同设计位置组合写入机会指纹，避免不同选区被当成同一设计逻辑。',
+    ],
+  },
+  {
+    version: 'V3.93', date: '2026-10-08', title: '鞋带选项合并，避免重复控制',
+    items: [
+      '移除“选择要设计的位置”中的重复普通鞋带勾选项，鞋带只在“设计动作与五视图延续”中设置。',
+      '保留普通鞋带的唯一动作入口：保持原样或整条换色；不新增绑带、快速鞋带、钢索、锁扣或旋钮。',
+      '鞋带动作仍会写入设计 DNA，旧记录中的鞋带字段继续兼容。',
+    ],
+  },
+  {
+    version: 'V3.92', date: '2026-10-08', title: '材质区紧凑布局与高对比下拉菜单',
+    items: [
+      '压缩材质选择卡片的高度、间距、字号和说明行数，让下面的设计位置区域更早出现。',
+      'Logo、普通鞋带、左内侧与五视图下拉菜单改为纯白不透明背景、深色文字和清晰悬停状态，选项更容易辨认。',
+      '已通过 234 项功能与队列测试、类型检查，并准备发布到原网站。',
+    ],
+  },
+  {
+    version: 'V3.91', date: '2026-10-08', title: '按鞋结构明确设计动作',
+    items: [
+      '主要鞋面按真实前部、中部、后部裁片执行，原鞋已有外侧骨架／覆条随真实边界落位；中底侧面明确为非接地泡棉／橡胶侧墙。',
+      'Logo 独立提供保持原样、改色／表面效果、突出或等比放大、同构回声四种动作；金属 Logo、位置、字形和识别保持锁定。',
+      '普通鞋带只允许保持原样或整条换色，明确不增加绑带、快速鞋带、钢索、锁扣和旋钮。',
+      '左内侧与五视图提供不设计、只延续鞋头和后跟、镜像左外侧三种策略；不设计时复用左内侧原图作为结构证据。',
+      '已通过 234 项功能与队列测试、类型检查，并准备发布到原网站。',
+    ],
+  },
+  {
+    version: 'V3.90', date: '2026-10-07', title: '按成品案例简化设计位置',
+    items: [
+      '根据 A／B／C 成品案例的实际改动方式，把前掌、中腰、后腰等结构分析词收成主要鞋面、鞋头、后跟、中底侧面、Logo和普通鞋带六个直接选项。',
+      '“主要鞋面”在界面上一次选择，生成时仍按真实前部、中部、后部、外侧骨架、覆条、品牌条纹、裁片、接缝和材质分别落位，不会把不同材质涂成一整块。',
+      '选择说明改为“勾选可以改色、加图案或调整表面效果的位置”；未勾选位置保持原样，勾选也不代表每一稿都必须修改。',
+      '页面直接列出鞋子始终不变的内容：鞋型、裁片结构、接缝孔洞、原材质、鞋舌鞋口、内里拉环、接地外底和金属件；Logo位置、形状、文字和比例不变。',
+      '已通过234项功能与队列测试、类型检查和正式构建，并发布到原网站。',
+    ],
+  },
+  {
+    version: 'V3.89', date: '2026-10-07', title: '结构先行与设计维度解锁',
+    items: [
+      '生成顺序改为先确认本鞋可设计表面，再独立抽取主风格、辅助风格、参考关系、构图、覆盖强度、配色、工艺与符号；风格和参考不再提前决定设计区域。',
+      '页面新增本鞋可设计区域选择，鞋头、前掌、中腰、后腰、外后跟、非接地侧墙、非金属Logo和普通鞋带可逐项开放；未开放区域继续原样保护。',
+      '40种风格不再压缩到少数构图组；一双鞋可使用一种主风格和零至两种相容辅助风格，辅助风格只贡献明确的从属形态或表面层次。',
+      '认证参考改为设计可能性，只迁移一种相容的形态、尺度、方向、疏密、边缘或连续关系；不再锁定构图、覆盖范围、配色和工艺。',
+      '参考图与参考配色完全解耦；配色重新只根据原鞋底色、独立综合色彩关系与当前构图选择，同一参考可产生多套配色。',
+      '点睛、单区、局部分组、方向联动和长幅全景与构图类型解绑；A／B／C中的主场与覆盖方式可在不同鞋型和不同设计语言之间重新组合。',
+    ],
+  },
+  {
+    version: 'V3.88', date: '2026-10-07', title: '单一视觉主导与单向设计合同',
+    items: [
+      '主图流程收敛为原鞋事实、可设计表面、唯一视觉主导、覆盖范围、单一配色、可选符号、相容工艺和最终核验；后一步不得重新决定前一步。',
+      '参考主导稿直接从参考DNA确定构图家族和工艺语言，主风格只调节情绪与边缘气质；自由风格稿才独立选择构图和工艺，删除同一稿中的双构图与双工艺竞争。',
+      '参考图颜色不再自动覆盖配色方案；每稿只有一份综合色彩合同，参考、风格和工艺均不得提供第二套颜色。',
+      '构图候选改为按图形、色面、结构、表面、渐变、符号、层级和光学等干预家族平衡，不再固定一半候选为大色场。',
+      '符号只在所选构图需要时出现，不再为批次数量强制配额；一旦选用，就作为具体主形或从属识别层执行。物理结构、材质、Logo和五视图迁移保护保持不变。',
+      '已通过233项功能测试、类型检查、1—30款队列并发检查和正式构建，并发布到原网站。',
+    ],
+  },
+  {
+    version: 'V3.87', date: '2026-09-30', title: '参考图进入实际生图链',
+    items: [
+      '修复A／B／C参考鞋只被压缩成文字DNA、主图模型实际看不到参考设计的问题；有设计图的启用资料现在会随原鞋一起进入主图生成。',
+      '原鞋左外侧仍是唯一编辑画布；参考图只提供主图形家族、轮廓、尺度、疏密、留白、边缘、纹样、笔绘、做旧、拼贴和表面质感。',
+      '禁止从参考图迁移鞋型、裁片、材质、Logo、品牌文字和结构，未选区域与保护区域继续严格保留原样。',
+      '删除会把参考设计削弱为普通换色的“不得复制具体图案”表述，改为保留视觉机制并排除品牌、文字、鞋型和结构复制。',
+      '设计库视觉图片读取失败时自动退回文字DNA，不阻塞整批任务；五视图和局部返修不会再次读取参考图，避免二次重新设计。',
+    ],
+  },
+  {
+    version: 'V3.86', date: '2026-09-30', title: '覆盖强度与独立工艺组合',
+    items: [
+      '设计范围改为点睛、聚焦、局部分组、跨区联动和长幅全景五种覆盖强度；单一区域也可以成为完整方案，不再强制每稿修改至少三个表面。',
+      '未进入主锚点、连续节点或回声节点的区域成为明确保护区，必须保留原材质、底色、纹理、光泽、Logo与结构边界。',
+      '工艺从构图中拆为独立变量，新增十类表面表达；同一构图可组合不同工艺，同一工艺也不会反向扩大设计范围或改变材料。',
+      '候选基因组同时平衡覆盖强度、构图、配色、工艺、符号与风格，不再用修改表面越多作为优先标准。',
+      '原鞋颜色成为主色、对比底、留白或负形角色；选中泡棉等材质只开放匹配表面的工艺权限，不代表该区域每稿必须改色。',
+    ],
+  },
+  {
+    version: 'V3.85', date: '2026-09-30', title: '原鞋事实基线与材质权限解耦',
+    items: [
+      '原图成为鞋型、裁片、接缝、材质身份、底色和保护区的唯一事实来源；自动轮廓与数值分区只用于寻找区域，不再被表述为结构或材质识别结论。',
+      '材质选择只定义原图中已确认同材质、并已进入构图的表面可采用什么工艺；不再根据泡棉、网面、薄膜等选项反推鞋型、扩大设计面或替换材料。',
+      '所有材质共用同一套明确结构边界与保护区；材质之间只保留真实工艺、纹理和细微收边差异，未选中、材质不匹配或边界不清的区域完整保留原底色。',
+      '开放网面改为默认保持原样；只有构图明确到达同一块已确认网面时才允许小范围低覆盖延续，删除为了避免留白而自动改色的旧要求。',
+      '泡棉侧墙、中腰承载面和空白画布配色都增加逐面确认门槛，防止综合色彩比例越过未选区、保护区或材质不明区。',
+    ],
+  },
+  {
+    version: 'V3.84', date: '2026-09-30', title: '设计与五视图流程去伪存真',
+    items: [
+      '主设计收敛为五步：读取原鞋结构与材料、确认可设计面、提炼视觉语言、完成主辅端面联动、按原色与风格落地配色／Logo／工艺并校验。',
+      '任务卡只保留意图、视觉语言、参考证据、颜色、单一构图、辅助层和材料；完成标准并入构图，保护边界只在服务端表面图出现一次。',
+      '五视图只执行定格迁移：先锁定左外侧，再按原始内侧结构生成左内侧，最后由双主稿生成后跟、45°和俯视；不再重新选风格或构图。',
+      '删除已被新版协议提前截断、实际永远不会执行的旧内侧／后跟／45°／俯视分支，以及重复的五视图保护段和错误的主稿参考描述。',
+      '主设计、派生迁移和局部返修各自只有一个入口：主设计不虚构DESIGN_MASTER，派生图不读设计任务卡，返修不重新迁移整套设计。',
+    ],
+  },
+  {
+    version: 'V3.83', date: '2026-09-29', title: '符号语言恢复为可见设计层',
+    items: [
+      '原创符号场不再被大片色场候选持续淘汰：五款批次至少两款、十款批次至少三款使用真正的符号主导构图。',
+      '单款不强制符号；普通可用构图约一半启用符号层，仍保留纯色、渐变、结构、材质和极简方案。',
+      '一旦符号层被选中，必须实际画出一组统一、清楚、可识别的从属符号，不能只写在说明里或退化成随机散点。',
+      '符号根据风格选择文字编号、编码路径、情绪图形、手工痕迹、重复纹样、Logo同构或氛围微记之一，并服从主构图与既定配色。',
+      '符号仅限允许的实体表面，不进入鞋舌、鞋口、接地外底、金属Logo或开放网面，不新增实体配件，也不复制品牌、IP或现成作品。',
+    ],
+  },
+  {
+    version: 'V3.82', date: '2026-09-29', title: '旧款升级与跨视图细节锁定',
+    items: [
+      '已保存左内侧及至少四个原鞋角度的V3.4—V3.80旧款可自动升级，保留左外侧设计主稿与原图证据，清除旧派生图后按当前双主稿流程重生。',
+      '旧右外侧协议和无法确认第二侧身份的早期旧稿继续隔离，禁止把右外侧误当左内侧生成。',
+      '生成前分别登记大色块、细描边、窄包边、渐细线、中底连续线、小Logo、材质效果和端点；细节与大色块具有同等迁移优先级。',
+      '后跟可保留真实可见的侧肩短线段但不得擅自延伸到中心；45°逐面核对所有可见细线、宽度和终点。',
+      '新上传原图最长边提升至2400像素，JPEG质量提升至92%，降低细线和材质纹理在输入阶段的损失。',
+    ],
+  },
+  {
+    version: 'V3.81', date: '2026-09-29', title: '五视图依赖与返修解耦',
+    items: [
+      '左内侧失败或删除后仍可直接选择重试；重新生成后跟、45°或俯视而缺少左内侧时，系统自动先补左内侧，不再进入不可重试状态。',
+      '删除、返修或重新生成左侧任一定格主稿时，所有依赖它的旧角度自动清除，防止新旧主稿与旧派生图混用。',
+      '首次视图迁移与原位返修使用两套独立指令；返修只编辑当前图片点名区域，不再重新执行外侧到内侧的设计迁移。',
+      '移除俯视图“变化不够大就强制重生”的旧检查；侧面设计在俯视不可见时允许保留原图，避免无依据新增图形和额外等待。',
+      '五视图说明精简为生成顺序、画布来源、双主稿依赖、结构适配和保护区五项，删除已经失效的旧边界描述。',
+    ],
+  },
+  {
+    version: 'V3.80', date: '2026-09-29', title: '左内侧多视图结构迁移',
+    items: [
+      '左内侧生成除读取左右侧原图和左外侧设计稿外，也读取已上传的后跟、45°与俯视原图，用来判断鞋头、鞋跟的真实转折、接缝连接和内外侧结构差异。',
+      '鞋头与鞋跟允许为了整鞋美观把左外侧设计自然延续到内侧，并可按内侧真实裁片调整边界、比例和落位；视觉语言、颜色顺序、方向和工艺效果必须同源。',
+      '结构适配不能变成重新设计：不得新增独立图形、配色、包头、后跟焦点或Logo处理，内侧特有的裁片、接缝和细节保持原图。',
+    ],
+  },
+  {
+    version: 'V3.79', date: '2026-09-29', title: '左内侧端点拓印',
+    items: [
+      '未勾选内外侧同设计时，左内侧只允许沿鞋头或鞋跟真实转折边做窄幅端点拓印；相同颜色不再被视为延续。',
+      '端点延续必须保持外侧源图在边缘处的颜色顺序、边界高度、线宽、方向、密度和材质层，禁止生成独立包头、后跟色块或呼应图形。',
+      '旧协议稿继续生成时会清除左内侧及后三个派生角度，避免保留由旧规则产生的重新设计。',
+    ],
+  },
+  {
+    version: 'V3.78', date: '2026-09-29', title: '左右侧双定格主稿',
+    items: [
+      '五视图改为两张并列定格主稿：先锁定左外侧最终图和左内侧最终图，再生成双脚后跟、整双鞋45°和俯视图。',
+      '后三个角度都同时读取左外侧与左内侧的原图／最终图对照；后跟不再只依据左外侧，两个侧面的端点状态必须在真实后跟结构上准确汇合。',
+      '旧角度协议稿点击继续生成时自动保留左外侧主图、清除旧派生图并升级到双定格协议；新任务必须包含左外侧与左内侧原图。',
+    ],
+  },
+  {
+    version: 'V3.77', date: '2026-09-28', title: '左内侧镜像选项与方向硬锁',
+    items: [
+      '每张左外侧主稿在生成五视图前可选择“左内侧与左外侧同设计（镜像）”；默认不选择。',
+      '选择后只把左外侧设计按鞋体中轴映射到对应内侧表面，左内侧仍严格使用上传的左内侧原图画布，不翻转照片、不替换成外侧视角。',
+      '不选择时左内侧主体保持原鞋，只允许真实设计到鞋头或鞋跟端点的内容自然包绕；45°和俯视图统一继承最终左内侧状态。',
+    ],
+  },
+  {
+    version: 'V3.76', date: '2026-09-28', title: '左内侧单一真值与组合视图继承',
+    items: [
+      '五视图改为有依赖的生成顺序：先完成左内侧，再生成整双鞋45°和俯视图；后两者不再独立判断内侧设计。',
+      '45°与俯视图同时读取左内侧原图和左内侧最终图，只复制两者之间真实存在的内侧变化；左内侧未改变的区域在两个组合视图中都不得添加。',
+      '左内侧生成失败时暂停45°与俯视图，避免两个角度生成不同内侧；双脚后跟仍可独立按左外侧端点生成。',
+    ],
+  },
+  {
+    version: 'V3.75', date: '2026-09-28', title: '五视图差异遮罩与内侧禁创作',
+    items: [
+      '左内侧、整双鞋45°和俯视图同时接收目标角度原图、原始左外侧与设计主稿；先比较原始左外侧和主稿，只把真实新增设计识别为可转移差异。',
+      '鞋头与鞋跟延续改为端点复制：只有设计差异实际触及物理端点才延续，并保持端点颜色、边界顺序、笔触方向和表面效果，不再重新解释成另一套图案。',
+      '45°内侧禁止新增鞋头强调、镜像线条和同色补画；俯视图用鞋带中线区分内外侧，内侧除真实端部包绕外完整保持原图。',
+    ],
+  },
+  {
+    version: 'V3.74', date: '2026-09-28', title: '情绪价值商品命名',
+    items: [
+      '每种风格的商品名由三个扩展到六个基础标题，新增勇气、自由、热爱、陪伴、松弛、希望、成长和自我表达等可感知的情绪价值。',
+      '名称先表达画面和人物状态，再考虑避重扩展；不再依赖同一批月、雾、序曲、回响式词尾制造表面差异。',
+      '名称仍与设计风格对应，同时避开工艺、部位和执行术语，让客户看到的是可以认同、记住并愿意购买的主题。',
+    ],
+  },
+  {
+    version: 'V3.73', date: '2026-09-28', title: '主图双通道与拥堵自动降速',
+    items: [
+      '主图批次不再因自定义中转站固定为单张串行；在有等待任务时最多同时发送两张，第一张等待期间第二张可以继续生成。',
+      '图片服务返回拥堵或限流时继续启用冷却、错峰与单次自动续跑，避免用无上限并发换取表面速度。',
+      '内部DNA组合、结构分析和设计库读取不增加图片请求；主图完成后五视图仍保持按需生成。',
+    ],
+  },
+  {
+    version: 'V3.72', date: '2026-09-28', title: '主图优先与五视图按需并行',
+    items: [
+      '批量设计只生成左外侧主图并立即展示，不再自动生成其余成品角度；只有设计师主动点击“生成／继续五视图”时才开始派生。',
+      '五视图派生在图片服务允许时最多同时生成两张；配置自定义中转站时继续自动降为单张，避免并发拥堵和长期卡住。',
+      '设计卡片把主图放大检查、查看五视图和生成五视图分开，查看页面本身不会产生图片请求。',
+    ],
+  },
+  {
+    version: 'V3.71', date: '2026-09-28', title: '完整设计基因组与空白画布模式',
+    items: [
+      '每批成图前，系统先在内部组合至少16套由结构落位、1—3种风格、构图、参考、配色、Logo角色、工艺与符号组成的参数候选，再按本鞋适配度、整鞋联动和组合差异筛选；这些候选不是16张鞋图，最终只生成你选择数量的实际设计图。',
+      '普通单色、低对比原鞋进入空白画布模式：原色只作材质证据、负形或间隔，优先选择大胆主形、开放演化和至少三个表面的联动。',
+      '历史使用次数只在成图成功后记录，不再排除风格、配色、参考或构图；删除近期颜色禁用和历史成图负面描述。',
+      '相似度不再触发保持同一DNA的小幅变异；只有字节完全相同的图片重生一次，避免越生成越趋同。',
+    ],
+  },
+  {
+    version: 'V3.70', date: '2026-09-28', title: '批次完成状态与原鞋保护修正',
+    items: [
+      '图片返回后立即把卡片更新为完成；设计保险箱改为后台合并保存，不再让大批次存储队列把成图长期卡在“设计中”。',
+      '自定义中转站改为单张顺序发送，其余稿件保持等待状态，避免两个长任务同时占用中转服务。',
+      '主图明确为表面设计：鞋型、裁片、接缝、孔洞和原材质身份不可改变；轮廓自动纠正仍失败的图片直接退回。',
+      '非金属Logo改色只适用于任务卡明确选中的外侧可设计实体面；鞋舌标、鞋口软包标、内里标和拉环标始终保持原样。',
+    ],
+  },
+  {
+    version: 'V3.69', date: '2026-09-28', title: '设计指令解锁与精简',
+    items: [
+      '配色选择删除风格色相偏好，只依据原鞋底色、认证色种、当前构图和长期少用关系；历史百分比只表示主辅强调层级，不再作为固定配额',
+      '每双鞋统一为1—3种风格，辅助风格最多两种且每种只承担一个从属职责',
+      'C组参考、动态配色和开放演化取消固定每第五稿位置，改为少用优先的随机选择，降低批次模板感',
+      '主图任务卡与服务端删除重复的面积、反退化、跨视图和完成度说明，只保留一条创作主线、一张构图关系图、一套材质覆盖规则和一套物理边界',
+    ],
+  },
+  {
+    version: 'V3.68', date: '2026-09-26', title: '生成流程去重与七段任务卡',
+    items: [
+      '修复实时规则在草稿DNA与发送阶段使用不同标题、导致同一规则重复附加的Bug；发送前统一删除旧副本，只保留最多4条、每条限长的补充例外',
+      '任务卡合并重复的动态关系图与空间落位，删除不参与当前创作的款型性别推断、重复配色范围和重复跨视图说明；无单款意图时不再发送空白说明',
+      '最终任务卡收敛为设计师意图（可选）、创作核心、认证参考、认证配色、单一构图、辅助语言、材料与完成门槛；生产边界继续只在服务端保留一份',
+      '认证配色摘要缩短为原鞋底色、认证色种、关系、目标比例、允许微调和节点映射，避免同一颜色规则被三种语言重复解释',
+      '服务端把结构DNA限制在6000字符，避免历史规则或异常长资料重新压过当前任务卡',
+    ],
+  },
+  {
+    version: 'V3.67', date: '2026-09-26', title: '线上设计库自修复与主图创意任务卡重构',
+    items: [
+      '直接读取正式站点D1后确认V3.66部署包虽然包含C组迁移，但线上数据库实际为0条C记录；设计库读取现改为自动校验并幂等补齐12套C组DNA，不再依赖托管迁移是否执行',
+      '最终生图提示删除重复流程、保护和完成度说明，收敛为一张按创意核心、认证参考、配色、关系图、辅助风格、材料和完成门槛排序的任务卡，每段限制长度并把认证参考放在截断前端',
+      '认证参考的表达不再被主风格覆盖；参考主形完整保留，主风格只追加边缘、方向、尺度、疏密和情绪转译',
+      '主图明确要求主锚点占可设计可见实体面的约35%—70%，先形成远看明确的大场、图形、Logo关系或长路径，禁止退化为逐片换色、普通描边和零散小点',
+      '服务端主图保护规则压缩为一套边界，继续锁定鞋舌、鞋口、拉环、快速鞋带、金属Logo和接地外底，同时降低重复禁令对创意执行的压制',
+    ],
+  },
+  {
+    version: 'V3.66', date: '2026-09-26', title: 'A/B/C参考DNA执行链与C组正式入库',
+    items: [
+      '复查确认V3.65只增加了静态构图与颜色常量，C组43张对照图没有形成可被批次抽取的数据库记录；现按12种可复用视觉机制正式写入完整Design DNA，同构色稿合并而不重复加权',
+      '认证参考不再只发送名称、含义和一句构图说明；实际生成同时读取形态与密度、区域关系、Logo关系、主辅色面积级差、方向、留白和跨部位呼应',
+      '参考主导稿由参考DNA确定唯一主构图，主风格只负责边缘、方向、尺度、疏密和情绪转译，辅助风格冲突时删除，解决两个主形互相覆盖后退化成普通换色的问题',
+      '五款以上批次每五稿安排一稿轮换C组新机制，20款至少四稿会真实获得C组完整DNA；其余稿件继续使用A、B及原有认证资料，避免新资料垄断设计',
+      '骨架窗口构图补充底图与骨架一主一辅的执行层级，禁止两个层面都留白；C组实体绑带、坠饰、蝴蝶结和扣件继续只转译为二维表面关系，不改变鞋体结构',
+      '209项自动测试、生成队列验证、类型检查和正式生产构建全部通过',
+    ],
+  },
+  {
+    version: 'V3.65', date: '2026-09-26', title: 'C组设计语言、颜色种子与鞋型转译扩充',
+    items: [
+      '按43张原始像素设计前后对照提炼新增能力，不增加近义主风格，避免把黑、蓝、紫泼墨等同构色稿误算成不同风格',
+      '新增材料密度流、骨架窗口底图和品牌载体纹样三种构图DNA，实体面、网面、骨架、Logo与品牌条纹按材料形成清楚主次',
+      '新增前后冷暖对话、同色材质层级、暗底发光色和近白技术层次四种配色关系，并补充星尘银蓝、青橙赛车、地升紫、酒红烟灰、近白银灰镭射和美拉德等认证颜色种子',
+      '骨架鞋在骨架主导与窗口底图主导之间二选一；宽厚泡棉侧墙作为连续节点时保持有效视觉强度，网面低覆盖表示透明或稀疏参与而非自动留白',
+      '参考中的链条、吊坠、额外绑带、扣件和蝴蝶结不进入设计能力，鞋舌、鞋口、金属Logo、快速鞋带与接地外底继续保持原样',
+      '206项自动测试、生成队列验证、类型检查和正式生产构建全部通过，V3.65已发布到正式站点',
+    ],
+  },
+  {
+    version: 'V3.64', date: '2026-09-26', title: '泡棉鞋帮参与、保护边界与白鞋表达修正',
+    items: [
+      '选择中底泡棉后，每款先目测鞋帮高度、厚度、长度和有效面积；低像素、阴影、裁切或自动漏检不能再直接判成细薄或无需设计',
+      '宽厚鞋帮每稿完整参与；中等及低置信度鞋帮在大批次中至少约三分之二获得主动参与任务，确认细薄时才降为长衔接或有意原色空间且不人为画厚',
+      '鞋舌、鞋舌包边与车线、鞋口边缘、滚边、内里及完整领口包裹片按真实接缝锁定，边界不清时在可设计侧保留窄缓冲',
+      '图形、色场、材质层级、Logo、负形和模块构图不得退化成通用线条、普通描边、简单两色碰撞或逐片换色；白色原鞋只承担一种配色角色',
+      '20款鞋帮参与配额已加入自动验证；204项测试、生成队列、类型检查和正式构建均已通过，已发布到正式站点',
+    ],
+  },
+  {
+    version: 'V3.63', date: '2026-09-26', title: '可选符号语言与主题化文字编号',
+    items: [
+      '符号明确为与色块、渐变、路径和材质层次并列的可选设计语言；只有真正选择“原创符号场”时才必须使用符号，大图形、喷绘手势和远近层级不再被强制追加符号',
+      '新增文字标记、编码路径、情绪图形、手工痕迹、重复纹样、品牌衍生和氛围微记七类风格匹配语言，使用时只选一个统一语系并服从主构图',
+      'AI可自动创作有明确主题含义的短句、日期、数字和编号；文字必须完整可读，不得生成乱码、仿冒品牌信息或虚假功能说明',
+      '骷髅、刀片轮廓和拳套徽记只在暗黑、朋克、废土、重金属或硬核风格中低频出现，限定为非血腥的扁平表面图形，不成为固定公式或实体配件',
+      '202项测试、生成队列、类型检查和正式构建均已通过',
+    ],
+  },
+  {
+    version: 'V3.62', date: '2026-09-25', title: '独立设计对话与三款比较',
+    items: [
+      '左侧新增“独立设计对话”，替代原有实时规则输入位置；可按主色、重点部位或主题新生成3款，也可选择已有设计原位增减和调整元素',
+      '独立对话与自动批次使用不同入口和任务锁；新生成的3款不改变批次数量，修改时只替换所选设计主图',
+      '指定主色时以其承担综合色彩主导角色，并从认证颜色种子选择相容辅色与强调色；指定部位时优先纳入主锚点或连续节点',
+      '单款想法随设计保险箱保存并在意外关闭后恢复；整组换成新鞋照片时自动清空，防止跨鞋串用',
+    ],
+  },
+  {
+    version: 'V3.61', date: '2026-09-25', title: '动态构图关系与完整度解锁',
+    items: [
+      '解除固定一个主表面加一个从属表面的数量上限，改为每稿一张动态关系图：1个主锚点、0–2个连续节点、1–3个回声节点，并按鞋型在3–6个结构触点间变化',
+      '每个肉眼明显的大面积可设计实体面都必须被归类为主锚点、连续节点、回声节点或有明确作用的原色空间，避免无理由留白形成半成品',
+      '宽厚鞋帮必须成为主锚点或连续节点；低像素、阴影和裁切造成覆盖率偏低时，强制回看可见厚度、高度、长度和有效面积',
+      '配色角色与动态关系图同步落位，保留认证种子的综合色彩比例级差，并以1／5／10／30稿批次检查结构完整度和组合多样性',
+    ],
+  },
+  {
+    version: 'V3.60', date: '2026-09-25', title: 'Logo可见性锁定与意外关闭恢复',
+    items: [
+      '所有原鞋可识别Logo与文字标识必须继续存在、清晰可读并保持原位置；未被本稿选中时完整保持原图，选中改色时必须保留明度、色相、边缘或凹凸反差',
+      '主稿、重新设计和衍生视图统一禁止覆盖、抹除、替换Logo，或让Logo与承载面同色后视觉消失',
+      '设计保险箱改为350毫秒合并中间状态，只保存最新快照，避免大批次反复写入整批大图形成长队',
+      '每张主图、五视图、返修图和重新生成图在标记完成前先写入保险箱；页面进入后台或意外关闭时立即刷新最新快照',
+      '并行生成时使用串行成图落盘，避免两个同时完成的任务互相覆盖恢复记录',
+    ],
+  },
+  {
+    version: 'V3.59', date: '2026-09-25', title: '长期多样性调度与真实避重',
+    items: [
+      '主风格、辅助风格组合、构图、参考血缘、配色来源、色彩家族和配色关系改为按账号长期统计；两台电脑共享使用记录，不再在候选池用完后整体重置',
+      '每稿仍以认证风格、认证配色和参考图为创作种子；主风格参与认证配色相容排序，照片承担构图时继续绑定其原始主辅色、比例、方向与留白',
+      '认证照片的配色关系锁定为资料真实关系，排重不得重新贴错标签；成功显示的成品才计入长期使用次数，失败稿与中止稿不占用种子',
+      '当前批次已完成稿立即进入后续稿避重；完全重复、构图高度相似或配色分布高度相似时自动重生一次',
+      '修复内部指纹碰撞只改编号、不改设计的问题；碰撞时必须实际改变主形尺度、推进方向、负形或综合色彩角色落位',
+    ],
+  },
+  {
+    version: 'V3.58', date: '2026-09-25', title: '艺术化产品命名独立层',
+    items: [
+      '设计名称从风格、构图、区域和工艺说明中完全拆开，只保留可直接作为产品名使用的艺术化标题',
+      '名称以主风格和相容辅助风格对应的诗意词库为种子，不再拼接喷涂、渐变、路径、鞋帮、侧墙、Logo等执行术语',
+      '增加月汐、晨雾、薄暮、星屿、序曲、回响、来信、余韵等艺术化扩展，在批次与历史稿件间继续避重',
+      '设计风格与配色关系仍由卡片另外两项准确展示，产品名只负责表达意境、情绪和主题',
+    ],
+  },
+  {
+    version: 'V3.57', date: '2026-09-25', title: '连续表面家族与冲突清理',
+    items: [
+      '对照A、B两组89张原尺寸参考图，确认旧流程把鞋头、中腰、后跟和鞋帮拆成多个独立任务，模型为同时满足清单而缩小每处设计，形成只有配色、缺少整体主形的半成品',
+      '七段式区域改为分析证据，不再直接充当编辑遮罩；生成前用全部上传视图建立锁定层、实体可设计层、条件参与层和连续关系层',
+      '每稿只执行一个连续主表面家族和一个从属家族；鞋头、后包、骨架、Logo承载面与鞋帮按真实材料、部件和接缝自然延续，不再额外叠加FRONT、REAR、LOWER小任务',
+      '宽厚鞋帮必须成为主家族或唯一从属家族；中薄鞋帮按构图自然衔接，侧墙叙事选中时薄鞋帮也可以成为完整长路径，不再把可选误解为刻意避开',
+      '开放网面与致密闭合针织分开处理；跨材料构图按真实缝隙分段对位，不填平孔洞、车线和层叠',
+      '归档与新四层表面地图重复或冲突的旧实时边界规则，保留认证风格、配色种子、禁止新增附件及核心结构保护',
+    ],
+  },
+  {
+    version: 'V3.56', date: '2026-09-25', title: '颜色种子与风格语言贯通',
+    items: [
+      '审计正式设计库：固定认证配色25种、独立配色关系8类、认证风格40种；动态资料只有具备完整HEX、角色、比例和配色关系的结构化DNA才可作为颜色种子',
+      '每五稿四稿优先使用动态认证颜色；参考照片承担构图时，同一照片的主辅色、比例、方向与留白同步绑定到该稿，不再拆成两条随机来源',
+      '修复概念词与模糊palette被误当具体颜色的情况，并恢复线上遗漏的B组认证参考DNA，减少中性色与少数固定配方反复出现',
+      '照片分析保留小面积高综合色彩强调色，避免白、灰、黑和阴影把蓝、橙、红、紫等关键关系挤出前六色',
+      '照片Design DNA升级为V5；管理员打开设计库后会自动顺序重析既有V4照片记录，让新综合色彩提取真正进入现有资料库',
+      'V3.49主风格形态语法升级为成图可见的执行合同；空间落位只决定主形放在哪些真实裁片，不能再用通用色块、渐变或模板覆盖风格语言',
+    ],
+  },
+  {
+    version: 'V3.55', date: '2026-09-25', title: '设计卡片信息精简',
+    items: [
+      '设计稿卡片只保留设计名称、设计风格和配色关系三项，删除主设计区、整鞋关系与构图身份的界面展示',
+      '配色关系只显示综合色彩关系名称，旧稿中附带的资料来源、参考名称和时间不再出现在卡片上',
+      '主设计区、构图、结构分析与制作数据继续在后台参与生成，不因界面精简而丢失',
+      '设计名称继续根据主风格、辅助风格、构图特点与趋势线索生成，并在当前批次和历史稿件中避重',
+    ],
+  },
+  {
+    version: 'V3.54', date: '2026-09-24', title: '主风格加0–3相容风格与配色解锁',
+    items: [
+      '找到新稿过度简单的直接锁点：辅助风格计划和任务卡都把数量强制截成0或1种',
+      '每稿改为1个主风格配合0–3个互相相容的辅助风格，同批轮换0、1、2、3种辅助数量',
+      '每个辅助风格只承担次级形态、表面层次、构图反差或Logo近看细节中的一项，主风格继续控制主题和主形',
+      '无辅助风格的稿件也必须完成远看主形、中距离主辅关系和近看细节，禁止退化为普通换色',
+      '修复照片Design DNA原始配色关系被综合色彩分类名覆盖的问题，原始冷暖、比例和方向关系完整传入生图',
+      '配色比例适配放宽到每个角色约±12个百分点，必要时只从种子关系推导一个不超过12%的过渡色',
+      '189项自动检查、类型检查和正式构建全部通过',
+    ],
+  },
+  {
+    version: 'V3.53', date: '2026-09-24', title: '完整参考图分帧与综合色彩关系保真',
+    items: [
+      '逐张放大核对 A／B 文件夹 89 条记录、75 个去重案例，并同时比较外侧、内侧、俯视、后跟、成对视图及定制前后状态',
+      '修复超长参考图按最长边缩成窄小图片的问题：现在保持有效宽度，自动拆分长图中的多个画面，并分别保持比例分析',
+      '资料库 DNA 改为汇总全部画面，记录跨视图主辅色、重点部位和延续关系，不再只用第一张压扁画面代表整双鞋',
+      'Design DNA 升级为 V4，管理员打开设计库时旧版照片记录会自动重新分帧解构',
+      '认证参考的构图、主辅色面积级差、方向、留白及跨材料连续关系现在作为一套创作种子保留，综合色彩家族只作核对，不再随机覆盖来源关系',
+      '生成左外侧主稿前新增整鞋视图计划：预先确定外侧主叙事、前端衔接、俯视边缘、后跟收口、鞋帮连续关系和允许区域内的内侧弱响应',
+      '继续维持每五稿四稿沿认证资料重组、一稿沿单一方向渐进演化，避免大部分稿件脱离已验证设计重新起步',
+      '189 项自动检查、类型检查和正式构建全部通过',
+    ],
+  },
+  {
+    version: 'V3.52', date: '2026-09-24', title: '宽厚鞋帮识别与强制完整设计',
+    items: [
+      '找到厚底仍只有少量设计元素的直接原因：大鞋帮成为MAIN或SUPPORT后，专属的大面积必做说明曾被省略，只剩通用主辅描述',
+      '大鞋帮现在始终获得独立SIDEWALL必做职责，即使同时是MAIN或SUPPORT，也必须覆盖可见长度的大部分，不能用小色块、短线、细边或Logo点缀交差',
+      '原鞋结构分析由224×168提高到448×336，增强泡棉侧墙、鞋面与接地外底的垂直边界信息',
+      '手动选择中底泡棉后，原始左外侧实图成为厚度最终依据；肉眼明显宽厚连续时可覆盖中薄数值判断并按大鞋帮执行',
+      '真正细薄的鞋帮仍可只作轻量衔接，不会为了满足规则被画厚；接地外底继续保持原样',
+    ],
+  },
+  {
+    version: 'V3.51', date: '2026-09-24', title: '单一创作主线与真实资料配色',
+    items: [
+      '认证风格、主题、配色和参考图继续作为主要创作来源：每五稿四稿沿资料血缘重组，一稿只沿一个创意轴逐步演化',
+      '每稿收敛为一个主风格、最多一个辅助风格和一个空间动作；删除重复的视觉重心、边缘、节奏、联动语法和配色落位指令',
+      '配色直接保留每日趋势与资料库中的真实色相，再选择一种兼容的配色关系适配原鞋底色；不再被通用固定色谱覆盖',
+      '区域任务改为按鞋动态分配：MAIN与SUPPORT必做，前端或后端按稿选择；大鞋帮必须参与，中薄鞋帮只在主构图自然经过时衔接',
+      '成图后只对完全相同的图片自动重生一次；构图或颜色相似只提示人工判断，不再用固定面积和跨区数量反向推翻设计',
+    ],
+  },
+  {
+    version: 'V3.50', date: '2026-09-24', title: '原鞋底色驱动的八类独立配色关系',
+    items: [
+      '综合色彩从风格系统中完全拆出：风格只决定形态与构图，不能指定、否决或追加颜色',
+      '新增八类配色关系库：无彩明度、中性底单强调、不等面积撞色、定向邻近渐变、低饱和土色、金属体系、粉彩多色和做旧综合色',
+      '先识别原鞋深底、浅底或有色底，再按适配权重随机选择；同批优先轮换不同关系，避免十款趋同',
+      '执行顺序改为先完成可设计面与整鞋联动构图，再把主色、辅助色、点睛色和留白分配到既定表面',
+      '删除辅助风格的配色延伸职责、风格综合色域输入和先选色后构图旧逻辑，保留原鞋色作为可辨锚点',
+    ],
+  },
+  {
+    version: 'V3.49', date: '2026-09-24', title: '四十种风格形态语法与一至三风格组合',
+    items: [
+      '为全部40种风格补齐意义、固定形态语法和原创符号边界；风格不再只提供颜色与一句气质描述',
+      '每稿可采用1种、2种或3种相容风格：一个主风格决定整鞋骨架，零至两个辅助风格各自只承担一种从属职责',
+      '固定形态说明进入实际生图任务；主风格控制形态、方向、尺度、边缘和密度，辅助风格只补充次级形态、构图反差、配色或近看层级',
+      '设计流程统一为原鞋分析、可设计面确认、风格主辅、形态语法、主辅端面、整鞋联动，最后确定配色、Logo、细节与工艺',
+      '组合风格必须共用一个主题和一套联动构图；发生冲突时删除辅助风格，不为凑足数量堆叠图案',
+    ],
+  },
+  {
+    version: 'V3.48', date: '2026-09-24', title: '风格驱动的整鞋联动与鞋帮实检',
+    items: [
+      '生成顺序改为先从主风格提炼形态、路径、边缘、密度和节奏，再按本鞋真实结构选择2—4组可设计表面承载同一视觉骨架',
+      '除精准极简外，联动设计覆盖约三分之一至二分之一的可设计外侧表面；鞋头、中部、后部和已选鞋帮按主次协作，相同颜色重复不再算联动',
+      '修复非接地中底侧墙与接地外底共用同一区域编号的冲突；鞋帮可以设计，接地外底继续锁定',
+      '选择EVA／PU后，大、中、薄鞋帮只要可见就必须按体量参与；薄鞋帮可轻量处理但不能整块原样',
+      '新增成图区域验收：检查已选鞋帮是否实际变化，以及设计是否覆盖足够的前、中、后、下方联动区域；缺失时自动重做并标记未完整稿',
+    ],
+  },
+  {
+    version: 'V3.47', date: '2026-09-24', title: '扩展视觉语言并取消新增绑带',
+    items: [
+      '修复制作预案把鞋帮方法缩成描边、留白、飞溅和笔绘四项的问题；这些方法改为按构图需要选用，不再成为默认收尾',
+      '新增咬合模块、透明叠色、密度矩阵、有机网络、光影浮层和套印回声六类主构图，并扩展硬边嵌色、错位套色、材质光泽、定向擦染和渐变路径等制作语言',
+      '每稿制作语言直接跟随本稿主构图，避免所有风格最后都收敛成描边、喷点或手绘笔触',
+      '完全取消新增绑带能力；任何鞋型都不得生成原鞋不存在的绑带、包绕带或外附件，参考中的带状关系只转译为原表面二维色带或图形',
+      '历史绑带准入规则归档，现有鞋楦、裁片、鞋带路径和所有保护边界继续保持',
+    ],
+  },
+  {
+    version: 'V3.46', date: '2026-09-24', title: '生成指令收敛与冲突消除',
+    items: [
+      '生图指令收敛为两层：任务卡只给一份本鞋结构方案，服务端物理边界表只判断哪里能做；不再重复选择主路线或反复下达鞋头、鞋帮与Logo任务',
+      '删除“所有可见区域都必须参与／不得有原色孤岛”与“未选实体可以保持原样”的冲突；结构方案外的合格实体可作为有意留白',
+      'MAIN、SUPPORT、FRONT、REAR、LOWER、LOGO成为唯一必做角色表；大EVA／PU鞋帮职责继续保留，但不会扩展到未选材质或保护区',
+      '辅助风格由最多两种收敛为最多一种；实时规则按名称与内容去重并以最新版本为准，避免旧规则重复进入每稿',
+      '验证：自动测试、批量队列模拟、类型检查和正式构建全部通过',
+    ],
+  },
+  {
+    version: 'V3.45', date: '2026-09-24', title: '结构自适应整鞋闭环与 Logo 点睛',
+    items: [
+      '每稿在主设计区之外按当前鞋型与材质完成前端回应、后端收口和下方承托，解决中部有设计而鞋头、后跟或鞋帮像半成品的问题',
+      '已选EVA／PU且实图占比达到大鞋帮级别时，每稿都必须让鞋帮本身参与；中等鞋帮承担承托或主动负形，薄鞋帮只需轻量处理，规则不会套用到所有鞋型',
+      '闭合实体鞋头可完整作低强度回应，开放网面只作低覆盖延伸；有独立外后跟就在该裁片收口，没有则在最后一个合格后腰裁片结束',
+      '非金属Logo增加点睛、主视觉和同构放大三种角色；鞋头或后跟小Logo改色可完成小面积端部职责，但不能替代大鞋帮或大块空白裁片',
+      '验证：181项自动测试、批量队列模拟、类型检查和正式构建全部通过',
+    ],
+  },
+  {
+    version: 'V3.44', date: '2026-09-24', title: '按鞋分析主设计区与 Logo 同构设计',
+    items: [
+      '撤下固定12种视觉概念抽签；每款先读取实际材质、原色、Logo、裁片面积、接缝和视觉重心，再决定主设计区与辅助区',
+      '主设计优先落在外侧中腰、后腰、独立外后跟、非接地鞋帮或非金属Logo；鞋头始终辅助，但闭合实体鞋头可在原裁片接缝内完整设计',
+      '非金属Logo可整体改色、手绘、喷绘、渐变、描边或逐字母配色；Logo主导时允许在外侧实体面形成等比例同构放大、裁切或低透明回声',
+      '金属Logo、高磨损前包边、开放网面和接地外底继续按真实材料与物理边界处理；设计卡片直接显示本鞋主设计区',
+      '验证：180项自动测试、批量队列模拟、类型检查和正式构建全部通过',
+    ],
+  },
+  {
+    version: 'V3.43', date: '2026-09-24', title: '核心概念与设计灵魂生成器',
+    items: [
+      '每款先生成独立核心概念，再决定主风格、主构图和配色；概念包含视觉命题、主签名、隐藏线索与禁止退化条件',
+      '新增12种可执行的视觉事件，包括静场破口、内层显影、形态迁徙、偏心引力、修补记忆与借界成形；都只改变表面视觉，不新增鞋体结构',
+      '主构图改为核心概念的空间实现，去掉颜色后仍须能由独特形态关系、空间关系或视觉事件辨认，普通改色、渐变和线条不再算完整设计',
+      '辅助风格从每稿强制一至三种改为零至两种，并在设计卡片显示核心概念，避免主风格被混合稀释',
+      '验证：180项自动测试、批量队列模拟、类型检查和正式构建全部通过',
+    ],
+  },
+  {
+    version: 'V3.42', date: '2026-09-23', title: '设计指令去重与单一边界表',
+    items: [
+      '主稿指令收成“创意执行＋唯一物理边界表”两层，鞋头、网面、鞋帮、鞋口和接地底不再在多个优先级块中重复定义',
+      '任务卡固定区分结构、主风格、主构图、配色、辅助风格、必做项、可选项和制作表面；REQUIRED必须完成，OPTIONAL可以不用',
+      '结构候选只保留名称与主画布，工作室施工方法继续留在制作预案，不再塞入图片生成提示；骨架只在被选为主构图时出现',
+      '删除旧顺序字符串替换、互相冲突的鞋头表述及五段未实际发送的旧视图提示，并增加指令清晰度回归测试',
+      '177项自动测试、批量队列模拟、类型检查和正式构建全部通过',
+    ],
+  },
+  {
+    version: 'V3.41', date: '2026-09-23', title: 'A／B参考按鞋型结构与本工作室工艺重构',
+    items: [
+      '复核 A 组51张与 B 组38张：共89个文件、75组独立视觉证据；跨组13组重复，B组内部1组重复，重复图不再增加抽取权重',
+      '设计顺序新增鞋型结构与画布识别，按板鞋平面裁片、多层跑鞋、网面骨架、厚泡棉侧墙、袜套针织、户外围包、模压洞洞鞋／拖鞋及Logo鞋带辅助路线执行',
+      '制作预案新增“参考效果与本工作室工艺对照”，把整片改色、喷绘渐变、做旧、金属观感、泡棉侧墙、网面延伸和鞋带Logo分别转译为实际可试样工艺与保护边界',
+      '设计库新增8条鞋体结构工艺卡；参考图中的接地底改色、整片开放网面染色和新增绑带／吊牌／鞋花继续只作视觉启发，不直接执行',
+    ],
+  },
+  {
+    version: 'V3.40', date: '2026-09-23', title: '所选中底泡棉进入批量硬配额',
+    items: [
+      '修复选择 EVA／PU 中底泡棉只代表允许、十款仍可能全部跳过鞋帮的问题；材质选择现在会生成实际参与计划',
+      '选择该材质后，五款固定约两款、十款固定约四款、单款固定一款必须明显设计非接地鞋帮，其余方案保持构图自由',
+      '强制鞋帮稿分别覆盖整段色场、方向渐变、连续长路径和结构分段；最终检查要求侧墙真实变化，不能用 Logo、鞋头或上方鞋面代替',
+    ],
+  },
+  {
+    version: 'V3.39', date: '2026-09-23', title: '鞋头三分区实际执行',
+    items: [
+      '主图先强制区分高磨损前包边、其上方鞋头鞋面与底部接地外底；前包边和接地底复制原图，不能再被外侧综合色误涂',
+      '小型冲孔皮革仍判定为闭合实体鞋头鞋面；五款约两款、十款约四款明确要求在该原裁片内完成整片色场、完整构图或方向渐变',
+      '开放网面锁定改为每张主稿最终执行，并把鞋头／网面／接地底检查放到提示词最后，覆盖前面可能扩大范围的创意描述',
+    ],
+  },
+  {
+    version: 'V3.38', date: '2026-09-23', title: '风格特色命名与鞋头完整画布',
+    items: [
+      '名称改为组合主风格、潮流线索与本稿核心构图特点，并主动避开已有名称，不再反复抽取少量通用后缀',
+      '禁止把整只鞋面或全部可设计实体统一换成一种综合色；大色面也必须保留明确的原鞋主色锚点',
+      '明确区分高磨损鞋头前包边与其上方鞋头鞋面：闭合实体鞋头鞋面可按原裁片完整改色、喷绘、渐变或承载完整图形',
+    ],
+  },
+  {
+    version: 'V3.37', date: '2026-09-23', title: '鞋帮与Logo变色改为高频可选关系',
+    items: [
+      '补充提炼宽厚非接地鞋帮／中底侧墙与外侧非金属Logo的综合色联动，可使用同色族、明暗反差或强调色回声',
+      '五款和十款批次分别为约六成方案提供这一辅助关系候选，其余方案不预设；候选方案也可按主风格、主形和材料判断完全不用',
+      '鞋帮与Logo可以联动、只使用其中一个或全部保持原样；金属Logo、细薄侧墙、接地外底及保护区规则不变',
+    ],
+  },
+  {
+    version: 'V3.36', date: '2026-09-22', title: 'B组38份鞋类参考视觉解构入库',
+    items: [
+      '逐份拆解38份定制对照图的主视觉落位、形状组织、配色关系和跨材质延续；识别并合并一组完全重复图片',
+      '将侧墙主场、原有骨架贯通、Logo焦点、旧化边框、鸳鸯金银等18种不同视觉机制写入可抽取的Design DNA',
+      '将网面整片改色、接地大底、外加绑带等参考效果转为符合现有原鞋保护与材料规则的设计语言',
+    ],
+  },
+  {
+    version: 'V3.35', date: '2026-09-22', title: '解除风格与配色重复锁定',
+    items: [
+      '开放创作不再被旧版资料重组指令覆盖；历史避重只参考同一原鞋最近已完成的设计，不限制未生成方案',
+      '配色资料改为可变的色彩证据，主风格与一项辅助配色贡献共同决定色域；每批另分配不同色彩关系动作',
+      '喷、画、涂、撒及遮罩等方法改为设计完成后的可选制作转译，保留原鞋材质和五视图边界',
+    ],
+  },
   {
     version: 'V3.34', date: '2026-09-21', title: '主图放大与五视图入口分开',
     items: [
@@ -1777,33 +3215,45 @@ const meshContinuationModes = [
   '负形留网：让两个分离的低覆盖色层夹出一块原色网面负形，使网面主动参与构图而不是空白背景',
 ] as const;
 function draftStyleDirective(draft: Draft) {
-  const saved = draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。风格必须通过构图、形状语言、密度、边缘和工艺清楚呈现；只换颜色不算完成。`;
-  if (/LIBRARY-RECOMBINATION|OPEN-CREATIVE-SYNTHESIS|GRADUAL-LIBRARY-EXTENSION|CERTIFIED-DESIGN-EXECUTION|GRADUAL-DESIGN-EXPLORATION/.test(saved)) return saved;
-  const common = ' 创作方式=LIBRARY-RECOMBINATION：保留本稿已经选定的资料血缘，将颜色、风格、主题和参考关系按当前原鞋重新组合，完成主形、辅助呼应、Logo／鞋帮关系和细节层级；只换颜色不算设计。现有稿不强制重新发明主题。';
-  return `${saved}${common}`;
+  // A saved brief already contains its creative mode. The legacy suffix used
+  // to turn every new open draft back into a reference-bound draft.
+  return draft.styleDirective || `设计风格：${draft.designStyle || draft.diversityKey || draft.name}。根据当前鞋的可设计表面形成完整主视觉；参考资料仅供启发。`;
 }
 function currentLiveRules(entries: LibraryEntry[]) {
-  return entries.filter(
-    (item) => item.status === 'active' && item.category === 'rule' && !/^V\d+(?:\.\d+)+\b/i.test(item.name.trim()),
-  );
+  const resolution = resolveDesignRulePolicy(entries, 'generate');
+  const effectiveIds = new Set(resolution.selected.map(rule => rule.id));
+  return entries.filter(entry => entry.status === 'active' && entry.category === 'rule' && effectiveIds.has(entry.id));
 }
-function runtimeDesignDna(dna: string, entries: LibraryEntry[]) {
+function compactLiveRuleText(rules: LibraryEntry[], locked = true) {
+  const resolution = resolveDesignRulePolicy(rules, 'generate');
+  return locked ? lockedLiveRuleReferences(resolution) : resolution.prompt ? `；当前有效规则：${resolution.prompt}` : '';
+}
+function runtimeDesignDna(dna: string, entries: LibraryEntry[], locked = true) {
   const withoutVersionedProductionRisks = dna.replace(
     /；必须遵守：V\d+(?:\.\d+)+\b[\s\S]*?(?=；必须遵守：|；过喷、遮罩漏色)/gi,
     '',
   );
-  const base = withoutVersionedProductionRisks.replace(/；实时规则（每款必须遵守）：[\s\S]*$/u, '');
-  const rules = currentLiveRules(entries);
-  return rules.length
-    ? `${base}；实时规则（每款必须遵守）：${rules.map(item => `${item.name}：${item.summary}`).join('；')}`
-    : base;
+  const base = withoutVersionedProductionRisks
+    .replace(/；(?:实时规则|补充例外|当前有效规则)(?:（[^）]*）)?：?[\s\S]*$/u, '')
+    .trim();
+  const resolved = `${base}${compactLiveRuleText(currentLiveRules(entries), locked)}`;
+  if (resolved.length > 6000) throw new Error('当前规则原文超过请求容量，请先精简重复规则；本次未截断或调用生图。');
+  return resolved;
+}
+function conciseTaskCard(sections: string[], perSection = 560) {
+  return sections.map((section) => section.length > perSection ? `${section.slice(0, perSection - 1)}…` : section).join('\n');
+}
+function visualReferenceKey(entry?: LibraryEntry) {
+  return entry?.imageKey || entry?.analysis?.designKeys?.[0];
 }
 function draftSeed(
   index: number,
   batch: number,
   used: Set<string>,
+  usedNames: Set<string>,
   library: LibraryEntry[],
   selectedMaterials: string[],
+  selectedDesignSurfaces: readonly DesignSurfaceId[],
   materialCatalog: MaterialSystem[],
   liveRules: LibraryEntry[],
   targetStructure?: PhotoGroupSignal,
@@ -1813,24 +3263,45 @@ function draftSeed(
   baseTone: ShoeBaseTone = 'other',
   assignedReference?: LibraryEntry,
   assignedComposition?: DesignCompositionIdentity,
+  assignedOpportunity?: ShoeDesignOpportunity,
+  optionalSidewallLogoRelation?: OptionalSidewallLogoRelation,
+  assignedSurfaceCraft?: SurfaceCraftLanguage,
+  assignedVisualForm?: VisualFormDna,
   baseColorEvidence = '',
+  designIntent = '',
+  assignedCreationTrack?: 'anchored' | 'open',
+  creativeFreedom: CreativeFreedom = 'guided',
+  logoTreatment: LogoTreatment = 'original',
+  laceTreatment: LaceTreatment = 'automatic',
+  innerTreatment: InnerTreatment = 'end_wrap_only',
+  assignedHypothesis?: DesignHypothesis,
+  usedGenerationNames: Set<string> = new Set(usedNames),
 ): Draft {
+  if (assignedHypothesis) {
+    selectedDesignSurfaces = assignedHypothesis.scope.surfaces;
+    laceTreatment = assignedHypothesis.scope.keepLaces ? 'original' : assignedHypothesis.lace?.treatment || laceTreatment;
+    if (assignedHypothesis.scope.keepLogo) logoTreatment = 'original';
+  }
   const selectedMaterialEntries = materialCatalog.filter((item) => selectedMaterials.includes(item.id));
-  const conciseMaterialRule: Readonly<Record<string, string>> = {
-    mesh: '开放网面只作低覆盖延伸，保留底色、孔隙与柔软度',
-    knit: '开放针织只作低覆盖延伸，保留底色、织纹与柔软度',
-    woven: '闭合织物可设计，保留织纹与折痕',
-    synthetic: '合成革可承担完整色面与图形，保留裁片结构',
-    leather: '天然皮革可承担完整设计，保留皮纹、接缝与材质感',
-    suede: '麂皮仅限小面积低覆盖处理，先做实物试样',
-    film: 'TPU／薄膜实体覆件及重复凸纹可沿真实结构喷画，保留透明度、凹槽、开口与厚度',
-    rubber: '非接地橡胶／硅胶覆件及浮雕纹路可沿凸起表面设计，保留凹槽、边缘与厚度',
-    foam: '仅设计非接地中底侧墙，接地外底与底纹保持原样',
-    composite: '实体骨架／重复立体纹路与开放网面分开处理；凸起实体可沿纹路喷画，网面只作低覆盖延伸',
-  };
-  const materialBrief = selectedMaterialEntries.map((item) => `${item.name}：${conciseMaterialRule[item.id] || '按原材质边界制作'}`).join('；');
-  let fingerprint = '', name = '', dna = '';
+  const logoEnabled = selectedDesignSurfaces.includes('logo') && logoTreatment !== 'original';
+  const effectiveDesignSurfaces = selectedDesignSurfaces.filter(id =>
+    id !== 'logo' || logoEnabled,
+  ).filter(id => id !== 'laces' || laceTreatmentChangesSurface(laceTreatment));
+  if (laceTreatmentChangesSurface(laceTreatment) && !effectiveDesignSurfaces.includes('laces')) effectiveDesignSurfaces.push('laces');
+  const selectedSurfaceEntries = designSurfaceCatalog.filter(item => effectiveDesignSurfaces.includes(item.id));
+  const materialBrief = materialDesignContract(selectedMaterialEntries,DESIGN_REQUEST_REVISION>=147);
+  const materialSummary = selectedMaterialEntries.map(item => item.name).join('／') || '无材料许可';
+  const laceTreatmentBrief = laceTreatmentPrompt(laceTreatment, 'brief',assignedHypothesis?.lace?.attachment);
+  const innerTreatmentBrief = innerTreatment === 'mirror_outer' ? '左内侧动作=将左外侧同源设计适配到真实左内侧裁片，保留内侧结构。' : innerTreatment === 'end_wrap_only' ? '左内侧动作=不重新设计中腰，只延续左外侧已经到达的鞋头端和后跟端。' : '左内侧动作=不设计；只按五视图原图保留真实内侧结构。';
+  const normalizedDesignIntent = designIntent.trim().replace(/\s+/g, ' ').slice(0, 600);
+  const designerIntentBrief = normalizedDesignIntent
+    ? `设计师意图=${normalizedDesignIntent}；锁定明确指定的主题、颜色和位置，其余创意在允许范围内发挥。指定颜色作为主色，指定位置进入构图。`
+    : '设计师意图=未指定；由风格、配色和构图共同发挥。';
+  let fingerprint = '', name = '', generationTheme = '', dna = '';
+  let visualForm: VisualFormDna | undefined;
   let savedDna: LibraryEntry['designDna'];
+  let methodDna: ExecutedMethodDna | undefined;
+  let paletteContract: ColorDna | undefined;
   let productionPlan: ProductionPlan | undefined;
   let sourceDnaIds: string[] = [];
   let diversityKey = '';
@@ -1838,77 +3309,97 @@ function draftSeed(
   let designPalette = '';
   let colorSourceKey = '';
   let colorFamilyKey = '';
+  let colorRelationKey = '';
   let styleDirective = '';
   let compositionIdentity: DesignCompositionIdentity;
+  let designOpportunity: ShoeDesignOpportunity;
   let referenceKey: string | undefined;
+  let referenceImageKey: string | undefined;
   let supportingStyles: DesignStyleTheme[] = [];
   let primaryStyleName = '';
   {
     const theme = styleTheme || buildBatchStylePlan(1, randomIndex)[0];
     primaryStyleName = theme?.name || '自由风格';
-    supportingStyles = supportingStyleThemes.filter(style => style.name !== theme?.name).slice(0, 3);
-    const fixedStyleExpression = styleExpressionDna(theme?.name || '');
-    const color = colorDna || buildBatchColorPlan(theme ? [theme] : [], baseTone, randomIndex)[0];
-    const creationTrack = designCreationMode(index);
-    const emergenceAxis = pickDesignEmergenceAxis(randomIndex);
-    let secondEmergenceAxis = pickDesignEmergenceAxis(randomIndex);
-    for (let attempt = 0; attempt < 4 && secondEmergenceAxis.name === emergenceAxis.name; attempt++)
-      secondEmergenceAxis = pickDesignEmergenceAxis(randomIndex);
+    const creationTrack = assignedCreationTrack || designCreationMode(index);
     const isOpenExploration = creationTrack === 'open';
-    const reference = assignedReference || (library.length ? library[randomIndex(library.length)] : undefined);
+    // A compiled hypothesis may cite only a library entry that its planner
+    // actually used. Random legacy fallback would claim unused lineage and
+    // inject an unrelated reference image after the plan was already fixed.
+    const reference = assignedHypothesis?.openStylePlan || assignedHypothesis?.referenceProgram?.id.startsWith('research-') ? undefined : assignedHypothesis ? assignedReference
+      : assignedReference || (library.length ? library[randomIndex(library.length)] : undefined);
+    const referenceLeads = Boolean(reference && (assignedHypothesis?.referenceProgram ? visualReferenceKey(reference) : !isOpenExploration));
+    // A reference-led draft already has a complete visual language. Additional
+    // supporting styles would become competing mini-briefs, so only open/style
+    // led drafts may use them.
+    supportingStyles = supportingStyleThemes.filter(style => style.name !== theme?.name).slice(0, 2);
+    const fixedStyleExpression = styleExpressionDna(theme?.name || '');
+    const color = colorDna || buildBatchColorPlan(1, baseTone, randomIndex)[0];
+    paletteContract = color;
+    const emergenceAxis = pickDesignEmergenceAxis(randomIndex);
     compositionIdentity = assignedComposition || buildBatchCompositionPlan(1, randomIndex)[0];
-    referenceKey = reference ? referenceSemanticKey(reference) : undefined;
-    const logoStrategy = 'Logo与原有文字：先识别外侧缝制、凸起、压印、刺绣、印刷或覆片式品牌构成、型号文字和品牌条纹。非金属Logo、类似XA PRO 3D的原有型号文字与品牌条纹是可选设计面，不是每稿必须处理；选中时可采用本体完整改色、逐字／逐条配色、受控渐变、表面明暗反差或完整对比描边，并与整体设计协调。未选中时完整复制原图，不算遗漏。始终保持原字形、文字内容、拼写、顺序、间距、数量、比例、交叠、车线、方向和识别，禁止改写、添加或删除文字。金属 Logo 保持原材质。';
+    designOpportunity = assignedOpportunity || buildBatchShoeOpportunityPlan(1, targetStructure, selectedMaterials, [], creativeFreedom, selectedDesignSurfaces)[0];
+    let surfaceCraft = assignedSurfaceCraft || buildBatchSurfaceCraftPlan(1, [compositionIdentity], randomIndex)[0];
+    visualForm = assignedVisualForm || buildBatchVisualFormPlan(1, randomIndex)[0];
+    methodDna=executedMethodDna(assignedHypothesis,color);
+    if(methodDna){
+      compositionIdentity={...compositionIdentity,key:assignedHypothesis!.selected.composition,name:methodDna.methodName};
+      visualForm={...visualForm,key:methodDna.visualFormKey,name:visualFormDnaLibrary.find(form=>form.key===methodDna!.visualFormKey)?.name||methodDna.methodName};
+      surfaceCraft=surfaceCraftLanguages.find(craft=>craft.key===methodDna!.craftKey)||surfaceCraft;
+    }
+    referenceKey = assignedHypothesis?.openStylePlan ? undefined : reference ? referenceSemanticKey(reference) : undefined;
+    // Only the reference-led branch sends the reference image. Open/style-led
+    // drafts must not receive a second visual authority at render time.
+    referenceImageKey = assignedHypothesis?.openStylePlan ? undefined : referenceLeads ? visualReferenceKey(reference) : undefined;
     savedDna = reference?.designDna ? {
       ...reference.designDna,
       colors: color?.structuredColors?.length ? color.structuredColors : reference.designDna.colors,
-      expression: theme?.visualLanguage || reference.designDna.expression,
-      logoStrategy,
+      expression: assignedHypothesis?.formalStrategy || `${reference.designDna.expression}；主风格转译=${fixedStyleExpression?.fixedForms || theme?.visualLanguage || '保持参考主形并适配当前鞋型'}`,
+      meaning: assignedHypothesis?.intent || reference.designDna.meaning,
+      ...(assignedHypothesis ? { transferability: '只迁移已编译的画面关系；角色、品牌图稿及未支持的实体动作不转用，不以二维替代冒充实体实现。', production: '以本稿逐层工艺和材料许可为制作预案；真实材质、附着、耐折与承力须逐鞋核对和实物试样。', regionStrategies: [] } : {}),
+      logoStrategy: assignedHypothesis ? '原有Logo按独立授权处理外观；保持本体位置、形状、尺寸和识别，周围相似形态仅进入已选区域；金属及保护区原样。' : `${reference.designDna.logoStrategy}；所有原有Logo保持位置、字形、比例与识别，金属Logo原样。`,
       colorRelation: `${color?.name || '按原鞋主色生成'}：${color?.colorRelation || color?.ratio || ''}`,
     } : undefined;
-    sourceDnaIds = [...new Set([reference?.id, color?.sourceId].filter((id): id is string => Boolean(id)))];
-    const libraryIdea = reference
-      ? isOpenExploration
-        ? `参考=${reference.name}；只借用意义与材料经验，不沿用其版式和配色。`
-        : `参考=${reference.name}；只提取一条与主风格相容的关系，并按当前鞋型重组。`
-      : '由认证风格与认证配色直接建立完整设计。';
-    const baseToneLabel = baseTone === 'black' ? '黑／深色主底' : baseTone === 'white' ? '白／浅色主底' : '非纯黑白主底';
-    const marketDirection = '款型方向=AI 根据上传原鞋的鞋楦量感、轮廓、比例和整体气质判断男款、女款或中性；证据不足时采用中性表达。该判断只调整主风格的力度、曲线、尺度和色彩重量，不套用“粉色等于女款、深色等于男款”等刻板模板。';
-    const fusionPaletteDirection = [theme, ...supportingStyles]
-      .filter((item): item is DesignStyleTheme => Boolean(item))
-      .map(item => `${item.name}=${item.paletteDirection}`)
-      .join('；');
-    const colorBrief = color ? compactColorDnaPrompt(color, baseTone, baseColorEvidence, fusionPaletteDirection, isOpenExploration) : `配色任务：以原鞋${baseToneLabel}为锚，从全部参与风格的色彩语言“${fusionPaletteDirection || '综合色彩关系'}”重新推导主色、辅助色、强调色与留白角色。`;
+    sourceDnaIds = [...new Set([...(methodDna?.sourceIds||[]),reference?.id, color?.sourceId].filter((id): id is string => Boolean(id)))];
+    const referenceRegions = reference?.designDna?.regionStrategies?.slice(0, 2).map(item =>
+      `${item.region}=${item.observed}${item.transfer ? `，转译=${item.transfer}` : ''}`,
+    ).join('；');
+    const visualAuthorityBrief = `主风格“${theme?.name || '自由风格'}”：意义=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立个人识别'}；形态=${fixedStyleExpression?.fixedForms || theme?.visualLanguage || '按当前鞋型建立主形'}。整双鞋共1—3种相容风格，辅助风格各自只贡献一种从属特征。${referenceLeads && reference ? `认证参考“${reference.name}”只提供一种可迁移可能性：${reference.composition || reference.designDna?.expression || reference.summary}；从形态、尺度、方向、疏密、边缘或连续关系中选一种与本鞋结构相容的关系，不复制它的鞋型、落位、覆盖、配色或工艺。区域证据=${referenceRegions || '按成品关系理解'}。` : reference ? `参考“${reference.name}”只提供一条血缘启发，沿“${emergenceAxis.name}”演化，不复制其构图、配色、落位或工艺。` : ''}`;
+    const themeExecutionBrief = `主题必须落图：把“${theme?.name || '本稿主风格'}”转成有明确轮廓和面积的原创主形，先做完整色面、异形色块、宽笔触、涂鸦图形、拼贴模块或肌理主场；主形占本稿主要设计面的显著视觉面积，远看先看到形状与综合色关系，而非细线、描边、条纹或路径，主形不得退化为平行细线或连续描边。只有主形完成后才可加少量线性细节。再从同一主题提取一个小回声，使用同源形状、符号片段或色彩关系，分处在已选且材质相容的区域即可，不强行用长线连接；只有一个合格设计面时在同面用尺度变化回应。头尾都被选时可建立前后呼应；未选、保护或材质不适配区域绝不延伸。`;
     const supportingRolePool = [
-      { name: '次级形态', rule: '贡献一个与主设计方法相容的次级形、路径、边缘或小尺度图形，并与主形共享方向和意义' },
-      { name: '配色延伸', rule: '扩展综合色彩关系、明暗冷暖或强调色角色，仍使用同一协调色盘' },
+      { name: '次级形态', rule: '贡献一个与主设计方法相容的同源形状、图形片段或综合色回声，并与主形共享主题和识别特征' },
+      { name: '表面层次', rule: '只通过透明度、光泽、纹理密度、虚实或边缘变化增加表面层次，不提供综合色彩方案' },
       { name: '构图反差', rule: '增加一个与主形相容的尺度、疏密、曲直、虚实或正负形反差，让设计更丰富但不另起主题' },
-      { name: 'Logo与近看层级', rule: '通过Logo配色、完整描边、微型原创标记、线条粗细或局部细节加强近看识别' },
+      { name: 'Logo与近看层级', rule: '通过Logo配色、可读符号、主题化小图形或局部工艺细节加强近看识别，不以重复细线替代主设计' },
     ] as const;
     const supportingRoleOffset = supportingStyles.length ? randomIndex(supportingRolePool.length) : 0;
     const supportingAssignments = supportingStyles.map((style, styleIndex) => ({
       style,
       role: supportingRolePool[(supportingRoleOffset + styleIndex) % supportingRolePool.length],
     }));
+    const colorBrief = color
+      ? `单一配色合同：${compactColorDnaPrompt(color, baseTone, baseColorEvidence,Boolean(assignedHypothesis?.wholeShoePlan))} 参考图、风格和工艺均不得再提供第二套颜色。`
+      : '单一配色合同：先识别原鞋底色，再选择一组与当前构图相容的综合色彩关系；风格、参考和工艺不限定第二套色相。';
     const supportingStyleBrief = supportingStyles.length
-      ? `多风格真实融合（每种只贡献一个清楚维度，不平均分权）：${supportingAssignments.map(({ style, role }) => {
+      ? `辅助风格：${supportingAssignments.map(({ style, role }) => {
+          const supportingExpression = styleExpressionDna(style.name);
           const source = role.name === '次级形态'
-            ? style.visualLanguage
-            : role.name === '配色延伸'
-              ? style.paletteDirection
+            ? `${supportingExpression?.fixedForms || style.visualLanguage}；只选其中一种从属形态关系`
+            : role.name === '表面层次'
+              ? `${supportingExpression?.fixedForms || style.visualLanguage}；只提取透明度、光泽、纹理密度、虚实或边缘关系，不提供任何综合色彩方向`
             : role.name === '构图反差'
-                ? `${style.visualLanguage}；只提取尺度、疏密、曲直、虚实或正负形关系，不提前选择工艺`
+                ? `${supportingExpression?.fixedForms || style.visualLanguage}；只提取一种尺度、疏密、曲直、虚实或正负形关系，不提前选择工艺`
                 : style.visualLanguage;
-          return `${style.name}/${role.name}：来源=${source}；执行=${role.rule}；禁用=${style.forbidden}`;
-        }).join('；')}。每个列出的辅助风格都必须留下可见但从属的证据；若某一贡献与主形冲突，重新转译其尺度或工艺，不能把全部风格平均稀释成普通描边和小色块。`
-      : '本稿不叠加辅助风格，由主风格独立完成表达。';
-    const expressionMethod = `制作转译=${compositionMakingTranslation(compositionIdentity, theme?.name || '')}`;
-    const fixedStyleBrief = fixedStyleExpression
-      ? isOpenExploration
-        ? `风格意义=${fixedStyleExpression.meaning}；按当前鞋型重新构图。`
-        : `风格意义=${fixedStyleExpression.meaning}；可借用气质=${fixedStyleExpression.fixedForms}，但重新组织。`
-      : '';
-    const symbolDecision = decideOptionalStyleSymbol(compositionIdentity.symbolMode, randomIndex);
+          return `${style.name}只贡献${role.name}（${source}）`;
+        }).join('；')}。与主形冲突时舍弃，不为展示风格而堆细节。`
+      : '辅助风格：无。';
+    const expressionMethod = assignedHypothesis ? `构图制作转译=${compositionIdentity.instruction}；${surfaceCraftPrompt(surfaceCraft)}` : `构图制作转译=${compositionMakingTranslation(compositionIdentity, theme?.name || '')}；${surfaceCraftPrompt(surfaceCraft)}`;
+    const symbolDecision = decideOptionalStyleSymbol(
+      compositionIdentity.symbolMode,
+      randomIndex,
+      [theme?.name || '', ...supportingAssignments
+        .filter(({ role }) => role.name === 'Logo与近看层级')
+        .map(({ style }) => style.name)],
+    );
     const gothicCanUseMotif = symbolDecision.enabled && (theme?.name === '哥特'
       || supportingAssignments.some(({ style, role }) => style.name === '哥特' && role.name === 'Logo与近看层级'));
     const gothicMotif = pickOptionalGothicMotif(gothicCanUseMotif ? ['哥特'] : [], randomIndex);
@@ -1917,79 +3408,188 @@ function draftSeed(
         ? `本稿随机采用一个哥特素材家族=${gothicMotif.name}：${gothicMotif.forms}；落位=${gothicMotif.placement}；限制=${gothicMotif.forbidden}。只采用这一组，不叠加其他哥特符号。`
         : '本稿随机选择不增加哥特符号；只通过细长曲线、锐柔对照、垂坠节奏、局部对称、比例与表面反差表达哥特气质。'
       : '';
-    const symbolBrief = `可选细节=${symbolDecision.instruction}；只能服务主构图，不得复制受保护角色、品牌图案或无意义文字。${symbolDecision.enabled && fixedStyleExpression ? `边界=${fixedStyleExpression.symbolRule}` : ''}${gothicMotifBrief}`;
+    const symbolBrief = symbolDecision.enabled
+      ? `符号=${symbolDecision.instruction}；只用既定配色并服务主构图，落在已选实体设计面且不新增配件。${fixedStyleExpression ? `边界=${fixedStyleExpression.symbolRule}` : ''}${gothicMotifBrief}`
+      : '符号=无独立符号层。';
     const creationMode = isOpenExploration
-      ? `模式=开放创作；创意轴=${emergenceAxis.name}＋${secondEmergenceAxis.name}，产生新的主形、空间关系和节奏。`
+      ? `模式=开放演化；只沿一个创意轴=${emergenceAxis.name}，从现有风格血缘推导一个新子主题。`
       : `模式=资料重组；保留可转译血缘，按当前鞋型重新构图。`;
     const hasOpenMesh = selectedMaterialEntries.some(item => ['mesh', 'knit', 'composite'].includes(item.id));
     const meshParticipation = hasOpenMesh
-      ? `网面参与方案=${meshContinuationModes[randomIndex(meshContinuationModes.length)]}；只作可见的低覆盖延伸，保留原底色、孔隙和纤维。`
+      ? `网面条件方案=${meshContinuationModes[randomIndex(meshContinuationModes.length)]}；仅当原图确认同一开放网面且构图节点实际到达该处时才作小范围低覆盖延伸，否则完整保留底色、孔隙和纤维。`
       : '';
     const compositionBaseKey = compositionIdentity.baseKey || compositionIdentity.key.split('::')[0];
-    const cageParticipation = compositionBaseKey === 'structural-cage-lead'
-      ? '立体纹路角色=主导；先识别重复凸条、锯齿、沟槽、模压带或实体骨架，把整组真实凸起表面作为连续主路径，可逐段喷画、交替配色、方向渐变或局部图形，并在纹路外建立辅助关系。'
-      : (index + batch) % 2 === 0
-        ? '立体纹路角色=辅助；先识别重复凸条、锯齿、沟槽、模压带或实体骨架，选择相连的部分真实凸起表面沿原节奏喷画、分段配色或承接主构图；不平均逐条换色。'
-        : '立体纹路角色=导向；先识别重复凸条、锯齿、沟槽、模压带或实体骨架，可保留原色，但主构图必须顺应、切入或反向对照其方向、疏密和节奏，不能把这些结构当作普通平面忽略。';
-    const compositionBrief = `亮点必须来自风格意义形成的设计巧思，不得把制作效果当成亮点。主设计动作=${compositionIdentity.name}/${compositionIdentity.interventionFamily}；${compositionIdentity.instruction}。结构不适配时=${compositionIdentity.fallback}。远看有记忆点，中距离有构图与颜色关系，近看细节来自真实结构。`;
-    const signatureRequirement = compositionIdentity.allowsColorOnly || compositionIdentity.graphicFreeCompletion
-      ? '本稿可以不增加独立图案，但必须完整实现指定的面积、比例、边界、Logo关系、表面层级或负形关系；这是整体设计，不是普通逐片换色，也禁止为证明“有设计”再追加泼墨和飞溅。'
-      : '本稿不具备纯改色资格：必须完整实现指定设计介入方法，并出现一个远看即可辨认的主亮点和一个近看层级；只改变裁片颜色、换一套配色或做均匀渐变均视为未完成。';
-    styleDirective = `任务顺序=材质边界→风格意义→构图→配色→辅助风格→可选细节→制作转译。${creationMode}主风格=${theme?.name || '自由风格'}；意义=${fixedStyleExpression?.meaning || theme?.visualLanguage || '建立个人识别'}。${compositionBrief}${signatureRequirement}${cageParticipation}${colorBrief}${supportingStyleBrief}${fixedStyleBrief}${libraryIdea}${meshParticipation}${symbolBrief}${expressionMethod}`;
-    const liveRuleText = liveRules.length
-      ? `；实时规则（只补充生产边界，不得改变上述设计顺序）：${liveRules.map((item) => `${item.name}：${item.summary}`).join('；')}`
+    const cageParticipation = ['structural-cage-lead', 'cage-window-underlay'].includes(compositionBaseKey)
+      ? compositionBaseKey === 'cage-window-underlay'
+        ? '骨架窗口任务：先识别全部真实骨架及其窗口；连续底图在窗口内分段显现，骨架保持清楚框架，两者必须形成一主一辅。没有真实窗口时执行构图备用方案。'
+        : '骨架任务：只使用原鞋真实存在的一组实体凸条／覆片作为连续主路径；没有骨架时执行构图备用方案。'
       : '';
-    const structureBrief = targetStructure ? targetShoeStructureEvidence(targetStructure) : '从上传左外侧原图识别鞋型、裁片、Logo和材料';
-    dna = `当前原鞋证据：${structureBrief}；设计者确认材质=${materialBrief || '由原图识别'}；${marketDirection}；本稿禁止新增绑带；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}${liveRuleText}`;
+    const conditionalSurfaceTask = [meshParticipation, cageParticipation].filter(Boolean).join(' ');
+    const compositionBrief = `单一构图=${compositionIdentity.name}/${compositionIdentity.interventionFamily}；覆盖强度=${designOpportunity.coverageLabel}；主=${designOpportunity.mainLabel}；连续=${designOpportunity.continuationLabels.join('、') || '无'}；回声=${designOpportunity.echoLabels.join('、') || '无'}；原样保护=${designOpportunity.protectedLabels.join('、') || '除已选节点外的全部表面'}。${compositionIdentity.instruction}${conditionalSurfaceTask ? ` ${conditionalSurfaceTask}` : ''}`;
+    const visualFormBrief = visualForm ? visualFormPrompt(visualForm, selectedSurfaceEntries.map(item => item.name), selectedMaterialEntries.map(item => item.name)) : '';
+    const optionalRelationBrief = !referenceLeads && optionalSidewallLogoRelation && (designOpportunity.sidewallScale === 'thin' || designOpportunity.sidewallScale === 'unselected')
+      ? `可选关系=${optionalSidewallLogoRelation.instruction}不适配主构图时舍弃。`
+      : '可选关系=无预设。';
+    const visualCheck = compositionIdentity.allowsColorOnly || compositionIdentity.graphicFreeCompletion
+      ? '主形须远看清楚；色场、负形或肌理可以承担主形，但必须保留已选视觉形态DNA要求的完整形态与主题回声，禁止用窄线代替。'
+      : `清楚呈现“${compositionIdentity.interventionFamily}”的主形、尺度、方向或密度，并保留一个近看层级；图形、符号、宽笔触、拼贴和综合色场优先于重复细线。`;
+    const constructionBrief = constructionCraftBrief(selectedMaterials, targetStructure);
+    // The image model receives one one-way design contract. Each section owns
+    // one decision and later sections cannot reopen earlier decisions.
+    // Physical protection appears once in the server-side surface map.
+    styleDirective = assignedHypothesis
+      ? [designHypothesisPrompt(assignedHypothesis), ...[
+          // Compiled graphic placement owns scale, interruption and fallback.
+          // A second generic "large complete graphic" template would conflict.
+          assignedHypothesis.wholeShoePlan || assignedHypothesis.referenceProgram || assignedHypothesis.graphicPlacement ? '' : `构图执行：${compositionIdentity.instruction}；载体不成立时=${compositionIdentity.fallback}`,
+          assignedHypothesis.wholeShoePlan || assignedHypothesis.referenceProgram ? '' : `范围执行：实际执行载体=${[...new Set(assignedHypothesis.layers?.filter(layer=>layer.medium==='surface').flatMap(layer=>layer.resourceIds) || [])].join('+') || '无新增绘画面'}。按层图主辅落实每个有效选中组；组内可留白，载体不适配则该处保留原状且不向保护区补画；覆盖、区域色、材料及保护合同独立遵守。`,
+          assignedHypothesis.wholeShoePlan ? '' : designOpportunity.instruction.match(/本稿鞋帮职责=[^。]*。/u)?.[0] || '',
+          `颜色：${colorBrief}`,
+          assignedHypothesis.wholeShoePlan || assignedHypothesis.referenceProgram ? '' : `形态执行（从属本稿命题）：${[visualForm.instruction, visualForm.mustShow, visualForm.forbiddenFallback].filter(part=>part && !assignedHypothesis.layers?.some(layer=>layer.medium==='surface' && layer.instruction.includes(part))).join(' ')}`,
+          assignedHypothesis.wholeShoePlan ? '' : `工艺执行：${surfaceCraftPrompt(surfaceCraft)}`,
+          '材料许可：按本稿独立材质合同逐层执行，不扩大选区。',
+          // New typed laces are sent in their own fields and rendered in full by
+          // the API. Do not repeat a section-truncated copy in the creative card.
+          assignedHypothesis.lace?.entityPlan ? '' : `独立动作合同：${laceTreatmentBrief}`,
+          // The server owns the current material and Logo locks. Sending the
+          // same lock in the creative card adds another priority layer.
+          assignedHypothesis.surfaceIdentityLock ? '' : '品牌边界：参考只迁移视觉关系，不复制角色、标签、商标花纹；原Logo按独立授权处理颜色、渐变和表面效果，本体尺寸形状不变；相似形态可在已选周围区域延伸，不复制或替换原标。原鞋细节核对独立于审美判断。',
+        ].filter(Boolean)].join('\n')
+      : conciseTaskCard([
+      normalizedDesignIntent ? `设计师意图：${designerIntentBrief}` : '',
+      creativeFreedomPrompt(creativeFreedom),
+      `视觉主导：${creationMode}${visualAuthorityBrief}`,
+      themeExecutionBrief,
+      `设计范围：${compositionBrief}`,
+      visualFormBrief,
+      `颜色：${colorBrief}`,
+      `符号：${symbolBrief}`,
+      `工艺：${surfaceCraftPrompt(surfaceCraft)}${supportingStyleBrief}${optionalRelationBrief}`,
+      `材质：${materialSummary}；按本稿独立材质合同逐层执行。`,
+      `动作：${laceTreatmentBrief} ${innerTreatmentBrief}`,
+      `核验：${visualCheck} 交稿前自检：缩小看图时，若首先读到的是多条平行粗线、轮廓线或结构条而不是主题色面／图形，应将主构图改成完整色块、拼贴、宽笔触或成片肌理后再输出。`,
+    ].filter(Boolean));
+    const structureBrief = targetStructure ? targetShoeStructureEvidence(targetStructure) : '以上传原图为结构、裁片、Logo、材料与底色的唯一事实；自动分析只作粗略找图提示';
+    dna = `原鞋证据：${structureBrief}；参考血缘=${sourceDnaIds.join(', ') || 'AI 独立生成'}`;
     productionPlan = makeProductionPlan({
-      expression: theme?.visualLanguage || '',
-      techniques: [expressionMethod],
+      expression: assignedHypothesis?.formalStrategy || fixedStyleExpression?.fixedForms || theme?.visualLanguage || '',
+      techniques: assignedHypothesis?.layers ? [expressionMethod, ...assignedHypothesis.layers.filter(layer => layer.craftKey).map(layer => `${layer.role}层=${layer.instruction}；拟用工艺=${layer.craftKey}，须核对原材质并实物试样`)] : [expressionMethod],
       materials: materialBrief,
-      sourceProduction: reference?.designDna?.production,
-      rules: liveRules.map(rule => `${rule.name}：${rule.summary}`),
+      sourceProduction: assignedHypothesis ? undefined : reference?.designDna?.production,
+      rules: resolveDesignRulePolicy(liveRules,'generate').selected.map(rule => rule.instruction),
+      construction: constructionBrief,
+      laceAction: laceTreatmentBrief,
     });
-    fingerprint = [theme?.name, supportingStyles.map(style => style.name).join('+'), compositionIdentity.key, color?.sourceKey || color?.name, fusionPaletteDirection, isOpenExploration ? `${emergenceAxis.name}+${secondEmergenceAxis.name}` : 'library-recombination', reference ? referenceSemanticKey(reference) : 'no-library', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified'].join('|');
-    name = `${randomPick(artisticNamesByStyle[theme?.name || ''] || ['足下成诗', '色彩漫步', '外侧画境'])} · ${randomPick(artisticNameFinishes)}`;
-    designStyle = `${theme?.name || '自由风格'}（主）${supportingStyles.length ? `＋${supportingStyles.map(style => style.name).join('／')}（辅）` : ''} · ${isOpenExploration ? `开放创作/${emergenceAxis.name}＋${secondEmergenceAxis.name}` : '资料交叉重组'}`;
-    designPalette = `${color?.name || '按原鞋主色适配'} · 风格意义开放配色`;
+    fingerprint = [visualForm?.key || 'no-visual-form', designOpportunity.key, theme?.name, supportingStyles.map(style => style.name).join('+'), compositionIdentity.key, surfaceCraft.key, color?.sourceKey || color?.name, color?.relationKey || 'base-adaptive-color', optionalSidewallLogoRelation?.key || 'no-sidewall-logo-suggestion', designOpportunity.completionLabel, isOpenExploration ? emergenceAxis.name : 'library-recombination', reference ? referenceSemanticKey(reference) : 'no-library', normalizedDesignIntent || 'ai-open-brief', materialBrief, targetStructure?.silhouette?.candidate || 'target-unclassified'].join('|');
+    const actualSurfaceLayers = (assignedHypothesis?.layers || []).filter(layer => layer.medium === 'surface');
+    const paletteNames = designNameColours(color);
+    const naming = buildDesignNaming({
+      displaySeed:globalThis.crypto.randomUUID(),
+      poeticRoots: [
+        ...(artisticNamesByStyle[theme?.name || ''] || ['足下成诗', '色彩漫步', '画境新章', '潮汐来信']),
+        ...supportingStyles.flatMap(style => artisticNamesByStyle[style.name] || []),
+      ],
+      serial: batch * 100 + index + 1,
+      colorName: color?.name,
+      colorRelation: colorRelationFamilies.find(item => item.key === color?.relationKey)?.name,
+      mainColor: paletteNames[0], paletteColors: paletteNames,
+      motifs: executedDesignNameMotifs(actualSurfaceLayers),
+      visualForm: actualSurfaceLayers.filter(layer => layer.role === 'primary').map(layer => layer.formKey || '').join(' ') || visualForm?.name,
+      style: theme?.name,
+      positiveTheme: [...(assignedHypothesis?.semanticCues || []).flatMap(cue => cue.meaning), fixedStyleExpression?.meaning || ''].join('；'),
+      explicitName: explicitDesignName(designIntent),
+    }, usedNames, usedGenerationNames, randomIndex);
+    name = naming.name; generationTheme = naming.generationTheme;
+    usedNames.add(name); usedGenerationNames.add(generationTheme);
+    designStyle = methodDna ? `${methodDna.methodName} · ${theme?.name || '自由风格'}（气质）` : assignedHypothesis ? `${theme?.name || '自由风格'}${supportingStyles.length ? `＋${supportingStyles.map(style => style.name).join('／')}（从属）` : ''}` : referenceLeads
+      ? `${reference?.name || '认证参考'}（视觉主导）· ${theme?.name || '自由风格'}（气质转译）`
+      : `${theme?.name || '自由风格'}（主）${supportingStyles.length ? `＋${supportingStyles.map(style => style.name).join('／')}（辅）` : ''} · ${isOpenExploration ? `开放演化/${emergenceAxis.name}` : '自由构图'}`;
+    const relationName = colorRelationFamilies.find(item => item.key === color?.relationKey)?.name || '按原鞋底色适配';
+    designPalette = `${relationName} · ${color?.name || '原鞋综合色彩'}`;
     colorSourceKey = color?.sourceKey || color?.name || '';
     colorFamilyKey = color ? colorDnaFamilyKey(color) : '';
-    diversityKey = `${theme?.name || '独立随机'}＋${supportingStyles.map(style => style.name).join('＋') || '无辅助'}｜${compositionIdentity.name}｜${compositionIdentity.compositionFingerprint || '独立空间语法'}｜${color?.name || '适配配色'}｜风格意义开放配色｜${isOpenExploration ? `${emergenceAxis.name}＋${secondEmergenceAxis.name}` : '资料重组'}｜${reference?.name || '自由构图'}`;
+    colorRelationKey = color?.relationKey || '';
+    diversityKey = `${visualForm?.name || '视觉形态'}｜${designOpportunity.coverageLabel}｜${designOpportunity.mainLabel}→${designOpportunity.supportLabel}｜${theme?.name || '独立随机'}＋${supportingStyles.map(style => style.name).join('＋') || '无辅助'}｜${compositionIdentity.name}｜${surfaceCraft.name}｜${compositionIdentity.compositionFingerprint || '独立空间动作'}｜${color?.name || '适配配色'}｜${relationName}｜${isOpenExploration ? emergenceAxis.name : '资料重组'}｜${reference?.name || '自由构图'}`;
   }
-  if (used.has(fingerprint)) fingerprint = `${fingerprint}|batch-${batch}|slot-${index}`;
+  if (used.has(fingerprint) && assignedHypothesis) {
+    // New-batch selection already prefers feasible body executions not present
+    // in this shoe's recent history. If that pool is exhausted, label the repeat
+    // honestly; never alter a locked/saved contract after compilation.
+    fingerprint += `|repeat-plan:${creativeNonce()}`;
+    diversityKey += '｜相容新构图不足，复用既定计划，不计作新的鞋身构图';
+  }
+  if (used.has(fingerprint)) {
+    const collisionAxes = [
+      { key: 'scale-shift', instruction: '把主形尺度改为与同组合历史稿明显不同的一档，并重新建立主面与辅助面的面积级差。' },
+      { key: 'direction-shift', instruction: '改变主形的推进方向与起止点，重新组织前掌、中部、后跟之间的视觉动势。' },
+      { key: 'negative-space-shift', instruction: '重新安排主动留白与色面包围关系，让远看轮廓和近看负形都与同组合历史稿明显不同。' },
+      { key: 'role-distribution-shift', instruction: '保持认证色相不变，交换主色、辅助色和强调色在允许表面中的空间承担方式，并保留原比例级差。' },
+    ];
+    let collisionOrdinal = 0;
+    let collisionAxis = collisionAxes[(batch + index) % collisionAxes.length];
+    let variedFingerprint = `${fingerprint}|collision-axis:${collisionAxis.key}:${collisionOrdinal}`;
+    while (used.has(variedFingerprint)) {
+      collisionOrdinal++;
+      collisionAxis = collisionAxes[(batch + index + collisionOrdinal) % collisionAxes.length];
+      variedFingerprint = `${fingerprint}|collision-axis:${collisionAxis.key}:${collisionOrdinal}`;
+    }
+    styleDirective += `\n组合避重（必须影响成图）：${collisionAxis.instruction}`;
+    diversityKey += `｜组合避重=${collisionAxis.key}`;
+    fingerprint = variedFingerprint;
+  }
   used.add(fingerprint);
+  assertDesignRuleRequest(`${styleDirective}\n${dna}`, {laceTreatment});
+  if (assignedHypothesis && styleDirective.length > 5900) throw new Error(`本稿设计指令为 ${styleDirective.length} 字符，超过 5900 字符上限；本次未调用生图，也未截断设计或保护要求。请保留本次设置以便核查。`);
   return {
     id: `B${String(batch).padStart(2, '0')}-${String(index + 1).padStart(2, '0')}`,
-    name, dna, fingerprint, diversityKey, designStyle, designPalette, colorSourceKey, colorFamilyKey,
+    name, generationTheme, dna, fingerprint, diversityKey, designStyle, designPalette, colorSourceKey, colorFamilyKey, colorRelationKey, paletteContract,
     primaryStyle: primaryStyleName,
     supportingStyles: supportingStyles.map(style => style.name),
-    designComposition: compositionIdentity.name,
+    designComposition: compositionIdentity.name, visualFormKey: visualForm?.key, visualFormName: visualForm?.name, designFocus: designOpportunity.mainLabel, completionFocus: designOpportunity.completionLabel, focusKey: designOpportunity.key,
+    sidewallScale: designOpportunity.sidewallScale,
     compositionKey: compositionIdentity.key,
-    referenceKey,
-    styleDirective,
-    designDna: savedDna, productionPlan, sourceDnaIds, nonce: creativeNonce(), batch,
+    referenceKey, referenceImageKey, referenceImagePlan:prepareReferenceImagePlan(assignedHypothesis),
+    styleDirective, automaticMix:assignedHypothesis?.automaticMix, designHypothesis: assignedHypothesis, laceAttachment:assignedHypothesis?.lace?.attachment, laceDesignNeed:assignedHypothesis?.lace?.need, laceEntityPlan:assignedHypothesis?.lace?.entityPlan, clientBuild:'V4.125', referenceInputPolicy:DESIGN_REQUEST_REVISION>=139?VISUAL_REFERENCE_POLICY:'relationship-only-v482', materialDirective: materialBrief, laceMaterialSelections:[...selectedMaterials],
+    logoTreatment, designSurfaceIds: [...effectiveDesignSurfaces], laceTreatment, innerTreatment,
+    innerDesignMode: innerTreatment === 'mirror_outer' ? 'mirror_outer' : 'end_wrap_only',
+    designDna: savedDna, executedDesignDna: methodDna, productionPlan, sourceDnaIds, nonce: creativeNonce(), batch,
     status: 'waiting', viewVersion: VIEW_CONTRACT_VERSION,
     boundaryChecks: Array(5).fill('pending'), views: Array(5), viewStatus: Array(5).fill('waiting'),
   };
 }
 
-async function compressImage(file: File): Promise<File> {
+function designColorRelationLabel(item: Pick<Draft, 'colorRelationKey' | 'designPalette'>) {
+  const currentRelation = colorRelationFamilies.find(relation => relation.key === item.colorRelationKey)?.name;
+  if (currentRelation) return currentRelation;
+  const legacyRelation = item.designPalette?.split(/\s*[·｜]\s*/u)[0]?.trim();
+  return legacyRelation || '旧稿未记录配色关系';
+}
+
+async function compressImage(file: File, preserveOriginalDetails = false): Promise<File> {
   const bitmap = await createImageBitmap(file);
-  const ratio = Math.min(1, 1800 / Math.max(bitmap.width, bitmap.height));
+  const ratio = Math.min(1, 2400 / Math.max(bitmap.width, bitmap.height));
+  if (preserveOriginalDetails && ratio === 1 && ['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    bitmap.close();
+    return file;
+  }
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(bitmap.width * ratio);
   canvas.height = Math.round(bitmap.height * ratio);
-  canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
+  try {
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('浏览器无法处理图片');
+    context.fillStyle = '#fff'; context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  } finally { bitmap.close(); }
   const blob = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob(
       (value) => (value ? resolve(value) : reject(new Error('图片处理失败'))),
-      'image/jpeg',
-      0.86,
+      preserveOriginalDetails ? 'image/png' : 'image/jpeg',
+      0.92,
     ),
   );
-  return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', {
-    type: 'image/jpeg',
+  return new File([blob], file.name.replace(/\.[^.]+$/, '') + (preserveOriginalDetails ? '.png' : '.jpg'), {
+    type: preserveOriginalDetails ? 'image/png' : 'image/jpeg',
   });
 }
 
@@ -1999,7 +3599,56 @@ function dataUrlToFile(dataUrl: string, name: string) {
     .then((blob) => new File([blob], name, { type: blob.type || 'image/png' }));
 }
 
-type ShoeBaseColorAnalysis = { tone: ShoeBaseTone; evidence: string };
+async function thumbnailChangeSignature(original: File, generated: string): Promise<DesignChangeSignature | undefined> {
+  const response = await fetch(generated);
+  if (!response.ok) return undefined;
+  const [originalBitmap, generatedBitmap] = await Promise.all([
+    createImageBitmap(original), createImageBitmap(await response.blob()),
+  ]);
+  try {
+    const width = 180, height = 120;
+    const sample = (bitmap: ImageBitmap) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = width; canvas.height = height;
+      const context = canvas.getContext('2d', { willReadFrequently: true });
+      if (!context) throw new Error('浏览器无法读取缩略图');
+      context.fillStyle = '#fff'; context.fillRect(0, 0, width, height);
+      context.drawImage(bitmap, 0, 0, width, height);
+      return context.getImageData(0, 0, width, height).data;
+    };
+    return designChangeSignature(sample(originalBitmap), sample(generatedBitmap), width, height);
+  } finally {
+    originalBitmap.close(); generatedBitmap.close();
+  }
+}
+
+async function libraryReferenceToFile(key: string, name: string) {
+  const response = await fetch(`/api/library/assets?key=${encodeURIComponent(key)}`, { cache: 'no-store' });
+  if (!response.ok) throw new Error('设计库视觉参考读取失败');
+  const blob = await response.blob();
+  return compressImage(new File([blob], name, { type: blob.type || 'application/octet-stream' }));
+}
+
+async function masterReferenceFile(draft: { originalLogoPlan?: OriginalLogoPlan; originals?: OriginalPhoto<File>[]; referenceImageKey?: string; referenceImagePlan?: ReferenceImagePlan; referenceInputPolicy?: 'relationship-only-v482'|'visual-reference-v4139'; id: string; name: string }) {
+  if (draft.originalLogoPlan) {
+    const original = draft.originals?.find(photo => photo.viewId === 'left_outer')?.file;
+    assertLogoPlanSource(draft.originalLogoPlan, original ? await detailEvidenceHash(original) : undefined);
+  }
+  // Keep the complete saved relationship, but remove the foreign physical shoe
+  // and its marks from new image-edit inputs. Historical drafts stay frozen.
+  if (draft.referenceInputPolicy === 'relationship-only-v482') return undefined;
+  // New saved plans are immutable across first generation and retry. Failure must
+  // not silently spend a call using the old tiny long-sheet input or text alone.
+  if (draft.referenceImagePlan) return preparedReferenceFile(draft.referenceImagePlan, `${draft.id}-completed-reference.jpg`);
+  if (!draft.referenceImageKey) return undefined;
+  try { return await libraryReferenceToFile(draft.referenceImageKey, `${draft.id}-design-reference.jpg`); }
+  catch {
+    reportDesignProgress({ theme: draft.name }, '本稿视觉参考暂时无法读取，改用已解构的参考 DNA 继续生成');
+    return undefined;
+  }
+}
+
+type ShoeBaseColorAnalysis = { tone: ShoeBaseTone; evidence: string; originalAccents?: OriginalColorAccent[] };
 
 function sampledColorName(red: number, green: number, blue: number) {
   const max = Math.max(red, green, blue), min = Math.min(red, green, blue);
@@ -2012,7 +3661,7 @@ function sampledColorName(red: number, green: number, blue: number) {
 }
 
 async function analyzeShoeBaseColor(file?: File): Promise<ShoeBaseColorAnalysis> {
-  if (!file) return { tone: 'other', evidence: '由原图直接识别主色与辅助色' };
+  if (!file) return { tone: 'other', evidence: '未取得颜色采样；生图时参考原图确认' };
   const bitmap = await createImageBitmap(file);
   try {
     const canvas = document.createElement('canvas');
@@ -2022,13 +3671,25 @@ async function analyzeShoeBaseColor(file?: File): Promise<ShoeBaseColorAnalysis>
     if (!context) return { tone: 'other', evidence: '由原图直接识别主色与辅助色' };
     context.drawImage(bitmap, 0, 0, 64, 64);
     const pixels = context.getImageData(0, 0, 64, 64).data;
+    let minX = 64, maxX = -1, minY = 64, maxY = -1;
+    for (let y = 2; y < 63; y++) for (let x = 2; x < 63; x++) {
+      const offset = (y * 64 + x) * 4;
+      const red = pixels[offset], green = pixels[offset + 1], blue = pixels[offset + 2];
+      if (pixels[offset + 3] < 128 || (red > 246 && green > 246 && blue > 246)) continue;
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    }
+    if (maxX <= minX || maxY <= minY) return { tone: 'other', evidence: '由原图直接识别主色与辅助色' };
+    // Base-color evidence comes from the visible upper and non-ground sidewall.
+    // Excluding the lowest object band prevents black tread and floor shadow
+    // from turning most white, grey or colored shoes into a false black base.
+    const sampleBottom = Math.max(minY + 1, Math.floor(minY + (maxY - minY) * .82));
     let luminanceTotal = 0, saturationTotal = 0, count = 0;
     const bins = new Map<string, number>();
-    for (let y = 4; y < 61; y++) {
-      for (let x = 3; x < 61; x++) {
+    for (let y = minY; y <= sampleBottom; y++) {
+      for (let x = minX; x <= maxX; x++) {
         const offset = (y * 64 + x) * 4;
         const red = pixels[offset], green = pixels[offset + 1], blue = pixels[offset + 2];
-        if (red > 248 && green > 248 && blue > 248) continue;
+        if (pixels[offset + 3] < 128 || (red > 246 && green > 246 && blue > 246)) continue;
         luminanceTotal += red * 0.299 + green * 0.587 + blue * 0.114;
         saturationTotal += Math.max(red, green, blue) - Math.min(red, green, blue);
         const key = `${red >> 5},${green >> 5},${blue >> 5}`;
@@ -2044,7 +3705,8 @@ async function analyzeShoeBaseColor(file?: File): Promise<ShoeBaseColorAnalysis>
       const hex = `#${[r, g, b].map(value => value.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
       return `${sampledColorName(r, g, b)} ${hex}`;
     });
-    return { tone, evidence: `原图像素初步识别：${visible.join('、')}；最终以原鞋可见主体颜色为准，阴影和接地外底不作为主色` };
+    const originalAccents=sampleOriginalAccents(pixels,64,{minX,maxX,minY,maxY});
+    return { tone, originalAccents, evidence: `左外侧原图上部与非接地侧墙初步识别：${visible.join('、')}；底缘颜色另作配色上下文，最终仍以全部原图可见主体颜色为准` };
   } finally {
     bitmap.close();
   }
@@ -2074,26 +3736,11 @@ async function exactImageSignature(image: string) {
 }
 
 function reportDesignProgress(fields: Record<string, string>, message: string) {
+  if(fields.mode==='restore_protected'&&fields.draftId)reportProtectedRestore(fields.draftId,'working',message,'waiting');
   window.dispatchEvent(new CustomEvent('soleform-design-progress', {
     detail: `“${fields.theme || '当前设计'}”${fields.angle ? ` ${fields.angle}` : ''}：${message}`,
   }));
 }
-
-function classifyGenerationFailure(message: string): GenerationFailureKind {
-  if (/HTTP\s*(?:408|425|429|5\d\d)|限流|拥堵|繁忙|overload|rate.?limit|没有返回图片|服务状态/i.test(message)) return 'service_busy';
-  if (/直连|跨域|网络|连接|fetch|Failed to fetch|NetworkError|断网/i.test(message)) return 'connection';
-  if (/拒收|鞋型|摆位|轮廓|网布|飞织|构图区域|强调色|俯视.*原图|质量|生图机会/i.test(message)) return 'quality';
-  if (/密钥|API.?key|中转站未配置|请先打开网站顶部|配置/i.test(message)) return 'configuration';
-  return 'unknown';
-}
-
-const failureKindLabel: Record<GenerationFailureKind, string> = {
-  service_busy: '图片服务拥堵／限流',
-  connection: '浏览器网络／直连失败',
-  quality: '成图已返回，但质量检查退回',
-  configuration: '图片服务配置问题',
-  unknown: '图片生成未完成',
-};
 
 function noteRelayPressure(status: number, response?: Response) {
   if (!(status === 408 || status === 425 || status === 429 || status >= 500)) return;
@@ -2115,13 +3762,15 @@ async function waitForRelayPressure(fields: Record<string, string>) {
   await new Promise(resolve => window.setTimeout(resolve, waitMs));
 }
 
-async function callDesignApi(fields: Record<string, string>, files: File[]) {
-  type DesignResponse = { type?: string; image?: string; error?: string; requestTag?: string; retryable?: boolean; status?: number; elapsedMs?: number };
-  class RelayGenerationError extends Error {
-    retryable: boolean;
-    elapsedMs: number;
-    constructor(message: string, retryable = false, elapsedMs = 0) { super(message); this.retryable = retryable; this.elapsedMs = elapsedMs; }
-  }
+let imageQueueEpoch=0;
+async function callDesignApi(fields: Record<string, string>, files: File[],queueHeld=false):Promise<string> {
+  if(!queueHeld){const epoch=imageQueueEpoch;return imageRequestQueue.run(()=>{if(epoch!==imageQueueEpoch)throw Error('任务已结束，未发送排队图片请求');return callDesignApi(fields,files,true);},()=>reportDesignProgress(fields,'正在等待图片请求空位；主图、五视图与修改合计最多两张同时请求'));}
+
+  type DesignResponse = { type?: string; image?: string; error?: string; requestTag?: string; retryable?: boolean; status?: number; elapsedMs?: number; upstreamCode?: string; upstreamType?: string };
+  const relayFailureDetails = (status: number, code?: string, type?: string) => {
+    const safe = (value?: string) => typeof value === 'string' && /^[a-zA-Z0-9_.-]{1,80}$/.test(value) ? value : '';
+    return `（HTTP ${status}${safe(code) ? `；代码 ${safe(code)}` : ''}${safe(type) ? `；类型 ${safe(type)}` : ''}）`;
+  };
   class DirectConnectionUnavailable extends Error {}
   const savedRelay = localStorage.getItem('soleform-relay');
   const relay = savedRelay
@@ -2165,9 +3814,11 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
     outbound.append('model', prepared.model);
     outbound.append('prompt', prepared.prompt);
     outbound.append('quality', 'medium');
-    outbound.append('size', '1536x1024');
+    outbound.append('size', fields.mode==='restore_protected'?AUTOMATIC_PROTECTED_RESTORE_SIZE:'1536x1024');
     outbound.append('output_format', 'png');
+    appendImageEditFidelity(outbound, prepared.model);
     roleNamedFiles.forEach((file) => outbound.append('image[]', file, file.name));
+    if(fields.partEditMask&&partMaskTransportMode(fields)==='native-edit-mask')outbound.append('mask',await decodePartEditMask(fields.partEditMask,fields.partEditMaskHash,Number(fields.clientBuild?.split('.')[1])>=125?{selection:selectedPartMask(parseManualPartMap(JSON.parse(fields.originalPartMap))!),originalSize:imageDimensions(new Uint8Array(await roleNamedFiles[0].arrayBuffer()))}:undefined));
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), CLIENT_DESIGN_TIMEOUT_MS);
     const startedAt = Date.now();
@@ -2191,14 +3842,14 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
       }
       const raw = await response.text();
       const elapsedMs = Date.now() - startedAt;
-      let result: { data?: Array<{ b64_json?: string; url?: string }>; error?: { message?: string } } = {};
+      let result: { data?: Array<{ b64_json?: string; url?: string }>; error?: { message?: string; code?: string; type?: string } } = {};
       try { result = JSON.parse(raw) as typeof result; } catch { /* converted below */ }
       if (!response.ok) {
-        const transient = response.status === 408 || response.status === 425 || response.status === 429 || response.status >= 500;
-        if (transient) noteRelayPressure(response.status, response);
+        const transient = isTransientRelayFailure(response.status, result.error?.code);
+        if (transient) noteRelayPressure(response.status === 404 ? 503 : response.status, response);
         const retryable = transient && elapsedMs <= QUICK_RELAY_RETRY_MAX_MS;
         throw new RelayGenerationError(
-          `${result.error?.message || `图片服务返回 HTTP ${response.status}。`}${transient && !retryable ? ` 本次已等待 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试。` : ''}`,
+          `${result.error?.message || '图片服务请求失败。'} ${relayFailureDetails(response.status, result.error?.code, result.error?.type)}${transient && !retryable ? ` 本次已等待 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试。` : ''}`,
           retryable,
           elapsedMs,
         );
@@ -2252,11 +3903,13 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
       }
       if (!response.ok || !result.image) {
         const elapsedMs = Number(result.elapsedMs || 0) || Date.now() - startedAt;
-        const transient = Boolean(result.retryable) || (response.ok && !result.error) || response.status === 408 || response.status === 425 || response.status === 429 || response.status >= 500;
-        if (transient) noteRelayPressure(Number(result.status || response.status || 503));
+        const upstreamStatus = Number(result.status || response.status);
+        const reviewFailure = upstreamStatus === 477 || result.upstreamCode === 'image_task_failed_or_requires_review';
+        const transient = !reviewFailure && (Boolean(result.retryable) || (response.ok && !result.error) || isTransientRelayFailure(upstreamStatus, result.upstreamCode));
+        if (transient) noteRelayPressure(upstreamStatus === 404 ? 503 : upstreamStatus);
         const retryable = transient && elapsedMs <= QUICK_RELAY_RETRY_MAX_MS;
         throw new RelayGenerationError(
-          `${result.error || `中转站请求失败（HTTP ${response.status}）`}${transient && !retryable ? ` 本次已等待 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试。` : ''}`,
+          `${result.error || '中转站请求失败。'} ${relayFailureDetails(Number(result.status || response.status), result.upstreamCode, result.upstreamType)}${transient && !retryable ? ` 本次已等待 ${Math.round(elapsedMs / 1000)} 秒，为避免再次长时间等待，系统没有自动重试。` : ''}`,
           retryable,
           elapsedMs,
         );
@@ -2291,99 +3944,6 @@ async function callDesignApi(fields: Record<string, string>, files: File[]) {
   throw new Error('图片生成未返回结果。');
 }
 
-async function designChangeMask(original: File, image: string) {
-  const response = await fetch(image);
-  if (!response.ok) throw new Error('无法读取生成图进行风格差异检查。');
-  const [source, candidate] = await Promise.all([
-    createImageBitmap(original),
-    createImageBitmap(await response.blob()),
-  ]);
-  const width = 64, height = 40, columns = 8, rows = 5;
-  const read = (bitmap: ImageBitmap) => {
-    const canvas = document.createElement('canvas');
-    canvas.width = width; canvas.height = height;
-    const context = canvas.getContext('2d', { willReadFrequently: true });
-    if (!context) throw new Error('浏览器无法执行风格差异检查。');
-    context.fillStyle = '#fff'; context.fillRect(0, 0, width, height);
-    context.drawImage(bitmap, 0, 0, width, height);
-    return context.getImageData(0, 0, width, height).data;
-  };
-  const originalPixels = read(source), candidatePixels = read(candidate);
-  source.close(); candidate.close();
-  const mask = new Uint8Array(columns * rows);
-  const blockWidth = width / columns, blockHeight = height / rows;
-  for (let blockY = 0; blockY < rows; blockY++) {
-    for (let blockX = 0; blockX < columns; blockX++) {
-      let changed = 0, shoe = 0;
-      for (let y = blockY * blockHeight; y < (blockY + 1) * blockHeight; y++) {
-        for (let x = blockX * blockWidth; x < (blockX + 1) * blockWidth; x++) {
-          const offset = (y * width + x) * 4;
-          const originalWhite = originalPixels[offset] > 242 && originalPixels[offset + 1] > 242 && originalPixels[offset + 2] > 242;
-          if (originalWhite) continue;
-          shoe++;
-          const difference = Math.abs(originalPixels[offset] - candidatePixels[offset])
-            + Math.abs(originalPixels[offset + 1] - candidatePixels[offset + 1])
-            + Math.abs(originalPixels[offset + 2] - candidatePixels[offset + 2]);
-          if (difference > 150) changed++;
-        }
-      }
-      if (shoe && changed / shoe > 0.28) mask[blockY * columns + blockX] = 1;
-    }
-  }
-  return mask;
-}
-
-async function designAccentColorSignature(image: string) {
-  const response = await fetch(image);
-  if (!response.ok) throw new Error('无法读取生成图进行配色差异检查。');
-  const bitmap = await createImageBitmap(await response.blob());
-  try {
-    const width = 64, height = 40;
-    const canvas = document.createElement('canvas');
-    canvas.width = width; canvas.height = height;
-    const context = canvas.getContext('2d', { willReadFrequently: true });
-    if (!context) throw new Error('浏览器无法执行配色差异检查。');
-    context.drawImage(bitmap, 0, 0, width, height);
-    const pixels = context.getImageData(0, 0, width, height).data;
-    const bins = new Float32Array(12);
-    let total = 0;
-    for (let index = 0; index < width * height; index++) {
-      const offset = index * 4;
-      const red = pixels[offset] / 255, green = pixels[offset + 1] / 255, blue = pixels[offset + 2] / 255;
-      const maximum = Math.max(red, green, blue), minimum = Math.min(red, green, blue), delta = maximum - minimum;
-      if (maximum > 0.97 && minimum > 0.97) continue;
-      const saturation = maximum ? delta / maximum : 0;
-      if (saturation < 0.18 || maximum < 0.13) continue;
-      let hue = 0;
-      if (delta) {
-        if (maximum === red) hue = ((green - blue) / delta) % 6;
-        else if (maximum === green) hue = (blue - red) / delta + 2;
-        else hue = (red - green) / delta + 4;
-        hue = (hue * 60 + 360) % 360;
-      }
-      const weight = 0.5 + saturation * 0.5;
-      bins[Math.min(11, Math.floor(hue / 30))] += weight;
-      total += weight;
-    }
-    if (total) for (let index = 0; index < bins.length; index++) bins[index] /= total;
-    return bins;
-  } finally {
-    bitmap.close();
-  }
-}
-
-function draftAvoidanceSummary(draft: Draft) {
-  return `${draft.name}：${draft.diversityKey || draft.dna.slice(0, 180)}`;
-}
-
-function sameOriginalFile(left?: File, right?: File) {
-  return Boolean(left && right
-    && left.name === right.name
-    && left.size === right.size
-    && left.lastModified === right.lastModified
-    && left.type === right.type);
-}
-
 async function readSilhouette(source: File | string) {
   const blob = source instanceof File ? source : await fetch(source).then(response => {
     if (!response.ok) throw new Error('无法读取生成图进行鞋型核验。');
@@ -2410,46 +3970,6 @@ class GeometryMismatchError extends Error {
   }
 }
 
-class TopViewDesignTransferError extends Error {
-  correction: string;
-  constructor(message: string, correction: string) {
-    super(message);
-    this.correction = correction;
-  }
-}
-
-async function readSurfacePixels(source: File | string) {
-  const blob = source instanceof File ? source : await fetch(source).then(response => {
-    if (!response.ok) throw new Error('无法读取俯视生成图进行设计延续检查。');
-    return response.blob();
-  });
-  const bitmap = await createImageBitmap(blob);
-  try {
-    const width = 128, height = 80;
-    const canvas = document.createElement('canvas');
-    canvas.width = width; canvas.height = height;
-    const context = canvas.getContext('2d', { willReadFrequently: true });
-    if (!context) throw new Error('浏览器无法执行俯视设计延续检查。');
-    context.fillStyle = '#fff'; context.fillRect(0, 0, width, height);
-    context.drawImage(bitmap, 0, 0, width, height);
-    return { pixels: context.getImageData(0, 0, width, height).data, width, height };
-  } finally {
-    bitmap.close();
-  }
-}
-
-async function assertVisibleTopTransfer(original: File, generated: string) {
-  const [reference, candidate] = await Promise.all([readSurfacePixels(original), readSurfacePixels(generated)]);
-  const metrics = measureVisibleDesignTransfer(reference.pixels, candidate.pixels, reference.width, reference.height);
-  if (!hasVisibleDesignTransfer(metrics)) {
-    const visible = Math.round(metrics.strongChangedRatio * 1000) / 10;
-    throw new TopViewDesignTransferError(
-      `“整双鞋俯视”与上传原图较为相似，可见设计变化约 ${visible}%。`,
-      `The previous overhead result failed because it returned an almost untouched ORIGINAL_PAIR_TOP with only ${visible}% strong visible surface change. Keep the exact original overhead geometry, but visibly transfer DESIGN_MASTER onto the top-visible lateral outer-upper portions of BOTH shoes. Map the same physical panels under the overhead perspective; do not copy the original appearance back over editable outer surfaces.`,
-    );
-  }
-}
-
 async function assertGeneratedGeometry(original: File, generated: string, angle: string) {
   const [reference, candidate] = await Promise.all([readSilhouette(original), readSilhouette(generated)]);
   const strict = ['pair_heels', 'pair_45', 'pair_top'].includes(angle);
@@ -2468,14 +3988,26 @@ async function assertGeneratedGeometry(original: File, generated: string, angle:
 }
 
 async function callDesignApiWithGeometry(fields: Record<string, string>, files: File[]) {
+  // A local restore sends the current photograph and the frozen matching original only.
+  // No generic crop board, creative evidence or whole-shoe geometry retry belongs here.
+  if(fields.mode==='restore_protected')return callDesignApi(fields,files);
+  if(fields.shoeAnalysis && fields.shoeAnalysis!=='null' && ['master','view'].includes(fields.mode)) {
+    const analysis=parseShoePhotoAnalysis(JSON.parse(fields.shoeAnalysis));
+    const roles=JSON.parse(fields.imageRoles || '[]') as string[];
+    const original=files[roles.indexOf('ORIGINAL_'+fields.targetView.toUpperCase())];
+    if(!original) throw new Error('缺少与原鞋分析对应的目标照片。');
+    const hash=await analysisSha256(await original.arrayBuffer());
+    if(analysis.photos.find(p=>p.viewId===fields.targetView)?.sha256!==hash) throw new Error('照片与已保存的原鞋分析不一致，未调用生图。');
+    fields={...fields,targetOriginalDigest:hash};
+  }
+  const evidence = await prepareOriginalDetailEvidence(fields, files);
+  fields = evidence.fields; files = evidence.files;
   const originalIndex = fields.mode === 'master' || fields.mode === 'view' ? 0 : 1;
   const image = await callDesignApi(fields, files);
   try {
     await assertGeneratedGeometry(files[originalIndex], image, fields.targetView);
-    if (fields.mode === 'view' && fields.targetView === 'pair_top')
-      await assertVisibleTopTransfer(files[originalIndex], image);
   } catch (error) {
-    if (error instanceof GeometryMismatchError || error instanceof TopViewDesignTransferError) {
+    if (error instanceof GeometryMismatchError) {
       reportDesignProgress(fields, `${error.message} 正在按上传原图的角度和比例自动纠正一次。`);
       try {
         const corrected = await callDesignApi({
@@ -2484,11 +4016,13 @@ async function callDesignApiWithGeometry(fields: Record<string, string>, files: 
           nonce: `${fields.nonce || 'geometry'}-registered-${creativeNonce()}`,
         }, files);
         await assertGeneratedGeometry(files[originalIndex], corrected, fields.targetView);
-        if (fields.mode === 'view' && fields.targetView === 'pair_top')
-          await assertVisibleTopTransfer(files[originalIndex], corrected);
         return corrected;
       } catch {
-        reportDesignProgress(fields, '自动比例纠正仍未通过，已保留第一次成图供人工判断，没有覆盖其他角度。');
+        reportDesignProgress(fields, '自动比例纠正仍未通过，已退回这张图，不把改动鞋型的结果标记为完成。');
+        throw new GeometryMismatchError(
+          '自动比例纠正仍未通过：生成图改变了原鞋轮廓、摆位或画幅，已退回，可单独重试。',
+          error.correction,
+        );
       }
     } else {
       reportDesignProgress(fields, '成图已直接展示；浏览器未能完成辅助质量比较，请人工检查。');
@@ -2501,13 +4035,22 @@ function GeneratedImage({
   src,
   label,
   mini = false,
+  status,
+  paused = false,
   onZoom,
+  thumbnail = false,
+  emptyText,
 }: {
   src?: string;
   label: string;
   mini?: boolean;
+  status?: string;
+  paused?: boolean;
   onZoom?: () => void;
+  thumbnail?: boolean;
+  emptyText?: string;
 }) {
+  const placeholder = imagePlaceholder(status, paused);
   return (
     <div
       className={`sf4-shoe ${mini ? 'mini' : ''} ${src && onZoom ? 'zoomable' : ''}`}
@@ -2530,7 +4073,7 @@ function GeneratedImage({
       <i />
       {src ? (
         <>
-          <img src={src} alt={label} />
+          {thumbnail ? <DesignThumbnail src={src} alt={label} /> : <img src={src} alt={label} decoding="async" />}
           {onZoom && (
             <span className="sf4-zoom-cue">
               <Maximize2 />
@@ -2539,9 +4082,9 @@ function GeneratedImage({
           )}
         </>
       ) : (
-        <div className="sf4-image-loading">
-          <LoaderCircle />
-          <span>GPT 创作中 · 每 15 秒更新进度 · 任务已存入设计保险箱</span>
+        <div className="sf4-image-loading" role="status">
+          {placeholder.busy ? <LoaderCircle /> : null}
+          <span>{emptyText || placeholder.text}</span>
         </div>
       )}
     </div>
@@ -2550,6 +4093,13 @@ function GeneratedImage({
 
 function ShoeWorkspace({ account }: { account: AccountInfo }) {
   const [uploadBusy, setUploadBusy] = useState(false);
+  const [otherRecoveries, setOtherRecoveries] = useState<Array<{ storageKey: string; workspace: RecoveryWorkspace }>>([]);
+  const [recoveryImportBusy, setRecoveryImportBusy] = useState(false);
+  const [pageExportProgress,setPageExportProgress]=useState('');
+  const [pageExportNotice,setPageExportNotice]=useState('');
+  const [pageExportFolder,setPageExportFolder]=useState('');
+  const pageExportPending=useRef<PendingPageLeftExport|null>(null);
+  const pageExportBusy=useRef(false);
   const uploadBusyRef = useRef(false);
   const [uploadFeedback, setUploadFeedback] = useState<{ text: string; error?: boolean } | null>(null);
   const [uploads, setUploads] = useState<Array<Upload | undefined>>(
@@ -2562,7 +4112,29 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     [amount, setAmount] = useState(5),
     [picks, setPicks] = useState<number[]>([]),
     [centerTab, setCenterTab] = useState('materials'),
-    [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
+    [selectedMaterials, setSelectedMaterials] = useState<string[]>([]),
+    [selectedDesignSurfaces, setSelectedDesignSurfaces] = useState<DesignSurfaceId[]>([]);
+  // Preserve a historical workspace observation without using it for new plans.
+  const shoeAnalysisRef = useRef<ShoePhotoAnalysis | undefined>(undefined);
+  const [designIntent, setDesignIntent] = useState('');
+  const [automaticDesignMix, setAutomaticDesignMix] = useState(true);
+  const [logoTreatment, setLogoTreatment] = useState<LogoTreatment>('recolor');
+  const [originalLogoPlan, setOriginalLogoPlan] = useState<unknown>(undefined);
+  const [originalPartMap,setOriginalPartMap]=useState<unknown>(undefined);
+  const positionScopeMode=designScopeChoice(originalPartMap).mode==='positions';
+  const positionSettings=designScopeChoice(originalPartMap).positions as PositionSelection|undefined;
+  const displayPositionCount=positionScopeMode?positionSettings?.rows?.length||0:designSurfaceGroups.filter(group=>group.surfaceIds.some(id=>selectedDesignSurfaces.includes(id))).length;
+  const displayMaterials=positionScopeMode?(positionSettings?.rows||[]).map(r=>r.material).filter(m=>m!=='unknown'):selectedMaterials;
+  const manualPartMode=useMemo(()=>{const m=parseManualPartMap(activeManualPartMap(originalPartMap));return !!m&&(m.version===2||m.parts.length>0);},[originalPartMap]);
+  const hasMarkedLogo = parseOriginalLogoPlan(originalLogoPlan)?.marks.some(mark => mark.editable) ?? false;
+  const [laceTreatment, setLaceTreatment] = useState<LaceTreatment>('automatic');
+  const [designPriority,setDesignPriority] = useState<DesignPriority>('body-led');
+  const [structureProfile,setStructureProfile] = useState<StructureProfile>(EMPTY_STRUCTURE_PROFILE);
+  const [spatialGoal,setSpatialGoal] = useState<SpatialGoal>('open');
+  const [laceZones,setLaceZones] = useState<LaceZonePlan | undefined>();
+  const [closureSystem,setClosureSystem] = useState<'ordinary'|'quicklace'|'dial'|'none'|'unknown'>('unknown');
+  const [innerTreatment, setInnerTreatment] = useState<InnerTreatment>('end_wrap_only');
+  const [independentTargetId, setIndependentTargetId] = useState('');
   const [settingsDialog, setSettingsDialog] = useState(false),
     [logDialog, setLogDialog] = useState(false),
     [libraryOpen, setLibraryOpen] = useState(false),
@@ -2573,9 +4145,14 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     [materialExamples, setMaterialExamples] = useState(''),
     [materialTraits, setMaterialTraits] = useState(''),
     [materialLogic, setMaterialLogic] = useState('');
+  const [detailReview, setDetailReview] = useState<DetailReviewInput | null>(null);
+  const [detailReviewBusy, setDetailReviewBusy] = useState(false);
   const [zoom, setZoom] = useState<{ src: string; label: string } | null>(null);
   const [prompt, setPrompt] = useState(''),
     [draftRevisionPrompts, setDraftRevisionPrompts] = useState<Record<string, string>>({}),
+    [revisionDialogDraftId, setRevisionDialogDraftId] = useState(''),
+    [revisionTargetIndex, setRevisionTargetIndex] = useState(0),
+    [revisionDialogPrompt, setRevisionDialogPrompt] = useState(''),
     [serviceReady, setServiceReady] = useState<boolean | null>(null),
     [message, setMessage] = useState(''),
     [runState, setRunState] = useState<RunState>('idle'),
@@ -2584,12 +4161,20 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     [relayApiKey, setRelayApiKey] = useState(''),
     [relayModel, setRelayModel] = useState('gpt-image-2'),
     [settingsError, setSettingsError] = useState('');
+  const [relaySlot, setRelaySlot] = useState<RelaySlot>('original');
+  const [activeRelaySlot, setActiveRelaySlot] = useState<RelaySlot>('original');
   const analyzingRef = useRef(new Set<string>());
   const pendingAutoAnalysisStarted = useRef(false);
   const [analyzingIds, setAnalyzingIds] = useState<string[]>([]),
     [batchAnalyzing, setBatchAnalyzing] = useState(false);
   const [libraryEntries, setLibraryEntries] = useState<LibraryEntry[]>([]),
     [librarySaving, setLibrarySaving] = useState(false);
+  const [libraryReadWarning, setLibraryReadWarning] = useState('');
+  const libraryReadState = useRef({accountId:account.id,state:newLibraryReadState<LibraryEntry>()});
+  const [historyBatch,setHistoryBatch] = useState('all'), [historyPage,setHistoryPage] = useState(0);
+  const history = useMemo(()=>designPage(drafts,historyBatch,historyPage),[drafts,historyBatch,historyPage]);
+  const historyBatches=useMemo(()=>[...new Set(drafts.map(item=>item.batch||0))].sort((a,b)=>b-a),[drafts]);
+  useEffect(()=>{if(!activeId)return;const next=locateDesign(draftsRef.current,activeId,historyBatch);setHistoryBatch(next.batch);setHistoryPage(next.page);},[activeId]);
   const [userDialog, setUserDialog] = useState(false);
   const [liveUpdateMode, setLiveUpdateMode] = useState<LiveUpdateMode>('rule'),
     [liveUpdateName, setLiveUpdateName] = useState(''),
@@ -2598,17 +4183,28 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     [liveDesignFiles, setLiveDesignFiles] = useState<File[]>([]),
     [liveUpdateStatus, setLiveUpdateStatus] = useState(''),
     [liveUpdating, setLiveUpdating] = useState(false);
+  const generationEpoch=useRef(0);
   const generationStarted = useRef(false),
     runStateRef = useRef<RunState>('idle'),
     pausedDraftIdsRef = useRef(new Set<string>()),
     deletedDraftIds = useRef(new Set<string>()),
-    imageSignatures = useRef(new Set<string>()),
-    designChangeMasks = useRef<Uint8Array[]>([]),
-    designColorSignatures = useRef<Float32Array[]>([]);
+    imageSignatures = useRef(new Set<string>());
   const recoveryLoaded = useRef(false);
+  // Reading successfully is required before this account may overwrite its vault.
+  const recoveryWriteAccount = useRef<string | null>(null);
   const recoveryWriteChain = useRef<Promise<void>>(Promise.resolve());
+  const recoveryWritePending = useRef<RecoveryWorkspace | null>(null);
+  const recoveryWriteRunning = useRef(false);
+  const recoverySaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const recoveryErrorShown = useRef(false);
   const latestRecovery = useRef<RecoveryWorkspace | null>(null);
+  const designNameHistoryRef = useRef<unknown>(undefined);
+  const nameReservationsRef = useRef(new Set<string>());
+  const nameHistoryAccountRef = useRef(account.id);
+  const manualNamePendingRef = useRef(new Map<string, string>());
+  const fiveViewRuns = useRef(new Set<string>());
+  const [viewTaskCount,setViewTaskCount]=useState(0);
+  const draftsRef = useRef<Draft[]>([]);
   const d = drafts.find((item) => item.id === activeId) || drafts[0];
   const isAdmin = account?.role === 'admin';
 
@@ -2623,15 +4219,49 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
 
   useEffect(() => {
     let active = true;
+    let hasOtherRecoveries = false;
+    recoveryLoaded.current = false;
+    recoveryWriteAccount.current = null;
+    recoveryWritePending.current = null;
+    designNameHistoryRef.current = undefined;
+    shoeAnalysisRef.current=undefined;
+    setOriginalLogoPlan(undefined);
+    setOriginalPartMap(undefined);
+    nameReservationsRef.current = new Set();
+    nameHistoryAccountRef.current = account.id;
+    manualNamePendingRef.current = new Map();
+    if (recoverySaveTimer.current) {
+      clearTimeout(recoverySaveTimer.current);
+      recoverySaveTimer.current = null;
+    }
     void navigator.storage?.persist?.();
+    // Optional discovery must never discard a successfully read own workspace.
+    void readOtherRecoveryWorkspaces(account.id).then((others) => {
+      if (!active) return;
+      hasOtherRecoveries = others.length > 0;
+      setOtherRecoveries(others);
+      if (hasOtherRecoveries) setCenterTab('designs');
+    }).catch(() => {
+      if (active) setOtherRecoveries([]);
+    });
     void readRecoveryWorkspace(account.id).then((saved) => {
       if (!active) return;
-      if (!saved || saved.version !== 1) {
+      // IndexedDB get() returns undefined only when this account has no record.
+      if (saved === undefined) {
+        recoveryWriteAccount.current = account.id;
         recoveryLoaded.current = true;
         return;
       }
+      if (!saved || (saved.version !== 1 && saved.version !== 2 && saved.version !== 3)) {
+        setMessage('设计保险箱记录版本暂不受支持；已暂停本账号自动保存和追加恢复，原记录不会被本页覆盖。请勿清除浏览器数据，新生成图片请及时下载。');
+        return;
+      }
+      if (!Array.isArray(saved.drafts) || !Array.isArray(saved.uploads)) {
+        setMessage('设计保险箱记录不完整，暂时无法安全恢复；已暂停本账号自动保存和追加恢复以保护原记录。请勿清除浏览器数据，新生成图片请及时下载。');
+        return;
+      }
       let interrupted = 0;
-      const restoredDrafts = (saved.drafts || []).map((draft) => {
+      const restoredDrafts = saved.drafts.map((draft) => {
         const wasInterrupted = draft.status === 'waiting' || draft.status === 'generating';
         const viewStatus = draft.viewStatus.map((status) => {
           if (status !== 'generating') return status;
@@ -2646,38 +4276,72 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           viewStatus,
         };
       });
-      const restoredUploads = (saved.uploads || []).map((item) => item
+      const restoredUploads = saved.uploads.map((item) => item
         ? { ...item, url: URL.createObjectURL(item.file) }
         : undefined);
+      const namingHistory = normalizeNameHistory(saved.designNameHistory);
+      designNameHistoryRef.current = namingHistory.status === 'compatible'
+        ? saved.designNameHistory === undefined ? mergeNameHistory(namingHistory.history, [...restoredDrafts].reverse().map(item => item.name)) : namingHistory.history
+        : namingHistory.raw;
+      nameReservationsRef.current = new Set([...(namingHistory.status === 'compatible' ? namingHistory.history.names : []), ...restoredDrafts.map(item => item.name)]);
+      draftsRef.current = restoredDrafts;
       setDrafts(restoredDrafts);
+      if(saved.shoeAnalysis) { try {const a=parseShoePhotoAnalysis(saved.shoeAnalysis);shoeAnalysisRef.current=a;} catch { /* old analysis is not reused */ } }
       setUploads(restoredUploads);
-      setReady(validOriginalSet(restoredUploads));
+      setOriginalLogoPlan(saved.originalLogoPlan);
+      setOriginalPartMap(saved.originalPartMap);
+      setReady(validMasterOriginalSet(restoredUploads));
       setSelectedMaterials(saved.selectedMaterials || []);
+      const explicitSurfaceRecovery = saved.version >= 3;
+      const restoredSurfaces = explicitSurfaceRecovery ? (saved.selectedDesignSurfaces || []) : [];
+      setSelectedDesignSurfaces(expandDesignSurfaceGroups(restoredSurfaces));
+      setLogoTreatment(explicitSurfaceRecovery && saved.logoTreatment && saved.logoTreatment !== 'original' ? saved.logoTreatment : 'recolor');
+      setLaceTreatment(['external-loops','external-hangers','forefoot-wrap'].includes(String(saved.laceTreatment)) ? 'automatic' : migrateLaceTreatment(saved.laceTreatment));
+      setInnerTreatment(saved.innerTreatment || 'end_wrap_only');
+      setDesignIntent(saved.designIntent || '');
+      setDesignPriority(saved.designPriority || 'relationship-led');
+      setClosureSystem(saved.closureSystem || 'unknown');
+      setLaceZones(validLaceZones(saved.laceZones)?saved.laceZones:undefined);
+      setStructureProfile(parseStructureProfile(saved.structureProfile) || EMPTY_STRUCTURE_PROFILE);
+      setSpatialGoal(parseSpatialGoal(saved.spatialGoal) || 'open');
       setBatch(saved.batch || 0);
       setAmount(saved.amount || 5);
       setActiveId(saved.activeId && restoredDrafts.some((draft) => draft.id === saved.activeId) ? saved.activeId : restoredDrafts[0]?.id || '');
-      setCenterTab(restoredDrafts.length ? 'designs' : 'materials');
-      if (restoredDrafts.length || validOriginalSet(restoredUploads))
+      setCenterTab(restoredDrafts.length || hasOtherRecoveries ? 'designs' : 'materials');
+      if (restoredDrafts.length || validMasterOriginalSet(restoredUploads))
         setMessage(interrupted
           ? `已从设计保险箱恢复 ${restoredDrafts.length} 款；${interrupted} 个生成步骤曾被关闭或断网打断，可点击对应设计“生成／继续”续跑。`
           : restoredDrafts.length
             ? `已从设计保险箱恢复 ${restoredDrafts.length} 款及全部已生成图片。`
             : `已从设计保险箱恢复 ${restoredUploads.filter(Boolean).length} 张原鞋照片和材质选择，可以继续创作。`);
+      recoveryWriteAccount.current = account.id;
       recoveryLoaded.current = true;
     }).catch(() => {
       if (!active) return;
-      recoveryLoaded.current = true;
-      setMessage('设计保险箱暂时无法读取；本次生成仍会继续尝试保存。');
+      setMessage('设计保险箱暂时无法读取；为保护原记录，本次已暂停自动保存和追加恢复。请勿清除浏览器数据，刷新重试前先下载本次新生成图片。');
     });
-    return () => { active = false; };
+    return () => {
+      active = false;
+      recoveryLoaded.current = false;
+      recoveryWriteAccount.current = null;
+      recoveryWritePending.current = null;
+      forgetWorkspaceWriter(account.id);
+      if (recoverySaveTimer.current) {
+        clearTimeout(recoverySaveTimer.current);
+        recoverySaveTimer.current = null;
+      }
+    };
   }, [account.id]);
 
-  useEffect(() => {
-    if (!recoveryLoaded.current) return;
-    const workspace: RecoveryWorkspace = {
-      version: 1,
+  // Recovery compatibility: selectedMaterials, selectedDesignSurfaces, designIntent, batch remain the workspace identity fields.
+  function recoverySnapshot(nextDrafts: Draft[] = draftsRef.current): RecoveryWorkspace {
+    const previous = latestRecovery.current;
+    return {
+      version: 3,
+      designNameHistory: designNameHistoryRef.current,
+      shoeAnalysis: shoeAnalysisRef.current,
       savedAt: new Date().toISOString(),
-      drafts,
+      drafts: nextDrafts,
       uploads: uploads.map((item) => item ? {
         file: item.file,
         name: item.name,
@@ -2685,30 +4349,175 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         assignedBy: item.assignedBy,
       } : undefined),
       selectedMaterials,
-      batch,
+      selectedDesignSurfaces,
+      logoTreatment,
+      originalLogoPlan,
+      originalPartMap,
+      laceTreatment,
+      innerTreatment,
+      designIntent, designPriority, closureSystem, laceZones, structureProfile, spatialGoal,
+      batch: Math.max(batch, previous?.batch || 0),
       amount,
-      activeId,
+      activeId: activeId || previous?.activeId || nextDrafts[0]?.id || '',
     };
+  }
+
+  function recordDesignNames(names: readonly string[]) {
+    for (const name of names) if (name.trim()) nameReservationsRef.current.add(name);
+    const current = normalizeNameHistory(designNameHistoryRef.current);
+    if (current.status === 'compatible') designNameHistoryRef.current = mergeNameHistory(current.history, names);
+    // Future or damaged name logs are retained verbatim; never replace them with an empty log.
+  }
+
+  function queueRecoveryWrite(workspace: RecoveryWorkspace) {
+    if (!recoveryLoaded.current || recoveryWriteAccount.current !== account.id) return Promise.resolve();
+    if (pageExportBusy.current) return recoveryWriteChain.current;
+    if (manualNamePendingRef.current.size) {
+      recordDesignNames([...manualNamePendingRef.current.values()]);
+      manualNamePendingRef.current.clear();
+    }
+    workspace = { ...workspace, designNameHistory: designNameHistoryRef.current };
     latestRecovery.current = workspace;
-    recoveryWriteChain.current = recoveryWriteChain.current
-      .catch(() => undefined)
-      .then(() => writeRecoveryWorkspace(account.id, workspace))
-      .catch(() => {
-        if (!recoveryErrorShown.current) {
-          recoveryErrorShown.current = true;
-          setMessage('设计保险箱保存失败，可能是浏览器存储空间不足；请先下载已完成图片。');
+    recoveryWritePending.current = workspace;
+    if (recoveryWriteRunning.current) return recoveryWriteChain.current;
+    recoveryWriteRunning.current = true;
+    recoveryWriteChain.current = (async () => {
+      while (recoveryWritePending.current && recoveryWriteAccount.current === account.id) {
+        const newest = recoveryWritePending.current;
+        recoveryWritePending.current = null;
+        try {
+          await writeRecoveryWorkspace(account.id, newest);
+        } catch {
+          if (!recoveryErrorShown.current) {
+            recoveryErrorShown.current = true;
+            setMessage('设计保险箱保存失败，可能是浏览器存储空间不足；请先下载已完成图片。');
+          }
         }
+      }
+    })().finally(() => { recoveryWriteRunning.current = false; });
+    return recoveryWriteChain.current;
+  }
+
+  async function appendOtherRecovery(sourceKey: string) {
+    if (!recoveryLoaded.current || recoveryWriteAccount.current !== account.id) {
+      setMessage('当前账号保险箱尚未安全读取，已暂停追加恢复以保护原记录；请勿清除浏览器数据，稍后刷新重试。');
+      return;
+    }
+    const source = otherRecoveries.find(item => item.storageKey === sourceKey)?.workspace;
+    if (!source || recoveryImportBusy) return;
+    setRecoveryImportBusy(true);
+    try {
+      const current = draftsRef.current;
+      const existingIds = new Set(current.map(item => item.id));
+      const existingImages = new Set(current.map(item => item.imageUrl).filter(Boolean));
+      const imported = (source.drafts || []).filter(item => !existingIds.has(item.id) && !(item.imageUrl && existingImages.has(item.imageUrl)));
+      if (!imported.length) {
+        setMessage('这份保险箱里的设计稿已在当前列表中；原记录保持不变。');
+        setOtherRecoveries(items => items.filter(item => item.storageKey !== sourceKey));
+        return;
+      }
+      const used = new Set(existingIds);
+      const uniqueImported = imported.map(item => {
+        let id = item.id;
+        let suffix = 2;
+        while (used.has(id)) { id = `${item.id}-恢复${suffix++}`; }
+        used.add(id);
+        return id === item.id ? item : { ...item, id };
       });
-  }, [account.id, activeId, amount, batch, drafts, selectedMaterials, uploads]);
+      const merged = [...current, ...uniqueImported];
+      recordDesignNames(uniqueImported.map(item => item.name));
+      const workspace = { ...recoverySnapshot(merged), drafts: merged, activeId: activeId || merged[0]?.id || '' };
+      if (recoverySaveTimer.current) clearTimeout(recoverySaveTimer.current);
+      await recoveryWriteChain.current;
+      if (!recoveryLoaded.current || recoveryWriteAccount.current !== account.id) return;
+      await writeRecoveryWorkspace(account.id, workspace);
+      latestRecovery.current = workspace;
+      draftsRef.current = merged;
+      setDrafts(merged);
+      if (!activeId) setActiveId(uniqueImported[0]?.id || '');
+      setCenterTab('designs');
+      setMessage(`已追加恢复 ${uniqueImported.length} 款旧设计稿；当前新稿与原保险箱记录均已保留。`);
+      setOtherRecoveries(items => items.filter(item => item.storageKey !== sourceKey));
+    } catch {
+      setMessage('追加保存失败；原保险箱没有被修改，请检查本机存储空间后重试。');
+    } finally { setRecoveryImportBusy(false); }
+  }
+
+  function assertWorkspaceTransferIdle() {
+    if(!recoveryLoaded.current||recoveryWriteAccount.current!==account.id)throw Error('当前账号设计保险箱尚未安全读取，请稍候再试');
+    if(pageExportBusy.current||generationStarted.current||fiveViewRuns.current.size||['running','paused'].includes(runStateRef.current)||uploadBusyRef.current||recoveryImportBusy)throw Error('请先完成或结束正在进行的任务，再迁移设计');
+  }
+
+  async function captureMigrationWorkspace():Promise<TransferWorkspace> {
+    assertWorkspaceTransferIdle();
+    await recoveryWriteChain.current;
+    assertWorkspaceTransferIdle();
+    return recoverySnapshot(draftsRef.current) as unknown as TransferWorkspace;
+  }
+
+  async function importMigrationWorkspace(incoming:TransferWorkspace) {
+    assertWorkspaceTransferIdle();
+    pageExportBusy.current=true;setRecoveryImportBusy(true);
+    let committed=false;
+    if(recoverySaveTimer.current){clearTimeout(recoverySaveTimer.current);recoverySaveTimer.current=null;}
+    try{
+      await recoveryWriteChain.current;
+      if(!recoveryLoaded.current||recoveryWriteAccount.current!==account.id)throw Error('账号已变化，尚未导入');
+      const current=recoverySnapshot(draftsRef.current),merged=await mergeTransferredWorkspace(current as unknown as TransferWorkspace,incoming);
+      const workspace={...merged.workspace,savedAt:new Date().toISOString()} as unknown as RecoveryWorkspace;
+      const names=normalizeNameHistory(workspace.designNameHistory);
+      if(names.status==='compatible')workspace.designNameHistory=mergeNameHistory(names.history,workspace.drafts.map(item=>item.name));
+      // The same atomic, conflict-detecting vault writer is the only commit owner.
+      await writeRecoveryWorkspace(account.id,workspace);
+      committed=true;latestRecovery.current=workspace;recoveryWritePending.current=null;
+      // Keep autosave suspended until the existing bootstrap restores the saved workspace.
+      // This prevents old in-memory uploads/state from writing over the imported record.
+      try{window.location.reload();}catch{/* The dialog retains a manual reload button. */}
+      return {added:merged.added,skipped:merged.skipped};
+    }finally{
+      if(!committed){pageExportBusy.current=false;setRecoveryImportBusy(false);void queueRecoveryWrite(recoverySnapshot(draftsRef.current));}
+    }
+  }
+
+  useEffect(() => {
+    if (!recoveryLoaded.current || recoveryWriteAccount.current !== account.id) return;
+    draftsRef.current = drafts;
+    const workspace = recoverySnapshot(drafts);
+    latestRecovery.current = workspace;
+    if (recoverySaveTimer.current) clearTimeout(recoverySaveTimer.current);
+    recoverySaveTimer.current = setTimeout(() => {
+      recoverySaveTimer.current = null;
+      void queueRecoveryWrite(latestRecovery.current || workspace);
+    }, 350);
+    return () => {
+      if (recoverySaveTimer.current) {
+        clearTimeout(recoverySaveTimer.current);
+        recoverySaveTimer.current = null;
+      }
+    };
+  }, [account.id, activeId, amount, batch, designIntent, drafts, selectedDesignSurfaces, logoTreatment, originalLogoPlan, originalPartMap, laceTreatment, designPriority, closureSystem, laceZones, structureProfile, spatialGoal, innerTreatment, selectedMaterials, uploads]);
 
   useEffect(() => {
     const flushRecovery = () => {
-      if (latestRecovery.current)
-        void writeRecoveryWorkspace(account.id, latestRecovery.current).catch(() => undefined);
+      if (!recoveryLoaded.current || recoveryWriteAccount.current !== account.id) return;
+      if (recoverySaveTimer.current) {
+        clearTimeout(recoverySaveTimer.current);
+        recoverySaveTimer.current = null;
+      }
+      const workspace = recoverySnapshot(draftsRef.current);
+      latestRecovery.current = workspace;
+      void queueRecoveryWrite(workspace);
+    };
+    const flushWhenHidden = () => {
+      if (document.visibilityState === 'hidden') flushRecovery();
     };
     window.addEventListener('pagehide', flushRecovery);
-    return () => window.removeEventListener('pagehide', flushRecovery);
-  }, [account.id]);
+    document.addEventListener('visibilitychange', flushWhenHidden);
+    return () => {
+      window.removeEventListener('pagehide', flushRecovery);
+      document.removeEventListener('visibilitychange', flushWhenHidden);
+    };
+  }, [account.id, activeId, amount, batch, designIntent, selectedDesignSurfaces, logoTreatment, originalLogoPlan, originalPartMap, laceTreatment, designPriority, closureSystem, laceZones, structureProfile, spatialGoal, innerTreatment, selectedMaterials, uploads]);
 
   useEffect(() => {
     const previousSession = sessionStorage.getItem('soleform-relay');
@@ -2718,11 +4527,10 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     const saved = localStorage.getItem('soleform-relay');
     if (saved) {
       try {
-        const relay = JSON.parse(saved) as {
-          baseUrl?: string;
-          apiKey?: string;
-          model?: string;
-        };
+        const profiles = readRelayProfiles(saved);
+        const relay = profiles.profiles[profiles.active];
+        setRelaySlot(profiles.active);
+        setActiveRelaySlot(profiles.active);
         if (relay.baseUrl && relay.apiKey) {
           setRelayBaseUrl(relay.baseUrl);
           setRelayApiKey(relay.apiKey);
@@ -2731,7 +4539,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           return;
         }
       } catch {
-        localStorage.removeItem('soleform-relay');
+        setSettingsError('已保存的中转配置无法读取，请核对后重新保存。');
       }
     }
     fetch('/api/design')
@@ -2759,19 +4567,20 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   useEffect(() => {
     void loadLibrary().then((entries) => {
       if (!isAdmin || pendingAutoAnalysisStarted.current) return;
-      const pending = entries.filter((entry) => entry.sourceType === 'photo_intake' && (entry.analysis?.status !== 'completed' || entry.analysis?.dna?.version !== 3));
+      const pending = entries.filter((entry) => entry.sourceType === 'photo_intake' && (entry.analysis?.status !== 'completed' || entry.analysis?.dna?.version !== 5));
       if (!pending.length) return;
       pendingAutoAnalysisStarted.current = true;
       void runAllLibraryAnalysis(pending.map((entry) => entry.id));
     });
-    const timer = setInterval(() => { if (!document.hidden) void loadLibrary(); }, 15_000);
+    const timer = setInterval(() => { if (!document.hidden && !generationStarted.current && !fiveViewRuns.current.size) void loadLibrary(); }, 60_000);
     const refresh = () => { if (!document.hidden) void loadLibrary(); };
     window.addEventListener('focus', refresh);
     document.addEventListener('visibilitychange', refresh);
     return () => { clearInterval(timer); window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); };
   }, [isAdmin]);
+
   useEffect(() => {
-    const complete = validOriginalSet(uploads);
+    const complete = validMasterOriginalSet(uploads);
     setReady(complete);
     if (!complete) {
       if (uploads[1] && uploadedViewId(uploads[1], 1) !== 'left_inner') setMessage('旧批次第二张为右外侧，照片仍保留；新任务请在第二格上传左内侧。');
@@ -2783,7 +4592,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     }
     if (serviceReady === true && !generationStarted.current) {
       setCenterTab('materials');
-      setMessage(`${uploads.filter(Boolean).length} 张照片已就绪；请按实鞋选择材质，再开始设计。`);
+      setMessage(`左外侧已就绪，可确认材质与范围后开始主设计；其余角度可选稿后再补。当前已上传${uploads.filter(Boolean).length}张。`);
     }
   }, [uploads, serviceReady]);
   useEffect(() => {
@@ -2803,7 +4612,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           name: 'continue_shoe_design_generation',
           title: '继续生成鞋款设计',
           description:
-            '在左外侧和另外三个或四个原鞋角度已上传后，由系统自动分析鞋型、主色、款型方向，并生成 1、3、5、10、15、20 或 30 款不同主风格的鞋款主题主图。',
+            '上传一张正确的左外侧原鞋后，根据已确认材质、范围和参考方向生成 1、3、5、10、15、20 或 30 款主图；选定主稿后再补五视图对应原鞋角度。',
           inputSchema: {
             type: 'object',
             properties: { count: { type: 'integer', enum: generationCounts } },
@@ -2815,8 +4624,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             const count = Number((value as { count?: unknown })?.count);
             if (!generationCounts.includes(count))
               throw new Error('count 必须是 1、3、5、10、15、20 或 30。');
-            if (!validOriginalSet(uploads))
-              throw new Error('请先上传左外侧和另外三个原鞋角度；最多可缺少一个其他角度。');
+            if (!validMasterOriginalSet(uploads))
+              throw new Error('请先上传一张正确的左外侧原鞋；其他角度可在选定主稿后补充。');
             setAmount(count);
             await startDesign(count);
             return { started: true, count, batch: batch + 1 };
@@ -2826,23 +4635,37 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       ),
     ).catch(() => undefined);
     return () => lifecycle.abort();
-  }, [uploads, batch, selectedMaterials, materialCatalog, serviceReady]);
+  }, [uploads, batch, selectedMaterials, selectedDesignSurfaces, materialCatalog, serviceReady,automaticDesignMix,designIntent,logoTreatment,originalLogoPlan,originalPartMap,laceTreatment,innerTreatment,designPriority,closureSystem,laceZones,structureProfile,spatialGoal]);
 
   async function setUploadAt(index: number, file?: File) {
     if (!file || uploadBusyRef.current) return;
     uploadBusyRef.current = true; setUploadBusy(true);
     setUploadFeedback({ text: `正在处理“${uploadAngles[index]}”…` });
     try {
-      const compressed = await compressImage(file);
+      const compressed = await compressImage(file, true);
       const prepared: Upload = { file: compressed, url: URL.createObjectURL(compressed), name: file.name, viewId: originalViews[index].id, assignedBy: 'manual' };
+      const previousOuter=uploads[0];
+      const changedOuter=Boolean(index===0&&previousOuter&&(await detailEvidenceHash(previousOuter.file))!==(await detailEvidenceHash(compressed)));
       setUploads(current => {
-        const next = [...current];
-        if (next[index]) URL.revokeObjectURL(next[index]!.url);
+        const next = changedOuter ? Array<Upload|undefined>(5).fill(undefined) : [...current];
+        if(changedOuter)current.forEach(photo=>photo&&URL.revokeObjectURL(photo.url));
+        else if (next[index]) URL.revokeObjectURL(next[index]!.url);
         next[index] = prepared;
         return next;
       });
-      setSelectedMaterials([]);
-      setUploadFeedback({ text: `“${uploadAngles[index]}”已上传。其他角度保持不变。` });
+      if(index===0&&(!previousOuter||changedOuter)){
+        setSelectedMaterials([]);
+        setOriginalLogoPlan(undefined);
+        setClosureSystem('unknown');
+        setLaceZones(undefined);
+        setStructureProfile(EMPTY_STRUCTURE_PROFILE);
+        setSpatialGoal('open');
+        setDesignPriority('body-led');
+        setLaceTreatment('automatic');
+        setAutomaticDesignMix(true);
+        setSelectedDesignSurfaces([...initialDesignSurfaceIds]);
+      }
+      setUploadFeedback({ text: changedOuter?'左外侧已更换，当前其他旧角度已清空，请补本鞋照片；旧设计稿绑定的原图保持。':`“${uploadAngles[index]}”已上传。其他角度保持不变。` });
     } catch {
       setUploadFeedback({ text: `“${file.name}”无法读取，原照片未更改。请使用有效的 JPG、PNG 或 WebP 照片重试。`, error: true });
     } finally { uploadBusyRef.current = false; setUploadBusy(false); }
@@ -2861,13 +4684,24 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       for (const [step, item] of plan.entries()) {
         currentName = item.file.name;
         setUploadFeedback({ text: `正在整理照片 ${step + 1}/${plan.length}…` });
-        const compressed = await compressImage(item.file);
+        const compressed = await compressImage(item.file, true);
         prepared[item.index] = { file: compressed, url: URL.createObjectURL(compressed), name: item.file.name, viewId: originalViews[item.index].id, assignedBy: item.byName ? 'name' : 'order' };
       }
       // Commit the whole set only after every image decoded successfully.
       setUploads(previous => { previous.forEach(item => item && URL.revokeObjectURL(item.url)); return prepared; });
       committed = true;
       setSelectedMaterials([]);
+      setOriginalLogoPlan(undefined);
+      setClosureSystem('unknown');
+      setLaceZones(undefined);
+      setStructureProfile(EMPTY_STRUCTURE_PROFILE);
+      setSpatialGoal('open');
+      setDesignPriority('body-led');
+      setLaceTreatment('automatic');
+      setAutomaticDesignMix(true);
+      setSelectedDesignSurfaces([...initialDesignSurfaceIds]);
+      setDesignIntent('');
+      setIndependentTargetId('');
       const guessed = plan.filter(item => !item.byName).length;
       setUploadFeedback({ text: guessed ? `${plan.length} 张已上传，其中 ${guessed} 张按文件列表顺序放入，请核对角度；缺失角度不会生成，错误照片可单独替换。` : `${plan.length} 张已按角度文件名放入；缺失角度不会生成，请核对缩略图。` });
     } catch {
@@ -2887,22 +4721,67 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       return next;
     });
     setSelectedMaterials([]);
+      setOriginalLogoPlan(undefined);
+      setClosureSystem('unknown');
+      setLaceZones(undefined);
+      setStructureProfile(EMPTY_STRUCTURE_PROFILE);
+      setSpatialGoal('open');
+      setDesignPriority('body-led');
+      setLaceTreatment('automatic');
+      setAutomaticDesignMix(true);
+    setSelectedDesignSurfaces([...initialDesignSurfaceIds]);
     setReady(false);
     setUploadFeedback({ text: `已移除“${uploadAngles[index]}”。点击该角度补传，其他照片保留。` });
   }
+  function replaceDrafts(updater: (drafts: Draft[]) => Draft[]) {
+    setDrafts((current) => {
+      const next = updater(current);
+      draftsRef.current = next;
+      return next;
+    });
+  }
+
   function updateDraft(id: string, updater: (draft: Draft) => Draft) {
-    setDrafts((current) =>
-      current.map((item) => (item.id === id ? updater(item) : item)),
+    replaceDrafts((current) =>
+      current.map((item) => (item.id === id ? invalidateOriginalDetailReviews(item, updater(item)) : item)),
     );
   }
+
+  function setInnerDesignMode(id: string, mode: InnerDesignMode) {
+    updateDraft(id, (item) => {
+      if ((item.innerDesignMode || 'end_wrap_only') === mode) return item;
+      const views = [...item.views], viewStatus = [...item.viewStatus];
+      const boundaryChecks = [...(item.boundaryChecks || Array(5).fill('pending'))];
+      for (const index of [1, 2, 3, 4]) {
+        views[index] = undefined;
+        viewStatus[index] = 'waiting';
+        boundaryChecks[index] = 'pending';
+      }
+      return { ...item, innerDesignMode: mode, innerTreatment: mode, leftInnerMode: undefined, innerDesignSourceKey: undefined, views, viewStatus, boundaryChecks };
+    });
+    setMessage(mode === 'mirror_outer'
+      ? '五视图将把左外侧设计适配到左内侧真实裁片；两张照片同向也不互换结构，右内侧仅镜像已定格的设计层。'
+      : '未勾选适配：左内侧主体保持原鞋；左外侧设计若真实到达鞋头或鞋跟，并与内侧表面相连，就按原鞋裁片延续完整可见部分，不另起图案。');
+  }
+
+  async function updateDraftDurably(id: string, updater: (draft: Draft) => Draft) {
+    const next = draftsRef.current.map((item) => (item.id === id ? invalidateOriginalDetailReviews(item, updater(item)) : item));
+    draftsRef.current = next;
+    setDrafts([...next]);
+    const workspace = recoverySnapshot(next);
+    latestRecovery.current = workspace;
+    void queueRecoveryWrite(workspace);
+  }
   async function loadLibrary(strict = false): Promise<LibraryEntry[]> {
+    if(libraryReadState.current.accountId!==account.id)libraryReadState.current={accountId:account.id,state:newLibraryReadState<LibraryEntry>()};
+    const captured=libraryReadState.current;
     try {
-      const result = await readJsonResponse<{ entries: LibraryEntry[] }>(await fetch('/api/library', { cache: 'no-store' }));
-      if (!Array.isArray(result.entries)) throw new Error('设计库内容不完整');
-      setLibraryEntries(result.entries);
+      const result=await readLibrary(captured.state,strict);
+      if(libraryReadState.current!==captured)throw new Error('账号已变化，请重新读取设计库。');
+      if(result.changed){setLibraryEntries(result.entries);setLibraryReadWarning(result.warning);}
       return result.entries;
-    } catch {
-      if (strict) throw new Error('最新设计库暂时无法读取，请稍后重新开始设计。');
+    } catch (error) {
+      if(strict)throw new Error(error instanceof Error ? error.message : '设计库暂时读取失败，尚未开始生图。请稍后重试。');
       return [];
     }
   }
@@ -3026,6 +4905,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   }
 
   function setWorkflowState(state: RunState) {
+    imageRequestQueue.setPaused(state==='paused');
+    if(state==='idle'||state==='ended')generationStarted.current=false;
     runStateRef.current = state;
     setRunState(state);
   }
@@ -3053,8 +4934,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
 
   async function startDesign(count = amount) {
     if (uploadBusyRef.current) { setMessage('照片正在处理，请完成后再开始设计。'); return; }
-    if (!ready || !validOriginalSet(uploads)) {
-      setMessage('请先上传左外侧和另外三个原鞋角度；最多可缺少一个其他角度。');
+    if (!ready || !validMasterOriginalSet(uploads)) {
+      setMessage('请先上传一张正确的左外侧原鞋；其他角度可在选定主稿后补充。');
       return;
     }
     if (serviceReady !== true) {
@@ -3062,9 +4943,10 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       setSettingsDialog(true);
       return;
     }
-    if (!selectedMaterials.length) {
+    let drawnCount=0;try{drawnCount=designInputCount(originalPartMap);}catch(error){setMessage(error instanceof Error?error.message:'请确认圈选区域');setCenterTab('materials');return;}
+    if (!hasMarkedLogo && !drawnCount&&!selectedDesignSurfaces.includes('logo') && !resolveExplicitLaceOnlyAction(designIntent) && !laceTreatmentChangesSurface(laceTreatment)) {
       setCenterTab('materials');
-      setMessage('请先根据实鞋选择至少一种鞋面材质，再开始生成。');
+      setMessage(positionScopeMode?'请先选择设计位置和对应材质，或独立选择Logo／鞋带动作。':'请先圈出并确认一个设计区域，或单独选择Logo/鞋带动作。');
       return;
     }
     const materialsForRun = selectedMaterials;
@@ -3074,25 +4956,82 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       return;
     }
     if (runStateRef.current === 'running') return;
+    const epoch=++generationEpoch.current;
     generationStarted.current = true;
     setWorkflowState('running');
     setCenterTab('designs');
-    await generateBatch(count, uploads, materialsForRun);
+    setMessage('正在准备本批设计，页面可以继续操作…');
+    try { await generateBatch(count, uploads, materialsForRun, selectedDesignSurfaces, designIntent.trim(), 'batch'); }
+    catch(error){setMessage(error instanceof Error?error.message:'本次设计未完成，已生成图片保留。');}
+    finally {if(generationEpoch.current===epoch){generationStarted.current=false;if(runStateRef.current!=='ended')setWorkflowState('idle');}}
   }
 
+  // 旧版“独立设计对话”与“基于原鞋新生成 3 款”状态保留用于恢复历史工作区；当前界面只显示设计卡修改入口。
+  // 历史目标选项格式仍兼容：修改：{item.name}。
+  // 历史修改契约：只替换所选设计的左外侧主图。
+  // 历史独立设计输入契约仍保留 maxLength={600}，当前界面不再显示新设计入口。
+  // 旧卡片说明：只修改这款左外侧主图并在原位置替换。
+  // 历史卡片调用契约：revise([0], draftRevisionPrompts[item.id], item, 'card')。
+  function insertDetailTemplate(template: string) {
+    setDesignIntent((current) => current.trim() ? `${current.trim()}；${template}` : template);
+  }
+
+  function insertDraftRevisionTemplate(id: string, template: string) {
+    setDraftRevisionPrompts((current) => ({
+      ...current,
+      [id]: current[id]?.trim() ? `${current[id].trim()}；${template}` : template,
+    }));
+  }
+
+  async function startIndependentDesign() {
+    const intent = designIntent.trim();
+    if (!intent) { setMessage('请先写下主要设计想法，或对所选设计要增加、减少和调整的内容。'); return; }
+    if (serviceReady !== true) { setMessage('请先配置并连接中转站。'); setSettingsDialog(true); return; }
+    if (runStateRef.current === 'running' || runStateRef.current === 'paused') {
+      setMessage('当前已有批次或独立设计任务，请等待完成或结束后再提交。');
+      return;
+    }
+    if (independentTargetId) {
+      const target = drafts.find((item) => item.id === independentTargetId && item.imageUrl);
+      if (!target) { setIndependentTargetId(''); setMessage('所选设计已不存在，请重新选择。'); return; }
+      setActiveId(target.id);
+      setCenterTab('designs');
+      generationStarted.current = true;
+      setWorkflowState('running');
+      try { await revise([0], intent, target, 'independent'); }
+      finally {
+        generationStarted.current = false;
+        if (runStateRef.current !== 'ended') setWorkflowState('idle');
+      }
+      return;
+    }
+    if (uploadBusyRef.current) { setMessage('照片正在处理，请完成后再开始设计。'); return; }
+    if (!ready || !validMasterOriginalSet(uploads)) { setMessage('请先上传一张正确的左外侧原鞋；其他角度可在选定主稿后补充。'); return; }
+    let drawnCount=0;try{drawnCount=designInputCount(originalPartMap);}catch(error){setMessage(error instanceof Error?error.message:'请确认圈选区域');setCenterTab('materials');return;}
+    if (!hasMarkedLogo && !drawnCount&&!selectedDesignSurfaces.includes('logo') && !laceTreatmentChangesSurface(laceTreatment)) { setCenterTab('materials'); setMessage(positionScopeMode?'请先选择设计位置和对应材质，或独立选择Logo／鞋带动作。':'请先圈出并确认一个设计区域，或单独选择Logo/鞋带动作。'); return; }
+    generationStarted.current = true;
+    setWorkflowState('running');
+    setCenterTab('designs');
+    const epoch=++generationEpoch.current;
+    setMessage('正在准备本批设计，页面可以继续操作…');
+    try { await generateBatch(3, uploads, selectedMaterials, selectedDesignSurfaces, intent, 'independent'); }
+    catch(error){setMessage(error instanceof Error?error.message:'本次设计未完成，已生成图片保留。');}
+    finally {if(generationEpoch.current===epoch){generationStarted.current=false;if(runStateRef.current!=='ended')setWorkflowState('idle');}}
+  }
   function pauseDesign() {
-    if (runStateRef.current === 'ended' || !drafts.length) return;
+    if (runStateRef.current==='ended' || runStateRef.current==='idle'&&!generationStarted.current&&!fiveViewRuns.current.size) return;
     setWorkflowState('paused');
     setMessage('全部设计已暂停；正在生成的单张完成后，其余任务继续等待。');
   }
 
   function endDesign() {
-    if (!drafts.length) return;
+    imageQueueEpoch++;
+    generationEpoch.current++;
     setWorkflowState('ended');
     generationStarted.current = false;
     pausedDraftIdsRef.current.clear();
     setPausedDraftIds([]);
-    setDrafts((current) =>
+    replaceDrafts((current) =>
       current.filter(
         (item) =>
           item.imageUrl || !['waiting', 'generating'].includes(item.status),
@@ -3107,6 +5046,9 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   }
 
   function startDraft(draft: Draft) {
+    const current = draftsRef.current.find(item => item.id === draft.id);
+    if (!current) return;
+    draft = current;
     setDraftPaused(draft.id, false);
     setActiveId(draft.id);
     if (runStateRef.current === 'ended') setWorkflowState('idle');
@@ -3127,45 +5069,133 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     }
   }
 
+  async function supplementDraftOriginals(source:Draft){
+    const draft=draftsRef.current.find(item=>item.id===source.id);
+    if(!draft?.originals||!validMasterOriginalSet(draft.originals)){setMessage('本款缺少可核对的左外侧原鞋，不能补入其他鞋的角度。');return;}
+    if(uploadBusyRef.current||generationStarted.current||fiveViewRuns.current.size||draft.viewStatus.some(status=>status==='generating')){setMessage('请先完成当前上传或生成任务，再补充本款原图。');return;}
+    if(!validMasterOriginalSet(uploads)){setMessage('请先在左侧上传本款相同的左外侧，再补对应内侧、后跟等原图。');return;}
+    uploadBusyRef.current=true;setUploadBusy(true);
+    try{
+      const frozen=draft.originals,outer=frozen.find(p=>p.viewId==='left_outer')!.file,currentOuter=uploads.find(p=>p?.viewId==='left_outer')!.file;
+      const [frozenDigest,currentDigest]=await Promise.all([detailEvidenceHash(outer),detailEvidenceHash(currentOuter)]);
+      const originals=supplementMasterOriginals(frozen,uploads,frozenDigest,currentDigest),added=originals.length-frozen.length;
+      if(!added){setMessage(fiveViewOriginalsNotice(frozen)||'本款已有这些角度；已保存原图保持，不覆盖。');return;}
+      const latest=draftsRef.current.find(item=>item.id===draft.id);
+      if(!latest||latest.originals!==frozen||latest.imageUrl!==draft.imageUrl){setMessage('本款原图或主稿已变化，本次未补入；请重新核对。');return;}
+      await updateDraftDurably(draft.id,item=>({...item,originals}));
+      setMessage(`已为“${draft.name}”补入${added}个缺失角度，原主稿和已保存角度保持。${fiveViewOriginalsNotice(originals)||'原图角度已齐，可生成／继续五视图。'}`);
+    }catch(error){setMessage(error instanceof Error?error.message:'补充原图失败，原稿保持。');}
+    finally{uploadBusyRef.current=false;setUploadBusy(false);}
+  }
+
+  async function upgradeFiveViewDraft(source: Draft): Promise<Draft | undefined> {
+    const current = draftsRef.current.find(item => item.id === source.id);
+    if (!current) return undefined;
+    source = current;
+    if (isCurrentDraft(source.viewVersion)) return source;
+    if (!canUpgradeFiveViewDraft(source.viewVersion, source.originals)) return undefined;
+    const upgraded: Draft = {
+      ...source,
+      viewVersion: VIEW_CONTRACT_VERSION,
+      views: [source.imageUrl || source.views[0], undefined, undefined, undefined, undefined],
+      viewStatus: [source.imageUrl || source.views[0] ? 'ready' : 'waiting', 'waiting', 'waiting', 'waiting', 'waiting'],
+      viewFailureMessages: [],
+      boundaryChecks: Array(5).fill('pending'),
+      leftInnerMode: undefined,
+      innerDesignSourceKey: undefined,
+    };
+    await updateDraftDurably(source.id, () => upgraded);
+    setMessage(`“${source.name}”已升级为当前左右侧双定格协议；旧派生角度已清除，左外侧主图与原始五视图保留。`);
+    return upgraded;
+  }
+
   async function retryDraftMaster(draft: Draft) {
-    if (!isCurrentDraft(draft.viewVersion) || !draft.originals || !validOriginalSet(draft.originals) || serviceReady !== true) {
-      setMessage('该旧稿缺少至少四个已绑定原鞋角度，或中转站未配置；旧图可继续下载，请使用新版四张或五张原鞋新建一批。');
+    const current = draftsRef.current.find(item => item.id === draft.id);
+    if (!current || current.viewStatus[0] === 'generating' || fiveViewRuns.current.has(draft.id)) return;
+    if (hasRevisedMaster(current)) {
+      setMessage('这款已有修改后的主图，不能按初始描述重生覆盖；请在本款对话框基于当前图继续调整。');
       return;
     }
-    updateDraft(draft.id, (item) => ({ ...item, status: 'generating', failureKind: undefined, failureMessage: undefined }));
+    if (runStateRef.current === 'ended') setWorkflowState('idle');
+    const owned = new Set<number>();
+    fiveViewRuns.current.add(draft.id);setViewTaskCount(fiveViewRuns.current.size);
+    try { await retryDraftMasterUnlocked(current, owned); }
+    finally {
+      updateDraft(draft.id, item => {
+        if (owned.has(0) && item.viewStatus[0] === 'generating') {
+          const state = [...item.viewStatus]; state[0] = item.imageUrl ? 'ready' : 'error';
+          return { ...item, status: item.imageUrl ? 'ready' : 'error', viewStatus: state };
+        }
+        return { ...item, viewStatus: settleViewRun(item.viewStatus, owned) };
+      });
+      fiveViewRuns.current.delete(draft.id);setViewTaskCount(fiveViewRuns.current.size);
+    }
+  }
+
+  async function retryDraftMasterUnlocked(draft: Draft, owned: Set<number>) {
+    const upgraded = await upgradeFiveViewDraft(draft);
+    if (!upgraded || !upgraded.originals || !validMasterOriginalSet(upgraded.originals) || serviceReady !== true) {
+      setMessage('该稿缺少正确绑定的左外侧原鞋，包含旧右外侧误标，或中转站未配置；已有图片仍保留。');
+      return;
+    }
+    draft = upgraded;
+    const lockedOriginals = upgraded.originals;
+    const expectedMaster = draft.imageUrl, expectedRevision = masterRevisionOf(draft);
+    const sourcesCurrent = () => { const current = draftsRef.current.find(item => item.id === draft.id); return current && current.imageUrl === expectedMaster && masterRevisionOf(current) === expectedRevision && !hasRevisedMaster(current); };
+    owned.add(0);
+    await updateDraftDurably(draft.id, (item) => ({ ...item, status: 'generating', viewStatus: item.viewStatus.map((state,index) => index === 0 ? 'generating' : state), failureKind: undefined, failureMessage: undefined }));
     try {
-      const plan = planDesignImages('master', draft.originals);
+      if (!(await waitForDraft(draft.id)) || !sourcesCurrent()) return;
+      const designReference = await masterReferenceFile(draft);
+      const laceMethodGuide = await prepareLaceMethodGuide(draft);
+      const plan = await withManualPartEvidence(planDesignImages('master', lockedOriginals, undefined, undefined, 'left_outer', undefined, designReference, undefined, laceMethodGuide),draft.originalPartMap,lockedOriginals.find(p=>p.viewId==='left_outer')?.file,undefined,undefined,draft.designHypothesis?.concreteSurfacePlan?.partExecution);
       const image = await callDesignApiWithGeometry(
         {
           ...plan.fields,
           mode: 'master',
-          theme: draft.name,
+          concreteSurfaceVersion:draft.designHypothesis?.concreteSurfacePlan?'concrete-v1':'',
+          clientBuild: draft.clientBuild || '', referenceInputPolicy: draft.referenceInputPolicy || '',...newMasterSourceFields(draft),
+          masterRequestKind: 'saved-retry',
+          laceMaterialSelections: JSON.stringify(draft.laceMaterialSelections || []),
+          materialDirective: draft.materialDirective || '',
+          originalComponentPlan: JSON.stringify(draft.designHypothesis?.originalComponentPlan || null),
+          ...logoPlanRequestFields(draft),
+          ...positionPlanRequestFields(draft),
+          shoeAnalysis: JSON.stringify(draft.shoeAnalysis || null),
+          analyzedCarriers: JSON.stringify(draft.designHypothesis?.analyzedCarriers || []),
+          theme: draft.generationTheme || draft.name,
           styleDirective: draftStyleDirective(draft),
-          dna: runtimeDesignDna(draft.dna, libraryEntries),
+          designSurfaceSelection: JSON.stringify(draft.designSurfaceIds || initialDesignSurfaceIds),
+          logoTreatment: draft.logoTreatment || 'original',
+          laceTreatment: draft.laceTreatment || 'original',
+            laceAttachment: JSON.stringify(draft.laceAttachment || null),
+            laceDesignNeed: JSON.stringify(draft.laceDesignNeed || null),
+            laceEntityPlan: JSON.stringify(draft.laceEntityPlan || null),
+          dna: runtimeDesignDna(draft.dna, libraryEntries, Number((draft.clientBuild || '').replace('V4.',''))>=117),
           angle: '左鞋外侧主图',
           targetView: 'left_outer',
           nonce: `${draft.nonce}-retry-${creativeNonce()}`,
-          avoid: drafts
-            .filter((item) => item.id !== draft.id)
-            .slice(0, 12)
-            .map(draftAvoidanceSummary)
-            .join(' | '),
+          avoid: '',
         },
         plan.files,
       );
-      if (deletedDraftIds.current.has(draft.id)) return;
-      updateDraft(draft.id, (item) => {
-        const views = [...item.views],
-          viewStatus = [...item.viewStatus];
+      const regionImageReview=Number((draft.clientBuild||'').replace('V4.',''))>=135&&draft.originalPartMap?await reviewSelectedRegionImage(lockedOriginals.find(p=>p.viewId==='left_outer')!.file,image,draft.originalPartMap):undefined;
+      if (!(await waitForDraft(draft.id)) || !sourcesCurrent()) return;
+      await updateDraftDurably(draft.id, (item) => {
+        const views = item.views.map(() => undefined) as Array<string | undefined>,
+          viewStatus: Status[] = item.viewStatus.map(() => 'waiting');
         views[0] = image;
         viewStatus[0] = 'ready';
         const boundaryChecks: BoundaryCheck[] = Array(5).fill('pending');
-        return { ...item, imageUrl: image, views, viewStatus, boundaryChecks, status: 'ready', failureKind: undefined, failureMessage: undefined };
+        return { ...item, imageUrl: image, thumbnailReview: undefined, regionImageReview, masterRevision: masterRevisionOf(item) + 1, views, viewStatus, boundaryChecks, innerDesignSourceKey: undefined, leftInnerMode: undefined, status: 'ready', failureKind: undefined, failureMessage: undefined };
       });
-      setMessage(`“${draft.name}”重试成功。`);
+      owned.delete(0);
+      setMessage(regionImageReview?.regions.some(r=>r.status==='no-visible-change')?`“${draft.name}”已返回，但有选区疑似未落实，请核对图片。`:`“${draft.name}”重试成功，成图仍需核对。`);
     } catch (error) {
+      if (!sourcesCurrent()) return;
       const text = error instanceof Error ? error.message : '重新生成失败';
-      updateDraft(draft.id, (item) => ({ ...item, status: 'error', failureKind: classifyGenerationFailure(text), failureMessage: text }));
+      updateDraft(draft.id, (item) => ({ ...item, status: 'error', viewStatus: item.viewStatus.map((state,index) => index === 0 ? 'error' : state), failureKind: classifyGenerationFailure(text), failureMessage: text }));
+      owned.delete(0);
       setMessage(text);
     }
   }
@@ -3174,99 +5204,375 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     drafts.forEach((item) => deletedDraftIds.current.add(item.id));
     pausedDraftIdsRef.current.clear();
     setPausedDraftIds([]);
-    setDrafts([]);
+    replaceDrafts(() => []);
     setActiveId('');
     setPicks([]);
     setMessage('全部设计稿已删除，原鞋照片仍然保留。');
   }
 
+
+
   async function generateBatch(
     count: number,
     sourceUploads: Array<Upload | undefined> = uploads,
     sourceMaterials: string[] = selectedMaterials,
+    sourceDesignSurfaces: readonly DesignSurfaceId[] = selectedDesignSurfaces,
+    sourceDesignIntent = '',
+    generationKind: 'batch' | 'independent' = 'batch',
+    sourceLogoTreatment?: LogoTreatment | 'automatic',
+    sourceLaceTreatment?: LaceTreatment,
+    sourceInnerTreatment?: InnerTreatment | 'automatic',
+    sourceDesignPriority?: DesignPriority,
+    sourceClosureSystem = closureSystem,
+    sourceStructureProfile: StructureProfile = structureProfile,
+    sourceSpatialGoal?: SpatialGoal,
+    sourceAutomaticMix = automaticDesignMix,
+    sourceLaceZones = laceZones,
   ) {
-    if (!validOriginalSet(sourceUploads)) return;
-    const originals = snapshotOriginals(sourceUploads);
+    if (!validMasterOriginalSet(sourceUploads)) return;
+    const sourceReferenceChoice=DESIGN_REQUEST_REVISION>=139&&!/【(?:开放方法|资料DNA):/u.test(sourceDesignIntent)?referenceChoice(sourceDesignIntent):'free';
+    const selectedReferencePlan=DESIGN_REQUEST_REVISION>=148&&sourceReferenceChoice.startsWith('N')
+      ? prepareSelectedReferenceImagePlan(sourceReferenceChoice)
+      : undefined;
+    if(DESIGN_REQUEST_REVISION>=139)sourceDesignIntent=referenceIntentText(sourceDesignIntent);
+    const localIntent=DESIGN_REQUEST_REVISION>=139?parseRegionDesignIntent(sourceDesignIntent):undefined;
+    if(localIntent?.requestedColors.length&&!localIntent.contract.scopedDirectives.length&&!localIntent.contract.globalColors.requestedTokens.length)sourceDesignIntent='使用'+localIntent.requestedColors.join('、')+'；'+sourceDesignIntent;
+    const epoch=generationEpoch.current;
+    const stillCurrent=()=>generationEpoch.current===epoch && runStateRef.current!=='ended';
+    await yieldToInterface();
+    if(!stillCurrent())return;
+    const sourceOriginalLogoPlanValue = typeof originalLogoPlan === 'undefined' ? undefined : originalLogoPlan;
+    const targetOriginal = sourceUploads.find(item => item?.viewId === 'left_outer')?.file;
+    const targetOriginalHash = targetOriginal ? await detailEvidenceHash(targetOriginal) : undefined;
+    let sourceOriginalLogoPlan: OriginalLogoPlan | undefined;
+    try {
+      sourceOriginalLogoPlan = assertLogoPlanSource(sourceOriginalLogoPlanValue, targetOriginalHash);
+    } catch (error) { setMessage(error instanceof Error ? error.message : 'LOGO 标注无法确认'); setWorkflowState('idle'); return; }
+    const sourceScope=designScopeChoice(originalPartMap);
+    let sourcePositionSelection:PositionSelection|undefined;
+    let sourceManualPartMap:ManualPartMap|undefined;
+    try {
+      sourceManualPartMap=assertManualPartSource(activeManualPartMap(originalPartMap),targetOriginalHash);
+      if(sourceScope.mode==='positions'){sourceDesignSurfaces=sourceDesignSurfaces.filter(id=>id==='logo'||id==='laces');if(designInputCount(originalPartMap)){sourcePositionSelection=freezePositionSelection(sourceScope.positions,targetOriginalHash);positionColorIntent(sourcePositionSelection,sourceDesignIntent);sourceMaterials=positionDesignMaterials(sourcePositionSelection);sourceDesignSurfaces=[...positionDesignSurfaces(sourcePositionSelection),...sourceDesignSurfaces];}}
+      if(sourceManualPartMap?.flow){manualPartSelection(sourceManualPartMap);manualPartColorIntent(sourceManualPartMap,sourceDesignIntent,DESIGN_REQUEST_REVISION);}
+      if(sourceManualPartMap?.version===2)sourceManualPartMap=freezeManualPartMap(sourceManualPartMap);
+      if(sourceManualPartMap&&(sourceManualPartMap.version===2||sourceManualPartMap.parts.length)){const selected=manualPartSelection(sourceManualPartMap);sourceMaterials=selected.materials.length?selected.materials:sourceMaterials;sourceDesignSurfaces=[...selected.surfaces,...sourceDesignSurfaces.filter(id=>id==='logo'||id==='laces')];}
+    }catch(error){setMessage(error instanceof Error?error.message:'部件分区无法确认');setWorkflowState('idle');return;}
+    const sourceSurfaceMaterials=sourcePositionSelection?positionMaterialScope(sourcePositionSelection):manualPartMaterialScope(sourceManualPartMap);
+    const markedLogo = sourceOriginalLogoPlan?.marks.some(mark => mark.editable) ?? false;
+    const directOverrides = sourceLogoTreatment!==undefined || sourceLaceTreatment!==undefined || sourceInnerTreatment!==undefined || sourceDesignPriority!==undefined || sourceSpatialGoal!==undefined;
+    const useAutomaticMix=sourceAutomaticMix && !directOverrides;
+    const explicitLaceOnly=resolveExplicitLaceOnlyAction(sourceDesignIntent)||(!sourceDesignSurfaces.some(id=>id!=='laces')&&laceTreatment!=='automatic'&&laceTreatmentChangesSurface(laceTreatment)?laceTreatment:undefined);
+    // The removed legacy laces checkbox cannot become hidden authorization.
+    // Saved Drafts keep their own contracts; only new automatic batches use this.
+    if (useAutomaticMix) sourceDesignSurfaces=sourceDesignSurfaces.filter(id=>id!=='laces');
+    if (useAutomaticMix && explicitLaceOnly) { sourceDesignSurfaces=['laces']; sourceLaceTreatment=explicitLaceOnly; }
+    if (markedLogo && !explicitLaceOnly) {
+      sourceDesignSurfaces = [...new Set([...sourceDesignSurfaces, 'logo' as const])];
+      sourceLogoTreatment = 'recolor';
+    }
+    if (useAutomaticMix && !sourceDesignSurfaces.length) { setMessage('请至少开放一个本鞋可设计区域；旧鞋带预设不作为新自动任务的授权。'); setWorkflowState('idle'); return; }
+    sourceLogoTreatment ??= logoTreatment;
+    // The checkbox is the permission for NEW plans. Saved draft cards are not rewritten.
+    if (sourceDesignSurfaces.includes('logo') && sourceLogoTreatment === 'original') sourceLogoTreatment = 'recolor';
+    sourceLaceTreatment ??= laceTreatment !== 'automatic' ? laceTreatment : useAutomaticMix ? 'automatic' : laceTreatment;
+    sourceInnerTreatment ??= innerTreatment==='mirror_outer'?'mirror_outer':'end_wrap_only';
+    sourceDesignPriority ??= useAutomaticMix?'body-led':designPriority;
+    sourceSpatialGoal ??= useAutomaticMix?'open':spatialGoal;
+    const originals = snapshotMasterOriginals(sourceUploads);
     if (serviceReady === false) {
       setMessage('请在后台配置中转站 Base URL 和 API Key，随后即可自动生成。');
       return;
     }
+    const namingAccount = nameHistoryAccountRef.current;
     const nextBatch = batch + 1;
-    setBatch(nextBatch);
     const used = new Set(drafts.map((item) => item.fingerprint));
+    const usedGenerationNames = new Set(drafts.map((item) => item.generationTheme || item.name));
     let freshLibrary: LibraryEntry[];
     try { freshLibrary = await loadLibrary(true); } catch (error) {
+      if(!stillCurrent())return;
       setMessage(error instanceof Error ? error.message : '设计库读取失败'); setWorkflowState('idle'); return;
     }
+    if(!stillCurrent())return;
     const activeLibrary = freshLibrary.filter(
       (item) => item.status === 'active',
     );
-    // Versioned V2.x rows are release snapshots whose current requirements already
-    // live in the prompt hard rules. User-created live rules still append here.
+    const rulePolicy = resolveDesignRulePolicy(activeLibrary, 'generate');
     const liveRules = currentLiveRules(activeLibrary);
     const inspirationLibrary = activeLibrary.filter(
       (item) => item.category !== 'rule',
     );
-    const currentLeftOriginal = originals.find(item => item.viewId === 'left_outer')?.file || originals[0]?.file;
-    const comparableDrafts = drafts.filter((item) => {
-      const historicalOriginal = item.originals?.find(photo => photo.viewId === 'left_outer')?.file || item.originals?.[0]?.file;
-      return item.status === 'ready' && Boolean(item.imageUrl) && sameOriginalFile(historicalOriginal, currentLeftOriginal);
-    }).slice(0, 24);
-    let targetStructure: PhotoGroupSignal | undefined;
-    try { targetStructure = await analyzeTargetShoeStructure(originals); } catch { /* generation still reads the original images directly */ }
-    const historicalVisualMetrics = await Promise.allSettled(comparableDrafts.map(async item => ({
-      changeMask: await designChangeMask(currentLeftOriginal, item.imageUrl as string),
-      colorSignature: await designAccentColorSignature(item.imageUrl as string),
-    })));
-    designChangeMasks.current = historicalVisualMetrics.flatMap(result => result.status === 'fulfilled' ? [result.value.changeMask] : []);
-    designColorSignatures.current = historicalVisualMetrics.flatMap(result => result.status === 'fulfilled' ? [result.value.colorSignature] : []);
-    const recentlyUsedStyles = new Set(drafts.flatMap(item => item.primaryStyle ? [item.primaryStyle] : item.designStyle ? [item.designStyle.split(' · ')[0].replace(/（主）.*$/, '')] : []));
-    const recentlyUsedColorSources = new Set(drafts.flatMap(item => item.colorSourceKey ? [item.colorSourceKey] : []));
-    const recentlyUsedColorFamilies = new Set(comparableDrafts.flatMap(item => item.colorFamilyKey
-      ? [item.colorFamilyKey]
-      : item.designPalette
-        ? [colorDnaFamilyKey({ name: item.designPalette, colors: '' })]
-        : []));
-    const recentlyUsedCompositions = new Set(drafts.flatMap(item => item.compositionKey ? [item.compositionKey] : []));
-    const recentlyUsedReferenceKeys = new Set(drafts.flatMap(item => item.referenceKey ? [item.referenceKey] : []));
-    const stylePlan = buildBatchStylePlan(count, randomIndex, recentlyUsedStyles);
-    const supportingStylePlan = buildBatchSupportingStylePlan(stylePlan, randomIndex);
-    let baseColorAnalysis: ShoeBaseColorAnalysis = { tone: 'other', evidence: '由原图直接识别主色与辅助色' };
-    try { baseColorAnalysis = await analyzeShoeBaseColor(originals.find(item => item.viewId === 'left_outer')?.file || originals[0]?.file); } catch { /* the image model still reads the original directly */ }
+    try {
+      lockedLiveRuleReferences(rulePolicy);
+      const intentScope = resolveIntentScope(sourceDesignIntent, sourceDesignSurfaces, sourceLaceTreatment);
+      sourceDesignSurfaces = intentScope.surfaces;
+      if(DESIGN_REQUEST_REVISION>=148&&sourceReferenceChoice.startsWith('N')){
+        if(!selectedReferencePlan)throw new Error(`参考 ${sourceReferenceChoice} 的构图图片记录缺失，请重新选择该图。尚未调用生图。`);
+        if(!sourceDesignSurfaces.some(id=>id!=='logo'&&id!=='laces'))throw new Error('使用手选参考时，请至少选一个可承接参考配色的鞋身位置和实际材质。Logo 和鞋带按各自独立设置执行。');
+      }
+      const sidewallMaterials=sourceSurfaceMaterials?.sidewall||[];
+      const confirmedLeatherInset=Boolean(sourceManualPartMap?.version===2&&sourceManualPartMap.parts.some(part=>part.kind==='surface'&&part.surface==='sidewall'&&part.material==='leather'&&part.selected&&part.confirmed===true&&!part.candidate&&part.mask));
+      if (sourceDesignSurfaces.includes('sidewall') && !(sidewallMaterials.some(id=>id==='foam'||id==='rubber')||sidewallMaterials.includes('leather')&&confirmedLeatherInset||!sourceSurfaceMaterials&&sourceMaterials.some(id=>id==='foam'||id==='rubber'))) {
+        throw new Error('中底侧面须逐区确认实际泡棉或橡胶；独立非接地皮革嵌片须圈出真实范围并确认材质，不用鞋面皮革授权整侧墙。尚未调用生图。');
+      }
+      if (intentScope.keepLaces) sourceLaceTreatment = 'original';
+      const materialLaceIssue = laceMaterialActionIssue(sourceLaceTreatment, sourceMaterials, DESIGN_REQUEST_REVISION>=153?fixedLaceMaterialContext(sourceStructureProfile,sourceClosureSystem):undefined);
+      if (materialLaceIssue) throw new Error(materialLaceIssue);
+      if (markedLogo && !explicitLaceOnly && intentScope.keepLogo) throw new Error('本次文字范围与已勾选参与的 Logo 冲突，请统一要求。');
+      if (intentScope.keepLogo) sourceLogoTreatment = 'original';
+      if (replacesOriginalLogo(sourceDesignIntent)) throw new Error('Logo可以改色、渐变和表面效果，不能删除或用新图形替换原标本体。图形可安排在获准的周围鞋面。');
+      if (conflictsWithOriginalLogo(sourceDesignIntent, sourceDesignSurfaces.includes('logo') && sourceLogoTreatment !== 'original')) throw new Error('文字要求设计 Logo，但 Logo 未勾选或同时要求保留原样；请统一本次选择与要求。');
+      if (!sourceDesignSurfaces.some(id=>id!=='laces') && !explicitLaceOnly && !(!useAutomaticMix && sourceLaceTreatment!=='automatic' && laceTreatmentChangesSurface(sourceLaceTreatment))) throw new Error('请勾选一个实际可设计位置，或明确仅鞋带动作。');
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : '设计意图与选区冲突'); setWorkflowState('idle'); return;
+    }
+    const [structureResult,colorResult]=await Promise.allSettled([analyzeTargetShoeStructure(originals),analyzeShoeBaseColor(originals.find(item=>item.viewId==='left_outer')?.file||originals[0]?.file)]);
+    const targetStructure=structureResult.status==='fulfilled'?structureResult.value:undefined;
+    const baseColorAnalysis:ShoeBaseColorAnalysis=colorResult.status==='fulfilled'?colorResult.value:{tone:'other',evidence:'由原图直接识别主色与辅助色'};
+    if(!stillCurrent())return;
     const baseTone = baseColorAnalysis.tone;
-    const colorPlan = buildBatchColorPlan(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources, supportingStylePlan.map(styles => styles.map(style => style.name)), recentlyUsedColorFamilies);
-    const compositionPlan = buildBatchCompositionPlan(count, randomIndex, recentlyUsedCompositions, stylePlan.map(style => style.name));
-    const visualReferencePlan = buildBatchReferencePlan(inspirationLibrary, count, randomIndex, recentlyUsedReferenceKeys, stylePlan.map(style => style.name));
-    const seeds = Array.from({ length: count }, (_, index) => ({
+    const creativeFreedom = classifyCreativeFreedom(targetStructure, baseTone);
+    // Generate complete genomes first, then choose combinations as a whole.
+    // Recent saved palette evidence applies only a bounded soft reuse cost.
+    // It never bans a color, overrides an explicit lock, or rewrites an old draft.
+    const candidateCount = Math.min(120, Math.max(16, count * 4));
+    // Structure and the designer-approved candidate surfaces are fixed first.
+    // Later variables may use these surfaces but cannot reopen locked areas.
+    if (sourceLogoTreatment === 'echo' && sourceDesignSurfaces.includes('logo') && !sourceDesignSurfaces.some(id => ['forefoot','midfoot','quarter','toe','heel','sidewall'].includes(id))) {
+      setMessage('Logo 周围延伸需要已勾选且相容的周围表面。仅改原标时请选择改色／渐变／表面效果。');
+      setWorkflowState('idle');
+      return;
+    }
+    if (sourceOriginalLogoPlan?.marks.length && sourceDesignSurfaces.includes('logo') && sourceLogoTreatment !== 'original' && !markedLogo) {
+      setMessage('人工圈定的标识均设为原样。请逐项勾选要设计的非金属原标，或取消 Logo 设计位置。');
+      setWorkflowState('idle');
+      return;
+    }
+    const authorizedSurfaces = sourceDesignSurfaces.filter(id => id !== 'logo' || sourceLogoTreatment !== 'original');
+    const opportunityPool = buildBatchShoeOpportunityPlan(candidateCount, targetStructure, sourceMaterials, [], creativeFreedom, authorizedSurfaces, sourceSurfaceMaterials);
+    const stylePool = buildBatchStylePlan(candidateCount, randomIndex);
+    const supportingStylePool = buildBatchSupportingStylePlan(stylePool, randomIndex);
+    const referencePool = buildBatchReferencePlan(inspirationLibrary, candidateCount, randomIndex, new Set(), [], {surfaceDna:DESIGN_REQUEST_REVISION>=153});
+    const colorIntent = parseDesignIntentContract(sourceDesignIntent,DESIGN_REQUEST_REVISION>=147);
+    const recentPalettes: PaletteEvidence[] = [];
+    const recentMixes: AutomaticMixHistory[] = [];
+    const recentBodyKeys: string[] = [];
+    const recentExpressionFamilies: string[] = [];
+    const originalHashCache = new WeakMap<Blob, string>();
+    for (const item of drafts.slice(0,240)) {
+      if(recentPalettes.length<60) {
+        if(item.paletteContract) recentPalettes.push(item.paletteContract);
+        else if(item.designDna?.colors?.length) recentPalettes.push({structuredColors:item.designDna.colors});
+        else {
+          const known=colorDnaLibrary.find(color=>color.sourceKey===item.colorSourceKey);
+          const source=inspirationLibrary.find(entry=>'library:'+entry.id===item.colorSourceKey);
+          if(known)recentPalettes.push(known);
+          else if(source?.designDna?.colors?.length)recentPalettes.push({structuredColors:source.designDna.colors});
+        }
+      }
+      if(!item.imageUrl || item.status!=='ready')continue;
+      const oldOriginal = item.originals?.find(original => original.viewId === 'left_outer')?.file;
+      const oldHash = oldOriginal ? originalHashCache.get(oldOriginal) || await detailEvidenceHash(oldOriginal) : item.targetOriginalHash;
+      if (oldOriginal && oldHash) originalHashCache.set(oldOriginal, oldHash);
+      if (!targetOriginalHash || oldHash !== targetOriginalHash) continue;
+      if (item.designHypothesis?.bodyPlan && item.designHypothesis.layers) recentBodyKeys.push(primaryDesignCoreKey(item.designHypothesis) || JSON.stringify([item.designHypothesis.bodyPlan.executionKey, surfaceLayerExecutionKey(item.designHypothesis.layers)]));
+      if(recentExpressionFamilies.length<32 && item.designHypothesis) {
+        const family=executedExpressionFamily(item.designHypothesis);
+        if(family) {recentExpressionFamilies.push(family);recentExpressionFamilies.push(item.designHypothesis.layers?.some(layer=>layer.role==='primary' && layer.expressionKey?.startsWith('anime:') && layer.instruction.includes('二次元执行表达：'))?'anime-expression':'ordinary-expression');}
+      }
+      if(item.automaticMix) recentMixes.push({...item.automaticMix,laceTreatment:item.laceTreatment});
+    }
+    setMessage('正在准备配色与候选方案，页面可以继续操作…');
+    const colorPool = await buildBatchColorPlanAsync(Math.max(candidateCount, colorDnaLibrary.length + inspirationLibrary.length), baseTone, randomIndex, inspirationLibrary, new Set(), new Set(), new Set(), [], [], { palettes: recentPalettes }, { originalColorRole: colorIntent.originalColorRole });
+    if(!stillCurrent())return;
+    setMessage('配色已准备，正在组织本鞋的具体设计方案…');
+    const mixPicker=useAutomaticMix?createAutomaticMixPicker({randomIndex,recent:recentMixes.slice(0,16).reverse()}):undefined;
+    const candidateMixes=mixPicker?Array.from({length:candidateCount},()=>mixPicker.next({authorizedSurfaces:sourceDesignSurfaces,logoPreference:sourceLogoTreatment,innerPreference:sourceInnerTreatment,spatialGoal:sourceSpatialGoal,designPriority:sourceDesignPriority,intent:sourceDesignIntent,closureSystem:sourceClosureSystem,structureProfile:sourceStructureProfile,hasInnerOriginal:originals.some(item=>item.viewId==='left_inner')})):[];
+    let coherentCandidates: ReturnType<typeof buildCoherentDesignCandidates>;
+    try {
+      const shoeBrief = buildShoeDesignBrief({ signal: targetStructure, baseTone, baseEvidence: baseColorAnalysis.evidence, originalAccents:baseColorAnalysis.originalAccents,
+        selectedMaterials: sourceMaterials, surfaceMaterials:sourceSurfaceMaterials, authorizedSurfaces, intent: sourceDesignIntent, materialTreatments:DESIGN_REQUEST_REVISION>=147, laceMaterialPolicy:DESIGN_REQUEST_REVISION>=153?'fixed-support-v4153':undefined, requestedLaceTreatment: sourceLaceTreatment, designPriority:sourceDesignPriority, closureSystem:sourceClosureSystem, structureProfile:sourceStructureProfile, spatialGoal:sourceSpatialGoal });
+      shoeBrief.laceZones=sourceLaceZones; shoeBrief.requireLaceZones=true;
+      const candidateBriefs=candidateMixes.map(mix=>({...buildShoeDesignBrief({signal:targetStructure,baseTone,baseEvidence:baseColorAnalysis.evidence,originalAccents:baseColorAnalysis.originalAccents,selectedMaterials:sourceMaterials,surfaceMaterials:sourceSurfaceMaterials,authorizedSurfaces:sourceDesignSurfaces.filter(id=>id!=='logo'||mix.logoTreatment!=='original'),intent:sourceDesignIntent,materialTreatments:DESIGN_REQUEST_REVISION>=147,laceMaterialPolicy:DESIGN_REQUEST_REVISION>=153?'fixed-support-v4153':undefined,requestedLaceTreatment:sourceLaceTreatment,designPriority:mix.designPriority,closureSystem:sourceClosureSystem,structureProfile:sourceStructureProfile,spatialGoal:mix.spatialGoal}),automaticMix:mix,laceZones:sourceLaceZones,requireLaceZones:true}));
+      const referencePrograms=referenceProgramsData.programs as ReferenceDesignProgram[];
+      const selectedVariants=selectedReferencePlan
+        ? visualReferenceSources(referenceProgramsData.sourceMapping as unknown as SourceRelationVariant[],selectedReferencePlan.sourceId)
+        : [];
+      const selectedVariant=selectedVariants.find(variant=>variant.sourceId===selectedReferencePlan?.sourceId)||selectedVariants[0];
+      if(selectedReferencePlan&&!selectedVariant)throw new Error(`参考 ${selectedReferencePlan.sourceId} 的设计分析记录缺失，请刷新后重试。尚未调用生图。`);
+      const manualReference=selectedReferencePlan&&selectedVariant?{
+        source:selectedVariant,
+        ...(DESIGN_REQUEST_REVISION>=149?{diversify:true as const}:{}),
+        palette:selectedReferencePalette(selectedReferencePlan,referencePrograms.find(program=>selectedVariant.programIds.includes(program.id))?.palette.relationKeys),
+      }:undefined;
+      coherentCandidates = await buildCoherentDesignCandidatesAsync({
+        manualReference,
+        brief: shoeBrief, candidateBriefs, pickAutomaticLaceAction:mixPicker?((eligible,context)=>mixPicker.pickLace(eligible,context)):undefined, styles: stylePool, styleOptions: designStyleThemes, supportingStyles: supportingStylePool,
+        styleMeaning: name => styleExpressionDna(name)?.meaning || '',
+        styleExpression: styleExpressionDna, semanticLibrary: inspirationLibrary, libraryPlanning:DESIGN_REQUEST_REVISION>=153?'surface-dna-v4153':undefined, rulePolicy, recentPalettes, recentExpressionFamilies,
+        preferredCompositions: styleMeaningCompositionKeys, compositions: designCompositionIdentities,
+        opportunities: opportunityPool, forms: visualFormDnaLibrary, crafts: surfaceCraftLanguages,
+        colors: colorPool, references: referencePool, relationshipSources: referenceRelationshipsV420.relationships as RelationshipSource[], referencePrograms: [...referenceProgramsData.programs as ReferenceDesignProgram[], ...(sourceReferenceChoice==='free'?researchDnaPrograms:[])], includeEstablishedMethods: sourceReferenceChoice==='free', sourceVariants: (sourceReferenceChoice==='free'?referenceProgramsData.sourceMapping:visualReferenceSources(referenceProgramsData.sourceMapping as unknown as SourceRelationVariant[],sourceReferenceChoice)) as unknown as SourceRelationVariant[], grammarCapabilities: {...(referenceProgramsData as unknown as {grammarCapabilities?:Record<string,GrammarCapability>}).grammarCapabilities,...researchDnaCapabilities}, randomIndex,
+      });
+    } catch (error) {
+      if(!stillCurrent())return;
+      setMessage(error instanceof Error ? error.message : '无法形成满足当前要求的设计计划，本次尚未调用生图。');
+      setWorkflowState('idle');
+      return;
+    }
+    if(!stillCurrent())return;
+    const candidateLaceTreatments = coherentCandidates.map(item => item.laceTreatment);
+    const candidateStyles = coherentCandidates.map(item => item.style);
+    const candidateSupportingStyles = coherentCandidates.map(item => item.supportingStyles);
+    const candidateReferences = coherentCandidates.map(item => item.reference);
+    const candidateCompositions = coherentCandidates.map(item => item.composition);
+    const candidateOpportunities = coherentCandidates.map(item => item.opportunity);
+    const candidateSurfaceCrafts = coherentCandidates.map(item => item.surfaceCraft);
+    const candidateVisualForms = coherentCandidates.map(item => item.visualForm);
+    const candidateColors = coherentCandidates.map(item => item.color);
+    const candidateCreationModes = coherentCandidates.map(() => creativeCreationTrack(creativeFreedom, randomIndex));
+    const genomeCandidates: DesignGenomeCandidate[] = Array.from({ length: candidateCount }, (_, index) => ({
+      index,
+      automaticDecisionKey:candidateMixes[index]?JSON.stringify([candidateMixes[index].spatialGoal,candidateMixes[index].designPriority,candidateMixes[index].logoTreatment,candidateMixes[index].innerTreatment,candidateLaceTreatments[index]]):undefined,
+      coherenceScore: coherentCandidates[index].hypothesis.consistency.score,
+      explorationMode: coherentCandidates[index].hypothesis.explorationMode,
+      coherenceValid: coherentCandidates[index].hypothesis.consistency.valid,
+      coherenceKey: coherentCandidates[index].hypothesis.formalStrategy,
+      primaryDesignCoreKey: primaryDesignCoreKey(coherentCandidates[index].hypothesis),
+      primaryVisualFamilyKey: primaryVisualFamilyKey(coherentCandidates[index].hypothesis),
+      primaryPaletteFamily: coherentCandidates[index].hypothesis.manualReferenceAdaptation?.paletteFamily,
+      structuralColor:isPanelColorProgram(coherentCandidates[index].hypothesis.referenceProgram?.id),
+      lineDominant: lineDominantPlan(coherentCandidates[index].hypothesis, candidateCompositions[index]?.key || ''),
+      completeComic: isExecutedComicHandDrawn(coherentCandidates[index].hypothesis.layers),
+      bodyExecutionKey: JSON.stringify([coherentCandidates[index].hypothesis.bodyPlan?.executionKey, surfaceLayerExecutionKey(coherentCandidates[index].hypothesis.layers || [])]),
+      closurePathKey: coherentCandidates[index].hypothesis.lace?.attachment ? JSON.stringify(coherentCandidates[index].hypothesis.lace?.attachment?.path) : undefined,
+      primaryStyle: candidateStyles[index]?.name || '自由风格',
+      supportingStyles: candidateSupportingStyles[index]?.map(style => style.name) || [],
+      compositionKey: candidateCompositions[index]?.key || '',
+      visualFormKey: candidateVisualForms[index]?.key || '',
+      surfaceKey: candidateOpportunities[index]?.key || '',
+      referenceKey: candidateReferences[index] ? referenceSemanticKey(candidateReferences[index] as LibraryEntry) : 'no-reference',
+      colorKey: paletteFingerprint(candidateColors[index]).key,
+      paletteEvidence: paletteFingerprint(candidateColors[index]), recentPalettes: recentPalettes.map(paletteFingerprint),
+      chromaticHueCount: candidateColors[index] ? colorChromaticFamilyCount(candidateColors[index]) : 0,
+      makingKey: candidateSurfaceCrafts[index]?.key || '',
+      symbolKey: candidateCompositions[index]?.symbolMode || 'none',
+      logoRole: candidateCompositions[index]?.baseKey === 'logo-led-identity' || candidateCompositions[index]?.key.startsWith('logo-led-identity') ? 'primary' : 'follow',
+      laceTreatment: candidateLaceTreatments[index],
+      creationTrack: candidateCreationModes[index],
+      allowsColorOnly: Boolean(candidateCompositions[index]?.allowsColorOnly),
+      linkedSurfaceCount: 1 + (candidateOpportunities[index]?.continuationLabels.length || 0) + (candidateOpportunities[index]?.echoLabels.length || 0),
+      coverageKey: candidateOpportunities[index]?.coverageMode || '',
+      compositionCompatible: styleMeaningCompositionKeys(candidateStyles[index]?.name || '')
+        .includes(candidateCompositions[index]?.baseKey || candidateCompositions[index]?.key.split('::')[0] || ''),
+      authorityKey: candidateCreationModes[index] === 'anchored' && candidateReferences[index]
+        ? `reference:${referenceSemanticKey(candidateReferences[index] as LibraryEntry)}`
+        : `style:${candidateStyles[index]?.name || '自由风格'}`,
+    }));
+    const explicitLineMain = explicitLineMainRequest(sourceDesignIntent);
+    await yieldToInterface();
+    if(!stillCurrent())return;
+    const selectedGenomes = selectDesignGenomeCandidates(sourceManualPartMap?genomeCandidates.filter(g=>!manualPartExecutionIssues(coherentCandidates[g.index].hypothesis,sourceManualPartMap!).length):genomeCandidates, count, creativeFreedom, randomIndex, recentBodyKeys, { explicitLineMain });
+    if (selectedGenomes.length < count) {
+      setMessage('当前原鞋与选区没有足够的非线条主设计方案；尚未调用生图。请核对原鞋实体可设计面，或明确要求以线条为主。');
+      setWorkflowState('idle');
+      return;
+    }
+    if(useAutomaticMix) for(let end=selectedGenomes.length-1;end>0;end--){const at=randomIndex(end+1);[selectedGenomes[end],selectedGenomes[at]]=[selectedGenomes[at],selectedGenomes[end]];}
+    await yieldToInterface();
+    if(!stillCurrent())return;
+    if (sourceLaceTreatment !== 'automatic' && sourceLaceTreatment !== 'original'
+      && selectedGenomes.some(genome => candidateLaceTreatments[genome.index] !== sourceLaceTreatment)) {
+      setMessage('所选鞋带动作与本稿的闭合系统、固定条件或文字要求不相容。请核对鞋带和固定孔设置，本次尚未调用生图。');
+      setWorkflowState('idle');
+      return;
+    }
+    let selectedHypotheses: DesignHypothesis[];
+    const subjectOptions = { seed: `${targetOriginalHash}:${nextBatch}`, themes: selectedGenomes.map(genome => `${candidateStyles[genome.index]?.name || ''}；${styleExpressionDna(candidateStyles[genome.index]?.name || '')?.meaning || ''}`) };
+    try { selectedHypotheses = compilePanelAccentsBatch(compileSurfaceGraphicComposition(compileIllustratedSubjects(compilePixelSubjects(
+      selectedGenomes.map(genome => coherentCandidates[genome.index].hypothesis).map(compileReferenceTransfer),
+      subjectOptions,
+    ),subjectOptions), {shoeIntegrated:true,layered:targetStructure?.silhouette?.candidate==='technical_layered', structureProfile:sourceStructureProfile}).map(hypothesis=>compileDesignExecutionPlan({...hypothesis,openStyleRequest:{intent:sourceDesignIntent,materials:sourceMaterials}})),{materials:sourceMaterials,randomIndex,themes:subjectOptions.themes}).map((hypothesis,index)=>compileDesignExecutionPlan(compileWholeShoeDesign(hypothesis,sourceMaterials,candidateColors[selectedGenomes[index].index],sourceSurfaceMaterials))).map(hypothesis=>DESIGN_REQUEST_REVISION>=139?compileOriginalLaceMethod(hypothesis,targetOriginalHash!,DESIGN_REQUEST_REVISION>=153?fixedLaceMaterialContext(sourceStructureProfile,sourceClosureSystem):undefined):hypothesis).map((hypothesis,index)=>compileOriginalComponentPlan(hypothesis,{materials:sourceMaterials,color:candidateColors[selectedGenomes[index].index],surfaceMaterials:sourceSurfaceMaterials})).map(hypothesis=>compileConcreteSurfaceExecution(hypothesis,sourceManualPartMap,Boolean(sourceManualPartMap?.flow||sourcePositionSelection),sourcePositionSelection,DESIGN_REQUEST_REVISION)).map(hypothesis => ({...hypothesis,surfaceIdentityLock:true as const}));
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : '设计层与原件范围未能对应，尚未调用生图。');
+      setWorkflowState('idle');
+      return;
+    }
+    await yieldToInterface();
+    if (!stillCurrent() || nameHistoryAccountRef.current !== namingAccount) return;
+    // Reserve display names only after creative selection. No extra random draw or planner input.
+    const namingHistory = normalizeNameHistory(designNameHistoryRef.current);
+    const usedNames = new Set([...(namingHistory.status === 'compatible' ? namingHistory.history.names : []), ...nameReservationsRef.current, ...draftsRef.current.map(item => item.name), ...freshLibrary.filter(item => item.category === 'historical').map(item => item.name)]);
+    nameReservationsRef.current = usedNames;
+    let seeds: (Draft & { originals: OriginalPhoto<File>[] })[];
+    try {
+      const makeSeed = (genome: DesignGenomeCandidate, index: number, hypothesis: DesignHypothesis) => ({
+      targetOriginalHash,
+      originalLogoPlan: sourceOriginalLogoPlan,
+      originalPartMap:sourceManualPartMap,
+      positionSelection:sourcePositionSelection,
       ...draftSeed(
         index,
         nextBatch,
         used,
+        usedNames,
         inspirationLibrary,
         sourceMaterials,
+        authorizedSurfaces,
         materialCatalog,
         liveRules,
         targetStructure,
-        stylePlan[index],
-        supportingStylePlan[index],
-        colorPlan[index],
+        candidateStyles[genome.index],
+        candidateSupportingStyles[genome.index],
+        candidateColors[genome.index],
         baseTone,
-        visualReferencePlan[index],
-        compositionPlan[index],
+        candidateReferences[genome.index],
+        candidateCompositions[genome.index],
+        candidateOpportunities[genome.index],
+        undefined,
+        candidateSurfaceCrafts[genome.index],
+        candidateVisualForms[genome.index],
         baseColorAnalysis.evidence,
+        sourceDesignIntent,
+        candidateCreationModes[genome.index],
+        creativeFreedom,
+        candidateMixes[genome.index]?.logoTreatment || (sourceLogoTreatment === 'automatic' ? 'recolor' : sourceLogoTreatment),
+        candidateLaceTreatments[genome.index],
+        candidateMixes[genome.index]?.innerTreatment || (sourceInnerTreatment==='automatic'?'end_wrap_only':sourceInnerTreatment),
+        hypothesis,
+        usedGenerationNames,
       ),
+      ...(DESIGN_REQUEST_REVISION>=139?{clientBuild:`V4.${DESIGN_REQUEST_REVISION}`,referenceInputPolicy:sourceReferenceChoice==='free'||(DESIGN_REQUEST_REVISION>=149&&selectedReferencePlan)?'relationship-only-v482' as const:VISUAL_REFERENCE_POLICY}:sourcePositionSelection?{clientBuild:'V4.138'}:sourceManualPartMap?.flow?{clientBuild:'V4.137'}:{}),
+      ...(selectedReferencePlan?{referenceImagePlan:selectedReferencePlan}:{}),
       originals,
-    }));
-    const previousAvoid = drafts
-      .slice(0, 40)
-      .map(draftAvoidanceSummary)
-      .join(' | ');
-    setDrafts((current) => [...seeds, ...current]);
+      });
+      seeds = selectedGenomes.map((genome, index) => makeSeed(genome, index, selectedHypotheses[index]));
+      if(DESIGN_REQUEST_REVISION>=139)for(const seed of seeds){if(!seed.designSurfaceIds?.some(id=>!['logo','laces'].includes(id))){seed.referenceInputPolicy='relationship-only-v482';continue;}if(sourceReferenceChoice!=='free'&&!seed.referenceImagePlan)throw Error('当前参考方向没有可用的完整构图图片，请换一张适配参考或明确选择自由创作；未调用生图。');}
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : '名称生成未完成，请稍后重试。');
+      setWorkflowState('idle');
+      return;
+    }
+    const allocatedBodyCores=new Set(recentBodyKeys);
+    for(const draft of seeds) {
+      const core=draft.designHypothesis && primaryDesignCoreKey(draft.designHypothesis);
+      if(!core) continue;
+      if(allocatedBodyCores.has(core) && !draft.diversityKey?.includes('不计作新的鞋身构图')) draft.diversityKey=(draft.diversityKey||'')+'｜当前相容候选的主构图已用，辅层或换色不计作新的鞋身构图';
+      allocatedBodyCores.add(core);
+    }
+    if (!seeds.length) { setMessage('没有满足当前设计合同的候选，本次尚未调用生图。'); setWorkflowState('idle'); return; }
+    setBatch(nextBatch);
+    recordDesignNames(seeds.map(item => item.name));
+    replaceDrafts((current) => [...seeds, ...current]);
     setActiveId(seeds[0].id);
-    setMessage(`GPT 正在创作 ${count} 款独立主题；慢速模型单张可能需要 3–15 分钟，请保持页面打开，可先查看已完成的设计。`);
+    setMessage(generationKind === 'independent'
+      ? 'GPT 正在根据你写下的想法生成 3 款不同方案；三款保留同一核心要求，并变化辅助配色、构图和细节。'
+      : `GPT 正在创作 ${count} 款独立主题；慢速模型单张可能需要 3–15 分钟，请保持页面打开，可先查看已完成的设计。`);
     const pending = [...seeds];
-    const outcomes = { completed: 0, failed: 0 };
+    const outcomes = { completed: 0, failed: 0, regionWarnings: 0 };
     const transientRecoveryAttempts = new Map<string, number>();
+    const acceptedThumbnails: Array<{ name: string; signature: DesignChangeSignature }> = [];
+    let thumbnailReviewQueue: Promise<unknown> = Promise.resolve();
     async function worker() {
       while (pending.length) {
         if (!(await waitWhilePaused())) return;
@@ -3282,95 +5588,112 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           continue;
         }
         const [seed] = pending.splice(availableIndex, 1);
-        const siblingAvoid = seeds
-          .filter((item) => item.id !== seed.id)
-          .map(draftAvoidanceSummary)
-          .join(' | ');
-        const avoid = [previousAvoid, siblingAvoid].filter(Boolean).join(' | ');
         updateDraft(seed.id, (item) => ({ ...item, status: 'generating', failureKind: undefined, failureMessage: undefined }));
         try {
-          const plan = planDesignImages('master', seed.originals);
+          const designReference = await masterReferenceFile(seed);
+          const laceMethodGuide = await prepareLaceMethodGuide(seed);
+          const plan = await withManualPartEvidence(planDesignImages('master', seed.originals, undefined, undefined, 'left_outer', undefined, designReference, undefined, laceMethodGuide),seed.originalPartMap,seed.originals.find(p=>p.viewId==='left_outer')?.file,undefined,undefined,seed.designHypothesis?.concreteSurfacePlan?.partExecution);
           let image = await callDesignApiWithGeometry(
             {
               ...plan.fields,
               mode: 'master',
-              theme: seed.name,
-              styleDirective: draftStyleDirective(seed),
+              concreteSurfaceVersion:seed.designHypothesis?.concreteSurfacePlan?'concrete-v1':'',
+              clientBuild: seed.clientBuild || '', referenceInputPolicy: seed.referenceInputPolicy || '',...newMasterSourceFields(seed),
+              laceMaterialSelections: JSON.stringify(seed.laceMaterialSelections || []),
+          materialDirective: seed.materialDirective || '',
+          originalComponentPlan: JSON.stringify(seed.designHypothesis?.originalComponentPlan || null),
+          ...logoPlanRequestFields(seed),
+          ...positionPlanRequestFields(seed),
+              theme: seed.generationTheme || seed.name,
+          styleDirective: draftStyleDirective(seed),
+          designSurfaceSelection: JSON.stringify(seed.designSurfaceIds || initialDesignSurfaceIds),
+          logoTreatment: seed.logoTreatment || 'original',
+              laceTreatment: seed.laceTreatment || 'original',
+              laceAttachment: JSON.stringify(seed.laceAttachment || null),
+              laceDesignNeed: JSON.stringify(seed.laceDesignNeed || null),
+              laceEntityPlan: JSON.stringify(seed.laceEntityPlan || null),
               dna: runtimeDesignDna(seed.dna, freshLibrary),
               angle: '左鞋外侧主图',
               targetView: 'left_outer',
               nonce: `${seed.nonce}-${creativeNonce()}`,
-              avoid,
+              avoid: '',
             },
             plan.files,
           );
           try {
-            let [signature, changeMask, colorSignature] = await Promise.all([
-              exactImageSignature(image),
-              designChangeMask(plan.files[0], image),
-              designAccentColorSignature(image),
-            ]);
-            let visuallyRepeated = designChangeMasks.current.some(existing => changeMaskSimilarity(existing, changeMask) >= 0.64);
-            let colorRepeated = designColorSignatures.current.some(existing => colorDistributionSimilarity(existing, colorSignature) >= 0.94);
-            let weakExpressiveDraft = !seed.compositionKey?.startsWith('minimal-precision') && changeMaskCoverage(changeMask) < 0.075;
-            for (let qualityAttempt = 0; qualityAttempt < 2 && (weakExpressiveDraft || visuallyRepeated || colorRepeated); qualityAttempt++) {
-              reportDesignProgress(
-                { theme: seed.name },
-                weakExpressiveDraft
-                  ? `成图变化过小，未达到主设计动作，正在进行第 ${qualityAttempt + 1} 次差异化重做`
-                  : visuallyRepeated
-                    ? `成图与本鞋历史／本批方案的构图落位近似，正在进行第 ${qualityAttempt + 1} 次差异化重做`
-                    : `成图与本鞋历史／本批方案的综合色彩关系近似，正在进行第 ${qualityAttempt + 1} 次差异化重做`,
-              );
+            let signature = await exactImageSignature(image);
+            let exactRepeated = imageSignatures.current.has(signature);
+            if (exactRepeated) {
+              reportDesignProgress({ theme: seed.name }, '检测到完全相同的图片，正在重新生成一次。');
               try {
-                const qualityReason = weakExpressiveDraft
-                  ? 'REJECTED QUALITY ATTEMPT: the previous result changed too little and looked nearly original. Enlarge and fully execute the assigned hero move, support relationship and close detail on eligible solid surfaces.'
-                  : visuallyRepeated
-                    ? 'REJECTED COMPOSITION DUPLICATE: the changed-region footprint repeated this shoe\'s earlier drafts. Do not trace or recolor the support cage as the default solution. Move the hero to a different eligible non-cage surface or sidewall, rebuild the spatial topology, negative space, direction, scale jump, edge behavior and density rhythm, and keep the cage original except where the new hero physically crosses it.'
-                    : 'REJECTED COLOR-FAMILY DUPLICATE: the visible result repeated the earlier olive/khaki/orange/gold-like relationship or another previously used hue family. Abandon that repeated family and derive a visibly different dominant/support/accent relationship from the assigned multi-style palette. Role exchange alone is insufficient.';
                 const replacementImage = await callDesignApiWithGeometry(
                   {
                     ...plan.fields,
                     mode: 'master',
-                    theme: seed.name,
+                    concreteSurfaceVersion:seed.designHypothesis?.concreteSurfacePlan?'concrete-v1':'',
+              clientBuild: seed.clientBuild || '', referenceInputPolicy: seed.referenceInputPolicy || '',...newMasterSourceFields(seed),
+                    laceMaterialSelections: JSON.stringify(seed.laceMaterialSelections || []),
+          materialDirective: seed.materialDirective || '',
+          originalComponentPlan: JSON.stringify(seed.designHypothesis?.originalComponentPlan || null),
+          ...logoPlanRequestFields(seed),
+          ...positionPlanRequestFields(seed),
+                    theme: seed.generationTheme || seed.name,
                     styleDirective: draftStyleDirective(seed),
+                    designSurfaceSelection: JSON.stringify(seed.designSurfaceIds || initialDesignSurfaceIds),
+                    logoTreatment: seed.logoTreatment || 'original',
+                    laceTreatment: seed.laceTreatment || 'original',
+              laceAttachment: JSON.stringify(seed.laceAttachment || null),
+              laceDesignNeed: JSON.stringify(seed.laceDesignNeed || null),
+              laceEntityPlan: JSON.stringify(seed.laceEntityPlan || null),
                     dna: runtimeDesignDna(seed.dna, freshLibrary),
                     angle: '左鞋外侧主图',
                     targetView: 'left_outer',
-                    nonce: `${seed.nonce}-quality-${qualityAttempt + 1}-${creativeNonce()}`,
-                    avoid: [avoid, qualityReason].filter(Boolean).join(' | '),
+                    nonce: `${seed.nonce}-exact-duplicate-${creativeNonce()}`,
+                    avoid: 'EXACT IMAGE DUPLICATE: return a new realization of the assigned complete genome while keeping every physical boundary and material rule.',
                   },
                   plan.files,
                 );
-                const replacementMetrics = await Promise.all([
-                  exactImageSignature(replacementImage),
-                  designChangeMask(plan.files[0], replacementImage),
-                  designAccentColorSignature(replacementImage),
-                ]);
                 image = replacementImage;
-                [signature, changeMask, colorSignature] = replacementMetrics;
-                visuallyRepeated = designChangeMasks.current.some(existing => changeMaskSimilarity(existing, changeMask) >= 0.64);
-                colorRepeated = designColorSignatures.current.some(existing => colorDistributionSimilarity(existing, colorSignature) >= 0.94);
-                weakExpressiveDraft = !seed.compositionKey?.startsWith('minimal-precision') && changeMaskCoverage(changeMask) < 0.075;
+                signature = await exactImageSignature(replacementImage);
+                exactRepeated = imageSignatures.current.has(signature);
               } catch {
-                reportDesignProgress({ theme: seed.name }, '自动差异化重做未返回，已保留当前成图，避免整款丢失。');
-                break;
+                reportDesignProgress({ theme: seed.name }, '完全重复图片的单次重生未返回，已保留当前成图，避免整款丢失。');
               }
             }
             imageSignatures.current.add(signature);
-            designChangeMasks.current.push(changeMask);
-            designColorSignatures.current.push(colorSignature);
-            if (visuallyRepeated || colorRepeated)
-              reportDesignProgress({ theme: seed.name }, '连续差异化重做后仍与本鞋历史方案接近，已明确标记，请勿作为独立设计采用。');
+            if (exactRepeated)
+              reportDesignProgress({ theme: seed.name }, '单次重生后仍是完全相同图片，已展示供人工判断。');
           } catch {
-            reportDesignProgress({ theme: seed.name }, '成图已直接展示；浏览器未能完成批次相似度比较，请人工判断。');
+            reportDesignProgress({ theme: seed.name }, '成图已直接展示；浏览器未能完成完全重复检查。');
           }
+          const review = thumbnailReviewQueue.then(async () => {
+            let thumbnailReview: Draft['thumbnailReview'] = { status: 'unchecked' };
+            const original = seed.originals.find(photo => photo.viewId === 'left_outer')?.file;
+            if (!original) return thumbnailReview;
+            let currentSignature: DesignChangeSignature | undefined;
+            try { currentSignature = await thumbnailChangeSignature(original, image); } catch { /* preserve the image when local review cannot run */ }
+            if (!currentSignature) return thumbnailReview;
+            const closest = () => acceptedThumbnails
+              .map(item => ({ ...item, score: designChangeSimilarity(currentSignature!, item.signature) }))
+              .sort((left, right) => right.score - left.score)[0];
+            const match = closest();
+            if (match && isRepeatedThumbnailComposition(currentSignature, match.signature)) {
+              thumbnailReview = { status: 'similar', matchedName: match.name };
+              reportDesignProgress({ theme: seed.name }, `与“${match.name}”缩略图构图仍接近，已标记为待人工审稿，不能仅凭换色视作独立方案。`);
+            } else thumbnailReview = { status: 'distinct' };
+            acceptedThumbnails.push({ name: seed.name, signature: currentSignature });
+            return thumbnailReview;
+          });
+          thumbnailReviewQueue = review.catch(() => undefined);
+          const thumbnailReview = await review;
+          const regionImageReview=Number((seed.clientBuild||'').replace('V4.',''))>=135&&seed.originalPartMap?await reviewSelectedRegionImage(seed.originals.find(p=>p.viewId==='left_outer')!.file,image,seed.originalPartMap):undefined;
+          if(regionImageReview?.regions.some(r=>r.status==='no-visible-change'))outcomes.regionWarnings++;
           if (
             deletedDraftIds.current.has(seed.id) ||
             runStateRef.current === 'ended'
           )
             continue;
-          updateDraft(seed.id, (item) => {
+          await updateDraftDurably(seed.id, (item) => {
             const views = [...item.views],
               viewStatus = [...item.viewStatus];
             views[0] = image;
@@ -3379,6 +5702,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             return {
               ...item,
               imageUrl: image,
+              thumbnailReview,
+              regionImageReview,
               views,
               viewStatus,
               boundaryChecks,
@@ -3387,12 +5712,23 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               failureMessage: undefined,
             };
           });
+          void recordDiversityUsage([
+            { dimension: 'primary-style', key: seed.primaryStyle },
+            ...(seed.supportingStyles || []).map(key => ({ dimension: 'supporting-style', key })),
+            { dimension: 'style-combination', key: seed.primaryStyle ? styleCombinationKey(seed.primaryStyle, seed.supportingStyles || []) : undefined },
+            { dimension: 'color-source', key: seed.colorSourceKey },
+            { dimension: 'color-family', key: seed.colorFamilyKey },
+            { dimension: 'color-relation', key: seed.colorRelationKey },
+            { dimension: 'composition', key: seed.compositionKey?.split('::')[0] },
+            { dimension: 'reference', key: seed.referenceKey },
+          ]);
           outcomes.completed++;
         } catch (error) {
           const text = error instanceof Error ? error.message : '生成失败';
           const failureKind = classifyGenerationFailure(text);
           const recoveryAttempts = transientRecoveryAttempts.get(seed.id) || 0;
           if (
+            !(error instanceof RelayGenerationError) &&
             (failureKind === 'service_busy' || failureKind === 'connection') &&
             recoveryAttempts < 1 &&
             runStateRef.current !== 'ended' &&
@@ -3412,11 +5748,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         }
       }
     }
-    await Promise.all([worker(), worker()]);
+    const workers = Math.min(2, pending.length);
+    await Promise.all(Array.from({ length: workers }, () => worker()));
+    if(!stillCurrent())return;
     const unfinishedIds = new Set(pending.map((item) => item.id));
     if (unfinishedIds.size) {
       outcomes.failed += unfinishedIds.size;
-      setDrafts((current) =>
+      replaceDrafts((current) =>
         current.map((item) =>
           unfinishedIds.has(item.id) ? { ...item, status: 'error' } : item,
         ),
@@ -3425,75 +5763,200 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     generationStarted.current = false;
     if (runStateRef.current !== 'ended') {
       setWorkflowState('idle');
-      setMessage(
-        outcomes.failed
+      setMessage(generationKind === 'independent'
+        ? outcomes.failed
+          ? `独立设计已完成 ${outcomes.completed}/3 款，失败稿可在设计稿中单独点击“重试”。`
+          : '3 款独立设计已生成完成，不影响批次自动生成设置。'
+        : outcomes.failed
           ? `本批已完成 ${outcomes.completed}/${count} 款，${outcomes.failed} 款可单独点击“重试”。`
-          : `本批 ${outcomes.completed}/${count} 款主图已全部生成完成。`,
+          : outcomes.regionWarnings?`本批已返回 ${outcomes.completed}/${count} 款；${outcomes.regionWarnings} 款有选区未见明确变化，已标记为疑似未落实，请先核对。`:`本批 ${outcomes.completed}/${count} 款主图已全部生成完成；五视图将在你选中满意主图并主动生成时开始。`,
       );
     }
   }
 
   async function ensureViews(draft: Draft) {
+    if (fiveViewRuns.current.has(draft.id)) return;
+    fiveViewRuns.current.add(draft.id);setViewTaskCount(fiveViewRuns.current.size);
+    const owned = new Set<number>();
+    try { await ensureViewsUnlocked(draft, owned); }
+    finally {
+      updateDraft(draft.id, item => ({ ...item, viewStatus: settleViewRun(item.viewStatus, owned) }));
+      fiveViewRuns.current.delete(draft.id);setViewTaskCount(fiveViewRuns.current.size);
+    }
+  }
+
+  async function ensureViewsUnlocked(draft: Draft, owned: Set<number>) {
+    const current = draftsRef.current.find(item => item.id === draft.id);
+    if (!current) return;
+    draft = current;
     if (!draft.imageUrl) return;
-    if (!isCurrentDraft(draft.viewVersion) || !draft.originals || !validOriginalSet(draft.originals)) {
-      setMessage('该旧稿未记录至少四个原鞋角度依据，不能直接套用当前上传照片。已有图片仍可下载，请用新版四张或五张原鞋新建一批。');
+    if (!draft.originals || !validOriginalSet(draft.originals)) {
+      setMessage(fiveViewOriginalsNotice(draft.originals||[])+' 请在左侧上传后点击“补充本款五视图原图”，已有主图仍保留。');
       return;
     }
+    const upgraded = await upgradeFiveViewDraft(draft);
+    if (!upgraded) {
+      setMessage('该早期旧稿无法确认第二张是左内侧还是右外侧，不能强行迁移；请为这款鞋重新提供正确的左内侧原图。');
+      return;
+    }
+    draft = upgraded;
+    const boundOriginals = draft.originals;
+    const masterImageUrl = draft.imageUrl;
+    if (!boundOriginals || !masterImageUrl) return;
+    const lockedOriginals: OriginalPhoto<File>[] = boundOriginals;
+    if (draft.boundaryChecks?.[0] === 'failed') { setMessage('左外侧已标记细节不一致，请先返修或重新核对；不会把它继续传播到其他角度。'); return; }
     const needsLeftInner = leftInnerNeedsRendering(draft.dna);
-    const providedIds = new Set(draft.originals.map(photo => photo.viewId));
+    const policy = draftInnerPolicy(draft);
+    const shouldRenderLeftInner = (policy !== 'none' && needsLeftInner) || hasLaceTransfer(draft);
+    const sourceKey = innerSourceKey(await exactImageSignature(masterImageUrl), policy, masterRevisionOf(draft));
+    const innerReady = readyInnerDesign({ image: draft.views[1], status: draft.viewStatus[1], sourceKey: draft.innerDesignSourceKey }, sourceKey);
+    const sourceSnapshot = { master: masterImageUrl, policy, revision: masterRevisionOf(draft) };
+    function sourcesCurrent(inner?: string) {
+      const current = draftsRef.current.find(item => item.id === draft.id);
+      return current && viewSourcesStillCurrent({ ...sourceSnapshot, inner }, { master: current.imageUrl, policy: draftInnerPolicy(current), inner: current.views[1], innerStatus: current.viewStatus[1], masterStatus: current.viewStatus[0], revision: masterRevisionOf(current) });
+    }
+    if (!sourcesCurrent()) return;
+    const providedIds = new Set(lockedOriginals.map(photo => photo.viewId));
     const missing = [1, 4, 2, 3].filter(
       (index) => providedIds.has(finishedViews[index].originalId) && draft.viewStatus[index] !== 'generating' && (
         !draft.views[index]
         || draft.viewStatus[index] === 'error'
-        || (index === 1 && needsLeftInner && draft.leftInnerMode !== 'generated')
+        || !innerReady
       ),
     );
     if (!missing.length) return;
     const masterFile = await dataUrlToFile(
-      draft.imageUrl,
+      masterImageUrl,
       `${draft.id}-master.png`,
     );
-    for (const index of missing) {
-      const plan = planDesignImages('view', draft.originals, masterFile, undefined, finishedViews[index].id);
-      if (!(await waitForDraft(draft.id))) return;
+    async function generateView(index: number, designedInnerFile?: File, innerSnapshot?: string) {
+      if (!(await waitForDraft(draft.id)) || !sourcesCurrent(innerSnapshot)) return false;
+      if (index >= 2) {
+        const latest = draftsRef.current.find(item => item.id === draft.id);
+        const blocked = latest ? await upstreamOriginalDetailGate(latest, () => draftsRef.current.find(item => item.id === latest.id)) : '设计稿已不存在';
+        if (blocked) { setMessage(`${blocked}，已暂停后跟、45°和俯视。请修复明确失败的来源图后继续；已有草稿仍可下载。`); return false; }
+      }
+      if (!sourcesCurrent(innerSnapshot)) return false;
+      const target = finishedViews[index].id;
+      const plan = planDesignImages(
+        'view',
+        lockedOriginals,
+        masterFile,
+        undefined,
+        target,
+        ['pair_heels', 'pair_45', 'pair_top'].includes(target) ? designedInnerFile : undefined,
+      );
+      owned.add(index);
       updateDraft(draft.id, (item) => {
         const state = [...item.viewStatus];
         state[index] = 'generating';
-        return { ...item, viewStatus: state };
+        const viewFailureMessages = [...(item.viewFailureMessages || [])];
+        viewFailureMessages[index] = undefined;
+        return { ...item, viewStatus: state, viewFailureMessages, innerDesignSourceKey: index === 1 ? undefined : item.innerDesignSourceKey };
       });
       try {
-        if (index === 4) setMessage(`“${draft.name}”正在优先生成整双鞋俯视图；成图返回后会直接展示，由你人工检查。`);
         const image = await callDesignApiWithGeometry(
           {
             ...plan.fields,
             mode: 'view',
-            theme: draft.name,
+            clientBuild: Number((draft.clientBuild || '').replace('V4.', '')) >= 119 ? draft.clientBuild || '' : '',
+            protectedBoundaryVersion:'R4',
+            theme: draft.generationTheme || draft.name,
             styleDirective: '',
             dna: '',
+            innerDesignMode: draftInnerPolicy(draft),
+            ...viewMasterDesignFields(draft),
             angle: draftViewLabels(draft.viewVersion)[index],
-            targetView: finishedViews[index].id,
-            nonce: `${draft.nonce}-${finishedViews[index].id}-${creativeNonce()}`,
+            targetView: target,
+            nonce: `${draft.nonce}-${target}-${creativeNonce()}`,
           },
           plan.files,
         );
-        if (!(await waitForDraft(draft.id))) return;
-        updateDraft(draft.id, (item) => {
-          const views = [...item.views],
-            state = [...item.viewStatus];
+        if (!(await waitForDraft(draft.id)) || !sourcesCurrent(innerSnapshot)) return false;
+        if (index >= 2) { const latest = draftsRef.current.find(item => item.id === draft.id); if (!latest || await upstreamOriginalDetailGate(latest, () => draftsRef.current.find(item => item.id === latest.id))) { setMessage('上游原鞋细节核对已失效，未采用这张在途结果。'); return false; } }
+        if (!sourcesCurrent(innerSnapshot)) return false;
+        await updateDraftDurably(draft.id, (item) => {
+          const views = [...item.views], state = [...item.viewStatus];
           views[index] = image;
           state[index] = 'ready';
           const boundaryChecks = resetBoundaryChecks(item.boundaryChecks, index);
-          return { ...item, views, viewStatus: state, leftInnerMode: index === 1 ? 'generated' : item.leftInnerMode, boundaryChecks };
+          return { ...item, views, viewStatus: state, leftInnerMode: index === 1 ? 'generated' : item.leftInnerMode, innerDesignSourceKey: index === 1 ? sourceKey : item.innerDesignSourceKey, boundaryChecks };
         });
+        owned.delete(index);
+        return true;
       } catch (error) {
-        setMessage(error instanceof Error ? error.message : '五视角生成失败');
+        if (!sourcesCurrent(innerSnapshot)) return false;
+        const failure = error instanceof Error ? error.message : '五视角生成失败';
+        setMessage(`${finishedViews[index].label}：${failure}`);
         updateDraft(draft.id, (item) => {
           const state = [...item.viewStatus];
           state[index] = 'error';
-          return { ...item, viewStatus: state };
+          const viewFailureMessages = [...(item.viewFailureMessages || [])];
+          viewFailureMessages[index] = failure;
+          return { ...item, viewStatus: state, viewFailureMessages };
         });
+        owned.delete(index);
+        return false;
       }
     }
+    if (missing.includes(1)) {
+      // Any changed or failed medial state invalidates every dependent image.
+      await updateDraftDurably(draft.id, item => ({ ...item,
+        views: item.views.map((image, index) => index >= 2 ? undefined : image),
+        viewStatus: item.viewStatus.map((status, index) => index >= 2 ? 'waiting' : status),
+        boundaryChecks: (item.boundaryChecks || Array(5).fill('pending')).map((check, index) => index >= 1 ? 'pending' : check),
+        innerDesignSourceKey: undefined,
+      }));
+      if (!shouldRenderLeftInner) {
+        const original = lockedOriginals.find(photo => photo.viewId === 'left_inner')?.file;
+        if (!original) return;
+        const image = await fileToDataUrl(original);
+        if (!sourcesCurrent()) return;
+        await updateDraftDurably(draft.id, item => {
+          const views = [...item.views], viewStatus = [...item.viewStatus];
+          views[1] = image; viewStatus[1] = 'ready';
+          return { ...item, views, viewStatus, leftInnerMode: 'original', innerDesignSourceKey: sourceKey };
+        });
+      } else {
+        setMessage(`“${draft.name}”正在先确定左内侧设计；后续角度将统一读取这张有效定稿。`);
+        if (!await generateView(1)) {
+          const failed = draftsRef.current.find(item => item.id === draft.id)?.viewFailureMessages?.[1];
+          setMessage(failed ? `左内侧生成失败：${failed}；后跟、45°和俯视已暂停。` : '左内侧定稿未完成，已暂停后跟、45°和俯视图；旧图不会作为设计来源。');
+          return;
+        }
+      }
+    }
+    const latestDraft = draftsRef.current.find(item => item.id === draft.id);
+    const innerImage = readyInnerDesign({ image: latestDraft?.views[1], status: latestDraft?.viewStatus[1], sourceKey: latestDraft?.innerDesignSourceKey }, sourceKey);
+    const reviewBlocked = latestDraft ? await upstreamOriginalDetailGate(latestDraft, () => draftsRef.current.find(item => item.id === latestDraft.id)) : '设计稿已不存在';
+    if (reviewBlocked) {
+      setMessage(`${reviewBlocked}。已保留左内侧结果并暂停其余角度；修复明确失败的来源图后可继续。`);
+      return;
+    }
+    const designedInnerFile = innerImage
+      ? await dataUrlToFile(innerImage, `${draft.id}-designed-left-inner.png`)
+      : undefined;
+    if (!designedInnerFile || !sourcesCurrent(innerImage)) {
+      setMessage('缺少与当前母版一致且已完成的左内侧定稿，已暂停后跟、45°和俯视图。');
+      return;
+    }
+    const viewQueue = missing.filter(index => index !== 1);
+    let localRelaySerial = false;
+    try {
+      const savedRelay = JSON.parse(localStorage.getItem('soleform-relay') || '{}') as { baseUrl?: string; apiKey?: string };
+      localRelaySerial = Boolean(savedRelay.baseUrl && savedRelay.apiKey);
+    } catch { /* invalid relay settings are handled by callDesignApi */ }
+    const viewWorkers = Math.min(viewQueue.length, localRelaySerial ? 1 : 2);
+    if (viewWorkers > 0)
+      setMessage(`“${draft.name}”的左内侧状态已确定；其余角度${viewWorkers === 2 ? '最多两张同时生成' : '按单张顺序生成'}。`);
+    async function viewWorker() {
+      while (viewQueue.length) {
+        const index = viewQueue.shift();
+        if (index == null) return;
+        await generateView(index, designedInnerFile, innerImage);
+      }
+    }
+    await Promise.all(Array.from({ length: viewWorkers }, () => viewWorker()));
   }
   function selectDraft(id: string) {
     setActiveId(id);
@@ -3505,6 +5968,19 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         ? current.filter((item) => item !== id)
         : [...current, id],
     );
+  }
+  function applyManualPartMap(next:ManualPartMap|undefined){
+    setOriginalPartMap(designScopeChoice(originalPartMap).flow==='scope-choice-v4138'?changeDesignScope(originalPartMap,'drawn',next):next);
+    if(!next?.parts.length)return;
+    try{const selected=manualPartSelection(next);if(selected.materials.length)setSelectedMaterials(selected.materials);setSelectedDesignSurfaces(old=>[...selected.surfaces,...old.filter(id=>id==='logo'||id==='laces')]);}catch{/* The picker retains the part; generation reports its material conflict. */}
+  }
+  function toggleDesignSurfaceGroup(surfaceIds: readonly DesignSurfaceId[]) {
+    setSelectedDesignSurfaces((current) => {
+      const selected = surfaceIds.every(id => current.includes(id));
+      return selected
+        ? current.filter(id => !surfaceIds.includes(id))
+        : defaultDesignSurfaceIds.filter(id => current.includes(id) || surfaceIds.includes(id));
+    });
   }
   function addMaterial() {
     const name = materialName.trim(),
@@ -3545,7 +6021,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
   function deleteDraft(id: string) {
     deletedDraftIds.current.add(id);
     setDraftPaused(id, false);
-    setDrafts((current) => current.filter((item) => item.id !== id));
+    replaceDrafts((current) => current.filter((item) => item.id !== id));
     if (activeId === id) setActiveId('');
     setPicks([]);
     setMessage('该设计稿已单独删除，其他任务继续生成。');
@@ -3563,19 +6039,24 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       setMessage('请选择需要删除的错误衍生角度；左外侧主设计会一直保留。');
       return;
     }
+    const cascade = selected.includes(1)
+      ? [...new Set([...selected, 2, 3, 4])].filter(index => availableViewIndexes.includes(index))
+      : selected;
     updateDraft(d.id, (item) => {
       const views = [...item.views];
       const state = [...item.viewStatus];
       const boundaryChecks = [...(item.boundaryChecks || Array(5).fill('pending'))];
-      selected.forEach(index => {
+      cascade.forEach(index => {
         views[index] = undefined;
         state[index] = 'waiting';
         boundaryChecks[index] = 'pending';
       });
-      return { ...item, views, viewStatus: state, boundaryChecks };
+      return { ...item, views, viewStatus: state, boundaryChecks, leftInnerMode: selected.includes(1) ? undefined : item.leftInnerMode };
     });
-    setPicks(selected);
-    setMessage(`已只删除 ${selected.length} 个错误角度；左外侧主设计及其他成品图保持不变。当前角度仍为选中状态，可直接重新生成。`);
+    setPicks(cascade);
+    setMessage(selected.includes(1)
+      ? '左内侧定格主稿已删除；依赖它的后跟、45°和俯视图也已清除，避免继续保留不一致结果。可直接重新生成。'
+      : `已只删除 ${selected.length} 个错误角度；左右侧定格主稿及其他成品图保持不变。当前角度仍为选中状态，可直接重新生成。`);
   }
   function toggle(index: number) {
     setPicks((current) =>
@@ -3584,20 +6065,114 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         : [...current, index],
     );
   }
+  async function openOriginalDetailReview(draft: Draft, index: number) {
+    setDetailReviewBusy(true);
+    try {
+      const binding = await draftDetailReviewBinding(draft, index);
+      const current = draftsRef.current.find(item => item.id === draft.id);
+      if (!current || current.views[index] !== draft.views[index] || current.imageUrl !== draft.imageUrl || current.views[1] !== draft.views[1] || draftInnerPolicy(current) !== draftInnerPolicy(draft) || current.viewStatus[index] !== 'ready') { setMessage('图片或来源已变化，请重新打开细节核对。'); return; }
+      const original = current.originals?.find(photo => photo.viewId === finishedViews[index].id)?.file;
+      if (!original || original !== draft.originals?.find(photo => photo.viewId === finishedViews[index].id)?.file) return;
+      setDetailReview({ draftId: draft.id, index, label: `${draft.name} · ${finishedViews[index].label}`, original, result: current.views[index]!, binding, previous: current.originalDetailReviews?.[index] });
+    } catch (error) { setMessage(error instanceof Error ? error.message : '无法打开细节核对。'); }
+    finally { setDetailReviewBusy(false); }
+  }
+  async function saveOriginalDetailReview(review: OriginalDetailReview) {
+    if (!detailReview) return;
+    const captured = detailReview;
+    const current = draftsRef.current.find(item => item.id === captured.draftId);
+    if (!current) return;
+    try {
+      const binding = await draftDetailReviewBinding(current, captured.index);
+      const latest = draftsRef.current.find(item => item.id === captured.draftId);
+      if (JSON.stringify(binding) !== JSON.stringify(captured.binding) || !latest || latest.views[captured.index] !== current.views[captured.index] || latest.imageUrl !== current.imageUrl || latest.views[1] !== current.views[1] || draftInnerPolicy(latest) !== draftInnerPolicy(current) || latest.viewStatus[captured.index] !== 'ready' || latest.originals !== current.originals) { setMessage('原图、结果或设计来源已变化，本次核对未保存；请重新打开。'); setDetailReview(null); return; }
+      const verdict = reviewDisposition(review, binding);
+      await updateDraftDurably(current.id, item => {
+        const reviews = [...(item.originalDetailReviews || [])]; reviews[captured.index] = review;
+        const checks = [...(item.boundaryChecks || Array(5).fill('pending'))]; checks[captured.index] = verdict === 'matched' ? 'passed' : verdict === 'failed' ? 'failed' : 'pending';
+        return { ...item, originalDetailReviews: reviews, boundaryChecks: checks };
+      });
+      setDetailReview(null);
+      const repairInstruction = verdict === 'failed' && captured.index > 0 ? reviewRepairInstruction(review, finishedViews[captured.index].label) : '';
+      if (repairInstruction) {
+        setMessage(`“${finishedViews[captured.index].label}”核对不一致，正在按本角度原鞋与两侧已确认设计直接返修；完成后须重新核对。`);
+        void revise([captured.index], repairInstruction, current, 'card');
+      } else setMessage(verdict === 'matched' ? '该张原鞋细节已人工核对；五视图生成无需等待手动确认，结果仍为概念效果图。' : captured.index === 0 && verdict === 'failed' ? '左外侧主设计图存在问题；请在设计稿阶段调整主图，再生成五视图。' : '问题已保存，未作为合格来源；无法判断的细节不会自动返修。');
+    } catch (error) { setMessage(error instanceof Error ? error.message : '核对未保存，请重试。'); }
+  }
+  async function downloadAndClearCurrentPage(resume?:PendingPageLeftExport) {
+    const explain=(text:string)=>{setMessage(text);setPageExportNotice(text);};
+    if(pageExportBusy.current)return;
+    if(generationStarted.current||fiveViewRuns.current.size||['running','paused'].includes(runStateRef.current)||uploadBusyRef.current||recoveryImportBusy){explain('请先完成或结束正在进行的任务，再下载并清理当前页。');return;}
+    if(!recoveryLoaded.current||recoveryWriteAccount.current!==account.id){explain('本机设计尚未安全读取，暂不清理图片。');return;}
+    const currentSnapshots=capturePageLeftImages(history.items);
+    if(resume&&(resume.accountId!==account.id||JSON.stringify(resume.snapshots)!==JSON.stringify(currentSnapshots))){pageExportPending.current=null;setPageExportFolder('');explain('当前页或账号已变化，请重新选择保存文件夹。网页图片未清理。');return;}
+    const snapshots=resume?.snapshots||currentSnapshots;
+    if(!snapshots.length){explain('当前页没有可下载的左外侧图片。');return;}
+    const picker=(window as unknown as DirectoryPickerWindow).showDirectoryPicker;
+    if(!resume&&!picker){explain('当前浏览器不支持选择文件夹并确认写入，请在支持文件夹保存的桌面浏览器打开网站；网页图片未删除。');return;}
+    let stage=resume?'取得文件夹写入授权':'选择保存文件夹';
+    if(!resume){pageExportPending.current=null;setPageExportFolder('');}
+    pageExportBusy.current=true;setPageExportNotice(resume?'请在浏览器中允许写入所选文件夹…':'请选择保存文件夹…');setPageExportProgress(resume?'正在取得写入授权…':'请选择保存文件夹…');
+    try{
+      // Selecting a directory and consenting to writes are separate operations.
+      // A resumed permission request starts in this new button click gesture.
+      const root=resume?.root||await picker!.call(window,{mode:'read',id:'walking-planet-left-outer'});
+      stage='核对文件夹写入权限';
+      const permission=resume&&root.requestPermission?await root.requestPermission({mode:'readwrite'}):root.queryPermission?await root.queryPermission({mode:'readwrite'}):'granted';
+      if(permission!=='granted'){
+        pageExportPending.current={root,snapshots,accountId:account.id};setPageExportFolder(root.name);
+        explain(`已选择“${root.name}”，尚未取得写入授权。请点击“允许写入并保存本页 ${snapshots.length} 款”，再在浏览器中允许写入；随后会创建时间文件夹并按设计名称保存。网页图片未清理。`);return;
+      }
+      pageExportPending.current=null;setPageExportFolder('');
+      const label=leftExportFolderName();
+      setPageExportNotice('已选择文件夹，正在准备保存…');
+      stage='保存当前页图片';
+      const saved=await savePageLeftImages(root,snapshots,label,(done,total)=>setPageExportProgress(`已保存并核对 ${done}/${total} 张原图…`),undefined,{onStage:text=>{setPageExportProgress(text);setPageExportNotice(text);}});
+      stage='保存完成后更新网页记录';
+      setPageExportProgress('图片已保存，正在清理网页留存…');
+      if(recoverySaveTimer.current){clearTimeout(recoverySaveTimer.current);recoverySaveTimer.current=null;}
+      await recoveryWriteChain.current;
+      // Rebase if another completed local operation changed metadata during the file writes.
+      for(;;){
+        if(!recoveryLoaded.current||recoveryWriteAccount.current!==account.id)throw Error('账号或工作区已变化，未继续清理；已下载文件保留。');
+        const before=draftsRef.current,cleared=clearSavedPageLeftImages(before,saved.receipts,saved.folderName,new Date().toISOString());
+        const workspace=recoverySnapshot(cleared.drafts);
+        // This transaction throws on failure, unlike best-effort background autosave.
+        await writeWorkspace(account.id,workspace,{purgeImageUrls:cleared.purgeImageUrls});
+        if(draftsRef.current!==before)continue;
+        draftsRef.current=cleared.drafts;latestRecovery.current=workspace;setDrafts(cleared.drafts);
+        if(d&&cleared.removed.includes(d.id))setPicks(current=>current.filter(index=>index!==0));
+        const resultMessage=(`已保存 ${saved.total} 张左外侧原图到“${root.name}/${saved.folderName}”，并清理 ${cleared.removed.length} 款对应的网页图片。其他视图与设计资料保留。${cleared.retained.length?'有 '+cleared.retained.length+' 款在下载期间更新，保留当前图片。':''}`);explain(resultMessage);
+        break;
+      }
+    }catch(error){
+      const cause=error as {name?:string;message?:string};
+      const detail=`${cause?.name||'Error'}：${cause?.message||String(error)}`;
+      const resultMessage=stage==='选择保存文件夹'
+        ? `未取得保存文件夹（${detail}）。关闭选择器、浏览器拒绝目录或授权未完成都可能导致此结果；尚未创建时间文件夹，网页图片未清理。请选普通子文件夹并完成浏览器授权。`
+        : `${stage}失败：${detail}；未完成清理的网页图片保持，已写入的文件保留。`;
+      explain(resultMessage);
+    }finally{
+      pageExportBusy.current=false;setPageExportProgress('');
+      if(recoveryLoaded.current&&recoveryWriteAccount.current===account.id)void queueRecoveryWrite(recoverySnapshot(draftsRef.current));
+    }
+  }
+
   function downloadView(index: number) {
     if (!d?.views[index]) return;
     const link = document.createElement('a');
     link.download = `${safeDesignName(d.name)}-${draftViewLabels(d?.viewVersion)[index]}.png`;
     link.href = d.views[index]!;
     link.click();
-    setMessage(`已下载“${d.name}”的${draftViewLabels(d.viewVersion)[index]}。`);
+    setMessage(`已下载“${d.name}”的${draftViewLabels(d.viewVersion)[index]}，${hasRecordedDetailReview(d, index) && d.boundaryChecks?.[index] === 'passed' ? '有人工核对记录的概念效果图，非生产级' : '未放行草稿，原鞋细节尚未确认一致'}。`);
   }
   async function downloadSelectedViews() {
     if (!d) return;
     const selected = [...new Set(picks)]
       .filter((index) => index >= 0 && index < d.views.length && Boolean(d.views[index]));
     if (!selected.length) {
-      setMessage('请先勾选一张或多张已经生成的满意图片。');
+      setMessage('请先勾选一张或多张已生成的概念图或草稿。');
       return;
     }
     if (selected.length === 1) {
@@ -3616,6 +6191,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           ] = new Uint8Array(await response.arrayBuffer());
         }),
       );
+      const reviewManifest = await Promise.all(selected.map(async index => {
+        try {
+          const binding = await draftDetailReviewBinding(d, index);
+          return { view: finishedViews[index].id, label: draftViewLabels(d.viewVersion)[index], grade: 'concept', review: reviewDisposition(d.originalDetailReviews?.[index], binding), binding, humanRecord: d.originalDetailReviews?.[index] || null };
+        } catch { return { view: finishedViews[index].id, grade: 'concept', review: 'not_checked', reason: '原图或结果未能完成绑定核验' }; }
+      }));
+      files[`${folder}/原鞋细节核对状态.json`] = new TextEncoder().encode(JSON.stringify({ deliveryGrade: 'concept', productionReleased: false, generatedAt: new Date().toISOString(), views: reviewManifest }, null, 2));
       const archive = zipSync(files, { level: 0 });
       const blob = new Blob(
         [
@@ -3631,7 +6213,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       link.href = URL.createObjectURL(blob);
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-      setMessage(`“${d.name}”已下载所选 ${selected.length} 张图片；未选图片未包含。`);
+      setMessage(`“${d.name}”已下载所选 ${selected.length} 张概念图／草稿及核对状态记录，均非生产级；未选图片未包含。`);
     } catch {
       setMessage('所选图片打包失败，可使用每张图片下方的“下载此图”。');
     }
@@ -3688,142 +6270,435 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
     }
   }
   function renameActive(name: string) {
-    if (d) updateDraft(d.id, (item) => ({ ...item, name }));
+    if (d) {
+      manualNamePendingRef.current.set(d.id, name);
+      updateDraft(d.id, (item) => ({ ...item, generationTheme: item.generationTheme || item.name, name }));
+    }
+  }
+
+  function suggestActiveName() {
+    const current = draftsRef.current.find(item => item.id === d?.id);
+    if (!current || !recoveryLoaded.current || nameHistoryAccountRef.current !== account.id) return;
+    const history = normalizeNameHistory(designNameHistoryRef.current);
+    const used = new Set([
+      ...(history.status === 'compatible' ? history.history.names : []),
+      ...nameReservationsRef.current, ...draftsRef.current.map(item => item.name),
+      ...libraryEntries.filter(item => item.category === 'historical').map(item => item.name),
+    ]);
+    const palette = designNameColours(current.paletteContract);
+    const layers = current.designHypothesis?.layers || [];
+    const name = buildDistinctDesignName({
+      displaySeed:globalThis.crypto.randomUUID(),
+      poeticRoots: [], serial: current.batch * 100 + used.size,
+      mainColor: palette[0], paletteColors: palette,
+      colorName: current.paletteContract?.name,
+      colorRelation: colorRelationFamilies.find(item => item.key === current.colorRelationKey)?.name,
+      motifs: executedDesignNameMotifs(layers),
+      visualForm: layers.filter(layer => layer.medium === 'surface' && layer.role === 'primary').map(layer => layer.formKey || '').join(' ') || current.visualFormKey || current.visualFormName,
+      style: current.primaryStyle || current.designStyle,
+      positiveTheme: (current.designHypothesis?.semanticCues || []).map(cue => cue.meaning).join('；'),
+    }, used, () => 0);
+    if (!name) { setMessage('适合这款设计的新名称暂时用完了，可以直接输入喜欢的名字。'); return; }
+    recordDesignNames([current.name, name]);
+    void updateDraftDurably(current.id, item => ({ ...item, generationTheme: item.generationTheme || item.name, name }));
+    setMessage(`名称已换为“${name}”，设计图片保持不变。`);
   }
 
   async function revise(
     indices: number[] = picks,
     instructionOverride: string = prompt,
     targetDraft: Draft | undefined = d,
-    promptSource: 'sidebar' | 'card' = 'sidebar',
+    promptSource: 'sidebar' | 'card' | 'independent' = 'sidebar',
   ) {
-    const instruction = instructionOverride.trim();
-    const selected = [...new Set(indices)].filter(index => index >= 0 && index < finishedViews.length);
+    if (!targetDraft) return;
+    targetDraft = draftsRef.current.find(item => item.id === targetDraft!.id);
+    if (!targetDraft) return;
+    if (fiveViewRuns.current.has(targetDraft.id)) {
+      setMessage('这款设计仍有生成或返修正在进行，请完成后再修改，避免新旧来源混用。');
+      if(instructionOverride===RESTORE_TONGUE_COLLAR_PROMPT&&getProtectedRestoreNotice(targetDraft.id)?.status!=='working')reportProtectedRestore(targetDraft.id,'error','本款还有生成或返修任务在进行，尚未提交恢复；完成后可再点一键恢复。');
+      return;
+    }
+    const restoring=instructionOverride===RESTORE_TONGUE_COLLAR_PROMPT;
+    if(restoring){
+      reportProtectedRestore(targetDraft.id,'working','正在读取本款原鞋与当前设计…','preparing',true);
+      if(pausedDraftIdsRef.current.has(targetDraft.id))setDraftPaused(targetDraft.id,false);
+      if(runStateRef.current==='paused'&&!generationStarted.current&&!fiveViewRuns.current.size)setWorkflowState('idle');
+    }
+    if (runStateRef.current === 'ended') setWorkflowState('idle');
+    const id = targetDraft.id;
+    const owned = new Set<number>();
+    fiveViewRuns.current.add(id);setViewTaskCount(fiveViewRuns.current.size);
+    try { await reviseUnlocked(indices, instructionOverride, targetDraft, promptSource, owned); }
+    catch(error){const text=error instanceof Error?error.message:'本次恢复未完成，当前设计保留。';setMessage(text);if(restoring)reportProtectedRestore(id,'error',text);}
+    finally {
+      updateDraft(id, item => ({ ...item, viewStatus: settleViewRun(item.viewStatus, owned) }));
+      fiveViewRuns.current.delete(id);setViewTaskCount(fiveViewRuns.current.size);
+    }
+  }
+
+  async function reviseUnlocked(indices: number[], instructionOverride: string, targetDraft: Draft | undefined, promptSource: 'sidebar' | 'card' | 'independent', owned: Set<number>) {
+    const rawInstruction = instructionOverride.trim();
+    const instruction = buildRevisionInstruction(rawInstruction);
+    const requested = [...new Set(indices)].filter(index => index >= 0 && index < finishedViews.length);
+    const selected = requested.includes(0) ? [0] : requested.includes(1) ? [1] : requested;
     const protectedAreaRestore = instructionOverride === RESTORE_TONGUE_COLLAR_PROMPT;
     if (!targetDraft || !instruction || !selected.length) return;
-    if (!isCurrentDraft(targetDraft.viewVersion) || !targetDraft.originals || !validOriginalSet(targetDraft.originals)) {
-      setMessage('该旧稿未绑定原鞋角度记录，保留下载；请用新版原鞋照片新建一批后返修。');
+    if(protectedAreaRestore&&(selected.length!==1||selected[0]!==0)){setMessage('锁定区恢复只用于当前左外侧。');reportProtectedRestore(targetDraft.id,'error','锁定区恢复只用于当前左外侧，未提交图片服务。');return;}
+    const upgraded = protectedAreaRestore ? targetDraft : await upgradeFiveViewDraft(targetDraft);
+    if (!protectedAreaRestore&&(!upgraded || !upgraded.originals || !validOriginalSet(upgraded.originals)&&!(selected.length===1&&selected[0]===0&&validMasterOriginalSet(upgraded.originals)))) {
+      setMessage('该旧稿没有可确认的左内侧原图，无法安全升级；旧图仍可下载。');
       return;
+    }
+    if(!upgraded)return;
+    targetDraft = upgraded;
+    const lockedOriginals = protectedAreaRestore ? protectedRestoreOriginal(upgraded.originals) : upgraded.originals!;
+    if(protectedAreaRestore){
+      const current=targetDraft.imageUrl||targetDraft.views[0];if(!current)throw new Error('本款没有可恢复的设计主图，未调用图片服务。');
+      targetDraft={...targetDraft,imageUrl:current,views:[current,...targetDraft.views.slice(1)],viewStatus:[targetDraft.viewStatus[0]||'ready',...targetDraft.viewStatus.slice(1)]};
     }
     if (selected.some(index => !targetDraft.views[index] || targetDraft.viewStatus[index] === 'generating')) {
       setMessage('请选择已经生成完成的照片返修；不能用外侧主图冒充尚未生成的其他角度。');
+      if(protectedAreaRestore)reportProtectedRestore(targetDraft.id,'error','当前主图仍有图片任务在进行，完成后才能恢复；当前设计保持。');
       return;
     }
     updateDraft(targetDraft.id, (item) => {
       const state = [...item.viewStatus];
       selected.forEach((index) => {
+        owned.add(index);
         state[index] = 'generating';
       });
-      return { ...item, viewStatus: state };
+      const failures=[...(item.viewFailureMessages||[])];if(protectedAreaRestore)failures[0]=undefined;
+      return { ...item, viewStatus: state,...protectedAreaRestore?{viewFailureMessages:failures}:{} };
     });
     setMessage(protectedAreaRestore
-      ? 'GPT 正在只恢复鞋舌、整块领口皮片与内里，当前设计的其他区域保持不变。'
+      ? '正在恢复规定保护部件的原鞋颜色，保持设计轮廓和纹理，无需选择区域。'
       : `GPT 正在原位返修 ${selected.length} 张图片，参考本款原鞋与主稿。`);
     const workingViews = [...targetDraft.views];
     let failed = 0;
+    let sourcesChanged = false;
+    let completed = 0;
+    let outerMasterChanged = false;
+    let innerMasterChanged = false;
+    let unchanged=0;
+    const revisionErrors:string[]=[];
     for (const index of selected) {
       const source = workingViews[index];
       if (!source) continue;
+      const expected = { master: workingViews[0] || targetDraft.imageUrl, inner: workingViews[1], target: source, policy: draftInnerPolicy(targetDraft), revision: masterRevisionOf(targetDraft) };
+      function sourcesCurrent() {
+        const current = draftsRef.current.find(item => item.id === targetDraft!.id);
+        return current && revisionSourcesStillCurrent(index, expected, { master: current.imageUrl||(protectedAreaRestore?current.views[0]:undefined), inner: current.views[1], target: current.views[index]||(protectedAreaRestore?current.imageUrl:undefined), policy: draftInnerPolicy(current), masterStatus: current.viewStatus[0], innerStatus: current.viewStatus[1], revision: masterRevisionOf(current) });
+      }
+      if(protectedAreaRestore&&runStateRef.current==='paused')reportProtectedRestore(targetDraft.id,'working','当前批次已暂停；恢复会在继续后发送，尚未调用图片服务。','preparing');
+      if (!(await waitForDraft(targetDraft.id)) || !sourcesCurrent()) { sourcesChanged = true; break; }
       try {
         const revisionMode = protectedAreaRestore ? 'restore_protected' as const : 'modify' as const;
-        const designFile = await dataUrlToFile(source, `${targetDraft.id}-${index}.png`);
+        const restoreSource=protectedAreaRestore?protectedRestoreBase(source,targetDraft.revisionHistory,rawInstruction):source;
+        const automaticRestore=protectedAreaRestore?await prepareAutomaticProtectedRestore(restoreSource,lockedOriginals.find(photo=>photo.viewId==='left_outer')!.file):undefined;
+        const designFile = automaticRestore?.file||await dataUrlToFile(source, `${targetDraft.id}-${index}.png`);
         const masterFile = protectedAreaRestore ? undefined : await dataUrlToFile(workingViews[0] || targetDraft.imageUrl!, `${targetDraft.id}-master.png`);
-        const plan = planDesignImages(revisionMode, targetDraft.originals, masterFile, designFile, finishedViews[index].id);
-        const image = await callDesignApiWithGeometry(
+        const targetView = finishedViews[index].id;
+        const pairTarget = ['pair_heels', 'pair_45', 'pair_top'].includes(targetView);
+        if (pairTarget && !readyInnerDesign({image: workingViews[1], status: targetDraft.viewStatus[1], sourceKey: targetDraft.innerDesignSourceKey}, innerSourceKey(await exactImageSignature(workingViews[0] || targetDraft.imageUrl!), draftInnerPolicy(targetDraft), masterRevisionOf(targetDraft)))) throw new Error('后跟、45°和俯视返修缺少当前左内侧定稿；请先生成或恢复左内侧，再返修该视图。');
+        const revisedInnerSourceKey = index === 1 ? innerSourceKey(await exactImageSignature(workingViews[0] || targetDraft.imageUrl!), draftInnerPolicy(targetDraft), masterRevisionOf(targetDraft)) : undefined;
+        const innerFile = pairTarget && workingViews[1] ? await dataUrlToFile(workingViews[1], `${targetDraft.id}-left-inner-final.png`) : undefined;
+        const plan = planDesignImages(revisionMode, lockedOriginals, masterFile, designFile, targetView, innerFile);
+        if (!(await waitForDraft(targetDraft.id)) || !sourcesCurrent()) { sourcesChanged = true; break; }
+        if(protectedAreaRestore)reportProtectedRestore(targetDraft.id,'working','正在按本款原鞋局部修复固定部件原色，等待图片服务返回…','waiting');
+        const generated = await callDesignApiWithGeometry(
           {
             ...plan.fields,
             mode: revisionMode,
-            theme: targetDraft.name,
-            styleDirective: revisionMode === 'modify' ? '' : draftStyleDirective(targetDraft),
-            dna: revisionMode === 'modify' ? '' : targetDraft.dna,
+            ...(protectedAreaRestore?{draftId:targetDraft.id}:{revisionIntent:rawInstruction}),
+            clientBuild:protectedAreaRestore?'V4.122':'V4.153',
+            ...(protectedAreaRestore?{}:revisionMaterialRequestFields(targetDraft,targetView,await detailEvidenceHash(lockedOriginals.find(p=>p.viewId===targetView)!.file),await detailEvidenceHash(lockedOriginals.find(p=>p.viewId==='left_outer')!.file))),
+            ...(automaticRestore?{protectedRestoreFormat:AUTOMATIC_PROTECTED_RESTORE_FORMAT}:{}),
+            theme: targetDraft.generationTheme || targetDraft.name,
+            styleDirective: '',
+            dna: '',
             angle: draftViewLabels(targetDraft.viewVersion)[index],
-            targetView: finishedViews[index].id,
+            targetView,
+            innerDesignMode: draftInnerPolicy(targetDraft),
             instruction,
           },
           plan.files,
         );
+        if (!(await waitForDraft(targetDraft.id)) || !sourcesCurrent()) { sourcesChanged = true; break; }
+        if(protectedAreaRestore){
+          // Save the actual response before attempting color transfer; never lose the evidence on rejection.
+          await updateDraftDurably(targetDraft.id,item=>({...item,protectedRestoreAttempt:{imageUrl:generated,sourceImage:restoreSource,sourceRevision:expected.revision,format:AUTOMATIC_PROTECTED_RESTORE_FORMAT,createdAt:new Date().toISOString(),status:'returned'}}));
+          if(!sourcesCurrent()){sourcesChanged=true;break;}
+          reportProtectedRestore(targetDraft.id,'working','修复返回图已保留，正在核对位置并回填颜色，保持当前轮廓与纹理…','applying');
+        }
+        const image=automaticRestore?await compositeAutomaticProtectedRestore(restoreSource,generated,automaticRestore.layout):generated;
+        if (!(await waitForDraft(targetDraft.id)) || !sourcesCurrent()) { sourcesChanged = true; break; }
+        if(protectedAreaRestore&&image===source){
+          unchanged++;completed++;updateDraft(targetDraft.id,item=>{const state=[...item.viewStatus];state[0]='ready';return {...item,viewStatus:state,protectedRestoreAttempt:item.protectedRestoreAttempt?{...item.protectedRestoreAttempt,status:'unchanged'}:undefined};});owned.delete(index);continue;
+        }
         workingViews[index] = image;
-        updateDraft(targetDraft.id, (item) => {
+        if (index === 0) outerMasterChanged = true;
+        if (index === 1) innerMasterChanged = true;
+        await updateDraftDurably(targetDraft.id, (item) => {
           const views = [...item.views],
             state = [...item.viewStatus];
           views[index] = image;
           state[index] = 'ready';
+          if (index <= 1) for (let dependent = index + 1; dependent < finishedViews.length; dependent++) { views[dependent] = undefined; state[dependent] = 'waiting'; }
           const boundaryChecks = resetBoundaryChecks(item.boundaryChecks, index);
+          const revisionHistory = index === 0 && item.imageUrl && item.imageUrl !== image
+            ? [...(item.revisionHistory || []), { imageUrl: item.imageUrl, instruction: rawInstruction, createdAt: new Date().toISOString(), ...(protectedAreaRestore?{restoreVersion:'V4.122'}:{}), laceEdited: item.laceEdited, revised: hasRevisedMaster(item), revisionDesignSurfaceIds: item.revisionDesignSurfaceIds, revisionScopeStatus: item.revisionScopeStatus }].slice(-5)
+            : item.revisionHistory;
           return {
             ...item,
+            ...(protectedAreaRestore&&item.protectedRestoreAttempt?{protectedRestoreAttempt:{...item.protectedRestoreAttempt,status:'applied' as const}}:{}),
+            ...(index === 0 ? protectedAreaRestore?{revised:true}:revisionSurfaceState(item, rawInstruction) : {}),
             imageUrl: index === 0 ? image : item.imageUrl,
+            thumbnailReview: index === 0 ? undefined : item.thumbnailReview,
+            masterRevision: index === 0 ? masterRevisionOf(item) + 1 : item.masterRevision,
+            innerDesignSourceKey: index === 0 ? undefined : index === 1 ? revisedInnerSourceKey : item.innerDesignSourceKey,
             views,
             viewStatus: state,
             boundaryChecks,
+            revisionHistory,
+            productionPlan: index === 0 && !protectedAreaRestore && instructionChangesLacing(rawInstruction) && item.productionPlan
+              ? { ...item.productionPlan, evidence: '鞋带已经局部修改：以下为修改前制作预案，须按当前主图重新核对鞋带数量、完整路径、孔位和工艺；不能按旧方案直接施工。' } : item.productionPlan,
+            laceEdited: index === 0 && !protectedAreaRestore && instructionChangesLacing(rawInstruction) ? true : item.laceEdited,
+            leftInnerMode: index === 0 ? undefined : index === 1 ? 'generated' : item.leftInnerMode,
             status: 'ready',
           };
         });
+        owned.delete(index);
+        completed++;
       } catch (error) {
+        if (!(await waitForDraft(targetDraft.id)) || !sourcesCurrent()) { sourcesChanged = true; break; }
         failed++;
-        setMessage(error instanceof Error ? error.message : '修改失败');
+        const failure=error instanceof Error ? error.message : '修改失败';revisionErrors.push(failure);setMessage(failure);
+        if(protectedAreaRestore)reportProtectedRestore(targetDraft.id,'error',failure,'applying');
         updateDraft(targetDraft.id, (item) => {
           const state = [...item.viewStatus];
           state[index] = 'error';
-          return { ...item, viewStatus: state };
+          const failures=[...(item.viewFailureMessages||[])];if(protectedAreaRestore)failures[0]=failure;
+          return { ...item, viewStatus: state,...protectedAreaRestore?{viewFailureMessages:failures,protectedRestoreAttempt:item.protectedRestoreAttempt?{...item.protectedRestoreAttempt,status:'rejected' as const,reason:failure}:undefined}:{} };
         });
+        owned.delete(index);
       }
     }
-    if (!failed) {
+    if (outerMasterChanged || innerMasterChanged) {
+      await updateDraftDurably(targetDraft.id, (item) => {
+        const views = [...item.views], state = [...item.viewStatus];
+        const boundaryChecks = [...(item.boundaryChecks || Array(5).fill('pending'))];
+        const firstDependent = outerMasterChanged ? 1 : 2;
+        for (let index = firstDependent; index < finishedViews.length; index++) {
+          views[index] = undefined;
+          state[index] = 'waiting';
+          boundaryChecks[index] = 'pending';
+        }
+        return { ...item, views, viewStatus: state, boundaryChecks, leftInnerMode: outerMasterChanged ? undefined : item.leftInnerMode, innerDesignSourceKey: outerMasterChanged ? undefined : item.innerDesignSourceKey };
+      });
+    }
+    if (!failed && !sourcesChanged) {
       if (promptSource === 'sidebar') setPrompt('');
-      else setDraftRevisionPrompts((current) => ({ ...current, [targetDraft.id]: '' }));
+      else if (promptSource === 'card') setDraftRevisionPrompts((current) => ({ ...current, [targetDraft.id]: '' }));
       setPicks([]);
     }
-    setMessage(failed ? `${selected.length - failed}/${selected.length} 张修改完成，${failed} 张失败；失败位置仍保留修改前图片和修改要求，可重试。` : '所选图片已在原位置更新并替换修改前图片，没有新增设计稿；请放大人工检查。');
+    if(protectedAreaRestore){
+      const text=sourcesChanged?'处理期间当前主图或暂停状态发生变化，本次结果未采用；当前设计保留。':failed?`本次恢复未采用，当前设计保留。原因：${revisionErrors.join('；')}`:unchanged?'图片服务已返回，但本次没有产生原色变化；保留当前图和已有视图，未记为恢复成功。': '原色恢复结果已采用，请放大核对鞋口、鞋舌等部件；其他设计范围保持。';
+      reportProtectedRestore(targetDraft.id,sourcesChanged||failed?'error':unchanged?'unchanged':'done',text,'applying');setMessage(text);return;
+    }
+    setMessage(sourcesChanged
+      ? `已完成 ${completed} 张返修；母版、内侧或当前图片已改变，旧来源结果已丢弃，其余角度可重新选择。`
+      : failed
+      ? `${selected.length - failed}/${selected.length} 张修改完成，${failed} 张失败；失败位置仍保留修改前图片和修改要求，可重试。`
+      : outerMasterChanged
+        ? '左外侧主稿已原位更新；左内侧、后跟、45°和俯视图已清除，需按新主稿重新生成。'
+        : innerMasterChanged
+          ? '左内侧定格主稿已原位更新；后跟、45°和俯视图已清除，需按新的左右侧状态重新生成。'
+          : '所选图片已在原位置更新并替换修改前图片，没有新增设计稿；请放大人工检查。');
+  }
+
+  async function restorePreviousMasterRevision(targetDraft: Draft | undefined = d) {
+    targetDraft = targetDraft && draftsRef.current.find(item => item.id === targetDraft!.id);
+    if (targetDraft && fiveViewRuns.current.has(targetDraft.id)) { setMessage('本款仍在生成或返修，完成后才能撤销，避免母版来源混用。'); return; }
+    const snapshot = targetDraft?.revisionHistory?.[targetDraft.revisionHistory.length - 1];
+    if (!targetDraft || !snapshot) {
+      setMessage('这款设计还没有可恢复的上一版主图。');
+      return;
+    }
+    if (targetDraft.viewStatus[0] === 'generating') {
+      setMessage('当前主图仍在生成，完成后才能恢复上一版。');
+      return;
+    }
+    const views = [...targetDraft.views];
+    const viewStatus = [...targetDraft.viewStatus];
+    views[0] = snapshot.imageUrl;
+    viewStatus[0] = 'ready';
+    for (let index = 1; index < finishedViews.length; index++) {
+      views[index] = undefined;
+      viewStatus[index] = 'waiting';
+    }
+    const boundaryChecks: BoundaryCheck[] = Array(5).fill('pending');
+    await updateDraftDurably(targetDraft.id, (item) => ({
+      ...item,
+      imageUrl: snapshot.imageUrl,
+      thumbnailReview: undefined,
+      masterRevision: masterRevisionOf(item) + 1,
+      revised: snapshot.revised ?? (item.revisionHistory || []).length > 1,
+      revisionDesignSurfaceIds: snapshot.revisionDesignSurfaceIds,
+      revisionScopeStatus: snapshot.revisionScopeStatus,
+      innerDesignSourceKey: undefined,
+      laceEdited: snapshot.laceEdited,
+      views,
+      viewStatus,
+      boundaryChecks,
+      revisionHistory: (item.revisionHistory || []).slice(0, -1),
+      leftInnerMode: undefined,
+      status: 'ready',
+    }));
+    setActiveId(targetDraft.id);
+    setMessage(`“${targetDraft.name}”已恢复到上一次修改前的主图；旧五视图已清除，请按需要重新生成。`);
   }
 
   async function regenerateViews(indices: number[] = picks) {
-    if (!d?.imageUrl) return;
+    if (!d || fiveViewRuns.current.has(d.id)) return;
+    if (runStateRef.current === 'ended') setWorkflowState('idle');
+    const id = d.id;
+    fiveViewRuns.current.add(id);setViewTaskCount(fiveViewRuns.current.size);
+    const owned = new Set<number>();
+    try { await regenerateViewsUnlocked(indices, owned); }
+    finally {
+      updateDraft(id, item => ({ ...item, viewStatus: settleViewRun(item.viewStatus, owned) }));
+      fiveViewRuns.current.delete(id);setViewTaskCount(fiveViewRuns.current.size);
+    }
+  }
+
+  async function regenerateViewsUnlocked(indices: number[], owned: Set<number>) {
+    const draft = draftsRef.current.find(item => item.id === d?.id);
+    if (!draft?.imageUrl) return;
     if (serviceReady !== true) {
       setMessage('请先完成本设备的中转站配置，再重新生成成品视图。');
       return;
     }
-    if (!isCurrentDraft(d.viewVersion) || !d.originals || !validOriginalSet(d.originals)) {
-      setMessage('该旧稿未绑定新版原鞋角度记录，不能重新生成；已有图片仍可下载。');
+    if (!isCurrentDraft(draft.viewVersion)) {
+      const upgraded = await upgradeFiveViewDraft(draft);
+      if (!upgraded) {
+        setMessage('该早期旧稿无法确认左内侧原图，不能强行迁移；已有图片仍可下载。');
+        return;
+      }
+      await ensureViewsUnlocked(upgraded, owned);
       return;
     }
-    const originalIds = new Set(d.originals.map(photo => photo.viewId));
-    const selected = [...new Set(indices)].filter(index =>
+    if (!draft.originals || !validOriginalSet(draft.originals)) {
+      setMessage('该稿缺少完整的原鞋角度记录，不能重新生成；已有图片仍可下载。');
+      return;
+    }
+    if (draft.boundaryChecks?.[0] === 'failed') { setMessage('左外侧已标记细节不一致，请先返修或重新核对；不会继续重生其他角度。'); return; }
+    const originalIds = new Set(draft.originals.map(photo => photo.viewId));
+    const requested = [...new Set(indices)].filter(index =>
       index > 0
       && index < finishedViews.length
       && originalIds.has(finishedViews[index].originalId)
-      && d.viewStatus[index] !== 'generating'
-      && (index !== 1 || d.leftInnerMode === 'generated'),
+      && draft.viewStatus[index] !== 'generating',
     );
-    if (!selected.length) {
-      setMessage('左外侧是当前主设计，请在“修改当前设计稿”中重新生成；没有延续设计的左内侧继续使用上传原图。');
+    const policy = draftInnerPolicy(draft);
+    const sourceKey = innerSourceKey(await exactImageSignature(draft.imageUrl), policy, masterRevisionOf(draft));
+    const currentInner = readyInnerDesign({ image: draft.views[1], status: draft.viewStatus[1], sourceKey: draft.innerDesignSourceKey }, sourceKey);
+    const sourceSnapshot = { master: draft.imageUrl, policy, revision: masterRevisionOf(draft) };
+    function sourcesCurrent(inner?: string) {
+      const current = draftsRef.current.find(item => item.id === draft!.id);
+      return current && viewSourcesStillCurrent({ ...sourceSnapshot, inner }, { master: current.imageUrl, policy: draftInnerPolicy(current), inner: current.views[1], innerStatus: current.viewStatus[1], masterStatus: current.viewStatus[0], revision: masterRevisionOf(current) });
+    }
+    if (!sourcesCurrent()) return;
+    const needsInnerFirst = requested.some(index => [2, 3, 4].includes(index)) && !currentInner;
+    if (needsInnerFirst && draft.viewStatus[1] === 'generating') {
+      setMessage('左内侧定格主稿仍在生成，请等待它完成后再生成后跟、45°或俯视图。');
       return;
     }
-    const masterFile = await dataUrlToFile(d.imageUrl, `${d.id}-master.png`);
-    updateDraft(d.id, (item) => {
+    const selected = [...new Set([
+      ...(needsInnerFirst ? [1] : []), ...requested,
+      ...(requested.includes(1) ? [2, 3, 4].filter(index => originalIds.has(finishedViews[index].originalId)) : []),
+    ])]
+      .sort((left, right) => (left === 1 ? -1 : right === 1 ? 1 : left - right));
+    if (!selected.length) {
+      setMessage('请选择左内侧、后跟、45°或俯视图；左内侧即使生成失败或已删除也可以直接重试。');
+      return;
+    }
+    const masterFile = await dataUrlToFile(draft.imageUrl, `${draft.id}-master.png`);
+    updateDraft(draft.id, (item) => {
+      const views = [...item.views];
       const state = [...item.viewStatus];
-      selected.forEach(index => { state[index] = 'generating'; });
-      return { ...item, viewStatus: state };
+      const boundaryChecks = [...(item.boundaryChecks || Array(5).fill('pending'))];
+      if (selected.includes(1)) for (const index of [2, 3, 4]) if (!selected.includes(index)) {
+        views[index] = undefined;
+        state[index] = 'waiting';
+        boundaryChecks[index] = 'pending';
+      }
+      selected.forEach(index => { owned.add(index); state[index] = 'generating'; });
+      const viewFailureMessages = [...(item.viewFailureMessages || [])];
+      selected.forEach(index => { viewFailureMessages[index] = undefined; });
+      return { ...item, views, viewStatus: state, viewFailureMessages, boundaryChecks, leftInnerMode: selected.includes(1) ? undefined : item.leftInnerMode, innerDesignSourceKey: selected.includes(1) ? undefined : item.innerDesignSourceKey };
     });
-    setMessage(`正在重新生成 ${selected.length} 个所选角度；未选图片保持不变，慢速模型最长等待 15 分钟。`);
+    setMessage(`正在重新生成 ${selected.length} 个相关角度；若重生左内侧，会自动更新依赖它的后跟、45°和俯视。慢速模型最长等待 15 分钟。`);
     const failedIndices: number[] = [];
+    let completed = 0;
+    let sourcesChanged = false;
+    let reviewPaused = false;
+    const originalInnerFile = draft.originals.find(photo => photo.viewId === 'left_inner')?.file;
+    let innerImage = selected.includes(1) ? undefined : currentInner;
+    let designedInnerFile = innerImage ? await dataUrlToFile(innerImage, `${draft.id}-designed-left-inner.png`) : undefined;
     for (const index of selected) {
       const target = finishedViews[index].id;
-      const plan = planDesignImages('view', d.originals, masterFile, undefined, target);
+      const innerSnapshot = index === 1 ? undefined : innerImage;
+      if (!(await waitForDraft(draft.id)) || !sourcesCurrent(innerSnapshot)) { sourcesChanged = true; break; }
+      if (index >= 2) {
+        const latest = draftsRef.current.find(item => item.id === draft!.id);
+        const blocked = latest ? await upstreamOriginalDetailGate(latest, () => draftsRef.current.find(item => item.id === latest.id)) : '设计稿已不存在';
+        if (blocked) { reviewPaused = true; setMessage(`${blocked}；请先修复明确失败的来源图，再继续所选角度。`); break; }
+      }
+      if (['pair_heels', 'pair_45', 'pair_top'].includes(target) && !designedInnerFile) {
+        failedIndices.push(index);
+        updateDraft(draft.id, (item) => {
+          const state = [...item.viewStatus];
+          state[index] = 'error';
+          const viewFailureMessages = [...(item.viewFailureMessages || [])];
+          viewFailureMessages[index] = '缺少当前有效左内侧定稿';
+          return { ...item, viewStatus: state, viewFailureMessages };
+        });
+        setMessage('缺少当前有效左内侧定稿，已停止后跟、45°与俯视图。');
+        continue;
+      }
+      const plan = planDesignImages('view', draft.originals, masterFile, undefined, target, ['pair_heels', 'pair_45', 'pair_top'].includes(target) ? designedInnerFile : undefined);
       try {
-        const image = await callDesignApiWithGeometry(
+        const image = index === 1 && policy === 'none' && !hasLaceTransfer(draft) && originalInnerFile
+          ? await fileToDataUrl(originalInnerFile)
+          : await callDesignApiWithGeometry(
           {
             ...plan.fields,
             mode: 'view',
-            theme: d.name,
+            clientBuild: Number((draft.clientBuild || '').replace('V4.', '')) >= 119 ? draft.clientBuild || '' : '',
+            protectedBoundaryVersion:'R4',
+            theme: draft.generationTheme || draft.name,
             styleDirective: '',
             dna: '',
-            angle: draftViewLabels(d.viewVersion)[index],
+            innerDesignMode: draftInnerPolicy(draft),
+            ...viewMasterDesignFields(draft),
+            angle: draftViewLabels(draft.viewVersion)[index],
             targetView: target,
-            nonce: `${d.nonce}-regenerate-${target}-${creativeNonce()}`,
+            nonce: `${draft.nonce}-regenerate-${target}-${creativeNonce()}`,
           },
           plan.files,
         );
-        updateDraft(d.id, (item) => {
+        if (!(await waitForDraft(draft.id)) || !sourcesCurrent(innerSnapshot)) { sourcesChanged = true; break; }
+        if (index >= 2) {
+          const latest = draftsRef.current.find(item => item.id === draft!.id);
+          if (!latest || await upstreamOriginalDetailGate(latest, () => draftsRef.current.find(item => item.id === latest.id))) { reviewPaused = true; setMessage('上游原鞋细节核对已失效，未采用这张在途结果。'); break; }
+          if (!(await waitForDraft(draft.id)) || !sourcesCurrent(innerSnapshot)) { sourcesChanged = true; break; }
+        }
+        if (index === 1) {
+          innerImage = image;
+          designedInnerFile = await dataUrlToFile(image, `${draft.id}-designed-left-inner.png`);
+        }
+        if (!(await waitForDraft(draft.id)) || !sourcesCurrent(innerSnapshot)) { sourcesChanged = true; break; }
+        await updateDraftDurably(draft.id, (item) => {
           const views = [...item.views], state = [...item.viewStatus];
           views[index] = image;
           state[index] = 'ready';
@@ -3831,25 +6706,47 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             ...item,
             views,
             viewStatus: state,
-            leftInnerMode: index === 1 ? 'generated' : item.leftInnerMode,
+            leftInnerMode: index === 1 ? policy === 'none' && !hasLaceTransfer(draft) ? 'original' : 'generated' : item.leftInnerMode,
+            innerDesignSourceKey: index === 1 ? sourceKey : item.innerDesignSourceKey,
             boundaryChecks: resetBoundaryChecks(item.boundaryChecks, index),
           };
         });
+        owned.delete(index);
+        completed++;
       } catch (error) {
+        if (!(await waitForDraft(draft.id)) || !sourcesCurrent(innerSnapshot)) { sourcesChanged = true; break; }
         failedIndices.push(index);
-        updateDraft(d.id, (item) => {
+        const failure = error instanceof Error ? error.message : '成品视图重新生成失败';
+        updateDraft(draft.id, (item) => {
           const state = [...item.viewStatus];
           state[index] = 'error';
-          return { ...item, viewStatus: state };
+          const viewFailureMessages = [...(item.viewFailureMessages || [])];
+          viewFailureMessages[index] = failure;
+          return { ...item, viewStatus: state, viewFailureMessages };
         });
-        setMessage(error instanceof Error ? error.message : '成品视图重新生成失败，原图片仍保留。');
+        owned.delete(index);
+        setMessage(`${finishedViews[index].label}：${failure}`);
       }
     }
+    if (reviewPaused) return;
     setPicks(failedIndices);
-    const completed = selected.length - failedIndices.length;
-    setMessage(failedIndices.length
-      ? `${completed}/${selected.length} 个所选角度已重新生成，${failedIndices.length} 个失败并已保留原图片，可再次重试。`
-      : `${completed} 个所选角度已重新生成；未选角度保持不变，请重新进行边界检查。`);
+    setMessage(sourcesChanged
+      ? `已完成 ${completed} 张；母版或内侧定稿发生变化，已丢弃旧来源的结果并停止后续角度。`
+      : failedIndices.length
+      ? `${completed}/${selected.length} 个相关角度已重新生成，${failedIndices.length} 个失败并已保留原图片，可再次重试。`
+      : `${completed} 个相关角度已重新生成；其他角度保持不变，可按需检查细节。`);
+  }
+  function selectRelaySlot(slot: RelaySlot) {
+    try {
+      const state = readRelayProfiles(localStorage.getItem('soleform-relay'));
+      const relay = state.profiles[slot] || emptyRelay();
+      setRelaySlot(slot);
+      setRelayBaseUrl(relay.baseUrl);
+      setRelayApiKey(relay.apiKey);
+      setRelayModel(relay.model);
+      setShowKey(false);
+      setSettingsError('');
+    } catch { setSettingsError('无法读取已有配置，未覆盖原中转站。'); }
   }
   function saveRelaySettings() {
     const baseUrl = relayBaseUrl.trim().replace(/\/+$/, '');
@@ -3860,10 +6757,6 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       setSettingsError('请完整填写中转站 Base URL 和 API Key。');
       return;
     }
-    if (picks.includes(1)) {
-      setMessage('左内侧为上传原鞋锁定视图，不参与设计或返修。');
-      return;
-    }
     try {
       const parsed = new URL(baseUrl);
       if (parsed.protocol !== 'https:' || !parsed.hostname) throw new Error('invalid');
@@ -3871,22 +6764,30 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
       setSettingsError('Base URL 必须是完整的 HTTPS 地址，例如 https://example.com/v1。');
       return;
     }
-    localStorage.setItem(
-      'soleform-relay',
-      JSON.stringify({ baseUrl, apiKey, model }),
-    );
+    try {
+      const state = readRelayProfiles(localStorage.getItem('soleform-relay'));
+      state.profiles[relaySlot] = { ...state.profiles[relaySlot], baseUrl, apiKey, model };
+      state.active = relaySlot;
+      localStorage.setItem('soleform-relay', serializeRelayProfiles(state));
+    } catch {
+      setSettingsError('配置未保存，请检查浏览器存储。原配置未被清除。');
+      return;
+    }
     setRelayBaseUrl(baseUrl);
+    setRelayApiKey(apiKey);
     setRelayModel(model);
+    setActiveRelaySlot(relaySlot);
     setServiceReady(true);
     setSettingsDialog(false);
-    setMessage('中转站已连接，可上传四张或五张原鞋照片开始生成。');
+    setMessage(`${relaySlot === 'original' ? '原中转站' : '新中转站'}已保存并启用，后续请求使用此配置；尚未验证连接。`);
     generationStarted.current = false;
   }
 
+  const pageExportBlock=pageLeftExportBlockReason({progress:pageExportProgress,generating:generationStarted.current,viewTasks:viewTaskCount,runState,importing:recoveryImportBusy,uploading:uploadBusy,available:capturePageLeftImages(history.items).length});
   const availableViewIndexes = providedViewIndexes(d);
   const expectedViewCount = availableViewIndexes.length;
   const completeViews = d ? availableViewIndexes.filter(index => Boolean(d.views[index])).length : 0;
-  const regenerativePicks = d ? picks.filter(index => availableViewIndexes.includes(index) && index > 0 && d.viewStatus[index] !== 'generating' && (index !== 1 || d.leftInnerMode === 'generated')) : [];
+  const regenerativePicks = d ? picks.filter(index => availableViewIndexes.includes(index) && index > 0 && d.viewStatus[index] !== 'generating') : [];
   const uploadedCount = uploads.filter((photo, index) => uploadedViewId(photo, index) === originalViews[index].id).length;
   return (
     <main className="sf4">
@@ -3906,7 +6807,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           {serviceReady === null
             ? '检查生成服务'
             : serviceReady
-              ? 'OpenAI 兼容中转已连接'
+              ? 'OpenAI 兼容中转已配置'
               : '中转服务待配置'}
         </p>
         <div className="sf4-account" title={`内部账号：${account.username}`}>
@@ -3931,6 +6832,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             设计库 <span>{libraryEntries.length}</span>
           </Button>
         )}
+        <a href="/inspiration" target="_blank" rel="noreferrer" className="sf4-library-button" style={{padding:"8px 12px",border:"1px solid #ccc",borderRadius:8}}>素材参考 V10</a>
         {isAdmin && (
           <Button
             className="sf4-log-button"
@@ -3957,13 +6859,13 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         <aside className="sf4-upload">
           <div className="sf4-panel-title sf-upload-intro">
             <span>01 · 原鞋照片</span>
-            <h2>上传 4–5 个视角</h2>
-            <p>左外侧必传，其余角度可缺 1 张</p>
+            <h2>先上传一张左外侧</h2>
+            <p>一张左外侧即可开始主设计；选定主稿后，再补左内侧及至少两个其他角度生成五视图</p>
           </div>
           <div className="sf-batch-upload">
             <input id="shoe-batch-upload" type="file" accept="image/*" multiple hidden disabled={uploadBusy} onChange={event => { const files = Array.from(event.target.files || []); event.target.value = ''; void setUploadBatch(files); }} />
             <button type="button" disabled={uploadBusy} onClick={() => document.getElementById('shoe-batch-upload')?.click()}>{uploadBusy ? <LoaderCircle /> : <UploadCloud />}{uploadBusy ? '正在处理照片…' : '一次选择 4 或 5 张'}</button>
-            <p>优先按角度文件名分配；未识别的按文件列表顺序放入。上传后可单张删除、替换。</p>
+            <p>批量可一次上传4或5张；也可直接用下方第一格单张开始。批量优先按角度文件名分配，上传后须核对。</p>
             <p>左外侧 · 左内侧 · 双脚后跟 · 整双鞋45° · 整双鞋俯视</p>
           </div>
           {uploadFeedback && <div className="sf-upload-feedback" role="status" aria-live="polite" data-error={Boolean(uploadFeedback.error)}>{uploadFeedback.text}</div>}
@@ -4014,65 +6916,16 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             <div className="sf4-success">
               <CheckCircle2 />
               <p>
-                 <b>{uploadedCount}/5 已上传，可开始</b>
-                 <span>只生成已提供角度，缺失角度不补造</span>
+                 <b>{uploadedCount}/5 已上传，可开始主设计</b>
+                 <span>{validOriginalSet(uploads)?'已具备五视图所需原图角度':'其他角度可选稿后再补；缺失角度不补造'}</span>
               </p>
             </div>
           ) : (
             <div className="sf4-pending">
               <span>{uploadedCount}/5</span>
-              <p>{message || '等待上传完整照片'}</p>
+              <p>{message || '等待上传正确的左外侧原鞋'}</p>
             </div>
           )}
-          {isAdmin && <section className="sf4-live-library" aria-labelledby="live-library-title">
-            <div className="sf4-live-library-head">
-              <Database />
-              <div>
-                <b id="live-library-title">设计库实时更新</b>
-                <span>{libraryEntries.length} 条资料已同步</span>
-              </div>
-            </div>
-            <div className="sf4-live-modes" aria-label="选择更新方式">
-              <button type="button" className={liveUpdateMode === 'rule' ? 'on' : ''} onClick={() => setLiveUpdateMode('rule')}>要求／规则</button>
-              <button type="button" className={liveUpdateMode === 'paired' ? 'on' : ''} onClick={() => setLiveUpdateMode('paired')}>原鞋＋成品</button>
-              <button type="button" className={liveUpdateMode === 'design_only' ? 'on' : ''} onClick={() => setLiveUpdateMode('design_only')}>跨品类灵感</button>
-            </div>
-            <input
-              className="sf4-live-name"
-              value={liveUpdateName}
-              onChange={(event) => setLiveUpdateName(event.target.value)}
-              placeholder={liveUpdateMode === 'rule' ? '规则名称（可自动命名）' : '参考组名称（可自动命名）'}
-            />
-            <Textarea
-              rows={4}
-              value={liveUpdateText}
-              onChange={(event) => setLiveUpdateText(event.target.value)}
-              placeholder={liveUpdateMode === 'rule' ? '直接输入新的设计要求，例如：鞋头只允许使用一种强调色，禁止大面积覆盖网面。' : '说明照片来源、希望提取的颜色比例、构图、情绪、材质或重点位置。'}
-            />
-            {liveUpdateMode !== 'rule' && (
-              <div className="sf4-live-files">
-                {liveUpdateMode === 'paired' && (
-                  <label>
-                    <UploadCloud />
-                    <span>{liveOriginalFiles.length ? `原鞋 ${liveOriginalFiles.length}/5` : '上传原鞋 1–5 张'}</span>
-                    <input type="file" accept="image/*" multiple onChange={(event) => { setLiveOriginalFiles(Array.from(event.currentTarget.files || []).slice(0, 5)); event.currentTarget.value = ''; }} />
-                  </label>
-                )}
-                <label>
-                  <ImagePlus />
-                  <span>{liveDesignFiles.length ? `参考图 ${liveDesignFiles.length}/5` : liveUpdateMode === 'paired' ? '上传成品 1–5 张' : '上传跨品类灵感图 1–5 张'}</span>
-                  <input type="file" accept="image/*" multiple onChange={(event) => { setLiveDesignFiles(Array.from(event.currentTarget.files || []).slice(0, 5)); event.currentTarget.value = ''; }} />
-                </label>
-              </div>
-            )}
-            <button className="sf4-live-submit" type="button" disabled={liveUpdating} onClick={() => void submitLiveLibraryUpdate()}>
-              {liveUpdating ? <LoaderCircle /> : <Sparkles />}
-              {liveUpdating ? '正在同步…' : liveUpdateMode === 'rule' ? '立即启用规则' : '上传并更新设计库'}
-            </button>
-            <p className={/失败|请先|需要/.test(liveUpdateStatus) ? 'error' : ''}>
-              {liveUpdateStatus || (liveUpdateMode === 'rule' ? '新规则会应用于之后生成的每一款设计。' : '上传后自动解构并更新完整 DNA；成功后立即用于下一批设计。')}
-            </p>
-          </section>}
         </aside>
         <section className="sf4-center">
           <div className="sf4-center-head">
@@ -4081,8 +6934,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <h1>{ready ? 'AI 自动设计' : '等待原鞋照片'}</h1>
               <p>
                 {ready
-                  ? '只需确认实鞋材质；系统先确定主风格与唯一构图，再随机采用三至四种相容风格，并以原鞋主色为锚完成开放配色。'
-                  : '请先上传左外侧和另外三个角度。'}
+                  ? '确认实鞋材质后可直接批量自动生成；需要改细节时，在对应设计卡展开“修改本款设计稿”，只修改这一款。'
+                  : '请先上传左外侧、左内侧和另外两个角度。'}
               </p>
             </div>
             <div className="sf4-generate">
@@ -4116,7 +6969,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               </Button>
               <Button
                 variant="outline"
-                disabled={!drafts.length || runState === 'paused'}
+                disabled={(!drafts.length&&!generationStarted.current) || runState === 'paused' || runState==='idle'&&!generationStarted.current&&!viewTaskCount}
                 onClick={pauseDesign}
               >
                 <Pause />
@@ -4125,7 +6978,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <Button
                 className="sf4-end"
                 variant="outline"
-                disabled={!drafts.length}
+                disabled={!drafts.length&&!generationStarted.current}
                 onClick={endDesign}
               >
                 <Square />
@@ -4141,8 +6994,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 onClick={() => setCenterTab('materials')}
               >
                 <span>页面 01</span>
-                <b>人工选择材质</b>
-                <small>{selectedMaterials.length ? `${selectedMaterials.length} 项已选择` : '等待选择'}</small>
+                <b>材质与设计位置</b>
+                <small>{displayMaterials.length ? `${displayMaterials.length}类材质 · ${displayPositionCount}个位置` : '等待选择'}</small>
               </button>
               <i />
               <button
@@ -4178,7 +7031,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 </b>
                 <span>
                   {centerTab === 'materials'
-                    ? selectedMaterials.length ? `${selectedMaterials.length} 项已选择` : '请选择实际材质'
+                    ? displayMaterials.length ? `${displayMaterials.length}类材质 · ${displayPositionCount}个设计位置` : '请选择实际材质'
                     : `${drafts.filter((item) => item.imageUrl).length}/${drafts.length || amount} 款已生成`}
                 </span>
               </div>
@@ -4194,13 +7047,14 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 </Button>
               </div>
             </div>
+            {libraryReadWarning && <div className="sf4-auto" role="status"><ShieldCheck /><span>{libraryReadWarning}</span></div>}
             {centerTab === 'materials' && (
             <section className="sf4-page-content" aria-labelledby="materials-page-title">
               <div className="sf4-page-title">
                 <div>
-                  <span>页面 01 / 鞋面材质</span>
-                  <h2 id="materials-page-title">选择原鞋实际材质</h2>
-                  <p>先看表面是否有网孔或绒毛，再判断是布面、皮面还是塑胶覆盖件；一双鞋有多种材质时可以多选。</p>
+                  <span>页面 01 / 原鞋结构与可设计面</span>
+                  <h2 id="materials-page-title">先提候选范围，你确认材质与设计位置</h2>
+                  <p>可以按位置选择材质，也可在原图精确圈选。每个已选范围落实具体设计，按所选参考安排色面、图形、工艺与留白，不再统一刷满底色；麂皮、网面等受限材料按局部覆盖规则执行。位置与材质不匹配会先提示；未选位置和固定保护件保持原鞋。成图仍需对照核对。</p>
                 </div>
                 {isAdmin && (
                   <Button variant="outline" onClick={() => setMaterialDialog(true)}>
@@ -4211,8 +7065,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               {!ready ? (
                 <div className="sf4-empty">
                   <i><Sparkles /></i>
-                  <h2>上传四张或五张照片后选择材质</h2>
-                  <p>左外侧必传，最多可缺少一个其他角度。</p>
+                  <h2>上传一张左外侧后确认材质与范围</h2>
+                  <p>主设计不需要先凑齐其他角度；五视图在选定主稿后补充原图。</p>
                 </div>
               ) : (
                 <div className="sf4-materials">
@@ -4220,7 +7074,8 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                     <ShieldCheck />
                     <span>{message || '请选择实鞋包含的材质；生成结果由设计师查看并决定是否采用。'}</span>
                   </div>
-                  <div className="sf4-material-groups">
+                  <section className="sf4-surface-selector" aria-label="设计范围模式"><b>选择设计部件</b><div style={{display:'flex',gap:10,marginTop:12,flexWrap:'wrap'}}><button type="button" aria-pressed={!positionScopeMode} onClick={()=>setOriginalPartMap(changeDesignScope(originalPartMap,'drawn'))}>按原鞋部件点选</button><button type="button" aria-pressed={positionScopeMode} onClick={()=>setOriginalPartMap(changeDesignScope(originalPartMap,'positions'))}>按大位置设计（备用）</button></div><p>{positionScopeMode?'每个大位置只能选一种材质，靠原图和指令定位。鞋面有覆件和网面时，建议切回部件点选。':'先从原图提取部件，点选并确认实际材质。每片可单独参与或保留，漏掉的范围可框选补充。'}</p></section>
+                  {!positionScopeMode&&<details><summary>高级：整鞋材质预设（逐区确认后以各区为准）</summary><div className="sf4-material-groups">
                     {materialGroupOrder.map(group => {
                       const entries = materialCatalog.flatMap((material, index) => {
                         const presentation = materialPresentation(material);
@@ -4275,10 +7130,70 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                         </div>
                       </section>;
                     })}
-                  </div>
+                  </div></details>}
+                  <section className="sf4-surface-selector" aria-labelledby="original-reference-title">
+                    <div className="sf4-surface-head">
+                      <div><b id="original-reference-title">根据原鞋照片设计</b><span>原鞋与局部细节图会随设计要求一起发送。请按实鞋选择材质和位置；不单独调用看图分析，成图后仍需对照检查 LOGO、结构和原装细节。</span></div>
+                    </div>
+                    <div className="sf4-surface-option"><b>原鞋的鞋带类型</b><Select value={closureSystem} onValueChange={value=>setClosureSystem(value as typeof closureSystem)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="unknown">未确认，保留原鞋带</SelectItem><SelectItem value="ordinary">普通可拆鞋带，可安排整根换色</SelectItem><SelectItem value="quicklace">速开细绳／锁扣，保留原色与路线</SelectItem><SelectItem value="dial">旋钮／钢索，保留原系统</SelectItem><SelectItem value="none">无鞋带</SelectItem></SelectContent></Select><small>未确认时仍可生成鞋身设计。萨洛蒙等原有速开细绳不能换色；独立新增绳与原鞋带分别处理。</small></div>
+                    {closureSystem==='ordinary' && <div className="sf4-surface-option">
+                      <b>前后双鞋带：先确认原孔分区</b>
+                      <Select value={String(laceZones?.totalPairs || 0)} onValueChange={value=>{const totalPairs=Number(value);setLaceZones(totalPairs?{totalPairs,frontPairs:Math.min(laceZones?.frontPairs || 3,totalPairs-2),evidence:'user-confirmed'}:undefined);}}>
+                        <SelectTrigger><SelectValue placeholder="每只鞋原孔共几排" /></SelectTrigger>
+                        <SelectContent><SelectItem value="0">孔排数未确认，不自动安排前后双带</SelectItem>{Array.from({length:9},(_,i)=>i+4).map(count=><SelectItem key={count} value={String(count)}>每侧{count}个原孔＝{count}排成对孔</SelectItem>)}</SelectContent>
+                      </Select>
+                      {laceZones && <><Select value={String(laceZones.frontPairs)} onValueChange={value=>setLaceZones({...laceZones,frontPairs:Number(value)})}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{Array.from({length:laceZones.totalPairs-3},(_,i)=>i+2).map(count=><SelectItem key={count} value={String(count)}>前段A用{count}排，后段B用{laceZones.totalPairs-count}排</SelectItem>)}</SelectContent></Select><small>从鞋头向鞋口：A用第1–{laceZones.frontPairs}排，B用第{laceZones.frontPairs+1}–{laceZones.totalPairs}排。每只鞋两根完整鞋带、两处独立收尾；左右鞋保持相同分区。只复用原孔，不打孔、不共排、不交替变色。请按当前实鞋核对，换原鞋照片后会清除。</small></>}
+                    </div>}
+                  </section>
+                  {positionScopeMode?<PositionMaterialPicker value={originalPartMap} onChange={setOriginalPartMap}/>:<ManualShoePartPicker source={uploads.find(u=>u?.viewId==='left_outer')} value={activeManualPartMap(originalPartMap)} onChange={applyManualPartMap} hashSource={detailEvidenceHash} materials={selectedMaterials}/>}
+                  <SneakerRulebookPanel />
+                  <section className="sf4-surface-selector" aria-labelledby="design-surface-title">
+                    <div className="sf4-surface-head">
+                      <div>
+                        <b id="design-surface-title">LOGO与独立设计设置</b>
+                        <span>鞋身按当前所选模式的位置及材质安排；圈选模式严格使用已确认范围。LOGO和普通鞋带仍独立设置，不扩大原标或保护件权限。</span>
+                      </div>
+
+                    </div>
+                    <div className="sf4-surface-grid">
+                      {designSurfaceGroups.filter(surface=>surface.surfaceIds.includes('logo')).map((surface, index) => {
+                        const selected = surface.surfaceIds.every(id => selectedDesignSurfaces.includes(id));
+                        return <button
+                          type="button"
+                          className={selected ? 'selected' : ''}
+                          aria-pressed={selected}
+                          disabled={manualPartMode && !surface.surfaceIds.includes('logo')}
+                          onClick={() => toggleDesignSurfaceGroup(surface.surfaceIds)}
+                          key={surface.id}
+                        >
+                          <span>{String(index + 1).padStart(2, '0')}</span>
+                          <div><b>{surface.name}</b><p>{surface.help}</p></div>
+                          <i>{selected && <Check />}</i>
+                        </button>;
+                      })}
+                    </div>
+                    <div className="sf4-surface-option"><b>每批自动安排设计</b><p>结合本鞋允许的位置与材料，在适配候选中加权变化主次、空间关系、原标处理、鞋带和内侧延续。可不加带，不凑孔数；已确认的构造和五视图映射不会随机改变。</p><Textarea rows={2} value={referenceIntentText(openStyleIntentText(designIntent))} onChange={event=>setDesignIntent(replaceReferenceChoice(replaceOpenStyleIntentText(designIntent,event.target.value),referenceChoice(designIntent)))} placeholder="有明确要求再写，可留空。例如：漫画手绘，蓝色为主；保留原鞋带；内侧不设计。" /><small>这里的明确要求优先。未知构造仍由原图核对，尚无可靠的自动结构识别。</small></div>
+                      <div className="sf4-surface-option"><b>鞋带与固定孔</b><Select value={laceTreatment} onValueChange={(value) => setLaceTreatment(value as LaceTreatment)}><SelectTrigger><SelectValue>{laceTreatmentLabels[laceTreatment]}</SelectValue></SelectTrigger><SelectContent solid className="sf4-action-menu"><SelectItem value="automatic">按原鞋与已确认方法自动选择（可不加）</SelectItem><SelectItem value="original">保持原样</SelectItem><SelectItem value="recolor">同规格整条单色替换</SelectItem><SelectItem value="replace-gauge">原孔整条换粗细规格</SelectItem><SelectItem value="front-back" disabled={Boolean(laceMaterialActionIssue('front-back',selectedMaterials,fixedLaceMaterialContext(structureProfile,closureSystem)))}>前后分区双色鞋带（两根独立）</SelectItem><SelectItem value="double-existing" disabled={Boolean(laceMaterialActionIssue('double-existing',selectedMaterials,fixedLaceMaterialContext(structureProfile,closureSystem)))}>不打孔：双鞋带共用原孔（手动）</SelectItem><SelectItem value="new-eyelets" disabled={Boolean(laceMaterialActionIssue('new-eyelets',selectedMaterials,fixedLaceMaterialContext(structureProfile,closureSystem)))}>{laceTreatmentLabels['new-eyelets']}</SelectItem></SelectContent></Select><label>新增孔的固定支撑材质<Select value={structureProfile.laceSupport?.material||'unknown'} onValueChange={value=>setStructureProfile(current=>({...current,laceSupport:{material:value as NonNullable<StructureProfile['laceSupport']>['material'],evidence:value==='unknown'?'unknown':'user-confirmed'}}))}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="unknown">未确认，不安排新增打孔</SelectItem><SelectItem value="leather">原鞋眼邻近的皮革补强片</SelectItem><SelectItem value="synthetic">原鞋眼邻近的合成革补强片</SelectItem><SelectItem value="mesh">网面，禁止打孔</SelectItem><SelectItem value="knit">针织，禁止打孔</SelectItem><SelectItem value="woven">布面，禁止打孔</SelectItem></SelectContent></Select></label><p role="status">{laceMaterialPolicyLabel(selectedMaterials,fixedLaceMaterialContext(structureProfile,closureSystem))}</p>{laceMaterialActionIssue(laceTreatment,selectedMaterials,fixedLaceMaterialContext(structureProfile,closureSystem))&&<p role="alert">{laceMaterialActionIssue(laceTreatment,selectedMaterials,fixedLaceMaterialContext(structureProfile,closureSystem))}</p>}<small>{laceSettingsHelp}</small></div>
+                    <details className="sf4-optional-overrides"><summary>可选：核对原图事实或指定本次动作</summary><label><input type="checkbox" checked={!automaticDesignMix} onChange={event=>setAutomaticDesignMix(!event.target.checked)} />仅本次新稿使用下方指定动作（默认不需要）</label>
+                    <div className="sf4-surface-options" aria-label="可选专业覆盖，不是生成前必选">
+                      <div className="sf4-surface-option"><b>Logo 处理</b><Select value={logoTreatment} disabled={hasMarkedLogo || !selectedDesignSurfaces.includes('logo')} onValueChange={(value) => setLogoTreatment(value as LogoTreatment)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent className="sf4-action-menu"><SelectItem value="recolor">改色／渐变／表面效果</SelectItem><SelectItem value="promote">整体配色与周围反差</SelectItem><SelectItem value="echo">周围延伸相似形态</SelectItem></SelectContent></Select><small>{hasMarkedLogo ? '已按逐枚标注安排外观设计，效果随整鞋配色自动变化。' : '未逐枚标注时，按这里选择的动作设计 Logo。'}</small></div>
+                      <div className="sf4-surface-option"><b>原图可见构造（可叠选）</b><Select value="choose" onValueChange={value=>{if(value==='unknown'){setStructureProfile(current=>({...current,familyIds:[],evidence:'unknown'}));return;}if(!STRUCTURE_FAMILY_OPTIONS.some(option=>option.value===value))return;setStructureProfile(current=>({...current,familyIds:[...new Set([...current.familyIds,value as StructureFamilyId])],evidence:'user-confirmed'}));}}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="choose">按原图确认可见构造…</SelectItem><SelectItem value="unknown">尚未确认，保持未知</SelectItem>{STRUCTURE_FAMILY_OPTIONS.map(option=><SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent></Select><div>{structureProfile.familyIds.map(id=><Button key={id} variant="outline" size="sm" onClick={()=>setStructureProfile(current=>{const familyIds=current.familyIds.filter(item=>item!==id);return {...current,familyIds,evidence:familyIds.length?'user-confirmed':'unknown'};})}>{STRUCTURE_FAMILY_OPTIONS.find(option=>option.value===id)?.label} ×</Button>)}</div><small>{structureProfile.evidence==='user-confirmed'?'这些是你对当前原图的确认，换鞋后清除。':'尚无已确认结构；程序不会用品牌、文件名或参考鞋替代原鞋事实。'} 只确认看得见的部件和路线，不需填写孔背安装工艺。</small></div>
+                      <div className="sf4-surface-option"><b>这稿要改变的空间关系</b><Select value={spatialGoal} onValueChange={value=>setSpatialGoal(value as SpatialGoal)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{SPATIAL_GOAL_OPTIONS.map(option=><SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent></Select><small>比较不加、调整原有与新增，再决定造型和支点；保留通透可丰富、可全改色，补量也不等于必须加带。目标只用于当前鞋的新稿。</small></div>
+                      <div className="sf4-surface-option"><b>鞋身主设计</b><p>新稿先完成鞋身主色场、完整主形与原结构关系；鞋带只作辅助，可保持原样。</p><small>明确“只改鞋带”属于独立局部动作。历史稿、已确认母版与重试不重规划。</small></div>
+                      <div className="sf4-surface-option"><b>原闭合系统（人工确认）</b><Select value={closureSystem} onValueChange={value=>setClosureSystem(value as typeof closureSystem)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="unknown">未确认，保留原鞋带</SelectItem><SelectItem value="ordinary">普通可拆鞋带</SelectItem><SelectItem value="quicklace">原细带／快速系带保留</SelectItem><SelectItem value="dial">旋钮／钢索保留</SelectItem><SelectItem value="none">无鞋带</SelectItem></SelectContent></Select><Button variant="outline" onClick={()=>{const preset=fineClosureOverlayPreset();setAutomaticDesignMix(false);setDesignPriority(preset.designPriority);setClosureSystem(preset.closureSystem);setLaceTreatment(preset.laceTreatment);}}>本鞋方案：细闭合保留＋小环外层辅助</Button><small>保留当前材料、设计区域和完整改色要求。先依鞋身构成选择外层造型，再找同一鞋内外配对的必要支撑点。可从前掌到鞋口单列斜升，不描骨架顶谷双排；每鞋每侧新增穿透≤5，5不是目标数量。隐藏安装由制作者落实。</small></div>
+                      <div className="sf4-surface-option"><b>左内侧与五视图</b><label><input type="checkbox" checked={innerTreatment==='mirror_outer'} onChange={e=>setInnerTreatment(e.target.checked?'mirror_outer':'end_wrap_only')}/> 镜像设计：适配外侧方案到真实内侧结构</label><p>{innerTreatment==='mirror_outer'?'内侧参与同源设计，不镜像原鞋结构或原标。':'未勾选：内侧中部保留，只延续已经到达鞋头、鞋跟的设计。'}</p><small>后跟、45°和俯视严格读取对应原图；左内侧中腰不自动另起设计；已确认鞋带作为同一实体在可见角度保持一致。</small></div>
+                    </div>
+                    </details>
+                  <p className="sf4-protected-note"><ShieldCheck /> <span><b>结构保护：</b>鞋型、裁片、接缝、原材质、鞋舌和鞋口、内里和拉环、完整接地外底（含侧边原色）、原装饰绳和彩色滚边、金属件保持原样；普通鞋带仅按所选动作调整；新增孔模式只在原鞋眼邻近的既有闭合补强边缘设置少量固定孔与完整整色第二带，原鞋眼片和鞋舌形状仍锁定。非金属 LOGO 仅在勾选后设计；原标本体形状和大小不变，金属及鞋舌、鞋口、拉环上的标识保持原样；所有图案保留原材质纹理，获准改色不等于更换材质。</span></p>
+                  </section>
+
+                  <LogoReferencePicker source={uploads[0]} value={originalLogoPlan} onChange={setOriginalLogoPlan} hashSource={detailEvidenceHash} />
+                  <p className="sf4-method-active"><b>本批使用的设计 DNA：</b>{selectedMethodLabel(designIntent)}。改变文字要求会保留此选择；两类资料每批只设一个主方法。</p>
+                  <VisualReferencePicker intent={designIntent} onChange={setDesignIntent} />
+                  <DesignDnaMethodPicker intent={designIntent} onChange={setDesignIntent} />
                   <div className="sf4-material-next">
-                    <span>已选 {selectedMaterials.length} 类材质 · 设计数量 {amount} 款</span>
-                    <Button disabled={!selectedMaterials.length} onClick={() => void startDesign(amount)}>
+                    <span>已选 {displayMaterials.length} 类材质 · {displayPositionCount} 个设计位置 · 设计数量 {amount} 款</span>
+                    <Button disabled={!ready||generationStarted.current} onClick={() => void startDesign(amount)}>
                       <Play /> 开始生成设计稿
                     </Button>
                   </div>
@@ -4296,20 +7211,40 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                 </div>
                 <Button variant="outline" onClick={() => setCenterTab('materials')}>返回材质选择</Button>
               </div>
-              {!ready ? (
+              <div style={{margin:'12px 0'}}><WorkspaceTransferDialog disabled={Boolean(pageExportProgress)||recoveryImportBusy||uploadBusy||['running','paused'].includes(runState)||viewTaskCount>0} capture={captureMigrationWorkspace} commit={importMigrationWorkspace} /></div>
+              {!ready && drafts.length === 0 ? (
                 <div className="sf4-empty">
                   <i><Sparkles /></i>
-                  <h2>请先上传四张或五张原鞋照片</h2>
-                  <p>照片就绪后只需选择实鞋材质；系统会先确定主风格与唯一构图，再随机采用三至四种相容风格，并以原鞋主色为锚完成开放配色。</p>
+                  <h2>请先上传一张正确的左外侧原鞋</h2>
+                  <p>照片就绪后确认实鞋材质；可批量自动生成，也可在左侧独立生成 3 款或修改已有设计。</p>
                 </div>
               ) : (
                 <>
-                  <div className={`sf4-auto ${message ? 'busy' : ''}`}>
-                    {message && !/完成|下载/.test(message) ? <LoaderCircle /> : <ShieldCheck />}
-                    <span>{message || '材质确认后，AI 将按鞋型与制作边界、主风格与情绪、辅助风格、构图、配色和工艺顺序自动设计。'}</span>
-                  </div>
-                  <div className="sf4-grid">
-                    {drafts.map((item) => (
+                  {!ready && drafts.length > 0 ? <div className="sf4-auto"><ShieldCheck /><span>已恢复 {drafts.length} 款设计稿。旧稿可查看和下载；每款会使用自身保存的原鞋照片，如某稿缺少原图则需补齐后再修改或生成五视图。</span></div> : <div className={`sf4-auto ${message ? 'busy' : ''}`}>
+                    {(runState === 'running' || fiveViewRuns.current.size > 0) && message && !/完成|下载/.test(message) ? <LoaderCircle /> : <ShieldCheck />}
+                    <span>{message || '先结合照片和所选材质分析原鞋，再按实际载体、原标和保护细节安排构图、配色与工艺。'}</span>
+                  </div>}
+                  {otherRecoveries.length > 0 && <div className="sf4-auto">
+                    <ShieldCheck />
+                    <span>发现其他本机保险箱中还有设计稿。可追加到当前列表，绝不替换当前稿；源保险箱保留不动。</span>
+                    {otherRecoveries.map(({ storageKey, workspace }) => <Button key={storageKey} variant="outline" disabled={recoveryImportBusy} onClick={() => void appendOtherRecovery(storageKey)}>
+                      {recoveryImportBusy ? '正在安全追加…' : `追加 ${workspace.drafts.length} 款旧稿`}
+                    </Button>)}
+                  </div>}
+                  {drafts.length>0&&(()=>{const latest=Math.max(...drafts.map(item=>item.batch||0));const current=drafts.filter(item=>item.batch===latest);const count=(kind:string)=>current.filter(item=>isPanelAccentPlan(item.designHypothesis?.panelAccent)&&item.designHypothesis.panelAccent.kind===kind).length;return <p style={{padding:12,background:'#f3f6f0',borderRadius:8}}>第 {latest} 批局部点睛计划：符号 {count('symbol')} 款 · 图形 {count('graphic')} 款 · 做旧 {count('patina')} 款 · 刮蹭 {count('scuff')} 款。仅表示已安排，实际是否画出仍需看图核对；其余保留各稿主设计。</p>;})()}<div className="sf4-history-navigation" aria-label="历史设计分页">
+                    <label>查看批次 <select value={historyBatch} onChange={event=>{setHistoryBatch(event.target.value);setHistoryPage(0);}}><option value="all">全部批次</option>{historyBatches.map(batch=><option key={batch} value={String(batch)}>{batch?`第 ${batch} 批`:'早期设计'}</option>)}</select></label>
+                    <span>共 {history.total} 款 · 第 {history.page+1}/{history.pages} 页 · 每页12款</span>
+                    <button type="button" disabled={history.page===0} onClick={()=>setHistoryPage(history.page-1)}>上一页</button>
+                    <button type="button" disabled={history.page+1>=history.pages} onClick={()=>setHistoryPage(history.page+1)}>下一页</button>
+                    <button type="button" disabled={Boolean(pageExportBlock)} title={pageExportBlock||'保存本页左外侧原图，核对成功后清理'} aria-describedby="page-left-export-state" onClick={()=>void downloadAndClearCurrentPage()}>
+                      <FolderDown size={16}/>下载当前页左外侧并清理
+                    </button>
+                    {pageExportFolder&&<button type="button" disabled={Boolean(pageExportBlock)} onClick={()=>{const pending=pageExportPending.current;if(pending)void downloadAndClearCurrentPage(pending);}}>允许写入并保存本页 {pageExportPending.current?.snapshots.length} 款</button>}
+                    <small id="page-left-export-state" role="status" aria-live="polite" style={{flexBasis:'100%',color:pageExportBlock?'#8b4822':'#365f40'}}>{pageExportProgress||pageExportNotice||pageExportBlock||'本页左外侧图片可下载，请点击上方按钮选择文件夹。'}</small>
+                    <a href="/save-check" target="_blank" rel="noopener" style={{fontSize:13}}>保存失败？打开独立检查</a>
+                    <small style={{flexBasis:'100%'}}>仅本页原图；自选保存位置，按北京时间建文件夹、按设计名称命名图片（重名加序号）。全部写入核对成功后清除网页对应图片；取消或失败不删除。</small>
+                  </div><div className="sf4-grid">
+                    {history.items.map((item) => (
                       <article
                         className={`${item.id === d?.id ? 'active' : ''} ${item.status} ${pausedDraftIds.includes(item.id) ? 'paused' : ''}`}
                         onClick={() => selectDraft(item.id)}
@@ -4317,6 +7252,10 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                       >
                           <GeneratedImage
                             src={item.imageUrl}
+                            emptyText={item.leftOuterDownload?'已下载并清除网页左外侧图片':undefined}
+                            thumbnail
+                            status={item.status}
+                            paused={pausedDraftIds.includes(item.id)}
                             label={`${item.name}左鞋外侧主图`}
                             onZoom={item.imageUrl ? () => {
                               setActiveId(item.id);
@@ -4326,61 +7265,134 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                           <div className="sf4-card-copy">
                             <span>{item.id} · 第 {item.batch} 批{item.revised ? ' · 修改稿' : ''}</span>
                             <div className="sf4-design-identity">
-                              <p><span>设计名称</span><strong>{item.name}</strong></p>
+                              <p><span>设计名称</span><strong>{item.name || '待命名'}</strong></p>{isPanelAccentPlan(item.designHypothesis?.panelAccent)&&<p style={{padding:'8px 0',color:'#365f40'}}><span>本稿计划点睛</span><strong>{item.designHypothesis.panelAccent.name}</strong><small> · 成图待核对</small></p>}
                               <p><span>设计风格</span><strong>{item.designStyle || '旧稿未记录风格'}</strong></p>
-                              {item.designComposition && <p><span>构图身份</span><strong>{item.designComposition}</strong></p>}
-                              {item.designPalette && <p><span>配色色系</span><strong>{item.designPalette}</strong></p>}
+                              <p><span>{item.revised ? '初始表现方式' : '表现方式'}</span><strong>{designExpressionSummary(item)}</strong></p>
+                              <p><span>配色关系</span><strong>{designColorRelationLabel(item)}</strong></p>
                             </div>
-                            <strong>待制作评估 / 试样</strong>
-                            {item.productionPlan && <details onClick={event => event.stopPropagation()}><summary>查看本款制作预案</summary>{item.productionPlan.regions.map(region => <p key={region.region}><b>{region.region}</b>：{region.method} {region.check}</p>)}<ol>{item.productionPlan.sequence.map(step => <li key={step}>{step}</li>)}</ol>{item.productionPlan.risks.map((risk, i) => <p key={i}>{risk}</p>)}<p>{item.productionPlan.evidence}</p></details>}
-                            <p>{item.dna}</p>
                             <div>
                               <b>
-                                {pausedDraftIds.includes(item.id)
+                                {item.leftOuterDownload&&!item.imageUrl?'左外侧已下载并清除'
+                                  :pausedDraftIds.includes(item.id)
                                   ? '该设计已暂停'
                                   : item.status === 'ready'
-                                    ? 'GPT 原创白底主图'
+                                    ? item.regionImageReview?.regions.some(r=>r.status==='no-visible-change')?'选区检查：疑似未落实，请核对':'GPT 原创白底主图'
                                     : item.status === 'error'
-                                      ? `${failureKindLabel[item.failureKind || 'unknown']}，可单独重试`
+                                      ? `${failureKindLabel[item.failureMessage ? classifyGenerationFailure(item.failureMessage) : item.failureKind || 'unknown']}，可单独重试`
                                       : item.status === 'waiting'
                                         ? '等待进入生成队列'
                                         : '已发送中转站，网站会持续等待最多 15 分钟'}
                               </b>
-                              {item.status === 'ready' && <em><Maximize2 /> 点击主图放大检查</em>}
+                              {item.status === 'ready' && item.imageUrl && <em><Maximize2 /> 点击主图放大检查</em>}
+                              {item.leftOuterDownload&&!item.imageUrl&&<small>保存目录：{item.leftOuterDownload.folderName}；其他角度与设计资料仍保留。</small>}
                             </div>
+                            {item.regionImageReview&&<div role="status" style={{padding:12,background:item.regionImageReview.regions.some(r=>r.status==='no-visible-change')?'#fff0eb':'#f0f4f1',borderRadius:8}}><strong>逐区变化检查 · 不等于设计验收</strong>{item.regionImageReview.regions.map(r=><p key={r.partId}>选区 {item.originalPartMap?.parts.find(p=>p.id===r.partId)?.regionLabel||r.number}：{r.status==='no-visible-change'?'疑似未落实':r.status==='change-detected'?'检测到变化，内容待核对':'无法可靠判断'}<br/><small>{r.reason}</small></p>)}</div>}{item.thumbnailReview?.status === 'similar' && <small role="status">缩略图构图与“{item.thumbnailReview.matchedName}”仍接近；这款需要人工审稿，不能只凭换色当作独立设计。</small>}
                             {item.status === 'error' && item.failureMessage && (
-                              <small title={item.failureMessage}>{item.failureMessage}</small>
+                              <>
+                                {generationFailureGuidance(item.failureMessage) && <small>{generationFailureGuidance(item.failureMessage)}</small>}
+                                <small title={item.failureMessage}>{item.failureMessage}</small>
+                              </>
                             )}
                           </div>
+                        {item.referenceImagePlan && validateReferenceImagePlan(item.referenceImagePlan) && (
+                          <DeferredDetails className="sf4-card-revise" onClick={(event) => event.stopPropagation()} summary={<>{item.referenceInputPolicy === 'relationship-only-v482' ? '查看设计来源（分析用途）' : '查看本款生图参考'} · {item.referenceImagePlan.sourceId}</>}>{()=> <>
+                            {item.designHypothesis?.referenceTransfer && <div>
+                              <strong>本款迁移的设计关系：{item.designHypothesis!.referenceTransfer.action}</strong>
+                              <ul>{item.designHypothesis!.referenceTransfer.review.map(question=><li key={question}>{question}</li>)}</ul>
+                              <small>以下为来源对照标准，尚未自动判定成图是否落实。</small>
+                            </div>}
+                            {item.referenceInputPolicy === 'relationship-only-v482' && <small>此图仅为设计分析来源，未作为生图图片发送。实际输入是你的原鞋及同鞋细节；完整主辅关系通过本款设计指令转译。</small>}
+                            <a href={item.referenceImagePlan!.url} target="_blank" rel="noopener noreferrer">
+                              <img src={item.referenceImagePlan!.url} alt={item.referenceInputPolicy === 'relationship-only-v482' ? '用于设计分析的来源图，未作为生图图片发送' : '本款实际送入生图的完整构图及同稿局部参考'} loading="lazy" style={{width:'100%',height:'auto'}} />
+                            </a>
+                            <small>上方为整鞋完成稿，下方为同稿局部。点击打开2400×2000参考图。必须保留你上传的原鞋：参考仅提供设计关系，不能替换鞋款、改变鞋帮高度、裁片或鞋底结构；历史像素图形按本款非像素方案转译。</small>
+                          </>}</DeferredDetails>
+                        )}
+                        {item.designHypothesis?.concreteSurfacePlan && <DeferredDetails summary={<>本稿部件与主形落实</>}>{()=> <><p>下列是已保存的具体执行安排，成图仍需逐片核对。</p>{item.designHypothesis!.concreteSurfacePlan!.layers.map(l=><div key={l.layerId} style={{padding:10,borderBottom:'1px solid #d7ddd4'}}><b>{l.carrier}</b><p>形状：{l.shape}</p><p>覆盖：{l.coverage}</p><p>工艺：{l.craft}</p></div>)}{item.designHypothesis!.concreteSurfacePlan!.regions?.map(r=><div key={r.partId} style={{padding:10,borderBottom:'1px solid #d7ddd4'}}><b>{r.name} · {r.mode==='independent'?'单独设计':'联动组：'+r.group}</b><p>{r.requirement||'按本稿已选方法在本区安排'}</p><small>{r.scope}</small></div>)}{item.designHypothesis!.concreteSurfacePlan!.partExecution&&<div style={{padding:12,background:'#eef4ec',borderRadius:8}}><strong>逐区成图核对 · 尚未自动验收</strong>{item.designHypothesis!.concreteSurfacePlan!.partExecution!.regions.map(r=><p key={r.partId}><b>{r.name?'位置：'+r.name:'选区 '+r.number} · 待看图核对</b><br/>颜色：{r.colors.join('／')}{r.material&&<><br/>材质：{PART_MATERIALS[r.material as keyof typeof PART_MATERIALS]||r.material}<br/>底色：{r.baseColor||'保留原底，按本区局部任务上色'}<br/>形状：{r.shape}</>}<br/>表现：{r.appearance}<br/>覆盖：{r.coverage}<br/>检查本区是否实际变化、是否越出圈选；其他区域已设计不能替代本区完成。</p>)}{item.originalPartMap&&<button type="button" onClick={async event=>{event.stopPropagation();try{const original=item.originals?.find(p=>p.viewId==='left_outer')?.file;if(!original)throw Error('本稿缺少原鞋');const board=await manualPartDetailGuide(item.originalPartMap!,original);setZoom({src:await fileToDataUrl(board),label:'本稿逐区原鞋放大定位 · 与成图逐区对照'});}catch(error){setMessage(error instanceof Error?error.message:'无法查看本稿选区');}}}>查看本稿逐区放大定位</button>}</div>}{item.originalPartMap&&<p>已保存本稿原鞋部件分区：{item.originalPartMap.parts.filter(p=>p.selected).map(p=>p.name).join('、')}。未选部件与固定保护件保持原鞋。{item.originalPartMap.version===2&&(partMaskTransportMode(item)==='native-edit-mask'?'本稿发送透明PNG编辑遮罩，仅透明区域可设计。':'本稿含独立Logo或鞋带动作，发送部件查找图；鞋身遮罩不裁掉独立动作。')}</p>}{item.designHypothesis!.concreteSurfacePlan!.sourceIds.map(id=>{const r=sourceExecutionFor(id);return r?<details key={id}><summary>ABCD来源执行分析 · {id}</summary><p>原例部件：{r.carriers}</p><p>原例着色：{r.coloredRegions}</p><p>原例边界：{r.boundary}</p><p>原例主形：{r.paintShape}</p><p>实色与透底：{r.negativeSpace}</p><p>面积关系：{r.colorArea}</p><p>配色关系：{r.paletteRelation}</p><p>工艺外观：{r.craftAppearance}</p><p>{r.adaptation}</p><small>依据：{r.basis}；照片观察不是目标鞋的改色权限或实物面积测量。</small></details>:null;})}</>}</DeferredDetails>}
+                        {item.designHypothesis?.wholeShoePlan && isWholeShoeDesignPlan(item.designHypothesis.wholeShoePlan) && <DeferredDetails  summary={<>本稿整鞋构图</>}>{()=> <><p>主表达：{item.designHypothesis!.wholeShoePlan!.main}</p><p>主场：{item.designHypothesis!.wholeShoePlan!.lead.join('、')}；辅助：{item.designHypothesis!.wholeShoePlan!.response.join('、') || '由同面主次承担'}</p><p>{item.designHypothesis!.wholeShoePlan!.base}；{item.designHypothesis!.wholeShoePlan!.negativeSpace}</p>{isVisualExecutionDetail(item.designHypothesis!.wholeShoePlan!.visualDetail) && <div style={{padding:12,background:'#f3f6f0',borderRadius:8,overflowWrap:'anywhere'}}><strong>本稿视觉执行细节</strong><p>形状：{item.designHypothesis!.wholeShoePlan!.visualDetail.geometry}</p><p>布局：{item.designHypothesis!.wholeShoePlan!.visualDetail.layout}</p><p>覆盖：{item.designHypothesis!.wholeShoePlan!.visualDetail.coverage}</p><p>逐鞋适配：{item.designHypothesis!.wholeShoePlan!.visualDetail.adaptation}</p><p>工艺：{item.designHypothesis!.wholeShoePlan!.visualDetail.craft}</p><p>看图核对：{item.designHypothesis!.wholeShoePlan!.visualDetail.checks.join('；')}</p></div>}{isDesignExecutionPlan(item.designHypothesis!.executionPlan) && <details><summary>查看本稿实际图层指令</summary>{item.designHypothesis!.executionPlan!.actions.map(action=><p key={action.layerId} style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}><strong>{action.role} · {action.carrier}</strong><br/>{action.task}</p>)}</details>}{item.designHypothesis!.wholeShoePlan!.sidewall && <div style={{padding:12,background:'#f3f6f0',borderRadius:8}}><strong>本稿中底侧面具体安排</strong><p>{selectedSidewallExecutionPrompt(item.designHypothesis!.wholeShoePlan!.sidewall).replace(/^SIDEWALL_EXECUTION_V1 [^：]+：/u,'')}</p><p>这是已发送的执行任务，实际成图待核对。</p></div>}{item.designHypothesis!.originalComponentPlan?.colorActions && <div style={{padding:12,background:'#f3f6f0',borderRadius:8}}><strong>本稿改色与原色保留安排</strong>{materialColorActionLines(item.designHypothesis!.originalComponentPlan.colorActions).map((line,index)=><p key={index}>{line}</p>)}<p>只有已安排的实际设计范围可变化；其他裁片、材料层及范围外保持原鞋各自颜色。此为发送的条件计划，实际部件与成图仍待核对。</p></div>}{isPanelColorPlan(item.designHypothesis!.panelColorPlan) && <div><strong>原裁片整块配色 · {item.designHypothesis!.panelColorPlan.name}</strong>{item.designHypothesis!.panelColorPlan.groups.map((group,index)=><p key={index}>{group.role}：{group.resources.join('、')}；{group.task}</p>)}<p>{isPanelAccentPlan(item.designHypothesis!.panelAccent)?`整片配色为主，局部点睛：${item.designHypothesis!.panelAccent.name}；${item.designHypothesis!.panelAccent.purpose}；旧总结依据：${item.designHypothesis!.panelAccent.sourceReviewIds?.join('、')||'旧稿未记录'}；具体形状：${item.designHypothesis!.panelAccent.shape||'见保存的图层指令'}`:'整片色面与原结构本身即可成立，本稿保持干净，无额外点睛。'}</p></div>}<p>构图已进入生成指令；实际成图待核对。</p></>}</DeferredDetails>}
+                        {Boolean(item.designHypothesis?.librarySurfaceApplications?.length) && <DeferredDetails summary={<>本稿采用的资料细节{item.revised ? "（初始方案）" : ""}</>}>{()=> <><p>{item.revised ? "以下为初始方案的资料记录；返修后的设计以当前图片为准。" : "以下内容已编入本稿方法；实际成图待核对。"}</p>{item.designHypothesis!.librarySurfaceApplications!.map(a=><p key={a.sourceId+":"+a.layerId}><b>{a.name}</b>：{a.text}</p>)}</>}</DeferredDetails>}
+                        {item.designHypothesis?.surfaceParticipation && <DeferredDetails  summary={<>选区设计安排</>}>{()=> <>{item.designHypothesis!.surfaceParticipation!.groups.map(group=><p key={group.id}><b>{group.label}：</b>{designSurfaceCatalog.filter(s=>group.resourceIds.includes('region:'+s.id)).map(s=>s.name).join('、')}，{group.status==='planned'?'已安排实际设计层':'条件冲突'}。</p>)}<p>未勾选位置保留原样。以上是本稿已发送的设计计划，成图仍需逐处核对。</p></>}</DeferredDetails>}
+                        {item.executedDesignDna && <DeferredDetails  summary={<>本稿实际设计 DNA</>}>{()=> <><p>{item.executedDesignDna!.methodName} · {item.executedDesignDna!.variantId}</p><p>{item.executedDesignDna!.geometry}</p><p>工艺：{surfaceCraftLanguages.find(c=>c.key===item.executedDesignDna!.craftKey)?.name}；配色：{item.executedDesignDna!.palette.name}</p><p>实际区域：{designSurfaceCatalog.filter(s=>item.executedDesignDna!.targetRegions.includes(s.id)).map(s=>s.name).join('、')}</p><p>来自本稿最终执行层，已进入生成指令并随稿保存；实际成图待核对。</p></>}</DeferredDetails>}
+                        {item.designHypothesis?.referenceProgram?.id.startsWith('research-') && <DeferredDetails  summary={<>本稿资料 DNA</>}>{()=> <><p>{researchDnaProgramLabel(item.designHypothesis!.referenceProgram!.id)}</p><p>实际步骤已冻结在本稿；原图仅作分析，成图待核对。</p></>}</DeferredDetails>}
+                        {item.designHypothesis?.openStylePlan && <DeferredDetails  summary={<>开放方法 · {item.designHypothesis.openStylePlan.methodName}</>}>{()=> <><p>{item.designHypothesis!.openStylePlan!.axisInstruction}</p><p>作用区域：{item.designHypothesis!.openStylePlan!.targetRegions.join('、')} · 路线：{item.designHypothesis!.openStylePlan!.route==='symbol'?'原创符号':'非符号'}</p><p>来源 {item.designHypothesis!.openStylePlan!.sourceId} · 计划版本1 · 成图待核对</p></>}</DeferredDetails>}
+                        {Number(item.clientBuild?.replace('V4.', '')) >= 114 && item.laceTreatment === 'new-eyelets' && (
+                          <DeferredDetails className="sf4-reference-board" onClick={event => event.stopPropagation()} summary={<>鞋带施工参考 · 用户认可照片</>}>{()=> <>
+                            <p>{item.laceAttachment?.originalMethod?'本稿发送原始资料中独立细黑固定绳连接的局部参考；不固定四站、不默认金属孔眼、不复制图例鞋型或孔位。原带保留，新增完整单色带通过细黑绳环承接。':'本稿生图发送这张原照中的走线与固定点放大裁切。核对孔眼、细黑绳环、环处回弯、原带上方的完整粗带及前端跨接。'}</p>
+                            <a href={item.laceAttachment?.originalMethod?ORIGINAL_LACE_SOURCES[item.laceAttachment.originalMethod.sourceId].url:APPROVED_LACE_PHOTO_URL} target="_blank" rel="noopener noreferrer"><img src={item.laceAttachment?.originalMethod?ORIGINAL_LACE_SOURCES[item.laceAttachment.originalMethod.sourceId].url:APPROVED_LACE_PHOTO_URL} alt="用户认可的新增孔、细黑绳固定环与连续外层带原照" loading="lazy" style={{width:'100%',height:'auto'}} /></a>
+                            <p>照片提供鞋带施工依据，本稿鞋型和原标以当前上传原鞋为准。成图待核对。</p>
+                          </>}</DeferredDetails>
+                        )}
+                        {isDesignExecutionPlan(item.designHypothesis?.executionPlan) && (
+                          <DeferredDetails className="sf4-card-revise sf4-execution-plan" onClick={(event) => event.stopPropagation()} summary={<>本款设计执行步骤{item.revised ? '（初始方案）' : ''}</>}>{()=> <>
+                            <ol>
+                              {item.designHypothesis!.executionPlan!.steps.map((step) => <li key={step.title}><strong>{step.title}</strong><p>{step.task}</p></li>)}
+                            </ol>
+                            <details>
+                              <summary>查看各部位的具体设计动作</summary>
+                              <ol>{item.designHypothesis!.executionPlan!.actions.map((action)=><li key={action.layerId}><strong>{action.role} · {action.carrier}</strong><p>{action.task}</p></li>)}</ol>
+                            </details>
+                            <small>{item.revised ? '这是初始方案记录；当前图片以已保存的修改结果为准。' : '以上是生成计划，图片是否落实仍须人工核对。'} 原鞋材质与裁片尚未自动识别。</small>
+                          </>}</DeferredDetails>
+                        )}
                         {item.imageUrl && (
                           <details className="sf4-card-revise" onClick={(event) => event.stopPropagation()}>
                             <summary><MessageSquareText />修改本款设计稿</summary>
+                            <div className="sf4-detail-shortcuts" aria-label={`修改${item.name}的常用细节`}>
+                              <span>快速填写</span>
+                              <button type="button" onClick={() => insertDraftRevisionTemplate(item.id, '在指定部位增加一组原创抽象符号；服从当前风格和配色，不改变鞋型、Logo和其他设计。')}>增加符号</button>
+                              <button type="button" onClick={() => insertDraftRevisionTemplate(item.id, '只把指定部位换成指定颜色，沿真实裁片边界完成，其他部位保持当前设计。')}>局部换色</button>
+                              <button type="button" onClick={() => insertDraftRevisionTemplate(item.id, '只在指定部位增加一种辅助颜色，与当前主色形成层级，其他部位保持当前设计。')}>增加颜色</button>
+                            </div>
                             <Textarea
-                              rows={3}
+                              rows={4}
                               value={draftRevisionPrompts[item.id] || ''}
                               onChange={(event) => setDraftRevisionPrompts((current) => ({ ...current, [item.id]: event.target.value }))}
-                              placeholder="例如：只把外侧整片喷涂改成更大胆的渐变，其他设计保持不变。"
+                              placeholder="直接写清楚：哪个部位、增加什么或换成什么颜色。例如：后跟增加一个小型原创符号，鞋帮改为深蓝，其他设计保持不变。"
                             />
-                            <small>只修改这款左外侧主图并在原位置替换，其他设计稿与成品视图不变。</small>
+                            <small>这是当前设计稿的局部修改入口：只替换这款左外侧主图，未点名区域、鞋型、Logo和保护区保持不变；五视图不会自动重做。旧稿若缺少绑定的原鞋角度，系统会先提示补齐，不会静默失败。</small>
                             <Button
                               variant="outline"
                               disabled={!draftRevisionPrompts[item.id]?.trim() || item.viewStatus[0] === 'generating'}
+                              title={item.viewStatus[0] === 'generating' ? '主图还在生成，完成后才能修改' : draftRevisionPrompts[item.id]?.trim() ? '提交当前设计稿的局部修改' : '请先填写修改内容'}
                               onClick={() => {
+                                const revision = draftRevisionPrompts[item.id]?.trim();
+                                if (!revision) { setMessage('请先写清楚要修改的部位、颜色或符号。'); return; }
+                                if (item.viewStatus[0] === 'generating') { setMessage('当前主图仍在生成，请等待主图完成后再修改。'); return; }
                                 setActiveId(item.id);
                                 setPicks([0]);
-                                void revise([0], draftRevisionPrompts[item.id], item, 'card');
+                                setMessage(`正在提交“${item.name}”的局部修改要求…`);
+                                void revise([0], revision, item, 'card');
                               }}
                             >
-                              <MessageSquareText />按要求修改本款
+                              <MessageSquareText />{item.viewStatus[0] === 'generating' ? '主图生成中' : '按要求修改本款'}
                             </Button>
+                            {(item.revisionHistory?.length || 0) > 0 && (
+                              <Button
+                                variant="outline"
+                                disabled={item.viewStatus[0] === 'generating'}
+                                onClick={() => void restorePreviousMasterRevision(item)}
+                              >
+                                ↶ 撤销上次修改，恢复上一版
+                              </Button>
+                            )}
+                            {(item.revisionHistory?.length || 0) > 0 && <small>恢复后会清除依赖当前主图的五视图；再次修改仍可继续保留历史。</small>}
                           </details>
                         )}
                         <div className="sf4-card-actions">
-                          <button className="sf4-card-view-button" type="button" disabled={!item.imageUrl} onClick={(event) => { event.stopPropagation(); selectDraft(item.id); setCenterTab('views'); }}>
+                          <label className="sf4-inner-design-option" onClick={(event) => event.stopPropagation()}>
+                            <input
+                              type="checkbox"
+                              checked={(item.innerDesignMode || 'end_wrap_only') === 'mirror_outer'}
+                              disabled={item.viewStatus.some(status => status === 'generating')}
+                              onChange={(event) => setInnerDesignMode(item.id, event.target.checked ? 'mirror_outer' : 'end_wrap_only')}
+                            />
+                            <span>将左外侧设计适配到左内侧</span>
+                          </label>
+                          <button className="sf4-card-view-button" type="button" disabled={!item.imageUrl&&!item.views.some(Boolean)} onClick={(event) => { event.stopPropagation(); selectDraft(item.id); setCenterTab('views'); }}>
                             <FileImage />查看五视图
                           </button>
-                          <button type="button" onClick={(event) => { event.stopPropagation(); startDraft(item); }}>
-                            <Play />{item.status === 'error' ? '重试' : pausedDraftIds.includes(item.id) ? '继续' : '开始'}
+                          <button type="button" disabled={Boolean(item.leftOuterDownload&&!item.imageUrl)} onClick={(event) => { event.stopPropagation(); startDraft(item); }}>
+                            <Play />{item.status === 'ready' ? '生成五视图' : item.status === 'error' ? '重试主图' : pausedDraftIds.includes(item.id) ? '继续主图' : '主图生成中'}
                           </button>
                           <button type="button" disabled={pausedDraftIds.includes(item.id)} onClick={(event) => { event.stopPropagation(); pauseDraft(item.id); }}>
                             <Pause />暂停
@@ -4400,7 +7412,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             <section className="sf4-page-content" aria-labelledby="views-page-title">
               <div className="sf4-page-title">
                 <div>
-                  <span>页面 03 / 全套成品</span>
+                  <span>页面 03 / 五视图概念效果图</span>
                   <h2 id="views-page-title">{d?.name || '成品视图'}</h2>
                   <p>点击图片卡片可多选角度；每张可单独下载或删除错误图片，删除后可在原位置重新生成。</p>
                   <p>{boundaryNotice}</p>
@@ -4412,10 +7424,20 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                   <div className="sf4-finished-head">
                     <div>
                       <b>{d.name}</b>
-                      <span>{completeViews === expectedViewCount ? `本次提供的 ${expectedViewCount} 张成品已生成；请逐张检查边界` : `正在建立已提供视角 ${completeViews}/${expectedViewCount}`}</span>
+                      <span>{!validOriginalSet(d.originals||[])?'主稿已完成；补充本款原图后生成五视图':completeViews === expectedViewCount ? `本次提供的 ${expectedViewCount} 张成品已生成；请逐张检查边界` : `已生成概念候选 ${completeViews}/${expectedViewCount}`}</span>
                     </div>
                     <div>
-                      <Button variant="outline" onClick={() => startDraft(d)}><Play />生成 / 继续成品视图</Button>
+                      <label className="sf4-inner-design-option sf4-inner-design-option-dark">
+                        <input
+                          type="checkbox"
+                          checked={(d.innerDesignMode || 'end_wrap_only') === 'mirror_outer'}
+                          disabled={d.viewStatus.some(status => status === 'generating')}
+                          onChange={(event) => setInnerDesignMode(d.id, event.target.checked ? 'mirror_outer' : 'end_wrap_only')}
+                        />
+                        <span>将左外侧设计适配到左内侧</span>
+                      </label>
+                      {(d.originals?.length||0)<5&&<Button variant="outline" disabled={uploadBusy||d.viewStatus.some(status=>status==='generating')} onClick={()=>void supplementDraftOriginals(d)}>补充本款五视图原图</Button>}
+                      <Button variant="outline" onClick={() => startDraft(d)}><Play />生成 / 继续五视图</Button>
                       {isAdmin && <Button variant="outline" disabled={librarySaving} onClick={() => void saveCurrentToLibrary()}><Database />{librarySaving ? '正在沉淀…' : '加入设计库'}</Button>}
                       <Button
                         disabled={!picks.some((index) => Boolean(d.views[index]))}
@@ -4425,23 +7447,30 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
                       </Button>
                     </div>
                   </div>
+                  {(d.originals?.length||0)<5&&<section aria-label="补充本款原图预览" style={{padding:12,background:'#eef4ec',color:'#243328',borderRadius:8,marginBottom:12}}><b>先核对照片是同一双鞋，再补充本款</b><p>{fiveViewOriginalsNotice(d.originals||[])||'已具备至少四个角度；仍可补入缺少的第五个角度。'} 左外侧必须与本款冻结原图一致，只补缺失角度，不覆盖已保存原图。</p><div style={{display:'flex',flexWrap:'wrap',gap:10}}>{uploads.flatMap((photo,index)=>photo?[<figure key={originalViews[index].id} style={{margin:0,width:100}}><img src={photo.url} alt={'待核对原图：'+originalViews[index].label} style={{display:'block',width:100,height:68,objectFit:'contain',background:'white'}}/><figcaption>{originalViews[index].label}{d.originals?.some(p=>p.viewId===originalViews[index].id)?' · 已绑定':' · 待补入'}</figcaption></figure>]:[])}</div></section>}
                   <div className="sf4-finished-grid">
                     {draftViewLabels(d?.viewVersion).map((angle, index) => ({ angle, index })).filter(item => availableViewIndexes.includes(item.index)).map(({ angle, index }) => (
                       <article className={picks.includes(index) ? 'picked' : ''} onClick={() => toggle(index)} key={angle}>
                         <GeneratedImage
                           src={d.views[index]}
+                          emptyText={index===0&&d.leftOuterDownload?'已下载并清除网页左外侧图片':undefined}
+                          status={d.viewStatus[index]}
                           label={`${d.name}${angle}`}
                           onZoom={d.views[index] ? () => setZoom({ src: d.views[index]!, label: `${d.name} · ${angle}` }) : undefined}
                         />
                         <div>
                           <span className={picks.includes(index) ? 'on' : ''}>{picks.includes(index) && <Check />}</span>
                           <b>{angle}</b>
-                          {!isCurrentDraft(d.viewVersion) && index === 1 && <small>旧版第二视角保持原标签；保留查看下载</small>}
+                          {index > 0 && d.views[index] && !innerAuthorityRevisionCurrent(d.innerDesignSourceKey, masterRevisionOf(d)) && <small>旧派生结果，尚未按当前母版权威确认；继续生成时更新，当前图片仍可下载。</small>}
+                          {hasRevisedMaster(d) && d.revisionScopeStatus !== 'recorded-edits' && index === 0 && <small>当前修稿为设计母版；累计修改范围尚待人工核对，不以初始选区抹回原设计。</small>}
+                          {!isCurrentDraft(d.viewVersion) && index === 1 && <small>{canUpgradeFiveViewDraft(d.viewVersion, d.originals) ? '旧款可自动升级并重新生成正确五视图' : '早期旧稿无法确认左右侧，仅保留查看下载'}</small>}
                           <small className={`sf4-review-badge ${d.viewStatus[index]}`}>
-                            {d.viewStatus[index] === 'ready' ? d.boundaryChecks?.[index] === 'passed' ? '人工标记：边界合格' : d.boundaryChecks?.[index] === 'failed' ? '人工标记：边界不合格' : '待边界人工检查' : d.viewStatus[index] === 'error' ? '生成失败' : d.viewStatus[index] === 'generating' ? '生成中 · 最长等待 15 分钟' : '等待生成'}
+                            {d.viewStatus[index] === 'ready' ? hasRecordedDetailReview(d, index) && d.boundaryChecks?.[index] === 'passed' ? '已记录人工细节核对 · 概念图' : hasRecordedDetailReview(d, index) && d.boundaryChecks?.[index] === 'failed' ? '人工记录：发现细节不一致 · 草稿' : '原鞋细节待核对 · 草稿' : d.viewStatus[index] === 'error' ? '生成失败' : d.viewStatus[index] === 'generating' ? '生成中 · 最长等待 15 分钟' : '等待生成'}
                           </small>
-                          {isCurrentDraft(d.viewVersion) && <select aria-label={`${angle}边界检查`} disabled={!d.views[index] || d.viewStatus[index] !== 'ready'} value={d.boundaryChecks?.[index] || 'pending'} onClick={event => event.stopPropagation()} onChange={event => { const value = event.target.value as BoundaryCheck; updateDraft(d.id, item => { const checks = [...(item.boundaryChecks || Array(5).fill('pending'))]; checks[index] = value; return { ...item, boundaryChecks: checks }; }); }}><option value="pending">待边界人工检查</option><option value="passed">边界合格（人工）</option><option value="failed">边界不合格（人工）</option></select>}
-                          <button className="sf4-view-download" aria-label={`下载${angle}`} disabled={!d.views[index]} onClick={(event) => { event.stopPropagation(); downloadView(index); }}><Download /><span>下载此图</span></button>
+                          {d.viewStatus[index] === 'error' && d.viewFailureMessages?.[index] && <small title={d.viewFailureMessages[index]}>{d.viewFailureMessages[index]}</small>}
+                          <button type="button" className="sf4-view-download" disabled={detailReviewBusy || !d.views[index] || d.viewStatus[index] !== 'ready' || !d.originals?.some(photo => photo.viewId === finishedViews[index].id)} onClick={event => { event.stopPropagation(); void openOriginalDetailReview(d, index); }}><Eye /><span>核对原鞋细节（可选）</span></button>
+                          {d.originalDetailReviews?.[index] && <button type="button" onClick={event => { event.stopPropagation(); updateDraft(d.id, item => { const reviews = [...(item.originalDetailReviews || [])]; reviews[index] = undefined; const checks = [...(item.boundaryChecks || Array(5).fill('pending'))]; checks[index] = 'pending'; return { ...item, originalDetailReviews: reviews, boundaryChecks: checks }; }); }}>撤回本张核对</button>}
+                          <button className="sf4-view-download" aria-label={`下载${angle}`} disabled={!d.views[index]} onClick={(event) => { event.stopPropagation(); downloadView(index); }}><Download /><span>{hasRecordedDetailReview(d, index) && d.boundaryChecks?.[index] === 'passed' ? '下载概念图' : '下载未放行草稿'}</span></button>
                           {index > 0 && <button className="sf4-view-delete" aria-label={`删除${angle}`} title="只删除这个错误角度，其他图片保留" disabled={!d.views[index] || d.viewStatus[index] === 'generating'} onClick={(event) => { event.stopPropagation(); deleteFinishedViews([index]); }}><Trash2 /><span>删除此角度</span></button>}
                         </div>
                       </article>
@@ -4458,31 +7487,37 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
         <aside className="sf4-review">
           <div className="sf4-panel-title">
             <span>03 · 设计调整</span>
-            <h2>{d ? d.name : '选择设计稿'}</h2>
+            <h2>{d ? d.name || '待命名' : '选择设计稿'}</h2>
             <p>{d?.imageUrl ? `${d.id} · 选择哪张就原位修改并替换哪张` : '请先在中间选择已生成的设计稿'}</p>
             {d && (
-              <label className="sf4-name">
-                <span>最终设计名称</span>
-                <input value={d.name} onChange={(event) => renameActive(event.target.value)} placeholder="输入独立设计名称" />
-              </label>
+              <div className="sf4-name-editor">
+                <label className="sf4-name">
+                  <span>最终设计名称</span>
+                  <input value={d.name} onChange={(event) => renameActive(event.target.value)} onBlur={() => { void queueRecoveryWrite(recoverySnapshot()); }} placeholder="输入喜欢的设计名称" />
+                </label>
+                <Button type="button" variant="outline" onClick={suggestActiveName}>换个名字</Button>
+                <small>只换名称，图片保持不变；也可以直接编辑。</small>
+              </div>
             )}
           </div>
           {d?.imageUrl ? (
             <div className="sf4-review-actions sf4-adjust-only">
               <section className="sf4-master-revision">
                 <div>
-                  <b>左外侧锁定区快速恢复</b>
-                  <span>只更新当前稿的左外侧原位置</span>
+                  <b>当前外侧锁定区快速恢复</b>
+                  <span>只恢复本稿固定部件的原鞋颜色</span>
                 </div>
-                <Button variant="outline" disabled={d.viewStatus[0] === 'generating'} onClick={() => void revise([0], RESTORE_TONGUE_COLLAR_PROMPT)}>恢复鞋舌与领口皮片</Button>
-                <small>直接替换当前稿的左外侧图片，恢复鞋舌、鞋口以及整块外侧领口皮片，其他设计保持不变，不会新增修改稿。</small>
+                <Button variant="outline" disabled={d.viewStatus[0] === 'generating'} onClick={() => void revise([0], RESTORE_TONGUE_COLLAR_PROMPT,d,'independent')}>{d.viewStatus[0]==='generating'?'正在自动恢复…':'一键恢复锁定区'}</Button>
+                <ProtectedRestoreStatus key={d.id} draftId={d.id} busy={d.viewStatus[0]==='generating'} failure={d.viewFailureMessages?.[0]}/>
+                {d.protectedRestoreAttempt&&d.protectedRestoreAttempt.status!=='applied'&&<div style={{marginTop:8}}><Button variant="outline" onClick={()=>setZoom({src:d.protectedRestoreAttempt!.imageUrl,label:`${d.name} · 本次修复返回图（未替换当前设计）`})}>查看本次未采用的返回图</Button><a style={{marginLeft:10}} href={d.protectedRestoreAttempt.imageUrl} download={`${d.id}-修复返回.png`}>下载返回图</a><small style={{display:'block'}}>返回图仅供核对；当前设计仍按上方状态保留。</small></div>}
+                <small>{PROTECTED_RESTORE_RULE_TEXT}</small>
               </section>
               <div className="sf4-adjust-divider"><span>成品视图原位修改</span></div>
               <div className="sf4-angle-section">
                 <b>选择已提供的成品角度（可多选）</b>
                 <div className="sf4-angle-menu">
                   {draftViewLabels(d?.viewVersion).map((angle, index) => ({ angle, index })).filter(item => availableViewIndexes.includes(item.index)).map(({ angle, index }) => (
-                    <button type="button" disabled={(index === 1 && d.leftInnerMode !== 'generated') || d.viewStatus[index] === 'generating'} aria-pressed={picks.includes(index)} className={picks.includes(index) ? 'on' : ''} onClick={() => toggle(index)} key={angle}>
+                    <button type="button" disabled={d.viewStatus[index] === 'generating'} aria-pressed={picks.includes(index)} className={picks.includes(index) ? 'on' : ''} onClick={() => toggle(index)} key={angle}>
                       {picks.includes(index) && <Check />}{angle}
                     </button>
                   ))}
@@ -4494,11 +7529,15 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
               <Button variant="outline" disabled={!picks.some(index => index > 0 && Boolean(d.views[index]) && d.viewStatus[index] !== 'generating')} onClick={() => deleteFinishedViews()}><Trash2 />删除所选错误角度</Button>
               <small>只删除所选衍生角度，删除后仍保持选中，可直接重新生成。不会删除左外侧主设计或其他带设计的成品图。</small>
               <div className="sf4-inline-revise">
-                <label htmlFor="inline-revision">修改要求（原位置替换）</label>
-                <Button variant="outline" onClick={() => setPrompt("恢复锁定区：整片鞋舌（含标签、边缘与车线）、鞋口包边/滚边、靠近内里的上沿、后跟拉环／提带，以及上边直接构成鞋口并包住填充物的整块领口皮片，从前端接缝沿鞋口到后跟接缝都按该角度原鞋恢复；同时恢复最底部接地外底与底纹、鞋内/内里和内侧主体，去除主题色扩散。仅保留当前稿已经存在且位于保护区外的设计，其余构图和摆位不变。")}>恢复锁定区</Button>
-                <Textarea id="inline-revision" rows={6} value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="例如：45°图保留原鞋摆位，左外侧与可见右外侧延续主稿；右内侧恢复原鞋，鞋头鞋跟仅保留必要衔接。" />
-                <small>当前所选图片就是修改画布。生成成功后直接在原位置替换，只改所选图片，不新增设计稿，也不改变未选图片。</small>
-                <Button disabled={!picks.length || !prompt.trim() || picks.some(index => !d.views[index] || d.viewStatus[index] === 'generating')} onClick={() => void revise()}><MessageSquareText />按修改要求重新生成并原位替换</Button>
+                <label>指定问题并返修（原位置替换）</label>
+                <small>打开独立返修窗口，选择角度，写明错误部位与正确结果。指定问题必须在新图中实际修正；鞋头和原鞋细节按对应角度原图核对。</small>
+                <Button variant="outline" onClick={() => {
+                  const initial = picks.find(index => Boolean(d.views[index]) && d.viewStatus[index] !== 'generating')
+                    ?? d.views.findIndex((image, index) => Boolean(image) && d.viewStatus[index] !== 'generating');
+                  setRevisionDialogDraftId(d.id);
+                  setRevisionTargetIndex(initial >= 0 ? initial : 0);
+                  setRevisionDialogPrompt('');
+                }}><MessageSquareText />打开返修对话框</Button>
               </div>
               <Button variant="outline" onClick={() => setCenterTab('views')}><FileImage />查看成品视图</Button>
             </div>
@@ -4519,6 +7558,49 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             </DialogDescription>
           </DialogHeader>
           {zoom && <img src={zoom.src} alt={zoom.label} />}
+        </DialogContent>
+      </Dialog>
+      <Dialog open={Boolean(revisionDialogDraftId)} onOpenChange={(open) => !open && setRevisionDialogDraftId('')}>
+        <DialogContent className="sf4-dialog sf4-revision-dialog">
+          {(() => {
+            const targetDraft = drafts.find(item => item.id === revisionDialogDraftId);
+            if (!targetDraft) return null;
+            const targetIndex = revisionTargetIndex;
+            const targetView = finishedViews[targetIndex];
+            const busy = targetDraft.viewStatus[targetIndex] === 'generating';
+            const available = Boolean(targetDraft.views[targetIndex]) && !busy;
+            return <>
+              <DialogHeader>
+                <DialogTitle>指定视图返修：{targetDraft.name}</DialogTitle>
+                <DialogDescription>请指出哪处错了、正确结果是什么。系统会将其作为本次验收要求；目标角度原鞋图负责鞋型、鞋头、孔位与缝线细节，未点名区域保持当前设计。</DialogDescription>
+              </DialogHeader>
+              <div className="sf4-revision-form">
+                <label>
+                  <b>返修视图</b>
+                  <Select value={String(targetIndex)} onValueChange={value => setRevisionTargetIndex(Number(value))}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent className="sf4-action-menu">{finishedViews.map((view, index) => <SelectItem key={view.id} value={String(index)} disabled={!targetDraft.views[index] || targetDraft.viewStatus[index] === 'generating'}>{view.label}</SelectItem>)}</SelectContent>
+                  </Select>
+                </label>
+                <div className="sf4-revision-evidence"><b>依据</b><span>{targetView?.label}原鞋照片为该图唯一结构／细节基准。返修后跟、45°或俯视时，还会核对本款当前左内侧定稿；右鞋内侧只镜像左内侧的获批设计层，不镜像原鞋Logo、文字、接缝或整只鞋。</span></div>
+                <label>
+                  <b>错误部位与正确结果</b>
+                  <Textarea rows={6} value={revisionDialogPrompt} onChange={event => setRevisionDialogPrompt(event.target.value)} placeholder="例如：45°右鞋内侧设计没有延续左内侧定稿。请按右鞋实际可见裁片做解剖镜像；恢复原鞋鞋头孔位、包头接缝和缝线，不改鞋型及其他区域。" />
+                </label>
+                <small>“恢复／还原”请点名要恢复的部位；“延续／镜像”请写明对应定稿。系统不再默认把返修解释成增加或加粗。</small>
+              </div>
+              <DialogFooter>
+                <Button variant="outline" onClick={() => setRevisionDialogDraftId('')}>取消</Button>
+                <Button disabled={!revisionDialogPrompt.trim() || !available} onClick={() => {
+                  if (!revisionDialogPrompt.trim()) { setMessage('请写清楚错误部位和正确结果。'); return; }
+                  if (!available) { setMessage('所选视图尚未完成，暂时不能返修。'); return; }
+                  setRevisionDialogDraftId('');
+                  setMessage(`正在返修“${targetView?.label}”；指定问题必须在新图中实际改正。`);
+                  void revise([targetIndex], revisionDialogPrompt, targetDraft, 'card');
+                }}><MessageSquareText />按要求返修并替换当前图</Button>
+              </DialogFooter>
+            </>;
+          })()}
         </DialogContent>
       </Dialog>
       <Dialog open={materialDialog} onOpenChange={setMaterialDialog}>
@@ -4553,15 +7635,24 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <OriginalDetailReviewDialog input={detailReview} onClose={() => setDetailReview(null)} onSave={saveOriginalDetailReview} />
       <Dialog open={settingsDialog} onOpenChange={setSettingsDialog}>
         <DialogContent className="sf4-dialog sf4-settings">
           <DialogHeader>
             <DialogTitle>配置 OpenAI 兼容中转站</DialogTitle>
             <DialogDescription>
-              保存一次后会记住当前浏览器设备，下次打开网站自动连接；只有清除网站数据后才需重填。
+              两套配置分别保存在当前浏览器。选择后点击“保存并启用”切换；未保存的编辑不会生效，已发送的请求继续使用原配置。
             </DialogDescription>
           </DialogHeader>
           <div className="sf4-settings-fields">
+            <label>
+              <b>选择中转站（当前启用：{activeRelaySlot === 'original' ? '原中转站' : '新中转站'}）</b>
+              <select value={relaySlot} onChange={event => selectRelaySlot(event.target.value as RelaySlot)}>
+                <option value="original">原中转站</option>
+                <option value="new">新中转站</option>
+              </select>
+              <small>原有配置保留。切换选项会载入该站已保存的信息，请先保存当前编辑。</small>
+            </label>
             <label>
               <b>Base URL</b>
               <input
@@ -4606,11 +7697,12 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             </label>
           </div>
           {settingsError && <p className="sf4-settings-error" role="alert">{settingsError}</p>}
+          <RelayDiagnostics key={relaySlot} baseUrl={relayBaseUrl} apiKey={relayApiKey} model={relayModel} />
           <div className="sf4-settings-note">
             <ShieldCheck />
             <p>
               <b>{serviceReady ? '本设备配置已保存' : '尚未完成本设备配置'}</b>
-              <span>这里的地址、Key 和图片模型只用于鞋款设计与角度返修；设计库照片由本项目直接解构并更新 DNA，不使用中转站。</span>
+              <span>只需配置图片编辑模型，用于鞋款生图和角度返修；无需填写分析模型。设计库参考照片仍由本项目解构。</span>
             </p>
           </div>
           <DialogFooter>
@@ -4619,7 +7711,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             </Button>
             <Button onClick={saveRelaySettings}>
               <Settings2 />
-              保存并记住
+              保存并启用
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -4633,7 +7725,7 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
             </DialogDescription>
           </DialogHeader>
           <div className="sf4-devlog-list">
-            {developmentLog.map((entry, index) => (
+            {logDialog && developmentLog.map((entry, index) => (
               <article
                 key={entry.version}
                 className={index === 0 ? 'latest' : ''}
@@ -4674,5 +7766,12 @@ function ShoeWorkspace({ account }: { account: AccountInfo }) {
 }
 
 export default function Home() {
-  return <InternalAccessGate>{(account) => <ShoeWorkspace account={account} />}</InternalAccessGate>;
+  return <InternalAccessGate>{(account) => <ShoeWorkspace key={account.id} account={account} />}</InternalAccessGate>;
 }
+
+
+
+
+
+
+

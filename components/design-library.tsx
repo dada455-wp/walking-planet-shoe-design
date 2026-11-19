@@ -33,6 +33,7 @@ import {
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import type { LibraryEntry } from '@/lib/library-db';
+import { libraryDesignApplication } from '@/lib/library-design-application';
 import { libraryTiers, sourceCategories, matchesLibraryFilters, type DesignDna } from '@/lib/library-dna';
 import { DnaDetails, DnaEditor } from '@/components/library-dna-details';
 import { designExecutionParentNames, inferDesignExecutionProfile } from '@/lib/design-execution';
@@ -156,10 +157,13 @@ export function DesignLibrary({
     [designFiles, setDesignFiles] = useState<File[]>([]);
   const [query, setQuery] = useState(''), [tier, setTier] = useState('all'), [source, setSource] = useState('all'), [parentDna, setParentDna] = useState('all'), [statusFilter, setStatusFilter] = useState('all');
   const visible = useMemo(
-    () => entries.filter(entry => matchesLibraryFilters(entry, { category: tab, tier, source, query, status: statusFilter })
-      && (parentDna === 'all' || Boolean(entry.designDna && inferDesignExecutionProfile(entry.designDna, undefined, entry.name).parentDna === parentDna))),
-    [entries, tab, tier, source, parentDna, query, statusFilter],
+    () => open ? entries.filter(entry => matchesLibraryFilters(entry, { category: tab, tier, source, query, status: statusFilter })
+      && (parentDna === 'all' || Boolean(entry.designDna && inferDesignExecutionProfile(entry.designDna, undefined, entry.name).parentDna === parentDna))) : [],
+    [open, entries, tab, tier, source, parentDna, query, statusFilter],
   );
+  const applicationStatus = useMemo(() => new Map(visible.map(entry => [entry.id, libraryDesignApplication(entry)])), [visible]);
+  // Keep all hooks and editor state mounted; a closed library has no list to render.
+  if (!open && !editor && !intakeOpen && !deleting) return null;
   const activeCount = entries.filter(
       (entry) => entry.status === 'active',
     ).length,
@@ -392,6 +396,10 @@ export function DesignLibrary({
                       )}
                     </div>
                     <h3>{entry.name}</h3>
+                    <details>
+                      <summary>设计用途：{applicationStatus.get(entry.id)?.labels.join(' · ')}</summary>
+                      {applicationStatus.get(entry.id)?.details.map(detail => <p key={detail}>{detail}</p>)}
+                    </details>
                     {entry.designDna && <DnaDetails dna={entry.designDna} name={entry.name} observedAt={entry.observedAt} />}
                     <p>{entry.summary}</p>
                     <ul>

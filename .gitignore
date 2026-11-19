@@ -37,5 +37,8 @@ next-env.d.ts
 /outputs/
 /work/
 /.sites-artifacts/
+/.sites-runtime/
 /publish-*-temp/
 *.tsbuildinfo
+
+!.env.example

@@ -78,3 +78,23 @@ export function changeMaskCoverage(mask: Uint8Array) {
   if (!mask.length) return 0;
   return mask.reduce((sum, value) => sum + (value ? 1 : 0), 0) / mask.length;
 }
+
+// designChangeMask is an 8 x 5 grid. The last row is mostly ground outsole;
+// row 3 is the visible upper edge / non-ground-contact sidewall band.
+export function changeMaskSidewallParticipation(mask: Uint8Array) {
+  if (mask.length !== 40) return 0;
+  let changed = 0;
+  for (let column = 0; column < 8; column++) changed += mask[3 * 8 + column] ? 1 : 0;
+  return changed / 8;
+}
+
+export function changeMaskLinkedZoneCount(mask: Uint8Array) {
+  if (mask.length !== 40) return 0;
+  const zoneChanged = (columns: number[], rows: number[]) => rows.some(row => columns.some(column => Boolean(mask[row * 8 + column])));
+  return [
+    zoneChanged([0, 1, 2], [1, 2, 3]),
+    zoneChanged([2, 3, 4, 5], [1, 2, 3]),
+    zoneChanged([5, 6, 7], [1, 2, 3]),
+    zoneChanged([0, 1, 2, 3, 4, 5, 6, 7], [3]),
+  ].filter(Boolean).length;
+}
