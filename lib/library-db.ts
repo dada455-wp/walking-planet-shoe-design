@@ -1,4 +1,5 @@
-import { env } from 'cloudflare:workers';
+import { runtimeEnv } from './runtime';
+import { createAssetStore, type AssetStore } from './asset-store';
 import type { DesignDNA } from './design-dna';
 import { parseDesignDna, type DesignDna } from './library-dna';
 
@@ -27,10 +28,13 @@ export type LibraryEntry = {
   analysis?: { status: string; error: string; updatedAt: string; originalKeys: string[]; designKeys: string[]; dna?: DesignDNA };
 };
 
-type RuntimeEnv = { DB: D1Database; LIBRARY_ASSETS: R2Bucket };
+let assetStoreSingleton: AssetStore | null = null;
 
-export function libraryDb() { return (env as unknown as RuntimeEnv).DB; }
-export function libraryAssets() { return (env as unknown as RuntimeEnv).LIBRARY_ASSETS; }
+export function libraryDb() { return runtimeEnv().DB; }
+export function libraryAssets() {
+  if (!assetStoreSingleton) assetStoreSingleton = createAssetStore();
+  return assetStoreSingleton;
+}
 export function parseList(value: unknown): string[] {
   if (Array.isArray(value)) return value.map(String).map((item) => item.trim()).filter(Boolean).slice(0, 12);
   if (typeof value !== 'string') return [];

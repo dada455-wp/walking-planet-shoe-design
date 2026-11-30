@@ -1,10 +1,8 @@
 import { realpathSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve, dirname } from 'node:path';
-// Reuse the project's existing compiler; no model or shoe upload is performed.
-const require = createRequire(
-  realpathSync(resolve('node_modules/wrangler/package.json')),
-);
+// Use esbuild directly (no longer borrowed from wrangler); no model or shoe upload is performed.
+const require = createRequire(import.meta.url);
 const { build } = require('esbuild');
 const modelRequire = createRequire(
   realpathSync(resolve('node_modules/@huggingface/transformers/package.json')),

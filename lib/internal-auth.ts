@@ -1,7 +1,5 @@
-import { env } from 'cloudflare:workers';
-import { requireSiteUser } from '@/lib/site-auth';
+import { runtimeEnv } from './runtime';
 
-type RuntimeEnv = { DB: D1Database };
 export type InternalRole = 'admin' | 'designer';
 export type InternalUser = {
   id: string;
@@ -14,7 +12,7 @@ const COOKIE_NAME = 'walking_planet_session';
 const SESSION_DAYS = 30;
 
 function db() {
-  return (env as unknown as RuntimeEnv).DB;
+  return runtimeEnv().DB;
 }
 
 function bytesToBase64(bytes: Uint8Array) {
@@ -79,8 +77,6 @@ function cookieValue(request: Request) {
 }
 
 export async function getInternalUser(request: Request): Promise<InternalUser | null> {
-  const outer = requireSiteUser(request);
-  if (!outer.user) return null;
   const token = cookieValue(request);
   if (!token) return null;
   const row = await db()
@@ -98,8 +94,6 @@ export async function getInternalUser(request: Request): Promise<InternalUser | 
 }
 
 export async function requireInternalUser(request: Request) {
-  const outer = requireSiteUser(request);
-  if (outer.response) return { user: null, response: outer.response } as const;
   const user = await getInternalUser(request);
   if (!user)
     return {

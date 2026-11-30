@@ -10,7 +10,10 @@ export async function GET(request: Request) {
   if (!object) return new Response('Not found', { status: 404 });
   const headers = new Headers();
   object.writeHttpMetadata(headers); headers.set('etag', object.httpEtag); headers.set('cache-control', 'private, max-age=3600');
-  return new Response(object.body, { headers });
+  const body = object.body instanceof Uint8Array
+    ? object.body.buffer.slice(object.body.byteOffset, object.body.byteOffset + object.body.byteLength) as ArrayBuffer
+    : object.body;
+  return new Response(body, { headers });
 }
 
 export async function POST(request: Request) {
