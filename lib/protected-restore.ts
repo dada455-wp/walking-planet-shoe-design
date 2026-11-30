@@ -1,7 +1,8 @@
-import {PROTECTED_PART_RULE} from './protected-part-map.ts';
+import {decodeProtectedParts,PROTECTED_PART_RULE,restoreMeasuredPartColors} from './protected-part-map.ts';
 import {PROTECTED_PHOTO_RESTORE_FORMAT,restoreNaturalProtectedColors} from './protected-photo-restore.ts';
+import {foregroundSilhouette} from './design-geometry.ts';
 export {protectedPhotoRestorePrompt} from './protected-photo-restore.ts';
-export {protectedPartMapPrompt} from './protected-part-map.ts';
+export {ORIGINAL_PART_RESTORE_FORMAT,originalPartRestorePrompt,protectedPartMapPrompt} from './protected-part-map.ts';
 export const PROTECTED_RESTORE_MASK_ROLE='RESTORE_REGION_MASK';
 export const AUTOMATIC_PROTECTED_RESTORE_FORMAT=PROTECTED_PHOTO_RESTORE_FORMAT;
 export const AUTOMATIC_PROTECTED_RESTORE_SIZE='1536x1024';
@@ -75,6 +76,67 @@ export async function prepareAutomaticProtectedRestore(source:string,original:Bl
   const blob=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('修复画布准备失败。')),'image/png'));
   return{layout,file:new File([blob],'current-target-local-restore.png',{type:'image/png'})};
  }finally{images.forEach(i=>i.close());}
+}
+
+const boardWidth=1536,halfHeight=512;
+function restoreBoardPlacement(image:ImageBitmap){
+ const scale=Math.min(boardWidth/image.width,halfHeight/image.height);
+ const width=Math.max(1,Math.round(image.width*scale)),height=Math.max(1,Math.round(image.height*scale));
+ return {x:Math.floor((boardWidth-width)/2),y:Math.floor((halfHeight-height)/2),width,height};
+}
+
+export async function prepareMeasuredProtectedRestore(source:string,original:Blob){
+ const loaded=await Promise.allSettled([decodedImage(source),Promise.resolve().then(()=>createImageBitmap(original))]);
+ const images=loaded.flatMap(result=>result.status==='fulfilled'?[result.value]:[]);
+ try{
+  if(images.length!==2)throw Error('当前设计或对应原鞋无法读取，尚未调用图片服务。');
+  const board=document.createElement('canvas');
+  board.width=boardWidth;board.height=halfHeight*2;
+  const context=board.getContext('2d');
+  if(!context)throw Error('无法准备保护件定位。');
+  context.fillStyle='#fff';context.fillRect(0,0,board.width,board.height);
+  images.forEach((image,index)=>{
+   const fit=restoreBoardPlacement(image);
+   context.drawImage(image,fit.x,fit.y+index*halfHeight,fit.width,fit.height);
+  });
+  const blob=await new Promise<Blob>((resolve,reject)=>board.toBlob(value=>value?resolve(value):reject(Error('保护件定位图准备失败。')),'image/png'));
+  return new File([blob],'protected-restore-current-and-original.png',{type:'image/png'});
+ }finally{images.forEach(image=>image.close());}
+}
+
+export async function compositeMeasuredProtectedRestore(source:string,original:Blob,generated:string){
+ const loaded=await Promise.allSettled([decodedImage(source),Promise.resolve().then(()=>createImageBitmap(original)),decodedImage(generated)]);
+ const images=loaded.flatMap(result=>result.status==='fulfilled'?[result.value]:[]);
+ try{
+  if(images.length!==3)throw Error('原鞋、当前稿或保护件定位图无法读取，当前稿保留。');
+  const [base,donor,guide]=images;
+  if(Math.abs(guide.width/guide.height-1.5)>.005||guide.width<768)throw Error('保护件定位图画幅不符，当前稿保留。');
+  const board=document.createElement('canvas');board.width=boardWidth;board.height=halfHeight*2;
+  const boardCtx=board.getContext('2d',{willReadFrequently:true});
+  const canvas=document.createElement('canvas');
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  if(!boardCtx||!ctx)throw Error('无法核对保护件定位。');
+  boardCtx.imageSmoothingEnabled=false;boardCtx.drawImage(guide,0,0,board.width,board.height);
+  const boardLabels=decodeProtectedParts(boardCtx.getImageData(0,0,board.width,board.height).data,board.width,board.height);
+  function frame(image:ImageBitmap,half:number){
+   const fit=restoreBoardPlacement(image),width=image.width,height=image.height;
+   canvas.width=width;canvas.height=height;ctx!.drawImage(image,0,0);
+   const pixels=ctx!.getImageData(0,0,width,height).data;
+   const foreground=foregroundSilhouette(pixels,width,height);
+   const labels=new Uint8Array(width*height);
+   for(let y=0;y<height;y++){
+    const row=(fit.y+half*halfHeight+Math.floor((y+.5)*fit.height/height))*boardWidth+fit.x;
+    for(let x=0;x<width;x++)labels[y*width+x]=boardLabels[row+Math.floor((x+.5)*fit.width/width)];
+   }
+   return {width,height,pixels,labels,foreground};
+  }
+  const target=frame(base,0),originalFrame=frame(donor,1);
+  const result=restoreMeasuredPartColors(target,originalFrame);
+  if(!result.changedPixels)return {image:source,parts:result.parts};
+  canvas.width=base.width;canvas.height=base.height;
+  ctx.putImageData(new ImageData(result.pixels,base.width,base.height),0,0);
+  return {image:canvas.toDataURL('image/png'),parts:result.parts};
+ }finally{images.forEach(image=>image.close());}
 }
 /** Historical v1 decoder for offline regression only. The active v2 path below never calls it. */
 export function restoreProtectedColors(current:Uint8ClampedArray,map:Uint8ClampedArray,width:number,height:number,key:Color,palette:readonly Color[]){

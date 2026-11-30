@@ -20,6 +20,8 @@ import {buildMacroShoeGuide} from './shoe-macro-guide.ts';
 import {partMaskIntersectionArea} from './part-region-conflicts.ts';
 import {separateVisiblePartLayers,trimTouchingPanelEdges} from './visible-part-layers.ts';
 import {organizePartCandidates} from './part-candidate-curation.ts';
+import {chooseIndependentPartOutlines,cropLocalPartMask,partRefinementCrop,partRefinementSeeds,partNeedsProtectionReview,placeLocalPartMask,shoeUpperDepth} from './automatic-part-refinement.ts';
+import {foregroundSilhouette} from './design-geometry.ts';
 export const SHOE_PART_MODEL = 'slimsam-77-uniform-q8-v1';
 export type PartCandidate = { mask: PartMask; score: number; hint?:string; surfaceHint?:'toe'|'forefoot'|'midfoot'|'quarter'|'heel'|'sidewall'; boundaryWarning?:string; alternative?:true };
 type Notice = (message: string) => void;
@@ -251,7 +253,10 @@ export class ShoePartModel {
       const points=query.id==='front-upper'?[query.points[0],query.points.at(-1)!]:query.points;
       const previous=result.filter(item=>item.hint===query.hint);
       if(!previous.some(item=>points.every(point=>maskAt(item.mask,point.x,point.y))))continue;
-      if(primary.some(item=>points.some(point=>maskAt(item.mask,point.x,point.y))))continue;
+      // A rear panel touching one middle seed is not evidence that all upper
+      // seeds are covered. A replacement must still support every original
+      // seed, so a newly found tiny window cannot discard the complete panel.
+      if(points.every(point=>primary.some(item=>maskAt(item.mask,point.x,point.y))))continue;
       if(cancelled())throw Error('已取消结构提取；原有选择仍保留');
       notice('正在补查前掌和中部的独立鞋面…');
       let answers:PartCandidate[];
@@ -278,7 +283,7 @@ export class ShoePartModel {
     // Use only spare searches from the existing extraction budget. Keep the full
     // unconfirmed alternatives whenever the second image query cannot separate them.
     const overlapChecks=Math.max(0,Math.min(2,searchLimit-searches));
-    return separateVisiblePartLayers(result,async ({parent,points})=>{
+    const broad=await separateVisiblePartLayers(result,async ({parent,points})=>{
       if(cancelled())throw Error('已取消结构提取；原有选择仍保留');
       notice('正在核对重叠候选的可见分界…');
       const bounds=maskBounds(parent.mask);
@@ -292,6 +297,67 @@ export class ShoePartModel {
       if(cancelled())throw Error('已取消结构提取；原有选择仍保留');
       return answers;
     },overlapChecks);
+    if(typeof this.image.clone!=='function')return broad;
+    return this.refineBroadPanels(broad,notice,cancelled);
+  }
+
+  /** Reuse the same model and its whole-shoe embedding afterwards. A local crop
+   * changes the model scale; all candidate masks map back to the original pixels. */
+  private async refineBroadPanels(
+    broad:PartCandidate[],notice:Notice,cancelled:()=>boolean,
+  ):Promise<PartCandidate[]>{
+    const {image,input,embeddings}=this;
+    const {width,height}=this.size;
+    const remaining=[...broad];
+    const parents=broad.filter(p=>!p.alternative&&!p.boundaryWarning
+      &&['forefoot','midfoot','quarter','heel'].includes(p.surfaceHint||'')
+      &&maskArea(p.mask)>width*height*.085)
+      .sort((a,b)=>maskArea(b.mask)-maskArea(a.mask)).slice(0,1);
+    const missedCenter=broad.find(p=>p.alternative&&p.boundaryWarning&&p.surfaceHint==='midfoot'&&maskArea(p.mask)>width*height*.09);
+    if(parents.length&&missedCenter)parents.push(missedCenter);
+    if(!parents.length)return broad;
+    const foreground=foregroundSilhouette(new Uint8ClampedArray(image.rgba().data),width,height);
+    const depth=shoeUpperDepth(foreground,width,height);
+    for(const parent of parents){
+      if(cancelled())throw Error('已取消结构提取；原有选择仍保留');
+      const crop=partRefinementCrop(parent.mask,parent===missedCenter);
+      const clipped=cropLocalPartMask(parent.mask,crop);
+      const closeup=await image.clone().crop([crop.left,crop.top,crop.right,crop.bottom]);
+      const rgba=closeup.rgba().data as Uint8Array;
+      const points=partRefinementSeeds(clipped,rgba,parent===missedCenter);
+      if(points.length<6)continue;
+      notice('正在放大复查独立覆件、织面及其接缝…');
+      try{
+        this.embeddings=undefined;
+        await this.setImage(closeup,()=>{});
+        const observations:{point:typeof points[number];outlines:PartCandidate[]}[]=[];
+        for(let i=0;i<points.length;i+=4){
+          if(cancelled())throw Error('已取消结构提取；原有选择仍保留');
+          const batch=points.slice(i,i+4);
+          const outlines=await this.infer(batch.map(p=>({coords:[[p.x,p.y]],labels:[1]})));
+          observations.push(...batch.map((point,index)=>({point,outlines:outlines[index]})));
+        }
+        const siblings=remaining.filter(p=>p!==parent&&!p.alternative&&!p.boundaryWarning);
+        const children=chooseIndependentPartOutlines(clipped,rgba,observations).flatMap(child=>{
+          const full=placeLocalPartMask(child.mask,crop,width,height);
+          const mask=trimTouchingPanelEdges(full,siblings.map(p=>p.mask));
+          if(!mask||parent===missedCenter&&child.score<.88||partNeedsProtectionReview(mask,foreground,depth))return [];
+          return [{...child,mask,surfaceHint:parent.surfaceHint,hint:'局部复查独立边界候选'}];
+        });
+        if(children.length>=(parent===missedCenter?1:2)){
+          remaining.splice(remaining.indexOf(parent),1,...children,{
+            ...parent,alternative:true,boundaryWarning:'这个大范围包含多个可见部件。独立候选已单列，剩余边界尚未拆清。',
+          });
+        }
+      }catch(error){
+        if(cancelled())throw error;
+        notice('局部复查未找到可核对的独立边界，保留原有候选。');
+      }finally{
+        for(const tensor of Object.values(this.embeddings||{}) as Tensor[])tensor.dispose();
+        this.image=image;this.input=input;this.embeddings=embeddings;
+      }
+    }
+    return remaining;
   }
   async automaticDetails(
     notice: Notice = () => {},

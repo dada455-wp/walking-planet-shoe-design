@@ -57,10 +57,11 @@ const positiveClauses = (intent: string) => intent.split(/[，,。；;\n]/u).map
 const oneMatch = <T extends string>(values: T[]): T | undefined => new Set(values).size === 1 ? values[0] : undefined;
 
 /** A current explicit lace-only replacement is its own bounded authorization. */
-export function resolveExplicitLaceOnlyAction(intent: string): LaceTreatment | undefined {
+export function resolveExplicitLaceOnlyAction(intent: string, allowLaceFirst = false): LaceTreatment | undefined {
   const text=positiveClauses(intent.replace(/\s+/gu,'')).join('；');
   if (/(?:保持|保留)(?:原)?鞋带|(?:不改|不要改|不换|不要换|不更换|不要更换)(?:原)?鞋带/u.test(intent)) return undefined;
-  if (!/(?:只|仅)(?:改|换|更换|处理|设计)(?:原)?鞋带|(?:只|仅)(?:给|把)(?:原)?鞋带.{0,8}(?:换色|改色|更换)/u.test(text)) return undefined;
+  const explicit = /(?:只|仅)(?:改|换|更换|处理|设计)(?:原)?鞋带|(?:只|仅)(?:给|把)(?:原)?鞋带.{0,8}(?:换色|改色|更换)/u.test(text);
+  if (!explicit && !(allowLaceFirst && /(?:只|仅)(?:原)?鞋带(?:整根)?(?:改成|改为|换成|换为|改色|换色)/u.test(text))) return undefined;
   if (/新增|增加|第二|双带|外层|小环|挂环|打孔/u.test(text)) return undefined;
   if (/换粗|换规格|粗绳/u.test(text)) return 'replace-gauge';
   return 'recolor';

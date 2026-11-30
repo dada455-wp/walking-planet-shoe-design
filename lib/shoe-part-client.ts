@@ -7,7 +7,7 @@ export class ShoePartClient {
     { resolve: (x: any) => void; reject: (e: Error) => void }
   >();
   constructor(private notice: (s: string) => void) {
-    this.worker = new Worker('/vendor/shoe-parts.worker.js?build=V4.147', {
+    this.worker = new Worker('/vendor/shoe-parts.worker.js?build=V4.158', {
       type: 'module',
       name: 'shoe-part-segmentation',
     });

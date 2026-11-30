@@ -208,12 +208,12 @@ export function validateViewRequest(version: string, mode: string, target: strin
 }
 
 /** Image roles, not reference prominence, decide which physical shoe is edited. */
-export function masterReferenceIdentityPrompt(roles: readonly string[], targetOnly = false, approvedLacePhoto = false): string {
+export function masterReferenceIdentityPrompt(roles: readonly string[], targetOnly = false, approvedLacePhoto = false, preservePanelBoundaries = false): string {
   if (targetOnly) {
     if (roles[0] !== 'ORIGINAL_LEFT_OUTER' || roles.includes('DESIGN_REFERENCE')) throw new Error('新主图只允许当前原鞋及其细节证据，不接收其他鞋款图片。');
     return `TARGET_SHOE_IDENTITY_V1 — TARGET-ONLY EDIT INPUT:
 INPUT 1 ORIGINAL_LEFT_OUTER是唯一待定制实鞋。${roles.includes(LACE_METHOD_GUIDE_ROLE) ? approvedLacePhoto ? 'LACE_METHOD_GUIDE仅为用户认可鞋带施工照片的局部裁切，只借鉴孔眼、黑绳环和粗带回弯，不能复制其中鞋面、鞋型、颜色或标识；其余证据图片是INPUT 1的局部裁切。' : 'LACE_METHOD_GUIDE仅为无品牌、无鞋型的连接示意图；其他证据图片是同一原鞋的局部裁切。' : '其余图片只能是同一原鞋的局部证据。'}完整参考鞋不作为输出对象；任务卡的来源描述仅是表面设计关系，不是另一款待输出鞋。
-保留原鞋楦、鞋头轮廓、鞋帮高度、鞋口、后跟、鞋底厚度及缓震支撑、真实裁片和Logo位置大小；不为参考效果加帮、换底、补皮片或改变网面材质。主辅形态、尺度、对比、肌理和疏密适配已有获准面，不退成细描边。来源描述中的品牌、勾形、箭头徽记、字标、签名、型号与编号都不是新增图稿；不得复制、改写或以相似标识替代。是否为本鞋原标只看INPUT 1，不凭来源、风格或用户选择Logo区域推断。原Logo外观权限仍按独立合同，禁止添加原鞋不存在的品牌标识。只输出这只原鞋的表面定制结果，原姿态画幅不变。`;
+保留原鞋楦、鞋头轮廓、鞋帮高度、鞋口、后跟、鞋底厚度及缓震支撑、真实裁片和Logo位置大小；不为参考效果加帮、换底、补皮片或改变网面材质。${preservePanelBoundaries ? '裁片边界、接缝、网窗轮廓和底墙线沿INPUT 1。参考中的斜线与格构可转为表面色块或图案；不得新增实体交叉骨架、接缝、裁片或凸起。' : ''}主辅形态、尺度、对比、肌理和疏密适配已有获准面，不退成细描边。来源描述中的品牌、勾形、箭头徽记、字标、签名、型号与编号都不是新增图稿；不得复制、改写或以相似标识替代。是否为本鞋原标只看INPUT 1，不凭来源、风格或用户选择Logo区域推断。原Logo外观权限仍按独立合同，禁止添加原鞋不存在的品牌标识。只输出这只原鞋的表面定制结果，原姿态画幅不变。`;
   }
   if (!roles.includes('DESIGN_REFERENCE')) return '';
   const original = roles.indexOf('ORIGINAL_LEFT_OUTER');

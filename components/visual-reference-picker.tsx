@@ -22,7 +22,7 @@ export function VisualReferencePicker({ intent, onChange }: { intent: string; on
 
   return <section className="sf4-surface-selector" aria-label="设计参考方向">
     <b>选设计参考 · 文字要求可留空</b>
-    <p>手选时可用相近鞋型。生成只使用提炼出的配色关系、表现方式和部位关系，在原鞋已选且材质相容的位置重新设计主色与主形。你指定的颜色优先。原参考图可在设计稿中回看。</p>
+    <p>自动参考和手选都只借鉴配色、主辅构图、留白和工艺。生成图片以你上传的原鞋为准，按原鞋的裁片和材质重新落位。你指定的颜色优先，参考图可在设计稿中回看。</p>
     <label>参考方式 <select aria-label="参考方式" value={mode} onChange={event => {
       if (event.target.value === 'selected') {
         setChoosingReference(true);

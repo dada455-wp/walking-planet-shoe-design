@@ -12,7 +12,10 @@ import {nextRegionNumber,regionDisplayLabel} from '../lib/mixed-region-operation
 import {clipPendingShoeRegions,clipShoeDesignMask,embeddedShoeRegions,isLockedShoePart,splitOptionalMaterialRegions,splitVisibleMaterialInset} from '../lib/visible-material-regions';
 import {organizePartCandidates} from '../lib/part-candidate-curation';
 import {sameManualPartTask,listPartConfirmationConflicts,listPartRegionOverlaps,subtractPartConfirmationConflicts,mergeLinkedPartRegions,partMaskIntersectionArea} from '../lib/part-region-conflicts';
+import {MaterialLearningPanel,MaterialCandidateDetail,learnConfirmedMaterial,materialCandidateNames,type RegionMaterialSuggestions} from './material-learning-panel';
+import type {HistoricalMaterialInput} from '../lib/material-learning-store';
 import {getReviewedShoeRegions} from '../lib/reviewed-shoe-regions';
+import {CONFIRMED_SHOE_REGIONS_EVENT,readConfirmedShoeRegions,recordConfirmedShoeRegions,findConfirmedShoeRegions,reuseConfirmedShoeRegions,type ConfirmedShoeRegions} from '../lib/confirmed-shoe-regions-store';
 import { ShoePartClient } from '../lib/shoe-part-client';
 import {
   partMaterialAction,
@@ -45,6 +48,8 @@ type Props = {
   hashSource: (file: File) => Promise<string>;
   materials?: readonly string[];
   legacy?: ReactNode;
+  accountId?:string;
+  learningHistory?:HistoricalMaterialInput;
 };
 type Tool =
   | 'lasso'
@@ -104,6 +109,8 @@ export function SmartShoePartPicker({
   hashSource,
   materials = [],
   legacy,
+  accountId,
+  learningHistory,
 }: Props) {
   const [open, setOpen] = useState(true),
     [hash, setHash] = useState(''),
@@ -121,6 +128,11 @@ export function SmartShoePartPicker({
     [history, setHistory] = useState<(ManualPartMap | undefined)[]>([]),
     [redo, setRedo] = useState<(ManualPartMap | undefined)[]>([]);
   const [advanced,setAdvanced]=useState(false),[materialSplit,setMaterialSplit]=useState(false),[reviewApplyPending,setReviewApplyPending]=useState(false);
+  const [materialSuggestions,setMaterialSuggestions]=useState<RegionMaterialSuggestions>({});
+  const [savedRegions,setSavedRegions]=useState<ConfirmedShoeRegions|undefined>(undefined),[savedPreview,setSavedPreview]=useState(false),[savedRegionsMessage,setSavedRegionsMessage]=useState('');
+  const savedPreviewCanvas=useRef<HTMLCanvasElement>(null);
+  const confirmedSaveRequest=useRef(0);
+  const ownerRef=useRef({accountId,source:source?.file});ownerRef.current={accountId,source:source?.file};
   const [boundaryChecks,setBoundaryChecks] = useState(() => new Map<string,{sourceHash:string; mask:PartMask}>());
   const photoPixels=useRef<Uint8ClampedArray|undefined>(undefined);
   const canvas = useRef<HTMLCanvasElement>(null),
@@ -231,11 +243,35 @@ export function SmartShoePartPicker({
         })
         .catch(() => setMessage('原图读取失败，原有区域没有覆盖。'));
     return () => {
+      sourceEpoch.current++;
       client.current?.close();
       client.current = undefined;
       ready.current = false;
     };
   }, [source?.file, hashSource]);
+  useEffect(()=>{
+    let active=true;setSavedRegions(undefined);setSavedPreview(false);setSavedRegionsMessage('');
+    if(!accountId||!hash||!size.width||!size.height)return;
+    const owner=accountId,sourceHash=hash;let request=0;
+    const refresh=()=>{const ticket=++request;void readConfirmedShoeRegions(owner).then(records=>{if(active&&ticket===request&&ownerRef.current.accountId===owner)setSavedRegions(findConfirmedShoeRegions(records,sourceHash,size.width,size.height));}).catch(error=>{if(active&&ticket===request)setSavedRegionsMessage('已确认分区读取失败，当前范围和原记录保留：'+(error instanceof Error?error.message:'请重试'));});};
+    const changed=(event:Event)=>{if((event as CustomEvent).detail?.account===owner)refresh();};refresh();window.addEventListener(CONFIRMED_SHOE_REGIONS_EVENT,changed);
+    return()=>{active=false;window.removeEventListener(CONFIRMED_SHOE_REGIONS_EVENT,changed);};
+  },[accountId,hash,size.width,size.height]);
+  useEffect(()=>{
+    const target=savedPreviewCanvas.current,record=savedRegions,file=source?.file,epoch=sourceEpoch.current;let active=true;
+    if(!savedPreview||!target||!record||!file||record.sourceHash!==hash)return;
+    void createImageBitmap(file).then(bitmap=>{
+      if(!active||epoch!==sourceEpoch.current){bitmap.close();return;}
+      target.width=record.width;target.height=record.height;const ctx=target.getContext('2d');if(!ctx){bitmap.close();return;}
+      ctx.drawImage(bitmap,0,0,record.width,record.height);bitmap.close();const pixels=ctx.getImageData(0,0,record.width,record.height);
+      for(const [index,part]of record.map.parts.entries()){
+        const bits=decodePartMask(part.mask!),red=(index*73+40)%220,green=(index*113+70)%220,blue=(index*47+160)%220;
+        for(let i=0;i<bits.length;i++)if(bits[i]){pixels.data[i*4]=Math.round(pixels.data[i*4]*.68+red*.32);pixels.data[i*4+1]=Math.round(pixels.data[i*4+1]*.68+green*.32);pixels.data[i*4+2]=Math.round(pixels.data[i*4+2]*.68+blue*.32);}
+      }
+      ctx.putImageData(pixels,0,0);ctx.font=Math.max(15,record.width/55)+'px sans-serif';
+      for(const [index,part]of record.map.parts.entries()){const bits=decodePartMask(part.mask!),point=regionMarkerPoint(bits,record.width,record.height,maskBounds(part.mask!));if(!point)continue;const x=point.x*record.width,y=point.y*record.height;ctx.fillStyle='white';ctx.fillRect(x-3,y-18,48,25);ctx.fillStyle='#1747cf';ctx.fillText(regionDisplayLabel(part,index),x,y);}
+    }).catch(()=>{if(active)setSavedRegionsMessage('预览原图读取失败，当前分区保持。');});return()=>{active=false;};
+  },[savedPreview,savedRegions,source?.file,hash]);
   const validMap = () =>
     mapRef.current?.version === 2
       ? {...mapRef.current,flow:'drawn-regions-v4127' as const}
@@ -324,16 +360,25 @@ export function SmartShoePartPicker({
     regionLabel:String(nextRegionNumber(parts)),
     ...extra,
   });
-  const confirmPart=(part:ManualShoePart,participates=true)=>{
+  const confirmPart=(part:ManualShoePart,participates=true,confirmMaterial=participates)=>{
     try{
-      if(participates){
+      if(participates||confirmMaterial){
         if (isLockedShoePart(part)) throw Error('本区已锁定保留。请先解除本次锁定，再确认参与。');
         if (!part.boundaryWarning && needsBoundaryCheck(part)) throw Error('请先核对可设计边界，再确认材质与参与。');
         partMaterialAction({...part,candidate:false,confirmed:true,selected:true});
         const conflicts=listPartConfirmationConflicts(validMap(),{...part,candidate:false,confirmed:true,selected:true});
-        if(conflicts.length){setActive(part.id);setTool('pick');setMessage('范围 '+displayLabel(part)+' 与范围 '+conflicts.map(c=>displayLabel(parts.find(p=>p.id===c.otherId)!)).join('、')+' 重叠。请先在下方处理；这次确认未保存，原范围保持。');return;}
+        if(participates&&conflicts.length){setActive(part.id);setTool('pick');setMessage('范围 '+displayLabel(part)+' 与范围 '+conflicts.map(c=>displayLabel(parts.find(p=>p.id===c.otherId)!)).join('、')+' 重叠。请先在下方处理；这次确认未保存，原范围保持。');return;}
       }
       if (!update(part.id,{confirmed:true,selected:participates,candidate:false,...(!participates&&part.surface==='unconfirmed'?{surface:'midfoot' as const}:{})})) return;
+      if(confirmMaterial&&accountId&&source&&mapRef.current&&part.material!=='unknown'&&part.material!=='composite'){
+        const owner=accountId,file=source.file,snapshot=mapRef.current,epoch=sourceEpoch.current;
+        const stillCurrent=()=>epoch===sourceEpoch.current&&ownerRef.current.accountId===owner&&ownerRef.current.source===file;
+        const saveTicket=++confirmedSaveRequest.current;
+        const mayUpdateSaveUI=()=>stillCurrent()&&saveTicket===confirmedSaveRequest.current;
+        setSavedRegionsMessage('正在保存这张原鞋的已确认边界与材质…');
+        void recordConfirmedShoeRegions(owner,{original:file,map:snapshot,confirmedPartId:part.id,provenance:'user-confirmed',stillCurrent}).then(record=>{if(mayUpdateSaveUI()){setSavedRegions(record);setSavedRegionsMessage('已保存本图已确认边界与材质，可在下次上传同一原图时复用。');}}).catch(error=>{if(mayUpdateSaveUI())setSavedRegionsMessage('本次分区已确认，边界记录未保存；当前范围和旧记录保留：'+(error instanceof Error?error.message:'请重试'));});
+        void learnConfirmedMaterial(owner,file,snapshot,part.id).catch(error=>{if(stillCurrent())setMessage('部件已确认，纹理学习记录未保存：'+(error instanceof Error?error.message:'请重试'));});
+      }
       const next=parts.find(p=>p.id!==part.id&&!p.candidate&&p.kind==='surface'&&!p.confirmed);
       setActive(next?.id||'');setMaterialSplit(false);setTool('pick');
       setMessage(participates?'本区材质与参与状态已确认。':'本区已锁定保留。未确认范围已扣除锁定区域。');
@@ -503,6 +548,10 @@ export function SmartShoePartPicker({
     setActive(revised.parts.find(part => !isLockedShoePart(part))?.id||'');setReviewApplyPending(false);setTool('pick');setShowCandidates(true);
     setMessage('已应用这张原图的核边分区。逐片确认实际材质，只选择想设计的部件。');
   };
+  const applySavedRegions=()=>{
+    if(!savedRegions||savedRegions.sourceHash!==hash)return;
+    try{const next=reuseConfirmedShoeRegions(savedRegions,validMap());if(!commit(next))return;setSavedPreview(false);setActive(next.parts.find(part=>part.candidate)?.id||'');setShowCandidates(true);setTool('pick');setMessage('已带入同一原图的边界与材质。请点选本稿参与的范围；当前锁定范围继续优先。本次替换可撤销。');}catch(error){setSavedRegionsMessage(error instanceof Error?error.message:'已确认分区未应用，当前范围保持。');}
+  };
   const requestReviewed=()=>{if(value!==undefined){setReviewApplyPending(true);setMessage('应用已核分区会替换当前原图的设计范围。请确认后应用。');}else applyReviewed();};
   async function automatic(mode:'macro'|'details'='macro') {
     if (!hash || !source) return;
@@ -532,8 +581,10 @@ export function SmartShoePartPicker({
       commit({ ...m, parts: [...confirmed, ...candidates] });
       setShowCandidates(true);
       setTool('pick');
+      const needsRepair=candidates.filter(part=>part.boundaryWarning).length;
       setMessage(
-        mode==='details'?`已增加${candidates.length}个细节边界备选，可在高级设置查看。`:'候选边界已更新。请先核对想设计的范围。',
+        mode==='details'?`已增加${candidates.length}个细节边界备选，可在高级设置查看。`:
+          `已按原图自动提取部件。点选并核对想设计的范围。${needsRepair?`另有${needsRepair}个边界待拆，核对前不会提供材质建议。`:''}`,
       );
     } catch (e) {
       client.current?.close();
@@ -780,6 +831,13 @@ export function SmartShoePartPicker({
             点选原鞋上的部件，逐片确认材质与是否参与设计。覆件和露出的网面各自确认。候选数量按本鞋结构，不固定为6个。混材可拆开分别选，漏选或边界不准可用框选修正。
           </p>
           <div className="sp-tools"><small>材质只绑定当前编号，不把全鞋多选材料套给每块。候选范围须本人确认；换图不套旧边界。</small></div>
+          {accountId&&<MaterialLearningPanel key={accountId} accountId={accountId} source={source} map={map} eligiblePartIds={parts.filter(part=>!needsBoundaryCheck(part)).map(part=>part.id)} history={learningHistory} onSuggestions={setMaterialSuggestions} onFill={(sourceHash,fills)=>{
+            const currentMap=mapRef.current;if(!currentMap||currentMap.sourceHash!==sourceHash)return;let changed=false;
+            const updated=currentMap.parts.map(part=>{const fill=fills.find(item=>item.id===part.id);if(!fill||part.material!=='unknown'||part.confirmed||part.boundaryWarning||needsBoundaryCheck(part)||isLockedShoePart(part)||!sameBoundary(part.mask,fill.mask))return part;changed=true;return {...part,material:fill.material as ManualShoePart['material']};});
+            if(changed)commit({...currentMap,parts:updated});
+          }}/>}
+          {savedRegionsMessage&&<p role="status" aria-label="已确认边界保存状态">{savedRegionsMessage}</p>}
+          {savedRegions&&savedRegions.sourceHash===hash&&<div aria-label="本机已确认边界与材质" className="sp-row"><b>同一原图已确认 · {savedRegions.map.parts.length}个范围</b><span>保存的是你确认的边界与材质，换鞋或换角度不套用。</span><button type="button" disabled={busy} onClick={()=>setSavedPreview(true)}>预览已确认边界与材质</button>{savedPreview&&<div style={{flexBasis:'100%'}} aria-label="已确认分区预览"><p>仅预览保存快照，当前范围保持。应用后替换本图范围，保留当前锁定区域；可撤销。</p><canvas ref={savedPreviewCanvas} aria-label="同原图保存边界预览图" style={{width:'100%',maxWidth:900,height:'auto',background:'white'}}/><ul>{savedRegions.map.parts.map((part,index)=><li key={part.id}>范围 {regionDisplayLabel(part,index)} · {part.name} · {part.kind!=='surface'?PROTECTED_PART_KINDS[part.kind]:part.material==='unknown'?'保留原样':materialName(part.material)}{isLockedShoePart(part)?' · 保留':''}</li>)}</ul><button type="button" disabled={busy} onClick={applySavedRegions}>应用此图已确认范围</button><button type="button" onClick={()=>setSavedPreview(false)}>关闭预览，保留当前范围</button></div>}</div>}
           {reviewed&&<div aria-label="已核本鞋分区" className="sp-row"><b>已核本鞋 · {reviewed.parts.length}个实际范围</b><span>按这张原图核过边界。逐片确认实际材质，只选本稿需要设计的部件。</span><button type="button" disabled={busy} onClick={requestReviewed}>应用已核本鞋分区</button>{reviewApplyPending&&<div role="alert" style={{flexBasis:'100%'}}><p>将替换当前原图的设计范围，保留已锁定区域。本次替换可撤销。</p><button type="button" disabled={busy} onClick={applyReviewed}>确认替换当前分区</button><button type="button" disabled={busy} onClick={()=>setReviewApplyPending(false)}>保留当前分区</button></div>}</div>}
           <div className="sp-tools">
             <button
@@ -1062,8 +1120,8 @@ export function SmartShoePartPicker({
             {message}
           </p>
           {lockedSelections.length>0&&<p role="alert">已确认设计范围 {lockedSelections.map(part=>displayLabel(part)).join('、')} 与锁定区域有交叠。生成时以锁定范围优先，也可点选原范围修边。</p>}
-          {parts.some(p=>p.candidate)&&<div aria-label="主要候选范围"><b>整部件候选 · {primaryCandidates.length}个</b><p>核对边界后，再确认想设计的范围和实际材质。包含独立嵌片时，可先分开材质。</p><div className="sp-tools">{primaryCandidates.map(p=><button type="button" key={p.id} disabled={busy} aria-label={'选择候选范围 '+displayLabel(p)} aria-pressed={active===p.id} style={regionButtonStyle(p)} onClick={()=>selectRegion(p)}>范围 {displayLabel(p)}</button>)}</div>{alternativeCandidates.length>0&&!advanced&&<small>另有{alternativeCandidates.length}个边界备选，可在“修边与高级设置”查看。</small>}</div>}
-          {advanced&&alternativeCandidates.length>0&&<details open aria-label="其他候选范围"><summary>其他边界备选 · {alternativeCandidates.length}个</summary><div className="sp-tools">{alternativeCandidates.map(p=><button type="button" key={p.id} disabled={busy} aria-label={'选择候选范围 '+displayLabel(p)} aria-pressed={active===p.id} style={regionButtonStyle(p)} onClick={()=>selectRegion(p)}>范围 {displayLabel(p)}</button>)}</div></details>}
+          {parts.some(p=>p.candidate)&&<div aria-label="主要候选范围"><b>整部件候选 · {primaryCandidates.length}个</b><p>核对边界后，再确认想设计的范围和实际材质。包含独立嵌片时，可先分开材质。</p><div className="sp-tools">{primaryCandidates.map(p=><button type="button" key={p.id} disabled={busy} aria-label={'选择候选范围 '+displayLabel(p)} aria-pressed={active===p.id} style={regionButtonStyle(p)} onClick={()=>selectRegion(p)}>范围 {displayLabel(p)}{materialSuggestions[p.id]?.candidates.length?` · ${materialCandidateNames(materialSuggestions[p.id])}`:''}</button>)}</div>{alternativeCandidates.length>0&&!advanced&&<small>另有{alternativeCandidates.length}个边界备选，可在“修边与高级设置”查看。</small>}</div>}
+          {advanced&&alternativeCandidates.length>0&&<details open aria-label="其他候选范围"><summary>其他边界备选 · {alternativeCandidates.length}个</summary><div className="sp-tools">{alternativeCandidates.map(p=><button type="button" key={p.id} disabled={busy} aria-label={'选择候选范围 '+displayLabel(p)} aria-pressed={active===p.id} style={regionButtonStyle(p)} onClick={()=>selectRegion(p)}>范围 {displayLabel(p)}{materialSuggestions[p.id]?.candidates.length?` · ${materialCandidateNames(materialSuggestions[p.id])}`:''}</button>)}</div></details>}
           {map?.version === 1 && (
             <>
               <button
@@ -1200,6 +1258,7 @@ export function SmartShoePartPicker({
                 ))}
               </select>
               </>}
+              {showMaterialControls&&materialSuggestions[current.id]&&<><p style={{flexBasis:'100%'}} aria-label="当前部件材质分析"><b>材质候选 · {materialCandidateNames(materialSuggestions[current.id])}</b><br/>{materialSuggestions[current.id].reason}<br/><small>{materialSuggestions[current.id].model?'固定训练模型的外观初判，排序分数不是准确率。':materialSuggestions[current.id].evidence.slice(0,2).map(item=>item.sourceLabel||'你确认的原鞋').join('；')}</small></p><MaterialCandidateDetail source={source} suggestion={materialSuggestions[current.id]}/></>}
               {showMaterialControls&&<><select
                 aria-label="当前部件材质"
                 disabled={busy}
@@ -1228,7 +1287,7 @@ export function SmartShoePartPicker({
                 />
                 参与设计
               </label>
-              <button type="button" disabled={busy} onClick={()=>confirmRegion()}>确认材质并参与设计</button></>}
+              <button type="button" disabled={busy} onClick={()=>confirmRegion()}>确认材质并参与设计</button><button type="button" disabled={busy} onClick={()=>confirmPart(current,false,true)}>确认材质并保留原样</button></>}
               {!currentLocked&&!materialSplit&&<>
               <button type="button" disabled={busy} onClick={()=>confirmRegion(false)}>锁定并保留原样</button>
               {(current.boundaryWarning||currentNeedsBoundaryCheck)&&<button type="button" disabled={busy} onClick={()=>{setAdvanced(true);setTool('brush-sub');setMessage('在原图上减去不属于本区的部分。');}}>修正边界</button>}

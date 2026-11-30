@@ -1,8 +1,9 @@
 'use client';
+import type {HistoricalMaterialInput} from '../lib/material-learning-store';
 import {SmartShoePartPicker} from './smart-shoe-part-picker';
 import {useEffect,useState,type PointerEvent} from 'react';
 import {PART_SURFACES,partSurfaceName,PART_MATERIALS,PROTECTED_PART_KINDS,parseManualPartMap,validPartPolygon,polygonArea,type ManualPartMap,type ManualShoePart,type PartPoint} from '../lib/manual-shoe-parts';
-type Props={source?:{file:File;url:string};value:unknown;onChange:(map:ManualPartMap|undefined)=>void;hashSource:(file:File)=>Promise<string>;materials?:readonly string[]};
+type Props={source?:{file:File;url:string};value:unknown;onChange:(map:ManualPartMap|undefined)=>void;hashSource:(file:File)=>Promise<string>;materials?:readonly string[];accountId?:string;learningHistory?:HistoricalMaterialInput};
 function LegacyManualShoePartPicker({source,value,onChange,hashSource}:Props){
  const [hash,setHash]=useState(''),[drawing,setDrawing]=useState(false),[editingId,setEditingId]=useState<string|undefined>(),[points,setPoints]=useState<PartPoint[]>([]),[message,setMessage]=useState('');
  const [name,setName]=useState(''),[surface,setSurface]=useState<ManualShoePart['surface']>('midfoot'),[kind,setKind]=useState<ManualShoePart['kind']>('surface'),[material,setMaterial]=useState<ManualShoePart['material']>('unknown');

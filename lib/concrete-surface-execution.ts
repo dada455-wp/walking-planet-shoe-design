@@ -9,11 +9,14 @@ import {materialColorActionLines} from './material-design-contract.ts';
 import {visualFormDnaLibrary} from './visual-form-dna.ts';
 import {positionColorIntent,positionMaterialScope,type PositionSelection} from './position-design.ts';
 import {parseRegionDesignIntent,resolveMaterialRegionIntent,REGION_MATERIAL_TREATMENT_REVISION} from './region-design-intent.ts';
-import {isSupersededMaterialMethod,materialRegionTask} from './region-material-treatment.ts';
+import {explicitRegionBaseColor,isSupersededMaterialMethod,materialRegionTask,REGION_GRAPHIC_TASK_REVISION} from './region-material-treatment.ts';
 import {semanticLayerExpression} from './design-asset-semantics.ts';
+import {findTongueDesignConflict} from './protected-surface-policy.ts';
+import {conflictsWithOriginalLogo} from './new-master-surface-policy.ts';
+import {SINGLE_REGION_AUTHORITY_REVISION} from './design-request-revision.ts';
 
 export const sourceExecutionRecords=records.rows;
-export type PartExecutionPlan={version:'numbered-regions-v4134'|'numbered-actions-v4135'|'material-regions-v4137'|'position-materials-v4138'|'material-regions-v4139'|'position-materials-v4139';sourceHash:string;materialTreatment?:true;regions:{partId:string;number:number;colors:string[];layerIds:string[];actionLayerId?:string;appearance:string;coverage:string;review:'pending-image-review';name?:string;surfaceIds?:string[];material?:string;mode?:'linked'|'independent';group?:string;shape?:string;form?:string;craft?:string;base?:'original'|'planned-color'|'conditional';baseColor?:string;namedTreatment?:true;geometry?:{width:number;height:number;area:number;aspect:number};}[]};
+export type PartExecutionPlan={version:'numbered-regions-v4134'|'numbered-actions-v4135'|'material-regions-v4137'|'position-materials-v4138'|'material-regions-v4139'|'position-materials-v4139'|'position-components-v4156';sourceHash:string;materialTreatment?:true;regions:{partId:string;number:number;colors:string[];layerIds:string[];actionLayerId?:string;appearance:string;coverage:string;review:'pending-image-review';name?:string;surfaceIds?:string[];material?:string;mode?:'linked'|'independent';group?:string;shape?:string;form?:string;craft?:string;base?:'original'|'planned-color'|'conditional';baseColor?:string;namedTreatment?:true;component?:string;label?:string;scopeHint?:string;requirement?:string;restrictions?:string[];geometry?:{width:number;height:number;area:number;aspect:number};}[]};
 export type ConcreteSurfacePlan={version:1;regions?:ReturnType<typeof manualPartTasks>;partExecution?:PartExecutionPlan;review:'pending-image-review';sourceIds:string[];sourceBasis:string;layers:{layerId:string;carrier:string;shape:string;coverage:string;craft:string}[]};
 /** Binds existing decisions to numbered pixels; does not choose another palette or method. */
 export function compilePartExecution(map:ManualPartMap,component:OriginalComponentPlan,active=false,revision=139):PartExecutionPlan{
@@ -123,13 +126,14 @@ function compileMaterialRegionExecution139(map:ManualPartMap,component:OriginalC
   if(row&&JSON.stringify([...row.materials].sort())!==JSON.stringify(scope[p.surface].filter(m=>m!=='foam').sort()))throw Error(`选区#${i+1} ${p.name}的材质混入其他位置许可`);
   const resolved=materialTreatments?resolveMaterialRegionIntent(component.partIntent||'',[p.surface],p.designNote):undefined;
   const requested=resolved?.requested.length?resolved.requested:local.requestedColors.length?local.requestedColors:policy.requested;
-  const palette=requested.length?requested:wall?.colors||row?.colors||[];
+  const baseColor=revision>=SINGLE_REGION_AUTHORITY_REVISION&&resolved?explicitRegionBaseColor(resolved,action.capability==='limited',`选区#${i+1} ${p.name}`):undefined;
+  const palette=baseColor?[...new Set([baseColor,...requested])]:requested.length?requested:wall?.colors||row?.colors||[];
   if(!palette.length)throw Error(`选区#${i+1} ${p.name}缺少本稿用色`);
-  const explicit=resolved&&materialRegionTask(method,p.material,resolved,p.designMode==='independent',revision>=149);
+   const explicit=resolved&&materialRegionTask(method,p.material,resolved,p.designMode==='independent',revision>=149,revision>=REGION_GRAPHIC_TASK_REVISION);
   const task=explicit||regionTask139(method,{local:policy.local,preserve:policy.preserve,broad:policy.broad,replace:global.originalColorRole==='replace-selected',layered:action.capability==='layered',material:p.material,requirement:p.designNote,independent:p.designMode==='independent'});
   const compatible=resolved&&explicit?resolved.allows(`${task.appearance} ${task.shape}`):intentExclusionCompatible(global,p.designNote||method.form,{side:'outer',foot:'left',regions:[p.surface as 'midfoot']});
   if(!compatible)throw Error(`选区#${i+1} ${p.name}的表现与明确限制冲突`);
-  return [{partId:p.id,number:i+1,colors:[...palette],layerIds,actionLayerId:'part:'+p.id,...task,...(task.base!=='original'?{baseColor:requested.length?palette[0]:palette[i%palette.length]}:{}),material:p.material,mode:p.designMode||'linked',group:p.designMode==='independent'?'part:'+p.id:p.designGroup||'整体',geometry:regionGeometry(map,p,effective),review:'pending-image-review' as const}];
+  return [{partId:p.id,number:i+1,colors:[...palette],layerIds,actionLayerId:'part:'+p.id,...task,...(baseColor?fullRegionBaseAction(baseColor,task,explicit):task.base!=='original'?{baseColor:requested.length?palette[0]:palette[i%palette.length]}:{}),material:p.material,mode:p.designMode||'linked',group:p.designMode==='independent'?'part:'+p.id:p.designGroup||'整体',geometry:regionGeometry(map,p,effective),review:'pending-image-review' as const}];
  })};
 }
 function compilePositionExecution139(selection:PositionSelection,component:OriginalComponentPlan,revision:number):PartExecutionPlan{
@@ -143,13 +147,47 @@ function compilePositionExecution139(selection:PositionSelection,component:Origi
   if(rows.some(r=>JSON.stringify([...r.materials].sort())!==JSON.stringify(scope[r.resource.slice(7)].filter(m=>m!=='foam').sort())))throw Error(p.name+'的材质混入其他位置许可');
   const resolved=revision>=REGION_MATERIAL_TREATMENT_REVISION?resolveMaterialRegionIntent(component.partIntent||'',p.surfaces):undefined;
   if(resolved&&p.capability==='limited'&&(['broad','all-eligible'].includes(resolved.coverage)||/涂实|密集|满版|填孔/u.test(resolved.positionText||resolved.globalText)))throw Error(p.name+'：该材质只允许小面积低覆盖，与整块填色要求冲突，尚未调用生图');
-  const palette=resolved?.requested.length?resolved.requested:p.requested.length?p.requested:[...new Set((p.surfaces.includes('sidewall')?component.sidewall?.colors:rows.flatMap(r=>r.colors))||[])];
+  const baseColor=revision>=SINGLE_REGION_AUTHORITY_REVISION&&resolved?explicitRegionBaseColor(resolved,p.capability==='limited',p.name):undefined;
+  const palette=baseColor?[...new Set([baseColor,...(resolved?.requested.length?resolved.requested:p.requested)])]:resolved?.requested.length?resolved.requested:p.requested.length?p.requested:[...new Set((p.surfaces.includes('sidewall')?component.sidewall?.colors:rows.flatMap(r=>r.colors))||[])];
   if(!palette.length)throw Error(p.name+'没有本稿颜色任务，尚未调用生图');
-  const explicit=resolved&&materialRegionTask(method,p.material,resolved,false,revision>=149);
+   const explicit=resolved&&materialRegionTask(method,p.material,resolved,false,revision>=149,revision>=REGION_GRAPHIC_TASK_REVISION);
   const task=explicit||regionTask139(method,{local:p.local,preserve:p.preserve,broad:['broad','all-eligible'].includes(intent.coverage),replace:intent.originalColorRole==='replace-selected',layered:p.capability==='layered',material:p.material});
   if(resolved&&explicit&&!resolved.allows(`${task.appearance} ${task.shape}`))throw Error(p.name+'的表现与明确限制冲突');
-  return {partId:p.partId,number:p.number,name:p.name,surfaceIds:p.surfaces,material:p.material,colors:palette,layerIds,actionLayerId:'position:'+p.partId,...task,...(task.base!=='original'?{baseColor:palette[(p.number-1)%palette.length]}:{}),mode:'linked' as const,group:'整体',review:'pending-image-review' as const};
+  return {partId:p.partId,number:p.number,name:p.name,surfaceIds:p.surfaces,material:p.material,colors:palette,layerIds,actionLayerId:'position:'+p.partId,...task,...(baseColor?fullRegionBaseAction(baseColor,task,explicit):task.base!=='original'?{baseColor:palette[(p.number-1)%palette.length]}:{}),mode:'linked' as const,group:'整体',review:'pending-image-review' as const};
  })};
+}
+/** Photo-conditioned rows own their material and local intent, without fabricated pixel geometry. */
+function compileSemanticPositionExecution156(selection:PositionSelection,component:OriginalComponentPlan,revision:number):PartExecutionPlan{
+ if(selection.version!==2||revision<156||!selection.sourceHash)throw Error('语义子部件需要V4.156及对应原鞋的逐行选择');
+ const scope=positionMaterialScope(selection);
+ return {version:'position-components-v4156',sourceHash:selection.sourceHash,materialTreatment:true,regions:positionColorIntent(selection,component.partIntent||'').map(p=>{
+  const layerIds=component.bindings.filter(b=>b.target==='panel-surface'&&b.resourceIds.some(r=>p.surfaces.includes(r.slice(7)))).map(b=>b.layerId);
+  const methods=component.partMethods?.filter(m=>layerIds.includes(m.layerId))||[],method=methods.find(m=>m.role==='primary')||methods[0];
+  if(!method)throw Error(p.name+'没有实际设计方法，尚未调用生图');
+  const rows=component.colorActions?.rows.filter(r=>p.surfaces.includes(r.resource.slice(7)))||[];
+  if(rows.some(r=>JSON.stringify([...r.materials].sort())!==JSON.stringify(scope[r.resource.slice(7)].filter(m=>m!=='foam').sort())))throw Error(p.name+'的规划材质与本鞋逐行选择不一致');
+  const resolved=resolveMaterialRegionIntent(p.globalIntent,p.surfaces,p.requirement);
+  if(findTongueDesignConflict(p.requirement)||conflictsWithOriginalLogo(p.requirement,false))throw Error(p.name+'的要求涉及固定保护或独立Logo；鞋身子部件行不能扩大这些权限');
+  const positiveRequirement=resolved.requirement||resolved.positionText||resolved.globalText;
+  if(p.capability==='limited'&&(['broad','all-eligible'].includes(resolved.coverage)||/涂实|密集|满版|填孔|(?:整片|整面|全片|全层|全部|整个部件).{0,16}(?:填满|填色|涂满|换色|改色|喷色|喷涂|渐变)/u.test(positiveRequirement)))throw Error(p.name+'：本行材质只允许小面积低覆盖，与整块填色要求冲突，尚未调用生图');
+  const baseColor=revision>=SINGLE_REGION_AUTHORITY_REVISION?explicitRegionBaseColor(resolved,p.capability==='limited',p.name):undefined;
+  const palette=baseColor?[...new Set([baseColor,...(p.requested.length?p.requested:resolved.requested)])]:p.requested.length?p.requested:resolved.requested.length?resolved.requested:[...new Set((p.surfaces.includes('sidewall')?component.sidewall?.colors:rows.flatMap(r=>r.colors))||[])];
+  if(!palette.length)throw Error(p.name+'没有本行颜色任务，尚未调用生图');
+  const local=p.capability==='limited'||resolved.coverage==='local',preserve=local||resolved.preserve;
+  const explicit=materialRegionTask(method,p.material,resolved,true,true,true,true);
+  const task=explicit||regionTask139(method,{local,preserve,broad:['broad','all-eligible'].includes(resolved.coverage),replace:parseDesignIntentContract(p.globalIntent,true).originalColorRole==='replace-selected',layered:p.capability==='layered',material:p.material,requirement:p.requirement,independent:true});
+  if(!resolved.allows(`${task.appearance} ${task.shape}`))throw Error(p.name+'的表现与本行明确限制冲突');
+  const localContract=parseRegionDesignIntent(p.requirement,p.globalIntent,p.surfaces[0] as 'midfoot',true).contract;
+  const restrictions=[...new Set([...localContract.globalNegativeClauses,...localContract.scopedDirectives.flatMap(d=>d.colors.negativeClauses)])];
+  const scopeHint=p.label?`${p.scopeHint}；仅原鞋中“${p.label}”描述的可见部件`:p.scopeHint;
+  return {partId:p.partId,number:p.number,name:p.name,surfaceIds:p.surfaces,component:p.component,label:p.label,scopeHint,requirement:p.requirement,...(restrictions.length?{restrictions}:{}),material:p.material,colors:[...palette],layerIds,actionLayerId:'position:'+p.partId,...task,...(baseColor?fullRegionBaseAction(baseColor,task,explicit):task.base!=='original'?{baseColor:p.requested.length||resolved.requested.length?palette[0]:palette[(p.number-1)%palette.length]}:{}),mode:'independent' as const,group:'position:'+p.partId,review:'pending-image-review' as const};
+ })};
+}
+
+function fullRegionBaseAction(baseColor:string,task:{shape:string;craft:string},treatment:ReturnType<typeof materialRegionTask>){
+ return {base:'planned-color' as const,baseColor,namedTreatment:true as const,
+  coverage:'底色填满本区真实相容面；图案或工艺效果按本区指定尺度，保护件和其他材质除外',
+  ...(!treatment?.namedTreatment?{shape:'沿本区真实边界完整换底色，保留纹理、接缝和遮挡',form:'filled-color-field',appearance:'整片底色',craft:'precision-mask'}:{shape:task.shape,craft:task.craft})};
 }
 /** Source observations remain saved; passive support cannot count as selected paint. */
 export function activeSurfaceText(text:string){
@@ -159,7 +197,7 @@ export function activeSurfaceText(text:string){
   .replace(/不另起色场/gu,'在本区落实已定色场').replace(/视觉重量退后/gu,'主次按本稿面积组织，本区变化仍须可辨');
 }
 export function numberedSurfaceTaskIssues(card:string,execution:PartExecutionPlan,methods?:OriginalComponentPlan['partMethods']){
- if(['material-regions-v4137','position-materials-v4138','material-regions-v4139','position-materials-v4139'].includes(execution.version)){
+ if(['material-regions-v4137','position-materials-v4138','material-regions-v4139','position-materials-v4139','position-components-v4156'].includes(execution.version)){
   const issues:string[]=[];
   if(card.includes('SIDEWALL_EXECUTION_V1'))issues.push('逐编号任务仍叠加旧侧墙固定比例');
   if(/上方由原结构或已批准完整带体量作回应|沿主体既定方向，以较低对比、较低密度或不同尺度响应/u.test(card))issues.push('旧消极模板与逐编号设计任务冲突');
@@ -176,6 +214,8 @@ export function numberedSurfaceTaskIssues(card:string,execution:PartExecutionPla
 }
 /** Photo-conditioned positions are deliberately not represented as guessed masks or rectangles. */
 export function compilePositionExecution(selection:PositionSelection,component:OriginalComponentPlan,revision=139):PartExecutionPlan{
+ if(component.partProtocol==='position-components-v4156')return compileSemanticPositionExecution156(selection,component,revision);
+ if(selection.version===2)throw Error('语义子部件缺少独立执行合同，不能按旧位置稿重算');
  if(component.partProtocol==='position-materials-v4139')return compilePositionExecution139(selection,component,revision);
  if(component.partProtocol!=='position-materials-v4138'||!selection.sourceHash)throw Error('按位置设计缺少对应的原鞋或方法合同');
  const intent=parseDesignIntentContract(component.partIntent||''),scope=positionMaterialScope(selection);
@@ -194,6 +234,7 @@ export function compilePositionExecution(selection:PositionSelection,component:O
  })};
 }
 export function positionExecutionPrompt(plan:PartExecutionPlan){
+ if(plan.version==='position-components-v4156')return 'POSITION_COMPONENT_DESIGN_V1：以下编号是用户选择的语义子部件，不是检测结果或像素遮罩。在同次生图中依原鞋真实可见边界定位每行；同一位置内的覆件、露出织物和嵌片分别执行，未选层保留原鞋，不补画遮挡层或新造裁片。'+plan.regions.map(p=>`${p.name}（行${p.number}/${p.partId}；定位=${p.scopeHint||p.component}）：REGION_ACTION_V1 ${p.actionLayerId}：仅本行${p.material}；底色=${p.baseColor||'保留原色'}；用色=${p.colors.join('/')}；形状=${p.shape}；覆盖=${p.coverage}；工艺=${p.craft}${p.namedTreatment?'':`；方法层=${p.layerIds.join('/')}`}${p.restrictions?.length?'；本行限制='+p.restrictions.join('、'):''}。`).join('')+'各行颜色、图案和施工范围不互相继承；只处理原图可确认的相容部件。原标执行独立LOGO合同，固定保护与接地外底保留。成图仍待对照原鞋核对。';
  if(!['position-materials-v4138','position-materials-v4139'].includes(plan.version))throw Error('位置任务版本不匹配');
  return 'POSITION_DESIGN_V1：用户选择位置及材质，原鞋照片是结构和真实边界的唯一依据。位置名称不是精确遮罩；逐处辨认已选相容面，不把材料许可当成识别证明，不移动到未选位置或保护区。'+plan.regions.map(p=>`${p.name}：REGION_ACTION_V1 ${p.actionLayerId}：材质=${p.material}；底色=${p.baseColor||'保留原色'}；用色=${p.colors.join('/')}；形状=${p.shape}；覆盖=${p.coverage}；工艺=${p.craft}${p.namedTreatment?'':`；方法层=${p.layerIds.join('/')}`}。`).join('')+'每个所选位置均须落实，不能用另一位置已画来代替。未确认、实际不相容的层保持原样，不能编造部件；接地外底及全部固定保护不开放。成图仍待对照原鞋核对，不是自动验收。';
 }
@@ -212,7 +253,7 @@ const carrierReference=(resources:readonly string[],map?:ManualPartMap)=>map?.pa
 
 /** Final replacement of automatic surface prose, compiled once for new drafts.
  * Source observations remain intact in the source registry and saved plan. */
-export function compileConcreteSurfaceExecution(h:DesignHypothesis,map?:ManualPartMap,perMaterial=false,positions?:PositionSelection,revision=137):DesignHypothesis{
+export function compileConcreteSurfaceExecution(h:DesignHypothesis,map?:ManualPartMap,perMaterial=false,positions?:PositionSelection,revision=137,positionIntent?:string):DesignHypothesis{
  if(h.concreteSurfacePlan)return h;
  const source=h.referenceVariant?sourceExecutionFor(h.referenceVariant.sourceId,h.referenceVariant.sha256):undefined;
  const oldDetail=h.wholeShoePlan?.visualDetail;
@@ -226,7 +267,8 @@ export function compileConcreteSurfaceExecution(h:DesignHypothesis,map?:ManualPa
   const text=semanticLayerExpression(c,{compositionKey:h.selected.composition,formKey:l.formKey,craftKey:l.craftKey,medium:'surface',symbolMode:'none',maxChars:220}).replace('。只调节已选层；原落位、主形、色组和材质许可不变。','');
   return text?[{sourceId:c.source.id,name:c.source.name,layerId:l.id,text}]:[];
  })):[];
- const component=perMaterial&&(map?.flow||positions)&&h.originalComponentPlan?{...h.originalComponentPlan,partProtocol:positions?(current?'position-materials-v4139' as const:'position-materials-v4138' as const):(current?'material-regions-v4139' as const:'material-regions-v4137' as const),partIntent:h.intentContract?.raw||h.intent,partMethods:(h.layers||[]).filter(l=>l.medium==='surface'&&l.resourceIds.some(r=>r.startsWith('region:'))).map(l=>({layerId:l.id,role:l.role,form:l.formKey||'',craft:l.craftKey||'',...(current?{shape:l.role==='primary'&&(sourceShape||oldDetail?.geometry)?sourceShape||concreteSurfaceText(oldDetail!.geometry):visualFormDnaLibrary.find(f=>f.key===l.formKey)?.instruction||concreteSurfaceText(l.instruction),coverage:l.role==='primary'&&oldDetail?.coverage?concreteSurfaceText(oldDetail.coverage):'按已定主形、负形与本区材质安排，未落笔处保留原鞋'}:{})}))}:h.originalComponentPlan;
+ if(positions?.version===2&&revision<156)throw Error('语义子部件需要V4.156，旧位置稿保持原协议');
+ const component=perMaterial&&(map?.flow||positions)&&h.originalComponentPlan?{...h.originalComponentPlan,partProtocol:positions?(positions.version===2?'position-components-v4156' as const:current?'position-materials-v4139' as const:'position-materials-v4138' as const):(current?'material-regions-v4139' as const:'material-regions-v4137' as const),partIntent:positions?.version===2&&positionIntent!==undefined?positionIntent:h.intentContract?.raw||h.intent,partMethods:(h.layers||[]).filter(l=>l.medium==='surface'&&l.resourceIds.some(r=>r.startsWith('region:'))).map(l=>({layerId:l.id,role:l.role,form:l.formKey||'',craft:l.craftKey||'',...(current?{shape:l.role==='primary'&&(sourceShape||oldDetail?.geometry)?sourceShape||concreteSurfaceText(oldDetail!.geometry):visualFormDnaLibrary.find(f=>f.key===l.formKey)?.instruction||concreteSurfaceText(l.instruction),coverage:l.role==='primary'&&oldDetail?.coverage?concreteSurfaceText(oldDetail.coverage):'按已定主形、负形与本区材质安排，未落笔处保留原鞋'}:{})}))}:h.originalComponentPlan;
  if(revision>=153&&component?.partMethods)for(const method of component.partMethods){
   const details=libraryDetails.filter(detail=>detail.layerId===method.layerId);
   if(details.length)method.shape=(method.shape||method.form)+'；'+details.map(detail=>detail.text).join('；')+'本区既定工艺、局部覆盖和保留原底要求优先。';

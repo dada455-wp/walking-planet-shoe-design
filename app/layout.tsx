@@ -8,6 +8,7 @@ import './workflow-v4.css';
 import './library-dna.css';
 import './upload-direction.css';
 import './design-revision.css';
+import './workbench-layout.css';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -21,7 +22,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'SOLE/FORM · 鞋类定制设计工作台',
-  description: 'V3.52 · 宽厚鞋帮识别与强制完整设计',
+  description: '行走星球球鞋设计工作台，支持原鞋选区、设计主图和成品视图管理。',
 };
 
 export default function RootLayout({

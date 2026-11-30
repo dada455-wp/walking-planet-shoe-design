@@ -1,6 +1,7 @@
 // Portable, local-only design data. This format never reads browser settings or credentials.
 export const TRANSFER_FORMAT = 'walking-planet-workspace-v2';
 const LEGACY_FORMAT = 'walking-planet-workspace-v1';
+const CONFIRMED_REGIONS_FEATURE='confirmed-shoe-regions-v1';
 export const TRANSFER_CHUNK_CHARS=256*1024;
 const MAX_RECORD_CHARS=4*1024*1024,READ_BYTES=256*1024;
 type RecordValue = Record<string, unknown>;
@@ -49,12 +50,22 @@ function encoder(){
 export async function createWorkspaceTransfer(workspace:unknown,onProgress?:(message:string)=>void){
  assertTransferWorkspace(workspace);
  const {encode,assets}=encoder();
- const encoded=await encode(workspace) as RecordValue,{drafts,...metadata}=encoded;
+ const splitRegions=Array.isArray(workspace.confirmedShoeRegions)&&workspace.confirmedShoeRegions.length>0;
+ const {confirmedShoeRegions,...withoutRegions}=workspace;
+ const encoded=await encode(splitRegions?withoutRegions:workspace) as RecordValue,{drafts,...metadata}=encoded;
+ // One confirmed-photo snapshot at a time; never stringify the complete boundary library.
+ // Existing v2 readers reject this new record type, so they cannot silently omit it.
+ const regionSegments:{type:'confirmed-shoe-region';index:number;part:number;total:number;sha256:string;content:string}[]=[];
+ if(splitRegions)for(const [index,value]of (confirmedShoeRegions as unknown[]).entries()){
+  const content=JSON.stringify(await encode(value)),sha256=await hash(content),total=Math.max(1,Math.ceil(content.length/TRANSFER_CHUNK_CHARS));
+  for(let part=0;part<total;part++)regionSegments.push({type:'confirmed-shoe-region',index,part,total,sha256,content:content.slice(part*TRANSFER_CHUNK_CHARS,(part+1)*TRANSFER_CHUNK_CHARS)});
+ }
  // Each Blob part and hash input is bounded. Never stringify the complete archive.
  const parts:Blob[]=[];let chain='',records=0;
  const add=async(record:unknown)=>{const line=JSON.stringify(record);if(line.length>MAX_RECORD_CHARS)throw Error('单条设计记录过大，尚未生成迁移文件');chain=await hash(chain+':'+await hash(line));records++;parts.push(new Blob([line,'\n']));};
- await add({format:TRANSFER_FORMAT,createdAt:new Date().toISOString(),drafts:workspace.drafts.length,assets:assets.size});
+ await add({format:TRANSFER_FORMAT,createdAt:new Date().toISOString(),drafts:workspace.drafts.length,assets:assets.size,...(splitRegions?{requiredFeatures:[CONFIRMED_REGIONS_FEATURE],confirmedRegions:{version:1,count:(confirmedShoeRegions as unknown[]).length}}:{})});
  await add({type:'workspace',value:metadata});
+ for(const segment of regionSegments)await add(segment);
  for(const draft of drafts as unknown[])await add({type:'draft',value:draft});
  let done=0;
  for(const entry of assets.values()){
@@ -117,19 +128,33 @@ export async function readWorkspaceTransfer(file:Blob,onProgress?:(message:strin
  if(!/^\s*\{\s*"format"\s*:\s*"walking-planet-workspace-v2"/.test(prefix))throw Error('迁移文件格式不受支持');
  const assets=new Map<string,Asset>(),drafts:unknown[]=[];let metadata:RecordValue|undefined,header:RecordValue|undefined,chain='',records=0,ended=false;
  let building:{id:string;encoding:Asset['encoding'];total:number;parts:string[]}|undefined;
+ const confirmedRegions:unknown[]=[];let regionCount=0,hasRegions=false,buildingRegion:{index:number;sha256:string;total:number;parts:string[]}|undefined;
  for await(const line of transferLines(file)){
   let record:RecordValue;try{const parsed=JSON.parse(line);if(!plain(parsed))throw Error();record=parsed;}catch{throw Error('迁移文件格式不受支持或记录损坏');}
   if(ended)throw Error('迁移文件结束标记后仍有数据，校验失败');
-  if(!header){if(record.format!==TRANSFER_FORMAT||!Number.isInteger(record.drafts)||Number(record.drafts)<1||!Number.isInteger(record.assets)||Number(record.assets)<0)throw Error('迁移文件格式不受支持');header=record;}
+  if(!header){
+   if(record.format!==TRANSFER_FORMAT||!Number.isInteger(record.drafts)||Number(record.drafts)<1||!Number.isInteger(record.assets)||Number(record.assets)<0)throw Error('迁移文件格式不受支持');
+   if(record.requiredFeatures!==undefined&&(!Array.isArray(record.requiredFeatures)||record.requiredFeatures.some(feature=>feature!==CONFIRMED_REGIONS_FEATURE)))throw Error('迁移文件需要更新版本支持，未写入任何记录');
+   hasRegions=Array.isArray(record.requiredFeatures)&&record.requiredFeatures.includes(CONFIRMED_REGIONS_FEATURE);
+   if(hasRegions){if(!plain(record.confirmedRegions)||Object.keys(record.confirmedRegions).sort().join()!=='count,version'||record.confirmedRegions.version!==1||!Number.isInteger(record.confirmedRegions.count)||Number(record.confirmedRegions.count)<1)throw Error('已确认分区迁移清单无效');regionCount=Number(record.confirmedRegions.count);}
+   else if(record.confirmedRegions!==undefined)throw Error('已确认分区迁移能力标识缺失');
+   header=record;
+  }
   else if(record.type==='end'){
-   if(record.records!==records||record.sha256!==chain||!metadata||building||drafts.length!==header.drafts||assets.size!==header.assets)throw Error('迁移文件校验失败或缺少原图，未写入设计保险箱');
+   if(record.records!==records||record.sha256!==chain||!metadata||building||buildingRegion||confirmedRegions.length!==regionCount||drafts.length!==header.drafts||assets.size!==header.assets)throw Error('迁移文件校验失败或缺少原图，未写入设计保险箱');
    ended=true;continue;
   }else if(record.type==='workspace'){
-   if(metadata||drafts.length||assets.size||!plain(record.value)||'drafts'in record.value)throw Error('迁移工作区记录无效');metadata=record.value;
+   if(metadata||drafts.length||assets.size||!plain(record.value)||'drafts'in record.value||hasRegions&&'confirmedShoeRegions'in record.value)throw Error('迁移工作区记录无效');metadata=record.value;
+  }else if(record.type==='confirmed-shoe-region'){
+   if(!hasRegions||!metadata||drafts.length||assets.size||building||confirmedRegions.length>=regionCount||record.index!==confirmedRegions.length||!Number.isInteger(record.part)||!Number.isInteger(record.total)||Number(record.total)<1||typeof record.sha256!=='string'||!/^[a-f0-9]{64}$/.test(record.sha256)||typeof record.content!=='string'||record.content.length>TRANSFER_CHUNK_CHARS)throw Error('已确认分区分段记录无效');
+   if(!buildingRegion)buildingRegion={index:Number(record.index),sha256:record.sha256,total:Number(record.total),parts:[]};
+   if(buildingRegion.index!==record.index||buildingRegion.sha256!==record.sha256||buildingRegion.total!==record.total||buildingRegion.parts.length!==record.part)throw Error('已确认分区分段缺失或次序不符');
+   buildingRegion.parts.push(record.content);
+   if(buildingRegion.parts.length===buildingRegion.total){const content=buildingRegion.parts.join('');if(await hash(content)!==buildingRegion.sha256)throw Error('已确认分区分段校验失败');let value:unknown;try{value=JSON.parse(content);}catch{throw Error('已确认分区记录损坏');}confirmedRegions.push(value);buildingRegion=undefined;onProgress?.(`已核对 ${confirmedRegions.length}/${regionCount} 份已确认分区…`);}
   }else if(record.type==='draft'){
-   if(!metadata||assets.size||building)throw Error('迁移稿件记录顺序无效');drafts.push(record.value);
+   if(!metadata||assets.size||building||buildingRegion||confirmedRegions.length!==regionCount)throw Error('迁移稿件记录顺序无效');drafts.push(record.value);
   }else if(record.type==='asset'){
-   if(!metadata||drafts.length!==header.drafts||typeof record.id!=='string'||!['data-url','base64'].includes(String(record.encoding))||!Number.isInteger(record.part)||!Number.isInteger(record.total)||Number(record.total)<1||typeof record.content!=='string'||record.content.length>TRANSFER_CHUNK_CHARS||assets.has(record.id))throw Error('迁移图片分段记录无效');
+   if(!metadata||buildingRegion||confirmedRegions.length!==regionCount||drafts.length!==header.drafts||typeof record.id!=='string'||!['data-url','base64'].includes(String(record.encoding))||!Number.isInteger(record.part)||!Number.isInteger(record.total)||Number(record.total)<1||typeof record.content!=='string'||record.content.length>TRANSFER_CHUNK_CHARS||assets.has(record.id))throw Error('迁移图片分段记录无效');
    if(!building)building={id:record.id,encoding:record.encoding as Asset['encoding'],total:Number(record.total),parts:[]};
    if(building.id!==record.id||building.encoding!==record.encoding||building.total!==record.total||building.parts.length!==record.part)throw Error('迁移图片分段缺失或次序不符');
    building.parts.push(record.content);
@@ -142,7 +167,7 @@ export async function readWorkspaceTransfer(file:Blob,onProgress?:(message:strin
   chain=await hash(chain+':'+await hash(line));records++;
  }
  if(!ended||!metadata)throw Error('不是完整的设计迁移文件，请重新下载后选择');
- return decodeWorkspace({...metadata,drafts},assets);
+ return decodeWorkspace({...metadata,...(hasRegions?{confirmedShoeRegions:confirmedRegions}:{}),drafts},assets);
 }
 
 // Append to an occupied destination; never replace a target draft or its uploads/settings.

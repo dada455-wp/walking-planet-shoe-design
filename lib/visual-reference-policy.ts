@@ -3,9 +3,14 @@ const observations = [] as unknown as ({"sourceIds":(string)[];"sha256":string;"
 const sampledBoardColors = {} as unknown as Record<string, any>;
 import type {ColorDna, ColorRelationKey} from './color-dna.ts';
 import {validateReferenceImagePlan,type ReferenceImagePlan} from './reference-image-plan.ts';
+import {ORIGINAL_DETAIL_BOARD_ROLE,detailEvidenceHash} from './original-detail-review.ts';
+import {MANUAL_PART_MAP_ROLE} from './manual-shoe-parts.ts';
+import {SINGLE_REGION_AUTHORITY_REVISION} from './design-request-revision.ts';
 
-export const DESIGN_REQUEST_REVISION=153;
+export const ORIGINAL_ONLY_MASTER_REVISION=159;
+export const DESIGN_REQUEST_REVISION=SINGLE_REGION_AUTHORITY_REVISION;
 export const VISUAL_REFERENCE_POLICY='visual-reference-v4139' as const;
+export const RELATIONSHIP_ONLY_REFERENCE_POLICY='relationship-only-v482' as const;
 const marker=/【构图参考:(auto|free|N\d{3})】/;
 export function referenceChoice(raw:string){return raw.match(marker)?.[1]||'auto';}
 export function referenceIntentText(raw:string){return raw.replace(marker,'').trim();}
@@ -32,6 +37,20 @@ export function selectedReferencePalette(plan:ReferenceImagePlan,relations:reado
 
 export function visualReferenceFields(draft:{referenceInputPolicy?:string;referenceImagePlan?:ReferenceImagePlan}):Record<string,string>{return draft.referenceInputPolicy===VISUAL_REFERENCE_POLICY&&draft.referenceImagePlan?{visualReferencePlan:JSON.stringify(draft.referenceImagePlan)}:{};}
 export function newMasterSourceFields(draft:{clientBuild?:string;targetOriginalHash?:string;referenceInputPolicy?:string;referenceImagePlan?:ReferenceImagePlan;designHypothesis?:{intentContract?:{raw?:string};intent?:string}}):Record<string,string>{return Number((draft.clientBuild||'').replace('V4.',''))>=139?{...visualReferenceFields(draft),...(Number((draft.clientBuild||'').replace('V4.',''))>=153?{laceMaterialPolicy:'fixed-support-v4153'}:{}),targetOriginalHash:draft.targetOriginalHash||'',laceMethodIntent:draft.designHypothesis?.intentContract?.raw||draft.designHypothesis?.intent||''}:{};}
+
+/** The reference plan is retained for reading in the workspace, never as image input. */
+export async function validateOriginalOnlyMasterInput(
+ policy:unknown,roles:readonly string[],sourceHash:unknown,hasCreativeReference:boolean,files?:readonly Blob[],
+){
+ if(policy!==RELATIONSHIP_ONLY_REFERENCE_POLICY||hasCreativeReference||
+  roles[0]!=='ORIGINAL_LEFT_OUTER'||roles.slice(1).some(role=>role!==ORIGINAL_DETAIL_BOARD_ROLE&&role!==MANUAL_PART_MAP_ROLE))
+   throw Error('新主图只接收本款左外侧原鞋、原鞋细节与选区证据。请刷新后新建设计，尚未调用生图。');
+ if(typeof sourceHash!=='string'||!/^[a-f0-9]{64}$/.test(sourceHash))throw Error('本稿缺少原鞋绑定，请重新确认本款原鞋。尚未调用生图。');
+ if(!files)return;
+ if(files.length!==roles.length)throw Error('本稿原鞋与附件顺序不匹配，尚未调用生图。');
+ const actual=await detailEvidenceHash(files[0]);
+ if(actual!==sourceHash)throw Error('实际发送的照片不是本稿绑定的左外侧原鞋，尚未调用生图。');
+}
 export async function validateVisualReferenceInput(raw:unknown,roles:string[],images:File[],prepareOnly:boolean){
  const count=roles.filter(r=>r==='DESIGN_REFERENCE').length;
  if(raw===null||raw===undefined||raw===''){if(count)throw Error('参考图片没有对应的冻结来源');return undefined;}

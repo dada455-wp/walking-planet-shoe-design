@@ -1,0 +1,240 @@
+.sf4-layout[data-workspace-stage] {
+  grid-template-columns: clamp(195px, 19vw, 242px) minmax(0, 1fr);
+}
+
+@media (min-width: 1280px) {
+  .sf4-layout[data-workspace-stage="views"]:has(> .sf4-review) {
+    grid-template-columns: 208px minmax(0, 1fr) 302px;
+  }
+}
+
+.sf4-layout[data-workspace-stage] > .sf4-center { scroll-margin-block-start: 66px; }
+.sf4-center .sf4-page-workspace { margin-top: 0; }
+
+.sf4-workbench-controls {
+  position: sticky;
+  top: 66px;
+  z-index: 15;
+  padding: 8px 0;
+  background: #efeee9;
+}
+
+.sf4 .sf4-page-navigation {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+}
+
+.sf4-page-navigation > i { display: none; }
+
+.sf4 .sf4-page-navigation > button {
+  min-height: 60px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 7px;
+  border: 1px solid transparent;
+  padding: 6px 10px;
+  background: transparent;
+}
+
+.sf4 .sf4-page-navigation > button.active {
+  border-color: #9caff5;
+  background: #eaf0ff;
+  color: #173ba3;
+}
+
+.sf4 .sf4-page-navigation > button small { grid-column: 2; }
+
+.sf4-generation-bar {
+  display: flex;
+  gap: 10px 24px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  padding: 9px 12px;
+  border: 1px solid #cdd3c6;
+  border-radius: 9px;
+  background: #fcfdfb;
+}
+
+.sf4-generation-bar strong,
+.sf4-generation-bar small { display: block; }
+.sf4-generation-bar small { color: #5e695e; font-size: 12px; }
+.sf4-generation-bar .sf4-generate { border: 0; margin: 0; padding: 0; gap: 8px; flex-wrap: wrap; background: transparent; }
+.sf4-generation-bar .sf4-generate > span { font-size: 12px; }
+.sf4-generation-bar .sf4-generate .sf4-start { font-size: 13px; }
+
+.sf4-page-content .sf4-page-title {
+  background: transparent;
+  border: 0;
+  padding: 1px 0 12px;
+  border-bottom: 1px solid #d6d9d1;
+}
+
+.sf4-page-title h1 { margin: 0 0 4px; font-size: clamp(23px, 2.3vw, 30px); line-height: 1.2; }
+.sf4-center .sf4-empty { min-height: 230px; height: auto; padding: 30px 16px; }
+
+.sf4-workbench-disclosure {
+  margin: 9px 0;
+  border: 1px solid #cdd3c6;
+  border-radius: 9px;
+  padding: 0 12px;
+  background: #fafbf7;
+}
+
+.sf4-workbench-disclosure > summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sf4-workbench-disclosure > summary small {
+  margin-inline-start: 8px;
+  color: #5e695e;
+  font-weight: 500;
+}
+
+.sf4-workbench-disclosure[open] { padding-bottom: 10px; }
+.sf4-workbench-disclosure[open] > summary { border-bottom: 1px solid #e0e4dc; margin-bottom: 9px; }
+.sf4-reference-settings h2 { margin: 0 0 12px; font-size: 17px; }
+.sf4-reference-settings .sf4-surface-selector { padding: 10px 0 0; border: 0; border-top: 1px solid #e0e4dc; }
+
+.sf4-scope-mode-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sf4-scope-mode-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 45px;
+  padding: 8px 12px;
+  border: 2px solid #9da79c;
+  border-radius: 8px;
+  background: #fff;
+  color: #25312c;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sf4-scope-mode-options button:hover { border-color: #3e61c2; }
+.sf4-scope-mode-options button:focus-visible { outline: 2px solid #244fe8; outline-offset: 3px; }
+.sf4-scope-mode-options button[aria-pressed="true"] {
+  border-color: #244fe8;
+  background: #eaf0ff;
+  color: #173ba3;
+}
+.sf4-scope-mode-options button svg { flex: none; width: 17px; height: 17px; }
+
+.sf4-layout .sf4-view-preferences {
+  padding: 12px 15px;
+  background: #f5f8ff;
+  border-color: #c8d5f1;
+}
+.sf4-view-preferences h2 { margin: 0 0 7px; font-size: 16px; font-weight: 700; }
+.sf4-view-preferences label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.sf4-view-preferences input { width: 16px; height: 16px; flex: none; accent-color: #244fe8; }
+
+.sf4-lace-menu[data-slot="select-content"] {
+  min-width: min(248px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  border: 1px solid #9da99c;
+  box-shadow: 0 8px 24px #171a1f33;
+}
+.sf4-lace-menu [data-slot="select-item"] { padding-block: 8px; }
+.sf4-lace-menu [data-slot="select-item"] > span:first-child {
+  min-width: 0;
+  flex-shrink: 1;
+  white-space: normal;
+}
+.sf4-lace-menu [data-slot="select-item"][data-highlighted] { background: #eaf0ff; color: #173ba3; }
+
+.sf4-batch-actions,
+.sf4-page-export {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sf4-page-export {
+  margin: 0 0 14px;
+  padding: 9px 12px;
+  border: 1px solid #cdd3c6;
+  border-radius: 8px;
+  background: #f9fbf7;
+}
+
+.sf4-page-export button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  border: 1px solid #aebca6;
+  border-radius: 6px;
+  padding: 7px 10px;
+  background: #fff;
+  font-size: 13px;
+}
+
+.sf4-page-export button:disabled { opacity: .5; }
+.sf4-selected-draft-settings .sf4-name-editor { max-width: 460px; }
+.sf4-selected-draft-settings .sf4-master-revision { margin-top: 10px; }
+.sf4-card-primary { margin-bottom: 8px; padding: 0 10px 8px; border-bottom: 1px solid #e2e3dd; }
+.sf4-card-primary .sf4-card-revise { margin: 0 0 6px; }
+.sf4-card-protected-action { margin-bottom: 6px; }
+.sf4-card-protected-action .sf4-card-restore-button {
+  width: 100%;
+  min-height: 38px;
+  justify-content: flex-start;
+  border-color: #bac8ad;
+  background: #f4f8ee;
+  color: #334a30;
+  font-size: 13px;
+  font-weight: 700;
+}
+.sf4-card-primary .sf4-card-actions { margin: 0; padding: 0; border: 0; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; }
+.sf4-card-primary .sf4-card-actions .sf4-card-view-button { grid-column: auto; }
+.sf4-card-primary .sf4-card-actions .sf4-card-delete-button {
+  padding-inline: 9px;
+  border-color: #e0b5ae;
+  background: #fff6f4;
+  white-space: nowrap;
+}
+.sf4-card-primary .sf4-card-actions .sf4-card-delete-button:hover,
+.sf4-card-primary .sf4-card-actions .sf4-card-delete-button:focus-visible {
+  border-color: #a93628;
+  background: #fbe8e4;
+  color: #a93628;
+}
+.sf4-card-options .sf4-card-actions { padding-inline: 0; }
+.sf4-card-documents > details { margin: 6px 0; }
+
+@media (min-width: 1101px) and (max-width: 1279px) {
+  .sf4-layout[data-workspace-stage="views"] > .sf4-review {
+    position: static;
+    grid-column: 2;
+    height: auto;
+    border: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .sf4-workbench-controls { padding-top: 5px; }
+  .sf4 .sf4-page-navigation > button { display: block; min-height: 48px; text-align: center; padding-inline: 4px; }
+  .sf4 .sf4-page-navigation > button span { display: none; }
+  .sf4 .sf4-page-navigation > button b { font-size: 13px; }
+  .sf4 .sf4-page-navigation > button small { display: block; font-size: 10px; }
+  .sf4-generation-bar { padding: 7px 8px; gap: 6px; }
+  .sf4-generation-bar .sf4-generate { overflow: visible; }
+}
+
+@media (max-width: 480px) {
+  .sf4-scope-mode-options { grid-template-columns: minmax(0, 1fr); }
+}

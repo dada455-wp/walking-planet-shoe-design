@@ -1,6 +1,7 @@
 import {SNEAKER_PROTECTED_PARTS} from './sneaker-rulebook.ts';
 /** A segmentation guide is never a replacement shoe. RGB values below are IDs, not paint. */
 export const PROTECTED_PART_MAP_FORMAT = 'paired-protected-parts-v2';
+export const ORIGINAL_PART_RESTORE_FORMAT = 'original-color-paired-parts-v4154';
 export const PROTECTED_PARTS = SNEAKER_PROTECTED_PARTS;
 export const PROTECTED_PART_RULE = PROTECTED_PARTS.map(p=>p.name).join('；');
 export function protectedPartMapPrompt(){
@@ -13,6 +14,14 @@ ${colors}
 Everything else is solid RGB(0,0,0): background; empty holes; ordinary removable laces; added independent outer laces and their NEW attachment pieces; all permitted artwork, non-metal designed Logos, lower independent heel panels and non-ground midsole sidewalls. At overlaps label only the visible frontmost component; never fill an occluded underlying panel. Keep foreground ordinary laces black in the map even when they cross a protected tongue. Original marks on a protected tongue/collar/tab belong to that protected component, not to the permitted non-metal designed Logo category.
 Fill COMPLETE seam-bounded protected panels, not outlines: the complete shoe tongue including its face, label, wordmark, woven tab and original marks; the whole original collar-wrap including textile, mesh, knit, leather or synthetic material, NOT merely the opening rim. Collar is the component that forms the opening, NOT an independent lower heel panel. Include visible lining, quick-lace system and original guide pieces only when actually present; do not confuse ordinary laces with Quicklace. Include original eyelet rims but keep hole interiors empty. Include decorative cords and original colored piping separately from ordinary laces. Ground-contact outsole includes the complete tread and its visible side rim, wrap and upturned edges, NOT the separate non-ground midsole.
 These are categorical labels, never the original or CURRENT theme colors. A black original tongue and a beige designed tongue BOTH get red ID 1; a white original collar and pink designed collar BOTH get green ID 2. The website reads actual colors directly from original photo pixels for each matching part, keeps CURRENT_TARGET geometry and texture, never copies generated shoe pixels and leaves everything outside the target part masks unchanged. Do not omit a part merely because its current color appears close to the original.`;
+}
+
+export function originalPartRestorePrompt(){
+  return protectedPartMapPrompt()
+    .replace('AUTOMATIC_PROTECTED_PARTS_V2','LOCATE_PROTECTED_PARTS_V4154')
+    .replace('INPUT 1 RESTORE_PART_BOARD','INPUT 1 CURRENT_TARGET')
+    .replace('shoe pieces, text, legend, divider, shadows or texture.','shoe pieces, text, legend, divider, shadows or texture. Fill each visible protected component with a flat, fully opaque label. Keep empty margins and everything excluded solid black. Preserve the original left and right endpoints of each corresponding part in its own half.')
+    .replace('the complete shoe tongue including its face, label, wordmark, woven tab and original marks','the entire tongue from root to top, including all visible faces between crossing laces, the side edges and binding, label, wordmark, pull/woven tab and any original marks');
 }
 export type PartBounds={left:number;top:number;right:number;bottom:number;count:number};
 export function partBounds(labels:Uint8Array,width:number,height:number,id?:number):PartBounds|undefined{
@@ -47,6 +56,117 @@ function integralLight(pixels:Uint8ClampedArray,width:number,height:number){
   const stride=width+1,data=new Float64Array(stride*(height+1));
   for(let y=0;y<height;y++){let row=0;for(let x=0;x<width;x++){const i=(y*width+x)*4;row+=(pixels[i]+pixels[i+1]+pixels[i+2])/3;data[(y+1)*stride+x+1]=data[y*stride+x+1]+row;}}
   return (x:number,y:number)=>{const x0=Math.max(0,x-4),x1=Math.min(width,x+5),y0=Math.max(0,y-4),y1=Math.min(height,y+5);return (data[y1*stride+x1]-data[y0*stride+x1]-data[y1*stride+x0]+data[y0*stride+x0])/((x1-x0)*(y1-y0));};
+}
+
+type RestoreFrame={pixels:Uint8ClampedArray;labels:Uint8Array;foreground:Uint8Array;width:number;height:number};
+const relative=(value:number,start:number,end:number)=>(value-start)/Math.max(1,end-start);
+const interpolate=(value:number,start:number,end:number)=>Math.round(start+value*(end-start));
+
+function boundsInPhoto(frame:RestoreFrame,id:number,name:string){
+  const area=partBounds(frame.labels,frame.width,frame.height,id);
+  if(!area)return;
+  let outside=0;
+  for(let y=area.top;y<=area.bottom;y++)for(let x=area.left;x<=area.right;x++){
+    const p=y*frame.width+x;
+    if(frame.labels[p]===id&&!frame.foreground[p])outside++;
+  }
+  if(outside>Math.max(3,area.count*.04))throw Error(`「${name}」的定位超出鞋体边界，未应用恢复。`);
+  return area;
+}
+
+function overlapInBounds(from:RestoreFrame,to:RestoreFrame,a:PartBounds,b:PartBounds,id:number){
+  let hits=0;
+  for(let y=a.top;y<=a.bottom;y++)for(let x=a.left;x<=a.right;x++){
+    if(from.labels[y*from.width+x]!==id)continue;
+    const ox=interpolate(relative(x,a.left,a.right),b.left,b.right);
+    const oy=interpolate(relative(y,a.top,a.bottom),b.top,b.bottom);
+    if(to.labels[oy*to.width+ox]===id)hits++;
+  }
+  return hits/a.count;
+}
+
+function originalColorAt(frame:RestoreFrame,donor:number,id:number){
+  const x=donor%frame.width,y=Math.floor(donor/frame.width),start=donor*4;
+  const sum=[0,0,0];
+  let samples=0;
+  // Average only similar neighboring original pixels so a label or color boundary stays distinct.
+  for(let yy=Math.max(0,y-1);yy<=Math.min(frame.height-1,y+1);yy++)for(let xx=Math.max(0,x-1);xx<=Math.min(frame.width-1,x+1);xx++){
+    const p=yy*frame.width+xx,i=p*4;
+    if(frame.labels[p]!==id||!frame.foreground[p])continue;
+    const distance=(frame.pixels[i]-frame.pixels[start])**2+(frame.pixels[i+1]-frame.pixels[start+1])**2+(frame.pixels[i+2]-frame.pixels[start+2])**2;
+    if(distance>18**2)continue;
+    for(let c=0;c<3;c++)sum[c]+=frame.pixels[i+c];
+    samples++;
+  }
+  return sum.map(channel=>Math.round(channel/samples));
+}
+
+/** Coordinates come from the labels. The restored RGB comes from this draft's original photograph. */
+export function restoreMeasuredPartColors(current:RestoreFrame,original:RestoreFrame){
+  for(const frame of [current,original]){
+    const size=frame.width*frame.height;
+    if(frame.pixels.length!==size*4||frame.labels.length!==size||frame.foreground.length!==size)throw Error('保护件与照片尺寸不对应，未应用恢复。');
+  }
+  const output=current.pixels.slice(),mean=integralLight(current.pixels,current.width,current.height);
+  const parts:{name:string;changed:number}[]=[];
+  let changedPixels=0;
+  const currentShoe=partBounds(current.foreground,current.width,current.height);
+  const originalShoe=partBounds(original.foreground,original.width,original.height);
+  if(!currentShoe||!originalShoe)throw Error('原鞋或当前稿轮廓无法定位，未应用恢复。');
+  for(const [frame,shoe] of [[current,currentShoe],[original,originalShoe]] as const){
+    if(frame.labels.reduce((count,id)=>count+Number(id>0),0)>shoe.count*.78)
+      throw Error('保护件定位覆盖了过多鞋身，未应用恢复。');
+  }
+  for(const {id,name} of PROTECTED_PARTS){
+    const to=boundsInPhoto(current,id,name),from=boundsInPhoto(original,id,name);
+    if(!to&&!from&&id!==2&&id!==8)continue;
+    if(!to||!from)throw Error(`「${name}」在原鞋和当前稿中未能同时定位，未应用恢复。`);
+    const ratio=(to.count/currentShoe.count)/(from.count/originalShoe.count);
+    const center=(part:PartBounds,shoe:PartBounds)=>[relative((part.left+part.right)/2,shoe.left,shoe.right),relative((part.top+part.bottom)/2,shoe.top,shoe.bottom)];
+    const a=center(to,currentShoe),b=center(from,originalShoe);
+    if(ratio<.45||ratio>2.25||Math.hypot(a[0]-b[0],a[1]-b[1])>.15||
+      Math.min(overlapInBounds(current,original,to,from,id),overlapInBounds(original,current,from,to,id))<.65)
+      throw Error(`「${name}」的两张图定位范围不一致，未应用恢复。`);
+    // Limit nearest-neighbor search to normal registration and left-over occlusion at a part edge.
+    const radius=Math.max(2,Math.min(8,Math.round(Math.max(original.width,original.height)/220)));
+    let written=0, changed=0, verified=0;
+    for(let y=to.top;y<=to.bottom;y++)for(let x=to.left;x<=to.right;x++){
+      const p=y*current.width+x;
+      if(current.labels[p]!==id||!current.foreground[p])continue;
+      const ox=interpolate(relative(x,to.left,to.right),from.left,from.right);
+      const oy=interpolate(relative(y,to.top,to.bottom),from.top,from.bottom);
+      let donor=oy*original.width+ox;
+      if(original.labels[donor]!==id||!original.foreground[donor]){
+        donor=-1;
+        let best=radius*radius+1;
+        for(let sy=Math.max(from.top,oy-radius);sy<=Math.min(from.bottom,oy+radius);sy++)for(let sx=Math.max(from.left,ox-radius);sx<=Math.min(from.right,ox+radius);sx++){
+          const q=sy*original.width+sx,dist=(sy-oy)**2+(sx-ox)**2;
+          if(dist<best&&original.labels[q]===id&&original.foreground[q]){best=dist;donor=q;}
+        }
+      }
+      if(donor<0)continue;
+      const i=p*4,j=donor*4;
+      const light=(current.pixels[i]+current.pixels[i+1]+current.pixels[i+2])/3;
+      const alreadyMatches=[0,1,2].every(c=>current.pixels[i+c]===original.pixels[j+c]);
+      if(alreadyMatches){written++;verified++;continue;}
+      const donorColor=originalColorAt(original,donor,id);
+      const detail=Math.max(.92,Math.min(1.08,light/Math.max(1,mean(x,y))));
+      let different=false,withinOriginal=true;
+      for(let c=0;c<3;c++){
+        const source=donorColor[c];
+        output[i+c]=Math.round(source*detail);
+        different ||= output[i+c]!==current.pixels[i+c];
+        withinOriginal &&= Math.abs(output[i+c]-source)<=Math.max(1,Math.ceil(source*.08));
+      }
+      if(withinOriginal)verified++;
+      if(different)changed++;
+      written++;
+    }
+    if(written<to.count*.94||verified!==written)throw Error(`「${name}」的原鞋颜色无法完整对应，未应用恢复。`);
+    parts.push({name,changed});
+    changedPixels+=changed;
+  }
+  return {pixels:output,parts,changedPixels};
 }
 /** Only measured donor colors are transferred; target shape/alpha and all unlabelled bytes stay exact. */
 export function transferProtectedPartColors(current:Uint8ClampedArray,original:Uint8ClampedArray,targetLabels:Uint8Array,originalLabels:Uint8Array,width:number,height:number,originalWidth:number,originalHeight:number){

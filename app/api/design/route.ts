@@ -1,8 +1,9 @@
-import {VISUAL_REFERENCE_POLICY,validateVisualReferenceInput,visualReferenceInstruction,selectedVisualReferenceInstruction} from '@/lib/visual-reference-policy';
+import {ORIGINAL_ONLY_MASTER_REVISION,RELATIONSHIP_ONLY_REFERENCE_POLICY,VISUAL_REFERENCE_POLICY,validateOriginalOnlyMasterInput,validateVisualReferenceInput,visualReferenceInstruction,selectedVisualReferenceInstruction} from '@/lib/visual-reference-policy';
 import {originalLaceMethodRequestIssues} from '@/lib/original-lace-method';
 import {imageDimensions} from '@/lib/mask-png';
 import {compileLockedLacingRules} from '@/lib/sneaker-lacing-rules';
-import {SNEAKER_RULEBOOK_VERSION} from '@/lib/sneaker-rulebook';
+import {SNEAKER_GENERATION_RULEBOOK_VERSION,SNEAKER_RULEBOOK_VERSION} from '@/lib/sneaker-rulebook';
+import {SINGLE_REGION_AUTHORITY_REVISION} from '@/lib/design-request-revision';
 import { analysisSha256, analysisSurfaces, parseShoePhotoAnalysis, shoeAnalysisPrompt, validateAnalyzedCarriers, type ShoePhotoAnalysis } from '@/lib/shoe-photo-analysis';
 import { assertLogoPlanSource, originalLogoSelectionPrompt, parseLogoDesignPalette } from '@/lib/shoe-logo-plan';
 import { isTransientRelayFailure } from '@/lib/generation-failure';
@@ -15,7 +16,7 @@ import {freezePositionSelection,positionDesignSurfaces,positionDesignMaterials,t
 import {compilePositionExecution,positionExecutionPrompt,compilePartExecution,numberedSurfaceTaskIssues,type PartExecutionPlan} from '@/lib/concrete-surface-execution';
 import {partMaskTransportMode,decodePartEditMask} from '@/lib/part-edit-mask';
 import {surfaceMaterialCapability} from '@/lib/surface-material-capability';
-import {AUTOMATIC_PROTECTED_RESTORE_FORMAT,AUTOMATIC_PROTECTED_RESTORE_SIZE,protectedPhotoRestorePrompt,PROTECTED_RESTORE_RULE_TEXT} from '@/lib/protected-restore';
+import {AUTOMATIC_PROTECTED_RESTORE_FORMAT,AUTOMATIC_PROTECTED_RESTORE_SIZE,ORIGINAL_PART_RESTORE_FORMAT,originalPartRestorePrompt,protectedPhotoRestorePrompt,PROTECTED_RESTORE_RULE_TEXT} from '@/lib/protected-restore';
 import { revisedMasterScopePrompt,parseRevisionMaterialContext,revisionMaterialContextPrompt } from '@/lib/revised-master-authority';
 import {revisionMaterialConflict,revisionMaterialPermissionsPrompt} from '@/lib/material-design-contract';
 import { parseLaceEntityPlan, validateLaceEntityPlan, laceEntityPlanPrompt } from '@/lib/lace-entity-plan';
@@ -80,10 +81,10 @@ MASTER DESIGN EXECUTION:
 
 // Concise execution replaces (never appends to) the general master instructions.
 // Saved observations, when present, and permission rules each have one owner.
-const compactMasterExecution = `
+const compactMasterExecution = (originalOnly: boolean) => `
 MASTER DESIGN EXECUTION:
 - 只在ORIGINAL_LEFT_OUTER原位设计，保持相机、姿态、画幅、光线和鞋体。依据原图逐片核对设计载体，不能用抽象区域充当完整空白面。
-- 有DESIGN_REFERENCE时，标有COMPLETE DESIGN的是完整整鞋构图，DETAIL是同稿局部放大，不是新增图案或多只鞋。只执行任务卡已经选定的完整主辅关系、尺度、覆盖、配色和工艺；不移植参考鞋的几何、裁片、材料、标识、文字、品牌、原落位或配色。色面、肌理和图形保持任务指定的可读规模，不缩成描边或几条线。
+- ${originalOnly ? '按任务卡执行选定的主辅构图、尺度、覆盖、配色和工艺，色面、肌理和图形保持指定的可读规模。' : '有DESIGN_REFERENCE时，标有COMPLETE DESIGN的是完整整鞋构图，DETAIL是同稿局部放大，不是新增图案或多只鞋。只执行任务卡已经选定的完整主辅关系、尺度、覆盖、配色和工艺；不移植参考鞋的几何、裁片、材料、标识、文字、品牌、原落位或配色。色面、肌理和图形保持任务指定的可读规模，不缩成描边或几条线。'}
 - 全层是一套构图，主载体领读，连续区域从属。SURFACE CONTACT: mesh, raised cage and gaps are NOT one canvas. 直接绘制在真实曲面和材质上；不能画成贴片、厚底、悬浮剪贴、阴影光环或立体像素块。同一真实表面相邻缝可对位，跨层停笔，原覆件在前遮挡；只在同载体可见部分续画。不涂平网孔、缝线、隆起、空隙或鞋底接合来拼完整图；用姿态、局部显露或同题特写适配原鞋。
 - 材质身份、皮纹、孔隙、织纹、绒毛、透明度、厚度和模压起伏保留；光泽仅由相容表面工艺改变，不换材、不造金属件。
 - 只返回一张纯白背景的完整左外侧图，不加文字标签或水印。
@@ -211,7 +212,8 @@ export async function POST(request: Request) {
     const tongueBoundary = designContractRevision >= 122 || mode !== 'master' && incoming.get('protectedBoundaryVersion') === 'R4';
     if(mode==='master'&&designContractRevision>=117&&designContractRevision<125&&incoming.get('masterRequestKind')!=='saved-retry')return Response.json({error:'网站部件选区已更新到V4.125，请刷新原页面后新建设计；已保存稿可按原计划重试，尚未调用图片服务。'},{status:400});
     if(mode==='master'&&designContractRevision>=123&&incoming.get('concreteSurfaceVersion')!=='concrete-v1')return Response.json({error:'本稿具体部件与形状执行记录缺失，请刷新后新建；尚未调用图片服务。'},{status:400});
-    if(mode==='restore_protected'&&(designContractRevision<103||incoming.get('protectedRestoreFormat')!==AUTOMATIC_PROTECTED_RESTORE_FORMAT||String(incoming.get('imageRoles')||'').includes('RESTORE_REGION_MASK')))
+    const measuredRestore=mode==='restore_protected'&&designContractRevision>=154;
+    if(mode==='restore_protected'&&(designContractRevision<103||incoming.get('protectedRestoreFormat')!==(measuredRestore?ORIGINAL_PART_RESTORE_FORMAT:AUTOMATIC_PROTECTED_RESTORE_FORMAT)||String(incoming.get('imageRoles')||'').includes('RESTORE_REGION_MASK')))
       return Response.json({error:'请刷新到最新网站后点击一键恢复；不需要手动选区，未调用图片服务。'},{status:400});
     requestTag = String(incoming.get('requestTag') || crypto.randomUUID())
       .replace(/[^a-zA-Z0-9_-]/g, '')
@@ -287,8 +289,26 @@ export async function POST(request: Request) {
       return Response.json({error:'新增鞋带走线已修正，请刷新至V4.116后开始新稿；尚未调用图片服务。',requestTag},{status:400});
     if (mode === 'master' && designContractRevision >= 82 && designContractRevision <139 && (incoming.get('referenceInputPolicy') !== 'relationship-only-v482' || JSON.parse(String(incoming.get('imageRoles') || '[]')).includes('DESIGN_REFERENCE')))
       return Response.json({error:'新主图只接收当前原鞋与其细节证据；完整参考鞋不能进入图片编辑输入，尚未调用生图。',requestTag},{status:400});
+    const originalOnlyMaster = mode==='master' && designContractRevision>=ORIGINAL_ONLY_MASTER_REVISION;
     let visualReferencePlan:import('@/lib/reference-image-plan').ReferenceImagePlan|undefined;
-    if(mode==='master'&&designContractRevision>=139){try{const policy=incoming.get('referenceInputPolicy');if(policy!==VISUAL_REFERENCE_POLICY&&policy!=='relationship-only-v482')throw Error('新稿参考策略缺失');const roles=JSON.parse(String(incoming.get('imageRoles')||'[]')) as string[];if(policy==='relationship-only-v482'&&(incoming.has('visualReferencePlan')||roles.includes('DESIGN_REFERENCE')))throw Error('自由创作不能混入参考图片');visualReferencePlan=await validateVisualReferenceInput(incoming.get('visualReferencePlan'),roles,images,transport==='prepare-direct');if(policy===VISUAL_REFERENCE_POLICY&&!visualReferencePlan)throw Error('参考驱动稿缺少实际参考图片，未调用生图');if(designContractRevision>=149&&visualReferencePlan?.selection==='manual')throw Error('手选参考只传已提炼的设计关系，不能附完整参考图，未调用生图');}catch(error){return Response.json({error:error instanceof Error?error.message:'参考图输入不一致',requestTag},{status:400});}}
+    if (mode==='master' && designContractRevision>=139) {
+      try {
+        const policy = incoming.get('referenceInputPolicy');
+        const roles = JSON.parse(String(incoming.get('imageRoles')||'[]')) as string[];
+        const prepareOnly = transport==='prepare-direct';
+        if (originalOnlyMaster) {
+          await validateOriginalOnlyMasterInput(policy,roles,incoming.get('targetOriginalHash'),incoming.has('visualReferencePlan'),prepareOnly?undefined:images);
+        } else {
+          if (policy!==VISUAL_REFERENCE_POLICY&&policy!==RELATIONSHIP_ONLY_REFERENCE_POLICY) throw Error('新稿参考策略缺失');
+          if (policy===RELATIONSHIP_ONLY_REFERENCE_POLICY&&(incoming.has('visualReferencePlan')||roles.includes('DESIGN_REFERENCE'))) throw Error('自由创作不能混入参考图片');
+          visualReferencePlan = await validateVisualReferenceInput(incoming.get('visualReferencePlan'),roles,images,prepareOnly);
+          if (policy===VISUAL_REFERENCE_POLICY&&!visualReferencePlan) throw Error('参考驱动稿缺少实际参考图片，未调用生图');
+          if (designContractRevision>=149&&visualReferencePlan?.selection==='manual') throw Error('手选参考只传已提炼的设计关系，不能附完整参考图，未调用生图');
+        }
+      } catch(error) {
+        return Response.json({error:error instanceof Error?error.message:'参考图输入不一致',requestTag},{status:400});
+      }
+    }
     if (mode === 'master' && designContractRevision >= 58 && !materialDirective.startsWith('MATERIAL_PERMISSIONS_V1：')) return Response.json({error:'本稿独立材质合同缺失，请重新生成方案；未调用图片服务。',requestTag},{status:400});
     const dLaceNewMaster = mode === 'master' && designContractRevision >= 42;
     if(mode==='master'&&designContractRevision>=153&&incoming.get('laceMaterialPolicy')!=='fixed-support-v4153')return Response.json({error:'本稿缺少按固定支撑判断的鞋带材质策略，请刷新后新建设计；尚未调用图片服务。',requestTag},{status:400});
@@ -331,7 +351,7 @@ export async function POST(request: Request) {
       if (designContractRevision >= 115 && designContractRevision<139 && laceTreatment === 'new-eyelets' && laceAttachment
         && JSON.stringify(laceAttachment.path.orderedAnchorIds) !== JSON.stringify(frontReturnLaceRoute(laceAttachment.anchors)))
         return Response.json({error:'新增带须沿两路跨舌并在最前端连成完整回程，当前仍是逐排串孔路线，尚未调用图片服务。',requestTag},{status:400});
-      if (designContractRevision >= 113 && laceTreatment === 'new-eyelets'
+      if (!originalOnlyMaster && designContractRevision >= 113 && laceTreatment === 'new-eyelets'
         && (!(designContractRevision >= 114 ? approvedLacePhotoKey(laceAttachment) : laceMethodGuideKey(laceAttachment))
           || !JSON.parse(String(incoming.get('imageRoles') || '[]')).includes(LACE_METHOD_GUIDE_ROLE)
           || incoming.get('laceMethodGuideVersion') !== (designContractRevision >= 139 ? laceMethodPhotoVersion(laceAttachment) : designContractRevision >= 114 ? APPROVED_LACE_PHOTO_VERSION : LACE_METHOD_GUIDE_VERSION)
@@ -386,15 +406,22 @@ export async function POST(request: Request) {
     }
     if (['master','modify','repair','redesign'].includes(mode) && replacesOriginalLogo(instruction))
       return Response.json({error:'Logo可改色、渐变和表面效果，不能删除或用图形替换原标本体；尚未调用图片服务。',requestTag},{status:400});
+    let semanticPositionRequest=false;
+    if(incoming.has('positionDesignSelection')){
+      const raw=incoming.get('positionDesignSelection');
+      try{semanticPositionRequest=typeof raw==='string'&&raw.length<=6000&&JSON.parse(raw)?.version===2;}catch{/* frozen selection validation reports malformed input below */}
+      if(semanticPositionRequest&&designContractRevision<156)return Response.json({error:'语义子部件需要V4.156及其独立任务合同；旧位置稿保持原协议。',requestTag},{status:400});
+    }
     let componentPlan: OriginalComponentPlan | undefined;
     if (mode === 'master' && designContractRevision >= 62) {
       const raw = incoming.get('originalComponentPlan');
       let parsed: unknown;
       try { if (typeof raw === 'string' && raw.length <= 12000) parsed = JSON.parse(raw); } catch { /* rejected below */ }
       let selectedMaterials:unknown;try{selectedMaterials=JSON.parse(String(incoming.get('laceMaterialSelections')||'[]'));}catch{/* rejected by scoped validation */}
-      const issues = validateOriginalComponentPlan(parsed, designSurfaces, logoAuthorized, designContractRevision>=118?{required:true,allowLeatherInset:designContractRevision>=142&&incoming.has('originalPartMap'),requireColors:designContractRevision>=119,numbered:designContractRevision>=137&&(designContractRevision<139||incoming.has('positionDesignSelection')||incoming.has('originalPartMap')),scopeProtocol:designContractRevision>=139?(incoming.has('positionDesignSelection')?'position-materials-v4139':'material-regions-v4139'):incoming.has('positionDesignSelection')?'position-materials-v4138':'material-regions-v4137',materials:Array.isArray(selectedMaterials)?selectedMaterials.filter((m):m is string=>typeof m==='string'):[],taskCard:styleDirective}:undefined);
+      const issues = validateOriginalComponentPlan(parsed, designSurfaces, logoAuthorized, designContractRevision>=118?{required:true,allowLeatherInset:designContractRevision>=142&&incoming.has('originalPartMap'),requireColors:designContractRevision>=119,numbered:designContractRevision>=137&&(designContractRevision<139||incoming.has('positionDesignSelection')||incoming.has('originalPartMap')),scopeProtocol:semanticPositionRequest?'position-components-v4156':designContractRevision>=139?(incoming.has('positionDesignSelection')?'position-materials-v4139':'material-regions-v4139'):incoming.has('positionDesignSelection')?'position-materials-v4138':'material-regions-v4137',materials:Array.isArray(selectedMaterials)?selectedMaterials.filter((m):m is string=>typeof m==='string'):[],taskCard:styleDirective}:undefined);
       if (issues.length) return Response.json({error:issues.join('；'),requestTag},{status:400});
       componentPlan = parsed as OriginalComponentPlan;
+      if(componentPlan.partProtocol==='position-components-v4156'&&(!semanticPositionRequest||designContractRevision<156))return Response.json({error:'语义子部件合同缺少对应的本鞋逐行选择。',requestTag},{status:400});
       if(designContractRevision<137&&componentPlan.partProtocol)return Response.json({error:'逐编号材质合同与旧稿协议不匹配'},{status:400});
     }
     let manualParts:ManualPartMap|undefined,partEditMask:File|undefined,partExecution:PartExecutionPlan|undefined;
@@ -407,6 +434,7 @@ export async function POST(request: Request) {
         const raw=incoming.get('positionDesignSelection'),hash=String(incoming.get('targetOriginalHash')||'');
         if(typeof raw!=='string'||raw.length>6000||!/^[a-f0-9]{64}$/.test(hash))throw Error('按位置设计缺少原鞋或位置材质记录');
         positionSelection=freezePositionSelection(JSON.parse(raw),hash);
+        if(positionSelection.version===2&&(designContractRevision<156||componentPlan.partProtocol!=='position-components-v4156'))throw Error('语义子部件与本稿版本或独立执行合同不一致');
         if(!positionSelection.sourceHash||JSON.stringify(positionSelection)!==raw)throw Error('位置材质记录未冻结到本次原鞋');
         const body=designSurfaces.filter(s=>!['logo','laces'].includes(s));
         if(JSON.stringify([...body].sort())!==JSON.stringify(positionDesignSurfaces(positionSelection).sort()))throw Error('位置任务与实际所选设计位置不一致');
@@ -502,8 +530,10 @@ export async function POST(request: Request) {
             && activeSurfaceIds.some(id => ['forefoot', 'midfoot', 'quarter', 'toe', 'heel'].includes(id)),
         } : undefined);
     }
-    let prompt = buildPrompt(mode as ImageMode, theme, styleDirective, dna, angle, instruction, nonce, avoid, target as FinishedViewId, manifest, geometryCorrection, innerDesignMode, materialDirective, designContractRevision>=117 || tongueBoundary,designContractRevision>=119 || tongueBoundary,tongueBoundary,revisionMaterialPolicy);
-    if(mode==='master' && (designContractRevision>=68 || shoeAnalysis)) prompt=prompt.replace(masterExecution,compactMasterExecution);
+    let prompt = measuredRestore
+      ? `${originalPartRestorePrompt()}\nIMAGE ROLE MANIFEST:\n${manifest}`
+      : buildPrompt(mode as ImageMode, theme, styleDirective, dna, angle, instruction, nonce, avoid, target as FinishedViewId, manifest, geometryCorrection, innerDesignMode, materialDirective, designContractRevision>=117 || tongueBoundary,designContractRevision>=119 || tongueBoundary,tongueBoundary,revisionMaterialPolicy);
+    if(mode==='master' && (designContractRevision>=68 || shoeAnalysis)) prompt=prompt.replace(masterExecution,compactMasterExecution(originalOnlyMaster));
     if(shoeAnalysis) {
       prompt=shoeAnalysisPrompt(shoeAnalysis,target,analyzedCarriers)+'\n'+prompt;
     }
@@ -518,13 +548,15 @@ export async function POST(request: Request) {
       if (mode === 'master' && logoAuthorized && !markedLogoBoard)
         prompt += '\n主图中获准编辑的原标按 LOGO 动作改变外观。细节证据中的原色约束仅适用于未授权原标和保护件。';
     }
-    if (componentPlan) prompt += `\n${originalComponentPrompt(componentPlan)}`;
+    const regionAuthority = designContractRevision>=SINGLE_REGION_AUTHORITY_REVISION && Boolean(partExecution||positionExecution);
+    if (componentPlan) prompt += `\n${originalComponentPrompt(componentPlan,regionAuthority)}`;
     if (mode === 'master') {
       const authorized = activeSurfaceIds.map(id => DESIGN_SURFACE_LABELS[id]);
       const excluded = Object.entries(DESIGN_SURFACE_LABELS).filter(([id]) => !activeSurfaceIds.includes(id)).map(([, label]) => label);
       const preserveOnly=designContractRevision>=86 && laceTreatment==='original';
       const laceAction=designContractRevision>=117?compileLockedLacingRules({stage:'master',treatment:laceTreatment,plan:laceEntityPlan,attachment:laceAttachment,need:laceDesignNeed}):preserveOnly?'保持原鞋全部鞋带与闭合系统原样，包括原有花色、数量、规格、可见穿法、端头、遮挡与原固定件；不新增、换色、换规格、加孔或改穿法。':laceTreatmentPrompt(laceTreatment, 'master', laceAttachment);
-      prompt += `\n\nAREAS: Change only [${authorized.join('、') || '无'}]; keep [${excluded.join('、') || '无'}] unchanged. Apply each eligible selected area; lower heel panel requires its own selection.\n${designContractRevision>=117?'':'LACING ACTION: '}${laceAction}${dLaceNewMaster && designContractRevision<117 ? `\n${dLaceMasterPrompt(laceTreatment,laceAttachment?.sourceIds,designContractRevision >= 44,Boolean(laceAttachment?.fixing))}` : ''}`;
+      if (!regionAuthority) prompt += `\n\nAREAS: Change only [${authorized.join('、') || '无'}]; keep [${excluded.join('、') || '无'}] unchanged. Apply each eligible selected area; lower heel panel requires its own selection.`;
+      prompt += `\n${designContractRevision>=117?'':'LACING ACTION: '}${laceAction}${dLaceNewMaster && designContractRevision<117 ? `\n${dLaceMasterPrompt(laceTreatment,laceAttachment?.sourceIds,designContractRevision >= 44,Boolean(laceAttachment?.fixing))}` : ''}`;
       if (designContractRevision >= 113 && designContractRevision < 117 && laceTreatment === 'new-eyelets') prompt += `\n${designContractRevision >= 114 ? approvedLacePhotoExecutionInstruction(designContractRevision) : laceMethodGuideInstruction}`;
     }
     if (mode === 'view' && incoming.get('designAuthority') === 'current-master-image') {
@@ -560,7 +592,7 @@ export async function POST(request: Request) {
     // One shared physical-shoe authority for direct preparation and server relay.
     // Does not recompile saved creative plans or claim visual verification.
     if (mode === 'master') {
-      const identityLock = masterReferenceIdentityPrompt(JSON.parse(String(incoming.get('imageRoles') || '[]')),designContractRevision>=82&&!(designContractRevision>=139&&visualReferencePlan),designContractRevision>=114);
+      const identityLock = masterReferenceIdentityPrompt(JSON.parse(String(incoming.get('imageRoles') || '[]')),designContractRevision>=82&&!(designContractRevision>=139&&visualReferencePlan),designContractRevision>=114,originalOnlyMaster);
       if (identityLock) prompt = `${identityLock}\n${prompt}`;
     }
     if(designContractRevision<117) {
@@ -582,7 +614,7 @@ export async function POST(request: Request) {
     if(positionExecution)prompt+='\n'+positionExecutionPrompt(positionExecution);
     if(manualParts&&componentPlan)prompt+='\n'+manualPartPrompt(manualParts,componentPlan.bindings.filter(b=>b.target==='panel-surface'),partExecution);
     if(partEditMask)prompt+=maskMode==='native-edit-mask'?'\nPIXEL_PART_EDIT_MASK_V1：另附真正PNG透明编辑遮罩；只在透明区域与本稿材质/部件许可交集设计，遮罩外保留原鞋；遮罩不能开放固定保护件或原标。查找图上的编号与着色不是设计。':'\nPART_GUIDE_WITH_INDEPENDENT_ACTIONS_V1：本稿含独立Logo或鞋带动作，不以仅鞋身的遮罩裁掉它们；鞋身仍限已选像素部件查找图，独立动作沿各自合同。';
-    if(tongueBoundary || designContractRevision>=117) prompt = `LOCKED_RULEBOOK ${designContractRevision>=153?SNEAKER_RULEBOOK_VERSION:designContractRevision>=152?'R21':designContractRevision>=149?'R20':designContractRevision>=148?'R19':designContractRevision>=147?'R18':designContractRevision>=144?'R17':designContractRevision>=143?'R16':designContractRevision>=142?'R15':designContractRevision>=141?'R14':designContractRevision>=139?'R13':designContractRevision>=138?'R12':designContractRevision>=137?'R11':designContractRevision>=135?'R10':designContractRevision>=134?'R9':designContractRevision>=127||manualParts?.flow?'R8':designContractRevision>=125?'R7':designContractRevision>=124?'R6':designContractRevision>=123?'R5':tongueBoundary?'R4':designContractRevision>=119?'R3':designContractRevision>=118?'R2':'R1'}\n` + prompt;
+    if(tongueBoundary || designContractRevision>=117) prompt = `LOCKED_RULEBOOK ${mode==='master'&&designContractRevision>=SINGLE_REGION_AUTHORITY_REVISION?SNEAKER_RULEBOOK_VERSION:originalOnlyMaster?'R28':designContractRevision>=156?SNEAKER_GENERATION_RULEBOOK_VERSION:designContractRevision>=155?'R24':designContractRevision>=154?'R23':designContractRevision>=153?'R22':designContractRevision>=152?'R21':designContractRevision>=149?'R20':designContractRevision>=148?'R19':designContractRevision>=147?'R18':designContractRevision>=144?'R17':designContractRevision>=143?'R16':designContractRevision>=142?'R15':designContractRevision>=141?'R14':designContractRevision>=139?'R13':designContractRevision>=138?'R12':designContractRevision>=137?'R11':designContractRevision>=135?'R10':designContractRevision>=134?'R9':designContractRevision>=127||manualParts?.flow?'R8':designContractRevision>=125?'R7':designContractRevision>=124?'R6':designContractRevision>=123?'R5':tongueBoundary?'R4':designContractRevision>=119?'R3':designContractRevision>=118?'R2':'R1'}\n` + prompt;
     // Final shared boundary, after every creative/material/lacing clause, identical in both transports.
     if(mode!=='restore_protected') prompt += `\n${protectedPartsPrompt(mode==='master'?'master':mode==='view'?'view':'revision',designContractRevision>=119 || tongueBoundary,tongueBoundary,partExecution?.regions.filter(r=>manualParts!.parts.find(p=>p.id===r.partId)?.surface==='sidewall').map(r=>r.number))}`;
     if (transport === 'prepare-direct')

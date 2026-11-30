@@ -1170,11 +1170,12 @@ export function buildCoherentDesignCandidatesAsync(input:Parameters<typeof coher
 
 export { laceDesignNeedPrompt };
 
-export function designHypothesisPrompt(hypothesis: DesignHypothesis) {
+export function designHypothesisPrompt(hypothesis: DesignHypothesis, byRegionOnly = false) {
   const partExecution=hypothesis.concreteSurfacePlan?.partExecution;
-  const numbered= ['material-regions-v4137','position-materials-v4138','material-regions-v4139','position-materials-v4139'].includes(partExecution?.version||'');
+  const numbered= ['material-regions-v4137','position-materials-v4138','material-regions-v4139','position-materials-v4139','position-components-v4156'].includes(partExecution?.version||'');
   const namedRegions=partExecution?.materialTreatment?partExecution.regions.filter(region=>region.namedTreatment):[];
-  const automaticRegions=namedRegions.length?partExecution!.regions.filter(region=>!region.namedTreatment):[];
+  const numberedExecution=Boolean(partExecution) && (byRegionOnly||namedRegions.length>0);
+  const automaticRegions=numberedExecution?partExecution!.regions.filter(region=>!region.namedTreatment):[];
   const allNamed=namedRegions.length>0&&!automaticRegions.length;
   const suppressedMethods=new Set((hypothesis.originalComponentPlan?.partMethods||[])
     .filter(method=>isSupersededMaterialMethod(partExecution,method.layerId)).map(method=>method.layerId));
@@ -1185,7 +1186,7 @@ export function designHypothesisPrompt(hypothesis: DesignHypothesis) {
     const numbers=automaticNumbers(layer.id);
     return numbers.length?numbers.join('/') : layer.resourceIds.join('+');
   };
-  const numberedScope=namedRegions.length?{automatic:automaticRegions.map(region=>region.number),suppressedMethods}:undefined;
+  const numberedScope=numberedExecution?{automatic:automaticRegions.map(region=>region.number),suppressedMethods}:undefined;
   const primarySuppressed=Boolean(hypothesis.completion?.primary?.layerId&&suppressedMethods.has(hypothesis.completion.primary.layerId));
   const executionText = primarySuppressed
     ? 'DESIGN_COMPLETENESS_V1 image-review=pending；主设计按逐区任务与实际覆盖核对；留白按获准范围，逐处核对原鞋保真。'
@@ -1229,7 +1230,7 @@ export function designHypothesisPrompt(hypothesis: DesignHypothesis) {
   // and carrier gate here, rather than restating the same color list per layer.
   const sharedExecutionRules=[...new Set(sharedLayerRules.map(rule=>rule.startsWith('色型只用本稿')
     ? '各层共用颜色合同，区域指定色优先；材质或载体不明处原样，不向保护区补画。' : rule))];
-  const selectedGroups=hypothesis.surfaceParticipation?.groups.map(group=>group.label).join('、');
+  const selectedGroups=byRegionOnly?undefined:hypothesis.surfaceParticipation?.groups.map(group=>group.label).join('、');
   const referenceScope=automaticRegions.length?'参考构图只服务编号'+automaticRegions.map(region=>'#'+region.number).join('/')+'。':'';
   const variant=hypothesis.referenceVariant;
   const program=hypothesis.referenceProgram;
