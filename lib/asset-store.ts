@@ -109,8 +109,14 @@ async function signRequest(config: S3Config, method: string, key: string, payloa
   const now = new Date();
   const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, '');
   const dateStamp = amzDate.slice(0, 8);
-  const host = new URL(config.endpoint).host;
-  const pathKey = `/${config.bucket}/${key.split('/').map(encodeRfc3986).join('/')}`;
+  const endpointUrl = new URL(config.endpoint);
+  // COS (and most modern S3-compatible stores) forbid path-style addressing and
+  // require virtual-hosted style: <bucket>.<endpoint-host>/<key>. Keep an escape
+  // hatch for stores that genuinely need path-style.
+  const forcePath = (process.env.ASSET_S3_FORCE_PATH_STYLE || '').toLowerCase() === 'true';
+  const host = forcePath ? endpointUrl.host : `${config.bucket}.${endpointUrl.host}`;
+  const encodedKey = key.split('/').map(encodeRfc3986).join('/');
+  const pathKey = forcePath ? `/${config.bucket}/${encodedKey}` : `/${encodedKey}`;
 
   const headers: Record<string, string> = {
     host,
@@ -131,7 +137,8 @@ async function signRequest(config: S3Config, method: string, key: string, payloa
   const kSigning = await hmac(kService, 'aws4_request');
   const signature = hex(await hmac(kSigning, stringToSign));
   headers.authorization = `AWS4-HMAC-SHA256 Credential=${config.accessKeyId}/${scope}, SignedHeaders=${signedHeaders}, Signature=${signature}`;
-  return { url: `${config.endpoint}${pathKey}`, headers };
+  const url = `${endpointUrl.protocol}//${host}${pathKey}`;
+  return { url, headers };
 }
 
 class S3Store implements AssetStore {
