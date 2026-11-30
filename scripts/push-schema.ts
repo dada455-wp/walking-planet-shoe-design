@@ -18,8 +18,15 @@ if (!url) {
 const client = createClient({ url, authToken });
 const raw = readFileSync('drizzle/0000_portable_schema.sql', 'utf8');
 
+// Strip full-line SQL comments first (they may contain semicolons, e.g.
+// "-- Portable schema only; no records or seeds."), then split into statements.
+const withoutComments = raw
+  .split('\n')
+  .filter((line) => !/^\s*--/.test(line))
+  .join('\n');
+
 // Split into statements; make CREATE TABLE / INDEX idempotent.
-const statements = raw
+const statements = withoutComments
   .split(';')
   .map((s) => s.trim())
   .filter(Boolean)
