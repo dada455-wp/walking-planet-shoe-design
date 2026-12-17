@@ -1,0 +1,6780 @@
+[
+  {
+    "id": "v4150-palette-61d45dcae225a65b",
+    "name": "素材配色｜2色｜米白 / 朱砂红",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "米白",
+      "朱砂红"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae9c0a4000000001a017fcb",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P2-CNY08-1",
+        "CNY08"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P2-CNY08-1｜来源CNY08；巨盒非遗纹样研究所\nhttps://www.xiaohongshu.com/explore/6ae9c0a4000000001a017fcb",
+      "evidence": "米白＋朱砂红；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "米白",
+          "hex": "#F2E8D6",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "朱砂红",
+          "hex": "#AE2828",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "原文：原创设计 版权归巨盒文创所有｜禁止盗用 盗版必究。提及商用场景不是授权，鞋类改编/销售须另取许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-605560bad0d9cfd0",
+    "name": "素材配色｜2色｜米白 / 蓝色",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "米白",
+      "蓝色"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae9c0a4000000001a017fcb",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P2-CNY08-2",
+        "CNY08"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P2-CNY08-2｜来源CNY08；巨盒非遗纹样研究所\nhttps://www.xiaohongshu.com/explore/6ae9c0a4000000001a017fcb",
+      "evidence": "米白＋青花蓝；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "米白",
+          "hex": "#F2E8D6",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "蓝色",
+          "hex": "#294B99",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "原文：原创设计 版权归巨盒文创所有｜禁止盗用 盗版必究。提及商用场景不是授权，鞋类改编/销售须另取许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-01428e78cb50aac1",
+    "name": "素材配色｜2色｜米白 / 草绿",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "米白",
+      "草绿"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae9c0a4000000001a017fcb",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P2-CNY08-3",
+        "CNY08"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P2-CNY08-3｜来源CNY08；巨盒非遗纹样研究所\nhttps://www.xiaohongshu.com/explore/6ae9c0a4000000001a017fcb",
+      "evidence": "米白＋草绿；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "米白",
+          "hex": "#F2E8D6",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "草绿",
+          "hex": "#5B864B",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "原文：原创设计 版权归巨盒文创所有｜禁止盗用 盗版必究。提及商用场景不是授权，鞋类改编/销售须另取许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-89a1c9a59e2ddfbc",
+    "name": "素材配色｜2色｜墨黑 / 纸米黄",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "墨黑",
+      "纸米黄"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/688755b1000000002500cc27",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P2-CNY09-4",
+        "CNY09"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P2-CNY09-4｜来源CNY09；纹脉鎏金\nhttps://www.xiaohongshu.com/explore/688755b1000000002500cc27",
+      "evidence": "墨黑＋纸米黄；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "墨黑",
+          "hex": "#151412",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "纸米黄",
+          "hex": "#E6CDA7",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见原始历史出处或商用授权。多位评论询问商用，当前可见区未见作者授予许可。传统题材不等于该图无版权；保留水印。"
+    }
+  },
+  {
+    "id": "v4150-palette-f2522e986a40b58a",
+    "name": "素材配色｜2色｜深棕 / 米金",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "深棕",
+      "米金"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/682048470000000003039bb5",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P2-CNY10-5",
+        "CNY10"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P2-CNY10-5｜来源CNY10；非遗宋锦钱小萍\nhttps://www.xiaohongshu.com/explore/682048470000000003039bb5",
+      "evidence": "深棕＋米金（从原图选取）；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "深棕",
+          "hex": "#301916",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "米金",
+          "hex": "#DCC08B",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "原文指向原创宋锦来源/面料咨询钱小萍宋锦坊；未见授权条款。历史题材、现代织锦设计、照片分别有权利风险。"
+    }
+  },
+  {
+    "id": "v4150-palette-1c6c646c8b649c3b",
+    "name": "素材配色｜2色｜米白 / 青绿",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "米白",
+      "青绿"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/687d891f0000000017036740",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P2-CNY12-7",
+        "CNY12"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P2-CNY12-7｜来源CNY12；Tang福禄\nhttps://www.xiaohongshu.com/explore/687d891f0000000017036740",
+      "evidence": "米白＋青绿（从总图选取）；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "米白",
+          "hex": "#F2E8D6",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "青绿",
+          "hex": "#378781",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文称‘原创花纹羊’，未见开放许可。题名敦煌风不证明公共领域；需核实作者权利和商业改编授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-dbae1c33b5435354",
+    "name": "素材配色｜2色｜暖米白 / 炭黑",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "暖米白",
+      "炭黑"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6a64a1c6000000001400693b",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P2-CNY13-8",
+        "CNY13"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P2-CNY13-8｜来源CNY13；小佳简笔画\nhttps://www.xiaohongshu.com/explore/6a64a1c6000000001400693b",
+      "evidence": "暖米白＋炭黑；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "暖米白",
+          "hex": "#EEEBDD",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "炭黑",
+          "hex": "#302F27",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文只有简笔画/拿起笔就能画等话题，未见商用或改编许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-f0a3a70210de6b5e",
+    "name": "素材配色｜2色｜朱红 / 金黄",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "朱红",
+      "金黄"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6aec97e30000000003009455",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P2-CNY14-9",
+        "CNY14"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P2-CNY14-9｜来源CNY14；纹物苏醒\nhttps://www.xiaohongshu.com/explore/6aec97e30000000003009455",
+      "evidence": "朱红＋金黄（从图选取，不含背景）；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "朱红",
+          "hex": "#CE3029",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "金黄",
+          "hex": "#E7B600",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "页面明确‘作者声明：含ai生成内容’。评论有人问能否授权，作者答可以，表示可洽谈并非已授权；AI来源、字形/商标与商业权利需核实。"
+    }
+  },
+  {
+    "id": "v4150-palette-20085f90b2960c7c",
+    "name": "素材配色｜2色｜黑 / 白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "黑",
+      "白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6a6d6e0100000000280336f2",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P2-CNY15-10",
+        "CNY15"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P2-CNY15-10｜来源CNY15；泡芙小画坊\nhttps://www.xiaohongshu.com/explore/6a6d6e0100000000280336f2",
+      "evidence": "黑＋白（羊主体，背景另计）；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "黑",
+          "hex": "#181714",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文明确‘可授权，未经允许禁一切’。本次只作来源参考，未购授权，不能直接用于销售或二改。"
+    }
+  },
+  {
+    "id": "v4150-palette-e3158f9d9e84722f",
+    "name": "素材配色｜3色｜米白 / 朱砂红 / 草绿",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "米白",
+      "朱砂红",
+      "草绿"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae9c0a4000000001a017fcb",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P3-CNY08-11",
+        "CNY08"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P3-CNY08-11｜来源CNY08；巨盒非遗纹样研究所\nhttps://www.xiaohongshu.com/explore/6ae9c0a4000000001a017fcb",
+      "evidence": "米白＋朱砂红＋草绿（从总图选取，属于搭配建议）；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "米白",
+          "hex": "#F2E8D6",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "朱砂红",
+          "hex": "#AE2828",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "草绿",
+          "hex": "#5B864B",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "原文：原创设计 版权归巨盒文创所有｜禁止盗用 盗版必究。提及商用场景不是授权，鞋类改编/销售须另取许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-d8a32de5ca5be139",
+    "name": "素材配色｜3色｜深棕 / 米金 / 灰粉",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "深棕",
+      "米金",
+      "灰粉"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/682048470000000003039bb5",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P3-CNY10-12",
+        "CNY10"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P3-CNY10-12｜来源CNY10；非遗宋锦钱小萍\nhttps://www.xiaohongshu.com/explore/682048470000000003039bb5",
+      "evidence": "深棕＋米金＋灰粉（从原图选取）；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "深棕",
+          "hex": "#301916",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "米金",
+          "hex": "#DCC08B",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "灰粉",
+          "hex": "#BB8798",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "原文指向原创宋锦来源/面料咨询钱小萍宋锦坊；未见授权条款。历史题材、现代织锦设计、照片分别有权利风险。"
+    }
+  },
+  {
+    "id": "v4150-palette-c07c033e71208273",
+    "name": "素材配色｜3色｜米白 / 青绿 / 赭红",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "米白",
+      "青绿",
+      "赭红"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/687d891f0000000017036740",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P3-CNY12-14",
+        "CNY12"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P3-CNY12-14｜来源CNY12；Tang福禄\nhttps://www.xiaohongshu.com/explore/687d891f0000000017036740",
+      "evidence": "米白＋青绿＋赭红（从总图选取）；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "米白",
+          "hex": "#F2E8D6",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "青绿",
+          "hex": "#378781",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "赭红",
+          "hex": "#AE4325",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文称‘原创花纹羊’，未见开放许可。题名敦煌风不证明公共领域；需核实作者权利和商业改编授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-8fb281a59b30dd8d",
+    "name": "素材配色｜3色｜朱红 / 金黄 / 青绿",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "朱红",
+      "金黄",
+      "青绿"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6aec97e30000000003009455",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P3-CNY14-15",
+        "CNY14"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P3-CNY14-15｜来源CNY14；纹物苏醒\nhttps://www.xiaohongshu.com/explore/6aec97e30000000003009455",
+      "evidence": "朱红＋金黄＋青绿（选色建议）；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "朱红",
+          "hex": "#CE3029",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "金黄",
+          "hex": "#E7B600",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "青绿",
+          "hex": "#378781",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "页面明确‘作者声明：含ai生成内容’。评论有人问能否授权，作者答可以，表示可洽谈并非已授权；AI来源、字形/商标与商业权利需核实。"
+    }
+  },
+  {
+    "id": "v4150-palette-12120bfc21d1bd4f",
+    "name": "素材配色｜3色｜橄榄绿 / 黑 / 白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "橄榄绿",
+      "黑",
+      "白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6a6d6e0100000000280336f2",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P3-CNY15-16",
+        "CNY15"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P3-CNY15-16｜来源CNY15；泡芙小画坊\nhttps://www.xiaohongshu.com/explore/6a6d6e0100000000280336f2",
+      "evidence": "橄榄绿＋黑＋白（左上主体方案，忽略少量棕）；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "橄榄绿",
+          "hex": "#849E59",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "黑",
+          "hex": "#181714",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文明确‘可授权，未经允许禁一切’。本次只作来源参考，未购授权，不能直接用于销售或二改。"
+    }
+  },
+  {
+    "id": "v4150-palette-139fa345ba32aaa1",
+    "name": "素材配色｜4色｜米白 / 蓝色 / 橙 / 金黄",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "米白",
+      "蓝色",
+      "橙",
+      "金黄"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae9c0a4000000001a017fcb",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P4-CNY08-17",
+        "CNY08"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P4-CNY08-17｜来源CNY08；巨盒非遗纹样研究所\nhttps://www.xiaohongshu.com/explore/6ae9c0a4000000001a017fcb",
+      "evidence": "米白＋青花蓝＋橙＋金黄（从总图选取，属于搭配建议）；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "米白",
+          "hex": "#F2E8D6",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "蓝色",
+          "hex": "#294B99",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "橙",
+          "hex": "#EF920F",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "金黄",
+          "hex": "#E7B600",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "原文：原创设计 版权归巨盒文创所有｜禁止盗用 盗版必究。提及商用场景不是授权，鞋类改编/销售须另取许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-2cb4b1de626cac5d",
+    "name": "素材配色｜4色｜深棕 / 米金 / 灰粉 / 赭橙",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "深棕",
+      "米金",
+      "灰粉",
+      "赭橙"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/682048470000000003039bb5",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P4-CNY10-18",
+        "CNY10"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P4-CNY10-18｜来源CNY10；非遗宋锦钱小萍\nhttps://www.xiaohongshu.com/explore/682048470000000003039bb5",
+      "evidence": "深棕＋米金＋灰粉＋赭橙（从原图选取）；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "深棕",
+          "hex": "#301916",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "米金",
+          "hex": "#DCC08B",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "灰粉",
+          "hex": "#BB8798",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "赭橙",
+          "hex": "#A95732",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "原文指向原创宋锦来源/面料咨询钱小萍宋锦坊；未见授权条款。历史题材、现代织锦设计、照片分别有权利风险。"
+    }
+  },
+  {
+    "id": "v4150-palette-3f939f9e85f8a4a0",
+    "name": "素材配色｜4色｜米白 / 青绿 / 赭红 / 深蓝",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "米白",
+      "青绿",
+      "赭红",
+      "深蓝"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/687d891f0000000017036740",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P4-CNY12-20",
+        "CNY12"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P4-CNY12-20｜来源CNY12；Tang福禄\nhttps://www.xiaohongshu.com/explore/687d891f0000000017036740",
+      "evidence": "米白＋青绿＋赭红＋深蓝（简化建议，非原图全部颜色）；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "米白",
+          "hex": "#F2E8D6",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "青绿",
+          "hex": "#378781",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "赭红",
+          "hex": "#AE4325",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "深蓝",
+          "hex": "#2F536E",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文称‘原创花纹羊’，未见开放许可。题名敦煌风不证明公共领域；需核实作者权利和商业改编授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-a8fe3f78b92a9440",
+    "name": "素材配色｜4色｜米白 / 朱红 / 金黄 / 青绿",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "米白",
+      "朱红",
+      "金黄",
+      "青绿"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6aec97e30000000003009455",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P4-CNY14-21",
+        "CNY14"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P4-CNY14-21｜来源CNY14；纹物苏醒\nhttps://www.xiaohongshu.com/explore/6aec97e30000000003009455",
+      "evidence": "米白＋朱红＋金黄＋青绿（简化建议，非原图全部色）；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "米白",
+          "hex": "#F2E8D6",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "朱红",
+          "hex": "#CE3029",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "金黄",
+          "hex": "#E7B600",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "青绿",
+          "hex": "#378781",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "页面明确‘作者声明：含ai生成内容’。评论有人问能否授权，作者答可以，表示可洽谈并非已授权；AI来源、字形/商标与商业权利需核实。"
+    }
+  },
+  {
+    "id": "v4150-palette-d95dd2022c24de47",
+    "name": "素材配色｜4色｜灰粉 / 黑 / 白 / 灰蓝",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "灰粉",
+      "黑",
+      "白",
+      "灰蓝"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6a6d6e0100000000280336f2",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "P4-CNY15-22",
+        "CNY15"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜P4-CNY15-22｜来源CNY15；泡芙小画坊\nhttps://www.xiaohongshu.com/explore/6a6d6e0100000000280336f2",
+      "evidence": "灰粉＋黑＋白＋灰蓝（左下方案，忽略说明文字棕色）；屏幕近似建议色；非原作精确取样。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "灰粉",
+          "hex": "#BB8798",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "黑",
+          "hex": "#181714",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "灰蓝",
+          "hex": "#6D89B0",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文明确‘可授权，未经允许禁一切’。本次只作来源参考，未购授权，不能直接用于销售或二改。"
+    }
+  },
+  {
+    "id": "v4150-palette-bd1b46ee260a1a45",
+    "name": "素材配色｜2色｜砖红 / 沙金",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "砖红",
+      "沙金"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6aefde3c000000000e024d7a",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB4-2-1",
+        "SHEEP-B4-01"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB4-2-1｜来源SHEEP-B4-01；设计师Lucky seven\nhttps://www.xiaohongshu.com/explore/6aefde3c000000000e024d7a",
+      "evidence": "依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "砖红",
+          "hex": "#A52E27",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "沙金",
+          "hex": "#D3B777",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文“有版权 可授权”，未取得许可。所有图片仅内部选材，不代表已取得商业许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-640227f8e760ebf9",
+    "name": "素材配色｜2色｜红 / 金",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "红",
+      "金"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae9961b00000000150171fd",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB4-2-2",
+        "SHEEP-B4-02"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB4-2-2｜来源SHEEP-B4-02；LOGO胡乱想\nhttps://www.xiaohongshu.com/explore/6ae9961b00000000150171fd",
+      "evidence": "依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "红",
+          "hex": "#C91D22",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "金",
+          "hex": "#D5AE50",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "作者声明版权已登记，谢绝盗图商用；使用需授权。所有图片仅内部选材，不代表已取得商业许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-fae3f289b39119a1",
+    "name": "素材配色｜2色｜红 / 黑",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "红",
+      "黑"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae9f6ea000000000e02e819",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB4-2-3",
+        "SHEEP-B4-04"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB4-2-3｜来源SHEEP-B4-04；糊涂涂TuTu\nhttps://www.xiaohongshu.com/explore/6ae9f6ea000000000e02e819",
+      "evidence": "依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "红",
+          "hex": "#C91D22",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "标签原创，图有作者水印；未见免费使用许可，字体图形不得直接抄用。所有图片仅内部选材，不代表已取得商业许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-5f756671f27d7405",
+    "name": "素材配色｜3色｜粉红 / 玫红 / 米白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "粉红",
+      "玫红",
+      "米白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6af29fe6000000001c0331a7",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB4-3-4",
+        "SHEEP-B4-03"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB4-3-4｜来源SHEEP-B4-03；Riley设计\nhttps://www.xiaohongshu.com/explore/6af29fe6000000001c0331a7",
+      "evidence": "依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "粉红",
+          "hex": "#DA89B0",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "玫红",
+          "hex": "#BD3065",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "米白",
+          "hex": "#F1E7D8",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见免费商用许可；需向权利人确认原创权属和鞋类商业改编授权。所有图片仅内部选材，不代表已取得商业许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-a5fcde66f2338217",
+    "name": "素材配色｜3色｜黄 / 红 / 黑",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "黄",
+      "红",
+      "黑"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae6f8f7000000001100ec57",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB4-3-7",
+        "SHEEP-B4-07"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB4-3-7｜来源SHEEP-B4-07；cici\nhttps://www.xiaohongshu.com/explore/6ae6f8f7000000001100ec57",
+      "evidence": "依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "黄",
+          "hex": "#F1BC31",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "红",
+          "hex": "#C91D22",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文未见商用许可；需核实作者权属及商业授权，下载展示图不构成许可。所有图片仅内部选材，不代表已取得商业许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-f657027a6e1a0526",
+    "name": "素材配色｜3色｜紫 / 黄 / 黑",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "紫",
+      "黄",
+      "黑"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae6f8f7000000001100ec57",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB4-3-8",
+        "SHEEP-B4-07"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB4-3-8｜来源SHEEP-B4-07；cici\nhttps://www.xiaohongshu.com/explore/6ae6f8f7000000001100ec57",
+      "evidence": "依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "紫",
+          "hex": "#624296",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "黄",
+          "hex": "#F1BC31",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文未见商用许可；需核实作者权属及商业授权，下载展示图不构成许可。所有图片仅内部选材，不代表已取得商业许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-bedb4c510e3b4bdc",
+    "name": "素材配色｜3色｜米白 / 朱红 / 绿",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "米白",
+      "朱红",
+      "绿"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ab951ad000000001b03054f",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB4-3-9",
+        "SHEEP-B4-08"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB4-3-9｜来源SHEEP-B4-08；黄陵野鹤\nhttps://www.xiaohongshu.com/explore/6ab951ad000000001b03054f",
+      "evidence": "依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "米白",
+          "hex": "#F1E7D8",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "朱红",
+          "hex": "#C83E30",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "绿",
+          "hex": "#438861",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "作者声明含AI生成内容；未见免费商用许可，权属与商业使用需进一步核实。所有图片仅内部选材，不代表已取得商业许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-a75111565858eaa8",
+    "name": "素材配色｜4色｜青绿 / 黄 / 玫红 / 米白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "青绿",
+      "黄",
+      "玫红",
+      "米白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6af29fe6000000001c0331a7",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB4-4-10",
+        "SHEEP-B4-03"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB4-4-10｜来源SHEEP-B4-03；Riley设计\nhttps://www.xiaohongshu.com/explore/6af29fe6000000001c0331a7",
+      "evidence": "依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "青绿",
+          "hex": "#269E89",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "黄",
+          "hex": "#F1BC31",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "玫红",
+          "hex": "#BD3065",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "米白",
+          "hex": "#F1E7D8",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见免费商用许可；需向权利人确认原创权属和鞋类商业改编授权。所有图片仅内部选材，不代表已取得商业许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-8af66e2bbda35f38",
+    "name": "素材配色｜4色｜粉 / 橙红 / 黑 / 黄",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "粉",
+      "橙红",
+      "黑",
+      "黄"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae6f8f7000000001100ec57",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB4-4-11",
+        "SHEEP-B4-07"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB4-4-11｜来源SHEEP-B4-07；cici\nhttps://www.xiaohongshu.com/explore/6ae6f8f7000000001100ec57",
+      "evidence": "依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "粉",
+          "hex": "#E9A3B9",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "橙红",
+          "hex": "#E65F43",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "黄",
+          "hex": "#F1BC31",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文未见商用许可；需核实作者权属及商业授权，下载展示图不构成许可。所有图片仅内部选材，不代表已取得商业许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-39bbe3292b0b8b23",
+    "name": "素材配色｜2色｜朱红 / 金色",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "朱红",
+      "金色"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6abca9010000000001009514",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-2-1",
+        "CNY16"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-2-1｜来源CNY16；-半窗云-\nhttps://www.xiaohongshu.com/explore/6abca9010000000001009514",
+      "evidence": "朱红＋金色；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "朱红",
+          "hex": "#C83E30",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "金色",
+          "hex": "#D5AE50",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "作者声明含AI生成内容；对美甲使用问询回复‘可以自用’，不含商业鞋款许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-9c21cab3d7079cd8",
+    "name": "素材配色｜2色｜正红 / 奶白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "正红",
+      "奶白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ac5b980000000001b0339a8",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-2-2",
+        "CNY17"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-2-2｜来源CNY17；点点点画师\nhttps://www.xiaohongshu.com/explore/6ac5b980000000001b0339a8",
+      "evidence": "正红＋奶白；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "正红",
+          "hex": "#CF242D",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶白",
+          "hex": "#F4E9D4",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见开放许可；针对图案使用收费询问作者回复‘私我’，需要洽谈，不是免费商用。"
+    }
+  },
+  {
+    "id": "v4150-palette-3276610b9c103d94",
+    "name": "素材配色｜2色｜鲜绿 / 奶白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "鲜绿",
+      "奶白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6a9289d4000000002503f364",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-2-4",
+        "CNY19"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-2-4｜来源CNY19；杂画噗\nhttps://www.xiaohongshu.com/explore/6a9289d4000000002503f364",
+      "evidence": "鲜绿＋奶白（抽取搭配，非完整原色）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "鲜绿",
+          "hex": "#68AD42",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶白",
+          "hex": "#F4E9D4",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "作者评论‘授权出原图哦，非商用自行截图’；商业使用需授权，未取得。"
+    }
+  },
+  {
+    "id": "v4150-palette-07c54b8772e4f2fb",
+    "name": "素材配色｜2色｜黑 / 白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "黑",
+      "白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/69a3c6a3000000000e03c556",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-2-5",
+        "CNY20"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-2-5｜来源CNY20；哈蜜桃糕\nhttps://www.xiaohongshu.com/explore/69a3c6a3000000000e03c556",
+      "evidence": "黑＋白；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "标题允许头像自取，正文标原创图案，未见商用/鞋类改编许可。黑脸绵羊角色仍需查近似IP。"
+    }
+  },
+  {
+    "id": "v4150-palette-ebce741a8b7edf0f",
+    "name": "素材配色｜2色｜正红 / 亮蓝",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "正红",
+      "亮蓝"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6a713b490000000032033adb",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-2-6",
+        "CNY21"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-2-6｜来源CNY21；野在上YEZISE\nhttps://www.xiaohongshu.com/explore/6a713b490000000032033adb",
+      "evidence": "正红＋亮蓝（左侧羊的主配色，黑白另计）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "正红",
+          "hex": "#CF242D",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "亮蓝",
+          "hex": "#3169D6",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文称原创设计，列出家居/童装应用但无开放授权。商业鞋类应用须另获许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-fbb264dbe6e4d20b",
+    "name": "素材配色｜2色｜天蓝 / 正红",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "天蓝",
+      "正红"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae8964500000000350174d5",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-2-7",
+        "CNY22"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-2-7｜来源CNY22；sono11\nhttps://www.xiaohongshu.com/explore/6ae8964500000000350174d5",
+      "evidence": "天蓝＋正红；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "天蓝",
+          "hex": "#58A8D6",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "正红",
+          "hex": "#CF242D",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文及话题称原创插画，无商业授权条款；用户评论自行做拼豆不是作者许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-f499cd07d9258884",
+    "name": "素材配色｜2色｜浅紫 / 橙",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "浅紫",
+      "橙"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae8964500000000350174d5",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-2-8",
+        "CNY22"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-2-8｜来源CNY22；sono11\nhttps://www.xiaohongshu.com/explore/6ae8964500000000350174d5",
+      "evidence": "浅紫＋橙；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "浅紫",
+          "hex": "#B0A0DB",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "橙",
+          "hex": "#E9A02A",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文及话题称原创插画，无商业授权条款；用户评论自行做拼豆不是作者许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-26ab92f4d83b0fc9",
+    "name": "素材配色｜2色｜青绿 / 浅黄",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "青绿",
+      "浅黄"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae8964500000000350174d5",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-2-9",
+        "CNY22"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-2-9｜来源CNY22；sono11\nhttps://www.xiaohongshu.com/explore/6ae8964500000000350174d5",
+      "evidence": "青绿＋浅黄（以上均从单只羊中抽取主色，非总色数）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "青绿",
+          "hex": "#269E89",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "浅黄",
+          "hex": "#F3DD83",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文及话题称原创插画，无商业授权条款；用户评论自行做拼豆不是作者许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-ec1358a706c0f45b",
+    "name": "素材配色｜2色｜黑 / 黄绿",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "黑",
+      "黄绿"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6987d2d80000000015031dd8",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-2-10",
+        "CNY23"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-2-10｜来源CNY23；绘画师\nhttps://www.xiaohongshu.com/explore/6987d2d80000000015031dd8",
+      "evidence": "黑＋黄绿（白底另计）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "黄绿",
+          "hex": "#B7CE42",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "话题称原创，未见商业授权。评论头像自取为他人表述，不能当作者授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-670532512b79d05b",
+    "name": "素材配色｜2色｜正红 / 白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "正红",
+      "白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6adad008000000003102f921",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-2-11",
+        "CNY24"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-2-11｜来源CNY24；钝刀陈\nhttps://www.xiaohongshu.com/explore/6adad008000000003102f921",
+      "evidence": "正红＋白；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "正红",
+          "hex": "#CF242D",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "图上明确‘钝刀陈原创作品 未经允许请勿使用 商用授权合作 敬请留言或私信’，©2026。尚未授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-724fc99dadc5b5f6",
+    "name": "素材配色｜3色｜鲜绿 / 奶白 / 近黑棕",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "鲜绿",
+      "奶白",
+      "近黑棕"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6a9289d4000000002503f364",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-3-14",
+        "CNY19"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-3-14｜来源CNY19；杂画噗\nhttps://www.xiaohongshu.com/explore/6a9289d4000000002503f364",
+      "evidence": "鲜绿＋奶白＋近黑棕（省略黄色细线）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "鲜绿",
+          "hex": "#68AD42",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶白",
+          "hex": "#F4E9D4",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "近黑棕",
+          "hex": "#30241E",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "作者评论‘授权出原图哦，非商用自行截图’；商业使用需授权，未取得。"
+    }
+  },
+  {
+    "id": "v4150-palette-45da14260a982c89",
+    "name": "素材配色｜3色｜赭棕 / 浅粉 / 亮蓝",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "赭棕",
+      "浅粉",
+      "亮蓝"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6a713b490000000032033adb",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-3-15",
+        "CNY21"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-3-15｜来源CNY21；野在上YEZISE\nhttps://www.xiaohongshu.com/explore/6a713b490000000032033adb",
+      "evidence": "赭棕＋浅粉＋亮蓝（从总图抽取的搭配）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "赭棕",
+          "hex": "#8F4631",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "浅粉",
+          "hex": "#F2B4C0",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "亮蓝",
+          "hex": "#3169D6",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文称原创设计，列出家居/童装应用但无开放授权。商业鞋类应用须另获许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-46089de2d15a36da",
+    "name": "素材配色｜3色｜浅粉 / 浅黄 / 草绿",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "浅粉",
+      "浅黄",
+      "草绿"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae8964500000000350174d5",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-3-16",
+        "CNY22"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-3-16｜来源CNY22；sono11\nhttps://www.xiaohongshu.com/explore/6ae8964500000000350174d5",
+      "evidence": "浅粉＋浅黄＋草绿（第二行中羊主配色，黑脸另计）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "浅粉",
+          "hex": "#F2B4C0",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "浅黄",
+          "hex": "#F3DD83",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "草绿",
+          "hex": "#6A963F",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文及话题称原创插画，无商业授权条款；用户评论自行做拼豆不是作者许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-074e4132d797e2d6",
+    "name": "素材配色｜3色｜浅紫 / 橙 / 正红",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "浅紫",
+      "橙",
+      "正红"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae8964500000000350174d5",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-3-17",
+        "CNY22"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-3-17｜来源CNY22；sono11\nhttps://www.xiaohongshu.com/explore/6ae8964500000000350174d5",
+      "evidence": "浅紫＋橙＋正红（第一行中羊主配色，米色脸另计）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "浅紫",
+          "hex": "#B0A0DB",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "橙",
+          "hex": "#E9A02A",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "正红",
+          "hex": "#CF242D",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文及话题称原创插画，无商业授权条款；用户评论自行做拼豆不是作者许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-2231c046e8a4b84a",
+    "name": "素材配色｜3色｜白 / 黑 / 黄绿",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "白",
+      "黑",
+      "黄绿"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6987d2d80000000015031dd8",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-3-18",
+        "CNY23"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-3-18｜来源CNY23；绘画师\nhttps://www.xiaohongshu.com/explore/6987d2d80000000015031dd8",
+      "evidence": "白＋黑＋黄绿；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "黄绿",
+          "hex": "#B7CE42",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "话题称原创，未见商业授权。评论头像自取为他人表述，不能当作者授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-84632fdd6bf190a3",
+    "name": "素材配色｜4色｜鲜绿 / 奶白 / 近黑棕 / 亮黄",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "鲜绿",
+      "奶白",
+      "近黑棕",
+      "亮黄"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6a9289d4000000002503f364",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-4-20",
+        "CNY19"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-4-20｜来源CNY19；杂画噗\nhttps://www.xiaohongshu.com/explore/6a9289d4000000002503f364",
+      "evidence": "鲜绿＋奶白＋近黑棕＋亮黄；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "鲜绿",
+          "hex": "#68AD42",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶白",
+          "hex": "#F4E9D4",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "近黑棕",
+          "hex": "#30241E",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "亮黄",
+          "hex": "#EFCC29",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "作者评论‘授权出原图哦，非商用自行截图’；商业使用需授权，未取得。"
+    }
+  },
+  {
+    "id": "v4150-palette-3d396d8ced9ac630",
+    "name": "素材配色｜4色｜亮蓝 / 浅蓝 / 正红 / 黑",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "亮蓝",
+      "浅蓝",
+      "正红",
+      "黑"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6a713b490000000032033adb",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-4-21",
+        "CNY21"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-4-21｜来源CNY21；野在上YEZISE\nhttps://www.xiaohongshu.com/explore/6a713b490000000032033adb",
+      "evidence": "亮蓝＋浅蓝＋正红＋黑（下方格纹羊，眼白细节另计）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "亮蓝",
+          "hex": "#3169D6",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "浅蓝",
+          "hex": "#8ABDE8",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "正红",
+          "hex": "#CF242D",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文称原创设计，列出家居/童装应用但无开放授权。商业鞋类应用须另获许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-3f00ef91481d144a",
+    "name": "素材配色｜4色｜天蓝 / 正红 / 黑 / 浅粉",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "天蓝",
+      "正红",
+      "黑",
+      "浅粉"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae8964500000000350174d5",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-4-22",
+        "CNY22"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-4-22｜来源CNY22；sono11\nhttps://www.xiaohongshu.com/explore/6ae8964500000000350174d5",
+      "evidence": "天蓝＋正红＋黑＋浅粉（左上羊，眼白另计）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "天蓝",
+          "hex": "#58A8D6",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "正红",
+          "hex": "#CF242D",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "浅粉",
+          "hex": "#F2B4C0",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文及话题称原创插画，无商业授权条款；用户评论自行做拼豆不是作者许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-fbd0ba804f82fc3e",
+    "name": "素材配色｜4色｜灰蓝 / 正红 / 黑 / 白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "灰蓝",
+      "正红",
+      "黑",
+      "白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae8964500000000350174d5",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB5-4-23",
+        "CNY22"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB5-4-23｜来源CNY22；sono11\nhttps://www.xiaohongshu.com/explore/6ae8964500000000350174d5",
+      "evidence": "灰蓝＋正红＋黑＋白（底部中间羊）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "灰蓝",
+          "hex": "#728FAA",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "正红",
+          "hex": "#CF242D",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文及话题称原创插画，无商业授权条款；用户评论自行做拼豆不是作者许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-bc35ead1ec08bb2b",
+    "name": "素材配色｜3色｜奶油白 / 咖棕 / 黑",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "奶油白",
+      "咖棕",
+      "黑"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6adb3888000000003103a4c7",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB6-3-1",
+        "SHEEP-B6-01"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB6-3-1｜来源SHEEP-B6-01；SOL\nhttps://www.xiaohongshu.com/explore/6adb3888000000003103a4c7",
+      "evidence": "奶油白＋咖棕＋黑（目视主色简化建议，非原图全部色数）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "奶油白",
+          "hex": "#EFE2C8",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "咖棕",
+          "hex": "#8B694E",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "作者对某位评论者版画改编回复“创作吧”，不代表向本用户授予商用/改编权；需另行明确授权。 仅供内部选材，不是商用授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-cdbf7ecc4ee46c9c",
+    "name": "素材配色｜3色｜朱红 / 米白 / 金黄",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "朱红",
+      "米白",
+      "金黄"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6aaf3e7a000000001001c1f0",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB6-3-2",
+        "SHEEP-B6-02"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB6-3-2｜来源SHEEP-B6-02；一把刷子文创铺\nhttps://www.xiaohongshu.com/explore/6aaf3e7a000000001001c1f0",
+      "evidence": "朱红＋米白＋金黄（目视主色简化建议，非原图全部色数）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "朱红",
+          "hex": "#C83E30",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "米白",
+          "hex": "#F1E7D8",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "金黄",
+          "hex": "#D8A333",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见免费商用或二创授权，作者权属未独立验证。 仅供内部选材，不是商用授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-1f90b4f648959a72",
+    "name": "素材配色｜3色｜红 / 黑 / 白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "红",
+      "黑",
+      "白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ac9fe300000000012037f76",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB6-3-3",
+        "SHEEP-B6-03"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB6-3-3｜来源SHEEP-B6-03；夏阿瓜。\nhttps://www.xiaohongshu.com/explore/6ac9fe300000000012037f76",
+      "evidence": "红＋黑＋白（目视主色简化建议，非原图全部色数）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "红",
+          "hex": "#C91D22",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见免费商用授权；与该作者另一黑白羊帖为不同发布，但风格相近，选型避免重复。 仅供内部选材，不是商用授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-bd47b80dd22666f6",
+    "name": "素材配色｜3色｜红 / 黑 / 金黄",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "红",
+      "黑",
+      "金黄"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6af585f6000000001603d91a",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB6-3-4",
+        "SHEEP-B6-04"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB6-3-4｜来源SHEEP-B6-04；大番茄手作\nhttps://www.xiaohongshu.com/explore/6af585f6000000001603d91a",
+      "evidence": "红＋黑＋金黄（目视主色简化建议，非原图全部色数）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "红",
+          "hex": "#C91D22",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "金黄",
+          "hex": "#D8A333",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见商用授权；成品发布不证明所有元素版权归发布者，须核对设计权属。 仅供内部选材，不是商用授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-3fc2141c75a48190",
+    "name": "素材配色｜3色｜黑 / 绿 / 白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "黑",
+      "绿",
+      "白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6af55482000000001c03036e",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB6-3-5",
+        "SHEEP-B6-05"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB6-3-5｜来源SHEEP-B6-05；是無山居人\nhttps://www.xiaohongshu.com/explore/6af55482000000001c03036e",
+      "evidence": "黑＋绿＋白（目视主色简化建议，非原图全部色数）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "绿",
+          "hex": "#438861",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见免费商用授权；公开图案与书法亦有版权。 仅供内部选材，不是商用授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-6aa45f7565641b9c",
+    "name": "素材配色｜3色｜红 / 墨绿 / 米白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "红",
+      "墨绿",
+      "米白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6aa7d9b9000000000d0264f4",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB6-3-6",
+        "SHEEP-B6-06"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB6-3-6｜来源SHEEP-B6-06；沏春\nhttps://www.xiaohongshu.com/explore/6aa7d9b9000000000d0264f4",
+      "evidence": "红＋墨绿＋米白（目视主色简化建议，非原图全部色数）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "红",
+          "hex": "#C91D22",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "墨绿",
+          "hex": "#205746",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "米白",
+          "hex": "#F1E7D8",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "作者声明含AI生成内容；评论作者明确“亲，需要授权哦”。未购买或取得授权。 仅供内部选材，不是商用授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-ada66a3c8f45cce7",
+    "name": "素材配色｜4色｜红 / 黑 / 白 / 金黄",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "红",
+      "黑",
+      "白",
+      "金黄"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ac9fe300000000012037f76",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB6-4-7",
+        "SHEEP-B6-03"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB6-4-7｜来源SHEEP-B6-03；夏阿瓜。\nhttps://www.xiaohongshu.com/explore/6ac9fe300000000012037f76",
+      "evidence": "红＋黑＋白＋金黄（目视主色简化建议，非原图全部色数）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "红",
+          "hex": "#C91D22",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "金黄",
+          "hex": "#D8A333",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见免费商用授权；与该作者另一黑白羊帖为不同发布，但风格相近，选型避免重复。 仅供内部选材，不是商用授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-d03db1b790e7f76a",
+    "name": "素材配色｜4色｜红 / 墨绿 / 米白 / 金黄",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "红",
+      "墨绿",
+      "米白",
+      "金黄"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6aa7d9b9000000000d0264f4",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB6-4-9",
+        "SHEEP-B6-06"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB6-4-9｜来源SHEEP-B6-06；沏春\nhttps://www.xiaohongshu.com/explore/6aa7d9b9000000000d0264f4",
+      "evidence": "红＋墨绿＋米白＋金黄（目视主色简化建议，非原图全部色数）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "红",
+          "hex": "#C91D22",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "墨绿",
+          "hex": "#205746",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "米白",
+          "hex": "#F1E7D8",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "金黄",
+          "hex": "#D8A333",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "作者声明含AI生成内容；评论作者明确“亲，需要授权哦”。未购买或取得授权。 仅供内部选材，不是商用授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-a1655a7a065d3a6b",
+    "name": "素材配色｜2色｜黑 / 米白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "黑",
+      "米白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ad23084000000001403adeb",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-2-1",
+        "CNY26"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-2-1｜来源CNY26；也行\nhttps://www.xiaohongshu.com/explore/6ad23084000000001403adeb",
+      "evidence": "黑＋米白；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "米白",
+          "hex": "#F1E7D8",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "话题原创插画；商业服装使用询问未见作者许可，不可当免费商用。"
+    }
+  },
+  {
+    "id": "v4150-palette-078e7949c1a9267c",
+    "name": "素材配色｜2色｜亮粉 / 奶白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "亮粉",
+      "奶白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/690b438900000000030358b2",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-2-2",
+        "CNY27"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-2-2｜来源CNY27；泉的设计屋\nhttps://www.xiaohongshu.com/explore/690b438900000000030358b2",
+      "evidence": "亮粉＋奶白（主配色）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "亮粉",
+          "hex": "#DC80B6",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶白",
+          "hex": "#F4E9D4",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "仅生肖头像话题，无商用/改编许可；作者权利未独立验证。"
+    }
+  },
+  {
+    "id": "v4150-palette-7c5ed33092cbf7c8",
+    "name": "素材配色｜2色｜朱红 / 米黄",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "朱红",
+      "米黄"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6adb84b500000000310275ff",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-2-3",
+        "CNY28"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-2-3｜来源CNY28；柚子肖\nhttps://www.xiaohongshu.com/explore/6adb84b500000000310275ff",
+      "evidence": "朱红＋米黄；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "朱红",
+          "hex": "#C83E30",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "米黄",
+          "hex": "#E9D9AD",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "作者称2026年6月已登记版权，禁止抄袭二改搬运；列应用场景不等于商用许可，须另授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-0b71512d0fba61b7",
+    "name": "素材配色｜2色｜蓝色 / 米白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "蓝色",
+      "米白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6aa9e29d0000000011031fe7",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-2-4",
+        "CNY29"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-2-4｜来源CNY29；哇咔吧啦\nhttps://www.xiaohongshu.com/explore/6aa9e29d0000000011031fe7",
+      "evidence": "青花蓝＋米白；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "蓝色",
+          "hex": "#294B99",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "米白",
+          "hex": "#F1E7D8",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "无历史出处、原创权属或商用许可说明；传统题材不等于公共领域。"
+    }
+  },
+  {
+    "id": "v4150-palette-0cfd1c5308d9ddb1",
+    "name": "素材配色｜2色｜朱红 / 白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "朱红",
+      "白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6abb5c5d000000001303de8f",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-2-5",
+        "CNY30"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-2-5｜来源CNY30；百川博腾\nhttps://www.xiaohongshu.com/explore/6abb5c5d000000001303de8f",
+      "evidence": "朱红＋白；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "朱红",
+          "hex": "#C83E30",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "页面作者声明含AI生成内容；无商用许可，评论拿图不构成作者授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-55dcac3eb26e89b3",
+    "name": "素材配色｜2色｜中蓝 / 奶白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "中蓝",
+      "奶白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ab0f28d000000003303bc02",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-2-6",
+        "CNY31"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-2-6｜来源CNY31；果果果tmb\nhttps://www.xiaohongshu.com/explore/6ab0f28d000000003303bc02",
+      "evidence": "中蓝＋奶白（主配色）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "中蓝",
+          "hex": "#618AC6",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶白",
+          "hex": "#F4E9D4",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "话题原创插画，无商用或改编授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-200a5c531ac34fbf",
+    "name": "素材配色｜2色｜黑 / 纸米黄",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "黑",
+      "纸米黄"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/67e5567e000000001d027938",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-2-7",
+        "CNY32"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-2-7｜来源CNY32；纹脉鎏金\nhttps://www.xiaohongshu.com/explore/67e5567e000000001d027938",
+      "evidence": "黑＋纸米黄；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "纸米黄",
+          "hex": "#E6CDA7",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "无历史出处或商用许可，评论亦有人询问古代还是现代设计且未获可见答复。"
+    }
+  },
+  {
+    "id": "v4150-palette-f0ca4e4a1aea122a",
+    "name": "素材配色｜2色｜亮蓝 / 黄",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "亮蓝",
+      "黄"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/68bcc0b7000000001d01b68b",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-2-8",
+        "CNY33"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-2-8｜来源CNY33；绘画师\nhttps://www.xiaohongshu.com/explore/68bcc0b7000000001d01b68b",
+      "evidence": "亮蓝＋黄（主色抽取）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "亮蓝",
+          "hex": "#3169D6",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "黄",
+          "hex": "#F1BC31",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "原创插画话题；作者对头像问询回复关注后可取，未承诺商用。未关注、未取得授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-f1a273123eed8bd6",
+    "name": "素材配色｜2色｜深红 / 米金",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "深红",
+      "米金"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ac85ccd0000000018012ca5",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-2-9",
+        "CNY34"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-2-9｜来源CNY34；点点点画师\nhttps://www.xiaohongshu.com/explore/6ac85ccd0000000018012ca5",
+      "evidence": "深红＋米金；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "深红",
+          "hex": "#98242E",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "米金",
+          "hex": "#DCC08B",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "标签包含简约LOGO、商标设计，无开放商用许可；不能直接注册或作品牌识别。"
+    }
+  },
+  {
+    "id": "v4150-palette-5320765a4438f190",
+    "name": "素材配色｜2色｜正红 / 米白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "正红",
+      "米白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/69354fcf000000001b021cb2",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-2-10",
+        "CNY35"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-2-10｜来源CNY35；丞禹设计\nhttps://www.xiaohongshu.com/explore/69354fcf000000001b021cb2",
+      "evidence": "正红＋米白；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "正红",
+          "hex": "#CF242D",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "米白",
+          "hex": "#F1E7D8",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "当前帖无开放许可，图上署名丞禹设计；同作者其他作品有商业授权服务，但不能跨作品自动套用授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-093f23654b13a124",
+    "name": "素材配色｜2色｜黑 / 金黄",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "黑",
+      "金黄"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/68a2dfd4000000001d0184a0",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-2-11",
+        "CNY36"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-2-11｜来源CNY36；饿举世瞩目_BE HUNGRY\nhttps://www.xiaohongshu.com/explore/68a2dfd4000000001d0184a0",
+      "evidence": "黑＋金黄；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "金黄",
+          "hex": "#D8A333",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "明确Midjourney/AI绘画及含AI生成内容声明，无商用许可或权利保证。"
+    }
+  },
+  {
+    "id": "v4150-palette-dd13c5f435f14e1d",
+    "name": "素材配色｜2色｜深红 / 金黄",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "深红",
+      "金黄"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/68a2dfd4000000001d0184a0",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-2-12",
+        "CNY36"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-2-12｜来源CNY36；饿举世瞩目_BE HUNGRY\nhttps://www.xiaohongshu.com/explore/68a2dfd4000000001d0184a0",
+      "evidence": "深红＋金黄；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "深红",
+          "hex": "#98242E",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "金黄",
+          "hex": "#D8A333",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "明确Midjourney/AI绘画及含AI生成内容声明，无商用许可或权利保证。"
+    }
+  },
+  {
+    "id": "v4150-palette-b4625a676050d087",
+    "name": "素材配色｜2色｜深蓝 / 青",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "深蓝",
+      "青"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/68a2dfd4000000001d0184a0",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-2-13",
+        "CNY36"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-2-13｜来源CNY36；饿举世瞩目_BE HUNGRY\nhttps://www.xiaohongshu.com/explore/68a2dfd4000000001d0184a0",
+      "evidence": "深蓝＋青（取各横幅主色）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "深蓝",
+          "hex": "#233D68",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "青",
+          "hex": "#389C9A",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "明确Midjourney/AI绘画及含AI生成内容声明，无商用许可或权利保证。"
+    }
+  },
+  {
+    "id": "v4150-palette-cf9df84cf2cc6215",
+    "name": "素材配色｜2色｜浅天蓝 / 奶油白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "浅天蓝",
+      "奶油白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae931750000000016012dfc",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-2-14",
+        "CNY37"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-2-14｜来源CNY37；空白页｜BLANK PAGE\nhttps://www.xiaohongshu.com/explore/6ae931750000000016012dfc",
+      "evidence": "浅天蓝＋奶油白；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "浅天蓝",
+          "hex": "#A0D8E5",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶油白",
+          "hex": "#EFE2C8",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "原帖明示“仅供自用，严禁商用 / 搬运 / 二改”；限免期已过，高清无水印版本付费。保存的是公开展示预览，未购买、未获取付费资源；不具备商业鞋面或改编授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-2b967ccad9d47911",
+    "name": "素材配色｜2色｜砖红 / 土金",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "砖红",
+      "土金"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6a95512a000000000a008d5d",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-2-15",
+        "CNY38"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-2-15｜来源CNY38；是無山居人\nhttps://www.xiaohongshu.com/explore/6a95512a000000000a008d5d",
+      "evidence": "砖红＋土金（白底）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "砖红",
+          "hex": "#A52E27",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "土金",
+          "hex": "#B69650",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见商业授权声明。评论有用户询问能否画到贺图／贺卡，当前可见评论未获作者同意；不能把询问当许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-4245c5237d4b06e1",
+    "name": "素材配色｜3色｜亮粉 / 奶白 / 黑",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "亮粉",
+      "奶白",
+      "黑"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/690b438900000000030358b2",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-3-17",
+        "CNY27"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-3-17｜来源CNY27；泉的设计屋\nhttps://www.xiaohongshu.com/explore/690b438900000000030358b2",
+      "evidence": "亮粉＋奶白＋黑（简化方案）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "亮粉",
+          "hex": "#DC80B6",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶白",
+          "hex": "#F4E9D4",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "仅生肖头像话题，无商用/改编许可；作者权利未独立验证。"
+    }
+  },
+  {
+    "id": "v4150-palette-8bcfca3127337cd5",
+    "name": "素材配色｜3色｜中蓝 / 奶白 / 沙米",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "中蓝",
+      "奶白",
+      "沙米"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ab0f28d000000003303bc02",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-3-18",
+        "CNY31"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-3-18｜来源CNY31；果果果tmb\nhttps://www.xiaohongshu.com/explore/6ab0f28d000000003303bc02",
+      "evidence": "中蓝＋奶白＋沙米（不含描边）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "中蓝",
+          "hex": "#618AC6",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶白",
+          "hex": "#F4E9D4",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "沙米",
+          "hex": "#D7C2A0",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "话题原创插画，无商用或改编授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-85e4dfec18c56096",
+    "name": "素材配色｜3色｜亮蓝 / 黄 / 橙红",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "亮蓝",
+      "黄",
+      "橙红"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/68bcc0b7000000001d01b68b",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-3-19",
+        "CNY33"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-3-19｜来源CNY33；绘画师\nhttps://www.xiaohongshu.com/explore/68bcc0b7000000001d01b68b",
+      "evidence": "亮蓝＋黄＋橙红（主色抽取）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "亮蓝",
+          "hex": "#3169D6",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "黄",
+          "hex": "#F1BC31",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "橙红",
+          "hex": "#E65F43",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "原创插画话题；作者对头像问询回复关注后可取，未承诺商用。未关注、未取得授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-772db8d9fefb68a6",
+    "name": "素材配色｜3色｜深红 / 金黄 / 深灰棕",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "深红",
+      "金黄",
+      "深灰棕"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/68a2dfd4000000001d0184a0",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-3-20",
+        "CNY36"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-3-20｜来源CNY36；饿举世瞩目_BE HUNGRY\nhttps://www.xiaohongshu.com/explore/68a2dfd4000000001d0184a0",
+      "evidence": "深红＋金黄＋深灰棕（第四横幅）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "深红",
+          "hex": "#98242E",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "金黄",
+          "hex": "#D8A333",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "深灰棕",
+          "hex": "#55483C",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "明确Midjourney/AI绘画及含AI生成内容声明，无商用许可或权利保证。"
+    }
+  },
+  {
+    "id": "v4150-palette-1d9040034e7fca4f",
+    "name": "素材配色｜3色｜深绿 / 草绿 / 浅黄绿",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "深绿",
+      "草绿",
+      "浅黄绿"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/68a2dfd4000000001d0184a0",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-3-21",
+        "CNY36"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-3-21｜来源CNY36；饿举世瞩目_BE HUNGRY\nhttps://www.xiaohongshu.com/explore/68a2dfd4000000001d0184a0",
+      "evidence": "深绿＋草绿＋浅黄绿（第二横幅）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "深绿",
+          "hex": "#286345",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "草绿",
+          "hex": "#6A963F",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "浅黄绿",
+          "hex": "#C5D28A",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "明确Midjourney/AI绘画及含AI生成内容声明，无商用许可或权利保证。"
+    }
+  },
+  {
+    "id": "v4150-palette-7c5c8e748d95649e",
+    "name": "素材配色｜3色｜浅天蓝 / 奶油白 / 砖橙红",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "浅天蓝",
+      "奶油白",
+      "砖橙红"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae931750000000016012dfc",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-3-22",
+        "CNY37"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-3-22｜来源CNY37；空白页｜BLANK PAGE\nhttps://www.xiaohongshu.com/explore/6ae931750000000016012dfc",
+      "evidence": "浅天蓝＋奶油白＋砖橙红；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "浅天蓝",
+          "hex": "#A0D8E5",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶油白",
+          "hex": "#EFE2C8",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "砖橙红",
+          "hex": "#BC4C32",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "原帖明示“仅供自用，严禁商用 / 搬运 / 二改”；限免期已过，高清无水印版本付费。保存的是公开展示预览，未购买、未获取付费资源；不具备商业鞋面或改编授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-acbc99f15c83a7c8",
+    "name": "素材配色｜3色｜砖红 / 土金 / 青绿",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "砖红",
+      "土金",
+      "青绿"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6a95512a000000000a008d5d",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-3-23",
+        "CNY38"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-3-23｜来源CNY38；是無山居人\nhttps://www.xiaohongshu.com/explore/6a95512a000000000a008d5d",
+      "evidence": "砖红＋土金＋青绿（白底）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "砖红",
+          "hex": "#A52E27",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "土金",
+          "hex": "#B69650",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "青绿",
+          "hex": "#269E89",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见商业授权声明。评论有用户询问能否画到贺图／贺卡，当前可见评论未获作者同意；不能把询问当许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-69061df12b9e1037",
+    "name": "素材配色｜4色｜亮粉 / 奶白 / 浅桃粉 / 黑",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "亮粉",
+      "奶白",
+      "浅桃粉",
+      "黑"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/690b438900000000030358b2",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-4-24",
+        "CNY27"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-4-24｜来源CNY27；泉的设计屋\nhttps://www.xiaohongshu.com/explore/690b438900000000030358b2",
+      "evidence": "亮粉＋奶白＋浅桃粉＋黑（合并灰影）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "亮粉",
+          "hex": "#DC80B6",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶白",
+          "hex": "#F4E9D4",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "浅桃粉",
+          "hex": "#EFBFBC",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "仅生肖头像话题，无商用/改编许可；作者权利未独立验证。"
+    }
+  },
+  {
+    "id": "v4150-palette-8381635eed7f1982",
+    "name": "素材配色｜4色｜中蓝 / 奶白 / 沙米 / 黑",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "中蓝",
+      "奶白",
+      "沙米",
+      "黑"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ab0f28d000000003303bc02",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-4-25",
+        "CNY31"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-4-25｜来源CNY31；果果果tmb\nhttps://www.xiaohongshu.com/explore/6ab0f28d000000003303bc02",
+      "evidence": "中蓝＋奶白＋沙米＋黑（简化蹄部棕色）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "中蓝",
+          "hex": "#618AC6",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶白",
+          "hex": "#F4E9D4",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "沙米",
+          "hex": "#D7C2A0",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "话题原创插画，无商用或改编授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-71c54f84a4c994a1",
+    "name": "素材配色｜4色｜亮蓝 / 黄 / 橙红 / 白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "亮蓝",
+      "黄",
+      "橙红",
+      "白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/68bcc0b7000000001d01b68b",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-4-26",
+        "CNY33"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-4-26｜来源CNY33；绘画师\nhttps://www.xiaohongshu.com/explore/68bcc0b7000000001d01b68b",
+      "evidence": "亮蓝＋黄＋橙红＋白（脸腿深色另计）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "亮蓝",
+          "hex": "#3169D6",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "黄",
+          "hex": "#F1BC31",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "橙红",
+          "hex": "#E65F43",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "原创插画话题；作者对头像问询回复关注后可取，未承诺商用。未关注、未取得授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-72e9c8b9a655d452",
+    "name": "素材配色｜4色｜浅天蓝 / 奶油白 / 炭黑 / 砖橙红",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "浅天蓝",
+      "奶油白",
+      "炭黑",
+      "砖橙红"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae931750000000016012dfc",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-4-27",
+        "CNY37"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-4-27｜来源CNY37；空白页｜BLANK PAGE\nhttps://www.xiaohongshu.com/explore/6ae931750000000016012dfc",
+      "evidence": "浅天蓝＋奶油白＋炭黑＋砖橙红；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "浅天蓝",
+          "hex": "#A0D8E5",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶油白",
+          "hex": "#EFE2C8",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "炭黑",
+          "hex": "#292725",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "砖橙红",
+          "hex": "#BC4C32",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "原帖明示“仅供自用，严禁商用 / 搬运 / 二改”；限免期已过，高清无水印版本付费。保存的是公开展示预览，未购买、未获取付费资源；不具备商业鞋面或改编授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-fd97beff4a57def4",
+    "name": "素材配色｜4色｜砖红 / 暗酒红 / 土金 / 青绿",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "砖红",
+      "暗酒红",
+      "土金",
+      "青绿"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6a95512a000000000a008d5d",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PB7-4-28",
+        "CNY38"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PB7-4-28｜来源CNY38；是無山居人\nhttps://www.xiaohongshu.com/explore/6a95512a000000000a008d5d",
+      "evidence": "砖红＋暗酒红＋土金＋青绿（另有白底）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "砖红",
+          "hex": "#A52E27",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "暗酒红",
+          "hex": "#682730",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "土金",
+          "hex": "#B69650",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "青绿",
+          "hex": "#269E89",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见商业授权声明。评论有用户询问能否画到贺图／贺卡，当前可见评论未获作者同意；不能把询问当许可。"
+    }
+  },
+  {
+    "id": "v4150-palette-ebcb06fdc7d95739",
+    "name": "素材配色｜2色｜白 / 深皇家蓝",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "白",
+      "深皇家蓝"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae4b55c000000001e014552",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-2-1",
+        "SS01"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-2-1｜来源SS01；小力球鞋-私人定制\nhttps://www.xiaohongshu.com/explore/6ae4b55c000000001e014552",
+      "evidence": "白＋深皇家蓝；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "深皇家蓝",
+          "hex": "#23458C",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见作品商业复制授权。宣传私人定制服务不等于授权复制设计；图中可见品牌标识，未核实品牌合作/授权或原鞋真伪。未联系、未购买。"
+    }
+  },
+  {
+    "id": "v4150-palette-1c4d0bf6253f5670",
+    "name": "素材配色｜2色｜灰 / 奶油白",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "灰",
+      "奶油白"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae096e7000000003502357f",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-2-3",
+        "SS03"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-2-3｜来源SS03；青屿设计工作室\nhttps://www.xiaohongshu.com/explore/6ae096e7000000003502357f",
+      "evidence": "灰＋奶油白；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "灰",
+          "hex": "#979B9C",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶油白",
+          "hex": "#EFE2C8",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见作品复制或商用许可。品牌标识、定制纹样、羊摄影包装可能分别有权利人；标题‘限定’不证明品牌官方发行/联名。未见已获品牌授权证据。"
+    }
+  },
+  {
+    "id": "v4150-palette-19be98b5d4942d64",
+    "name": "素材配色｜2色｜白 / 薄荷浅绿",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "白",
+      "薄荷浅绿"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6a6759f6000000000f01c3ba",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-2-4",
+        "SS04"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-2-4｜来源SS04；x的定制设计\nhttps://www.xiaohongshu.com/explore/6a6759f6000000000f01c3ba",
+      "evidence": "白＋薄荷浅绿；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "薄荷浅绿",
+          "hex": "#B5DFD2",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见商业复制许可。作者提供原创图案设计开发及商品效果图服务，不代表向所有浏览者授权；侧标和包装文字涉及额外品牌/图形权利。"
+    }
+  },
+  {
+    "id": "v4150-palette-30154da6a0ad5d51",
+    "name": "素材配色｜2色｜灰白 / 蓝灰",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "灰白",
+      "蓝灰"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ac9f0ae000000000a0202b9",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-2-5",
+        "SS05"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-2-5｜来源SS05；行走星球橙小宝\nhttps://www.xiaohongshu.com/explore/6ac9f0ae000000000a0202b9",
+      "evidence": "灰白＋蓝灰；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "灰白",
+          "hex": "#E7E9E8",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "蓝灰",
+          "hex": "#839DAE",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见商业复制许可。原帖明确声明含AI生成内容；作者叙述手绘改造，但未独立证实实际施工或鞋品真实性，不能作为实拍/生产验证。品牌图形及原鞋权利另需核验。"
+    }
+  },
+  {
+    "id": "v4150-palette-569a0648fe60ff4d",
+    "name": "素材配色｜2色｜白 / 橙金",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "白",
+      "橙金"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6aedd38d000000002b027a29",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-2-6",
+        "SS06"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-2-6｜来源SS06；青屿设计工作室\nhttps://www.xiaohongshu.com/explore/6aedd38d000000002b027a29",
+      "evidence": "白＋橙金；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "橙金",
+          "hex": "#C48E42",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文谈‘球鞋开源设计’与‘共享创作路径’是理念表达，没有具体授权协议/授权范围，不能视作开放商用许可。鞋、包装、字体、摄影/插画与品牌权利均需分别核验。"
+    }
+  },
+  {
+    "id": "v4150-palette-d07bf08b93c5b199",
+    "name": "素材配色｜3色｜白 / 深皇家蓝 / 暖金",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "白",
+      "深皇家蓝",
+      "暖金"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae4b55c000000001e014552",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-3-7",
+        "SS01"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-3-7｜来源SS01；小力球鞋-私人定制\nhttps://www.xiaohongshu.com/explore/6ae4b55c000000001e014552",
+      "evidence": "白＋深皇家蓝＋暖金；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "深皇家蓝",
+          "hex": "#23458C",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "暖金",
+          "hex": "#CBA65E",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见作品商业复制授权。宣传私人定制服务不等于授权复制设计；图中可见品牌标识，未核实品牌合作/授权或原鞋真伪。未联系、未购买。"
+    }
+  },
+  {
+    "id": "v4150-palette-02a290b0cf909843",
+    "name": "素材配色｜3色｜白 / 朱红 / 暖金",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "白",
+      "朱红",
+      "暖金"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ad08d02000000001b02ca27",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-3-8",
+        "SS02"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-3-8｜来源SS02；冰激凌莫得感情\nhttps://www.xiaohongshu.com/explore/6ad08d02000000001b02ca27",
+      "evidence": "白＋朱红＋暖金；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "朱红",
+          "hex": "#C83E30",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "暖金",
+          "hex": "#CBA65E",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "海报自称‘原创设计稿件’并带密集作者水印；未见允许复制或商用的许可。商业参考应联系作者取得特定设计与鞋类用途授权；含现有品牌资产，不代表品牌联名。"
+    }
+  },
+  {
+    "id": "v4150-palette-427c361ed475553d",
+    "name": "素材配色｜3色｜灰 / 奶油白 / 黑",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "灰",
+      "奶油白",
+      "黑"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae096e7000000003502357f",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-3-9",
+        "SS03"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-3-9｜来源SS03；青屿设计工作室\nhttps://www.xiaohongshu.com/explore/6ae096e7000000003502357f",
+      "evidence": "灰＋奶油白＋黑；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "灰",
+          "hex": "#979B9C",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶油白",
+          "hex": "#EFE2C8",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见作品复制或商用许可。品牌标识、定制纹样、羊摄影包装可能分别有权利人；标题‘限定’不证明品牌官方发行/联名。未见已获品牌授权证据。"
+    }
+  },
+  {
+    "id": "v4150-palette-543534e276c2fd1e",
+    "name": "素材配色｜3色｜白 / 薄荷浅绿 / 浅天蓝",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "白",
+      "薄荷浅绿",
+      "浅天蓝"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6a6759f6000000000f01c3ba",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-3-10",
+        "SS04"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-3-10｜来源SS04；x的定制设计\nhttps://www.xiaohongshu.com/explore/6a6759f6000000000f01c3ba",
+      "evidence": "白＋薄荷浅绿＋浅天蓝；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "薄荷浅绿",
+          "hex": "#B5DFD2",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "浅天蓝",
+          "hex": "#A0D8E5",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见商业复制许可。作者提供原创图案设计开发及商品效果图服务，不代表向所有浏览者授权；侧标和包装文字涉及额外品牌/图形权利。"
+    }
+  },
+  {
+    "id": "v4150-palette-e2e8f191ca81634f",
+    "name": "素材配色｜3色｜灰白 / 蓝灰 / 棕",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "灰白",
+      "蓝灰",
+      "棕"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ac9f0ae000000000a0202b9",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-3-11",
+        "SS05"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-3-11｜来源SS05；行走星球橙小宝\nhttps://www.xiaohongshu.com/explore/6ac9f0ae000000000a0202b9",
+      "evidence": "灰白＋蓝灰＋棕；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "灰白",
+          "hex": "#E7E9E8",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "蓝灰",
+          "hex": "#839DAE",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "棕",
+          "hex": "#8B684D",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见商业复制许可。原帖明确声明含AI生成内容；作者叙述手绘改造，但未独立证实实际施工或鞋品真实性，不能作为实拍/生产验证。品牌图形及原鞋权利另需核验。"
+    }
+  },
+  {
+    "id": "v4150-palette-d9912ef1d7144eb6",
+    "name": "素材配色｜3色｜白 / 米沙 / 橙金",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "白",
+      "米沙",
+      "橙金"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6aedd38d000000002b027a29",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-3-12",
+        "SS06"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-3-12｜来源SS06；青屿设计工作室\nhttps://www.xiaohongshu.com/explore/6aedd38d000000002b027a29",
+      "evidence": "白＋米沙＋橙金；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "米沙",
+          "hex": "#D7C4A4",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "橙金",
+          "hex": "#C48E42",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文谈‘球鞋开源设计’与‘共享创作路径’是理念表达，没有具体授权协议/授权范围，不能视作开放商用许可。鞋、包装、字体、摄影/插画与品牌权利均需分别核验。"
+    }
+  },
+  {
+    "id": "v4150-palette-a798ef6ebef3c7f3",
+    "name": "素材配色｜4色｜白 / 深皇家蓝 / 暖金 / 红",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "白",
+      "深皇家蓝",
+      "暖金",
+      "红"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae4b55c000000001e014552",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-4-13",
+        "SS01"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-4-13｜来源SS01；小力球鞋-私人定制\nhttps://www.xiaohongshu.com/explore/6ae4b55c000000001e014552",
+      "evidence": "白＋深皇家蓝＋暖金＋红；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "深皇家蓝",
+          "hex": "#23458C",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "暖金",
+          "hex": "#CBA65E",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "红",
+          "hex": "#C91D22",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见作品商业复制授权。宣传私人定制服务不等于授权复制设计；图中可见品牌标识，未核实品牌合作/授权或原鞋真伪。未联系、未购买。"
+    }
+  },
+  {
+    "id": "v4150-palette-a7b8a08094e7e507",
+    "name": "素材配色｜4色｜白 / 朱红 / 黑 / 暖金",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "白",
+      "朱红",
+      "黑",
+      "暖金"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ad08d02000000001b02ca27",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-4-14",
+        "SS02"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-4-14｜来源SS02；冰激凌莫得感情\nhttps://www.xiaohongshu.com/explore/6ad08d02000000001b02ca27",
+      "evidence": "白＋朱红＋黑＋暖金；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "朱红",
+          "hex": "#C83E30",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "暖金",
+          "hex": "#CBA65E",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "海报自称‘原创设计稿件’并带密集作者水印；未见允许复制或商用的许可。商业参考应联系作者取得特定设计与鞋类用途授权；含现有品牌资产，不代表品牌联名。"
+    }
+  },
+  {
+    "id": "v4150-palette-83d55e9718f29324",
+    "name": "素材配色｜4色｜灰 / 奶油白 / 黑 / 灰粉",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "灰",
+      "奶油白",
+      "黑",
+      "灰粉"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae096e7000000003502357f",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-4-15",
+        "SS03"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-4-15｜来源SS03；青屿设计工作室\nhttps://www.xiaohongshu.com/explore/6ae096e7000000003502357f",
+      "evidence": "灰＋奶油白＋黑＋灰粉（原图另有红/银点缀）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "灰",
+          "hex": "#979B9C",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "奶油白",
+          "hex": "#EFE2C8",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "灰粉",
+          "hex": "#B9A3A5",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见作品复制或商用许可。品牌标识、定制纹样、羊摄影包装可能分别有权利人；标题‘限定’不证明品牌官方发行/联名。未见已获品牌授权证据。"
+    }
+  },
+  {
+    "id": "v4150-palette-c30afad7ced4147b",
+    "name": "素材配色｜4色｜灰白 / 蓝灰 / 棕 / 亮红",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "灰白",
+      "蓝灰",
+      "棕",
+      "亮红"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ac9f0ae000000000a0202b9",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-4-16",
+        "SS05"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-4-16｜来源SS05；行走星球橙小宝\nhttps://www.xiaohongshu.com/explore/6ac9f0ae000000000a0202b9",
+      "evidence": "灰白＋蓝灰＋棕＋亮红（另有暖金）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "灰白",
+          "hex": "#E7E9E8",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "蓝灰",
+          "hex": "#839DAE",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "棕",
+          "hex": "#8B684D",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "亮红",
+          "hex": "#DB3538",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见商业复制许可。原帖明确声明含AI生成内容；作者叙述手绘改造，但未独立证实实际施工或鞋品真实性，不能作为实拍/生产验证。品牌图形及原鞋权利另需核验。"
+    }
+  },
+  {
+    "id": "v4150-palette-17404a6e99140c2b",
+    "name": "素材配色｜4色｜白 / 米沙 / 橙金 / 棕",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "白",
+      "米沙",
+      "橙金",
+      "棕"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6aedd38d000000002b027a29",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS-4-17",
+        "SS06"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS-4-17｜来源SS06；青屿设计工作室\nhttps://www.xiaohongshu.com/explore/6aedd38d000000002b027a29",
+      "evidence": "白＋米沙＋橙金＋棕（原图另有灰绿等）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "米沙",
+          "hex": "#D7C4A4",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "橙金",
+          "hex": "#C48E42",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "棕",
+          "hex": "#8B684D",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "正文谈‘球鞋开源设计’与‘共享创作路径’是理念表达，没有具体授权协议/授权范围，不能视作开放商用许可。鞋、包装、字体、摄影/插画与品牌权利均需分别核验。"
+    }
+  },
+  {
+    "id": "v4150-palette-6e46fba71f029938",
+    "name": "素材配色｜2色｜黑 / 暗红",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "黑",
+      "暗红"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae5769f00000000100131ee",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS08-2-1",
+        "SS08"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS08-2-1｜来源SS08；万木文化传媒\nhttps://www.xiaohongshu.com/explore/6ae5769f00000000100131ee",
+      "evidence": "黑＋暗红（主色提取，另有白与金）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "暗红",
+          "hex": "#8F2430",
+          "percent": 30.0
+        }
+      ],
+      "colorRelation": "2色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见免费商用或改编授权；图内署名时间序章定制设计，与发布账户名称不同，须核对实际设计权属。不代表Nike合作授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-15b6861f34b344f5",
+    "name": "素材配色｜3色｜黑 / 白 / 暗红",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "黑",
+      "白",
+      "暗红"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae5769f00000000100131ee",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS08-3-2",
+        "SS08"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS08-3-2｜来源SS08；万木文化传媒\nhttps://www.xiaohongshu.com/explore/6ae5769f00000000100131ee",
+      "evidence": "黑＋白＋暗红（另有金点缀）；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 70.0
+        },
+        {
+          "role": "辅色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 20.0
+        },
+        {
+          "role": "点缀色",
+          "name": "暗红",
+          "hex": "#8F2430",
+          "percent": 10.0
+        }
+      ],
+      "colorRelation": "3色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见免费商用或改编授权；图内署名时间序章定制设计，与发布账户名称不同，须核对实际设计权属。不代表Nike合作授权。"
+    }
+  },
+  {
+    "id": "v4150-palette-d2e5152af95b1849",
+    "name": "素材配色｜4色｜黑 / 白 / 暗红 / 暖金",
+    "category": "style",
+    "sourceType": "v10_palette_research",
+    "status": "active",
+    "summary": "屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+    "emotion": [],
+    "palette": [
+      "黑",
+      "白",
+      "暗红",
+      "暖金"
+    ],
+    "composition": "颜色关系候选，独立构图",
+    "techniques": [],
+    "cultureElements": [],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "https://www.xiaohongshu.com/explore/6ae5769f00000000100131ee",
+    "observedAt": "2026-11-13",
+    "designDna": {
+      "tier": "season",
+      "aliases": [
+        "PSS08-4-3",
+        "SS08"
+      ],
+      "sourceCategories": [
+        "艺术"
+      ],
+      "season": "羊年／新春／冬季配色研究",
+      "sourceNote": "素材选择表 V10｜PSS08-4-3｜来源SS08；万木文化传媒\nhttps://www.xiaohongshu.com/explore/6ae5769f00000000100131ee",
+      "evidence": "黑＋白＋暗红＋暖金；依据原图目视选色与减色建议；非精确取样，不代表原图完整色数。；屏幕近似配色提案，非原作者色卡；只提炼颜色关系，不使用原图、角色、字标或构图。",
+      "colors": [
+        {
+          "role": "主色",
+          "name": "黑",
+          "hex": "#171717",
+          "percent": 60.0
+        },
+        {
+          "role": "辅色",
+          "name": "白",
+          "hex": "#FFFFFF",
+          "percent": 25.0
+        },
+        {
+          "role": "点缀色",
+          "name": "暗红",
+          "hex": "#8F2430",
+          "percent": 10.0
+        },
+        {
+          "role": "次点缀",
+          "name": "暖金",
+          "hex": "#CBA65E",
+          "percent": 5.0
+        }
+      ],
+      "colorRelation": "4色主辅与点缀层级；面积为建议，并非原作测量",
+      "colorTension": 3,
+      "expression": "颜色关系提案；形状、构图、材质与落位仍由当前已确认任务决定",
+      "logoStrategy": "不提供来源标识或新的标识操作，沿用当前原标权限",
+      "meaning": "用于独立设计的季节配色候选，不是复制来源图案",
+      "transferability": "只提供色种和颜色关系，不附带来源结构、图案或落位权限",
+      "production": "实体色卡与原鞋试样确认，屏幕色不保证实物效果",
+      "commercialTags": [
+        "配色研究",
+        "V10同步"
+      ],
+      "commercialEvidence": "未见免费商用或改编授权；图内署名时间序章定制设计，与发布账户名称不同，须核对实际设计权属。不代表Nike合作授权。"
+    }
+  },
+  {
+    "id": "v4150-motif-horn",
+    "name": "原创符号方向｜吉羊卷角",
+    "category": "culture",
+    "sourceType": "v10_original_symbol_concept",
+    "status": "active",
+    "summary": "意义是吉祥。从季节素材研究中提炼的通用母题，独立创作方向；不是原帖图形或已验证流行榜。禁止复制现成角色、原帖独特构图与字标。",
+    "emotion": [
+      "吉祥"
+    ],
+    "palette": [],
+    "composition": "圆弧粗线与开口负形组织一对不对称的卷角，短圆点形成轻量节拍",
+    "techniques": [
+      "平面手绘构想"
+    ],
+    "cultureElements": [
+      "原创卷角圆弧、开口负形、短点列"
+    ],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-11-13"
+  },
+  {
+    "id": "v4150-motif-wool",
+    "name": "原创符号方向｜云朵羊毛",
+    "category": "culture",
+    "sourceType": "v10_original_symbol_concept",
+    "status": "active",
+    "summary": "意义是温柔。从季节素材研究中提炼的通用母题，独立创作方向；不是原帖图形或已验证流行榜。禁止复制现成角色、原帖独特构图与字标。",
+    "emotion": [
+      "温柔"
+    ],
+    "palette": [],
+    "composition": "圆润大弧与少量实心块形成蓬松节奏，保留清楚负形，不描写真实动物五官",
+    "techniques": [
+      "平面手绘构想"
+    ],
+    "cultureElements": [
+      "原创圆弧云朵、圆点、留白缺口"
+    ],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-11-13"
+  },
+  {
+    "id": "v4150-motif-firework",
+    "name": "原创符号方向｜新岁烟花",
+    "category": "culture",
+    "sourceType": "v10_original_symbol_concept",
+    "status": "active",
+    "summary": "意义是欢庆。从季节素材研究中提炼的通用母题，独立创作方向；不是原帖图形或已验证流行榜。禁止复制现成角色、原帖独特构图与字标。",
+    "emotion": [
+      "欢庆"
+    ],
+    "palette": [],
+    "composition": "粗短放射笔触围绕留白中心疏密排列，主束与小点形成大小反差",
+    "techniques": [
+      "平面手绘构想"
+    ],
+    "cultureElements": [
+      "原创短杠射线、圆点、中心开口"
+    ],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-11-13"
+  },
+  {
+    "id": "v4150-motif-ribbon",
+    "name": "原创符号方向｜礼物弧带",
+    "category": "culture",
+    "sourceType": "v10_original_symbol_concept",
+    "status": "active",
+    "summary": "意义是赠礼。从季节素材研究中提炼的通用母题，独立创作方向；不是原帖图形或已验证流行榜。禁止复制现成角色、原帖独特构图与字标。",
+    "emotion": [
+      "赠礼"
+    ],
+    "palette": [],
+    "composition": "两条圆弧与几何折角构成简化平面礼带，避免细密编结",
+    "techniques": [
+      "平面手绘构想"
+    ],
+    "cultureElements": [
+      "原创弧线、折角、连接节点"
+    ],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-11-13"
+  },
+  {
+    "id": "v4150-motif-snow",
+    "name": "原创符号方向｜冬日冰晶",
+    "category": "culture",
+    "sourceType": "v10_original_symbol_concept",
+    "status": "active",
+    "summary": "意义是清冷。从季节素材研究中提炼的通用母题，独立创作方向；不是原帖图形或已验证流行榜。禁止复制现成角色、原帖独特构图与字标。",
+    "emotion": [
+      "清冷"
+    ],
+    "palette": [],
+    "composition": "少量几何分叉与短杠构成开放冰晶，主节点清楚，外围留白",
+    "techniques": [
+      "平面手绘构想"
+    ],
+    "cultureElements": [
+      "原创几何冰晶、短杠、交点"
+    ],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-11-13"
+  },
+  {
+    "id": "v4150-motif-star",
+    "name": "原创符号方向｜节日星光",
+    "category": "culture",
+    "sourceType": "v10_original_symbol_concept",
+    "status": "active",
+    "summary": "意义是明亮。从季节素材研究中提炼的通用母题，独立创作方向；不是原帖图形或已验证流行榜。禁止复制现成角色、原帖独特构图与字标。",
+    "emotion": [
+      "明亮"
+    ],
+    "palette": [],
+    "composition": "大小不等的四角几何实心块与疏落圆点形成聚散节奏",
+    "techniques": [
+      "平面手绘构想"
+    ],
+    "cultureElements": [
+      "原创四角星实心块、圆点、疏密点阵"
+    ],
+    "materialFit": [],
+    "creativeRisk": 0.5,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-11-13"
+  }
+]

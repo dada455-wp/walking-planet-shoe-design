@@ -1,0 +1,233 @@
+{
+  "baseline": "f99d2dd10c1a137a4647c800dbb9652be90320e8",
+  "cases": [
+    {
+      "id": "default-71",
+      "candidateHash": "3f20331cfa6c827011c46b65828e900f8039dc360312515b368541c8fd49a7fb",
+      "genomeHash": "346d2c18bead223279e3ec6fd2d26d165cab9a0cbe702c3de122dc784f6298cb",
+      "selectedHash": "729997b4850adbd975a21e6826a440ab4fdb2ef489a3fcb7f9828bf5b047e1f0",
+      "draftHashes": [
+        "4315f318ae60cef239c73bff59b277162ddebbba54f6ca3e7d1d904ee1ec4e68",
+        "f84d558f8b0ae7ce35fa8d3dab713f33be1fda1be2f2c91605ebcd1373c67ed3",
+        "d8cb86925e1e4b9c21961284d833799382d8001e06543cc3c2dca951ec76de51",
+        "300a5dc56096ec4ecdb706bfa03d12f9ce58572a0b7315be42acb498ebbe2132",
+        "aef91bde51cfecf8aea697e1b16991b6067aca8d04bfddb8649527924b11e1c8"
+      ],
+      "lengths": [
+        4866,
+        5803,
+        5179,
+        3697,
+        5054
+      ]
+    },
+    {
+      "id": "default-19",
+      "candidateHash": "388a5ff8fda326f14f7bfee67d8914210cff8cc14e22522f69182f82d99be63f",
+      "genomeHash": "68f87b7c647548c21b2234d3d60807ed51254b077572c6c30e95db19fe92915e",
+      "selectedHash": "ce1c58316da9f339dcc98632372ee7caee546a15475fa04f284f9271abc46c00",
+      "draftHashes": [
+        "fccab6f3f223c76bc1bf75ffec1ff2d72c22c7311e25a7ac519fd8c546bcbdcd",
+        "251382e775e272923b8704a154fcbe4b8b4733671c8f0c0810a68f1bf890e838",
+        "3bf26a83e859d91d9d83ac4b49af3aba1d3ff8040f638b2ed34d356deb07e2a0",
+        "ea4da63dc443c1a9ee5a60b6dd099a730e87cb70f5203db2e45fad58659aeb5b",
+        "63f10f16d61bb8153f32670553353ff40009cfbc1d9e3fc9befead507aaf8ca4"
+      ],
+      "lengths": [
+        4750,
+        4107,
+        4582,
+        4527,
+        4222
+      ]
+    },
+    {
+      "id": "upper-heel",
+      "candidateHash": "39e6bce851d24506ebb01a80bd90d6f46cc0c5f7447064b14847e222ee51e5fd",
+      "genomeHash": "8260236b6c67e45bdc31653afd44dcc62ef0e506307e6a1ce538b4a3eb07d8ef",
+      "selectedHash": "b3e7f9b41a217ba2d6c751fcb7c2a7f3a78857000d6cac026afceea71add2177",
+      "draftHashes": [
+        "64e2bd5a31ef676e36e8444c1471c404dc9964321049119cda826f4e8c319bba",
+        "686dd159e295ee67b59c9ba75ea57d82bba26da2cfef7f81c26be40b49cb5765",
+        "b26545e9f791daa0b90f143a1ad985e1e21ab586936315ee324929777cbfcc51"
+      ],
+      "lengths": [
+        4692,
+        5526,
+        5396
+      ]
+    },
+    {
+      "id": "sidewall-only",
+      "candidateHash": "d6039be8ccb9c388eb5883634d5d09165ef3326fd219d87788f61bf40d840657",
+      "genomeHash": "4e897376e1cc222ddb3055a6c9ced864bbed3cd1fed85fb1a71e840b43ddfb01",
+      "selectedHash": "3934040fb05652e2c60997862dd98d193a38a8628289dd2b9f3ace54ab5c267f",
+      "draftHashes": [
+        "69e4aa50dd1f6c06c51b06be14fb4a9c54fffe7d74e88b6cfd357511079aef58",
+        "db755da9968959a48bd346cbce0e5e3fc411f6927dd55eeb2fff77735889a975",
+        "c52099f9cc6ea0adf6b3ab2105cf708967e8a2edc4e50b6443bcb19c13e62859"
+      ],
+      "lengths": [
+        4276,
+        4425,
+        5273
+      ]
+    },
+    {
+      "id": "mixed-material",
+      "candidateHash": "457e0d0a3f45bf2fc2ec5ddda26f3629338a6530ee7559bd29f193504c62dc26",
+      "genomeHash": "5100665331c30daba4b7f648034b5fa75789acb0272ef20bbc8880fd1bd7eed8",
+      "selectedHash": "7d40be4abd1082eded9dd70604c0fdc6eb658cf8ba95a5d90508be102b677b19",
+      "draftHashes": [
+        "a52a6f7c82cfa6b39b39254fb8f63921587557afc7dcf2811775aad3f258de35",
+        "37e6b8cbcaefebea9078eeda20add032999131e16b8e6dfc207c4eecf965db5e",
+        "9d61b102c30ed7019a5eb3f44792ad7609834ac2df37a22920d65899ca35c5f9"
+      ],
+      "lengths": [
+        4514,
+        4615,
+        3837
+      ]
+    },
+    {
+      "id": "rich-blue-loops",
+      "error": "本稿完整设计关系超过安全请求长度，请减少同次独立要求后重试；系统不会截掉区域颜色或保护合同，本次尚未调用生图。",
+      "candidateHash": "45cbae889c05a144767e981ded260d971e3dafb81f0ca2f6bf337aa3be05e291",
+      "genomeHash": "6723e72e3596850f229d0771d6724f3d3ed62db3aace2b668158a936ff557d82",
+      "selectedHash": "d3aa3dc792e80afad0b0066cd09a137628832a2cc70a56ff4e745fbe21129b83",
+      "draftHashes": [],
+      "lengths": []
+    },
+    {
+      "id": "comic-original",
+      "candidateHash": "a4586204f12eec8877b46416f5417993fc76ea6d24503c3059e778cfe8b93508",
+      "genomeHash": "08024c5ee6d6fd95a6c000ab63b92d6acee0058509a5cc2fb71169db4f8cacaf",
+      "selectedHash": "3c530ecf385c52550dbbd4c828dd32b2f6fd5c9ed60ac0e1babf7541e331b33a",
+      "draftHashes": [
+        "8e88d4b4f797a5020436820270ea656703894352d0934d4bcc2baceb4105975c",
+        "d3d50ed5c19c38c108c04588de13105aae595537f662d3150d9fcaeafae530cb",
+        "f3957145f223b15b03c068ab5c17af96e37d049d8fc3c1b533dd544b37ff16c3"
+      ],
+      "lengths": [
+        4834,
+        4095,
+        4624
+      ]
+    },
+    {
+      "id": "comic-new-ground",
+      "candidateHash": "d3214d720d9f1484d4645833d43e91a08d3c8cbf5ffe55f9bc6139e5cb7bba09",
+      "genomeHash": "e0d6649cfff2340e24a04e711accde60bd4c7fba81e182aa69b4415fbd49920b",
+      "selectedHash": "a173f9a2b823491393f1272d53a3c314bf18a4d6a0811b6599fdd3004641ade7",
+      "draftHashes": [
+        "b797e818a6d89b9d895bc0c18c13ed161633ff10163bf1229a376557bb2c97ef",
+        "6f0e057486810afad7860e8fcdc9df12e6577f3a79c3a2987069f863e3a1bc5e",
+        "156225f9baa56f14a29647caa996f73724651c60f24d4357a5688ad027477720"
+      ],
+      "lengths": [
+        4923,
+        5591,
+        5882
+      ]
+    },
+    {
+      "id": "pixel-main",
+      "candidateHash": "063faf344e211b8b5df5950a5f1eb370bd919079e5e31cf4ff781add8eb174cb",
+      "genomeHash": "008bc36a85b3ebeab4a23454ccf49c60c40a76faeef4745cbaf2efc90b4e00ab",
+      "selectedHash": "c6d82df1bca5a5e8ab59fcb2c7d45666fec9f66a3e76d848d1cfa345d0c35587",
+      "draftHashes": [
+        "ed673c5488a4833ce409a927322c9a26339bc08a6d931de3917eca9acd32c9fb",
+        "49ddc0f1be8c0168c06f0f6053c8656d58360a6471454449697ae855c8263bd9",
+        "b901667c0b2b266a8710dcbcace055c02a2dcc2ad6088219b2c93e2636dfbb22"
+      ],
+      "lengths": [
+        4804,
+        5267,
+        5101
+      ]
+    },
+    {
+      "id": "pixel-detail",
+      "candidateHash": "71876fb459bd3677187092398df77d71562e14c7508fb0cfc476c29098c13f3d",
+      "genomeHash": "07da3f8051bb7fa74b2d0871a8efe167eb30c2ab933730fa8be52227b4a4679f",
+      "selectedHash": "900e4c902f770ffeb031fafe3bb952c7416e2ca902bb515351dd50ad2f0ae806",
+      "draftHashes": [
+        "9c0d7f5029c531873f486326c3a663add6b87122353cbb0c6d3197ebd57106f5",
+        "42e4353e52c1afd3d46786dd8297656fd6b9398f7c3c43254c74be3d66d1e05d",
+        "67d23b8bc83cb8e8f7f5a92f96d6a776c1e543bcd83dd8d58646b6e286ada4c4"
+      ],
+      "lengths": [
+        5199,
+        5087,
+        5084
+      ]
+    },
+    {
+      "id": "heel-only",
+      "candidateHash": "8be1ef929a5cc7fc35ec1158b3d3dd6720e4bddc59a03da1e5fa115c9dc3c989",
+      "genomeHash": "e5f2b2d7d1d7a879d821dd6635808da5477023480b4cfd9cf3497320727db23c",
+      "selectedHash": "91d8b8987b53e274a8fc4621667ed75fef7cbb722d8be5a923319951854bbcc4",
+      "draftHashes": [
+        "fbd86e95428796c8b6c0f8f98af23edd59dcca792bc0d3eda404ac3eb92d2a61",
+        "73f2bc27702e3c9b2e8bac33598e662381bca81cac47d0e486d18762bbc6a7da",
+        "d91e640de908beba6bce3774243cdf9165fbf097c2b9de0b5906d268e415e9d1"
+      ],
+      "lengths": [
+        4539,
+        4484,
+        4602
+      ]
+    },
+    {
+      "id": "lace-only",
+      "candidateHash": "537f880189cf125dcb564cdf777a5fe225275cfb78d31e547f9dc2c600993c6b",
+      "genomeHash": "0978989f2a40af60a61c1b3a28157549debc3b4ddd5bb5329a42f5ce68c73435",
+      "selectedHash": "189b294093d61b154ba67e2c40eda5c1498a6396cf11eae3c7bdd3de4532afe8",
+      "draftHashes": [
+        "df6773ddc0fae9aff2002df7ab64b7028034adbc61d95a11e22615ada4f1d78f",
+        "424580657a6e74feab6c8b3b6cc24fd79219a9c0836a3def4109d26f12f29727",
+        "56af126dde4b9eeb36623e34c30142cefbe2689f153cd56c41cd9c20ab50b06b"
+      ],
+      "lengths": [
+        2393,
+        2400,
+        2399
+      ]
+    }
+  ],
+  "protectedFiles": {
+    "app/api/design/route.ts": "4035db33caa66b48eb7d49f6b3be24ae72de1675cf5cf7e665f248edbd0b38a6",
+    "lib/design-views.ts": "3e05473b0881f5dcadcfd1b52ccc59ff36d66837a93fc9de417b2cf9b68011df",
+    "lib/lace-design.ts": "79f5df5519ecd539da007dd5145acbdb1122f71020dd20e225eb534c7fcdd700",
+    "lib/lace-entity-plan.ts": "c95cdb143306b62a8318ebfdb2609edb21b44485f1485387d78a38765ae8ad92",
+    "lib/lace-design-need.ts": "2b32b1fda1f77bade38e6682a875523689097a48df9e09cd3317f1bfa9d148ea",
+    "lib/lace-hole-intent.ts": "edd2f08904ff71454cdd646fe386be4cddd7cf825c57ac277c173cda7da0335e",
+    "lib/automatic-design-mix.ts": "4bb536b772d5307c2a402a61ee1c6398c3be29b352435f8dbb8ad129b7ab1640",
+    "lib/design-genome.ts": "73350ba120ca420339769a36c40bdf87f37b00cc37da2af56cf727ca4793f792",
+    "lib/design-intent-contract.ts": "507eb123c0a3b60a312be6813e30986ac84178139025df0f188bbca98206b059",
+    "lib/body-surface-execution.ts": "8339107b820d5df103fc8b6d63de456e17d1c0bd6c0ace19c37bdb8abed66ff0",
+    "lib/selected-surface-participation.ts": "a2fa50105f37e9b64add07bbd9cab6c9b30dc12b6f6427aeda657d0736a6d2bd",
+    "lib/design-rule-policy.ts": "1ac9478816fd90f9b7b3593a6d2d7e7aed228aa17fe6a3becf5ff9480e743f74",
+    "lib/design-reference-program.ts": "813c333caf8018cfe06bdd44fbc61a86ade666997df9487d82e9283d8d66f351",
+    "lib/reference-programs-v421.json": "a62e445a97789fcb10c561163df3664f67d0dcd09a611ab3d82b397372b3e2dc",
+    "lib/design-body-plan.ts": "6feef65163180715e9d95dcc19940e439f81f8c69b368deaade7cfe116c60a14",
+    "lib/color-dna.ts": "fb4e1bdebfdbaab2f619e0a9c124144ce736b638c915ea8ba05d2b7e8355419d",
+    "lib/original-detail-review.ts": "91da6a189bba581aa6719dc547d60c1aff80d176414a51ff78fa055cc64315bc"
+  },
+  "unchangedFunctions": {
+    "app/page.tsx": {
+      "draftStyleDirective": "655ed0ca0825999f72d05419d410316f8241e5a0abf9399fe95c885088a24dab",
+      "startDesign": "a09c370152c3b6cf48dff4809a94c6a9ea05990f450e65386694314d02c063c7",
+      "retryDraftMaster": "e6a4cfa4534c6ec00a6f60224fc37de0da30a658693b3975995456962c94f27d",
+      "generateBatch": "b2d253b88013b1cc7ae88bdcefff861220483ee86a089b7acd23b96f6e5245c1",
+      "restorePreviousMasterRevision": "d37fdb5a70fc22088c6ab9162c1e202f174bccfd6b3a58862f389c022e8f9f04",
+      "regenerateViews": "a1ef230a4a6baf31b594a2d50a617ad9ba3f3836252b5f22b2b978871c725614",
+      "regenerateViewsUnlocked": "92204d851ee703483efdb1028a51cfd4eb27c9a4f1fc94143738891c6a558513"
+    },
+    "lib/design-hypothesis.ts": {
+      "resolveIntentScope": "0749131140086a3903d43b1e2081dfa55a6328db719d2cbcd407a9e0a476adb2",
+      "buildShoeDesignBrief": "9cd9bb1da47b6696a97d49b7ad1162b6b7e0ac9d2f66470fa29007d1d10b228c",
+      "buildCoherentDesignCandidates": "8264aae8da686e8de8114d8750b210e372bde16c3a58410a23af337d826b9a72"
+    }
+  }
+}

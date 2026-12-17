@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildBatchStylePlan, buildBatchSupportingStylePlan, decideOptionalStyleSymbol, designEmergenceAxes, designStyleThemes, gothicMotifLibrary, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleExpressionDna, styleNamesAreCompatible, styleReferenceDna } from '../lib/design-style-themes.ts';
+import { buildBatchStylePlan, buildBatchSupportingStylePlan, decideOptionalStyleSymbol, designCreationMode, designEmergenceAxes, designStyleThemes, gothicMotifLibrary, pickDesignEmergenceAxis, pickOptionalGothicMotif, styleExpressionDna, styleExpressionDnaLibrary, styleNamesAreCompatible, styleReferenceDna } from '../lib/design-style-themes.ts';
 
 const cyclingRandom = () => {
   let value = 0;
@@ -27,9 +27,12 @@ test('the requested style library is complete, actionable and assigned with cont
   assert.match(styleReferenceDna('废土'), /不规则补丁式层级/);
   assert.match(styleReferenceDna('幻彩'), /紫蓝青变彩路径/);
   assert.equal(styleReferenceDna('未收录风格'), '');
-  for (const style of ['涂鸦','亚文化','丧系','日系','美式','街头','工业','重金属']) {
+  assert.equal(Object.keys(styleExpressionDnaLibrary).length, requested.length);
+  assert.deepEqual(new Set(Object.keys(styleExpressionDnaLibrary)), new Set(requested));
+  for (const style of requested) {
     const dna = styleExpressionDna(style);
     assert.ok(dna?.meaning && dna.fixedForms && dna.symbolRule, style);
+    assert.ok(dna.fixedForms.length >= 35, `${style} needs a developed form grammar`);
   }
   assert.match(styleExpressionDna('重金属').symbolRule, /禁止乐队 Logo/);
   assert.match(styleExpressionDna('丧系').symbolRule, /不出现自伤/);
@@ -42,13 +45,28 @@ test('automatic style planning is independent from the nine legacy parent famili
   assert.ok(styles.some(item => ['波西米亚风','朋克','哥特','涂鸦','二次元','国风','泼墨','街头','浪漫','繁花','亚文化','重金属'].includes(item.name)));
 });
 
-test('each batch randomizes two to four pairwise-compatible styles with clear hierarchy', () => {
+test('each draft uses one primary style and zero to two mutually compatible supports', () => {
   const primaries = designStyleThemes.filter(style => ['甜美', '朋克', '山系', '街头', '国风', '甜酷', '日系', '机能'].includes(style.name));
   const plan = buildBatchSupportingStylePlan(primaries, cyclingRandom());
   assert.equal(plan.length, primaries.length);
-  assert.deepEqual(new Set(plan.slice(0, 3).map(styles => styles.length)), new Set([1, 2, 3]));
-  assert.ok(plan.every((styles, index) => styles.length >= 1 && styles.length <= 3 && styles.every(style => style.name !== primaries[index].name && styleNamesAreCompatible(style.name, primaries[index].name))));
+  assert.ok(plan.some(styles => styles.length === 0));
+  assert.ok(plan.some(styles => styles.length === 1));
+  assert.ok(plan.some(styles => styles.length === 2));
+  assert.ok(plan.every(styles => styles.length <= 2));
+  assert.ok(plan.every((styles, index) => styles.every(style => style.name !== primaries[index].name && styleNamesAreCompatible(style.name, primaries[index].name))));
   assert.ok(plan.every(styles => styles.every((style, index) => styles.slice(index + 1).every(other => styleNamesAreCompatible(style.name, other.name)))));
+});
+
+
+test('long-term usage counts keep saturated style pools balanced', () => {
+  const usage = new Map(designStyleThemes.map(style => [style.name, 8]));
+  usage.set('重金属', 1);
+  const [next] = buildBatchStylePlan(1, cyclingRandom(), usage);
+  assert.equal(next.name, '重金属');
+});
+
+test('approved lineage leads four drafts and one draft evolves openly', () => {
+  assert.deepEqual(Array.from({ length: 5 }, (_, index) => designCreationMode(index)), ['anchored', 'anchored', 'anchored', 'anchored', 'open']);
 });
 
 test('Gothic is a color-open form language with optional simple abstract symbols', () => {
@@ -73,25 +91,31 @@ test('styles lead with coordinated color systems and symbols follow the interven
   assert.match(mountain.forbidden, /禁止画山峰、山脉、等高线、地貌/);
   assert.doesNotMatch(mountain.visualLanguage, /地形层级|户外路径/);
   assert.equal(decideOptionalStyleSymbol('none', () => 0).enabled, false);
-  assert.equal(decideOptionalStyleSymbol('optional', () => 0).enabled, false);
-  const enabled = decideOptionalStyleSymbol('required', () => 0);
+  assert.equal(decideOptionalStyleSymbol('optional', () => 1).enabled, false);
+  assert.equal(decideOptionalStyleSymbol('optional', () => 0, ['街头']).enabled, true);
+  assert.match(decideOptionalStyleSymbol('optional', () => 0, ['街头']).instruction, /必须实际画出/);
+  const enabled = decideOptionalStyleSymbol('required', () => 0, ['涂鸦']);
   assert.equal(enabled.enabled, true);
-  assert.match(enabled.instruction, /必须使用一组原创/);
+  assert.match(enabled.instruction, /符号场/);
+  assert.match(enabled.instruction, /街头原创徽记语言/);
+  assert.match(enabled.instruction, /不以字母、数字、箭头或细线代替徽记/);
+  const dark = decideOptionalStyleSymbol('required', () => 0, ['暗黑']);
+  assert.match(dark.instruction, /骷髅、刀片轮廓或拳套徽记/);
 });
 
-test('generation sets the primary style and emotion before compatible supporting styles and color', () => {
+test('generation keeps forty styles distinct, combines one to three compatible styles, and unlocks reference, composition and color', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   const migration = readFileSync(new URL('../drizzle/0015_v248_curated_style_reference_dna.sql', import.meta.url), 'utf8');
-  assert.match(page, /const recentlyUsedStyles = new Set/);
-  assert.match(page, /const stylePlan = buildBatchStylePlan\(count, randomIndex, recentlyUsedStyles\)/);
-  assert.match(page, /const supportingStylePlan = buildBatchSupportingStylePlan\(stylePlan, randomIndex\)/);
-  assert.match(page, /stylePlan\[index\]/);
+  assert.match(page, /const stylePool = buildBatchStylePlan\(candidateCount, randomIndex\)/);
+  assert.match(page, /buildBatchSupportingStylePlan\(stylePool, randomIndex\)/);
+  assert.match(page, /candidateStyles\[genome\.index\]/);
   assert.match(page, /认证风格/);
-  assert.match(page, /参考=\$\{reference\.name\}/);
-  assert.match(page, /const colorPlan = buildBatchColorPlan\(stylePlan, baseTone, randomIndex, inspirationLibrary, recentlyUsedColorSources, supportingStylePlan\.map\(styles => styles\.map\(style => style\.name\)\), recentlyUsedColorFamilies\)/);
-  assert.match(page, /const compositionPlan = buildBatchCompositionPlan\(count, randomIndex, recentlyUsedCompositions, stylePlan\.map\(style => style\.name\)\)/);
-  assert.match(page, /const visualReferencePlan = buildBatchReferencePlan\(inspirationLibrary, count, randomIndex, recentlyUsedReferenceKeys, stylePlan\.map\(style => style\.name\)\)/);
-  assert.match(page, /主设计动作=/);
+  assert.match(page, /主风格“\$\{theme\?\.name/);
+  assert.match(page, /整双鞋共1—3种相容风格/);
+  assert.match(page, /compositions: designCompositionIdentities/);
+  assert.match(page, /const referencePool = buildBatchReferencePlan\(inspirationLibrary, candidateCount, randomIndex, new Set\(\), \[\]\)/);
+  assert.match(page, /colors: colorPool, references: referencePool/);
+  assert.match(page, /单一构图=\$\{compositionIdentity\.name\}/);
   assert.doesNotMatch(page, /rawColorReferencePlan|assignedColorReference|colorReferencePlan/);
   assert.match(page, /compactColorDnaPrompt/);
   assert.doesNotMatch(page, /const compatibleReferences =/);
@@ -100,14 +124,21 @@ test('generation sets the primary style and emotion before compatible supporting
   assert.match(page, /设计名称/);
   assert.match(page, /设计风格/);
   assert.match(page, /artisticNamesByStyle/);
-  assert.match(page, /artisticNameFinishes/);
+  assert.match(page, /温柔有刃/);
+  assert.match(page, /向荒野生长/);
+  assert.match(page, /允许慢一点/);
+  assert.match(page, /为热爱轰鸣/);
+  assert.match(page, /buildDistinctDesignName/);
+  assert.match(page, /usedNames/);
   assert.doesNotMatch(page, /nameStarts|nameEnds/);
-  assert.match(page, /任务顺序=材质边界→风格意义→构图→配色→辅助风格→可选细节→制作转译/);
-  assert.match(page, /远看有记忆点，中距离有构图与颜色关系，近看细节来自真实结构/);
-  assert.match(page, /主风格=.*意义=/);
-  assert.match(page, /亮点必须来自风格意义形成的设计巧思/);
-  assert.match(page, /多风格真实融合/);
-  assert.match(page, /来源=\$\{source}/);
+  assert.doesNotMatch(page, /主风格只调节情绪与边缘气质，不另起形态、构图或工艺/);
+  assert.doesNotMatch(page, /referenceLeads\s*\? \[\]/);
+  assert.match(page, /主风格“\$\{theme\?\.name.*意义=\$\{fixedStyleExpression\?\.meaning/s);
+  assert.match(page, /辅助风格：/);
+  assert.match(page, /只贡献\$\{role\.name\}/);
+  assert.match(page, /形态=\$\{fixedStyleExpression\?\.fixedForms/);
+  assert.match(page, /整双鞋共1—3种相容风格/);
+  assert.match(page, /辅助风格各自只贡献一种从属特征/);
   assert.equal(designEmergenceAxes.length, 6);
   assert.equal(pickDesignEmergenceAxis(() => 5).name, '意义转译');
   assert.match(migration, /V2\.48 五十一组原鞋到成品参考提炼规则/);

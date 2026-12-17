@@ -1,0 +1,138 @@
+{
+  "case_count": 10,
+  "image_count": 14,
+  "unique_native_hashes": 14,
+  "ids": [
+    "XHS6-001",
+    "XHS6-003",
+    "XHS6-004",
+    "XHS6-005",
+    "XHS6-006",
+    "XHS7-001",
+    "XHS7-002",
+    "XHS7-003",
+    "XHS7-004",
+    "XHS7-005"
+  ],
+  "candidate_XHS6_002_excluded": true,
+  "video_leads_count": 2,
+  "proposed_method_count": 10,
+  "divergence_axes_count": 30,
+  "visual_review": "All14 original photos independently viewed by workbook author; all10 main rows and10method rows rendered and visually reviewed. Parent package preparer also reviewed14 photos in contact sheets.",
+  "original_files_unchanged": true,
+  "images": [
+    {
+      "path": "images/XHS6-001.webp",
+      "sha256": "5fd1f3435c07971385c2d3f69abbf16af510c4258b9a9902f335f2a0336bb71a",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 253694,
+      "usage": "source_reference_display_only"
+    },
+    {
+      "path": "images/XHS6-003.webp",
+      "sha256": "4598fdd852f75617c7cbba382e6cfdad7f1e2c608587784d380e0ad84c44d824",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 221690,
+      "usage": "source_reference_display_only"
+    },
+    {
+      "path": "images/XHS6-004b.webp",
+      "sha256": "02a5086ec36c15f378e47f1e39f11ac6c30d57beb3dee41c69714065139ff671",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 264862,
+      "usage": "source_reference_display_only"
+    },
+    {
+      "path": "images/XHS6-004.webp",
+      "sha256": "359bcb62e5f5d39d89cca5ae397c61d18fc35736a7b5a1105144fde382b745a6",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 209362,
+      "usage": "source_reference_display_only"
+    },
+    {
+      "path": "images/XHS6-005.webp",
+      "sha256": "0d13f38e28b7ee1f67b7bda704e3e16a0ed47cb03b2701152e007440bbdd8863",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 141992,
+      "usage": "source_reference_display_only"
+    },
+    {
+      "path": "images/XHS6-006.webp",
+      "sha256": "5783bbbdd848df977faba4d7a122caa753a4fd3453ebfd1c2f864366dcbf6901",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 490160,
+      "usage": "source_reference_display_only"
+    },
+    {
+      "path": "images/XHS7-001.webp",
+      "sha256": "4dc1cdaf42a055a9f28a76ae8d2241dc9d99ebfd096b6664fbad2d3ba84002b3",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 139870,
+      "usage": "source_reference_display_only"
+    },
+    {
+      "path": "images/XHS7-001b.webp",
+      "sha256": "443ddcebf705181873d56f986e41b8310db76163d2dd75add02427139f9efc71",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 131942,
+      "usage": "source_reference_display_only"
+    },
+    {
+      "path": "images/XHS7-002c.webp",
+      "sha256": "7556b4845445b515f16d1ffc2d114d93612b9bee29c9f8fe28ef51e9fb7f57eb",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 181044,
+      "usage": "source_reference_display_only"
+    },
+    {
+      "path": "images/XHS7-002b.webp",
+      "sha256": "676997f5fa3e98597dd6d7ae4c6263e291173d855697a1a8ad9f6ec4fcc745fb",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 360290,
+      "usage": "source_reference_display_only"
+    },
+    {
+      "path": "images/XHS7-003.webp",
+      "sha256": "b7839a20ec44053b9ada3afe16c07a048a89ffa817fb9d7f023505120b3ca3df",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 180806,
+      "usage": "source_reference_display_only"
+    },
+    {
+      "path": "images/XHS7-004.webp",
+      "sha256": "023ab83feade040c1ed79b0e4e8712d78c03224075bd953284804ddf5b570807",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 338570,
+      "usage": "source_reference_display_only"
+    },
+    {
+      "path": "images/XHS7-005b.webp",
+      "sha256": "45e64d710ec183953b147425b23456fc66dd18f0c130832a336ea7fc1cb8bc31",
+      "width": 1440,
+      "height": 1080,
+      "bytes": 321166,
+      "usage": "source_reference_display_only"
+    },
+    {
+      "path": "images/XHS7-005.webp",
+      "sha256": "b035842ac4d94f61b9fbdc9001d1b76dcda5adb7babcdffdf81b12d017635dd3",
+      "width": 1080,
+      "height": 1295,
+      "bytes": 298472,
+      "usage": "source_reference_display_only"
+    }
+  ],
+  "package_scope": "Lean integration package:14native originals+manifest+README+audit; unifiedXLSX/HTML delivered separately dueChatGPT file size limit."
+}

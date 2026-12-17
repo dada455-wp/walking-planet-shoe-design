@@ -1,3 +1,5 @@
+import * as rulebook from '../lib/sneaker-rulebook.ts';
+globalThis.__rulebook=rulebook;
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -12,6 +14,8 @@ async function load(path, replacements = {}) {
 }
 
 globalThis.__libraryDna = await load('lib/library-dna.ts');
+globalThis.__designRulePolicy = await load('lib/design-rule-policy.ts', {"export {lockedLiveRuleReferences} from './sneaker-rulebook.ts';": 'export const lockedLiveRuleReferences=globalThis.__rulebook.lockedLiveRuleReferences;'});
+globalThis.__referenceCSeeds = JSON.parse(readFileSync(new URL('../lib/reference-c-seeds.json', import.meta.url), 'utf8'));
 const core = await load('lib/design-dna.ts', { "import { parseDesignDna, sourceCategories, type DesignDna, type RegionStrategy } from './library-dna';": 'const {parseDesignDna,sourceCategories}=globalThis.__libraryDna;' });
 const client = await load('lib/library-client.ts');
 globalThis.__dnaCore = core;
@@ -22,6 +26,8 @@ const dbModule = await load('lib/library-db.ts', {
 });
 globalThis.__dnaDb = dbModule;
 const fakeImports = {
+  "import {SNEAKER_RULEBOOK_VERSION} from '@/lib/sneaker-rulebook';": 'const {SNEAKER_RULEBOOK_VERSION}=globalThis.__rulebook;',
+  "import {lockedLibraryRuleMutation,LOCKED_RULE_MUTATION_MESSAGE} from '@/lib/sneaker-rulebook';": 'const {lockedLibraryRuleMutation,LOCKED_RULE_MUTATION_MESSAGE}=globalThis.__rulebook;',
   "import { libraryDb } from '@/lib/library-db';": 'const {libraryDb}=globalThis.__dnaDb;',
   "import { requireInternalAdmin } from '@/lib/internal-auth';": 'const requireInternalAdmin = async () => globalThis.__dnaFixture.denied ? {response: Response.json({error:"denied"},{status:403})} : {};',
   "import { projectDesignDNA, type PhotoSignals } from '@/lib/design-dna';": 'const {projectDesignDNA}=globalThis.__dnaCore;',
@@ -32,9 +38,15 @@ const intake = await load('app/api/library/intakes/route.ts', {
   "import { libraryAssets, libraryDb } from '@/lib/library-db';": 'const {libraryDb,libraryAssets}=globalThis.__dnaDb;',
 });
 const library = await load('app/api/library/route.ts', {
+  "import {lockedLibraryRuleMutation,LOCKED_RULE_MUTATION_MESSAGE} from '@/lib/sneaker-rulebook';": 'const {lockedLibraryRuleMutation,LOCKED_RULE_MUTATION_MESSAGE}=globalThis.__rulebook;',
   "import { parseDesignDna } from '@/lib/library-dna';": 'const {parseDesignDna}=globalThis.__libraryDna;',
   "import {\n  libraryAssets,\n  libraryDb,\n  parseList,\n  rowToEntry,\n  type LibraryEntry,\n} from '@/lib/library-db';": 'const {libraryAssets,libraryDb,parseList,rowToEntry}=globalThis.__dnaDb;',
-  "import { requireInternalAdmin, requireInternalUser } from '@/lib/internal-auth';": 'const requireInternalAdmin = async () => ({}); const requireInternalUser = requireInternalAdmin;',
+  "import { requireInternalAdmin, requireInternalUser } from '@/lib/internal-auth';": 'const requireInternalAdmin = async () => ({user:{id: "test-admin", role: "admin"}}); const requireInternalUser = requireInternalAdmin;',
+  "import referenceCSeeds from '@/lib/reference-c-seeds.json';": 'const referenceCSeeds=globalThis.__referenceCSeeds;',
+  "import styleCases from '@/lib/style-cases-v4168.json';": "const styleCases="+readFileSync(new URL("../lib/style-cases-v4168.json",import.meta.url),"utf8")+";",
+  "import inspirationV10Seeds from '@/lib/inspiration-v10-seeds.json';": 'const inspirationV10Seeds='+readFileSync(new URL('../lib/inspiration-v10-seeds.json',import.meta.url),'utf8')+';',
+  "import referenceDSeeds from '@/lib/reference-d-seeds.json';": 'const referenceDSeeds='+readFileSync(new URL('../lib/reference-d-seeds.json',import.meta.url),'utf8')+';',
+  "import { designRuleSupersedence, SUPERSEDED_DESIGN_RULE_IDS } from '@/lib/design-rule-policy';": 'const {designRuleSupersedence,SUPERSEDED_DESIGN_RULE_IDS}=globalThis.__designRulePolicy;',
 });
 
 const structuredDna = {
@@ -48,13 +60,13 @@ const structuredDna = {
   commercialTags: ['冷暖对比'], commercialEvidence: '未验证销售表现。',
 };
 const upstreamDNA = { isUsableReference: true, isShoe: true, referenceType: 'shoe', summary: '冷暖分区与后跟焦点', confidence: 'high', observedChanges: ['外侧后跟增加橙色'], boundaries: ['原图观察：外侧皮面分色', '网站可用范围：仅外侧，保留鞋舌内里网面'], palette: ['灰蓝主色约70%', '橙色强调约10%'], composition: '后重前轻，原鞋留白', techniques: ['推断：皮面遮罩喷色'], materialFit: ['皮革'], emotion: ['推断：活力'], cultureElements: [], meaning: '未发现明确文化意义', reusablePatterns: ['暖色焦点与冷色基底形成比例关系'], avoidCopying: ['不复制品牌标识', '不改变鞋头正面'], uncertainties: ['光照可能影响色相判断'], designDna: structuredDna };
-const regionIds = ['toe', 'forefoot', 'midfoot', 'quarter', 'heel', 'sole'];
+const regionIds = ['toe', 'forefoot', 'midfoot', 'quarter', 'heel', 'sidewall', 'sole'];
 const group = (colors, brightness, saturation, contrast, candidate = 'balanced') => ({
   colors, brightness, saturation, contrast,
   regions: regionIds.map((region, index) => ({
     region,
     colors: [{ hex: colors[Math.min(index, colors.length - 1)].hex, percent: 100 }],
-    coverage: [13, 18, 25, 19, 15, 10][index],
+    coverage: [13, 18, 25, 19, 15, 10, 7][index],
     brightness: Math.max(0, brightness - index * .025),
     saturation,
     contrast: Math.min(1, contrast + index * .025),
@@ -127,22 +139,32 @@ afterEach(() => {
   fixture.sqlite.close();
 });
 
-test('V2.37 strap rule supersedes the permissive strap rule without deleting prior entries', () => {
+test('library read self-heals the 12 C reference records when deployment migrations were skipped', async () => {
+  fixture.sqlite.exec("DELETE FROM design_library_entries WHERE source_type='user_curated_c_43'");
+  assert.equal(fixture.sqlite.prepare("SELECT count(*) AS count FROM design_library_entries WHERE source_type='user_curated_c_43'").get().count, 0);
+  const response = await library.GET(new Request('https://site.test/api/library'));
+  assert.equal(response.status, 200);
+  assert.equal(fixture.sqlite.prepare("SELECT count(*) AS count FROM design_library_entries WHERE source_type='user_curated_c_43'").get().count, 12);
+});
+
+test('V3.47 archives all strap permissions and activates a no-added-straps rule', () => {
   const previous = fixture.sqlite.prepare("SELECT * FROM design_library_entries WHERE id='rule-v236-outer-upper-logo-toe'").get();
   const rule = fixture.sqlite.prepare("SELECT * FROM design_library_entries WHERE id='rule-v237-strap-eligibility'").get();
+  const current = fixture.sqlite.prepare("SELECT * FROM design_library_entries WHERE id='rule-v347-no-added-straps'").get();
   assert.equal(previous.status, 'archived');
-  assert.equal(rule.status, 'active');
-  assert.equal(rule.category, 'rule');
-  for (const phrase of ['高帮', '厚底', '鞋底大纹路', '连续深凹槽', '任一条件缺失', '包绕鞋整体前半部分', '不能悬空经过接地纹路', '内侧除同一绑带外保持上传原图']) assert.ok(rule.summary.includes(phrase), phrase);
+  assert.equal(rule.status, 'archived');
+  assert.equal(current.status, 'active');
+  assert.equal(current.category, 'rule');
+  for (const phrase of ['取消新增绑带能力', '任何鞋型', '不得生成', '原鞋不存在的绑带', '二维色带', '不得改变鞋体结构']) assert.ok(current.summary.includes(phrase), phrase);
   assert.ok(fixture.sqlite.prepare("SELECT count(*) AS count FROM design_library_entries WHERE id <> 'rule-v237-strap-eligibility'").get().count >= 30);
 });
 
-test('strap photo prefilter requires high-top, thick sole and large tread together', () => {
+test('strap photo prefilter remains disabled for every shoe structure', () => {
   const eligible = group([{ hex: '#334455', percent: 100 }], .4, .3, .5, 'high_top');
   const sole = eligible.regions.find(item => item.region === 'sole');
   sole.coverage = 16; sole.edgeDensity = .24; sole.contrast = .45;
-  assert.equal(core.strapPhotoPrefilter(eligible).eligible, true);
-  assert.match(core.strapPhotoPrefilter(eligible).note, /仍须从五视角确认.*连续凹槽/);
+  assert.equal(core.strapPhotoPrefilter(eligible).eligible, false);
+  assert.match(core.strapPhotoPrefilter(eligible).note, /照片粗筛不自动授权新增结构绑带/);
   for (const change of [
     signal => { signal.silhouette.candidate = 'balanced'; },
     signal => { signal.regions.find(item => item.region === 'sole').coverage = 10; },
@@ -174,9 +196,9 @@ test('paired upload → project analysis → atomic activation → fresh library
   const entry = result.entries.find((value) => value.id === id);
   assert.equal(entry.status, 'active');
   assert.equal(entry.analysis.status, 'completed');
-  assert.equal(entry.analysis.dna.version, 3);
-  assert.equal(entry.analysis.dna.regionAnalysis.length, 6);
-  assert.equal(entry.designDna.regionStrategies.length, 6);
+  assert.equal(entry.analysis.dna.version, 5);
+  assert.equal(entry.analysis.dna.regionAnalysis.length, 7);
+  assert.equal(entry.designDna.regionStrategies.length, 7);
   assert.equal(entry.designDna.colors.reduce((sum, color) => sum + color.percent, 0), 100);
   assert.deepEqual(entry.designDna.sourceCategories, ['鞋类']);
   assert.match(entry.designDna.evidence, /本项目直接读取/);
@@ -227,8 +249,8 @@ test('completed V2 records are upgraded to visual-technique DNA', async () => {
   fixture.sqlite.prepare("UPDATE design_reference_intakes SET status='completed', analysis_json='{\"version\":2}' WHERE entry_id=?").run(id);
   assert.equal((await events(await analyze.POST(request(id)))).at(-1).ok, true);
   const dna = JSON.parse(fixture.sqlite.prepare('SELECT analysis_json FROM design_reference_intakes WHERE entry_id=?').get(id).analysis_json);
-  assert.equal(dna.version, 3);
-  assert.equal(dna.regionAnalysis.length, 6);
+  assert.equal(dna.version, 5);
+  assert.equal(dna.regionAnalysis.length, 7);
   assert.match(dna.techniques.join(''), /渐变|做旧|喷点|笔触/);
 });
 
@@ -244,17 +266,20 @@ test('project DNA generator validates colors and preserves legacy parser safegua
   const dna = core.projectDesignDNA({ mode: 'paired', name: '鞋类样本', note: '', rules: [], signals });
   assert.equal(dna.designDna.colors.reduce((sum, color) => sum + color.percent, 0), 100);
   assert.deepEqual(dna.designDna.sourceCategories, ['鞋类']);
-  assert.equal(dna.version, 3);
-  assert.equal(dna.regionAnalysis.length, 6);
+  assert.equal(dna.version, 5);
+  assert.equal(dna.regionAnalysis.length, 7);
   assert.match(dna.regionAnalysis.find((item) => item.region === '中腰／Logo 区').technique, /渐变|手绘|遮罩/);
   assert.match(dna.regionAnalysis.find((item) => item.region === '后腰外侧').technique, /做旧|喷点/);
   assert.match(dna.innovationDirections.join(''), /历史记录之外的新因素/);
-  assert.match(globalThis.__libraryDna.designDnaPrompt(dna.designDna), /整体设计确定后再按不同部位和材料选择一至多种相容制作方式/);
+  assert.match(globalThis.__libraryDna.designDnaPrompt(dna.designDna), /工艺最后选择/);
   assert.match(readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8'), /MASTER DESIGN TASK/);
-  assert.match(core.targetShoeStructurePrompt(signals.design), /当前上传原鞋结构.*主要可见部位/);
-  assert.match(core.targetShoeStructurePrompt(signals.design), /以原始左外侧图建立互斥表面地图/);
-  assert.match(core.targetShoeStructurePrompt(signals.design), /按介入方法建立整体设计版图/);
-  assert.match(core.targetShoeStructurePrompt(signals.design), /完整大主场或长路径/);
+  assert.match(core.targetShoeStructurePrompt(signals.design), /当前上传原鞋粗略视觉证据.*不是鞋型、材质或接缝识别结论/);
+  assert.match(core.targetShoeStructurePrompt(signals.design), /七个纵向部位只当作找图证据/);
+  assert.match(core.targetShoeStructurePrompt(signals.design), /锁定层、可设计实体层、条件参与层/);
+  assert.match(core.targetShoeStructurePrompt(signals.design), /动态构图关系图.*主锚点.*连续节点.*回声节点/);
+  assert.match(core.targetShoeStructurePrompt(signals.design), /不再分别追加FRONT、REAR、LOWER任务/);
+  assert.match(core.targetShoeStructurePrompt(signals.design), /完整焦点、Logo与承载面关系或长路径/);
+  assert.match(core.targetShoeStructurePrompt(signals.design), /点睛、单主面、局部分组、跨区联动和长幅全景/);
   const highTop = core.projectDesignDNA({ mode: 'paired', name: '高帮篮球鞋样本', note: '', rules: [], signals });
   assert.equal(highTop.shoeType, '高帮／篮球鞋型');
   assert.throws(() => core.projectDesignDNA({ mode: 'paired', name: '', note: '', rules: [], signals: { design: { ...signals.design, colors: [] } } }));
@@ -320,11 +345,11 @@ test('target shoe analysis keeps every supplied view at the higher analysis reso
     { viewId: 'pair_heels', file: new Blob(['heels']) },
     { viewId: 'pair_top', file: new Blob(['top']) },
   ]);
-  assert.deepEqual(signal.analysisResolution, { width: 224, height: 168 });
+  assert.deepEqual(signal.analysisResolution, { width: 448, height: 336 });
   assert.deepEqual(signal.views.map((view) => view.viewId), ['left_outer', 'left_inner', 'pair_heels', 'pair_top']);
-  assert.equal(signal.views.every((view) => view.regions.length === 6), true);
-  assert.match(core.targetShoeStructureEvidence(signal), /逐张分析4个视角/);
-  assert.match(core.targetShoeStructureEvidence(signal), /224×168/);
+  assert.equal(signal.views.every((view) => view.regions.length === 7), true);
+  assert.match(core.targetShoeStructureEvidence(signal), /按比例观察4个视角/);
+  assert.match(core.targetShoeStructureEvidence(signal), /448×336/);
 });
 
 test('client reads project photos, sends extracted signals, and handles split completion events', async () => {
@@ -334,7 +359,7 @@ test('client reads project photos, sends extracted signals, and handles split co
     const path = typeof url === 'string' ? url : url instanceof URL ? url.href : url.url;
     if (path === '/api/library') return Response.json({ entries: [{ id: 'id', analysis: { originalKeys: [], designKeys: ['saved-photo'] } }] });
     if (path.startsWith('/api/library/assets')) return new Response(new Blob(['photo']));
-    const posted = JSON.parse(init.body); assert.equal(posted.entryId, 'id'); assert.equal(posted.photoSignals.design.regions.length, 6); assert.equal(posted.photoSignals.design.silhouette.candidate, 'balanced'); assert.equal(typeof posted.photoSignals.design.regions[2].technique.gradient, 'number');
+    const posted = JSON.parse(init.body); assert.equal(posted.entryId, 'id'); assert.equal(posted.photoSignals.design.regions.length, 7); assert.equal(posted.photoSignals.design.silhouette.candidate, 'balanced'); assert.equal(typeof posted.photoSignals.design.regions[2].technique.gradient, 'number');
     return new Response(new ReadableStream({ start(controller) { for (const chunk of chunks) controller.enqueue(new TextEncoder().encode(chunk)); controller.close(); } }), { headers: { 'content-type': 'application/x-ndjson' } });
   };
   const progress = [];

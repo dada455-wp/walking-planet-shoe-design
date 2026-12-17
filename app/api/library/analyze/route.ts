@@ -1,3 +1,4 @@
+import {SNEAKER_RULEBOOK_VERSION} from '@/lib/sneaker-rulebook';
 import { libraryDb } from '@/lib/library-db';
 import { requireInternalAdmin } from '@/lib/internal-auth';
 import { projectDesignDNA, type PhotoSignals } from '@/lib/design-dna';
@@ -13,7 +14,7 @@ function validPhotoSignals(value: unknown): value is PhotoSignals {
     return Array.isArray(typed.colors) && typed.colors.length > 0
       && typed.colors.every((color) => color && typeof color.hex === 'string' && Number.isFinite(color.percent))
       && Number.isFinite(typed.brightness) && Number.isFinite(typed.saturation) && Number.isFinite(typed.contrast)
-      && Array.isArray(typed.regions) && typed.regions.length === 6
+      && Array.isArray(typed.regions) && typed.regions.length === 7
       && typed.regions.every((region) => region && typeof region.region === 'string' && Array.isArray(region.colors) && Number.isFinite(region.coverage) && Number.isFinite(region.edgeDensity)
         && region.technique && [region.technique.gradient, region.technique.hardMask, region.technique.distress, region.technique.speckle, region.technique.brush].every(score => Number.isFinite(score) && score >= 0 && score <= 1)
         && ['horizontal', 'vertical', 'mixed'].includes(region.technique.direction))
@@ -39,7 +40,7 @@ export async function POST(request: Request) {
   if (!intake) return Response.json({ error: '未找到照片记录，请先上传照片。' }, { status: 404 });
   let existingVersion = 0;
   try { existingVersion = JSON.parse(intake.analysis_json || '{}').version || 0; } catch { /* upgrade malformed legacy analysis */ }
-  if (intake.status === 'completed' && existingVersion >= 3) return Response.json({ ok: true, entryId, alreadyCompleted: true });
+  if (intake.status === 'completed' && existingVersion >= 5) return Response.json({ ok: true, entryId, alreadyCompleted: true });
 
   const token = crypto.randomUUID(), now = new Date().toISOString();
   const staleBefore = new Date(Date.now() - 180_000).toISOString();
@@ -52,13 +53,11 @@ export async function POST(request: Request) {
       let closed = false;
       const send = (event: unknown) => { if (!closed) { try { controller.enqueue(new TextEncoder().encode(JSON.stringify(event) + '\n')); } catch { closed = true; } } };
       try {
-        send({ stage: 'analyzing', message: '照片已保存，正在提炼渐变、做旧、喷点、笔触、遮罩和部位工艺 DNA…' });
-        const ruleRows = await db.prepare("SELECT name, summary FROM design_library_entries WHERE category='rule' AND status='active' ORDER BY updated_at DESC").all<{ name: string; summary: string }>();
-        const dna = projectDesignDNA({
+        send({ stage: 'analyzing', message: '照片已保存，正在提炼渐变、做旧、喷点、笔触、遮罩和部位工艺 DNA…' });        const dna = projectDesignDNA({
           mode: intake.mode,
           name: intake.name,
           note: intake.source_note,
-          rules: ruleRows.results.map((row) => `${row.name}：${row.summary}`),
+          rules: [`统一球鞋规则${SNEAKER_RULEBOOK_VERSION}；本记录只保存照片观察与可迁移关系，不另定义目标鞋权限。`],
           signals: body.photoSignals,
         });
         const finished = new Date().toISOString();

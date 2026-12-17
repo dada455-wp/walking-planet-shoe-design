@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "sourceInventory": {
+    "A": 51,
+    "B": 38,
+    "C": 43,
+    "D": 39,
+    "files": 171,
+    "uniqueSha256": 152
+  },
+  "reviewScope": "152张索引复核；本次12款完成图按原宽放大补充执行分析，未冒称重新逐图精析所有152款",
+  "sources": [
+    {
+      "sourceId": "N080",
+      "group": "A",
+      "name": "油画 彩色 泼墨.png",
+      "sha256": "f29ca447539e7a613f216afac84e282ed840f5e7d072d0992dad54c610f7b507",
+      "reviewed": "2026-10-30",
+      "viewBasis": "native-width-completed-design-crop",
+      "observed": "红黄蓝不规则宽色质量集中前部，中后部白底占更多空间，碎点是尾迹而非主体",
+      "method": "有机宽色层与碎片退场",
+      "targetTransfer": "先设一处有宽度的主质量，随目标鞋曲率改变轮廓，碎片递减到干净终止；不复制参考颜色或Swoosh",
+      "avoid": "不把主质量切成多条等宽斜刷",
+      "status": "visible-observation-plus-authored-target-adaptation-not-material-permission"
+    },
+    {
+      "sourceId": "N075",
+      "group": "A",
+      "name": "涂鸦 简约.png",
+      "sha256": "5c079e366041dfb747e7bb316f6aea8bbc493f4999926d261117fb748a0279d8",
+      "reviewed": "2026-10-30",
+      "viewBasis": "native-width-completed-design-crop",
+      "observed": "浅色厚底鞋保留大面积奶油色，淡黄色完整局部与深色原标形成重心",
+      "method": "局部色岛与大安静面",
+      "targetTransfer": "把小范围着色组织成完整色岛，用原底大留白平衡；少改也须有形，不沿所有接缝走线",
+      "avoid": "参考鞋底处理不授权当前接地外底改色",
+      "status": "visible-observation-plus-authored-target-adaptation-not-material-permission"
+    },
+    {
+      "sourceId": "N061",
+      "group": "A",
+      "name": "渐变 多巴胺.png",
+      "sha256": "3e05549fbfe3b1cbf97de0704a76452ecdf3d8759b9e208439d3822b76aaaac5",
+      "reviewed": "2026-10-30",
+      "viewBasis": "native-width-completed-design-crop",
+      "observed": "薄荷青绿连续底场上出现少量黑色图形，原裁片仍可读",
+      "method": "连续渐变底场与局部图形",
+      "targetTransfer": "同一连续面共享一次颜色过渡，图形另设主次；目标配色决定色相，原标身份独立保留",
+      "avoid": "不复制源勾形外扩、滴落商标或随机文字",
+      "status": "visible-observation-plus-authored-target-adaptation-not-material-permission"
+    },
+    {
+      "sourceId": "N106",
+      "group": "B",
+      "name": "极简 高级性冷淡风.png",
+      "sha256": "95e448ec4e1555f32b32bc771a793d5352568236c0ca5146192d69df6b8733d9",
+      "reviewed": "2026-10-30",
+      "viewBasis": "native-width-completed-design-crop",
+      "observed": "简洁套脚鞋前部侧面宽蓝色质量与浅色面相接，后部山形细节形成回应",
+      "method": "宽色质量与大留白",
+      "targetTransfer": "借鉴宽色域和安静面的重量对比，在目标获准载体内重新决定曲线分界；绘画分界不是新裁片或结构缝",
+      "avoid": "源图主要宽侧面不等于目标鞋面材质或鞋底许可",
+      "status": "visible-observation-plus-authored-target-adaptation-not-material-permission"
+    },
+    {
+      "sourceId": "N110",
+      "group": "B",
+      "name": "梦幻 渐变 晕染 文艺.png",
+      "sha256": "5b78213cfb42371de53ecaa51d88e440ec40bc892f9babc7194de9df72e7d38a",
+      "reviewed": "2026-10-30",
+      "viewBasis": "native-width-completed-design-crop",
+      "observed": "白色On前中后出现蓝粉橙柔色层次，原几何仍保留",
+      "method": "柔色云场连续过渡",
+      "targetTransfer": "在已获准实体面把色场作为连续整体，按目标长宽改变云团与过渡宽度；网面只留局部低覆盖版本",
+      "avoid": "源图的大面积改色不扩大当前开放网面的权限",
+      "status": "visible-observation-plus-authored-target-adaptation-not-material-permission"
+    },
+    {
+      "sourceId": "N114",
+      "group": "B",
+      "name": "碎花 手绘.png",
+      "sha256": "d5bbe7c2e4f777c328b1d1622397d7eb1da15e53bd48bf7324d5d82b09360c73",
+      "reviewed": "2026-10-30",
+      "viewBasis": "native-width-completed-design-crop",
+      "observed": "粉色套脚鞋完整花形重复，花朵分布在织面上，粉色侧面统一体量",
+      "method": "完整花形与连续底场",
+      "targetTransfer": "提取完整单元及图底关系；实体面可重排主簇，开放网面仅一处稀疏局部，花形须原创",
+      "avoid": "不复制全鞋密铺、原标或源材质权限",
+      "status": "visible-observation-plus-authored-target-adaptation-not-material-permission"
+    },
+    {
+      "sourceId": "N165",
+      "group": "C",
+      "name": "星空.png",
+      "sha256": "3552d09a8151811ffc14b629fa9d61ea85a8ff27b2e982c2a6654787ce9995a5",
+      "reviewed": "2026-10-30",
+      "viewBasis": "native-width-completed-design-crop",
+      "observed": "黑色织面保留原底，白蓝紫离散亮点形成群组，原编织仍可见",
+      "method": "点簇聚散与原底对照",
+      "targetTransfer": "局部点簇先组成可读的团状主形，密到疏后停止；点间原底和孔隙保留，不全鞋平均撒点",
+      "avoid": "源图鞋舌及整鞋点绘不授权当前保护件或全网面涂色",
+      "status": "visible-observation-plus-authored-target-adaptation-not-material-permission"
+    },
+    {
+      "sourceId": "N159",
+      "group": "C",
+      "name": "泼墨 蓝色  头部主力更改.png",
+      "sha256": "27e6f701496872da09e45beb48ceb8865d4d4a5fb841d68073eb80a7e64e90fb",
+      "reviewed": "2026-10-30",
+      "viewBasis": "native-width-completed-design-crop",
+      "observed": "白色套脚鞋前端宽蓝刷痕向中部细碎退场，后部大面积白色保留",
+      "method": "前端主质量与后段停顿",
+      "targetTransfer": "主质量、碎裂过渡和安静终止分工明确；在目标载体重新安排长度与收尾，不沿轮廓重复窄条",
+      "avoid": "不迁移品牌骨架图形或接地外底改色",
+      "status": "visible-observation-plus-authored-target-adaptation-not-material-permission"
+    },
+    {
+      "sourceId": "N149",
+      "group": "C",
+      "name": "涂鸦 换鞋带  增加坠饰.png",
+      "sha256": "5c853dd05e21c6ab80b056b6f797b75f9dd606494485c8a5c0fc5238d5c2e273",
+      "reviewed": "2026-10-30",
+      "viewBasis": "native-width-completed-design-crop",
+      "observed": "奶油色MLB保留整体浅底，猫形局部露出，少量短图形和磨痕从属",
+      "method": "局部图形与干净主体",
+      "targetTransfer": "完整原创主体可局部裁切露出，轮廓、内部负形与附近留白共同识别，不用漂浮贴纸",
+      "avoid": "不复制原NY、猫角色、吊牌或源鞋带新增件",
+      "status": "visible-observation-plus-authored-target-adaptation-not-material-permission"
+    },
+    {
+      "sourceId": "N001",
+      "group": "D",
+      "name": "暗花 换鞋带.png",
+      "sha256": "af7faa2ec680172697d157b36a506437bc86b7994b5b7794a8b01e919f367c35",
+      "reviewed": "2026-10-30",
+      "viewBasis": "native-width-completed-design-crop",
+      "observed": "黑AF1几块棕色图案区域共同成组，其他黑色面保持安静",
+      "method": "成组图案岛与安静底",
+      "targetTransfer": "借鉴图案岛之间的主辅关系；同一连续面内可设绘画岛和空区，无需假造裁片",
+      "avoid": "不能复制品牌纹样、源字标、原Logo形状或新鞋领口改色",
+      "status": "visible-observation-plus-authored-target-adaptation-not-material-permission"
+    },
+    {
+      "sourceId": "N024",
+      "group": "D",
+      "name": "涂鸦 手绘 增加绑带.png",
+      "sha256": "32269fbf22509f2a788b6cd411a364569c46632beb7c891d2b314bd6215e4a81",
+      "reviewed": "2026-10-30",
+      "viewBasis": "native-width-completed-design-crop",
+      "observed": "浅蓝灰白分色在前，局部小图形、短文字和磨痕在后",
+      "method": "底色先行与局部发现点",
+      "targetTransfer": "先完成目标鞋的大色面关系，只在部分方案加入一个同源发现点；换成原创非像素形态并靠真实边缘融合",
+      "avoid": "不复制像素角色、品牌、文字或新配件",
+      "status": "visible-observation-plus-authored-target-adaptation-not-material-permission"
+    },
+    {
+      "sourceId": "N023",
+      "group": "D",
+      "name": "贴布 增加绑带 卡通.png",
+      "sha256": "24563a6bd10546e9d97ca4c04e33bea4274a1b3548c578b4662daf5fa9ad26b0",
+      "reviewed": "2026-10-30",
+      "viewBasis": "native-width-completed-design-crop",
+      "observed": "浅色篮球鞋有一处集中叙事焦点，其余小图形和表面旧化从属",
+      "method": "完整故事焦点与从属细节",
+      "targetTransfer": "借鉴集中焦点与较大安静面的比例；目标图形原位绘制，按本鞋曲率和遮挡裁切重组",
+      "avoid": "不复制实体贴片、源角色、商标、织带、孔位和手写字",
+      "status": "visible-observation-plus-authored-target-adaptation-not-material-permission"
+    }
+  ],
+  "localForms": [
+    {
+      "key": "material-limited-pattern",
+      "name": "局部透明色岛",
+      "sourceIds": [
+        "N075",
+        "N110"
+      ],
+      "geometry": "一个软边、不规则闭合色岛，内有透底明暗，不以细长线条为外形",
+      "instruction": "在获准局部形成一个有宽度的透明色岛，轮廓随本鞋体量重画；岛内明暗聚合，岛外原底保持安静，不把各区域都涂一条线。",
+      "check": "远看能指出局部色岛与其周围完整安静面"
+    },
+    {
+      "key": "local-open-shape",
+      "name": "透网负形色簇",
+      "sourceIds": [
+        "N080",
+        "N159"
+      ],
+      "geometry": "局部宽形与较大透底空腔咬合，断处仍可辨同一主形",
+      "instruction": "只在获准局部用疏松宽形围出可辨负形，开口、断片与完整主块有大小差；原网孔与纤维从形内显露，不画实心徽章、贴片或窄边框。",
+      "check": "局部实形和透底负形都可辨，不是多根细线拼成的轮廓"
+    },
+    {
+      "key": "localized-grain-cluster",
+      "name": "局部疏密点簇",
+      "sourceIds": [
+        "N165",
+        "N001"
+      ],
+      "geometry": "一处团状主簇，经中密小群过渡到离散少量点后停止",
+      "instruction": "仅在获准局部把离散色点组织成一个团状主形，主簇、疏散尾迹、原底空区分工明确；点间露原色和纤维，不沿鞋边排点、不全鞋平均撒点。",
+      "check": "点簇先被读成有面积的群组，再读到离散单元，不是细线或噪点"
+    }
+  ],
+  "divergenceAxes": [
+    "主形轮廓按目标曲率重画",
+    "主次面积按当前可绘面的比例重排",
+    "同一配色重新分配明度与面积",
+    "方向与裁切随目标鞋型改变",
+    "材料改变着色密度与工艺，不把完整形态缩成描边"
+  ],
+  "permissionsUnchanged": true
+}

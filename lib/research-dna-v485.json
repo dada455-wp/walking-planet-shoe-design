@@ -1,0 +1,5254 @@
+{
+  "schema": "research-dna-v485-v1",
+  "methodCount": 46,
+  "sourceProjects": 42,
+  "sourceImageCount": 59,
+  "imagePolicy": "internal-local-only-no-upload",
+  "rows": [
+    {
+      "id": "TH-001",
+      "theme": "羊年／抽象羊角",
+      "sourceType": "实鞋摄影",
+      "brand": "【2027羊年参考】\nJordan / Air Jordan 5 Pre-Grape\n历史真实定制案例（2015）",
+      "source": {
+        "url": "https://sneakerbardetroit.com/air-jordan-5-year-of-the-goat-custom/",
+        "author": "Justwin Customs；报道 Mario Briguglio / Sneaker Bar Detroit",
+        "title": "Air Jordan 5 “Year of the Goat” Custom",
+        "date_visible": "2015-05-26",
+        "rights": "原图及设计未获商用授权；研究参考，不得公开转载或复刻原品牌图案。",
+        "evidence": "正文明确Justwin定制，以AJ5 Pre-Grape为底，把AJXX9羊年水纹移植；本轮逐图目视核验。"
+      },
+      "images": [
+        {
+          "index": 1,
+          "sha256": "d11c105c0a0706a91070f06ed6256634f98604c26ff2b95088ea90a8d00e4a84",
+          "width": 718,
+          "height": 479,
+          "role": "主图",
+          "fact": "深蓝实体覆面出现青色宽流纹与浅色泡状边，深色网窗仍可见；左右不是相同裁切。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "深海军蓝底，蓝青与薄荷色流动纹，灰白鞋舌。",
+        "motifs": "液态水流/海纹覆盖鞋面；照片无具象羊头。原报道命名 Year of the Goat。",
+        "layout": "连续大面积流纹跨越鞋头、侧面、后帮；网窗及深色系带区保留结构识别。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-th-001",
+        "name": "分岔色湾",
+        "grammar": "field",
+        "mechanism": "cross-panel-color-field",
+        "construction": "从零生成两股粗细不等的宽色湾，分岔后留一处不闭合原色空腔",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "前段大湾向后分成三个色岛",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "后段重湾向前以短宽支流收束",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "中段留原色峡口，两端以不相等面积托住",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "两股宽色湾，一股腹宽一股较窄，圆钝分岔包住单一开口空腔，端部圆收",
+          "check": "应看见分岔腹面和开口空腔，不是平行飘带",
+          "coverage": "主体建议占A的40–60%，辅助5–12%，其余为低信息基底；主体不是若干窄带相加。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "TH-004",
+      "theme": "春节",
+      "sourceType": "实鞋摄影",
+      "brand": "【中国春节】\nNike / Dunk Low Pro SB\n历史真实定制案例（2021牛年）",
+      "source": {
+        "url": "https://www.nicekicks.com/wish-you-a-good-life-the-remade-nike-dunk-low-pro-sb-wyagl-cny/",
+        "author": "The Remade × Wish You A Good Life；报道 Jai Sensarma / Nice Kicks",
+        "title": "Wish You A Good Life & The Remade Present Their Nike Dunk Low Pro SB “WYAGL” CNY",
+        "date_visible": "2021-02-24",
+        "rights": "照片及联名标志未获商用授权，研究参考，不可直接上架复刻。",
+        "evidence": "报道明确为2021春节牛年F&F bespoke定制；原生摄影逐图目视。"
+      },
+      "images": [
+        {
+          "index": 2,
+          "sha256": "a29a41f0e278c54f66a790bcb1d774035a0b4dc809341b4d69ed31db6faef121",
+          "width": 1080,
+          "height": 720,
+          "role": "参考图",
+          "fact": "红色绒面包边围白色片，酸黄侧标与系带同色；后侧有圆章。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "朱红绒面与象牙白皮面，荧光黄绿色鞋带和Swoosh点亮。",
+        "motifs": "主图后侧可见圆形好命标记；报道记载左右鞋舌为春节祝福与红包相关语句，非羊年原款。",
+        "layout": "红色包边框住白色鞋头/中片；荧光色贯穿系带与横向侧标，后侧圆章与鞋舌文字为次焦点。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-th-004",
+        "name": "框地配重",
+        "grammar": "figure-ground",
+        "mechanism": "panel-architecture",
+        "construction": "在现有裁片内建立厚框色面与安静原色面，小高彩色只作为非品牌呼应",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "前窄后宽两块框地对接",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "原色中心偏前，后段设独立重块",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "两个不相邻彩块以大留白断开，不画新边框片",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "厚框至少两边相接，转角宽厚不等，内部安静面偏置，小色块与框分离",
+          "check": "框内外面积清楚，不能只有沿接缝窄边",
+          "coverage": "A内实形与负形建议约55:45，可随裁片调至40:60；负形是基底色显露，不必是原色或白色。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "TH-005",
+      "theme": "春节",
+      "sourceType": "实鞋摄影",
+      "brand": "【中国春节】\nJordan / Air Jordan 4\n历史真实定制案例（2017）",
+      "source": {
+        "url": "https://www.sneakerfiles.com/air-jordan-4-chinese-new-year-custom/",
+        "author": "The Remade × 400ml；报道 Brian Betschart / SneakerFiles",
+        "title": "Air Jordan 4 Chinese New Year Custom",
+        "date_visible": "2017-01-03",
+        "rights": "照片、定制图样及品牌元素未获商用授权，仅研究参考。",
+        "evidence": "报道明确2017手工定制，图片为整双摄影；未独立验证文中20小时制作工时。"
+      },
+      "images": [
+        {
+          "index": 3,
+          "sha256": "870bd0b872c47d33896b8888dff5b3cc8f5c5a62627e7a3951b7836d1fbb4630",
+          "width": 650,
+          "height": 431,
+          "role": "参考图",
+          "fact": "红色鞋面配白中底，低侧条有重复弧鳞纹；外侧系带旁悬流苏，后标细节未见全。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "大面积深红皮面、白色外底/中底，红白重复鱼鳞纹，金色细节。",
+        "motifs": "主图可见中国结流苏与中底鱼鳞重复纹；报道记载金色發字立体后标与恭喜發財鞋舌，主图未完整展示后二者。",
+        "layout": "红色满铺鞋面、白底留呼吸区，红白纹带沿侧底断续展开；中国结流苏从上部下垂成为立体焦点。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-th-005",
+        "name": "弧鳞疏密",
+        "grammar": "repeat",
+        "mechanism": "motif-field",
+        "construction": "从不等宽开口弧重建扇叠模块，模块底面留完整空区，不复制鳞片轮廓",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "前大后小扇簇，中部只留两枚断弧",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "后端密簇向前以空弧隔组",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "中段大弧被原色楔切开，两端用短扇回应",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "开口弧带一端宽一端钝收，错位扇叠成簇，簇底为完整空面",
+          "check": "能辨弧口与扇叠，不能变成等距波纹",
+          "coverage": "主纹样建议占A的35–50%，小单元5–10%，其余为可读基底与间隙；色底可另覆盖获准面。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "TH-006",
+      "theme": "其他纹样延展",
+      "sourceType": "实鞋摄影",
+      "brand": "【非节日／黑白节奏布局】\nNike / Air Force 1（依作者标注，底鞋真伪未鉴定）\n真实手绘定制摄影；含不采纳的角色与品牌改画，仅研究排布",
+      "source": {
+        "url": "https://www.xiaohongshu.com/explore/6abf61720000000001009fdd",
+        "post_id": "6abf61720000000001009fdd",
+        "author": "EastPower｜球鞋定制",
+        "title": "摇滚小羊黑白涂鸦 AF1 手绘定制｜吉他音符卡",
+        "date_visible": "10-02 湖北（未显示年份；采集2026-10-26）",
+        "likes": "1",
+        "saves": "1",
+        "comments": "无评论",
+        "rights": "作者作品及角色来源未获授权/未核明，研究用；不得直接复刻角色、字形或组合。",
+        "evidence": "XHS正文自述手绘定制，四图中选双鞋全貌及单鞋完整外侧，均为地面实物摄影；不据此保证作者原创权、量产或底鞋真伪。"
+      },
+      "images": [
+        {
+          "index": 4,
+          "sha256": "847dcb81320693386c48a00e16053a1f5113eea44f0967a99b1983869206534a",
+          "width": 1620,
+          "height": 1080,
+          "role": "参考图",
+          "fact": "外侧白底上黑色窄键重复带与品牌勾形结合，另有羊角色、吉他、手写字及散点。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        },
+        {
+          "index": 5,
+          "sha256": "47578a002ae5a3c9b386c77cc26462d5e205a7ba7e0d7b4308bb75069b7a0638",
+          "width": 1080,
+          "height": 1620,
+          "role": "参考图",
+          "fact": "俯斜两鞋外侧展示同一窄键弧带，角色在后段；内侧大面保持白底，不能据此复制图形。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "白色皮面基底、黑色单色线描和粗刷痕；鞋头保留大块纯白。",
+        "motifs": "戴墨镜持滑板的小羊、吉他、钢琴键盘、皇冠、星星和音符；Come on与rock music手写字。主体为动物与音乐，不等于白羊座。",
+        "layout": "弯曲琴键占据长条侧标，后侧小羊锚定视觉；乐器/音符散布中片，刷痕延伸至中底，鞋头留白形成疏密对比。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-th-006",
+        "name": "黑白短格节奏",
+        "grammar": "repeat",
+        "mechanism": "carrier-pattern-inlay",
+        "construction": "以非琴键的短梯形/空方格组成断续宽节拍面，不接原Logo也不带角色",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "大空格与三短格交替，组间长停顿",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "双列短格错相，中部改大负形窗",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "一大块短格群对一块原色面，不绕品牌外轮廓",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "短梯形实块与空方格交替，块长宽接近，成组停顿而非连成长键",
+          "check": "能辨短块/空格和断拍，不能成为密集细横线",
+          "coverage": "主纹样建议占A的35–50%，小单元5–10%，其余为可读基底与间隙；色底可另覆盖获准面。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "TH2-002",
+      "theme": "星座",
+      "sourceType": "实鞋摄影",
+      "brand": "【星座】\nNike / KD系列（具体代际未由来源确认）\n真实定制摄影（依作者自述，未鉴定底鞋真伪）",
+      "source": {
+        "url": "https://www.xiaohongshu.com/explore/66338a80000000001e031b34",
+        "author": "To·Z定制",
+        "title": "五一出游穿搭｜白羊座♈️专属定制球鞋来啦‼️",
+        "date_visible": "2024-05-02",
+        "rights": "无商用授权，作者作品/角色/字形不可直接复制；保留水印。",
+        "evidence": "选上脚完整双鞋照片，不用520拼版作为实物证据；舒适/运动适配宣传未验证。"
+      },
+      "images": [
+        {
+          "index": 6,
+          "sha256": "4dc49b455e006c26c0a05f58058ec5b3ea2d569fcc9b73684427c30006f2ce75",
+          "width": 1080,
+          "height": 1440,
+          "role": "参考图",
+          "fact": "前掌紫色渐淡到白，后段粉色，鞋头有小白点连线；金属星挂饰独立悬垂。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "淡紫鞋头渐变至白中段、珊瑚粉后帮，黑色轮廓侧标与荧绿舌袢。",
+        "motifs": "鞋头白色星点连线、金属星形挂饰，来源明确称白羊座星图，未独立检验天文位置。",
+        "layout": "两鞋鞋头渐变横向统一，后帮暖粉呼应；星图贴近前掌侧面，挂件在系带区。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-th2-002",
+        "name": "明暗节点色雾",
+        "grammar": "density-field",
+        "mechanism": "density-matrix",
+        "construction": "用一片宽透明色雾托住原创不闭合节点群，节点拓扑重画而非真实星座",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "前端雾重，三个不等节点向后松散",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "后端两簇重节点，前方留大原色",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "中段雾形成缺口，两侧短节点群互不相连",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "宽透明色雾具有亮心与柔边，不闭合钝节点分成主簇与疏簇",
+          "check": "先读色雾体量再读节点，不是点线星图",
+          "coverage": "密簇建议占A的30–45%，疏簇10–15%，余下低信息；密度指单元聚散，不以整鞋喷满充数。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "TH2-003",
+      "theme": "星座",
+      "sourceType": "实鞋摄影",
+      "brand": "【星座】\nNike / Air Force 1（来源标注）\n真实定制摄影（依作者自述，未鉴定底鞋真伪）",
+      "source": {
+        "url": "https://www.xiaohongshu.com/explore/68a18ac8000000001c00a7d5",
+        "author": "是明明呀；实际画师未具名",
+        "title": "十二星座，哪个是你的菜呢？",
+        "date_visible": "2025-08-17",
+        "rights": "无商用授权，作者作品/角色/字形不可直接复制；保留水印。",
+        "evidence": "来源称与画师联名手绘；仅见手持整鞋照片，未核实联名、底鞋真伪或十二星座全套。价格宣传不采信。"
+      },
+      "images": [
+        {
+          "index": 7,
+          "sha256": "28c8d5462d833ed878b58943d412d9a3c86f9ae478a025bbfdba273868fb2155",
+          "width": 1920,
+          "height": 1080,
+          "role": "参考图",
+          "fact": "浅底有松散青色刷痕和分组点线，后侧弯月；双色粗带与星挂件可见。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "白底、青蓝刷痕与青绿侧标/鞋带、酒红细线及米白绳饰。",
+        "motifs": "侧面点线星图、弯月、闪星与后帮抽象星符，作者挂白羊座标签，但未独立验证星图属于哪个星座。",
+        "layout": "蓝刷痕横跨前中后片，星空填色集中于侧标；米白粗绳绕系带和后帮，银色星饰垂于中片。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-th2-003",
+        "name": "宽刷与疏簇",
+        "grammar": "field",
+        "mechanism": "gesture-spray",
+        "construction": "以两种长宽级差的平面刷块配三角分组点，去除挂件与原字样",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "前长刷与后短刷留斜空口",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "后段宽刷承重，前段孤点不连线",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "中段两刷相错而不交，细点只留一簇",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "一块宽短刷面与一块较长刷面错位叠接，三角分组点仅在末端",
+          "check": "刷腹有面积、刷尾有飞白，点不抢主场",
+          "coverage": "主体建议占A的40–60%，辅助5–12%，其余为低信息基底；主体不是若干窄带相加。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "TH2-004",
+      "theme": "春节",
+      "sourceType": "实鞋摄影",
+      "brand": "【中国春节】\nNike / Air Force 1\n历史真实定制摄影（2022虎年）",
+      "source": {
+        "url": "https://www.xiaohongshu.com/explore/61e6a445000000002103c121",
+        "author": "小丸子制造（正文另提我范爷啊，作者贡献关系未核实）",
+        "title": "新年穿新鞋，虎年专属手绘鞋分享",
+        "date_visible": "2022-01-18",
+        "rights": "无商用授权，作者作品/角色/字形不可直接复制；保留水印。",
+        "evidence": "作者称粉丝寄鞋定制；已看全鞋主图与后帮虎头细节，细节图另一鞋财神因景深虚化。无底鞋真伪/授权保证。"
+      },
+      "images": [
+        {
+          "index": 8,
+          "sha256": "380770108693eadcf66117af26a79da995f4be45f1255e786e3198704767c020",
+          "width": 1080,
+          "height": 1439,
+          "role": "参考图",
+          "fact": "两鞋外侧分别大块暖黄/蓝波纹，红侧标在前；小角色与元宝分散在原裁片。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        },
+        {
+          "index": 9,
+          "sha256": "6fd25b18ef5c01367d41530a2d8ea9703d438ec87c428c9e07b95cce2adb60b8",
+          "width": 1080,
+          "height": 1439,
+          "role": "参考图",
+          "fact": "后跟近景显示虎面与云团在同一片内，另一只后段人物模糊；同系列细节不是新增作品。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "米白、红底/里衬，明黄与天蓝大色块，局部薄荷绿/粉。",
+        "motifs": "财神、虎头、招财猫与元宝，波浪及短木纹式笔触。2022虎年题材，不是羊年原款。",
+        "layout": "不同裁片不同色块，小吉祥角色聚在后帮，前中片用重复元宝/波纹连接；两鞋侧标红蓝对照。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-th2-004",
+        "name": "分片叙事色块",
+        "grammar": "field",
+        "mechanism": "fore-rear-dialogue",
+        "construction": "以原创弧瓣群和短楔群分别放前后，中央保留安静场，不使用原角色",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "前大弧瓣对后少量短楔",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "前小楔对后宽弧瓣，重心后移",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "中段设大色台，前后各保留一处不等长空段",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "圆钝弧瓣群与短厚楔群分置前后，中间留连续安静面",
+          "check": "前后两种形状可辨，不是贯穿全鞋斜条",
+          "coverage": "主体建议占A的40–60%，辅助5–12%，其余为低信息基底；主体不是若干窄带相加。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "TH2-005",
+      "theme": "春节",
+      "sourceType": "实鞋摄影",
+      "brand": "【中国春节】\nNike / Dunk Low（来源货号 DJ6188-200）\n历史定制实物摄影（2023兔年）",
+      "source": {
+        "url": "https://www.xiaohongshu.com/explore/63c666fd000000001f00bb3f",
+        "author": "小羊羊羊羊；作品品牌依文为FZBB",
+        "title": "❣️ 兔年限定款定制球鞋也太好看啦",
+        "date_visible": "2023-01-17",
+        "rights": "无商用授权，作者作品/角色/字形不可直接复制；保留水印。",
+        "evidence": "完整单鞋实拍；文案像推广，定制品牌/型号以其披露为准，不独立背书品质或底鞋真伪。"
+      },
+      "images": [
+        {
+          "index": 10,
+          "sha256": "1a19ca55ab5fea9a3a7129236ed8d564f42139e3046def3b53d21a23ef79ba1c",
+          "width": 1080,
+          "height": 1440,
+          "role": "参考图",
+          "fact": "灰白鞋覆片上浅色剪纸卷曲/羽形负纹，少量红小方块，黑侧标独立前景。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "灰/米白同色阶、黑色侧标与做旧黑底、棕米双鞋带，小块红标。",
+        "motifs": "窗花剪纸式大曲线、边缘点状肌理，非具象生肖兔；原笔记称兔年限定。",
+        "layout": "纹样沿前后覆片环绕，中片大片灰色留白；黑侧标拉出方向，米色绕带跨常规眼孔形成第二层线条。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-th2-005",
+        "name": "剪影空叶岛",
+        "grammar": "figure-ground",
+        "mechanism": "negative-space-cut",
+        "construction": "在完整色面中挖出原创非对称钝叶空腔，叶数与连接另造，不新增实孔",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "一大空腔旁配两个短叶缝",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "两个不相接叶岛对一块静面",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "偏心叶群被斜向原色走廊截断",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "连续实色面中留非对称钝叶空岛，叶腰饱满、端部圆钝，空岛不连成细缝",
+          "check": "实面和空叶岛可互读，不是真孔",
+          "coverage": "A内实形与负形建议约55:45，可随裁片调至40:60；负形是基底色显露，不必是原色或白色。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "TH2-006",
+      "theme": "春节",
+      "sourceType": "实鞋摄影",
+      "brand": "【中国春节】\nNike / Air Force 1 Low 红白缝线（来源）\n真实中国风定制摄影（春节形式参考，非明示节庆限定）",
+      "source": {
+        "url": "https://www.xiaohongshu.com/explore/62c8f8fa00000000100277e6",
+        "author": "DearLeon（照片水印DEARLEON）；实际定制画师未具名",
+        "title": "最经典的球鞋AF1结合中国风设计会怎样❓",
+        "date_visible": "2022-07-09",
+        "rights": "无商用授权，作者作品/角色/字形不可直接复制；保留水印。",
+        "evidence": "作者开箱自己的定制鞋，完整双鞋实拍。原款为中国风舞狮/窗花，不明示春节限定；作为春节形式参考，耐洗宣传未核实。"
+      },
+      "images": [
+        {
+          "index": 11,
+          "sha256": "35e3e3ea910293718ce6a4f2b892d00a8e8add0931753d51494b65163f978c0c",
+          "width": 1080,
+          "height": 1440,
+          "role": "参考图",
+          "fact": "红白覆片上负形羽叶重复与细密卷曲并列，金边侧标和红流苏不属于通用新增许可。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "红白双色为主，金色细边与纹线、黑鞋带、红中国结流苏。",
+        "motifs": "剪纸负形羽状/卷曲纹沿覆片连续铺展，局部嵌小舞狮脸，主体不是写实角色贴图。",
+        "layout": "前掌包边与后帮为密纹带，中片白底缓冲，金边沿侧标走向连接两端；中国结为局部立体焦点。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-th2-006",
+        "name": "宽卷负形簇",
+        "grammar": "figure-ground",
+        "mechanism": "negative-space-cut",
+        "construction": "用宽实色与开口卷形交替构成主群，去除原舞狮、流苏和品牌改画",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "前宽卷与后半卷隔片停笔",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "后段密卷向前逐组打开",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "中段大空卷上下错位，末端只留一点回应",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "厚实色簇包住开口回卷负形，卷口朝向有变化，簇外安静",
+          "check": "可读宽面和卷口，不是细螺旋线",
+          "coverage": "A内实形与负形建议约55:45，可随裁片调至40:60；负形是基底色显露，不必是原色或白色。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "SUP2-007",
+      "theme": "羊年／抽象羊角",
+      "sourceType": "平面设计／图腾",
+      "brand": "【2027羊年参考】\n非鞋素材 / 无鞋品牌\n抽象羊角/藤蔓图腾私人稿件（非鞋，形式研究）",
+      "source": {
+        "url": "https://www.xiaohongshu.com/explore/6a2212d80000000036033841",
+        "author": "我无法使自己厌倦",
+        "title": "山羊角？藤蔓",
+        "date_visible": "编辑06-07（无年；采集2026-10-26）",
+        "rights": "页面标私人稿件，无商用/复刻授权。仅内部形式研究；公开使用先联系权利人，不能以改色代替授权。",
+        "evidence": "正文标签图腾/纹样/私人稿；保存首张完整图，观察到抽象羊角藤蔓结构。页面可见正文及4评论未出现禁止转载措辞，但不代表获许可。"
+      },
+      "images": [
+        {
+          "index": 12,
+          "sha256": "d722613b6c3b9d5553d6d42474146d2f3020f65040ac84d94d657377ce6f20fe",
+          "width": 1080,
+          "height": 1620,
+          "role": "参考图",
+          "fact": "双侧长S弧围中轴空区，下端回卷、外缘小刺，中央菱形/心状空腔；无动物脸。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "白色单线图腾，深色树林为展示背景，不是图案材料。",
+        "motifs": "双侧长S弧与回卷端部、细藤刺、中心对称菱形/心形负空间及圆点。非具象羊脸。",
+        "layout": "左右轴对称，长弧向外张开后内卷；中心细尖纵向收束，粗细变化与空白形成节奏。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-sup2-007",
+        "name": "非对称回卷分枝",
+        "grammar": "field",
+        "mechanism": "interlocking-modules",
+        "construction": "用三条不同厚度的平面回卷色臂围偏置空腔，不复刻对称图腾",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "主臂前倾，一长两短分枝",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "主臂后倾，圆钝末端与断口对照",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "两臂相背留斜空廊，第三短臂偏离中轴",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "三条厚薄不同短回卷臂围偏心空腔，臂腹宽、末端回钩，不左右对称",
+          "check": "偏心空腔与三臂可辨，不是三道长斜带",
+          "coverage": "主体建议占A的40–60%，辅助5–12%，其余为低信息基底；主体不是若干窄带相加。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "SUP2-008",
+      "theme": "羊年／抽象羊角",
+      "sourceType": "平面设计／图腾",
+      "brand": "【2027羊年参考】\n非鞋素材 / 无鞋品牌\n现代羊角抽象符号参考（非鞋；作者自述重构传统母题）",
+      "source": {
+        "url": "https://www.xiaohongshu.com/explore/6aa77fd50000000011033778",
+        "author": "符号世界",
+        "title": "∮ 符号世界｜牧云环纹",
+        "date_visible": "09-14（未显示年）",
+        "rights": "图片有版权标记，未取得商用/复刻授权；仅研究，不能把作者现代重构当公版。",
+        "evidence": "作者称源自哈萨克羊角纹并现代重构；民族历史/寓意未独立验证，不作考证结论。可见正文无禁转载句，但不代表已获授权。"
+      },
+      "images": [
+        {
+          "index": 13,
+          "sha256": "390fd9f7d9e51c4dbfa567fef2a01dfc5213b3dc3aa281a268def3f7f4225d3e",
+          "width": 1080,
+          "height": 1439,
+          "role": "参考图",
+          "fact": "粗黑环内四个向内卷曲单元，中央菱形与上下尖叶负形；文字及作者标记不属图形资产。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "黑白单色，米色纸纹为展示底。",
+        "motifs": "四组向内卷曲羊角、上下尖叶形负空间、中央菱形、外圆；没有羊头或整羊。",
+        "layout": "粗线四向回旋，外圈闭合与中央白菱形形成图底反转；适合观察闭合/开放负形的关系。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-sup2-008",
+        "name": "错位旋叶模块",
+        "grammar": "figure-ground",
+        "mechanism": "interlocking-modules",
+        "construction": "新造不同卷率的旋叶，采用非四向封闭组织，不使用原圆章",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "三模块不等距绕偏心空区",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "双模块与一块实色楔交替",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "模块切为两个半组，空区贯穿而不闭环",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "厚旋叶模块有内凹开口、钝尖外腹，不同旋率错位咬合",
+          "check": "旋叶内外轮廓明确，不排成四向徽章",
+          "coverage": "A内实形与负形建议约55:45，可随裁片调至40:60；负形是基底色显露，不必是原色或白色。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "PUB001",
+      "theme": "羊年／抽象羊角",
+      "sourceType": "实鞋摄影",
+      "brand": "【2027羊年参考】\nNike Lunar Force 1 Low｜Zhijun Wang 王志钧（2015）\n真实定制案例（历史）",
+      "source": {
+        "url": "https://hypebeast.com/2015/2/nike-lunar-force-1-low-year-of-the-goat-custom-by-zhijun-wang",
+        "author": "Zhijun Wang；报道 Hypebeast",
+        "title": "Nike Lunar Force 1 Low Year of the Goat Custom by Zhijun Wang",
+        "date_visible": "2015-02",
+        "rights": "研究参考；照片、独特图案及品牌标识权利归原权利人。未获得网站转载或商业复刻授权。不得仅换色照搬。",
+        "evidence": "报道描述羊角衍生对称纹；已目视源站侧面与俯视两张照片；KENLU 2015-02-07交叉佐证。"
+      },
+      "images": [
+        {
+          "index": 14,
+          "sha256": "a82066a98fd9c4edb3e647a006ebe243382da72b0f137fa902f9e20b7f4245cc",
+          "width": 800,
+          "height": 533,
+          "role": "主图",
+          "fact": "灰白实体覆片内深色卷纹成群，中央灰侧标及网窗安静，前后纹群被缝分段。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        },
+        {
+          "index": 15,
+          "sha256": "fd45fa06bb49a703712f8e3d54d296db4e503274673e4ec9aa05f2842acbf01c",
+          "width": 800,
+          "height": 533,
+          "role": "细节/另一视角",
+          "fact": "俯视包头边带重复卷曲，鞋舌不同字；这只能证明该作分侧表达，不能改当前鞋舌。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "白、银灰、深灰；低饱和同色系",
+        "motifs": "从羊角卷曲发展出的对称卷纹；鞋舌“乙”“未”（原作2015，不是2027）",
+        "layout": "卷纹沿鞋头覆片、鞋眼附近和后侧分区展开，侧标与鞋头中部留较大暗面；左右鞋舌分字",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-pub001",
+        "name": "卷簇与静窗",
+        "grammar": "repeat",
+        "mechanism": "carrier-pattern-inlay",
+        "construction": "原创宽卷簇在各获准实面内成群，真实网窗及原标独立留出",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "前一大卷对后两小卷",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "后三卷密簇与前方宽静面",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "中段仅一处开口卷岛，两端保留原底",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "原创宽卷单元组成一主簇和较疏回应簇，卷口保留可读空隙",
+          "check": "卷簇与真实网窗分开，不描网窗边",
+          "coverage": "主纹样建议占A的35–50%，小单元5–10%，其余为可读基底与间隙；色底可另覆盖获准面。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "PUB002",
+      "theme": "春节",
+      "sourceType": "实鞋摄影",
+      "brand": "【中国春节】\nNike Air More Uptempo｜The Remade × K.YEE（2018）\n真实定制案例（历史）",
+      "source": {
+        "url": "https://hypebeast.com/2018/1/nike-air-uptempo-chinese-new-year-the-remade-k-yee-custom",
+        "author": "The Remade × K.YEE；报道 Hypebeast",
+        "title": "The Remade & K.YEE Create the Ultimate Nike Air More Uptempo for Chinese New Year",
+        "date_visible": "2018-01",
+        "rights": "研究参考；照片、独特图案及品牌标识权利归原权利人。未获得网站转载或商业复刻授权。不得仅换色照搬。",
+        "evidence": "真实定制实物报道；已目视首张成对照片；源作有品牌字块改造，明确不直接迁移。"
+      },
+      "images": [
+        {
+          "index": 16,
+          "sha256": "fa5c84322e0601054c737a3bc24f471e5471907577fa7aebd0f55696240849d8",
+          "width": 800,
+          "height": 533,
+          "role": "主图",
+          "fact": "红底上大金色CN¥块字配窄亮边，白厚底对比强，少量金属挂件。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        },
+        {
+          "index": 17,
+          "sha256": "31fa3cd8f624075ffe8fcd0a46973b5bf7ccce3b960226a94b45056f4b31285c",
+          "width": 800,
+          "height": 533,
+          "role": "细节/另一视角",
+          "fact": "同鞋另一斜角确认大块字占侧面长幅；无法从静态照片验证热敏功能。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "大面积红，金黄渐变字块，白鞋底",
+        "motifs": "CN¥大字与细边框；源作热敏字块为报道工艺，不以静态图验证其功能",
+        "layout": "字体占外侧大面，前后红色包围，浅鞋底分隔；不是散布小图标",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-pub002",
+        "name": "块面内外反差",
+        "grammar": "field",
+        "mechanism": "panel-architecture",
+        "construction": "以非文字不规则厚块和窄亮负形建立块面层级，不描摹任何字母货币符号",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "两厚块不等宽并列，前段轻",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "一个后段重块配前短负形",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "中段宽块被原色凹口切分，不连Logo",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "不规则厚块有宽腹、凹缺口及局部窄亮空腔，块间重量不等",
+          "check": "先读厚块而非细亮划痕，不拼成文字",
+          "coverage": "主体建议占A的40–60%，辅助5–12%，其余为低信息基底；主体不是若干窄带相加。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "PUB003",
+      "theme": "春节",
+      "sourceType": "实鞋摄影",
+      "brand": "【中国春节】\n黑色针织跑鞋（品牌未确认）｜Sophie Mazzaro\n真实定制案例",
+      "source": {
+        "url": "https://www.sophiemazzaro.com/collection/sneakers",
+        "author": "Sophie Mazzaro",
+        "title": "Sneakers 作品集：Chinese-themed design",
+        "date_visible": "未确认创作日期",
+        "rights": "研究参考；照片、独特图案及品牌标识权利归原权利人。未获得网站转载或商业复刻授权。不得仅换色照搬。",
+        "evidence": "作者官网原图2500×2500已目视，黑色针织跑鞋非Vans；仅背景红包与画面可见春节关联，未确认创作年份。"
+      },
+      "images": [
+        {
+          "index": 18,
+          "sha256": "ec94ed59db5c18be8caf7a7d4965209ed2764c18ae68efe5ead8dd8d4effb31d",
+          "width": 2500,
+          "height": 2500,
+          "role": "主图",
+          "fact": "黑色针织主体基本保留，金色低位长条上红花枝与红后跟几何相接，原红标独立。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "黑底、朱红、金色，细黑枝干",
+        "motifs": "红梅枝、后跟金线几何回折纹；原鞋侧面红色标记",
+        "layout": "针织鞋面大面积留黑，仅鞋底上缘窄带与后跟点亮；左右梅枝方向不同",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-pub003",
+        "name": "低位分枝配重",
+        "grammar": "field",
+        "mechanism": "sidewall-story",
+        "construction": "在获准非接地宽侧墙或实体面上重绘粗枝形色面与短瓣，针织保持原样",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "低位后重前轻的短簇",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "前重后轻，中央断开留呼吸",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "三段不同长度色台各留短枝，不伪造连续实片",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "低位粗短主枝分出少量钝瓣，分枝根部相连、枝端不等长",
+          "check": "读作有根粗枝色面，不是侧墙一条线",
+          "coverage": "主体建议占A的40–60%，辅助5–12%，其余为低信息基底；主体不是若干窄带相加。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "PUB006",
+      "theme": "春节",
+      "sourceType": "平面设计／图腾",
+      "brand": "【中国春节】\nTrajan Jia｜Harrods 委托\n设计师原创平面图案（非球鞋）",
+      "source": {
+        "url": "https://trajanjia.co.uk/harrods",
+        "author": "Trajan Jia｜Harrods 委托",
+        "title": "Harrods Online Campaign",
+        "date_visible": "创作日期未明确；画面含虎，不能标羊年",
+        "rights": "作者原创不等于商用许可。原图与独特构图仅研究参考，网站转载、改编印制须另行许可；不得换色照搬或移除签章。",
+        "evidence": "作者官网注明创意与插画均Trajan Jia；已目视2500×3333清晰图，原作是商业平面视觉。"
+      },
+      "images": [
+        {
+          "index": 19,
+          "sha256": "00a3e1aa67b654cab19302c62bd03724604b3cc36308fe217f439a671be9456b",
+          "width": 2500,
+          "height": 3333,
+          "role": "原作图",
+          "fact": "暗红背景大圆窗置下中部，密集彩花/枝叶在深绿圆内，外围稀疏金点和四角细卷框；有客户H。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "酒红底、朱红框、墨绿、青绿、粉黄花、少量金线",
+        "motifs": "环形窗框、花枝、灯笼、飞鸟、虎；中央及四角含客户H标识",
+        "layout": "密集花枝沿环形边缘攀附，中部品牌区留空；外部为大面积酒红负空间",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-pub006",
+        "name": "偏心框内群岛",
+        "grammar": "figure-ground",
+        "mechanism": "hero-graphic-canvas",
+        "construction": "以偏心开框与大小不同抽象叶瓣簇组织内密外疏，不复制花鸟客户字标",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "开框偏后，前端留大空区",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "开框偏前，两小簇在框外停笔",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "取消圆框，改一大两小不闭合色岛",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "偏心开框内放大小不同的钝叶岛，内簇密、框外空，保留框口",
+          "check": "框/岛/空区三者可辨，不是散叶小贴纸",
+          "coverage": "A内实形与负形建议约55:45，可随裁片调至40:60；负形是基底色显露，不必是原色或白色。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "PUB010",
+      "theme": "羊年／抽象羊角",
+      "sourceType": "服装设计与实物",
+      "brand": "【2027羊年参考】\n任怡羽《彝·韵》｜指导柴娟｜成都银杏酒店管理学院\n原创服装设计图与成衣（抽象羊角纹参考，非球鞋）",
+      "source": {
+        "url": "https://www.gingkoc.edu.cn/news-info-id-6181.html",
+        "author": "任怡羽；官方毕业设计展报道",
+        "title": "《彝·韵》",
+        "date_visible": "2024-07-03",
+        "rights": "学生原创作品与学校照片不等于可商业转载或复制。尊重彝族纹样语境，不泛称为全部民族通用图腾；商业使用应另行授权或独立重绘。",
+        "evidence": "官方文明确羊角纹/植物纹/藏青冰蓝及反光轮廓；已目视设计图与成衣，纹样沿结构边界而非具象动物贴排。"
+      },
+      "images": [
+        {
+          "index": 20,
+          "sha256": "fe88fa847d936271f049f4c43a63c0217e70ea82651f92e5b87ffb7a2d02aadf",
+          "width": 800,
+          "height": 565,
+          "role": "原创设计图",
+          "fact": "设计图蓝色长服装，肩颈及袖边用浅蓝卷纹聚集，大片裙面留空。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        },
+        {
+          "index": 21,
+          "sha256": "d70d49c60e75ac8b455640cfc9e213468cc6fc44bf6e934212c527d93d6cd564",
+          "width": 800,
+          "height": 393,
+          "role": "成衣实物",
+          "fact": "成衣三造型以深蓝主面及亮蓝长褶分区，肩领卷曲只在小范围；分辨率不足确认织法。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "藏青、冰川蓝、钴蓝；同色深浅层次与浅色轮廓线",
+        "motifs": "抽象卷曲羊角纹、植物边纹、服装轮廓反光线；没有具体羊头",
+        "layout": "纹样依衣领、肩披、袖口等结构边界转折，肩部成对曲线呼应；大块深色面与线条边饰对比",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-pub010",
+        "name": "边域与宽静面",
+        "grammar": "repeat",
+        "mechanism": "carrier-pattern-inlay",
+        "construction": "只在一块真实片的边域内排粗卷瓣，邻片大面安静，不造服装褶边",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "长边粗簇与短边空窗",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "两个角部纹群相隔整块留白",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "大模块偏下、小模块偏上，边域并不闭框",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "边域用厚卷瓣成簇终止，邻接大面完整安静，不沿每条边都排",
+          "check": "单侧边域与宽静面反差清楚",
+          "coverage": "主纹样建议占A的35–50%，小单元5–10%，其余为可读基底与间隙；色底可另覆盖获准面。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "XEX-001",
+      "theme": "星座",
+      "sourceType": "手稿／线稿／手绘练习",
+      "brand": "【星座／白羊座（非生肖羊年）】\n绣里绣气小菠萝｜敦煌卷草星座\n平面图案；非实鞋，非鞋履手稿",
+      "source": {
+        "author": "绣里绣气小菠萝",
+        "url": "https://www.xiaohongshu.com/explore/69491c2a000000001e010638",
+        "date_visible": "2025-12-22",
+        "rights": "公开原帖图案研究参考；未见商用授权。作者评论称只有抠图未制作矢量。不可直接复制或仅换色商用，商业使用需授权并核验权利链。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 22,
+          "sha256": "cc1a3d6d7be62c40580989f95dd0df40f25f0afb9bc4c45643e1667bde5c2f04",
+          "width": 1080,
+          "height": 1440,
+          "role": "参考图",
+          "fact": "对称内卷弧夹花轴，多层叶瓣彩面，中央与外围有完整留白；图旁文字不能复制。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "矿物青绿、靛蓝、赭红、姜黄、浅金与纸白；暖冷交替而非单一大红",
+        "motifs": "双侧内卷弧形、中央花轴、叶瓣层叠与底部回旋；没有羊眼鼻口或具象羊头",
+        "layout": "镜像双卷围绕细长中心轴；白色负空间把卷曲和花瓣隔开，上宽下收",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-xex-001",
+        "name": "轴外叶瓣群",
+        "grammar": "field",
+        "mechanism": "interlocking-modules",
+        "construction": "用独立重画的宽叶瓣与钝楔形成不完全轴向组织，无动物脸和原花轴",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "三瓣从前向后递减",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "五个短瓣偏离中轴形成扇群",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "两瓣围开口空区，旁侧一小实色楔",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "宽叶瓣和短钝楔在偏轴两侧不均衡聚合，重心错开，瓣腹饱满",
+          "check": "偏轴大簇可辨，不是尖头均匀排条",
+          "coverage": "主体建议占A的40–60%，辅助5–12%，其余为低信息基底；主体不是若干窄带相加。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "XEX-002",
+      "theme": "星座",
+      "sourceType": "织物／服装纹样",
+      "brand": "【星座／水瓶座】\n古石后美学馆｜钱小萍十二星座宋锦\n实物织锦面料纹样；非实鞋",
+      "source": {
+        "author": "古石后美学馆；标题归属钱小萍系列，原设计权利需核",
+        "url": "https://www.xiaohongshu.com/explore/68c3f424000000001b022eab",
+        "date_visible": "2025-09-12",
+        "rights": "公开展示的品牌织锦产品，仅供结构和配色研究；未取得复制、商业改编或面料采购使用授权。图案不能只换色照搬。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 23,
+          "sha256": "dcf703bae1db66e3dfceb82613af7d302b5e4a4200fde17a7fec987b918a5a54",
+          "width": 1080,
+          "height": 1440,
+          "role": "参考图",
+          "fact": "粉紫织物上的蓝/金曲带、斜器形与少量点线，织物起伏改变局部纹形；非已验星图。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "灰粉、浅湖蓝、玫粉与细金线，同色织底带光泽层次",
+        "motifs": "卷曲流带、水滴、斜置花瓶轮廓与小比例星图节点；连续织纹形成底场",
+        "layout": "大弧形水流跨单元延续，小星点填充间隙；主体在斜向重复而不是独立居中贴图",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-xex-002",
+        "name": "柔边曲带密度",
+        "grammar": "density-field",
+        "mechanism": "material-density-flow",
+        "construction": "以有宽度的柔边曲带和分散圆粒成群，不复制器形与锦纹",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "一宽曲带向后三小粒簇消散",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "后端柔边色团向前短曲带展开",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "中段柔边双岛间留硬朗空隙",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "宽柔曲面中加入疏密圆粒，曲面边缘漫散、内部仍成面",
+          "check": "先读软面再读粒群，不是几道彩线",
+          "coverage": "密簇建议占A的30–45%，疏簇10–15%，余下低信息；密度指单元聚散，不以整鞋喷满充数。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "XEX-003",
+      "theme": "其他纹样延展",
+      "sourceType": "平面设计／图腾",
+      "brand": "【非节日／建筑窗花；可延展新年或卷角系列】\njuju泡奶茶｜铁艺窗花在地艺术\n原创平面纹样及从实物提取的设计过程；非实鞋",
+      "source": {
+        "author": "juju泡奶茶",
+        "url": "https://www.xiaohongshu.com/explore/6a5f1d60000000001f01d787",
+        "date_visible": "07-21（页面未展示年份）；采集2026-10-27",
+        "rights": "作者介绍为本人在地艺术实践，公开展示不等于商用授权；仅研究设计方法，具体图案复制/商业改编需授权。",
+        "title": "设计日常｜阳光穿过铁艺，落下纹路"
+      },
+      "images": [
+        {
+          "index": 24,
+          "sha256": "703892683f844c702894f33225f3c9d4266c481da64add046b6df7e148b45ea4",
+          "width": 1080,
+          "height": 1440,
+          "role": "参考图",
+          "fact": "十二小样包含卷曲、菱格、联珠与矩形空窗；多个双色排布，不是一个无缝模板。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        },
+        {
+          "index": 25,
+          "sha256": "208d918a66e6657fc7bdbab7f98fe9369b3401c9326709e5921c4e3e27653f2c",
+          "width": 1080,
+          "height": 1449,
+          "role": "参考图",
+          "fact": "三组铁艺照片和方格转译对照：金属的圆滑卷曲被阶梯化；实际材质不能搬到鞋上。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        },
+        {
+          "index": 26,
+          "sha256": "a48bb9265acffb64613f42e1c1c72577e55f02ab96d335da5f5598e114621dc8",
+          "width": 1080,
+          "height": 1449,
+          "role": "参考图",
+          "fact": "四张印样展示竖菱格、横排卷单元、大方形空窗，方向和空区改变而非只换色。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "灰粉／藕紫、橙／杏、墨绿／灰绿、湖蓝／浅黄绿；两色重复而非传统全红",
+        "motifs": "像素阶梯化S卷、椭圆联珠、菱形骨架、矩形留空与细边框；实物铁艺转为连续平面纹样",
+        "layout": "12个不同重复骨架；有通栏横排、四方连续、单元边框、疏密交替；非人物或动物贴图",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-xex-003",
+        "name": "开窗卷格",
+        "grammar": "repeat",
+        "mechanism": "motif-field",
+        "construction": "重新设计圆滑曲格与大矩形留白的比例，不继承阶梯像素或铁艺实体",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "错列圆弧格夹一条宽空窗",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "两种格长短交替成偏心群",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "取消外框，用三组格岛与整面留白对照",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "圆滑厚曲格包围大矩形空窗，转弯不等圆角，格口留断开",
+          "check": "矩形静窗与曲格可辨，不是铁丝线框",
+          "coverage": "主纹样建议占A的35–50%，小单元5–10%，其余为可读基底与间隙；色底可另覆盖获准面。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "XEX-004",
+      "theme": "羊年／抽象羊角",
+      "sourceType": "平面设计／图腾",
+      "brand": "【抽象羊角／可研究用于2027羊年；原帖非2027产品】\nMona的寻纹造物｜纹物 WENWU\n羊角平面连续纹排版；非实鞋",
+      "source": {
+        "author": "Mona的寻纹造物；图内署纹物 WENWU，权利归属需核",
+        "url": "https://www.xiaohongshu.com/explore/695488f5000000001e0101c4",
+        "date_visible": "01-07（页面未展示年份）；采集2026-10-27",
+        "rights": "公开纹样讲解，未取得商用许可；图中品牌署名保留。传统母题不等于该具体图案可复制。原帖年代/文化寓意说法未独立核实，不作为事实采用。",
+        "title": "这个简单的弯钩符号，竟然火了几千年"
+      },
+      "images": [
+        {
+          "index": 27,
+          "sha256": "d18598a9bca825ce34cd103eb178f90f8cf40fb08a84b490d4fe598abf17db94",
+          "width": 1080,
+          "height": 1527,
+          "role": "参考图",
+          "fact": "砖红/白四向卷单元形成花形正负关系，周边黄底；作者标与题字独立。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        },
+        {
+          "index": 28,
+          "sha256": "166f0bd2fc590f77d310f09d9d3ad60f6642b4a74503680942056f6e91696013",
+          "width": 1080,
+          "height": 1527,
+          "role": "参考图",
+          "fact": "大/小白卷单元在金底错列，大模块之间插小模块，外边框留空。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "朱砂红／纸白与姜黄／纸白两组；背景有同色浅纹",
+        "motifs": "四向对称卷角单元、花瓣般的正负形、小大双尺度菱形错排；无具象羊头",
+        "layout": "卷角旋转成四向单元，再以大主纹与小副纹交错形成满版底场，边缘截断而非每个都完整摆放",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-xex-004",
+        "name": "大小回卷错列",
+        "grammar": "repeat",
+        "mechanism": "motif-field",
+        "construction": "新造不同开口角回卷单元，以大/小和错列而非原四向花形延展",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "大单元两行错相，小单元仅夹在宽间隙",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "大小单元形成前密后空阶梯",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "单元拆为不相连半卷，大空区占中段",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "回卷单元由宽腹C形加短内返钩组成，开口不封死；大单元约为小单元两倍，卷带厚约单元外径1/5、开口约1/3，端部钝收",
+          "check": "必须看到C形开口、内返钩和大小错列；长尖斜片不算回卷",
+          "coverage": "主纹样建议占A的35–50%，小单元5–10%，其余为可读基底与间隙；色底可另覆盖获准面。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "XEX-005",
+      "theme": "其他纹样延展",
+      "sourceType": "手稿／线稿／手绘练习",
+      "brand": "【非节日／国风装饰纹样与春日配色】\n画不完不睡觉（可接稿）｜装饰纹样对照\n平面线稿与上色对照；不宣称已核实原创作者或鞋款手稿",
+      "source": {
+        "author": "画不完不睡觉（可接稿），原始图案作者未独立核实",
+        "url": "https://www.xiaohongshu.com/explore/6a0bb210000000003502a471",
+        "date_visible": "05-19（页面未展示年份）；采集2026-10-27",
+        "rights": "公开线稿配色展示，未核实全部原始作者及商业授权；仅用于结构分析，不能描摹、照搬或仅换色商用。",
+        "title": "左滑看上色↝艺术生一定要收藏起来的纹样"
+      },
+      "images": [
+        {
+          "index": 29,
+          "sha256": "a7b0ae1478185cf0615b481be2542f1143a8b1332f7f62765fbbed353b374063",
+          "width": 1080,
+          "height": 1440,
+          "role": "参考图",
+          "fact": "三组线稿/上色对照，放射长瓣、分层菱形和四角蝴蝶共同构成方框，非散贴图标。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "奶油／珊瑚／灰紫、粉蓝／靛蓝／浅绿、灰绿／杏粉三套低饱和彩色系统",
+        "motifs": "上组乐器形长单元放射排列（具体乐器未逐一核实）＋中心花轮；其余卷草边框、菱形层级；中间图蝴蝶被纳入四角框架而不是独立贴纸",
+        "layout": "中心轮廓→环形辅助纹→四角外框的三级结构，线稿与色块对照清楚展示哪些区域应留白",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-xex-005",
+        "name": "分区放射瓣",
+        "grammar": "field",
+        "mechanism": "interlocking-modules",
+        "construction": "从钝瓣和短楔另建偏心放射，不复制乐器蝴蝶或原方框",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "半扇放射对大静面",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "两小放射组错位、中心空开",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "单扇分成三块面积级差，不闭合成徽章",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "钝瓣与短厚楔绕偏心点不等角展开，片根聚合而端部有空隙",
+          "check": "偏心扇簇可辨，不是等距放射细线",
+          "coverage": "主体建议占A的40–60%，辅助5–12%，其余为低信息基底；主体不是若干窄带相加。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "XEX-006",
+      "theme": "星座",
+      "sourceType": "手稿／线稿／手绘练习",
+      "brand": "【星座／十二星座星轨】\npynn_ink（手稿版）｜Zodiac flash\n作者标注原创纹身手稿系列；非实鞋、非鞋款手稿",
+      "source": {
+        "author": "pynn_ink（手稿版）",
+        "url": "https://www.xiaohongshu.com/explore/6a6baea200000000120287e6",
+        "date_visible": "07-31（页面未展示年份）；采集2026-10-27",
+        "rights": "原帖标注原创设计/纹身手稿；未见商业授权。评论区用户礼拿不构成作者许可，禁止直接复制或改色商用，具体复用需向作者授权。",
+        "title": "Zodiac • 星座纹身flash"
+      },
+      "images": [
+        {
+          "index": 30,
+          "sha256": "a99187490c56f0411b1898d05e283fd8996dfbfb999645500645d776b9fdbccd",
+          "width": 1439,
+          "height": 1080,
+          "role": "参考图",
+          "fact": "十二组星芒/点线/月弧占位各不同，虚线弧与实折线共存；来源标签不证明天文准确。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "黑灰单色线与暖米白纸底，大面积留白；非写实星空喷绘",
+        "motifs": "不同大小星芒、点线星轨、月弧、虚实轨道与少量菱形节点；不依赖动物头部或人物",
+        "layout": "线性和弧线相交，点线密度有节奏，十二星座各有竖向／斜向／横向构图；一个系列不拆成12独立作品",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-xex-006",
+        "name": "断续节点轨迹",
+        "grammar": "repeat",
+        "mechanism": "motif-field",
+        "construction": "自造不具天文宣称的节点拓扑，粗短连接配局部弧面，不均匀铺星",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "三组开链由大至小且方向不同",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "一处大节点配两段不相接短链",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "两簇节点围大原色空腔，连线不跨Logo",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "短粗连接连接大小不等钝节点，局部宽弧承托，链有中断与独节点",
+          "check": "节点/短连接/宽弧有面积级差，不是星座细网",
+          "coverage": "主纹样建议占A的35–50%，小单元5–10%，其余为可读基底与间隙；色底可另覆盖获准面。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "XEX-007",
+      "theme": "春节",
+      "sourceType": "手稿／线稿／手绘练习",
+      "brand": "【新年／春节烟花；非2027现成产品】\n你画真多｜烟花形态练习\n手绘烟花图形合集；非实鞋",
+      "source": {
+        "author": "你画真多",
+        "url": "https://www.xiaohongshu.com/explore/675ae1eb000000000103ea0a",
+        "date_visible": "编辑于02-14（页面未展示年份）；正文2026，图内2025；采集2026-10-27",
+        "rights": "原帖是绘画教学/给朋友画的分享，不是商业授权。仅研究图形构成，图中署名水印保留；商业复制或改编需取得许可，不可去水印取图生产。",
+        "title": "36款🎆马年元旦新年烟花简笔画合集"
+      },
+      "images": [
+        {
+          "index": 31,
+          "sha256": "8637c519a52d0bda3d2bce7f16afc747bc0477d30a3f46cbf2e8b4880e85a309",
+          "width": 1080,
+          "height": 1440,
+          "role": "参考图",
+          "fact": "黑底烟花合集既有宽泪滴放射，也有细点串、波浪和垂落尾，簇大小差异明显。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "黑底上的粉红、青蓝、亮黄、橙、绿色；多色放射和单色组团都有",
+        "motifs": "不同粗细弧线、波浪流线、点串、四角星、开口圈与放射束；部分心形只为小节点，不是角色贴图",
+        "layout": "单束、上下大小双束、侧向斜冲、密集点落、分叉生长等不同动态；36格为同一个来源合集，不拆成36项目",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-xex-007",
+        "name": "放射泪滴群",
+        "grammar": "field",
+        "mechanism": "hero-graphic-canvas",
+        "construction": "以大小泪滴色块和短弧重构原创放射簇，不抄烟花单元",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "一大半扇与两小簇错位",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "扇形主体沿斜轴伸长，尾端逐组断开",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "中心留空，粗滴与稀点分为两侧",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "泪滴单元圆腹短尖，大小不同围偏置核展开，短弧仅衬托",
+          "check": "泪滴圆腹占主导，不是全鞋速度楔",
+          "coverage": "主体建议占A的40–60%，辅助5–12%，其余为低信息基底；主体不是若干窄带相加。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "XEX-008",
+      "theme": "其他纹样延展",
+      "sourceType": "手稿／线稿／手绘练习",
+      "brand": "【非节日／流体地形与有机线圈】\n整点薯条｜等高线流体手稿\n纸上手绘纹身手稿照片；非实鞋、非鞋款手稿",
+      "source": {
+        "author": "整点薯条",
+        "url": "https://www.xiaohongshu.com/explore/69a1be8d0000000015020356",
+        "date_visible": "02-28（原帖显示，搜索曾显示02-27；不推断年份）；采集2026-10-27",
+        "rights": "作者发布手稿/随手画，未取得商业授权；仅研究线面构成和设计过程，具体复制或商业改编需许可。",
+        "title": "新手稿"
+      },
+      "images": [
+        {
+          "index": 32,
+          "sha256": "ab13a0a7a6f9ab096300d3267a63901fea7d24d7816d1e683bf2afb003c9bec7",
+          "width": 1080,
+          "height": 1440,
+          "role": "参考图",
+          "fact": "五组手绘嵌套不规则圈，部分边开口，局部黑块取代细线；各组中心不同。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "黑色墨线、局部实黑与纸白负空间；纸和桌面颜色不是设计配色",
+        "motifs": "5组不规则嵌套线圈，局部线圈打开或变厚成黑色块，呈流体地形感；不是实际地理数据",
+        "layout": "细线重复与厚黑色块对照，横长、斜向、纵向三类外轮廓；不同留白宽度形成张力",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-xex-008",
+        "name": "开口地形块",
+        "grammar": "figure-ground",
+        "mechanism": "negative-space-cut",
+        "construction": "生成新的不规则闭/开色环，以实块插入打断等距线圈，不用地理数据",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "一个开环主块配两短内湾",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "两地形岛分离、不同内核数量",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "横向粗色湾切断三层内环，保留大缺口",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "不规则宽色环开闭混合，局部大实块切断环路，内外空腔不等",
+          "check": "宽环与截断块可辨，不是密等高线",
+          "coverage": "A内实形与负形建议约55:45，可随裁片调至40:60；负形是基底色显露，不必是原色或白色。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "XEX-009",
+      "theme": "其他纹样延展",
+      "sourceType": "手稿／线稿／手绘练习",
+      "brand": "【非节日／赛博图腾；可向卷角尖圆节奏延展】\n洋芋粑｜DAY 75 断流之矛\n作者标注手绘/纹身手稿练习；非实鞋、非鞋款手稿",
+      "source": {
+        "author": "洋芋粑",
+        "url": "https://www.xiaohongshu.com/explore/6a661159000000002201998f",
+        "date_visible": "07-26（页面未展示年份）；采集2026-10-27",
+        "rights": "作者发布手稿练习/手绘分享，未见商业许可；原图署名水印完整保留。具体图案复制或改编需授权，不可去水印或仅换色商用。",
+        "title": "DAY 75｜手稿练习 断流之矛"
+      },
+      "images": [
+        {
+          "index": 33,
+          "sha256": "a5362530ef006a39b0cff1197f3a57fdefcd649f68135ec9a5999d4e70a4ea29",
+          "width": 1080,
+          "height": 1528,
+          "role": "参考图",
+          "fact": "一枚尖弧分叉黑图腾，长钩与小空腔相接，局部断墨；水印及签名不采纳。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "黑色单线与不规则实黑、米灰底；底部照片阴影不是图案",
+        "motifs": "尖锐分叉、开放长弧、局部环扣、断裂墨感；没有动物头部或具象人物",
+        "layout": "偏斜纵向主轴，左侧尖弧横向伸出，上下用大弧收束；厚黑与空心段交替，大片负空间使密区不过满",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-xex-009",
+        "name": "尖钝断面",
+        "grammar": "field",
+        "mechanism": "interlocking-modules",
+        "construction": "用钝端宽弧配短尖楔重构不对称图形，避免原图腾尖角排列",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "宽弧偏前与后短楔相隔",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "后端双粗弧围空口，前一小楔",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "中段实块切成钝角三岛，尖楔仅作次层",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "一块钝端宽弧与少量短尖楔相扣，尖形从属，保留宽弧腹面",
+          "check": "钝弧重量大于尖楔，不是均匀斜切群",
+          "coverage": "主体建议占A的40–60%，辅助5–12%，其余为低信息基底；主体不是若干窄带相加。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "ZEX001",
+      "theme": "星座",
+      "sourceType": "平面设计／图腾",
+      "brand": "【星座图形参考（未逐一核定十二星座）】\nAshleigh Fish｜Outerspace／Constellation\n原创表面图案提案，非实鞋",
+      "source": {
+        "author": "Ashleigh Fish",
+        "url": "https://ashleighfish.com/outerspace-collection",
+        "date_visible": "创作日期未确认；采集2026-10-27",
+        "rights": "作者原创不等于使用许可；当前仅研究参考，原图公开转载、图案复刻或改编印制需另行许可；换色不代替授权。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 34,
+          "sha256": "aa17ee5a10cadcb69737ef91b23a7ec109817e959fda943f39ae46f2d811b20d",
+          "width": 827,
+          "height": 1169,
+          "role": "参考图",
+          "fact": "粉浅底圆节点与淡折线分成疏朗小组，有开链及闭多边形，节点大小不一。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "浅蜜桃底/珊瑚粉节点；另有鼠尾草蓝/淡黄、芥末黄/青绿",
+        "motifs": "圆形大小节点＋细折线构成开口折线及闭合多边形星群",
+        "layout": "星群错位连续、跨边重复；节点粗细与宽阔负空间形成节奏；不是写实星座动物",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-zex001",
+        "name": "开闭链尺度",
+        "grammar": "repeat",
+        "mechanism": "motif-field",
+        "construction": "另造非天文节点网络，开链、闭形与孤节点有明确面积级差",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "一大开链对三小闭形",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "双短闭形围中央大空窗",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "无连线节点成三个不等密度块簇",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "开链、闭合钝形和孤节点分三档大小，短连接不延成长线",
+          "check": "开闭关系可辨，不是同粗线网",
+          "coverage": "主纹样建议占A的35–50%，小单元5–10%，其余为可读基底与间隙；色底可另覆盖获准面。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "ZEX002",
+      "theme": "天文与几何延展",
+      "sourceType": "平面设计／图腾",
+      "brand": "【天文/月相延展（不是星座）】\nAshleigh Fish｜Outerspace／Moon Phases\n原创表面图案提案，非实鞋",
+      "source": {
+        "author": "Ashleigh Fish",
+        "url": "https://ashleighfish.com/outerspace-collection",
+        "date_visible": "创作日期未确认；采集2026-10-27",
+        "rights": "作者原创不等于使用许可；当前仅研究参考，原图公开转载、图案复刻或改编印制需另行许可；换色不代替授权。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 35,
+          "sha256": "0a1360ff54cd60e8abc0d568f138ea0a53afc3131f3c82b13115d61b068f85f4",
+          "width": 827,
+          "height": 1169,
+          "role": "参考图",
+          "fact": "满圆/半圆/月牙沿横排交替并错列，粉底上的白负形也形成波形；不是连线星图。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "白/灰粉；辅色青绿/乳白、炭黑/白",
+        "motifs": "圆、半圆、月牙的几何序列；相邻弧线之间形成对称凹形留白",
+        "layout": "按横向节奏排列相位，实心与留白交替；不是月亮脸贴图",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-zex002",
+        "name": "相位负形序列",
+        "grammar": "figure-ground",
+        "mechanism": "interlocking-modules",
+        "construction": "从满形/残形的面积变化另建弧瓣序列，不复刻月相排版",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "大残形与小满形错列",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "两个半形相背形成宽空廊",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "序列拆成一长两短簇，间距非均匀",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "饱满弧瓣逐步缺切成残瓣，截面位置变化，空缺形成连续节拍",
+          "check": "满形到残形有面积变化，不是月相复制",
+          "coverage": "A内实形与负形建议约55:45，可随裁片调至40:60；负形是基底色显露，不必是原色或白色。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "ZEX003",
+      "theme": "星座",
+      "sourceType": "织物／服装纹样",
+      "brand": "【西方星座／Zodiac 设计系列】\nJenn Bell／Creative Monsoon｜Zodiac／Constellation Stars\n原创表面图案及织物效果图，非实鞋",
+      "source": {
+        "author": "Jenn Bell／Creative Monsoon",
+        "url": "https://creative-monsoon.com/blogs/blog/signs-of-the-zodiac-surface-pattern-collection-overview",
+        "date_visible": "创作日期未确认；采集2026-10-27",
+        "rights": "作者原创不等于使用许可；当前仅研究参考，原图公开转载、图案复刻或改编印制需另行许可；换色不代替授权。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 36,
+          "sha256": "836a9a5b5c367aecf72bfd2950451c9f7efa5ec19de4bdc827ba138841b5485c",
+          "width": 2000,
+          "height": 1500,
+          "role": "参考图",
+          "fact": "黑底彩色星节点沿细连线成多个不相接星群，组间空区大。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        },
+        {
+          "index": 37,
+          "sha256": "a727b1d34af0d2ff5ecfc47d422e558e23c5e1e9b502c06d857b55ce0b67285a",
+          "width": 2000,
+          "height": 1500,
+          "role": "参考图",
+          "fact": "浅色织物上彩色星点成簇，连线很弱或未见；保留分组而不是均匀撒星。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "黑底＋彩虹色节点＋白线；白底版本减去连线",
+        "motifs": "不同大小彩色星形节点连接为几何星群；疏朗版本以点位暗示同一连接结构",
+        "layout": "不规则星群方向交错、重复覆盖；主次节点提供节奏，黑白两版以是否显示线条区分密度",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-zex003",
+        "name": "聚散节点群",
+        "grammar": "repeat",
+        "mechanism": "motif-field",
+        "construction": "节点形改为钝角多边形，连接拓扑重造，以群与空区区分主次",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "前一大群后两小群",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "后大群前孤节点，连接只在群内",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "全去连线以大小节点聚散形成面",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "大小钝多边节点成主群与疏群，少量短连接跨群，留一处大空区",
+          "check": "节点群先于连接可读，不是散点连线",
+          "coverage": "主纹样建议占A的35–50%，小单元5–10%，其余为可读基底与间隙；色底可另覆盖获准面。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "ZEX004",
+      "theme": "天文与几何延展",
+      "sourceType": "织物／服装纹样",
+      "brand": "【宇宙/天体图腾延展（非逐星座）】\nThree Fates Textiles｜Celestia／Aether\n原创表面图案实物样片（页面归类Textiles），非鞋",
+      "source": {
+        "author": "Three Fates Textiles",
+        "url": "https://www.threefatestextiles.com/textiles-celestia-aether",
+        "date_visible": "创作日期未确认；采集2026-10-27",
+        "rights": "作者原创不等于使用许可；当前仅研究参考，原图公开转载、图案复刻或改编印制需另行许可；换色不代替授权。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 38,
+          "sha256": "1615d786f04d9020382cd069dabe67bb8638d0a8573b20f803917b2d0edd8936",
+          "width": 2500,
+          "height": 3125,
+          "role": "参考图",
+          "fact": "浅织物上低对比四叶同心卷圆与小星芒，单元有大有小，底纹透出。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "浅亚麻灰底、低饱和灰蓝单色",
+        "motifs": "四叶式同心圆、双向卷涡、细射线星芒；原作图案无写实动物头部",
+        "layout": "四向圆盘团簇与竖向双卷纹交错，中间点状星芒留空；纹理低反差并与织物肌理叠合",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-zex004",
+        "name": "卷圆与短射线",
+        "grammar": "repeat",
+        "mechanism": "motif-field",
+        "construction": "以非四叶的开口卷圆和短射面另造纹样，粗面先读",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "三卷圆不等大成偏心群",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "一大弧片对密小短射群",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "卷圆拆为短弧面，中央大空白",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "宽C形卷圆有清晰开口，短射面从局部外缘伸出，大小簇不等",
+          "check": "卷圆粗面和短射面可辨，不是四叶花或细线",
+          "coverage": "主纹样建议占A的35–50%，小单元5–10%，其余为可读基底与间隙；色底可另覆盖获准面。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "ZEX005",
+      "theme": "天文与几何延展",
+      "sourceType": "织物／服装纹样",
+      "brand": "【非节日几何／星芒镶嵌（不是西方星座）】\nNathan Voirol｜Star Pattern in Seven-Fold Symmetry\n原创棉/粘胶提花织物，非实鞋",
+      "source": {
+        "author": "Nathan Voirol",
+        "url": "https://gallery.bridgesmathart.org/exhibitions/2014-joint-mathematics-meetings/nvoirol",
+        "date_visible": "作品2010；图案设计2007或2008；2014展览",
+        "rights": "作者原创不等于使用许可；当前仅研究参考，原图公开转载、图案复刻或改编印制需另行许可；换色不代替授权。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 39,
+          "sha256": "9531c770b43f2b7e578242dc1fdd57927861c974540d63b7d127a8a3230882d1",
+          "width": 1800,
+          "height": 1192,
+          "role": "参考图",
+          "fact": "织物上大扇状星芒被小多边形填隙连接，蓝/浅绿大单元对棕金细模块；不是星图。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "芥末金、灰绿、深蓝、灰白；反差来自密集小网格与大扇形",
+        "motifs": "七重对称系统衍生的多角星、辐射扇片、多尺度多边形镶嵌",
+        "layout": "大放射中心被画框截断，中尺度花星间布满小多边形；尺寸层级而非均匀贴花",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-zex005",
+        "name": "扇面与填隙格",
+        "grammar": "field",
+        "mechanism": "interlocking-modules",
+        "construction": "另设非七重的钝扇片与不规则小格填隙，避免原多角星镶嵌",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "大扇片前置，小格后渐疏",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "两半扇错轴，夹宽空窗",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "大格替代扇片，小扇仅在角部回应",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "钝扇片宽根圆收、不等角组合，小格只填局部宽间隙",
+          "check": "扇面主簇先读，小格不铺满",
+          "coverage": "主体建议占A的40–60%，辅助5–12%，其余为低信息基底；主体不是若干窄带相加。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "ZEX006",
+      "theme": "天文与几何延展",
+      "sourceType": "平面设计／图腾",
+      "brand": "【天文／轨道几何（不是星座）】\nSimon C. Page｜IYA 2009／偏心轨道\n原创平面海报，非实鞋",
+      "source": {
+        "author": "Simon C. Page",
+        "url": "https://simoncpage.co.uk/blog/2009/10/01/international-year-of-astronomy-2009-posters/",
+        "date_visible": "2009-10-01（系列页面发布日期）",
+        "rights": "作者原创不等于使用许可；当前仅研究参考，原图公开转载、图案复刻或改编印制需另行许可；换色不代替授权。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 40,
+          "sha256": "563c38fb5b47b6d2011442e021d7931c57170d97891a46eb1d85b2bb298f550e",
+          "width": 634,
+          "height": 896,
+          "role": "参考图",
+          "fact": "深蓝底一组偏心浅细轨道，橙圆节点大小不同，左侧裁切而右边大片留空。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        },
+        {
+          "index": 41,
+          "sha256": "8cc68e83db77ab2937eb56dbaba4654ed32d3a8c25ce5a89887efa8ba11671da",
+          "width": 634,
+          "height": 896,
+          "role": "参考图",
+          "fact": "暗红底斜向同心椭圆从左下延展到右上，橙圆偏置，不是前图换色。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "深海蓝/奶黄线/橘色节点；辅图暗红/奶黄/橘",
+        "motifs": "偏心椭圆轨道与错位大小圆点；另一作斜向密集椭圆",
+        "layout": "中心故意放在版面以外，弧线交会向右形成张力；大空白平衡密集轨道",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-zex006",
+        "name": "偏心宽轨",
+        "grammar": "figure-ground",
+        "mechanism": "negative-space-cut",
+        "construction": "以宽窄色环和不等节点重绘偏心运动，中心和偏心率另设",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "半开宽环从前端裁切，后段大静面",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "双短轨不同轴且互不相接",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "节点改为切角色块，轨面只留两段",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "偏心宽环有一侧宽腹与另一侧开口，大小节点偏置在环外",
+          "check": "环面与偏心空腔可读，不是椭圆细轨",
+          "coverage": "A内实形与负形建议约55:45，可随裁片调至40:60；负形是基底色显露，不必是原色或白色。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "ZEX007",
+      "theme": "天文与几何延展",
+      "sourceType": "平面设计／图腾",
+      "brand": "【天文／负空间光轨（不是星座）】\nSimon C. Page｜IYA 2009／斜线与暗圆\n原创平面海报，非实鞋",
+      "source": {
+        "author": "Simon C. Page",
+        "url": "https://simoncpage.co.uk/blog/2009/10/01/international-year-of-astronomy-2009-posters/",
+        "date_visible": "2009-10-01（系列页面发布日期）",
+        "rights": "作者原创不等于使用许可；当前仅研究参考，原图公开转载、图案复刻或改编印制需另行许可；换色不代替授权。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 42,
+          "sha256": "d75f2f39e128f798a1f1901f8d43495565ada106c895e08a8fa202f9d9d0280e",
+          "width": 634,
+          "height": 896,
+          "role": "参考图",
+          "fact": "暗底密平行斜线被几处大小暗圆截断，空圆读成主体；不是鞋缝描线。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "靛紫底/奶黄色细线",
+        "motifs": "平行斜线、线距变化、大小暗圆截断线束",
+        "layout": "圆体不靠描边而靠斜线缺口显形；右下出框大暗圆与上方小圆呼应",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-zex007",
+        "name": "负形截断色束",
+        "grammar": "figure-ground",
+        "mechanism": "negative-space-cut",
+        "construction": "宽色束被不规则圆钝空岛截断，以负形为主，不沿鞋缝铺线",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "一大空岛配两个小缺口",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "两空岛错位切断短色束",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "色束拆两组方向，中央静面分离",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "厚色束被大小不等圆钝空岛截断，断口宽于缝线，空岛连成节拍",
+          "check": "先看空岛截断关系，不是多道通长彩带",
+          "coverage": "A内实形与负形建议约55:45，可随裁片调至40:60；负形是基底色显露，不必是原色或白色。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "ZEX008",
+      "theme": "天文与几何延展",
+      "sourceType": "平面设计／图腾",
+      "brand": "【天文／同心双相（不是星座）】\nSimon C. Page｜IYA 2009／双色同心环\n原创平面海报，非实鞋",
+      "source": {
+        "author": "Simon C. Page",
+        "url": "https://simoncpage.co.uk/blog/2009/10/01/international-year-of-astronomy-2009-posters/",
+        "date_visible": "2009-10-01（系列页面发布日期）",
+        "rights": "作者原创不等于使用许可；当前仅研究参考，原图公开转载、图案复刻或改编印制需另行许可；换色不代替授权。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 43,
+          "sha256": "f2e6930e13154f335b0e8447356f1f50de637f4761eee51c7078662f822d3b02",
+          "width": 634,
+          "height": 896,
+          "role": "参考图",
+          "fact": "深绿底两组同心环，水平轴两侧环色不同，线宽向外变细，右组被画边裁切。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "深青/奶黄/砖橘；上下色域分界",
+        "motifs": "同心环由粗至细递变，在同一水平线上从奶黄切为砖橘",
+        "layout": "大小两组圆环并置，小组被右边裁断；水平色界统一多组形态",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-zex008",
+        "name": "双相环面",
+        "grammar": "figure-ground",
+        "mechanism": "interlocking-modules",
+        "construction": "非等心弧面在偏置切分轴两侧呈明度级差，改变圆心数与开口",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "一宽弧配两短弧，断轴偏前",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "双偏心半环不同高度相背",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "环面切成三岛，取消连续水平分色",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "两组不同圆心的宽弧面绕偏置轴切分，弧口相错，两侧明暗不等",
+          "check": "双相弧面有面积，不是同心细圈",
+          "coverage": "A内实形与负形建议约55:45，可随裁片调至40:60；负形是基底色显露，不必是原色或白色。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "ZEX009",
+      "theme": "天文与几何延展",
+      "sourceType": "平面设计／图腾",
+      "brand": "【天文／尺度与密度（不是星座）】\nSimon C. Page｜IYA 2009／线距节点渐变\n原创平面海报，非实鞋",
+      "source": {
+        "author": "Simon C. Page",
+        "url": "https://simoncpage.co.uk/blog/2009/10/01/international-year-of-astronomy-2009-posters/",
+        "date_visible": "2009-10-01（系列页面发布日期）",
+        "rights": "作者原创不等于使用许可；当前仅研究参考，原图公开转载、图案复刻或改编印制需另行许可；换色不代替授权。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 44,
+          "sha256": "889bcedbd7432d519c892d3d118dbad039c8e37cefa1dcb800724c809b80c5de",
+          "width": 634,
+          "height": 896,
+          "role": "参考图",
+          "fact": "暗底横线间距向下增大，右侧节点逐步变大，左上大圆与其形成尺度对照。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        },
+        {
+          "index": 45,
+          "sha256": "823c9a861d4eba8d6fedce5dc0df83a12935ceb4b3b4ff91e641e60710bd59c4",
+          "width": 634,
+          "height": 896,
+          "role": "参考图",
+          "fact": "暗紫底多列圆点上下错相，粒径和明度沿列变化；未见连续横线。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "近黑橄榄底/奶黄横线/橘圆；辅图靛紫/橘红暗红",
+        "motifs": "横线逐渐加粗加距、节点由小变大；辅图竖向错位点列渐隐",
+        "layout": "主图一列节点与透视线带配合，左侧大圆出框；点列图依大小和明暗形成不同纵向节拍",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-zex009",
+        "name": "粒径与节距",
+        "grammar": "density-field",
+        "mechanism": "density-matrix",
+        "construction": "让点块尺度、间距和明度分开递变，另造错列相位，不铺普通细横线",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "粒径向后变大但数量递减",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "三列相位错开、中央更疏",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "一处大切角块对小粒簇，移除规则阵列",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "点块由大疏到小密递变，行间错相，明暗变化独立于粒径",
+          "check": "可读粒径与节距梯度，不是细横纹",
+          "coverage": "密簇建议占A的30–45%，疏簇10–15%，余下低信息；密度指单元聚散，不以整鞋喷满充数。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "FP27-001",
+      "theme": "春节",
+      "sourceType": "平面设计／图腾",
+      "brand": "【春节／带状图腾】\nKaukau｜SO CREATIVE HONGTONGTONG（2025蛇年，非2027新品）\n设计师原创平面/包装设计（非球鞋）",
+      "source": {
+        "author": "Kaukau",
+        "url": "https://www.kaukau.design/projects/hongtongtong",
+        "date_visible": "2024-12（2025蛇年项目）",
+        "rights": "原作及摄影版权归作者/委托方；未获得商用或复制授权。仅内部设计研究，不可下载作鞋面贴图、描摹或只改颜色商用；公开网站展示需另核授权。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 46,
+          "sha256": "096ffc3fa05d2e0a4ab11c062556b5284c776af0ae2b12a04489d13317e66850",
+          "width": 2560,
+          "height": 1440,
+          "role": "参考图",
+          "fact": "红粉底金色锯齿带大幅回绕，内外齿方向相反，边带不是动物轮廓。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "原图：大红、荧光粉、金黄；硬边撞色。",
+        "motifs": "锯齿与斜切几何带组成蜿蜒带状图腾及闭合椭圆；无具象蛇头。",
+        "layout": "连续带宽与中间负形通道共同形成蜿蜒方向，适合狭长裁片研究。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-fp27-001",
+        "name": "折带锯齿面",
+        "grammar": "field",
+        "mechanism": "interlocking-modules",
+        "construction": "用少量大钝锯齿构成宽折带，折数与方向独立重画",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "单开口折带两次转折",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "两段宽折带错位、间留大空区",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "锯齿变为稀疏切角，主带不闭环",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "少量宽钝锯齿形成厚折面，折内角宽、转折不等距，非细闪电",
+          "check": "折面宽腹和钝齿可辨，不是尖细长条",
+          "coverage": "主体建议占A的40–60%，辅助5–12%，其余为低信息基底；主体不是若干窄带相加。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "FP27-002",
+      "theme": "春节",
+      "sourceType": "平面设计／图腾",
+      "brand": "【春节／模块窗格】\nDASH × Chow Tai Fook｜Chinese New Year 2025\n设计师原创平面/包装设计（非球鞋）",
+      "source": {
+        "author": "DASH",
+        "url": "https://www.dash.com.hk/work/ctf-chinese-new-year-2025/",
+        "date_visible": "2025（页面标题；正文另有历史2023项目叙述）",
+        "rights": "原作及摄影版权归作者/委托方；未获得商用或复制授权。仅内部设计研究，不可下载作鞋面贴图、描摹或只改颜色商用；公开网站展示需另核授权。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 47,
+          "sha256": "e213fde3936be0e2b593a1d2a4d6e85574891c9674d41774197405a0eed8a41a",
+          "width": 2560,
+          "height": 1810,
+          "role": "参考图",
+          "fact": "红金方形窗格由回折矩形层叠组成，中间疏边缘密；蝶形及客户字标独立，禁止采纳。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "原图：红底、细金线、大面积纯红。",
+        "motifs": "嵌套矩形、直角回折和中心窗格；附带品牌专属蝴蝶及字标，不作为迁移元素。",
+        "layout": "金线模块集中上部，底部大留白；边界不满铺。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-fp27-002",
+        "name": "回折窗格面",
+        "grammar": "figure-ground",
+        "mechanism": "panel-architecture",
+        "construction": "重画非字形矩形回折模块，中心空窗与外围块面重新配比，不加客户蝶标",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "偏心横窗配两块实阶",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "双竖窗大小不等、边缘断开",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "取消外框，只保留三组厚回折块",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "厚矩形模块回折围偏心空窗，断口留宽间距，不拼成字形",
+          "check": "实块和空窗清楚，不是描边迷宫",
+          "coverage": "A内实形与负形建议约55:45，可随裁片调至40:60；负形是基底色显露，不必是原色或白色。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "FP27-003",
+      "theme": "其他纹样延展",
+      "sourceType": "织物／服装纹样",
+      "brand": "【跨文化纹样／云晕扎经与拼接】\nLACMA｜Woman’s Ensemble，中亚历史服装\n博物馆历史服装实物摄影（非球鞋）",
+      "source": {
+        "author": "中亚作者未详；藏品及图像来源 LACMA",
+        "url": "https://www.lacma.org/art/exhibition/power-pattern-central-asian-ikats-david-and-elizabeth-reisbord-collection",
+        "date_visible": "19世纪末—20世纪初；展览2019",
+        "rights": "照片 © Museum Associates/LACMA；未取得复制/商业授权，非因年代久就默认照片公版。仅内部结构研究，公开展示另核许可。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 48,
+          "sha256": "62a12756fcdc1a9d5ca8ee5829d4c6f1624d0a9bdb1755417652ecdc0cb8f85c",
+          "width": 1515,
+          "height": 2100,
+          "role": "参考图",
+          "fact": "历史长服装大面积柔边纵向云晕，窄人字纹和细条作硬边框；实体缝与垂穗不迁移。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "原图：灰粉底、靛灰、洋红、紫、黄；软边染色。",
+        "motifs": "ikat扎经模糊边色块，与窄人字纹边带并置。",
+        "layout": "大色块主裁片＋窄几何滚边，左右幅度不完全一致。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-fp27-003",
+        "name": "柔场硬节拍",
+        "grammar": "density-field",
+        "mechanism": "material-density-flow",
+        "construction": "以错位柔边色团对比硬边短人字块，二者不等面积，不复制扎经图案",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "软色场前密，后段一组硬楔",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "后方软岛对前短格群",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "两个软岛间留整片静面，硬楔不作封边",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "大柔边色团托住较少硬边短人字块，二者错位不平均",
+          "check": "柔场为主体、短硬块为节拍，不是均匀人字斜纹",
+          "coverage": "密簇建议占A的30–45%，疏簇10–15%，余下低信息；密度指单元聚散，不以整鞋喷满充数。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "FP27-004",
+      "theme": "春节",
+      "sourceType": "平面设计／图腾",
+      "brand": "【春节／数字负形】\nKong Studio｜Minimalist Red Packets I\n设计师原创平面/包装设计（非球鞋）",
+      "source": {
+        "author": "Kong Studio",
+        "url": "https://kongstudio.com.sg/work/minimalist-red-packets-i/",
+        "date_visible": "原页未明示创作年份（不可当作2027新作）",
+        "rights": "原作及摄影版权归作者/委托方；未获得商用或复制授权。仅内部设计研究，不可下载作鞋面贴图、描摹或只改颜色商用；公开网站展示需另核授权。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 49,
+          "sha256": "6cc4b403e0e06ef704431174ab5116f4d35252b81d6ddb53947315d70efcff50",
+          "width": 2560,
+          "height": 1440,
+          "role": "参考图",
+          "fact": "四个双圆形方案通过分半、断弧、切线及叶状负形改变内部组织；金边红白对比。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "原图：象牙白、红、金；高留白。",
+        "motifs": "数字8/双圆与∞寓意，正负形、断弧和切线形成变体。",
+        "layout": "同一双圆轮廓作为窗口，内部线条变化；系列统一但不是简单换色。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-fp27-004",
+        "name": "双腔切分",
+        "grammar": "figure-ground",
+        "mechanism": "negative-space-cut",
+        "construction": "用不等大圆钝腔体和切线产生原创正负形，不生成数字8或原字样",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "两腔错轴，中间宽空廊",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "一大腔内切短楔、另有小孤腔",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "双腔拆三段开放弧面而不闭合",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "不等大圆钝负形腔分置实面两侧，切线错开，不相接成8字",
+          "check": "双腔大小与切分关系可辨",
+          "coverage": "A内实形与负形建议约55:45，可随裁片调至40:60；负形是基底色显露，不必是原色或白色。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "FP27-005",
+      "theme": "春节",
+      "sourceType": "平面设计／图腾",
+      "brand": "【春节／复古字形与网点】\nEARLYBIRDS DESIGN｜2019 红包系列：原生局部摄影\n设计师原创平面/包装设计（非球鞋）",
+      "source": {
+        "author": "EARLYBIRDS DESIGN",
+        "url": "https://ebsdesign.com.tw/project/2019-red-envelope-set",
+        "date_visible": "2019",
+        "rights": "原作及摄影版权归作者/委托方；未获得商用或复制授权。仅内部设计研究，不可下载作鞋面贴图、描摹或只改颜色商用；公开网站展示需另核授权。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 50,
+          "sha256": "bf6f050129ab1c8813b4256ecc2bcc54d3cc9890b8d7f0a4c786542e910fbfc5",
+          "width": 2400,
+          "height": 1600,
+          "role": "参考图",
+          "fact": "粉红纸面有大气泡字、弧边框和半调点场，疏密在字后渐变；字形及版式不采纳。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "原图：胭脂红/粉、哑金；系列另有深紫。",
+        "motifs": "气泡描边字、波浪边框、渐变半调网点、小放射线。仅纳入无猪头的原生细节图。",
+        "layout": "字形负空间与半调云状区域穿插；边框产生重复节奏。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-fp27-005",
+        "name": "圆块与半调",
+        "grammar": "density-field",
+        "mechanism": "density-matrix",
+        "construction": "用不含文字的粗圆块配半调密度，波边改不等宽断边",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "前圆块后稀点消散",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "后大块两侧点群不同密度",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "取消围框，大负形口截断半调场",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "粗圆块有完整实心腹面，半调点由密到疏局部外溢，边缘断续",
+          "check": "先读圆块再读半调，不是均匀噪点",
+          "coverage": "密簇建议占A的30–45%，疏簇10–15%，余下低信息；密度指单元聚散，不以整鞋喷满充数。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "FP27-006",
+      "theme": "羊年／抽象羊角",
+      "sourceType": "平面设计／图腾",
+      "brand": "【2027羊年参考／拆字纹样】\nEARLYBIRDS DESIGN｜Happy GOAT(GOLD) Year（历史2015羊年）\n设计师原创平面/包装设计（非球鞋）",
+      "source": {
+        "author": "EARLYBIRDS DESIGN；Creative Director Arron Chang",
+        "url": "https://ebsdesign.com.tw/project/happy-goat-gold-year",
+        "date_visible": "2015",
+        "rights": "原作及摄影版权归作者/委托方；未获得商用或复制授权。仅内部设计研究，不可下载作鞋面贴图、描摹或只改颜色商用；公开网站展示需另核授权。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 51,
+          "sha256": "092669369beb3da8242bb1cd026ac7f1f287f131128339af125a1cce901de9f8",
+          "width": 2400,
+          "height": 1600,
+          "role": "参考图",
+          "fact": "白底上金色弯楔、圆及长条以大/小尺度错放，少量细字作次层。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        },
+        {
+          "index": 52,
+          "sha256": "0d558f44dbcf09eaf2f0fd49e836f5042b80589e3b13c94edeb44376f97887a0",
+          "width": 2400,
+          "height": 1600,
+          "role": "参考图",
+          "fact": "羊/年两字笔画拆合的过程图，尖楔和圆点共构；原作字体组合不可复刻。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "原图：白/红底、金色；细线与重色块并置。",
+        "motifs": "羊/年字形同构；圆点、弯楔形、长笔画拆解成重复pattern。",
+        "layout": "完整字形作为主视觉；拆散笔画旋转错位组成可延展纹样。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-fp27-006",
+        "name": "拆笔楔面",
+        "grammar": "field",
+        "mechanism": "interlocking-modules",
+        "construction": "从自造非文字笔形开始，圆点、弯楔与厚短棒重组，不复刻羊年字体",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "三种笔形大小错列成一簇",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "只保留两种粗笔形，前后隔空",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "笔形相背围偏心空区，不拼成原字",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "圆点、弯厚楔、厚短棒不等尺度组合成非文字笔形，部件有重叠",
+          "check": "三种体块可辨，不是全尖楔或字样",
+          "coverage": "主体建议占A的40–60%，辅助5–12%，其余为低信息基底；主体不是若干窄带相加。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "FP27-007",
+      "theme": "其他纹样延展",
+      "sourceType": "手稿／线稿／手绘练习",
+      "brand": "【非节日／书法抽象与等高线】\nEARLYBIRDS DESIGN｜SANSUI 山水（2017）\n设计师原创海报/书法平面设计（非球鞋、非手稿）",
+      "source": {
+        "author": "EARLYBIRDS DESIGN；Creative Director Arron Chang；Type Animation Paris Liao",
+        "url": "https://ebsdesign.com.tw/project/sansui",
+        "date_visible": "2017",
+        "rights": "原作及摄影版权归作者，未获复制或商用许可；仅内部研究笔势及层级，公开展示另核许可，不可描原字形/整图贴鞋。",
+        "title": ""
+      },
+      "images": [
+        {
+          "index": 53,
+          "sha256": "66f702d4d16207a34f6b5518fd13583844c6e8c4536024dc51a4f83a4763cd4f",
+          "width": 2000,
+          "height": 2831,
+          "role": "参考图",
+          "fact": "粉底大墨色锐圆笔块形成纵轴，外围白细波线成片流动；印章和书法原字不采纳。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "原图：灰粉、墨黑、细白线；不是传统红金年节配色。",
+        "motifs": "变形山/水字形，浓淡墨块与锐圆混合转折；细密白色连续波线。",
+        "layout": "浓墨大形与细白线形成尺度反差；周边呼应波线留出呼吸空间。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-fp27-007",
+        "name": "墨块与波场",
+        "grammar": "field",
+        "mechanism": "gesture-spray",
+        "construction": "另起粗墨色主势，实/虚块与有宽度波场对照，不用原书法与印章",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "前实后虚的两段断刷",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "后实前空，波场仅在一侧衬托",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "中心大空腔切分两墨岛，细波从属",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "两块不等大粗墨岛具有宽腹、圆钝转折和局部断刷，波场只在一侧细密衬托",
+          "check": "先见两墨岛和中心大空腔，波纹不能铺满或抢主体",
+          "coverage": "两墨岛合计建议占A的40–55%，中心空腔25–35%，从属波场5–10%，其余缓冲；范围协调后总量不超过A。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "XC27-001",
+      "theme": "春节",
+      "sourceType": "平面设计／图腾",
+      "brand": "【春节／结环与错列节奏】\nDNL未知数｜经典盘长纹原创素材\n原创平面纹样（作者自述，非球鞋）",
+      "source": {
+        "author": "DNL未知数（标题自述原创；未独立核验原创权属）",
+        "url": "https://www.xiaohongshu.com/explore/684a977d0000000023003010",
+        "date_visible": "编辑于2025-06-12",
+        "rights": "未获商业复制授权；仅内部设计方法研究，不能直接贴图、描摹或换色商用。公开网站展示原图须另外核验许可。帖子纹样历史说明未独立验证，不用于历史论断。",
+        "title": "DNL未知数｜经典盘长纹原创素材"
+      },
+      "images": [
+        {
+          "index": 54,
+          "sha256": "6a06c56c5c16f4b24fa1b8d3ec4c03c38b2576e4be276a52ad991ae53d48a86d",
+          "width": 1280,
+          "height": 1043,
+          "role": "参考图",
+          "fact": "绿色底斜错列多组折返结环，小短划在模块间隔；结环是平面纹而不是实绳。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "苔绿底、珊瑚橙环线、黄绿色窄边，深褐细划作底纹。",
+        "motifs": "四向折返的连续结环，中心交叉留白；细碎短划与大模块形成尺度对比。",
+        "layout": "结环按斜向错列重复，模块之间保留宽底色；底纹不抢主层。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-xc27-001",
+        "name": "错位折环群",
+        "grammar": "repeat",
+        "mechanism": "motif-field",
+        "construction": "重造非四向的钝折环，宽度和缺口变化，短划不平均撒满",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "三折环大小错列、前密后疏",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "一大开环对两小实楔",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "取消交叉中心，折环拆成角部两群",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "厚钝折环有明确缺口，转角圆钝、环宽不同，少量短划在群边",
+          "check": "缺口折环可辨，不是四向小花或斜线",
+          "coverage": "主纹样建议占A的35–50%，小单元5–10%，其余为可读基底与间隙；色底可另覆盖获准面。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "XC27-002",
+      "theme": "其他纹样延展",
+      "sourceType": "平面设计／图腾",
+      "brand": "【跨主题／原创抽象纹样方法（春节/星座延展建议，非原作主题）】\nSigrid Calon｜To the extend of / \\ | &，061号\n原创RISO版画作品照片（非球鞋、非星座原作）",
+      "source": {
+        "author": "Sigrid Calon",
+        "url": "https://mocastore.org/products/1026050",
+        "date_visible": "页面列版画2013；作品图签名旁年份不另强读",
+        "rights": "© Sigrid Calon；摄影/网页图像权利另归相应来源。未获复制或商用授权，仅内部方法研究，公开展示需核验许可；不得描摹、直接贴图或仅换色商用。",
+        "title": "Sigrid Calon｜To the extend of / \\ | &，061号"
+      },
+      "images": [
+        {
+          "index": 55,
+          "sha256": "89c3dddacc22c071361964ea65582827cb4b9b8202ce1cf32265d110eaa99326",
+          "width": 1500,
+          "height": 1500,
+          "role": "参考图",
+          "fact": "粉底上橙色长圆头环斜织成菱格，中央线更粗密，四周边沿更轻疏。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "荧光粉底、橙红交叉线、浅灰白内域；交叠形成强弱线网。",
+        "motifs": "圆头长环双向斜织成菱格；中央线粗/色重，边缘线细，形成渐密的视觉核心。",
+        "layout": "整块线网是有边界的构成，不是无尽满铺；圆角底域在网格外保留缓冲带。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-xc27-002",
+        "name": "中核密度编组",
+        "grammar": "repeat",
+        "mechanism": "motif-field",
+        "construction": "重画双方向圆钝带的交错频率，中央/边缘密度级差明显，不复制原网格",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "密核偏后，前方两处大空窗",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "密核偏前并横向拉宽，边缘整组退去",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "改为三个不相连织组，组间比组内更宽",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "双向圆钝短带形成局部交错核，外围逐渐减少交叉并留空",
+          "check": "交错核与外围疏区可辨，不是全鞋均匀编织纹",
+          "coverage": "主纹样建议占A的35–50%，小单元5–10%，其余为可读基底与间隙；色底可另覆盖获准面。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "XC27-003",
+      "theme": "其他纹样延展",
+      "sourceType": "平面设计／图腾",
+      "brand": "【跨主题／原创抽象纹样方法（春节/星座延展建议，非原作主题）】\nSigrid Calon｜Zonder titel (Horizontaal)\nRISO＋丝网印刷双联版画照片（非球鞋、非星座原作）",
+      "source": {
+        "author": "Sigrid Calon",
+        "url": "https://www.studio-onvervalst.nl/shop/p/sigridcalon-horizontaal",
+        "date_visible": "2017（来源页明确）",
+        "rights": "© Sigrid Calon；摄影/网页图像权利另归相应来源。未获复制或商用授权，仅内部方法研究，公开展示需核验许可；不得描摹、直接贴图或仅换色商用。",
+        "title": "Sigrid Calon｜Zonder titel (Horizontaal)"
+      },
+      "images": [
+        {
+          "index": 56,
+          "sha256": "8de6a316f5c917390d72c4198d65d1ccbd0054ba7fb5264785448d8829596873",
+          "width": 986,
+          "height": 700,
+          "role": "参考图",
+          "fact": "浅竖条底上同向圆头斜杠，左右幅端部明暗相反；并非斜杠倾向翻转。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "荧光粉/珊瑚红斜段、极浅银灰竖段；少量暗端形成纵深。",
+        "motifs": "圆头短斜杠叠到低对比竖杠；左右两片端部明暗相反，来源称镜向组织；端部渐变造成编织穿越错觉，斜杠倾角本身仍同向。",
+        "layout": "浅色竖向格栅贯穿，鲜艳短斜段错列，中心接缝形成两个节奏场。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-xc27-003",
+        "name": "端部明暗错相",
+        "grammar": "repeat",
+        "mechanism": "registered-echo",
+        "construction": "短圆角块与低对比长块叠置，主块倾角保持同向，以端部明暗互换制造穿越感",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "仅前群亮端朝后，后群反相",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "所有块倾角更平，长块底场分两段",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "去长条底场，仅两群主块错相且尺度不同",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "短圆角实块叠于低对比长块，主块同向，端部明暗互换",
+          "check": "短块端部和重叠可读，不是尖头飘带",
+          "coverage": "主纹样建议占A的35–50%，小单元5–10%，其余为可读基底与间隙；色底可另覆盖获准面。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "XC27-004",
+      "theme": "其他纹样延展",
+      "sourceType": "手工纸艺／构成",
+      "brand": "【跨主题／层切几何构成（可延展春节，非原作节庆主题）】\nOwen Gildersleeve｜Formalism\n作者手工纸艺照片（非球鞋、非现成印花素材）",
+      "source": {
+        "author": "Owen Gildersleeve",
+        "url": "https://owengildersleeve.com/portfolio/formalism",
+        "date_visible": "2023（作者Behance项目页发表于2023-12-12；官网作品页未明示年份）",
+        "rights": "作品及图像版权归作者/摄影权利人；未获得复制、改编或商业许可。仅内部方法研究，公开网站展示另核授权。不能直接贴图、描摹或只换色商用。",
+        "title": "Owen Gildersleeve｜Formalism"
+      },
+      "images": [
+        {
+          "index": 57,
+          "sha256": "6ec643576d8ce5c226c42db28c18dea4cf933384c3836ce5f3c319cdaf2668a0",
+          "width": 1800,
+          "height": 2560,
+          "role": "参考图",
+          "fact": "纸艺格内圆孔/圆片、四分弧、三角、棋格分组，真实投影显示上下层；只能提炼平面正负关系。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构"
+        }
+      ],
+      "observation": {
+        "palette": "亮粉、橙红、明黄、奶白与深靛蓝硬边撞色。",
+        "motifs": "圆孔/圆片、四分之一圆、三角和棋格，用凹入/凸出层切与投影制造正负形互换。",
+        "layout": "大小不同的方形单元共用边界；纯色平面与层切圆弧交替，保留强弱区域，不靠单个吉祥物。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-xc27-004",
+        "name": "平面层切负形",
+        "grammar": "figure-ground",
+        "mechanism": "panel-inlay",
+        "construction": "将纸艺凹凸改为平面正负形与两阶明暗，不加真层片或洞孔",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "钝三角组配偏心空圆",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "短弧矩形混组对大静面",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "只用大小切角格，深浅互换位置",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "平面大实块被圆钝负形切开，两阶明暗沿同一切面分层",
+          "check": "正负形与两阶色面可辨，不新增纸层或真孔",
+          "coverage": "A内实形与负形建议约55:45，可随裁片调至40:60；负形是基底色显露，不必是原色或白色。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    },
+    {
+      "id": "PC27-001",
+      "theme": "其他纹样延展",
+      "sourceType": "织物／服装纹样",
+      "brand": "【非节日／新艺术点孔曲线】\nHolly Chayes｜Zodiac le Plume\n设计师原创针织披肩（非鞋款；2011）；展开图500px、垂披图640px，仅结构研究",
+      "source": {
+        "url": "https://www.ravelry.com/patterns/library/zodiac-le-plume",
+        "author": "设计 Holly Chayes；摄影版权标注 Dale Chayes",
+        "title": "Zodiac le Plume",
+        "date_visible": "March 2011（页面创建2011-03-30）",
+        "rights": "作者售卖针织图解；图片标注© Dale Chayes。未发现可商用转载/复制授权。只作内部研究，不把购买图解理解为鞋款商业授权；网站公开展示原图需另行获权。",
+        "evidence": "作者在Ravelry的作品页列明设计者、2011春季系列及Art Nouveau灵感；两张页面原生图片已下载并逐图目视。图像事实与原创鞋面迁移建议分列。",
+        "fact_vs_adaptation": "事实：单色镂空针织披肩、曲线/菱形骨架、放射尖瓣边缘。推案：鞋侧点绘、尺度渐变、配色反转、非具象羊角关联。没有声明该作具有实际星图对应或羊年意义。"
+      },
+      "images": [
+        {
+          "index": 58,
+          "sha256": "51482b33d36917f6c2b7bcbcc49c851e6aa75d16633ba475ac9851f42ea77ed0",
+          "width": 500,
+          "height": 333,
+          "role": "展开全貌（人物局部入镜）",
+          "fact": "500×333展开披肩图有细长菱形点孔和弯钩曲线，网状大空隙透出背景，无法读细针数。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构；小图不可读细针数"
+        },
+        {
+          "index": 59,
+          "sha256": "b7c795d05f2cf6cab17acbce29b0d4244f8466465b84380e48a34af4caa8994a",
+          "width": 426,
+          "height": 640,
+          "role": "垂披全貌",
+          "fact": "426×640垂披图显示曲线沿织物下垂转折，灰暗同色，不能据此确认星座或复制为鞋面真孔。",
+          "nativeLimit": "原尺寸可确认构图；不推断实际工艺/隐藏结构；小图不可读细针数"
+        }
+      ],
+      "observation": {
+        "palette": "原图为低饱和灰褐单色，孔洞透光形成明暗对比；光线与背景影响颜色，不指定实体色号。",
+        "motifs": "连续点孔组成细长菱形、卷钩和分叉曲线；弯曲图案穿插于菱形斜向骨架，不靠具象角色。作品名含Zodiac，但照片不能验证十二星座符号或天文星图。",
+        "layout": "展开照片中，窄长单元随扇形披肩纵向放射展开；实体织面与点孔线交替，最外边缘形成重复尖瓣。垂披照说明线条在曲面转折处仍能保持连续视觉。",
+        "status": "source-observation-not-design-asset"
+      },
+      "reconstruction": {
+        "status": "independent-method-proposal-not-approved-artwork",
+        "methodId": "research-pc27-001",
+        "name": "菱架内曲孔节奏",
+        "grammar": "repeat",
+        "mechanism": "motif-field",
+        "construction": "把针织点孔转为表面低覆盖点组和宽钝弧瓣，不在鞋上打洞或补针织",
+        "variants": [
+          {
+            "id": "layout-0",
+            "instruction": "斜菱形骨架只留两个断面，弧瓣偏后",
+            "palette": {
+              "key": "unequal-contrast",
+              "roles": {
+                "ground": 62,
+                "main": 28,
+                "accent": 10
+              },
+              "instruction": "基底与次主面形成不等面积反差，小强调只留一处；色相服从用户与本稿色组"
+            }
+          },
+          {
+            "id": "layout-1",
+            "instruction": "点组沿弯轴聚散，取消菱格外框",
+            "palette": {
+              "key": "tonal-material-depth",
+              "roles": {
+                "ground": 48,
+                "main": 40,
+                "accent": 12
+              },
+              "instruction": "同色三阶明度，主块通过明暗而非改色名成立；原材质不替换"
+            }
+          },
+          {
+            "id": "layout-2",
+            "instruction": "一大菱状负形对几处短弧群，点为次层",
+            "palette": {
+              "key": "fore-aft-temperature",
+              "roles": {
+                "ground": 55,
+                "main": 32,
+                "accent": 13
+              },
+              "instruction": "前后冷暖不等重，中段以原色缓冲；只在获准面计比例"
+            }
+          }
+        ],
+        "changedDimensions": [
+          "module-construction",
+          "topology-or-layout",
+          "scale-and-density",
+          "palette-role-not-fixed-source-colors"
+        ],
+        "regions": [
+          "toe",
+          "forefoot",
+          "midfoot",
+          "quarter",
+          "heel",
+          "sidewall"
+        ],
+        "logoExclusion": "原标完整独立，不连接卷角/琴键/光轨，不移动/改形；仅现有原标授权外观按原合同",
+        "craftLimits": [
+          "仅表面相容绘制，不换材/加层/实孔/饰件",
+          "裸网和针织只限原许可局部低覆盖，完整模块需合格实体面",
+          "接地外底、鞋舌鞋口、内里、小标等原保护不变",
+          "原图不能证明涂层附着耐折，需实物核验"
+        ],
+        "rightsReview": "pending-output-review",
+        "sourceImages": "internal-local-only",
+        "allowSourceCopy": false,
+        "allowPhotoInput": false,
+        "productionReady": false,
+        "executionDetail": {
+          "geometry": "宽钝弧瓣间放低覆盖点组，点呈菱架节拍，空隙为原面非打孔",
+          "check": "弧瓣与点组各自可辨，不是新孔或补针织",
+          "coverage": "主纹样建议占A的35–50%，小单元5–10%，其余为可读基底与间隙；色底可另覆盖获准面。",
+          "status": "designer-authored-proposal-not-source-measurement"
+        }
+      }
+    }
+  ]
+}

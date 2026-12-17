@@ -21,6 +21,10 @@
 .sf4-card-revise textarea{min-height:88px;background:#fff;font-size:13px;line-height:1.5}
 .sf4-card-revise small{display:block;margin:7px 0;color:#676f65;font-size:12px;line-height:1.45}
 .sf4-card-revise .inline-flex{width:100%;min-height:38px;height:auto;white-space:normal;font-size:13px}
+.sf4-execution-plan{display:block;min-width:0}
+.sf4-execution-plan ol{margin:10px 0;padding-left:24px;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.sf4-execution-plan li{margin-bottom:12px}
+.sf4-execution-plan li p{margin:3px 0 0;color:#485145;font-size:12px;line-height:1.65}
 
 .sf4-finished-grid>article>div:last-child{grid-template-columns:20px minmax(90px,1fr) auto auto}
 .sf4-finished-grid>article>div:last-child>button.sf4-view-download,.sf4-finished-grid>article>div:last-child>button.sf4-view-delete{width:auto;min-width:92px;height:32px;padding:0 10px;border-radius:7px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:800}

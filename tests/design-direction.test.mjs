@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { workflow } from './helpers/design-workflow-fixture.mjs';
 import { readFileSync } from 'node:fs';
 import { chooseDirectionReference, directionWeight, directionPrompt, defaultDirection, mutateColorRatios, productionEligibility, makeProductionPlan, productionPlanPrompt } from '../lib/design-direction.ts';
 
@@ -73,12 +74,15 @@ test('per-design making plan retains rules and materials, distinguishes spray an
   const plan = makeProductionPlan(args), text = productionPlanPrompt(plan);
   assert.equal(plan.status, '待制作评估 / 试样');
   const outer = plan.regions.find(r => r.region === '左右外侧鞋面区域').method;
-  assert.match(outer, /皮革、合成革、TPU／塑件或非接地橡胶覆件可选择一块完整现有裁片做整片喷涂/);
-  assert.match(outer, /网布、飞织和开放针织只能作为辅助延伸面/);
-  assert.match(makeProductionPlan({...args, expression: 'Block'}).regions.find(r => r.region === '左右外侧鞋面区域').method, /网布、飞织和开放针织只能作为辅助延伸面/);
-  for (const word of ['麂皮不要大范围喷改色','网布与麂皮','网布 / 飞织 / 开放针织区域','受限辅助延伸面','相邻选中实体面的图形、笔触、边缘或配色关系','不能因材质变化刻意留下突兀空白','禁止整片改色、全局综合色、统一变暗变亮、大面积渐变','手感、透气、附着和耐折','中底外侧宽带／侧墙','网面外侧实体覆盖骨架','未选中时整组复制原图','外侧中腰中央承载面','不因打孔、条纹间隔或材料缝隙默认留白','跨缝色块、笔触或图形在空隙处断开','条件式前掌整体绑带','高帮、厚底、鞋底大纹路','前掌连续凹槽','任一项缺失、遮挡或不确定就取消绑带','原裁片','后跟拉环／提带','不预设覆盖率','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
+  assert.match(outer, /被构图选中且已确认适合的皮革、合成革、TPU／塑件或非接地橡胶覆件可做完整裁片喷涂/);
+  assert.match(outer, /网布、飞织和开放针织默认保持原样/);
+  assert.match(makeProductionPlan({...args, expression: 'Block'}).regions.find(r => r.region === '左右外侧鞋面区域').method, /网布、飞织和开放针织默认保持原样/);
+  for (const word of ['麂皮不要大范围喷改色','网布与麂皮','全鞋共同事实基线','材质勾选只表示','不是自动识别或换材授权','网布 / 飞织 / 开放针织区域','默认完整保留原样','不能为了填补空白','未选中网面必须完全一致','手感、透气、附着和耐折','中底外侧宽带／侧墙','网面外侧实体覆盖骨架','未选中时整组复制原图','外侧中腰中央承载面','打孔闭合实体还是开放网面','未选中承载面保持原底色','系带只能执行设计师授权动作','原裁片','后跟拉环／提带','返工','不是 AI 已验证']) assert.ok(text.includes(word), word);
+  const blockText = productionPlanPrompt(makeProductionPlan({...args, expression: 'Block', materials: '天然皮革'}));
+  for (const word of ['咬合模块','透明叠色','套印错位','密度矩阵','有机网络','同色明暗浮层','材质光泽反差','定向擦染','渐变路径','不能成为默认四件套']) assert.ok(blockText.includes(word), word);
+  assert.equal(plan.regions.some(r => r.region.includes('绑带')), false);
   for (const word of ['外侧鞋面原有 Logo／型号文字','品牌条纹','可选设计表面','完整改色、逐字／逐条配色','金属 Logo 保留原材质','文字内容、拼写、顺序、间距']) assert.ok(text.includes(word), word);
-  for (const word of ['先按可见厚度、高度和有效面积确定优先级','宽厚侧墙','细薄、低矮侧墙','不强制作为重点','不得为了扩大画布把细鞋帮画厚']) assert.ok(text.includes(word), word);
+  for (const word of ['用原图确认它的上下边界、真实材质及是否进入构图','材质匹配且被选中','未选中、材质不明或边界不清时保持原底色','不得把其他部件并入侧墙','不得把细鞋帮画厚']) assert.ok(text.includes(word), word);
   for (const word of ['本稿整体设计版图','主场明确、辅助完整','除精准极简外','完整大裁片','多个关联裁片','完整骨架路径','缩略图与三米距离必须明显区别于原鞋','不能缩成小Logo、细描边、零散喷点或少量改色']) assert.ok(text.includes(word), word);
 });
 
@@ -87,26 +91,48 @@ test('mixed leather and mesh plan keeps whole-panel color on eligible overlays o
   const outer = plan.regions.find(r => r.region === '左右外侧鞋面区域').method;
   const mesh = plan.regions.find(r => r.region === '网布 / 飞织 / 开放针织区域');
   assert.match(outer, /皮革、合成革、TPU／塑件或非接地橡胶覆件/);
-  assert.match(outer, /不能成为主画布或均匀整片色面/);
-  assert.match(mesh.method, /作为受限辅助延伸面/);
-  assert.match(mesh.method, /小范围低覆盖透明薄喷、稀疏手绘、断续笔触或轻微呼应延续/);
-  assert.match(mesh.method, /不能因材质变化刻意留下突兀空白/);
-  assert.match(mesh.check, /只有局部辅助延伸/);
+  assert.match(outer, /原底色与网孔纹理必须占主导/);
+  assert.match(mesh.method, /默认完整保留原样/);
+  assert.match(mesh.method, /小范围低覆盖透明薄喷、稀疏手绘或断续笔触承接/);
+  assert.match(mesh.method, /不能为了填补空白、统一颜色或呼应其他区域而自动改色/);
+  assert.match(mesh.check, /未选中网面必须完全一致/);
 });
 
-test('active generation uses eligible surfaces without old slot systems or technique-led choices', () => {
+test('active generation intersects material permission and selected surfaces without old slot systems', async () => {
+  for (const materials of [['leather'], ['film'], ['rubber'], ['leather', 'foam'], ['leather', 'mesh'], ['leather', 'composite']]) {
+    const result = await workflow({ count: 1, materials, surfaces: ['midfoot', 'sidewall'], intent: '大面积设计' });
+    assert.equal(result.calls.length, 1, materials.join(','));
+    const draft = result.drafts[0], hypothesis = draft.designHypothesis, call = result.calls[0];
+    assert.equal(draft.status, 'ready');
+    assert.deepEqual(draft.designSurfaceIds, ['midfoot', 'sidewall']);
+    assert.deepEqual(JSON.parse(call.fields.designSurfaceSelection), draft.designSurfaceIds);
+    assert.ok(hypothesis.resources.filter(resource => resource.kind === 'material-permission').every(resource => resource.evidence === 'permission-only'));
+    for (const layer of hypothesis.layers) for (const resourceId of layer.resourceIds) {
+      const resource = hypothesis.resources.find(item => item.id === resourceId);
+      assert.ok(resource, resourceId);
+      if (resource.kind === 'region') assert.ok(draft.designSurfaceIds.includes(resource.surface));
+    }
+    assert.equal(call.prompt, call.outboundPrompt);
+    assert.match(call.prompt, /ORIGINAL_LEFT_OUTER is the only canvas/);
+    assert.match(call.prompt, /Execute the task card as one readable composition/);
+    assert.match(call.prompt, /that exact region is selected, its material is visually verified/);
+    assert.match(call.prompt, /explicitly permits a compatible process for that material/);
+    assert.match(call.prompt, /If suitability is unknown, keep that surface original/);
+    assert.match(call.prompt, /Verified open mesh, knit and breathable textile retain their base color/);
+    assert.match(call.prompt, /For the TOE upper, broad recoloring is allowed only/);
+  }
+  for (const materials of [['mesh'], ['composite']]) {
+    const blocked = await workflow({ count: 1, materials, surfaces: ['midfoot', 'sidewall'], intent: '大面积设计' });
+    assert.equal(blocked.calls.length, 0, 'a material label cannot manufacture an eligible solid canvas');
+    assert.equal(blocked.drafts.length, 0);
+    assert.ok(blocked.messages.some(message => /相容|实体面/.test(message)));
+  }
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
-  const route = readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8');
   const diversity = readFileSync(new URL('../lib/design-diversity.ts', import.meta.url), 'utf8');
   const migration = readFileSync(new URL('../drizzle/0009_v242_bold_whole_panel_design.sql', import.meta.url), 'utf8');
-  assert.doesNotMatch(page, /const wholePanelMode = hasEligibleWholePanelSurface/);
-  for (const phrase of ['单区焦点系统', '双区主辅系统', '前中后三段系统', '材质焦点系统', '单区渐变系统']) assert.ok(!page.includes(phrase), phrase);
-  assert.match(page, /远看有记忆点，中距离有构图与颜色关系，近看细节来自真实结构/);
-  assert.match(page, /设计者确认材质=/);
-  for (const phrase of ['CLEAN TONAL', 'SIGNAL COLOR BREAK', 'PASTEL PANEL SPLIT', 'TONAL LUXURY', 'METALLIC SURFACE']) assert.ok(diversity.includes(phrase), phrase);
-  for (const phrase of ['leather, closed textile, synthetic panels', 'recognizable non-metal Logos and wordmarks', 'Preserve its left-outer camera, silhouette, structure']) assert.ok(route.includes(phrase), phrase);
   assert.doesNotMatch(page, /hasEligibleWholePanelSurface/);
-  for (const phrase of ['MASTER PRODUCTION BOUNDARY', 'Execute the assigned main action at full readable scale', 'Unselected eligible surfaces may remain original']) assert.ok(route.includes(phrase), phrase);
+  for (const phrase of ['单区焦点系统', '双区主辅系统', '前中后三段系统', '材质焦点系统', '单区渐变系统']) assert.ok(!page.includes(phrase), phrase);
+  for (const phrase of ['CLEAN TONAL', 'SIGNAL COLOR BREAK', 'PASTEL PANEL SPLIT', 'TONAL LUXURY', 'METALLIC SURFACE']) assert.ok(diversity.includes(phrase), phrase);
   for (const phrase of ['整片改色', '整片喷涂', '整片渐变', '跨裁片连续色场', '不能新增、删除或抹平结构']) assert.ok(migration.includes(phrase), phrase);
 });
 

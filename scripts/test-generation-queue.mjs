@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { originalViews, finishedViews, targetViewContract } from '../lib/design-views.ts';
+import { originalViews, finishedViews, targetViewContract, DERIVED_VIEW_CONTRACT_ID } from '../lib/design-views.ts';
 import { designStyleThemes } from '../lib/design-style-themes.ts';
 
 function exactSignature(image) {
@@ -70,15 +70,15 @@ assert.equal(
   40,
   '自动设计应保留 40 种可轮换主风格',
 );
-assert.ok(apiSource.includes('quick-lace, cord lock, elastic speed-lace and dial-cable system exactly as uploaded'), '任何品牌快速鞋带都必须保持原样');
-assert.ok(apiSource.includes('standard removable textile lace may change only as one complete lace color'), '普通鞋带只能整条改色');
+assert.ok(apiSource.includes('Do not change the tongue or its marks, collar wrap/opening, lining, heel pull loop, existing hardware, speed-lace system'), '品牌快速鞋带系统必须保持原样');
+assert.ok(apiSource.includes("id !== 'laces' || laceTreatmentChangesSurface(laceTreatment)"), '系带设计位置仅在选择改色或结构动作时开放');
 for (const view of finishedViews) {
   const prompt = targetViewContract(view.id, 'view');
-  assert.ok(prompt.includes('LOCKED FIVE-VIEW TRANSFER CONTRACT locked-five-view-transfer-v2'), '所有角度必须使用独立五视图锁定合同');
+  assert.ok(prompt.includes(`FIVE-VIEW TRANSFER CONTRACT ${DERIVED_VIEW_CONTRACT_ID}`), '所有角度必须使用统一五视图迁移合同');
   assert.ok(!/composition footprint|substantial dominant field|LIBRARY-GROUNDED DESIGN BRIEF/i.test(prompt), '五视图不得继承主设计构图规则');
 }
-assert.match(targetViewContract('left_inner', 'view'), /entire medial middle and quarter.*receive NO design, NO recolor and NO transferred outer artwork/, '左内侧中腰必须保持原图');
-assert.match(targetViewContract('pair_45', 'view'), /physical inner face is NOT a design canvas/, '45度内侧不得成为设计面');
+assert.match(targetViewContract('left_inner', 'view'), /keep the complete medial side original, including its toe, midfoot, quarter/, '未选择镜像时左内侧中腰必须保持原图');
+assert.match(targetViewContract('pair_45', 'view'), /exact OUTER DELTA only to visible outer faces and the exact INNER DELTA only to visible inner faces/, '45度必须严格区分内外侧定格主稿');
 
 console.log(
   JSON.stringify({

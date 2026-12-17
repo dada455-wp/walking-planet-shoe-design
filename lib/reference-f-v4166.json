@@ -1,0 +1,2498 @@
+{
+  "boards": [
+    {
+      "sourceIds": [
+        "N172"
+      ],
+      "sha256": "10f5d7f613db4db1fc0e4023cc86d64ef9ae6cfe4da53b2a5ae06dcccdb937f6",
+      "url": "/reference-boards-f/N172.jpg",
+      "sourceSize": [
+        790,
+        3301
+      ],
+      "crop": [
+        0,
+        0,
+        790,
+        3301
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        790,
+        3301
+      ],
+      "boardSha256": "997f1ece14b257e6690354d8434fdeebce456ed6e4fa94f50ab59bad89e9e57b"
+    },
+    {
+      "sourceIds": [
+        "N173"
+      ],
+      "sha256": "82b286bf0294fa62277eee49515bdd8fd438aa196fa6720ecd6a32cf050b7f40",
+      "url": "/reference-boards-f/N173.jpg",
+      "sourceSize": [
+        2500,
+        10000
+      ],
+      "crop": [
+        0,
+        0,
+        2500,
+        10000
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        1,
+        1
+      ],
+      "boardSha256": "25cf0f0ce42f8acd9ea6facc223f54105c7fd0cce63fb7bb5d83e6600100acbd"
+    },
+    {
+      "sourceIds": [
+        "N174"
+      ],
+      "sha256": "ce8ce1023f4b8e9033334ad6400fa84e96e64249a10072f0760868e7d60c112c",
+      "url": "/reference-boards-f/N174.jpg",
+      "sourceSize": [
+        3293,
+        14519
+      ],
+      "crop": [
+        0,
+        0,
+        3293,
+        14519
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        1,
+        1
+      ],
+      "boardSha256": "25cf0f0ce42f8acd9ea6facc223f54105c7fd0cce63fb7bb5d83e6600100acbd"
+    },
+    {
+      "sourceIds": [
+        "N175"
+      ],
+      "sha256": "c5f3e1253308040d0bc4a2e7678710d2d7f897837491c551e64097b15b388d41",
+      "url": "/reference-boards-f/N175.jpg",
+      "sourceSize": [
+        1280,
+        4079
+      ],
+      "crop": [
+        0,
+        0,
+        1280,
+        4079
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        1280,
+        4079
+      ],
+      "boardSha256": "a07f0e89318db1535c800948ea93509fd307705eb3cc38ec34dc35896a6c61f6"
+    },
+    {
+      "sourceIds": [
+        "N176"
+      ],
+      "sha256": "a5a31a9eaef46f12ada4b42c83866b1897b3a67be6e449fb312cf149c49a4ed9",
+      "url": "/reference-boards-f/N176.jpg",
+      "sourceSize": [
+        1280,
+        1280
+      ],
+      "crop": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        1280,
+        1280
+      ],
+      "boardSha256": "e0dbc1a6493cb702ae0dadb7f4de9047adb0ab52222fc02c68c6dbf1f25e2f2f"
+    },
+    {
+      "sourceIds": [
+        "N177"
+      ],
+      "sha256": "cb81be9809d1f3404207fc466c3ebdf78a83cbb2627061577391a9d7dae0a8a2",
+      "url": "/reference-boards-f/N177.jpg",
+      "sourceSize": [
+        790,
+        3493
+      ],
+      "crop": [
+        0,
+        0,
+        790,
+        3493
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        790,
+        3493
+      ],
+      "boardSha256": "3ad82a7036608d30cf927fd713ba2cf393aefde7dc541e49a36ec8e49ef9a1df"
+    },
+    {
+      "sourceIds": [
+        "N178"
+      ],
+      "sha256": "790f16a4d3d1aa20a94160d4e67e6977bb44368fab29696ca2f393c76841877f",
+      "url": "/reference-boards-f/N178.jpg",
+      "sourceSize": [
+        3278,
+        15000
+      ],
+      "crop": [
+        0,
+        0,
+        3278,
+        15000
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        1,
+        1
+      ],
+      "boardSha256": "25cf0f0ce42f8acd9ea6facc223f54105c7fd0cce63fb7bb5d83e6600100acbd"
+    },
+    {
+      "sourceIds": [
+        "N179"
+      ],
+      "sha256": "1f52263591db2c3ea24f11efea40e740cff86fa41dc338659a89e8dea295c635",
+      "url": "/reference-boards-f/N179.jpg",
+      "sourceSize": [
+        2157,
+        10800
+      ],
+      "crop": [
+        0,
+        0,
+        2157,
+        10800
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        1,
+        1
+      ],
+      "boardSha256": "25cf0f0ce42f8acd9ea6facc223f54105c7fd0cce63fb7bb5d83e6600100acbd"
+    },
+    {
+      "sourceIds": [
+        "N180"
+      ],
+      "sha256": "0deb547dae102a595b4c1ee807a8c032fd53029ff83be08cd0c87884ddfd0da4",
+      "url": "/reference-boards-f/N180.jpg",
+      "sourceSize": [
+        780,
+        3965
+      ],
+      "crop": [
+        0,
+        0,
+        780,
+        3965
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        780,
+        3965
+      ],
+      "boardSha256": "ff577549dc698a3f3daa2943d9478204d11de80be43e2fe1d24000e93a5ecf39"
+    },
+    {
+      "sourceIds": [
+        "N181"
+      ],
+      "sha256": "d3b954435ef27a3964885d5a6d8b83fa9acb54fa0f353e35f288fe42817e3c4c",
+      "url": "/reference-boards-f/N181.jpg",
+      "sourceSize": [
+        1280,
+        4079
+      ],
+      "crop": [
+        0,
+        0,
+        1280,
+        4079
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        1280,
+        4079
+      ],
+      "boardSha256": "f7dd64b79aaba8f481606c7ce69af0e8db676234ce94e6d1439f46478de3fe05"
+    },
+    {
+      "sourceIds": [
+        "N182"
+      ],
+      "sha256": "169181c32725470b7a234c58e06185cc64eeed2c20a6d29175db568994d794fd",
+      "url": "/reference-boards-f/N182.jpg",
+      "sourceSize": [
+        1504,
+        9019
+      ],
+      "crop": [
+        0,
+        0,
+        1504,
+        9019
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        1,
+        1
+      ],
+      "boardSha256": "25cf0f0ce42f8acd9ea6facc223f54105c7fd0cce63fb7bb5d83e6600100acbd"
+    },
+    {
+      "sourceIds": [
+        "N183"
+      ],
+      "sha256": "f286669330c2b250e28918bd72db71c37b8f6f629944b9c9b14d08b9b8fc9a2d",
+      "url": "/reference-boards-f/N183.jpg",
+      "sourceSize": [
+        3750,
+        14400
+      ],
+      "crop": [
+        0,
+        0,
+        3750,
+        14400
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        1,
+        1
+      ],
+      "boardSha256": "25cf0f0ce42f8acd9ea6facc223f54105c7fd0cce63fb7bb5d83e6600100acbd"
+    },
+    {
+      "sourceIds": [
+        "N184"
+      ],
+      "sha256": "901697a8bcdfb8d62ac8f6b6f5a76f55b1e4322f981f109d0ff9ccc8afd37879",
+      "url": "/reference-boards-f/N184.jpg",
+      "sourceSize": [
+        790,
+        3152
+      ],
+      "crop": [
+        0,
+        0,
+        790,
+        3152
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        790,
+        3152
+      ],
+      "boardSha256": "1ac83d676f445ed4a8255cfc34a0f879065281ed7c38bcab84968b8e43b936ec"
+    },
+    {
+      "sourceIds": [
+        "N185"
+      ],
+      "sha256": "b8a6e00fab266014f7ed09b6f13724e40c9b81ae4a2c498ce3e422f9d6882bc6",
+      "url": "/reference-boards-f/N185.jpg",
+      "sourceSize": [
+        3293,
+        14519
+      ],
+      "crop": [
+        0,
+        0,
+        3293,
+        14519
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        1,
+        1
+      ],
+      "boardSha256": "25cf0f0ce42f8acd9ea6facc223f54105c7fd0cce63fb7bb5d83e6600100acbd"
+    },
+    {
+      "sourceIds": [
+        "N186"
+      ],
+      "sha256": "8516170526510d8132e9e2a45b8b7ccb27f5d5eda306ee1b81451b09f7387075",
+      "url": "/reference-boards-f/N186.jpg",
+      "sourceSize": [
+        1125,
+        6522
+      ],
+      "crop": [
+        0,
+        0,
+        1125,
+        6522
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        1125,
+        6522
+      ],
+      "boardSha256": "817dfe1dbec56584b82b0b98d158c0a0eecf73465daef51ef3dd0081c21a4c3b"
+    },
+    {
+      "sourceIds": [
+        "N187"
+      ],
+      "sha256": "b2d3157d85246dd436a1ac1ba10954fff0f943a2d0f560059d47caa78fc0bb14",
+      "url": "/reference-boards-f/N187.jpg",
+      "sourceSize": [
+        706,
+        2732
+      ],
+      "crop": [
+        0,
+        0,
+        706,
+        2732
+      ],
+      "detailCrops": [],
+      "frame": 0,
+      "throughFrame": 0,
+      "size": [
+        706,
+        2732
+      ],
+      "boardSha256": "c31eb143616c834bf4b0b9de110594c3e54d5d0421e2281b2440998b0323fe78"
+    }
+  ],
+  "reviews": [
+    {
+      "sourceIds": [
+        "N172"
+      ],
+      "sha256": "10f5d7f613db4db1fc0e4023cc86d64ef9ae6cfe4da53b2a5ae06dcccdb937f6",
+      "observed": "实体裁片分别使用高饱和纯色，黑色及浅色原片分隔；色块以真实片边收口。"
+    },
+    {
+      "sourceIds": [
+        "N173"
+      ],
+      "sha256": "82b286bf0294fa62277eee49515bdd8fd438aa196fa6720ecd6a32cf050b7f40",
+      "observed": "浅色实体面有多彩颗粒和泼溅，深色包头与局部浅底保留。"
+    },
+    {
+      "sourceIds": [
+        "N174"
+      ],
+      "sha256": "ce8ce1023f4b8e9033334ad6400fa84e96e64249a10072f0760868e7d60c112c",
+      "observed": "浅棕与米色分块作用在原有大字母轮廓内，深底与浅块形成对比；不迁移字母本体。"
+    },
+    {
+      "sourceIds": [
+        "N175"
+      ],
+      "sha256": "c5f3e1253308040d0bc4a2e7678710d2d7f897837491c551e64097b15b388d41",
+      "observed": "深色主体保留，局部实体面使用砖红和青绿低面积色块。"
+    },
+    {
+      "sourceIds": [
+        "N176"
+      ],
+      "sha256": "a5a31a9eaef46f12ada4b42c83866b1897b3a67be6e449fb312cf149c49a4ed9",
+      "observed": "灰黑结构与浅色骨架高反差做旧；外层鞋带只作观察，非默认任务。"
+    },
+    {
+      "sourceIds": [
+        "N177"
+      ],
+      "sha256": "cb81be9809d1f3404207fc466c3ebdf78a83cbb2627061577391a9d7dae0a8a2",
+      "observed": "浅底上有深色笔触与蓝色局部焦点，主辅对比清楚。"
+    },
+    {
+      "sourceIds": [
+        "N178"
+      ],
+      "sha256": "790f16a4d3d1aa20a94160d4e67e6977bb44368fab29696ca2f393c76841877f",
+      "observed": "黑色原鞋的实体前围与非接地侧墙呈银白干刷外观，局部金色及小棋格，网面保黑；三款候选原鞋与成品的准确对应未知。"
+    },
+    {
+      "sourceIds": [
+        "N179"
+      ],
+      "sha256": "1f52263591db2c3ea24f11efea40e740cff86fa41dc338659a89e8dea295c635",
+      "observed": "白黑底上少量荧黄形成焦点，原有字标不作为迁移图形。"
+    },
+    {
+      "sourceIds": [
+        "N180"
+      ],
+      "sha256": "0deb547dae102a595b4c1ee807a8c032fd53029ff83be08cd0c87884ddfd0da4",
+      "observed": "黑底上少量白色自由轮廓线，具体线形不复制。"
+    },
+    {
+      "sourceIds": [
+        "N181"
+      ],
+      "sha256": "d3b954435ef27a3964885d5a6d8b83fa9acb54fa0f353e35f288fe42817e3c4c",
+      "observed": "黑底局部紫色色块，绿色小面积点缀。"
+    },
+    {
+      "sourceIds": [
+        "N182"
+      ],
+      "sha256": "169181c32725470b7a234c58e06185cc64eeed2c20a6d29175db568994d794fd",
+      "observed": "黑底红白甩绘细线和局部色块相结合，保留暗底。"
+    },
+    {
+      "sourceIds": [
+        "N183"
+      ],
+      "sha256": "f286669330c2b250e28918bd72db71c37b8f6f629944b9c9b14d08b9b8fc9a2d",
+      "observed": "米白底有分散黑色手写式符号，现有文字不复制。"
+    },
+    {
+      "sourceIds": [
+        "N184"
+      ],
+      "sha256": "901697a8bcdfb8d62ac8f6b6f5a76f55b1e4322f981f109d0ff9ccc8afd37879",
+      "observed": "黑底与铜金色依据可见实体覆片分配，不改变部件结构。"
+    },
+    {
+      "sourceIds": [
+        "N185"
+      ],
+      "sha256": "b8a6e00fab266014f7ed09b6f13724e40c9b81ae4a2c498ce3e422f9d6882bc6",
+      "observed": "浅米粉与深蓝分别覆盖真实相邻实体裁片，保留原鞋结构。"
+    },
+    {
+      "sourceIds": [
+        "N186"
+      ],
+      "sha256": "8516170526510d8132e9e2a45b8b7ccb27f5d5eda306ee1b81451b09f7387075",
+      "observed": "紫、白、黄三个色块分配在既有裁片；不复制数字或标识。"
+    },
+    {
+      "sourceIds": [
+        "N187"
+      ],
+      "sha256": "b2d3157d85246dd436a1ac1ba10954fff0f943a2d0f560059d47caa78fc0bb14",
+      "observed": "浅银灰鞋以黑白反差显现骨架与窗口，保留可见结构。"
+    }
+  ],
+  "palette": {
+    "997f1ece14b257e6690354d8434fdeebce456ed6e4fa94f50ab59bad89e9e57b": [
+      "#A5241C",
+      "#F0BE14",
+      "#2C6874",
+      "#224C9A"
+    ],
+    "25cf0f0ce42f8acd9ea6facc223f54105c7fd0cce63fb7bb5d83e6600100acbd": [
+      "#D2B7A8",
+      "#1E2938",
+      "#ECE5DC"
+    ],
+    "a07f0e89318db1535c800948ea93509fd307705eb3cc38ec34dc35896a6c61f6": [
+      "#292C2B",
+      "#854E3C",
+      "#21706B",
+      "#AF8E50"
+    ],
+    "e0dbc1a6493cb702ae0dadb7f4de9047adb0ab52222fc02c68c6dbf1f25e2f2f": [
+      "#252627",
+      "#BDBDBA",
+      "#717472",
+      "#F2F1EE"
+    ],
+    "3ad82a7036608d30cf927fd713ba2cf393aefde7dc541e49a36ec8e49ef9a1df": [
+      "#E5E2DB",
+      "#1A1B1C",
+      "#0874C2",
+      "#ADAA9F"
+    ],
+    "ff577549dc698a3f3daa2943d9478204d11de80be43e2fe1d24000e93a5ecf39": [
+      "#151515",
+      "#E4E2DD",
+      "#777775"
+    ],
+    "f7dd64b79aaba8f481606c7ce69af0e8db676234ce94e6d1439f46478de3fe05": [
+      "#17171C",
+      "#8F19BD",
+      "#31AF68"
+    ],
+    "1ac83d676f445ed4a8255cfc34a0f879065281ed7c38bcab84968b8e43b936ec": [
+      "#171718",
+      "#B39B6D",
+      "#62523A"
+    ],
+    "817dfe1dbec56584b82b0b98d158c0a0eecf73465daef51ef3dd0081c21a4c3b": [
+      "#EEEEEB",
+      "#6D398E",
+      "#E9C52D"
+    ],
+    "c31eb143616c834bf4b0b9de110594c3e54d5d0421e2281b2440998b0323fe78": [
+      "#202021",
+      "#E7E8E6",
+      "#9D9F9C"
+    ]
+  },
+  "programs": [
+    {
+      "id": "f-reference-345",
+      "sourceIds": [
+        "N172"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：实体裁片分别使用高饱和纯色，黑色及浅色原片分隔；色块以真实片边收口。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "实体裁片分别使用高饱和纯色，黑色及浅色原片分隔；色块以真实片边收口。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N172"
+      ]
+    },
+    {
+      "id": "f-reference-346",
+      "sourceIds": [
+        "N173"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：浅色实体面有多彩颗粒和泼溅，深色包头与局部浅底保留。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "浅色实体面有多彩颗粒和泼溅，深色包头与局部浅底保留。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N173"
+      ]
+    },
+    {
+      "id": "f-reference-347",
+      "sourceIds": [
+        "N174"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：浅棕与米色分块作用在原有大字母轮廓内，深底与浅块形成对比；不迁移字母本体。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "浅棕与米色分块作用在原有大字母轮廓内，深底与浅块形成对比；不迁移字母本体。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N174"
+      ]
+    },
+    {
+      "id": "f-reference-348",
+      "sourceIds": [
+        "N175"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：深色主体保留，局部实体面使用砖红和青绿低面积色块。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "深色主体保留，局部实体面使用砖红和青绿低面积色块。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N175"
+      ]
+    },
+    {
+      "id": "f-reference-349",
+      "sourceIds": [
+        "N176"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：灰黑结构与浅色骨架高反差做旧；外层鞋带只作观察，非默认任务。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "灰黑结构与浅色骨架高反差做旧；外层鞋带只作观察，非默认任务。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N176"
+      ]
+    },
+    {
+      "id": "f-reference-350",
+      "sourceIds": [
+        "N177"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：浅底上有深色笔触与蓝色局部焦点，主辅对比清楚。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "浅底上有深色笔触与蓝色局部焦点，主辅对比清楚。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N177"
+      ]
+    },
+    {
+      "id": "f-reference-351",
+      "sourceIds": [
+        "N178"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：黑色原鞋的实体前围与非接地侧墙呈银白干刷外观，局部金色及小棋格，网面保黑；三款候选原鞋与成品的准确对应未知。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "黑色原鞋的实体前围与非接地侧墙呈银白干刷外观，局部金色及小棋格，网面保黑；三款候选原鞋与成品的准确对应未知。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久；三款候选原鞋与成品配对未知。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N178"
+      ]
+    },
+    {
+      "id": "f-reference-352",
+      "sourceIds": [
+        "N179"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：白黑底上少量荧黄形成焦点，原有字标不作为迁移图形。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "白黑底上少量荧黄形成焦点，原有字标不作为迁移图形。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N179"
+      ]
+    },
+    {
+      "id": "f-reference-353",
+      "sourceIds": [
+        "N180"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：黑底上少量白色自由轮廓线，具体线形不复制。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "黑底上少量白色自由轮廓线，具体线形不复制。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N180"
+      ]
+    },
+    {
+      "id": "f-reference-354",
+      "sourceIds": [
+        "N181"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：黑底局部紫色色块，绿色小面积点缀。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "黑底局部紫色色块，绿色小面积点缀。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N181"
+      ]
+    },
+    {
+      "id": "f-reference-355",
+      "sourceIds": [
+        "N182"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：黑底红白甩绘细线和局部色块相结合，保留暗底。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "黑底红白甩绘细线和局部色块相结合，保留暗底。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N182"
+      ]
+    },
+    {
+      "id": "f-reference-356",
+      "sourceIds": [
+        "N183"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：米白底有分散黑色手写式符号，现有文字不复制。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "米白底有分散黑色手写式符号，现有文字不复制。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N183"
+      ]
+    },
+    {
+      "id": "f-reference-357",
+      "sourceIds": [
+        "N184"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：黑底与铜金色依据可见实体覆片分配，不改变部件结构。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "黑底与铜金色依据可见实体覆片分配，不改变部件结构。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N184"
+      ]
+    },
+    {
+      "id": "f-reference-358",
+      "sourceIds": [
+        "N185"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：浅米粉与深蓝分别覆盖真实相邻实体裁片，保留原鞋结构。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "浅米粉与深蓝分别覆盖真实相邻实体裁片，保留原鞋结构。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N185"
+      ]
+    },
+    {
+      "id": "f-reference-359",
+      "sourceIds": [
+        "N186"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：紫、白、黄三个色块分配在既有裁片；不复制数字或标识。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "紫、白、黄三个色块分配在既有裁片；不复制数字或标识。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N186"
+      ]
+    },
+    {
+      "id": "f-reference-360",
+      "sourceIds": [
+        "N187"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "cross-panel-color-field",
+        "material-finish-contrast"
+      ],
+      "grammar": [
+        {
+          "id": "original",
+          "key": "existing-resource",
+          "role": "retained-anchor",
+          "dependsOn": [],
+          "instruction": "保持目标原鞋真实结构、原标识和未授权部件；参考鞋型与附件不迁移。",
+          "medium": "original",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "original-anchor"
+          ]
+        },
+        {
+          "id": "f-main",
+          "key": "field",
+          "role": "primary",
+          "dependsOn": [
+            "original"
+          ],
+          "instruction": "来源观察：浅银灰鞋以黑白反差显现骨架与窗口，保留可见结构。 将可迁移的色彩与主辅关系重新安排到目标鞋各已选、材质相容部件；每个选区均安排有效任务，不复制造型、品牌或文字。",
+          "medium": "surface",
+          "supported": true,
+          "optional": false,
+          "requiredWhen": [],
+          "carrierRoles": [
+            "main"
+          ]
+        }
+      ],
+      "palette": {
+        "relationKeys": [
+          "unequal-contrast"
+        ],
+        "spatialRoles": [
+          {
+            "region": "authorized-panels",
+            "role": "primary",
+            "instruction": "依据本稿色组及选中部件分配主辅色，保护区与未选区域保持原样。"
+          }
+        ],
+        "instruction": "原例色彩只作关系参考，具体配色依本稿与用户要求。"
+      },
+      "coverage": {
+        "allowed": [
+          "local",
+          "broad"
+        ],
+        "sourceObserved": "浅银灰鞋以黑白反差显现骨架与窗口，保留可见结构。",
+        "baseRole": "flexible"
+      },
+      "density": {
+        "kind": "flexible",
+        "instruction": "疏密按本稿实际部件及材质安排。"
+      },
+      "closure": {
+        "role": "preserved",
+        "compatibleActions": [
+          "original"
+        ],
+        "instruction": "原闭合系统不因参考新增或变色，鞋带权限独立。"
+      },
+      "carrierConditions": [
+        "仅在用户选择且材质相容的部件设计，麂皮限小图案，网面按现有权限。"
+      ],
+      "sideRoles": [],
+      "unknowns": [
+        "图片无法确认真实材料、具体工艺与耐久。"
+      ],
+      "exclusions": [
+        "不复制品牌、字母、数字、角色、具体图案或参考鞋型；不擅自新增实体或改动保护件。"
+      ],
+      "capabilityStatus": "surface-supported",
+      "schemaVersion": "reference-program-v1",
+      "selectable": true,
+      "compiledExecutionVerified": false,
+      "unsupportedRelations": [],
+      "activationPolicy": "Check carrier, material, permissions, coverage and base-role separately before compiling; unresolved physical/side relationships remain explicit, never silently removed.",
+      "programKind": "design-relation",
+      "sourceKind": "reviewed-image",
+      "variantSourceIds": [
+        "N187"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "sourceId": "N172",
+      "canonicalImageId": "N172",
+      "sha256": "10f5d7f613db4db1fc0e4023cc86d64ef9ae6cfe4da53b2a5ae06dcccdb937f6",
+      "libraryFileId": "微信图片_20261209110954_345_156.png",
+      "programIds": [
+        "f-reference-345"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "实体裁片分别使用高饱和纯色，黑色及浅色原片分隔；色块以真实片边收口。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "实体裁片分别使用高饱和纯色，黑色及浅色原片分隔；色块以真实片边收口。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    },
+    {
+      "sourceId": "N173",
+      "canonicalImageId": "N173",
+      "sha256": "82b286bf0294fa62277eee49515bdd8fd438aa196fa6720ecd6a32cf050b7f40",
+      "libraryFileId": "微信图片_20261209110958_346_156.png",
+      "programIds": [
+        "f-reference-346"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "浅色实体面有多彩颗粒和泼溅，深色包头与局部浅底保留。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "浅色实体面有多彩颗粒和泼溅，深色包头与局部浅底保留。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    },
+    {
+      "sourceId": "N174",
+      "canonicalImageId": "N174",
+      "sha256": "ce8ce1023f4b8e9033334ad6400fa84e96e64249a10072f0760868e7d60c112c",
+      "libraryFileId": "微信图片_20261209111001_347_156.png",
+      "programIds": [
+        "f-reference-347"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "浅棕与米色分块作用在原有大字母轮廓内，深底与浅块形成对比；不迁移字母本体。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "浅棕与米色分块作用在原有大字母轮廓内，深底与浅块形成对比；不迁移字母本体。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    },
+    {
+      "sourceId": "N175",
+      "canonicalImageId": "N175",
+      "sha256": "c5f3e1253308040d0bc4a2e7678710d2d7f897837491c551e64097b15b388d41",
+      "libraryFileId": "微信图片_20261209111002_348_156.png",
+      "programIds": [
+        "f-reference-348"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "深色主体保留，局部实体面使用砖红和青绿低面积色块。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "深色主体保留，局部实体面使用砖红和青绿低面积色块。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    },
+    {
+      "sourceId": "N176",
+      "canonicalImageId": "N176",
+      "sha256": "a5a31a9eaef46f12ada4b42c83866b1897b3a67be6e449fb312cf149c49a4ed9",
+      "libraryFileId": "微信图片_20261209111003_349_156.png",
+      "programIds": [
+        "f-reference-349"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "灰黑结构与浅色骨架高反差做旧；外层鞋带只作观察，非默认任务。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "灰黑结构与浅色骨架高反差做旧；外层鞋带只作观察，非默认任务。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    },
+    {
+      "sourceId": "N177",
+      "canonicalImageId": "N177",
+      "sha256": "cb81be9809d1f3404207fc466c3ebdf78a83cbb2627061577391a9d7dae0a8a2",
+      "libraryFileId": "微信图片_20261209111004_350_156.png",
+      "programIds": [
+        "f-reference-350"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "浅底上有深色笔触与蓝色局部焦点，主辅对比清楚。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "浅底上有深色笔触与蓝色局部焦点，主辅对比清楚。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    },
+    {
+      "sourceId": "N178",
+      "canonicalImageId": "N178",
+      "sha256": "790f16a4d3d1aa20a94160d4e67e6977bb44368fab29696ca2f393c76841877f",
+      "libraryFileId": "微信图片_20261209111006_351_156.png",
+      "programIds": [
+        "f-reference-351"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "黑色原鞋的实体前围与非接地侧墙呈银白干刷外观，局部金色及小棋格，网面保黑；三款候选原鞋与成品的准确对应未知。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "黑色原鞋的实体前围与非接地侧墙呈银白干刷外观，局部金色及小棋格，网面保黑；三款候选原鞋与成品的准确对应未知。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    },
+    {
+      "sourceId": "N179",
+      "canonicalImageId": "N179",
+      "sha256": "1f52263591db2c3ea24f11efea40e740cff86fa41dc338659a89e8dea295c635",
+      "libraryFileId": "微信图片_20261209111007_352_156.png",
+      "programIds": [
+        "f-reference-352"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "白黑底上少量荧黄形成焦点，原有字标不作为迁移图形。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "白黑底上少量荧黄形成焦点，原有字标不作为迁移图形。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    },
+    {
+      "sourceId": "N180",
+      "canonicalImageId": "N180",
+      "sha256": "0deb547dae102a595b4c1ee807a8c032fd53029ff83be08cd0c87884ddfd0da4",
+      "libraryFileId": "微信图片_20261209111008_353_156.png",
+      "programIds": [
+        "f-reference-353"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "黑底上少量白色自由轮廓线，具体线形不复制。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "黑底上少量白色自由轮廓线，具体线形不复制。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    },
+    {
+      "sourceId": "N181",
+      "canonicalImageId": "N181",
+      "sha256": "d3b954435ef27a3964885d5a6d8b83fa9acb54fa0f353e35f288fe42817e3c4c",
+      "libraryFileId": "微信图片_20261209111011_354_156.png",
+      "programIds": [
+        "f-reference-354"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "黑底局部紫色色块，绿色小面积点缀。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "黑底局部紫色色块，绿色小面积点缀。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    },
+    {
+      "sourceId": "N182",
+      "canonicalImageId": "N182",
+      "sha256": "169181c32725470b7a234c58e06185cc64eeed2c20a6d29175db568994d794fd",
+      "libraryFileId": "微信图片_20261209111013_355_156.png",
+      "programIds": [
+        "f-reference-355"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "黑底红白甩绘细线和局部色块相结合，保留暗底。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "黑底红白甩绘细线和局部色块相结合，保留暗底。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    },
+    {
+      "sourceId": "N183",
+      "canonicalImageId": "N183",
+      "sha256": "f286669330c2b250e28918bd72db71c37b8f6f629944b9c9b14d08b9b8fc9a2d",
+      "libraryFileId": "微信图片_20261209111015_356_156.png",
+      "programIds": [
+        "f-reference-356"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "米白底有分散黑色手写式符号，现有文字不复制。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "米白底有分散黑色手写式符号，现有文字不复制。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    },
+    {
+      "sourceId": "N184",
+      "canonicalImageId": "N184",
+      "sha256": "901697a8bcdfb8d62ac8f6b6f5a76f55b1e4322f981f109d0ff9ccc8afd37879",
+      "libraryFileId": "微信图片_20261209111016_357_156.png",
+      "programIds": [
+        "f-reference-357"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "黑底与铜金色依据可见实体覆片分配，不改变部件结构。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "黑底与铜金色依据可见实体覆片分配，不改变部件结构。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    },
+    {
+      "sourceId": "N185",
+      "canonicalImageId": "N185",
+      "sha256": "b8a6e00fab266014f7ed09b6f13724e40c9b81ae4a2c498ce3e422f9d6882bc6",
+      "libraryFileId": "微信图片_20261209111018_358_156.png",
+      "programIds": [
+        "f-reference-358"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "浅米粉与深蓝分别覆盖真实相邻实体裁片，保留原鞋结构。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "浅米粉与深蓝分别覆盖真实相邻实体裁片，保留原鞋结构。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    },
+    {
+      "sourceId": "N186",
+      "canonicalImageId": "N186",
+      "sha256": "8516170526510d8132e9e2a45b8b7ccb27f5d5eda306ee1b81451b09f7387075",
+      "libraryFileId": "微信图片_20261209111020_359_156.png",
+      "programIds": [
+        "f-reference-359"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "紫、白、黄三个色块分配在既有裁片；不复制数字或标识。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "紫、白、黄三个色块分配在既有裁片；不复制数字或标识。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    },
+    {
+      "sourceId": "N187",
+      "canonicalImageId": "N187",
+      "sha256": "b2d3157d85246dd436a1ac1ba10954fff0f943a2d0f560059d47caa78fc0bb14",
+      "libraryFileId": "微信图片_20261209111021_360_156.png",
+      "programIds": [
+        "f-reference-360"
+      ],
+      "observedFacets": {
+        "visual": {
+          "source_evidence": "浅银灰鞋以黑白反差显现骨架与窗口，保留可见结构。"
+        }
+      },
+      "observedVariantFacts": {
+        "observation": "浅银灰鞋以黑白反差显现骨架与窗口，保留可见结构。"
+      },
+      "sourceUnknowns": {
+        "explicit_production_and_ip_unknowns": "材料成分及具体工艺无法仅凭照片确认。"
+      },
+      "sourceSpecificExclusions": {
+        "case_specific": "不复制原标、文字、数字、具体图案、参考鞋结构或新增实体部件。"
+      },
+      "notCompleteCaseReproduction": true
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "rulebook": "R26",
+  "status": "authorized-and-validated",
+  "confirmedAt": "2026-11-21",
+  "changedRuleIds": [
+    "analysis",
+    "verification"
+  ],
+  "sourceRevision": "7847a1c96bc23030136af59ab621b2975a756a4e",
+  "userInstruction": "可以替换网站的模型",
+  "confirmationContext": "本轮已讨论11类原图细节观察方法；本条明确授权替换网站材质候选引擎，不是新增11类模型准确率或材质权限确认。",
+  "methodologyCards": [
+    {
+      "id": "suede",
+      "name": "麂皮 / 绒面"
+    },
+    {
+      "id": "mesh",
+      "name": "网面/网孔结构"
+    },
+    {
+      "id": "knitted",
+      "name": "针织/飞织样鞋面"
+    },
+    {
+      "id": "woven",
+      "name": "普通机织布候选"
+    },
+    {
+      "id": "leather",
+      "name": "平滑/粒面皮革：先记录表面，再区分基材确认"
+    },
+    {
+      "id": "synthetic-material",
+      "name": "合成革 / 广义合成覆件：结构层次优先，保持类别宽度"
+    },
+    {
+      "id": "plastic-film",
+      "name": "TPU / 塑料薄膜：先分薄层形态与聚合物身份"
+    },
+    {
+      "id": "rubber",
+      "name": "橡胶及发泡橡胶候选"
+    },
+    {
+      "id": "silicone",
+      "name": "硅胶/硅橡胶候选"
+    },
+    {
+      "id": "eva-foam",
+      "name": "EVA及闭孔泡棉候选"
+    },
+    {
+      "id": "pu-foam",
+      "name": "PU泡棉/一体表皮结构候选"
+    }
+  ],
+  "proposal": {
+    "before": "网页原鞋范围的手工纹理/近邻建议；既有本人确认样本单独留源。",
+    "after": "同源浏览器DINO v5原图whole/wide/local特征与精简8标签head，真实模型原始候选仅draft/insufficient，取样与模型摘要可核对。实际14×14采样片的196个原像素中心全部在已核mask内；224 native与whole/wide允许包含邻部件作上下文，不形成纯材质标签或设计范围。",
+    "retained": "结构边界引擎、真实保护、逐区实际材质/参与确认、独立Logo与鞋带、11类方法不是11模型类、五视图、下载保存、旧60维学习库、旧稿及V4.156/R25生成头/引用/正文；无额外收费服务。"
+  },
+  "generationRulebook": "R25",
+  "validationPlan": [
+    "真实权重/头/配置/许可/Worker摘要与同源加载、失败/取消/迟到/换图隔离",
+    "原图-mask-detail坐标可核对；实际14×14采样片196个原像素中心逐点在已核mask内，新增稀疏探针之间小孔反例。224 native/whole/wide是可含邻部件的上下文，不当作纯材质标签、分割或设计范围；不把显示放大作新信息。",
+    "模型结果仅draft/insufficient，不产生known/confirmed/selected或实际材质权限，不写旧学习库",
+    "按独立原鞋组记录表现与未过盲验，不把程序通过当物理材质可靠识别",
+    "7847a1c原V4.156主图prepare-direct与relay完整提示逐字回归；其他冻结协议、五视图/保护/鞋带/下载兼容",
+    "相关回归、双路指令审计（原预算）、类型、规则锁、生产构建与网页真实推理分别记录"
+  ],
+  "previous": {
+    "rulebook": "R25",
+    "path": "rules/archive/sneaker-rulebook-R25.lock.json",
+    "sha256": "887cbe3deb0bda9c345d1095cd39287ae7a63280646e005f65319dc379511328"
+  },
+  "finalSnapshotPolicy": "Only root authorizes final collectRuleSnapshot after runtime/assets and validation are stable. No build/test automatically accepts this approval or updates the current lock.",
+  "completedPreparationChecks": {
+    "canonicalScope": "Only analysis and verification changed; other rule prose and owners equal archived R25",
+    "generationCompatibility": {
+      "tests": 3,
+      "passed": 3,
+      "baselineSourceRevision": "7847a1c96bc23030136af59ab621b2975a756a4e",
+      "requestBuild": "V4.156",
+      "generationRulebook": "R25",
+      "fullPrepareAndRelayPromptsByteEqual": true
+    },
+    "relatedCompatibility": {
+      "tests": 28,
+      "passed": 27,
+      "failed": 1,
+      "baselineFailure": "tongue-boundary-v4122 current-page derived views expects obsolete literal clientBuild V4.122. The same assertion fails against original 7847a1c app/page.tsx; assertion and business behavior not changed to pass."
+    },
+    "promptAudit": {
+      "masterSamples": 238,
+      "viewSamples": 15,
+      "minPrompt": 5548,
+      "medianPrompt": 8438,
+      "maxPrompt": 15387,
+      "issues": [],
+      "budgetChanged": false
+    },
+    "candidateSourceReview": "Only DINO draft/insufficient is adapted to ambiguous/insufficient, never onFill. Existing known/onFill branch requires active user-confirmed exact original hash + mask hash + old feature version and is not a model prediction.",
+    "snapshotCollection": {
+      "sources": 212,
+      "newRuntimeAssetsTracked": true,
+      "bytePreservationConstraintTracked": true,
+      "finalSnapshotWritten": true,
+      "previousLockIdenticalToR25ArchiveBeforeFinalSnapshot": true
+    },
+    "integrationReportedByRoot": {
+      "targetedTestFiles": 6,
+      "targetedTests": 78,
+      "targetedTestsPassed": 78,
+      "targetedTestsFailed": 0,
+      "targetedTestArtifact": "targeted-tests-native-holes.tap",
+      "existingBrowserChecksPassed": 49,
+      "newCounterexamplesPassed": 2,
+      "productionOrWorkerChangedByCounterexamples": false,
+      "workerHashMatchesBrowserValidatedVersion": true,
+      "typecheckPassed": true
+    }
+  },
+  "samplingBoundary": {
+    "actualNativePatch": {
+      "width": 14,
+      "height": 14,
+      "sourcePixelCenters": 196,
+      "allPixelCentersMustBeInsideReviewedMask": true,
+      "sparseProbeChecksAreInsufficient": true
+    },
+    "nativeContext": {
+      "width": 224,
+      "height": 224,
+      "mayContainNeighborComponents": true,
+      "purpose": "context-only"
+    },
+    "wholeAndWide": {
+      "mayContainNeighborComponents": true,
+      "purpose": "context-only"
+    },
+    "notGrantedByContext": [
+      "pure-material-label",
+      "segmentation-boundary",
+      "design-permission"
+    ],
+    "implementationStatus": "Final production fullInterior checks all 196 native source pixel centers. Both added hole counterexamples passed; tests did not change production code, worker or model weights.",
+    "weightsChangedForThisFix": false,
+    "workerSHA256": "b7f67ec6d55bf4901c6ad7b8ac169decb60294033de4bf63344f94729579394e"
+  },
+  "finalSnapshotAuthorization": {
+    "authorizedBy": "root",
+    "date": "2026-11-21",
+    "scope": "Final R26 snapshot after runtime, browser, tests and asset-byte verification. Production build, official packaging and publishing remain with root."
+  },
+  "inputBoundary": {
+    "inputPixels": "Actual workspace File pixels",
+    "unchangedUploadFunction": "app/page.tsx compressImage(file,true)",
+    "maxDimensionAtMost2400": "Keeps the original file without resampling",
+    "maxDimensionOver2400": "Existing flow converts to PNG with longest edge 2400",
+    "maskDimensionLimit": 1600,
+    "workingImageMayRetainMoreDetailThanMask": true,
+    "isolated6kValidation": "Adapter/worker input capability only; does not validate retention of a 6k camera file through the complete workspace upload flow",
+    "uploadSaveGenerationTransportChanged": false
+  },
+  "assetBytePreservation": {
+    "path": "public/models/material-dino-v5/.gitattributes",
+    "rule": "* -text",
+    "purpose": "Preserve manifest-pinned raw asset bytes across Windows core.autocrlf checkout",
+    "textUnsetOnFiveAssetsVerifiedBy": "root",
+    "actualModelAndWorkerBytesUnchanged": true,
+    "explicitlyTrackedByFinalSnapshot": true
+  },
+  "validationResults": {
+    "reportedAndReviewedBy": "root",
+    "targetedTests": {
+      "artifact": "targeted-tests-native-holes.tap",
+      "files": 6,
+      "total": 78,
+      "passed": 78,
+      "failed": 0,
+      "addedNativeHoleCounterexamples": 2
+    },
+    "browser": {
+      "coreChecks": 49,
+      "passed": 49,
+      "javascriptErrors": 0,
+      "actualInference": [
+        "ECCO",
+        "XA",
+        "isolated 6k adapter/worker harness"
+      ],
+      "workerSHA256": "b7f67ec6d55bf4901c6ad7b8ac169decb60294033de4bf63344f94729579394e",
+      "workerSameAsTested": true,
+      "isolated6kIsNotWholeWorkspaceUploadAcceptance": true
+    },
+    "typecheck": {
+      "passed": true
+    },
+    "promptAudit": {
+      "masterSamples": 238,
+      "viewSamples": 15,
+      "minPrompt": 5548,
+      "medianPrompt": 8438,
+      "maxPrompt": 15387,
+      "issues": [],
+      "budgetChanged": false
+    },
+    "generationCompatibility": {
+      "tests": 3,
+      "passed": 3,
+      "baselineSourceRevision": "7847a1c96bc23030136af59ab621b2975a756a4e",
+      "requestBuild": "V4.156",
+      "generationRulebook": "R25",
+      "fullPrepareAndRelayPromptsByteEqual": true
+    },
+    "relatedCompatibility": {
+      "tests": 28,
+      "passed": 27,
+      "failed": 1,
+      "baselineFailure": "tongue-boundary-v4122 current-page derived views expects obsolete literal clientBuild V4.122. The same assertion fails against original 7847a1c app/page.tsx; assertion and business behavior not changed to pass."
+    },
+    "unchangedRuntimeBytes": {
+      "workerSHA256": "b7f67ec6d55bf4901c6ad7b8ac169decb60294033de4bf63344f94729579394e",
+      "backboneSHA256": "3afdc8bc63b50558d6e5770f5b799bb82455c2311183a2de43803f343a29d917",
+      "headSHA256": "e8d8ce8ac7e8696fb9a00c7a0e7506e168ccbc3c2a6fe0209903de6bd9de69e2"
+    },
+    "validationScope": "Candidate integration and frozen-contract compatibility only; not independent blind material recognition acceptance or material/permission confirmation",
+    "finalRuleSnapshot": {
+      "authorizedBy": "root",
+      "sourceCount": 212,
+      "ruleCheckRequiredAfterWrite": true
+    },
+    "productionBuild": {
+      "status": "passed",
+      "owner": "root",
+      "executed": true,
+      "log": "D:/AI/updates/shoe-v4157-validation/production-build.log",
+      "runtimeCodeWeightsAndWorkerSameAsBuilt": true,
+      "workerSHA256": "b7f67ec6d55bf4901c6ad7b8ac169decb60294033de4bf63344f94729579394e",
+      "evidence": "Build complete in existing production log; post-build 212-source lock check had no drift. This update changes approval/documentation only; no repeat build or browser inference."
+    },
+    "officialPackagingAndPublishing": {
+      "status": "pending-root",
+      "executed": false
+    }
+  }
+}

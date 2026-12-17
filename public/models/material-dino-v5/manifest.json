@@ -1,0 +1,92 @@
+{
+  "version": "material-dino-v5-draft-v1",
+  "model": {
+    "file": "onnx/model_quantized.onnx",
+    "bytes": 24451943,
+    "sha256": "3afdc8bc63b50558d6e5770f5b799bb82455c2311183a2de43803f343a29d917"
+  },
+  "head": {
+    "file": "head.json",
+    "bytes": 184436,
+    "sha256": "e8d8ce8ac7e8696fb9a00c7a0e7506e168ccbc3c2a6fe0209903de6bd9de69e2"
+  },
+  "input": {
+    "size": 224,
+    "patch": 14,
+    "hidden": 384,
+    "tileFraction": 0.65,
+    "nativeStride": 192
+  },
+  "source": {
+    "id": "Xenova/dinov2-small",
+    "revision": "c2bb04a51fab207c420665f1946016107bffc701",
+    "license": "Apache-2.0",
+    "url": "https://huggingface.co/Xenova/dinov2-small/tree/c2bb04a51fab207c420665f1946016107bffc701",
+    "trainingHeadSha256": "2dcaad7f2bb6575e165d9ec67dcd1d58f189cead1fb5ec9bc2e6508d8db32c86"
+  },
+  "assets": [
+    {
+      "file": "onnx/model_quantized.onnx",
+      "bytes": 24451943,
+      "sha256": "3afdc8bc63b50558d6e5770f5b799bb82455c2311183a2de43803f343a29d917"
+    },
+    {
+      "file": "config.json",
+      "bytes": 899,
+      "sha256": "471007e1c59df520030a2690998f4e0ba5d810bc4f959d1984f630d198faa07e"
+    },
+    {
+      "file": "preprocessor_config.json",
+      "bytes": 436,
+      "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828"
+    },
+    {
+      "file": "LICENSE",
+      "bytes": 11359,
+      "sha256": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7"
+    }
+  ],
+  "preprocessing": {
+    "algorithm": "aspect-preserving-letterbox-explicit-cubic",
+    "rgb": true,
+    "alpha": "white",
+    "padRgb": [
+      124,
+      116,
+      104
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "native": "224x224 decoded original pixels; 14x14 source pixel patch; no local upscaling",
+    "coarseCompatibility": "Browser explicit antialiased cubic is numerically close to training Sharp cubic, not byte-identical. Native crops do not resize.",
+    "normalization": "each of local/wide/whole384 L2; concatenate1152 then L2",
+    "orientation": "browser-decoded original pixel coordinates"
+  },
+  "limitations": {
+    "status": "draft-only-uncalibrated",
+    "trainingSources": 11,
+    "trainingGroups": 8,
+    "partialTeacherGroupCvAgreement": 0.3404,
+    "foamPartialTeacherAgreement": 0.1346,
+    "source": "development group-heldout partial teacher rows, not blind mask/material accuracy",
+    "mustConfirm": true,
+    "changesDesignPermission": false,
+    "syntheticMaterial": "broad class; not a synthetic leather assertion",
+    "fabric": "broad class; not an exclusive woven/knit assertion",
+    "foam": "not an EVA/PU composition assertion"
+  },
+  "resources": {
+    "maxSourcePixels": 33554432,
+    "maxSamplePoints": 5,
+    "maxCachedViews": 12,
+    "idleWorkerReleaseMs": 30000
+  }
+}

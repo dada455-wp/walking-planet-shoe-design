@@ -1,0 +1,2 @@
+# Preserve byte-pinned model, configuration, head and license assets across checkouts.
+* -text

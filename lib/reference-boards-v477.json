@@ -1,0 +1,5797 @@
+[
+  {
+    "sourceIds": [
+      "N083"
+    ],
+    "sha256": "6b27b36b5be321b50e47688d9dd393d78b8135892dea3150805a5a206d9cd645",
+    "url": "/reference-boards-v477/6b27b36b5be321b50e47688d9dd393d78b8135892dea3150805a5a206d9cd645.jpg",
+    "sourceSize": [
+      1280,
+      3379
+    ],
+    "crop": [
+      0,
+      686,
+      1280,
+      1329
+    ],
+    "detailCrops": [
+      [
+        128,
+        180,
+        704,
+        579
+      ],
+      [
+        576,
+        180,
+        1152,
+        579
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "09b4326dcbacf11c07b2bb6e4f58d85af366346a7741a51820d518e80bc5b4f8"
+  },
+  {
+    "sourceIds": [
+      "N087"
+    ],
+    "sha256": "1677d2cc98fa5cddad10760eb4babebc8fbbf6600b53efdc3722f29a6923de13",
+    "url": "/reference-boards-v477/1677d2cc98fa5cddad10760eb4babebc8fbbf6600b53efdc3722f29a6923de13.jpg",
+    "sourceSize": [
+      1280,
+      3851
+    ],
+    "crop": [
+      0,
+      684,
+      1280,
+      1306
+    ],
+    "detailCrops": [
+      [
+        128,
+        174,
+        704,
+        560
+      ],
+      [
+        576,
+        174,
+        1152,
+        560
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "677295a2de2e3f09b8a8baa824ffed7e74c2cfcda1217ca6dea7b716bef0038f"
+  },
+  {
+    "sourceIds": [
+      "N084",
+      "N126"
+    ],
+    "sha256": "b86e10fa443d7e6f87a943a21a7584f83ef931f092f0eac849399279ad6b0e93",
+    "url": "/reference-boards-v477/b86e10fa443d7e6f87a943a21a7584f83ef931f092f0eac849399279ad6b0e93.jpg",
+    "sourceSize": [
+      1280,
+      4079
+    ],
+    "crop": [
+      0,
+      631,
+      1280,
+      1244
+    ],
+    "detailCrops": [
+      [
+        128,
+        172,
+        704,
+        552
+      ],
+      [
+        576,
+        172,
+        1152,
+        552
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "85589d02faaa0ddc937787ed0953b5f65d4b93b03822fd31fbf9a5cfc5509195"
+  },
+  {
+    "sourceIds": [
+      "N088"
+    ],
+    "sha256": "e3131e9f5820dd77d5fd59608a0ae4b14ab908bc426893a05b443f3dfa3e6efc",
+    "url": "/reference-boards-v477/e3131e9f5820dd77d5fd59608a0ae4b14ab908bc426893a05b443f3dfa3e6efc.jpg",
+    "sourceSize": [
+      1280,
+      3379
+    ],
+    "crop": [
+      0,
+      691,
+      1280,
+      1334
+    ],
+    "detailCrops": [
+      [
+        128,
+        180,
+        704,
+        579
+      ],
+      [
+        576,
+        180,
+        1152,
+        579
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "854dce8b021645e671329f3b8f5554c0364961393e229ea1bd578577857e12ae"
+  },
+  {
+    "sourceIds": [
+      "N089"
+    ],
+    "sha256": "1b1a389c5801a39bd13ebb928c8be2b6a9bce0141e91d9ada378923dc1732899",
+    "url": "/reference-boards-v477/1b1a389c5801a39bd13ebb928c8be2b6a9bce0141e91d9ada378923dc1732899.jpg",
+    "sourceSize": [
+      1280,
+      4201
+    ],
+    "crop": [
+      0,
+      666,
+      1280,
+      1265
+    ],
+    "detailCrops": [
+      [
+        128,
+        168,
+        704,
+        539
+      ],
+      [
+        576,
+        168,
+        1152,
+        539
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "b9b917cca3dc87057fd0f78a2f546c8e1e3184c2b48ff5a50874c688216b4c6c"
+  },
+  {
+    "sourceIds": [
+      "N045"
+    ],
+    "sha256": "7b23fb846edf96c83af33022b42374dc5aff8862f82866fe5d88835b38a08479",
+    "url": "/reference-boards-v477/7b23fb846edf96c83af33022b42374dc5aff8862f82866fe5d88835b38a08479.jpg",
+    "sourceSize": [
+      1280,
+      3379
+    ],
+    "crop": [
+      0,
+      714,
+      1280,
+      1335
+    ],
+    "detailCrops": [
+      [
+        128,
+        174,
+        704,
+        559
+      ],
+      [
+        576,
+        174,
+        1152,
+        559
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "64e185f032bfc60b594e0bf5dc368c5d5211b52e6e7eca7a573a74d9e551948b"
+  },
+  {
+    "sourceIds": [
+      "N064"
+    ],
+    "sha256": "9bb073c9355ff550b17271392455caf7d9c3394b309979dcf9241f0f5de3bb9e",
+    "url": "/reference-boards-v477/9bb073c9355ff550b17271392455caf7d9c3394b309979dcf9241f0f5de3bb9e.jpg",
+    "sourceSize": [
+      2908,
+      13667
+    ],
+    "crop": [
+      0,
+      6270,
+      2908,
+      7787
+    ],
+    "detailCrops": [
+      [
+        291,
+        425,
+        1599,
+        1365
+      ],
+      [
+        1309,
+        425,
+        2617,
+        1365
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "4d3ef614b9ef75640c48de01e2537e3ac40f6379b2acf00df5ba558fa4ee60ef"
+  },
+  {
+    "sourceIds": [
+      "N062"
+    ],
+    "sha256": "18153f0980018aee845552c1d0ceee454e18d0703f22207a5a5fc3261eb18124",
+    "url": "/reference-boards-v477/18153f0980018aee845552c1d0ceee454e18d0703f22207a5a5fc3261eb18124.jpg",
+    "sourceSize": [
+      3231,
+      13000
+    ],
+    "crop": [
+      0,
+      6807,
+      3231,
+      8489
+    ],
+    "detailCrops": [
+      [
+        323,
+        471,
+        1777,
+        1514
+      ],
+      [
+        1454,
+        471,
+        2908,
+        1514
+      ]
+    ],
+    "frame": 5,
+    "throughFrame": 5,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "2ab6c6281f333b748745b5e70fff5300ec9bf00a862fffbdc2c3e973c0fa667d"
+  },
+  {
+    "sourceIds": [
+      "N054"
+    ],
+    "sha256": "84d1e73a23dc9cef88c025f0e849d984f67aae7ea36a070ec561e5f4601f9349",
+    "url": "/reference-boards-v477/84d1e73a23dc9cef88c025f0e849d984f67aae7ea36a070ec561e5f4601f9349.jpg",
+    "sourceSize": [
+      3296,
+      15084
+    ],
+    "crop": [
+      0,
+      5657,
+      3296,
+      7434
+    ],
+    "detailCrops": [
+      [
+        330,
+        498,
+        1813,
+        1599
+      ],
+      [
+        1483,
+        498,
+        2966,
+        1599
+      ]
+    ],
+    "frame": 4,
+    "throughFrame": 4,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "1b95a4b001abf24cec787f614eb3aac24863baabf2cc70a2b34c8a382673649e"
+  },
+  {
+    "sourceIds": [
+      "N079",
+      "N117"
+    ],
+    "sha256": "e8300a21697fd13b4bc57dc55b47561ad6cd411e8f4384a485ef457b4e84c4c9",
+    "url": "/reference-boards-v477/e8300a21697fd13b4bc57dc55b47561ad6cd411e8f4384a485ef457b4e84c4c9.jpg",
+    "sourceSize": [
+      3296,
+      13629
+    ],
+    "crop": [
+      0,
+      1816,
+      3296,
+      3369
+    ],
+    "detailCrops": [
+      [
+        330,
+        435,
+        1813,
+        1398
+      ],
+      [
+        1483,
+        435,
+        2966,
+        1398
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "b6df267ce8b15fd17d9ccb78e210921f651609f271f4ef8674806830d4322029"
+  },
+  {
+    "sourceIds": [
+      "N074"
+    ],
+    "sha256": "ebb8a208bdc61bcc46e6dc046da4d8704cfa1e5e87162ede735ef4af75ab6ee5",
+    "url": "/reference-boards-v477/ebb8a208bdc61bcc46e6dc046da4d8704cfa1e5e87162ede735ef4af75ab6ee5.jpg",
+    "sourceSize": [
+      3296,
+      13302
+    ],
+    "crop": [
+      0,
+      1826,
+      3296,
+      3396
+    ],
+    "detailCrops": [
+      [
+        330,
+        440,
+        1813,
+        1413
+      ],
+      [
+        1483,
+        440,
+        2966,
+        1413
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "410fd4efc180c516a99f137f4a237aa50a8dd42409b8b109ed20b066f50d6bbe"
+  },
+  {
+    "sourceIds": [
+      "N046"
+    ],
+    "sha256": "374e829d47e31b5d821a7ee24cf7244e0d248a7dd3bdaff4f3ad83bc7518318a",
+    "url": "/reference-boards-v477/374e829d47e31b5d821a7ee24cf7244e0d248a7dd3bdaff4f3ad83bc7518318a.jpg",
+    "sourceSize": [
+      1280,
+      3851
+    ],
+    "crop": [
+      0,
+      673,
+      1280,
+      1295
+    ],
+    "detailCrops": [
+      [
+        128,
+        174,
+        704,
+        560
+      ],
+      [
+        576,
+        174,
+        1152,
+        560
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "994529457397ee4ffff1b0cb50f55f5ae05ce1b4db5c8c064a100733dcce58c5"
+  },
+  {
+    "sourceIds": [
+      "N005",
+      "N048",
+      "N095"
+    ],
+    "sha256": "7dc4563d1787e51f26cc7ffbb017824e462d570daa8c79ccf4026a50c44b5eba",
+    "url": "/reference-boards-v477/7dc4563d1787e51f26cc7ffbb017824e462d570daa8c79ccf4026a50c44b5eba.jpg",
+    "sourceSize": [
+      1280,
+      3851
+    ],
+    "crop": [
+      0,
+      714,
+      1280,
+      1311
+    ],
+    "detailCrops": [
+      [
+        128,
+        167,
+        704,
+        537
+      ],
+      [
+        576,
+        167,
+        1152,
+        537
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "cd5682d5e307ad5875246dd365592bea2909d7929ca82a232d4db0ba3dcbcd2c"
+  },
+  {
+    "sourceIds": [
+      "N057",
+      "N091"
+    ],
+    "sha256": "5fea2acf7f098fe4fc09c0b374524fd919859374916398a5b1b363074806276e",
+    "url": "/reference-boards-v477/5fea2acf7f098fe4fc09c0b374524fd919859374916398a5b1b363074806276e.jpg",
+    "sourceSize": [
+      1280,
+      3800
+    ],
+    "crop": [
+      0,
+      666,
+      1280,
+      1281
+    ],
+    "detailCrops": [
+      [
+        128,
+        172,
+        704,
+        554
+      ],
+      [
+        576,
+        172,
+        1152,
+        554
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "ceb8cd586a32e6dd9835f00fdae42cef47c0a96613457c5efcac07c02e27196c"
+  },
+  {
+    "sourceIds": [
+      "N052"
+    ],
+    "sha256": "9afd91657cf12ee1e3bce3c9ab1f328026306f809b3ce5b11e4e2d67afbea153",
+    "url": "/reference-boards-v477/9afd91657cf12ee1e3bce3c9ab1f328026306f809b3ce5b11e4e2d67afbea153.jpg",
+    "sourceSize": [
+      3296,
+      17400
+    ],
+    "crop": [
+      0,
+      5742,
+      3296,
+      7288
+    ],
+    "detailCrops": [
+      [
+        330,
+        433,
+        1813,
+        1391
+      ],
+      [
+        1483,
+        433,
+        2966,
+        1391
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "eb375f15626144974cbdd0e9c7566c35b21c0072acfc7bfa0d55da76cd3737b0"
+  },
+  {
+    "sourceIds": [
+      "N041",
+      "N050"
+    ],
+    "sha256": "6e21463661317b233ee5fa96142ac6baa9010abf6d9843014a91e80fb0a9b751",
+    "url": "/reference-boards-v477/6e21463661317b233ee5fa96142ac6baa9010abf6d9843014a91e80fb0a9b751.jpg",
+    "sourceSize": [
+      1280,
+      4079
+    ],
+    "crop": [
+      0,
+      625,
+      1280,
+      1276
+    ],
+    "detailCrops": [
+      [
+        128,
+        182,
+        704,
+        586
+      ],
+      [
+        576,
+        182,
+        1152,
+        586
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "59b08c4fae84c014f5e137aede20f6fde1ba3adf801203fb8b3b386073691b6f"
+  },
+  {
+    "sourceIds": [
+      "N067"
+    ],
+    "sha256": "7c64a7b17c88ab101c1e828481ad50ccbe5b257905833f0060254df5e9711a6f",
+    "url": "/reference-boards-v477/7c64a7b17c88ab101c1e828481ad50ccbe5b257905833f0060254df5e9711a6f.jpg",
+    "sourceSize": [
+      1280,
+      4325
+    ],
+    "crop": [
+      0,
+      712,
+      1280,
+      1370
+    ],
+    "detailCrops": [
+      [
+        128,
+        184,
+        704,
+        592
+      ],
+      [
+        576,
+        184,
+        1152,
+        592
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "0d7632682cf0c7a78f9cc1778791255f8f2fd540dfc9b86962900007d07024d4"
+  },
+  {
+    "sourceIds": [
+      "N068"
+    ],
+    "sha256": "59aa7f362be72177089c077874bded47bb74220aafcc56165bb3da7fc59c8c3d",
+    "url": "/reference-boards-v477/59aa7f362be72177089c077874bded47bb74220aafcc56165bb3da7fc59c8c3d.jpg",
+    "sourceSize": [
+      1280,
+      4197
+    ],
+    "crop": [
+      0,
+      720,
+      1280,
+      1330
+    ],
+    "detailCrops": [
+      [
+        128,
+        171,
+        704,
+        549
+      ],
+      [
+        576,
+        171,
+        1152,
+        549
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "702330c874ed0c9d6b9bbe34fc7c681e8e4a420eced139cd705b983cae638a5c"
+  },
+  {
+    "sourceIds": [
+      "N081",
+      "N115"
+    ],
+    "sha256": "ea5092b3499c03e8984be067409fdb9647b3cfed2158a4c02c837a80178b0cd1",
+    "url": "/reference-boards-v477/ea5092b3499c03e8984be067409fdb9647b3cfed2158a4c02c837a80178b0cd1.jpg",
+    "sourceSize": [
+      1280,
+      3432
+    ],
+    "crop": [
+      0,
+      813,
+      1280,
+      1393
+    ],
+    "detailCrops": [
+      [
+        128,
+        162,
+        704,
+        522
+      ],
+      [
+        576,
+        162,
+        1152,
+        522
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "730b3dea03cc65570265774aa80a62fdec779d728ebf22c66bc8ac2de1a741cc"
+  },
+  {
+    "sourceIds": [
+      "N090",
+      "N119"
+    ],
+    "sha256": "d5632db44f31b393fa48e3266668d4adb8cfe029f071ac95033250e1b5e858d9",
+    "url": "/reference-boards-v477/d5632db44f31b393fa48e3266668d4adb8cfe029f071ac95033250e1b5e858d9.jpg",
+    "sourceSize": [
+      3296,
+      12502
+    ],
+    "crop": [
+      0,
+      3460,
+      3296,
+      5112
+    ],
+    "detailCrops": [
+      [
+        330,
+        463,
+        1813,
+        1487
+      ],
+      [
+        1483,
+        463,
+        2966,
+        1487
+      ]
+    ],
+    "frame": 3,
+    "throughFrame": 3,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "0579663761ba51e833241dc94bf60f6ffe272e6b9dbb6d5ad75306f1c3d43eea"
+  },
+  {
+    "sourceIds": [
+      "N047"
+    ],
+    "sha256": "0e77fc260d4382ed50060eb42a338782b5cd949b087d32cc01acee9164744ab6",
+    "url": "/reference-boards-v477/0e77fc260d4382ed50060eb42a338782b5cd949b087d32cc01acee9164744ab6.jpg",
+    "sourceSize": [
+      2479,
+      15000
+    ],
+    "crop": [
+      0,
+      7374,
+      2479,
+      8734
+    ],
+    "detailCrops": [
+      [
+        248,
+        381,
+        1363,
+        1224
+      ],
+      [
+        1116,
+        381,
+        2231,
+        1224
+      ]
+    ],
+    "frame": 7,
+    "throughFrame": 7,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "23186c7ec30488bd33dc6215e63e9f8da37152cad6ddf06523dc088f2be45419"
+  },
+  {
+    "sourceIds": [
+      "N042",
+      "N104"
+    ],
+    "sha256": "67f3c5a3dee17e27d4fc04be52fa2eacae89728ad427456fb110b3d329c3dd86",
+    "url": "/reference-boards-v477/67f3c5a3dee17e27d4fc04be52fa2eacae89728ad427456fb110b3d329c3dd86.jpg",
+    "sourceSize": [
+      2797,
+      15000
+    ],
+    "crop": [
+      0,
+      6964,
+      2797,
+      8382
+    ],
+    "detailCrops": [
+      [
+        280,
+        397,
+        1538,
+        1276
+      ],
+      [
+        1259,
+        397,
+        2517,
+        1276
+      ]
+    ],
+    "frame": 6,
+    "throughFrame": 6,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "6db88bea5333e25d2eec5e0ca8c3de22965748154416fcecffac7b4628d501f3"
+  },
+  {
+    "sourceIds": [
+      "N040"
+    ],
+    "sha256": "bf7a8221665bcee69f82a34eff7a85e19015225a1e743fa0c167998cbd78473a",
+    "url": "/reference-boards-v477/bf7a8221665bcee69f82a34eff7a85e19015225a1e743fa0c167998cbd78473a.jpg",
+    "sourceSize": [
+      1280,
+      4278
+    ],
+    "crop": [
+      0,
+      725,
+      1280,
+      1348
+    ],
+    "detailCrops": [
+      [
+        128,
+        174,
+        704,
+        561
+      ],
+      [
+        576,
+        174,
+        1152,
+        561
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "cc6d475d5ed0f79518c3dddf500e745511189c9171923244feee0b2b2492a14b"
+  },
+  {
+    "sourceIds": [
+      "N043"
+    ],
+    "sha256": "e01fb423fb12212572abbe3f52eaacebb1653a4e7c78705479cc9dd6510a5208",
+    "url": "/reference-boards-v477/e01fb423fb12212572abbe3f52eaacebb1653a4e7c78705479cc9dd6510a5208.jpg",
+    "sourceSize": [
+      3296,
+      12000
+    ],
+    "crop": [
+      0,
+      2096,
+      3296,
+      3479
+    ],
+    "detailCrops": [
+      [
+        330,
+        387,
+        1813,
+        1245
+      ],
+      [
+        1483,
+        387,
+        2966,
+        1245
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "7c6c02d80be0b07f65bef29101352a76a09fa99de9ddfab4834601992670134a"
+  },
+  {
+    "sourceIds": [
+      "N044"
+    ],
+    "sha256": "2d2b66f65106466d294ae18beaeddec72c1827f26a8f3af9e049e5ac07469105",
+    "url": "/reference-boards-v477/2d2b66f65106466d294ae18beaeddec72c1827f26a8f3af9e049e5ac07469105.jpg",
+    "sourceSize": [
+      3296,
+      15010
+    ],
+    "crop": [
+      0,
+      1739,
+      3296,
+      3313
+    ],
+    "detailCrops": [
+      [
+        330,
+        441,
+        1813,
+        1417
+      ],
+      [
+        1483,
+        441,
+        2966,
+        1417
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "0eec4faa38835b0f6c086d9d932abafdddecdb88401460ce77c3755540187c65"
+  },
+  {
+    "sourceIds": [
+      "N060"
+    ],
+    "sha256": "370cc0f4bc0d30651c94082636a11fd42b843c855cd203c59922e1298c688c9a",
+    "url": "/reference-boards-v477/370cc0f4bc0d30651c94082636a11fd42b843c855cd203c59922e1298c688c9a.jpg",
+    "sourceSize": [
+      1280,
+      3274
+    ],
+    "crop": [
+      0,
+      643,
+      1280,
+      1267
+    ],
+    "detailCrops": [
+      [
+        128,
+        175,
+        704,
+        562
+      ],
+      [
+        576,
+        175,
+        1152,
+        562
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "423e5cb0e733f1f8c34e336b5c0309490ac91d1f3720a45b19a660cadaf395d0"
+  },
+  {
+    "sourceIds": [
+      "N063"
+    ],
+    "sha256": "dbd070ebc4dc63a3a25f58dd38cc217309155bec7b21b0b222a653d78ad463ab",
+    "url": "/reference-boards-v477/dbd070ebc4dc63a3a25f58dd38cc217309155bec7b21b0b222a653d78ad463ab.jpg",
+    "sourceSize": [
+      1280,
+      3274
+    ],
+    "crop": [
+      0,
+      653,
+      1280,
+      1326
+    ],
+    "detailCrops": [
+      [
+        128,
+        188,
+        704,
+        606
+      ],
+      [
+        576,
+        188,
+        1152,
+        606
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "8a199df9501716ac20fd86d5e48d0a48a22213bf584315fe1903bcdfb544b5c2"
+  },
+  {
+    "sourceIds": [
+      "N058"
+    ],
+    "sha256": "e7106db6e9a667bc9da2f8f2c059159fdb9e99ced678d91769b7a1aeac78f915",
+    "url": "/reference-boards-v477/e7106db6e9a667bc9da2f8f2c059159fdb9e99ced678d91769b7a1aeac78f915.jpg",
+    "sourceSize": [
+      1280,
+      4078
+    ],
+    "crop": [
+      0,
+      694,
+      1280,
+      1400
+    ],
+    "detailCrops": [
+      [
+        128,
+        198,
+        704,
+        635
+      ],
+      [
+        576,
+        198,
+        1152,
+        635
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "437f1873b2d6e5637e6a6779073cf0c7f87a0cc397cd5f3531893c18ab21809e"
+  },
+  {
+    "sourceIds": [
+      "N080"
+    ],
+    "sha256": "f29ca447539e7a613f216afac84e282ed840f5e7d072d0992dad54c610f7b507",
+    "url": "/reference-boards-v477/f29ca447539e7a613f216afac84e282ed840f5e7d072d0992dad54c610f7b507.jpg",
+    "sourceSize": [
+      1280,
+      3803
+    ],
+    "crop": [
+      0,
+      644,
+      1280,
+      1320
+    ],
+    "detailCrops": [
+      [
+        128,
+        189,
+        704,
+        608
+      ],
+      [
+        576,
+        189,
+        1152,
+        608
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "b1ae62b70737b87bee58c447ec8e3bde643187803ff8a7617115c355ae1e6329"
+  },
+  {
+    "sourceIds": [
+      "N065"
+    ],
+    "sha256": "136e713bb261df8c1d94b25ad7b1f75c2b36873e71a2b1463d228e064d3f3f78",
+    "url": "/reference-boards-v477/136e713bb261df8c1d94b25ad7b1f75c2b36873e71a2b1463d228e064d3f3f78.jpg",
+    "sourceSize": [
+      1280,
+      3446
+    ],
+    "crop": [
+      0,
+      707,
+      1280,
+      1406
+    ],
+    "detailCrops": [
+      [
+        128,
+        196,
+        704,
+        629
+      ],
+      [
+        576,
+        196,
+        1152,
+        629
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "d18cce4e583d64ab745c73354470d632e3f2f46c6f2ec46c9cccb78a231e9e8a"
+  },
+  {
+    "sourceIds": [
+      "N082"
+    ],
+    "sha256": "7ec5be08cc7b8b6ca124a89d2f41b9eb58a893eb5cdcf7ccff23a800e8779de0",
+    "url": "/reference-boards-v477/7ec5be08cc7b8b6ca124a89d2f41b9eb58a893eb5cdcf7ccff23a800e8779de0.jpg",
+    "sourceSize": [
+      3296,
+      13082
+    ],
+    "crop": [
+      0,
+      1924,
+      3296,
+      3351
+    ],
+    "detailCrops": [
+      [
+        330,
+        400,
+        1813,
+        1284
+      ],
+      [
+        1483,
+        400,
+        2966,
+        1284
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "1c578b9b599a04dc2f8816ff0abd52d0861b5906b1c929db0330ab8349c8cee8"
+  },
+  {
+    "sourceIds": [
+      "N071"
+    ],
+    "sha256": "3e8ab3510b2803351a7852c5642a14e9511dacc64766e07458e9486ce78c26bb",
+    "url": "/reference-boards-v477/3e8ab3510b2803351a7852c5642a14e9511dacc64766e07458e9486ce78c26bb.jpg",
+    "sourceSize": [
+      1280,
+      2966
+    ],
+    "crop": [
+      0,
+      666,
+      1280,
+      1343
+    ],
+    "detailCrops": [
+      [
+        128,
+        190,
+        704,
+        609
+      ],
+      [
+        576,
+        190,
+        1152,
+        609
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "30232c2fd6eefcac5ff9d4c615e9cf69a0bd203e076c012a4ad136639187f555"
+  },
+  {
+    "sourceIds": [
+      "N075"
+    ],
+    "sha256": "5c079e366041dfb747e7bb316f6aea8bbc493f4999926d261117fb748a0279d8",
+    "url": "/reference-boards-v477/5c079e366041dfb747e7bb316f6aea8bbc493f4999926d261117fb748a0279d8.jpg",
+    "sourceSize": [
+      1280,
+      3379
+    ],
+    "crop": [
+      0,
+      700,
+      1280,
+      1300
+    ],
+    "detailCrops": [
+      [
+        128,
+        168,
+        704,
+        540
+      ],
+      [
+        576,
+        168,
+        1152,
+        540
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "710ccdfdb61d4d744506dfa7b6d3e4405d3387099cf1bcfacd2d4d52576d7f22"
+  },
+  {
+    "sourceIds": [
+      "N073"
+    ],
+    "sha256": "6859c0efbeaf1a1650b1b4f0b3bb467351196771a20fe135480de828254743dd",
+    "url": "/reference-boards-v477/6859c0efbeaf1a1650b1b4f0b3bb467351196771a20fe135480de828254743dd.jpg",
+    "sourceSize": [
+      1200,
+      4078
+    ],
+    "crop": [
+      0,
+      687,
+      1200,
+      1356
+    ],
+    "detailCrops": [
+      [
+        120,
+        187,
+        660,
+        602
+      ],
+      [
+        540,
+        187,
+        1080,
+        602
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "c910ae243028c44450e38a9302ac80d0c01e714a16194bcf0997e1ce070be0f0"
+  },
+  {
+    "sourceIds": [
+      "N077"
+    ],
+    "sha256": "ce8dc263792b685e9ecfbb517b7337b9c8639abb80660d78150e9c93b98dd21c",
+    "url": "/reference-boards-v477/ce8dc263792b685e9ecfbb517b7337b9c8639abb80660d78150e9c93b98dd21c.jpg",
+    "sourceSize": [
+      1280,
+      3379
+    ],
+    "crop": [
+      0,
+      721,
+      1280,
+      1349
+    ],
+    "detailCrops": [
+      [
+        128,
+        176,
+        704,
+        565
+      ],
+      [
+        576,
+        176,
+        1152,
+        565
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "40bdd48d5282bc12be554942c08f1e7155fb39060d9de4c972b33009a01343a9"
+  },
+  {
+    "sourceIds": [
+      "N076"
+    ],
+    "sha256": "05133f07ee65b23f1509bbede6658676785222e925cd541629f79f4a9fa9ab7f",
+    "url": "/reference-boards-v477/05133f07ee65b23f1509bbede6658676785222e925cd541629f79f4a9fa9ab7f.jpg",
+    "sourceSize": [
+      1280,
+      4134
+    ],
+    "crop": [
+      0,
+      677,
+      1280,
+      1316
+    ],
+    "detailCrops": [
+      [
+        128,
+        179,
+        704,
+        575
+      ],
+      [
+        576,
+        179,
+        1152,
+        575
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "72ee190930a9da7bee7c928ed97e284cca99f60768f71e9b31ebce174859f640"
+  },
+  {
+    "sourceIds": [
+      "N078",
+      "N102"
+    ],
+    "sha256": "14f5028b1fae12a0d391400f25b8eb60ae9c31800ec5b6a77d7b57f69cf4a542",
+    "url": "/reference-boards-v477/14f5028b1fae12a0d391400f25b8eb60ae9c31800ec5b6a77d7b57f69cf4a542.jpg",
+    "sourceSize": [
+      1280,
+      4134
+    ],
+    "crop": [
+      0,
+      677,
+      1280,
+      1316
+    ],
+    "detailCrops": [
+      [
+        128,
+        179,
+        704,
+        575
+      ],
+      [
+        576,
+        179,
+        1152,
+        575
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "606fbdf568d25e0afa8101a3408cfb4d9ad613d19e8d0056805131cd87b4bae3"
+  },
+  {
+    "sourceIds": [
+      "N061"
+    ],
+    "sha256": "3e05549fbfe3b1cbf97de0704a76452ecdf3d8759b9e208439d3822b76aaaac5",
+    "url": "/reference-boards-v477/3e05549fbfe3b1cbf97de0704a76452ecdf3d8759b9e208439d3822b76aaaac5.jpg",
+    "sourceSize": [
+      2529,
+      14459
+    ],
+    "crop": [
+      0,
+      3050,
+      2529,
+      4671
+    ],
+    "detailCrops": [
+      [
+        253,
+        454,
+        1391,
+        1459
+      ],
+      [
+        1138,
+        454,
+        2276,
+        1459
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "fc3ab92ef4ec4c67417c1e103c4fead923fe29f92a55b19794a20a26ae3ffaef"
+  },
+  {
+    "sourceIds": [
+      "N051"
+    ],
+    "sha256": "b238f37278f5b722a06009fb50b10d66961c5c91389f44610f5fcc0df46ed01a",
+    "url": "/reference-boards-v477/b238f37278f5b722a06009fb50b10d66961c5c91389f44610f5fcc0df46ed01a.jpg",
+    "sourceSize": [
+      3161,
+      12689
+    ],
+    "crop": [
+      0,
+      7502,
+      3161,
+      9087
+    ],
+    "detailCrops": [
+      [
+        316,
+        444,
+        1739,
+        1426
+      ],
+      [
+        1422,
+        444,
+        2845,
+        1426
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "93eebfcb24fab8d5d47581d881c8e54f78164d292399d71a014fc37d90380207"
+  },
+  {
+    "sourceIds": [
+      "N069"
+    ],
+    "sha256": "f0eae99b0ffc3f3d279f6ee94ae09a57e5d7930ea52aaff7c07498406238ad20",
+    "url": "/reference-boards-v477/f0eae99b0ffc3f3d279f6ee94ae09a57e5d7930ea52aaff7c07498406238ad20.jpg",
+    "sourceSize": [
+      1280,
+      3182
+    ],
+    "crop": [
+      0,
+      584,
+      1280,
+      1286
+    ],
+    "detailCrops": [
+      [
+        128,
+        197,
+        704,
+        632
+      ],
+      [
+        576,
+        197,
+        1152,
+        632
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "21a6b0643ac5e916d686390c3bf797ff30c34c7cd4c77987277b79d8444daef2"
+  },
+  {
+    "sourceIds": [
+      "N072",
+      "N118"
+    ],
+    "sha256": "0f177e3694df882527a76428a53edee6a411b63aa1bcc71704eb18f431bb8803",
+    "url": "/reference-boards-v477/0f177e3694df882527a76428a53edee6a411b63aa1bcc71704eb18f431bb8803.jpg",
+    "sourceSize": [
+      3484,
+      16132
+    ],
+    "crop": [
+      0,
+      7563,
+      3484,
+      9077
+    ],
+    "detailCrops": [
+      [
+        348,
+        424,
+        1916,
+        1363
+      ],
+      [
+        1568,
+        424,
+        3136,
+        1363
+      ]
+    ],
+    "frame": 5,
+    "throughFrame": 5,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "b11faeae777c48523ddf17c9fcc9b105b1dbf5f55e2accb92375db5b11928e37"
+  },
+  {
+    "sourceIds": [
+      "N070"
+    ],
+    "sha256": "9df7b71a5f971ff37a701f13e822cf432b32f1e7359088dc7190b7ff58f6dd8d",
+    "url": "/reference-boards-v477/9df7b71a5f971ff37a701f13e822cf432b32f1e7359088dc7190b7ff58f6dd8d.jpg",
+    "sourceSize": [
+      1280,
+      3851
+    ],
+    "crop": [
+      0,
+      675,
+      1280,
+      1279
+    ],
+    "detailCrops": [
+      [
+        128,
+        169,
+        704,
+        544
+      ],
+      [
+        576,
+        169,
+        1152,
+        544
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "30dbb419b13933bc203f597a7290d9ab04cdd250b1defbbf768aeb2819658bdc"
+  },
+  {
+    "sourceIds": [
+      "N053"
+    ],
+    "sha256": "27f4797f9939758eee6d96de4ed61892c9f38a884944a5e5c59f035fec45c014",
+    "url": "/reference-boards-v477/27f4797f9939758eee6d96de4ed61892c9f38a884944a5e5c59f035fec45c014.jpg",
+    "sourceSize": [
+      1280,
+      3283
+    ],
+    "crop": [
+      0,
+      696,
+      1280,
+      1351
+    ],
+    "detailCrops": [
+      [
+        128,
+        183,
+        704,
+        590
+      ],
+      [
+        576,
+        183,
+        1152,
+        590
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "3f740722df6f895ce5aff92c7ddfa4554aa99af2e02ac9310a81d8e8424daa3e"
+  },
+  {
+    "sourceIds": [
+      "N056"
+    ],
+    "sha256": "d893b9a6447d4727bab551fd2509763344f9176ba2bd7f2dba3d6cba990f37a9",
+    "url": "/reference-boards-v477/d893b9a6447d4727bab551fd2509763344f9176ba2bd7f2dba3d6cba990f37a9.jpg",
+    "sourceSize": [
+      1280,
+      3379
+    ],
+    "crop": [
+      0,
+      657,
+      1280,
+      1309
+    ],
+    "detailCrops": [
+      [
+        128,
+        183,
+        704,
+        587
+      ],
+      [
+        576,
+        183,
+        1152,
+        587
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "7feed85c3e0c7191c4cea24cb8d0804ffa01c37c4d2facdbab36211d7e26aadc"
+  },
+  {
+    "sourceIds": [
+      "N059",
+      "N097"
+    ],
+    "sha256": "de5d1e40d6bed11f90c7229e7f80032c8a39799027e7f2dfb990e3eddae54e22",
+    "url": "/reference-boards-v477/de5d1e40d6bed11f90c7229e7f80032c8a39799027e7f2dfb990e3eddae54e22.jpg",
+    "sourceSize": [
+      3294,
+      14999
+    ],
+    "crop": [
+      0,
+      5649,
+      3294,
+      7365
+    ],
+    "detailCrops": [
+      [
+        329,
+        480,
+        1812,
+        1544
+      ],
+      [
+        1482,
+        480,
+        2965,
+        1544
+      ]
+    ],
+    "frame": 4,
+    "throughFrame": 4,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "0da39af5681485d0a63780351c6a3800cdca3e3c6762271abce443900436017c"
+  },
+  {
+    "sourceIds": [
+      "N066"
+    ],
+    "sha256": "6b7b06c2e785cccdd71627157c0c4a3b84925e197a390b4fed339429fa903f77",
+    "url": "/reference-boards-v477/6b7b06c2e785cccdd71627157c0c4a3b84925e197a390b4fed339429fa903f77.jpg",
+    "sourceSize": [
+      1280,
+      3146
+    ],
+    "crop": [
+      0,
+      675,
+      1280,
+      1265
+    ],
+    "detailCrops": [
+      [
+        128,
+        165,
+        704,
+        531
+      ],
+      [
+        576,
+        165,
+        1152,
+        531
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "a8e650e6907e882077cc83ad7716ab60ede1311caaebfa110f5d93955d2e365e"
+  },
+  {
+    "sourceIds": [
+      "N055"
+    ],
+    "sha256": "615e2b8b093d62fd11f46839d2802d812cbc8be7a6a008efd60f3dbeea2e8c14",
+    "url": "/reference-boards-v477/615e2b8b093d62fd11f46839d2802d812cbc8be7a6a008efd60f3dbeea2e8c14.jpg",
+    "sourceSize": [
+      1280,
+      4271
+    ],
+    "crop": [
+      0,
+      680,
+      1280,
+      1361
+    ],
+    "detailCrops": [
+      [
+        128,
+        191,
+        704,
+        613
+      ],
+      [
+        576,
+        191,
+        1152,
+        613
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 3,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "9e6c6c5b4c20198939f043c5928b196601eda015789c69e52a40890f1762aef3"
+  },
+  {
+    "sourceIds": [
+      "N085",
+      "N096"
+    ],
+    "sha256": "2254b4219f7338df49ba84714e6d41593b31ee4ec77b3ced053fec9562dab694",
+    "url": "/reference-boards-v477/2254b4219f7338df49ba84714e6d41593b31ee4ec77b3ced053fec9562dab694.jpg",
+    "sourceSize": [
+      3296,
+      12110
+    ],
+    "crop": [
+      0,
+      1421,
+      3296,
+      3250
+    ],
+    "detailCrops": [
+      [
+        330,
+        512,
+        1813,
+        1646
+      ],
+      [
+        1483,
+        512,
+        2966,
+        1646
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "cca0b0d0c82d33826811711bacdc2cc9d3662af4f84e3c45415c4cd17fe53dbf"
+  },
+  {
+    "sourceIds": [
+      "N049"
+    ],
+    "sha256": "345e4d6563c3f7c332b05675d28739d0be7768005a0bde638d0db6962cdb7579",
+    "url": "/reference-boards-v477/345e4d6563c3f7c332b05675d28739d0be7768005a0bde638d0db6962cdb7579.jpg",
+    "sourceSize": [
+      1280,
+      4187
+    ],
+    "crop": [
+      0,
+      644,
+      1280,
+      1274
+    ],
+    "detailCrops": [
+      [
+        128,
+        176,
+        704,
+        567
+      ],
+      [
+        576,
+        176,
+        1152,
+        567
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "8a26d4353c6ef336ccb76f7a15c88bcbde4a2b2620a2cc9f95091253d86bd01d"
+  },
+  {
+    "sourceIds": [
+      "N086",
+      "N105"
+    ],
+    "sha256": "3c10162414e4b96dbb2b9a9b476bda4d1aaa0f358ab61797718e87a63605940e",
+    "url": "/reference-boards-v477/3c10162414e4b96dbb2b9a9b476bda4d1aaa0f358ab61797718e87a63605940e.jpg",
+    "sourceSize": [
+      3296,
+      12205
+    ],
+    "crop": [
+      0,
+      1661,
+      3296,
+      3295
+    ],
+    "detailCrops": [
+      [
+        330,
+        458,
+        1813,
+        1471
+      ],
+      [
+        1483,
+        458,
+        2966,
+        1471
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "ddb83ef9ac61d7e251e9606c2eb04de9a647f968db5992d64842b2867fa49365"
+  },
+  {
+    "sourceIds": [
+      "N093"
+    ],
+    "sha256": "7e48530f04ba27b3d73f676eeb5b636d5821654f0455ce01221d148016db3557",
+    "url": "/reference-boards-v477/7e48530f04ba27b3d73f676eeb5b636d5821654f0455ce01221d148016db3557.jpg",
+    "sourceSize": [
+      1280,
+      3342
+    ],
+    "crop": [
+      0,
+      728,
+      1280,
+      1322
+    ],
+    "detailCrops": [
+      [
+        128,
+        166,
+        704,
+        535
+      ],
+      [
+        576,
+        166,
+        1152,
+        535
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "21166e7368705dc1d8e2d4e48fae025d3c1d4abf849dbf56d3f4880f9a93c4c7"
+  },
+  {
+    "sourceIds": [
+      "N128"
+    ],
+    "sha256": "a828e45c54c68c29ba79c1df22f4e71e631a471d7df8e5166f186764bf6c374a",
+    "url": "/reference-boards-v477/a828e45c54c68c29ba79c1df22f4e71e631a471d7df8e5166f186764bf6c374a.jpg",
+    "sourceSize": [
+      3296,
+      13530
+    ],
+    "crop": [
+      0,
+      1858,
+      3296,
+      3460
+    ],
+    "detailCrops": [
+      [
+        330,
+        449,
+        1813,
+        1442
+      ],
+      [
+        1483,
+        449,
+        2966,
+        1442
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "a5293b4e2b612a31770444b75af49e8eb4aaf02a955e9f255302dd8305bc1307"
+  },
+  {
+    "sourceIds": [
+      "N124"
+    ],
+    "sha256": "5e76921c9676f202c8386fb6d06904ccb5d2309ad396e0bc15e90f5b455d727e",
+    "url": "/reference-boards-v477/5e76921c9676f202c8386fb6d06904ccb5d2309ad396e0bc15e90f5b455d727e.jpg",
+    "sourceSize": [
+      1280,
+      4322
+    ],
+    "crop": [
+      0,
+      749,
+      1280,
+      1345
+    ],
+    "detailCrops": [
+      [
+        128,
+        167,
+        704,
+        536
+      ],
+      [
+        576,
+        167,
+        1152,
+        536
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "a7fb6a7ee07464351dc1013559c218be5463b0a5ffe80dc5643ea508a3c748d1"
+  },
+  {
+    "sourceIds": [
+      "N098"
+    ],
+    "sha256": "d2f04800f3bd2d49821be5ffa3e63f91930248a4de81dbd262ab5fdcf9a684f6",
+    "url": "/reference-boards-v477/d2f04800f3bd2d49821be5ffa3e63f91930248a4de81dbd262ab5fdcf9a684f6.jpg",
+    "sourceSize": [
+      790,
+      2750
+    ],
+    "crop": [
+      0,
+      427,
+      790,
+      772
+    ],
+    "detailCrops": [
+      [
+        79,
+        97,
+        435,
+        310
+      ],
+      [
+        356,
+        97,
+        711,
+        310
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "e6e9320d6ad579c0ebe45d7021a77e3aaa542ba1d86cc32806c1197358ce0f13"
+  },
+  {
+    "sourceIds": [
+      "N103"
+    ],
+    "sha256": "e33f26aec8217d8654301e18a75b29d0814a39b545b013043b70ff77daac5953",
+    "url": "/reference-boards-v477/e33f26aec8217d8654301e18a75b29d0814a39b545b013043b70ff77daac5953.jpg",
+    "sourceSize": [
+      3161,
+      12364
+    ],
+    "crop": [
+      0,
+      3742,
+      3161,
+      5399
+    ],
+    "detailCrops": [
+      [
+        316,
+        464,
+        1739,
+        1491
+      ],
+      [
+        1422,
+        464,
+        2845,
+        1491
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "f38f277e767b3e686b07fd30a062dd2ab5452ada95cb3e35ec28fdb7bb55951b"
+  },
+  {
+    "sourceIds": [
+      "N094"
+    ],
+    "sha256": "7aeedf30e7672c376298c06549d3a3e5c7bc06759867612516eb1e5ac1a4e9d5",
+    "url": "/reference-boards-v477/7aeedf30e7672c376298c06549d3a3e5c7bc06759867612516eb1e5ac1a4e9d5.jpg",
+    "sourceSize": [
+      1280,
+      4079
+    ],
+    "crop": [
+      0,
+      600,
+      1280,
+      1302
+    ],
+    "detailCrops": [
+      [
+        128,
+        197,
+        704,
+        632
+      ],
+      [
+        576,
+        197,
+        1152,
+        632
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "cd1239b36001650be58ef614c25f1de7449cedb5bafe2af14320373672a16aa0"
+  },
+  {
+    "sourceIds": [
+      "N092"
+    ],
+    "sha256": "15a1b3fca7b19251a24767d3fae03d9a1f4341e436cb501d4160deae637a80d0",
+    "url": "/reference-boards-v477/15a1b3fca7b19251a24767d3fae03d9a1f4341e436cb501d4160deae637a80d0.jpg",
+    "sourceSize": [
+      1280,
+      4079
+    ],
+    "crop": [
+      0,
+      645,
+      1280,
+      1261
+    ],
+    "detailCrops": [
+      [
+        128,
+        172,
+        704,
+        554
+      ],
+      [
+        576,
+        172,
+        1152,
+        554
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "64b09340540346c12c78b760ec2e3c17aa96425c27653e52a6228295aae3c12b"
+  },
+  {
+    "sourceIds": [
+      "N109"
+    ],
+    "sha256": "453db7f3ce0588c94fca024d062b060dee600ebd01f171c84f1329e7292fbac4",
+    "url": "/reference-boards-v477/453db7f3ce0588c94fca024d062b060dee600ebd01f171c84f1329e7292fbac4.jpg",
+    "sourceSize": [
+      1280,
+      4078
+    ],
+    "crop": [
+      0,
+      602,
+      1280,
+      1272
+    ],
+    "detailCrops": [
+      [
+        128,
+        188,
+        704,
+        603
+      ],
+      [
+        576,
+        188,
+        1152,
+        603
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "e8a8598d575da0d05a4aef609784a400a32800d96d57ac3a9929c0ea86142893"
+  },
+  {
+    "sourceIds": [
+      "N113"
+    ],
+    "sha256": "d89a9b02809e061d7ad32613c1e7acb1e5bceba95e3c077231276b4bec5eb5bc",
+    "url": "/reference-boards-v477/d89a9b02809e061d7ad32613c1e7acb1e5bceba95e3c077231276b4bec5eb5bc.jpg",
+    "sourceSize": [
+      1280,
+      2381
+    ],
+    "crop": [
+      0,
+      0,
+      1280,
+      529
+    ],
+    "detailCrops": [
+      [
+        128,
+        148,
+        704,
+        476
+      ],
+      [
+        576,
+        148,
+        1152,
+        476
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "1411a582671e8c066d27f5393cd2a562101aa47032a9f7016b5d180486cbee18"
+  },
+  {
+    "sourceIds": [
+      "N111"
+    ],
+    "sha256": "d0dc2e6b744e1c315cb71af9cbaa0dfeb8d958edc0be334f46eadc4abfb0752f",
+    "url": "/reference-boards-v477/d0dc2e6b744e1c315cb71af9cbaa0dfeb8d958edc0be334f46eadc4abfb0752f.jpg",
+    "sourceSize": [
+      1280,
+      3379
+    ],
+    "crop": [
+      0,
+      734,
+      1280,
+      1347
+    ],
+    "detailCrops": [
+      [
+        128,
+        172,
+        704,
+        552
+      ],
+      [
+        576,
+        172,
+        1152,
+        552
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "d956787fde4210b179cc9b0ad0966ea5862f25d10956b170b1388ad2921cfbe1"
+  },
+  {
+    "sourceIds": [
+      "N108"
+    ],
+    "sha256": "a0be8627a9694670a70584c83e969da66b32364dd8807dcbb9e413f4ede6bea4",
+    "url": "/reference-boards-v477/a0be8627a9694670a70584c83e969da66b32364dd8807dcbb9e413f4ede6bea4.jpg",
+    "sourceSize": [
+      1280,
+      1625
+    ],
+    "crop": [
+      0,
+      791,
+      1280,
+      1390
+    ],
+    "detailCrops": [
+      [
+        128,
+        168,
+        704,
+        539
+      ],
+      [
+        576,
+        168,
+        1152,
+        539
+      ]
+    ],
+    "frame": 3,
+    "throughFrame": 3,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "c6b671638c1c3609fa0455110916801c49869a2c041c018133c09eb977bf2b05"
+  },
+  {
+    "sourceIds": [
+      "N112",
+      "N116"
+    ],
+    "sha256": "6e5aa61e98c5be48b55af88c5696a402a52ea41b0f5b991bb9df5d0e2e8b69b4",
+    "url": "/reference-boards-v477/6e5aa61e98c5be48b55af88c5696a402a52ea41b0f5b991bb9df5d0e2e8b69b4.jpg",
+    "sourceSize": [
+      1280,
+      1280
+    ],
+    "crop": [
+      0,
+      0,
+      1280,
+      476
+    ],
+    "detailCrops": [
+      [
+        128,
+        133,
+        704,
+        428
+      ],
+      [
+        576,
+        133,
+        1152,
+        428
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "8078f9f8c5dfa4d59ba62ccdbe4d8591c0084c571b371e69baff0d7841021f58"
+  },
+  {
+    "sourceIds": [
+      "N122"
+    ],
+    "sha256": "ccccdf0dc74fe4a5df7e07c37be5929ca31a1646e0559625425896c45d9629bf",
+    "url": "/reference-boards-v477/ccccdf0dc74fe4a5df7e07c37be5929ca31a1646e0559625425896c45d9629bf.jpg",
+    "sourceSize": [
+      3296,
+      12502
+    ],
+    "crop": [
+      0,
+      3456,
+      3296,
+      5126
+    ],
+    "detailCrops": [
+      [
+        330,
+        468,
+        1813,
+        1503
+      ],
+      [
+        1483,
+        468,
+        2966,
+        1503
+      ]
+    ],
+    "frame": 3,
+    "throughFrame": 3,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "3cfe996f92929e4c644fa8c7ca97c6e5ae6b6647092ded52ebe1d30fcfd92d05"
+  },
+  {
+    "sourceIds": [
+      "N123"
+    ],
+    "sha256": "05e5f25074ae890177a5bcea05dd52bd7e2b0fcd0a2847d35816ca632f29fbff",
+    "url": "/reference-boards-v477/05e5f25074ae890177a5bcea05dd52bd7e2b0fcd0a2847d35816ca632f29fbff.jpg",
+    "sourceSize": [
+      3296,
+      13530
+    ],
+    "crop": [
+      0,
+      1931,
+      3296,
+      3516
+    ],
+    "detailCrops": [
+      [
+        330,
+        444,
+        1813,
+        1426
+      ],
+      [
+        1483,
+        444,
+        2966,
+        1426
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "3fb85f95e195a11c00a851a6099a5e189da9d4cdcfbfd269845c43a8ba65ed0c"
+  },
+  {
+    "sourceIds": [
+      "N100"
+    ],
+    "sha256": "e471ee1234ec04385b63136aa39862f06ca06ac5a92f144e4bcb829745d29a52",
+    "url": "/reference-boards-v477/e471ee1234ec04385b63136aa39862f06ca06ac5a92f144e4bcb829745d29a52.jpg",
+    "sourceSize": [
+      3296,
+      11402
+    ],
+    "crop": [
+      0,
+      1936,
+      3296,
+      3611
+    ],
+    "detailCrops": [
+      [
+        330,
+        469,
+        1813,
+        1508
+      ],
+      [
+        1483,
+        469,
+        2966,
+        1508
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "bbb1478b7e9a59031c6d4f7fa55200bbe4653724ae93a524b05f168075f94701"
+  },
+  {
+    "sourceIds": [
+      "N099"
+    ],
+    "sha256": "b3cfaeddcc7b4c2ac7c4d4885362fe48153e4e67dd4eac8ea4ea60c8c2a65039",
+    "url": "/reference-boards-v477/b3cfaeddcc7b4c2ac7c4d4885362fe48153e4e67dd4eac8ea4ea60c8c2a65039.jpg",
+    "sourceSize": [
+      957,
+      2880
+    ],
+    "crop": [
+      0,
+      503,
+      957,
+      932
+    ],
+    "detailCrops": [
+      [
+        96,
+        120,
+        526,
+        386
+      ],
+      [
+        431,
+        120,
+        861,
+        386
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "812b1af70d387d8cc2cc25819910f840ea85e041e86c02e42e4f2aa263613c8a"
+  },
+  {
+    "sourceIds": [
+      "N106"
+    ],
+    "sha256": "95e448ec4e1555f32b32bc771a793d5352568236c0ca5146192d69df6b8733d9",
+    "url": "/reference-boards-v477/95e448ec4e1555f32b32bc771a793d5352568236c0ca5146192d69df6b8733d9.jpg",
+    "sourceSize": [
+      3161,
+      16770
+    ],
+    "crop": [
+      0,
+      5832,
+      3161,
+      7217
+    ],
+    "detailCrops": [
+      [
+        316,
+        388,
+        1739,
+        1246
+      ],
+      [
+        1422,
+        388,
+        2845,
+        1246
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "6232d50bb919b5546b7f09040cadf86d8d4fbd5ec1bebe3459f6467a413019b9"
+  },
+  {
+    "sourceIds": [
+      "N110"
+    ],
+    "sha256": "5b78213cfb42371de53ecaa51d88e440ec40bc892f9babc7194de9df72e7d38a",
+    "url": "/reference-boards-v477/5b78213cfb42371de53ecaa51d88e440ec40bc892f9babc7194de9df72e7d38a.jpg",
+    "sourceSize": [
+      1280,
+      4085
+    ],
+    "crop": [
+      0,
+      720,
+      1280,
+      1260
+    ],
+    "detailCrops": [
+      [
+        128,
+        151,
+        704,
+        486
+      ],
+      [
+        576,
+        151,
+        1152,
+        486
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "5d48c3899f39a338f3eb2b33e997687baf857c9b28e1d1ad5ab2e221ba37f5b1"
+  },
+  {
+    "sourceIds": [
+      "N107"
+    ],
+    "sha256": "3cf113e361f1eaa619688bfc324bc0e00e9320902c4a2bd82e05cd635a06b566",
+    "url": "/reference-boards-v477/3cf113e361f1eaa619688bfc324bc0e00e9320902c4a2bd82e05cd635a06b566.jpg",
+    "sourceSize": [
+      1280,
+      4001
+    ],
+    "crop": [
+      0,
+      671,
+      1280,
+      1267
+    ],
+    "detailCrops": [
+      [
+        128,
+        167,
+        704,
+        536
+      ],
+      [
+        576,
+        167,
+        1152,
+        536
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "ebdf4b32d8fe88a0b462f303afc50341bcd7da32202e2b272fccca9e105799fe"
+  },
+  {
+    "sourceIds": [
+      "N121"
+    ],
+    "sha256": "e1f4711e67036e8b61435da0300c9b534ab6c9abdb13682d6eb72a14ebb20a02",
+    "url": "/reference-boards-v477/e1f4711e67036e8b61435da0300c9b534ab6c9abdb13682d6eb72a14ebb20a02.jpg",
+    "sourceSize": [
+      1280,
+      3759
+    ],
+    "crop": [
+      0,
+      650,
+      1280,
+      1247
+    ],
+    "detailCrops": [
+      [
+        128,
+        167,
+        704,
+        537
+      ],
+      [
+        576,
+        167,
+        1152,
+        537
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "a45a7510bbde9377c4d797bf9578e7faba10667d636d328c58b467fd3ae478de"
+  },
+  {
+    "sourceIds": [
+      "N114"
+    ],
+    "sha256": "d5bbe7c2e4f777c328b1d1622397d7eb1da15e53bd48bf7324d5d82b09360c73",
+    "url": "/reference-boards-v477/d5bbe7c2e4f777c328b1d1622397d7eb1da15e53bd48bf7324d5d82b09360c73.jpg",
+    "sourceSize": [
+      1280,
+      4153
+    ],
+    "crop": [
+      0,
+      677,
+      1280,
+      1265
+    ],
+    "detailCrops": [
+      [
+        128,
+        165,
+        704,
+        529
+      ],
+      [
+        576,
+        165,
+        1152,
+        529
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "8192b2d44b0f9ae736ac94eac0adffcf0574492f6838e5ad969ee2d8525c2fec"
+  },
+  {
+    "sourceIds": [
+      "N101"
+    ],
+    "sha256": "de4937dd9530247dc764a5c462285dd122614d9a0d485aa42e2f94ce060ba256",
+    "url": "/reference-boards-v477/de4937dd9530247dc764a5c462285dd122614d9a0d485aa42e2f94ce060ba256.jpg",
+    "sourceSize": [
+      3296,
+      11560
+    ],
+    "crop": [
+      0,
+      1922,
+      3296,
+      3442
+    ],
+    "detailCrops": [
+      [
+        330,
+        426,
+        1813,
+        1368
+      ],
+      [
+        1483,
+        426,
+        2966,
+        1368
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "cc4bd16477e77fe77f035859325d14edfbc767040e630e400a03c23918d8979e"
+  },
+  {
+    "sourceIds": [
+      "N127"
+    ],
+    "sha256": "81f857b4a8d685759ac9edd6398e4df412e6da8219a1675f7d8e1dbd19608d43",
+    "url": "/reference-boards-v477/81f857b4a8d685759ac9edd6398e4df412e6da8219a1675f7d8e1dbd19608d43.jpg",
+    "sourceSize": [
+      3296,
+      11402
+    ],
+    "crop": [
+      0,
+      1940,
+      3296,
+      3611
+    ],
+    "detailCrops": [
+      [
+        330,
+        468,
+        1813,
+        1504
+      ],
+      [
+        1483,
+        468,
+        2966,
+        1504
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "cf3c49b1f73702b3b1dd0c9228e79585aaf3890775d5afa086feac8dcfa34484"
+  },
+  {
+    "sourceIds": [
+      "N120"
+    ],
+    "sha256": "ed7603743d605f97bd87442a44f259ee485e78df24872de25d27532df0ba2c94",
+    "url": "/reference-boards-v477/ed7603743d605f97bd87442a44f259ee485e78df24872de25d27532df0ba2c94.jpg",
+    "sourceSize": [
+      1280,
+      4369
+    ],
+    "crop": [
+      0,
+      748,
+      1280,
+      1384
+    ],
+    "detailCrops": [
+      [
+        128,
+        178,
+        704,
+        572
+      ],
+      [
+        576,
+        178,
+        1152,
+        572
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "8ffd33721cfb137fce91580f6ecb41a2a3ddf79e0e3bfbcab989385d89468415"
+  },
+  {
+    "sourceIds": [
+      "N125"
+    ],
+    "sha256": "394dad2d95529ed4e9786562b15d82e7e61f7efbce3921fa79c17c8aedc43ac3",
+    "url": "/reference-boards-v477/394dad2d95529ed4e9786562b15d82e7e61f7efbce3921fa79c17c8aedc43ac3.jpg",
+    "sourceSize": [
+      3296,
+      12105
+    ],
+    "crop": [
+      0,
+      1844,
+      3296,
+      3446
+    ],
+    "detailCrops": [
+      [
+        330,
+        449,
+        1813,
+        1442
+      ],
+      [
+        1483,
+        449,
+        2966,
+        1442
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "85793c67ccc1dc400acc086c11a60cb6da41c5adb4afdc78164ad74709722e28"
+  },
+  {
+    "sourceIds": [
+      "N132"
+    ],
+    "sha256": "8d3c2630451e9a893b8490e442fa09879d6ce63678c171955a8fca49757073dc",
+    "url": "/reference-boards-v477/8d3c2630451e9a893b8490e442fa09879d6ce63678c171955a8fca49757073dc.jpg",
+    "sourceSize": [
+      1280,
+      4188
+    ],
+    "crop": [
+      0,
+      822,
+      1280,
+      1502
+    ],
+    "detailCrops": [
+      [
+        128,
+        190,
+        704,
+        612
+      ],
+      [
+        576,
+        190,
+        1152,
+        612
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "2940b333b08f3e0c7aeebb6e0be177eeb172ef1fbdcd48b271a9dfb265aea44d"
+  },
+  {
+    "sourceIds": [
+      "N130"
+    ],
+    "sha256": "40252501f9948080404e377e220e1765ed96817e587d8cb0ed995b508d469350",
+    "url": "/reference-boards-v477/40252501f9948080404e377e220e1765ed96817e587d8cb0ed995b508d469350.jpg",
+    "sourceSize": [
+      1280,
+      2275
+    ],
+    "crop": [
+      0,
+      350,
+      1280,
+      650
+    ],
+    "detailCrops": [
+      [
+        128,
+        84,
+        704,
+        270
+      ],
+      [
+        576,
+        84,
+        1152,
+        270
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "480d4c0eb1f17cff7c70832e6d49dd8ae9bcf3bee00b80d7f11b7524ea71b948"
+  },
+  {
+    "sourceIds": [
+      "N161"
+    ],
+    "sha256": "de724f8929b953c929881eec463bef97cf652c37aa92c87ee50b3172c321bdb3",
+    "url": "/reference-boards-v477/de724f8929b953c929881eec463bef97cf652c37aa92c87ee50b3172c321bdb3.jpg",
+    "sourceSize": [
+      1129,
+      5063
+    ],
+    "crop": [
+      0,
+      794,
+      1129,
+      1480
+    ],
+    "detailCrops": [
+      [
+        113,
+        192,
+        621,
+        617
+      ],
+      [
+        508,
+        192,
+        1016,
+        617
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "20388e300107c326cf546d87731b1fa04394b21ccc029862a2d3ebd3da8105bd"
+  },
+  {
+    "sourceIds": [
+      "N169"
+    ],
+    "sha256": "949a16f669673ee96a688d0d06f89224cfb2deeaf003485cff04c275f953f46a",
+    "url": "/reference-boards-v477/949a16f669673ee96a688d0d06f89224cfb2deeaf003485cff04c275f953f46a.jpg",
+    "sourceSize": [
+      1280,
+      3379
+    ],
+    "crop": [
+      0,
+      678,
+      1280,
+      1357
+    ],
+    "detailCrops": [
+      [
+        128,
+        190,
+        704,
+        611
+      ],
+      [
+        576,
+        190,
+        1152,
+        611
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "75c135ac40d15cd87bc8e731ca8773793a49b28c55d6bf252e3173d09f0a5e74"
+  },
+  {
+    "sourceIds": [
+      "N166"
+    ],
+    "sha256": "f1c08ab735ba21b2404b57185ff1f8332f2d4fcd1f890a3b27ca2975aeace3f8",
+    "url": "/reference-boards-v477/f1c08ab735ba21b2404b57185ff1f8332f2d4fcd1f890a3b27ca2975aeace3f8.jpg",
+    "sourceSize": [
+      790,
+      2239
+    ],
+    "crop": [
+      0,
+      447,
+      790,
+      801
+    ],
+    "detailCrops": [
+      [
+        79,
+        99,
+        435,
+        319
+      ],
+      [
+        356,
+        99,
+        711,
+        319
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "69b9a43998e877de4fa6734b7ada7bc4fbcecc9101ad6e7cf4cb0469ad00a0d0"
+  },
+  {
+    "sourceIds": [
+      "N167"
+    ],
+    "sha256": "243280c1ab9cf9b8c3af7d14e6114ec20c4733de95289dc578c1ebdd055d523a",
+    "url": "/reference-boards-v477/243280c1ab9cf9b8c3af7d14e6114ec20c4733de95289dc578c1ebdd055d523a.jpg",
+    "sourceSize": [
+      790,
+      2584
+    ],
+    "crop": [
+      0,
+      406,
+      790,
+      760
+    ],
+    "detailCrops": [
+      [
+        79,
+        99,
+        435,
+        319
+      ],
+      [
+        356,
+        99,
+        711,
+        319
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "2f053bc72f0c1a39c8b32a51183412c3c5fa7b59cde0b3dfec76fdfb502bfea2"
+  },
+  {
+    "sourceIds": [
+      "N168"
+    ],
+    "sha256": "f9e6a2789b7f138d8345ae7832632395c338e3c67fb6777571a71263968bd863",
+    "url": "/reference-boards-v477/f9e6a2789b7f138d8345ae7832632395c338e3c67fb6777571a71263968bd863.jpg",
+    "sourceSize": [
+      790,
+      2812
+    ],
+    "crop": [
+      0,
+      481,
+      790,
+      860
+    ],
+    "detailCrops": [
+      [
+        79,
+        106,
+        435,
+        341
+      ],
+      [
+        356,
+        106,
+        711,
+        341
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "b7accd585ae96ad4538bcf6f12d98ed1bd8c00c1a4f3147624f7a771115f75cf"
+  },
+  {
+    "sourceIds": [
+      "N144"
+    ],
+    "sha256": "e399a5c947c7d7c5f74f162a79e3fec0c915059256273a31923b4dd5e796f1f9",
+    "url": "/reference-boards-v477/e399a5c947c7d7c5f74f162a79e3fec0c915059256273a31923b4dd5e796f1f9.jpg",
+    "sourceSize": [
+      1125,
+      6750
+    ],
+    "crop": [
+      0,
+      1291,
+      1125,
+      2133
+    ],
+    "detailCrops": [
+      [
+        112,
+        236,
+        619,
+        758
+      ],
+      [
+        506,
+        236,
+        1012,
+        758
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "07e1e3e25a45bd3ce8ea7734589f4aa8c6c66ab867e16e3180b12be83c622a75"
+  },
+  {
+    "sourceIds": [
+      "N131"
+    ],
+    "sha256": "228ba5d3fdc2f6302f50987a5d22727a9337340752c68a739bb39c6a819b3523",
+    "url": "/reference-boards-v477/228ba5d3fdc2f6302f50987a5d22727a9337340752c68a739bb39c6a819b3523.jpg",
+    "sourceSize": [
+      750,
+      6197
+    ],
+    "crop": [
+      0,
+      510,
+      750,
+      958
+    ],
+    "detailCrops": [
+      [
+        75,
+        125,
+        413,
+        403
+      ],
+      [
+        338,
+        125,
+        675,
+        403
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "6404da608a3a294d85ab1f822081ab195e3513d5bdfb805631e0ca1456dee363"
+  },
+  {
+    "sourceIds": [
+      "N164"
+    ],
+    "sha256": "272574fa396d64f640df5dc05d80406c54b5ed11736f46728e52ca804c98d7c1",
+    "url": "/reference-boards-v477/272574fa396d64f640df5dc05d80406c54b5ed11736f46728e52ca804c98d7c1.jpg",
+    "sourceSize": [
+      1129,
+      5182
+    ],
+    "crop": [
+      0,
+      725,
+      1129,
+      1339
+    ],
+    "detailCrops": [
+      [
+        113,
+        172,
+        621,
+        553
+      ],
+      [
+        508,
+        172,
+        1016,
+        553
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "45b17cb69aa2dc69eed28b48d855d5eeb8ccdc33517593d13a6a442663a071c3"
+  },
+  {
+    "sourceIds": [
+      "N151"
+    ],
+    "sha256": "2692f28f93679dea94f40a4370c0d73aeb50c469836134e31ea25df275538d90",
+    "url": "/reference-boards-v477/2692f28f93679dea94f40a4370c0d73aeb50c469836134e31ea25df275538d90.jpg",
+    "sourceSize": [
+      2029,
+      7630
+    ],
+    "crop": [
+      0,
+      1500,
+      2029,
+      2300
+    ],
+    "detailCrops": [
+      [
+        203,
+        224,
+        1116,
+        720
+      ],
+      [
+        913,
+        224,
+        1826,
+        720
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "d7f3214dc68c5f875b4f279716db066dfee28505b737f05fd7922a01bd19e7f9"
+  },
+  {
+    "sourceIds": [
+      "N147"
+    ],
+    "sha256": "039fd4bb0856b6a3ac8a5f59d42daf33e466f7bf24c31f64aff44cb98e5dbf37",
+    "url": "/reference-boards-v477/039fd4bb0856b6a3ac8a5f59d42daf33e466f7bf24c31f64aff44cb98e5dbf37.jpg",
+    "sourceSize": [
+      1200,
+      4078
+    ],
+    "crop": [
+      0,
+      690,
+      1200,
+      1356
+    ],
+    "detailCrops": [
+      [
+        120,
+        186,
+        660,
+        599
+      ],
+      [
+        540,
+        186,
+        1080,
+        599
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "dcc9ff96f6780196fd019bad431cdcf668c1da0ea299bb59bff516eeb0219224"
+  },
+  {
+    "sourceIds": [
+      "N141"
+    ],
+    "sha256": "c5077361371749fb6c228d34087eee604587712b01c337a49c410a2b5574faf4",
+    "url": "/reference-boards-v477/c5077361371749fb6c228d34087eee604587712b01c337a49c410a2b5574faf4.jpg",
+    "sourceSize": [
+      1024,
+      4423
+    ],
+    "crop": [
+      0,
+      918,
+      1024,
+      1455
+    ],
+    "detailCrops": [
+      [
+        102,
+        150,
+        563,
+        483
+      ],
+      [
+        461,
+        150,
+        922,
+        483
+      ]
+    ],
+    "frame": 3,
+    "throughFrame": 3,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "dc287f16c720e4843fa837283e630ddb17d7a5ee24be8cdaaa7337fad1d96a65"
+  },
+  {
+    "sourceIds": [
+      "N162"
+    ],
+    "sha256": "7a98da995c83c771cfb6c537e07591e7950f2186ad018a1d41f9fb8ec95a6f38",
+    "url": "/reference-boards-v477/7a98da995c83c771cfb6c537e07591e7950f2186ad018a1d41f9fb8ec95a6f38.jpg",
+    "sourceSize": [
+      1280,
+      3379
+    ],
+    "crop": [
+      0,
+      714,
+      1280,
+      1315
+    ],
+    "detailCrops": [
+      [
+        128,
+        168,
+        704,
+        541
+      ],
+      [
+        576,
+        168,
+        1152,
+        541
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "d91b27d0bf08f6a3c1704608d2f33c28e6092912d47f4c1525a6feaad11e068d"
+  },
+  {
+    "sourceIds": [
+      "N129"
+    ],
+    "sha256": "2eac0b7d5b379c5407a7fd67e28f2d20bacf521fc4721ddd69e2a249cb412227",
+    "url": "/reference-boards-v477/2eac0b7d5b379c5407a7fd67e28f2d20bacf521fc4721ddd69e2a249cb412227.jpg",
+    "sourceSize": [
+      790,
+      2062
+    ],
+    "crop": [
+      0,
+      449,
+      790,
+      746
+    ],
+    "detailCrops": [
+      [
+        79,
+        83,
+        435,
+        267
+      ],
+      [
+        356,
+        83,
+        711,
+        267
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "502540b9e96eb590f294cc071a470963c337ef0409fba1d3eb5c4b7d14c49c16"
+  },
+  {
+    "sourceIds": [
+      "N134"
+    ],
+    "sha256": "5787f2425993ec175562e4f0d275de3fdbb6a4b59b3c7fd5a8f22d3505436c23",
+    "url": "/reference-boards-v477/5787f2425993ec175562e4f0d275de3fdbb6a4b59b3c7fd5a8f22d3505436c23.jpg",
+    "sourceSize": [
+      1280,
+      6117
+    ],
+    "crop": [
+      0,
+      1014,
+      1280,
+      1845
+    ],
+    "detailCrops": [
+      [
+        128,
+        233,
+        704,
+        748
+      ],
+      [
+        576,
+        233,
+        1152,
+        748
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "9529cd2498a8c5baecd3968b8e7ab1d17e3e0701ddf5035eeada8ddbfff661b7"
+  },
+  {
+    "sourceIds": [
+      "N018",
+      "N142"
+    ],
+    "sha256": "4d58f818acbb8735351435db469915b1dac8dafb1db7f03e28b9ac26a46fe1b1",
+    "url": "/reference-boards-v477/4d58f818acbb8735351435db469915b1dac8dafb1db7f03e28b9ac26a46fe1b1.jpg",
+    "sourceSize": [
+      3293,
+      12250
+    ],
+    "crop": [
+      0,
+      1874,
+      3293,
+      3480
+    ],
+    "detailCrops": [
+      [
+        329,
+        450,
+        1811,
+        1445
+      ],
+      [
+        1482,
+        450,
+        2964,
+        1445
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "32e00e82574e2a0bb759d1dd798994b03ee7ac93c8a2285f82e8f8f813e19977"
+  },
+  {
+    "sourceIds": [
+      "N135"
+    ],
+    "sha256": "d3e5f1fbdfb2687fae2a82ddfdeca5f01610b9048fa7acdb090b178e05180b39",
+    "url": "/reference-boards-v477/d3e5f1fbdfb2687fae2a82ddfdeca5f01610b9048fa7acdb090b178e05180b39.jpg",
+    "sourceSize": [
+      790,
+      2239
+    ],
+    "crop": [
+      0,
+      420,
+      790,
+      760
+    ],
+    "detailCrops": [
+      [
+        79,
+        95,
+        435,
+        306
+      ],
+      [
+        356,
+        95,
+        711,
+        306
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "cd8421eb0a12907270632162c865a189e23ac119f08d453136d57d3db7c01d9e"
+  },
+  {
+    "sourceIds": [
+      "N133"
+    ],
+    "sha256": "10956ab76dd838dbbe534c50fcd319ee7af1e9c5cc0e0b866f111d9c5e450373",
+    "url": "/reference-boards-v477/10956ab76dd838dbbe534c50fcd319ee7af1e9c5cc0e0b866f111d9c5e450373.jpg",
+    "sourceSize": [
+      1097,
+      3913
+    ],
+    "crop": [
+      0,
+      732,
+      1097,
+      1362
+    ],
+    "detailCrops": [
+      [
+        110,
+        176,
+        603,
+        567
+      ],
+      [
+        494,
+        176,
+        987,
+        567
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "8931e59352fe0cf35ef081166121d36fd1608b55ea2fc84b3882083bee889c4c"
+  },
+  {
+    "sourceIds": [
+      "N136"
+    ],
+    "sha256": "f46cb77279252f498df064968aa6574d50b896f3543fcb6fbeedb8aba22fee79",
+    "url": "/reference-boards-v477/f46cb77279252f498df064968aa6574d50b896f3543fcb6fbeedb8aba22fee79.jpg",
+    "sourceSize": [
+      1280,
+      3704
+    ],
+    "crop": [
+      0,
+      753,
+      1280,
+      1365
+    ],
+    "detailCrops": [
+      [
+        128,
+        171,
+        704,
+        551
+      ],
+      [
+        576,
+        171,
+        1152,
+        551
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "490b27c00b8df15a21b4a7f95da601fadff906d78bcbc24e7252388a7593c05c"
+  },
+  {
+    "sourceIds": [
+      "N170"
+    ],
+    "sha256": "cc7be5052f73336740f755975e9a81c3361169d4f1db6d334f7da826aa6998b6",
+    "url": "/reference-boards-v477/cc7be5052f73336740f755975e9a81c3361169d4f1db6d334f7da826aa6998b6.jpg",
+    "sourceSize": [
+      3293,
+      12250
+    ],
+    "crop": [
+      0,
+      1865,
+      3293,
+      3480
+    ],
+    "detailCrops": [
+      [
+        329,
+        452,
+        1811,
+        1454
+      ],
+      [
+        1482,
+        452,
+        2964,
+        1454
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "38c1f96100e0938ae8a8d03bcc0ca97f0ce644fb8247d783254aa23b6ffbb7a9"
+  },
+  {
+    "sourceIds": [
+      "N160"
+    ],
+    "sha256": "c5685257b09aec837ee6a5b3290b2b6049cd5d104fd5d15cb4af55d17f15b92c",
+    "url": "/reference-boards-v477/c5685257b09aec837ee6a5b3290b2b6049cd5d104fd5d15cb4af55d17f15b92c.jpg",
+    "sourceSize": [
+      1280,
+      3871
+    ],
+    "crop": [
+      0,
+      760,
+      1280,
+      1391
+    ],
+    "detailCrops": [
+      [
+        128,
+        177,
+        704,
+        568
+      ],
+      [
+        576,
+        177,
+        1152,
+        568
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "54e8f5185caa856d3faec666edfc273e7a5a42107b0649842050e2e799ec5cbf"
+  },
+  {
+    "sourceIds": [
+      "N029",
+      "N157"
+    ],
+    "sha256": "af5f593c99be053762a298d6abdbf53aee523e3169b3972e476a5581b970ec27",
+    "url": "/reference-boards-v477/af5f593c99be053762a298d6abdbf53aee523e3169b3972e476a5581b970ec27.jpg",
+    "sourceSize": [
+      790,
+      2550
+    ],
+    "crop": [
+      0,
+      438,
+      790,
+      802
+    ],
+    "detailCrops": [
+      [
+        79,
+        102,
+        435,
+        328
+      ],
+      [
+        356,
+        102,
+        711,
+        328
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "2604490b8d8ecd763352419439b355274205885c17834ef6da345b6b6394c6de"
+  },
+  {
+    "sourceIds": [
+      "N158"
+    ],
+    "sha256": "364485d5ff0ecd9d57dd2c2a9f3862bd86434d0f9e18ab2cf0b40045e0f9879b",
+    "url": "/reference-boards-v477/364485d5ff0ecd9d57dd2c2a9f3862bd86434d0f9e18ab2cf0b40045e0f9879b.jpg",
+    "sourceSize": [
+      1280,
+      3851
+    ],
+    "crop": [
+      0,
+      678,
+      1280,
+      1288
+    ],
+    "detailCrops": [
+      [
+        128,
+        171,
+        704,
+        549
+      ],
+      [
+        576,
+        171,
+        1152,
+        549
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "cc761924d874977bc4f8a77db3d7e83e3fd23353f2fdcbbfeb95a5fad83b211c"
+  },
+  {
+    "sourceIds": [
+      "N165"
+    ],
+    "sha256": "3552d09a8151811ffc14b629fa9d61ea85a8ff27b2e982c2a6654787ce9995a5",
+    "url": "/reference-boards-v477/3552d09a8151811ffc14b629fa9d61ea85a8ff27b2e982c2a6654787ce9995a5.jpg",
+    "sourceSize": [
+      1500,
+      7160
+    ],
+    "crop": [
+      0,
+      1187,
+      1500,
+      2166
+    ],
+    "detailCrops": [
+      [
+        150,
+        274,
+        825,
+        881
+      ],
+      [
+        675,
+        274,
+        1350,
+        881
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "5a36262cb3dc1a7921b151ce94713bc3a1964b67daaea9a15e2e1ac54affa011"
+  },
+  {
+    "sourceIds": [
+      "N139"
+    ],
+    "sha256": "5ac84a64f53a3b60639dd8c534e1096c4a50fcc87f7fa7bc2daac5f2b875c18a",
+    "url": "/reference-boards-v477/5ac84a64f53a3b60639dd8c534e1096c4a50fcc87f7fa7bc2daac5f2b875c18a.jpg",
+    "sourceSize": [
+      1280,
+      4337
+    ],
+    "crop": [
+      0,
+      753,
+      1280,
+      1344
+    ],
+    "detailCrops": [
+      [
+        128,
+        165,
+        704,
+        532
+      ],
+      [
+        576,
+        165,
+        1152,
+        532
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "79086cd1e020edc2e5a34e367595e061b2c29d1f368949f8b759cc53d6b96e35"
+  },
+  {
+    "sourceIds": [
+      "N159"
+    ],
+    "sha256": "27e6f701496872da09e45beb48ceb8865d4d4a5fb841d68073eb80a7e64e90fb",
+    "url": "/reference-boards-v477/27e6f701496872da09e45beb48ceb8865d4d4a5fb841d68073eb80a7e64e90fb.jpg",
+    "sourceSize": [
+      3296,
+      14430
+    ],
+    "crop": [
+      0,
+      1998,
+      3296,
+      3406
+    ],
+    "detailCrops": [
+      [
+        330,
+        394,
+        1813,
+        1267
+      ],
+      [
+        1483,
+        394,
+        2966,
+        1267
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "4e872e1a0d60e6b33ce21db8e86ff0be5e195961b67bf33e9168119c80c91d49"
+  },
+  {
+    "sourceIds": [
+      "N146"
+    ],
+    "sha256": "441e8baa199cd6a1f8e9a2a8adc4d98885ab7639ff78e9044103ffcc533dede6",
+    "url": "/reference-boards-v477/441e8baa199cd6a1f8e9a2a8adc4d98885ab7639ff78e9044103ffcc533dede6.jpg",
+    "sourceSize": [
+      3296,
+      14350
+    ],
+    "crop": [
+      0,
+      1933,
+      3296,
+      3406
+    ],
+    "detailCrops": [
+      [
+        330,
+        412,
+        1813,
+        1326
+      ],
+      [
+        1483,
+        412,
+        2966,
+        1326
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "4374827334421dbe4d72ca79932558a0ee7b4434ae3c3db144cf4e0f2909585b"
+  },
+  {
+    "sourceIds": [
+      "N152"
+    ],
+    "sha256": "6f6c5e0a135815fb1ec75992ff059807857688ec112306f90514525389023117",
+    "url": "/reference-boards-v477/6f6c5e0a135815fb1ec75992ff059807857688ec112306f90514525389023117.jpg",
+    "sourceSize": [
+      971,
+      4528
+    ],
+    "crop": [
+      0,
+      737,
+      971,
+      1247
+    ],
+    "detailCrops": [
+      [
+        97,
+        143,
+        534,
+        459
+      ],
+      [
+        437,
+        143,
+        874,
+        459
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "db8d9911abb43d455f6ea378daae978107f1ad2de7905f30bcd5a998994e3d7a"
+  },
+  {
+    "sourceIds": [
+      "N153"
+    ],
+    "sha256": "41e989933fecbfcae6cbf6b342573e0793c6ceca408e53903cd7e9dbc038a9d1",
+    "url": "/reference-boards-v477/41e989933fecbfcae6cbf6b342573e0793c6ceca408e53903cd7e9dbc038a9d1.jpg",
+    "sourceSize": [
+      1125,
+      6750
+    ],
+    "crop": [
+      0,
+      1431,
+      1125,
+      2083
+    ],
+    "detailCrops": [
+      [
+        112,
+        183,
+        619,
+        587
+      ],
+      [
+        506,
+        183,
+        1012,
+        587
+      ]
+    ],
+    "frame": 4,
+    "throughFrame": 4,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "bd6ed6b5c045be287743760111c67834c2c07d042e2a677a45bf637517bd07c5"
+  },
+  {
+    "sourceIds": [
+      "N149"
+    ],
+    "sha256": "5c853dd05e21c6ab80b056b6f797b75f9dd606494485c8a5c0fc5238d5c2e273",
+    "url": "/reference-boards-v477/5c853dd05e21c6ab80b056b6f797b75f9dd606494485c8a5c0fc5238d5c2e273.jpg",
+    "sourceSize": [
+      790,
+      2885
+    ],
+    "crop": [
+      0,
+      371,
+      790,
+      704
+    ],
+    "detailCrops": [
+      [
+        79,
+        93,
+        435,
+        300
+      ],
+      [
+        356,
+        93,
+        711,
+        300
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "deb587421334ddf6331d19c878d44be65c7528960fdbfebe4f9f1b9cb3f352a0"
+  },
+  {
+    "sourceIds": [
+      "N020",
+      "N150"
+    ],
+    "sha256": "51867acbf86ad3bd098a72e5b2f3599efc226fac0694ef57ad12c6f62250125a",
+    "url": "/reference-boards-v477/51867acbf86ad3bd098a72e5b2f3599efc226fac0694ef57ad12c6f62250125a.jpg",
+    "sourceSize": [
+      790,
+      2506
+    ],
+    "crop": [
+      0,
+      390,
+      790,
+      731
+    ],
+    "detailCrops": [
+      [
+        79,
+        95,
+        435,
+        307
+      ],
+      [
+        356,
+        95,
+        711,
+        307
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "bfcb35b65530912b27624525dd269d538fbe674613daed77b9e97c0ef6c0f86f"
+  },
+  {
+    "sourceIds": [
+      "N155"
+    ],
+    "sha256": "f9271644a72a6b94d5db959a490b1d054d2ecb15586759eeccd365b9eb8bf698",
+    "url": "/reference-boards-v477/f9271644a72a6b94d5db959a490b1d054d2ecb15586759eeccd365b9eb8bf698.jpg",
+    "sourceSize": [
+      1280,
+      4001
+    ],
+    "crop": [
+      0,
+      648,
+      1280,
+      1246
+    ],
+    "detailCrops": [
+      [
+        128,
+        167,
+        704,
+        538
+      ],
+      [
+        576,
+        167,
+        1152,
+        538
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "67edea129632d4c0c03d3385db3d054977010bd9f47d23c2743bc077ca386247"
+  },
+  {
+    "sourceIds": [
+      "N021",
+      "N140"
+    ],
+    "sha256": "7c5c5f097eb7170dd98d35cecffd901daa39ed78b1a14da3e2c5fadfaffdaf12",
+    "url": "/reference-boards-v477/7c5c5f097eb7170dd98d35cecffd901daa39ed78b1a14da3e2c5fadfaffdaf12.jpg",
+    "sourceSize": [
+      998,
+      3305
+    ],
+    "crop": [
+      0,
+      490,
+      998,
+      1010
+    ],
+    "detailCrops": [
+      [
+        100,
+        146,
+        549,
+        468
+      ],
+      [
+        449,
+        146,
+        898,
+        468
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "c46fd382c6579158ba81d68afbd0b445304142662018cd9227439b4e648cc00f"
+  },
+  {
+    "sourceIds": [
+      "N138"
+    ],
+    "sha256": "2172b4330e379861b34d85e4d6d29726b09deb5562b2dd3be98c694d9355d049",
+    "url": "/reference-boards-v477/2172b4330e379861b34d85e4d6d29726b09deb5562b2dd3be98c694d9355d049.jpg",
+    "sourceSize": [
+      790,
+      2550
+    ],
+    "crop": [
+      0,
+      431,
+      790,
+      766
+    ],
+    "detailCrops": [
+      [
+        79,
+        94,
+        435,
+        302
+      ],
+      [
+        356,
+        94,
+        711,
+        302
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "f49bfaaf4218b6d42b54126af3bac85c9dfc6a6862635fd906cc2cdc41b95e55"
+  },
+  {
+    "sourceIds": [
+      "N143"
+    ],
+    "sha256": "f18b5f9a5588d8001ca512c901d603ccc7fae250d05e20ce7014e4e286428aa3",
+    "url": "/reference-boards-v477/f18b5f9a5588d8001ca512c901d603ccc7fae250d05e20ce7014e4e286428aa3.jpg",
+    "sourceSize": [
+      2500,
+      9000
+    ],
+    "crop": [
+      0,
+      2110,
+      2500,
+      3220
+    ],
+    "detailCrops": [
+      [
+        250,
+        311,
+        1375,
+        999
+      ],
+      [
+        1125,
+        311,
+        2250,
+        999
+      ]
+    ],
+    "frame": 3,
+    "throughFrame": 3,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "6368abf90bf17f6108b875f25cd9d9f68068200626af65244502d975638efc74"
+  },
+  {
+    "sourceIds": [
+      "N171"
+    ],
+    "sha256": "c1124c4ec1a749deb2285f70ef27ef7f04d2c57f4f4109cd34e8442208bc32e0",
+    "url": "/reference-boards-v477/c1124c4ec1a749deb2285f70ef27ef7f04d2c57f4f4109cd34e8442208bc32e0.jpg",
+    "sourceSize": [
+      3296,
+      14463
+    ],
+    "crop": [
+      0,
+      2007,
+      3296,
+      3415
+    ],
+    "detailCrops": [
+      [
+        330,
+        394,
+        1813,
+        1267
+      ],
+      [
+        1483,
+        394,
+        2966,
+        1267
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "af8ac09a97961956b2b358bebc3683a13b6a3fd1dc15ca099dac54b7b7399ec4"
+  },
+  {
+    "sourceIds": [
+      "N163"
+    ],
+    "sha256": "f0e812d8422e63a07e69128d36d030a030de7c432e17ca3ac52b11c0e3c2b4b5",
+    "url": "/reference-boards-v477/f0e812d8422e63a07e69128d36d030a030de7c432e17ca3ac52b11c0e3c2b4b5.jpg",
+    "sourceSize": [
+      750,
+      3443
+    ],
+    "crop": [
+      0,
+      652,
+      750,
+      1139
+    ],
+    "detailCrops": [
+      [
+        75,
+        136,
+        413,
+        438
+      ],
+      [
+        338,
+        136,
+        675,
+        438
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "b86d2cc76aaa8790800e0bfbc07bfe668ad370bb86c6f3216e564e731d782bf1"
+  },
+  {
+    "sourceIds": [
+      "N145"
+    ],
+    "sha256": "53f7bbd8d26bda43ac001cfc0987cbe65e96e66488c08dd5ba9da9b4d23c4c96",
+    "url": "/reference-boards-v477/53f7bbd8d26bda43ac001cfc0987cbe65e96e66488c08dd5ba9da9b4d23c4c96.jpg",
+    "sourceSize": [
+      3296,
+      14359
+    ],
+    "crop": [
+      0,
+      2025,
+      3296,
+      3406
+    ],
+    "detailCrops": [
+      [
+        330,
+        387,
+        1813,
+        1243
+      ],
+      [
+        1483,
+        387,
+        2966,
+        1243
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "81dab98ed94e1377e862e5270f046b0eaa30aca3a023a57e38484296ab323f34"
+  },
+  {
+    "sourceIds": [
+      "N148"
+    ],
+    "sha256": "5616d79e99fadd61ef89d68b959ba791e0861bb62635d3a31bba828c7eb1f161",
+    "url": "/reference-boards-v477/5616d79e99fadd61ef89d68b959ba791e0861bb62635d3a31bba828c7eb1f161.jpg",
+    "sourceSize": [
+      2029,
+      7630
+    ],
+    "crop": [
+      0,
+      1456,
+      2029,
+      2501
+    ],
+    "detailCrops": [
+      [
+        203,
+        293,
+        1116,
+        940
+      ],
+      [
+        913,
+        293,
+        1826,
+        940
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "c4bfd7414b5b0ca350824a68e441bba1f81ea2c570ba5618c33fc4719131a0ff"
+  },
+  {
+    "sourceIds": [
+      "N154"
+    ],
+    "sha256": "4a05669f18eed379e8076263620bccc26d4d130e3cb7811a9b30b537f0a7dd73",
+    "url": "/reference-boards-v477/4a05669f18eed379e8076263620bccc26d4d130e3cb7811a9b30b537f0a7dd73.jpg",
+    "sourceSize": [
+      3056,
+      10628
+    ],
+    "crop": [
+      0,
+      3658,
+      3056,
+      5424
+    ],
+    "detailCrops": [
+      [
+        306,
+        494,
+        1681,
+        1589
+      ],
+      [
+        1375,
+        494,
+        2750,
+        1589
+      ]
+    ],
+    "frame": 3,
+    "throughFrame": 3,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "7e8ec2ebed86e42b31adfd5cbaec50814bb3b5200c6f210f4ac40d2fd8225504"
+  },
+  {
+    "sourceIds": [
+      "N156"
+    ],
+    "sha256": "62b5a367d9e8f3b9c8580dccc1511e1fff59d5477d1dab702981a5dbf8f1f242",
+    "url": "/reference-boards-v477/62b5a367d9e8f3b9c8580dccc1511e1fff59d5477d1dab702981a5dbf8f1f242.jpg",
+    "sourceSize": [
+      1280,
+      3851
+    ],
+    "crop": [
+      0,
+      705,
+      1280,
+      1313
+    ],
+    "detailCrops": [
+      [
+        128,
+        170,
+        704,
+        547
+      ],
+      [
+        576,
+        170,
+        1152,
+        547
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "c5c395f35c633bfd598f45d2c7025a231c82d03db677181c5e294912785e2e52"
+  },
+  {
+    "sourceIds": [
+      "N137"
+    ],
+    "sha256": "430ad03c2d596bde9e25e6e94dc9e6755e7da4f30568bc02c0c1a67b882ae746",
+    "url": "/reference-boards-v477/430ad03c2d596bde9e25e6e94dc9e6755e7da4f30568bc02c0c1a67b882ae746.jpg",
+    "sourceSize": [
+      1280,
+      3704
+    ],
+    "crop": [
+      0,
+      730,
+      1280,
+      1382
+    ],
+    "detailCrops": [
+      [
+        128,
+        183,
+        704,
+        587
+      ],
+      [
+        576,
+        183,
+        1152,
+        587
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "e5247c718eb562c56d8f9fd0674d7805e6658c1a22fe2aedad3e93c129fe3e1c"
+  },
+  {
+    "sourceIds": [
+      "N012"
+    ],
+    "sha256": "7d52701387574a69200c47b2f7ab70db5352d56409d5cc95754ebd75e10343e5",
+    "url": "/reference-boards-v477/7d52701387574a69200c47b2f7ab70db5352d56409d5cc95754ebd75e10343e5.jpg",
+    "sourceSize": [
+      2500,
+      9600
+    ],
+    "crop": [
+      0,
+      1654,
+      2500,
+      3354
+    ],
+    "detailCrops": [
+      [
+        250,
+        476,
+        1375,
+        1530
+      ],
+      [
+        1125,
+        476,
+        2250,
+        1530
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "c737495c5e55575417041741e424fea517ea896aa093d1d2b5d76bf0769bdb96"
+  },
+  {
+    "sourceIds": [
+      "N009"
+    ],
+    "sha256": "f9426394fb3559533235144097877320bc50d9c87052bf5e2f1f64bee3299c76",
+    "url": "/reference-boards-v477/f9426394fb3559533235144097877320bc50d9c87052bf5e2f1f64bee3299c76.jpg",
+    "sourceSize": [
+      2500,
+      9600
+    ],
+    "crop": [
+      0,
+      1583,
+      2500,
+      3246
+    ],
+    "detailCrops": [
+      [
+        250,
+        466,
+        1375,
+        1497
+      ],
+      [
+        1125,
+        466,
+        2250,
+        1497
+      ]
+    ],
+    "frame": 3,
+    "throughFrame": 3,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "cddc0953f3a7876cd9512929fab5b7937d697abdcf9fc369adf8209ff123b8fc"
+  },
+  {
+    "sourceIds": [
+      "N002"
+    ],
+    "sha256": "2f3e139c3bdd042ea599cb6105418389eeeb51b0ea58f8eb9a36b5c4e7730af8",
+    "url": "/reference-boards-v477/2f3e139c3bdd042ea599cb6105418389eeeb51b0ea58f8eb9a36b5c4e7730af8.jpg",
+    "sourceSize": [
+      790,
+      2663
+    ],
+    "crop": [
+      0,
+      404,
+      790,
+      747
+    ],
+    "detailCrops": [
+      [
+        79,
+        96,
+        435,
+        309
+      ],
+      [
+        356,
+        96,
+        711,
+        309
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "2277e5ea6c2f5a16256e407cbe992f1e62ad39b6540b487c7f1b480a163eed6b"
+  },
+  {
+    "sourceIds": [
+      "N004"
+    ],
+    "sha256": "66cfae3a5c5021684518735fde6e6be8986fc02901376a1b94b564ca915c85a4",
+    "url": "/reference-boards-v477/66cfae3a5c5021684518735fde6e6be8986fc02901376a1b94b564ca915c85a4.jpg",
+    "sourceSize": [
+      1125,
+      5624
+    ],
+    "crop": [
+      0,
+      1400,
+      1125,
+      1900
+    ],
+    "detailCrops": [
+      [
+        112,
+        140,
+        619,
+        450
+      ],
+      [
+        506,
+        140,
+        1012,
+        450
+      ]
+    ],
+    "frame": 1,
+    "throughFrame": 1,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "eeba45c428a0c7048d6091293121ae54fded334462ab5441146056229afef26f"
+  },
+  {
+    "sourceIds": [
+      "N035"
+    ],
+    "sha256": "35950652ce6d1e7577b02c823f88794178fcd2e7234c50b5ced11000a24b10ba",
+    "url": "/reference-boards-v477/35950652ce6d1e7577b02c823f88794178fcd2e7234c50b5ced11000a24b10ba.jpg",
+    "sourceSize": [
+      786,
+      2169
+    ],
+    "crop": [
+      0,
+      462,
+      786,
+      791
+    ],
+    "detailCrops": [
+      [
+        79,
+        92,
+        432,
+        296
+      ],
+      [
+        354,
+        92,
+        707,
+        296
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "8eea62099e48e63c1ba78d9119100bba174eb5d598b3267aa4462ccca064f5bf"
+  },
+  {
+    "sourceIds": [
+      "N036"
+    ],
+    "sha256": "4e56988dbddc7db74cdb519ae76ed231d7537053b1ba3975ec359accc17a311a",
+    "url": "/reference-boards-v477/4e56988dbddc7db74cdb519ae76ed231d7537053b1ba3975ec359accc17a311a.jpg",
+    "sourceSize": [
+      1024,
+      8251
+    ],
+    "crop": [
+      0,
+      1406,
+      1024,
+      2101
+    ],
+    "detailCrops": [
+      [
+        102,
+        195,
+        563,
+        626
+      ],
+      [
+        461,
+        195,
+        922,
+        626
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "e6cbdc4a0c00565d87abc7edcaa8701c7e0fcf06c7f7085ad28f21d0fdcb1d39"
+  },
+  {
+    "sourceIds": [
+      "N039"
+    ],
+    "sha256": "7f509c336f1fa3c080053b2d197de13f72d4203187d370dcb32193dbc5886d36",
+    "url": "/reference-boards-v477/7f509c336f1fa3c080053b2d197de13f72d4203187d370dcb32193dbc5886d36.jpg",
+    "sourceSize": [
+      2029,
+      7630
+    ],
+    "crop": [
+      0,
+      1456,
+      2029,
+      2496
+    ],
+    "detailCrops": [
+      [
+        203,
+        291,
+        1116,
+        936
+      ],
+      [
+        913,
+        291,
+        1826,
+        936
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "b2afafcf464819871b4d78a1f65f29eedbe4a99cda56a1d71ec14e27951805af"
+  },
+  {
+    "sourceIds": [
+      "N019"
+    ],
+    "sha256": "e4efd0c0f6724e75802ebadbae38539c0b7afff915f4fa0fcae56611c723fbeb",
+    "url": "/reference-boards-v477/e4efd0c0f6724e75802ebadbae38539c0b7afff915f4fa0fcae56611c723fbeb.jpg",
+    "sourceSize": [
+      606,
+      673
+    ],
+    "crop": [
+      0,
+      362,
+      606,
+      673
+    ],
+    "detailCrops": [
+      [
+        61,
+        87,
+        333,
+        280
+      ],
+      [
+        273,
+        87,
+        545,
+        280
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "77a87dc34e3809e667ca177726cf5d8bf28ddf2ac4f4f3f71351b81970130fcf"
+  },
+  {
+    "sourceIds": [
+      "N022"
+    ],
+    "sha256": "8db60eb8e6ce988f6949caaeb47fd2f0c4629424d6294eb76addf49e48486174",
+    "url": "/reference-boards-v477/8db60eb8e6ce988f6949caaeb47fd2f0c4629424d6294eb76addf49e48486174.jpg",
+    "sourceSize": [
+      1355,
+      4575
+    ],
+    "crop": [
+      0,
+      854,
+      1355,
+      1524
+    ],
+    "detailCrops": [
+      [
+        136,
+        188,
+        745,
+        603
+      ],
+      [
+        610,
+        188,
+        1220,
+        603
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "d98e00c0952b46057e27b264a21156e0c3623c57c7b52634576c0df4d4820e02"
+  },
+  {
+    "sourceIds": [
+      "N031"
+    ],
+    "sha256": "b6648941913316a7d6ce3834938c0c2994ba13fb02ec80c4cca4619ab4c00f67",
+    "url": "/reference-boards-v477/b6648941913316a7d6ce3834938c0c2994ba13fb02ec80c4cca4619ab4c00f67.jpg",
+    "sourceSize": [
+      790,
+      4504
+    ],
+    "crop": [
+      0,
+      464,
+      790,
+      840
+    ],
+    "detailCrops": [
+      [
+        79,
+        105,
+        435,
+        338
+      ],
+      [
+        356,
+        105,
+        711,
+        338
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "ebf7e29fba0c9dd155447f6858a007e32dac0e7a7b8b2d97e52525418cbea476"
+  },
+  {
+    "sourceIds": [
+      "N030"
+    ],
+    "sha256": "f42017b1429cb58b39fd9966740321c3391710c9a10b14394c0d81497bc58f47",
+    "url": "/reference-boards-v477/f42017b1429cb58b39fd9966740321c3391710c9a10b14394c0d81497bc58f47.jpg",
+    "sourceSize": [
+      790,
+      2546
+    ],
+    "crop": [
+      0,
+      455,
+      790,
+      766
+    ],
+    "detailCrops": [
+      [
+        79,
+        87,
+        435,
+        280
+      ],
+      [
+        356,
+        87,
+        711,
+        280
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "2d7676187e7a5c541d8b85b28b3902529803a27b1df52dc2697b2a4a15682a9e"
+  },
+  {
+    "sourceIds": [
+      "N033"
+    ],
+    "sha256": "4d54f0dd241c3cde33b67a7e5d4279ccba14ed5394a792a381951814733ac373",
+    "url": "/reference-boards-v477/4d54f0dd241c3cde33b67a7e5d4279ccba14ed5394a792a381951814733ac373.jpg",
+    "sourceSize": [
+      790,
+      2727
+    ],
+    "crop": [
+      0,
+      427,
+      790,
+      789
+    ],
+    "detailCrops": [
+      [
+        79,
+        101,
+        435,
+        326
+      ],
+      [
+        356,
+        101,
+        711,
+        326
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "6bac43df66d1f1840b30197227fee46931a2efa69889723c7a442a99ea4ebc4b"
+  },
+  {
+    "sourceIds": [
+      "N038"
+    ],
+    "sha256": "4fb4e601f1962bb49004b7a6945fd142cef795f4159fe0f76bbfb20d25a9c9ea",
+    "url": "/reference-boards-v477/4fb4e601f1962bb49004b7a6945fd142cef795f4159fe0f76bbfb20d25a9c9ea.jpg",
+    "sourceSize": [
+      3030,
+      12495
+    ],
+    "crop": [
+      0,
+      2065,
+      3030,
+      3972
+    ],
+    "detailCrops": [
+      [
+        303,
+        534,
+        1667,
+        1716
+      ],
+      [
+        1364,
+        534,
+        2727,
+        1716
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "9c886caf8b8384b3929974a2f6a5c278608e954e18099c2d7c46d97a939d8a87"
+  },
+  {
+    "sourceIds": [
+      "N034"
+    ],
+    "sha256": "cf8ebace21cc323130661cb4851171a856d4fa31de918545fc95f75b11390c9c",
+    "url": "/reference-boards-v477/cf8ebace21cc323130661cb4851171a856d4fa31de918545fc95f75b11390c9c.jpg",
+    "sourceSize": [
+      1000,
+      2500
+    ],
+    "crop": [
+      0,
+      562,
+      1000,
+      1016
+    ],
+    "detailCrops": [
+      [
+        100,
+        127,
+        550,
+        409
+      ],
+      [
+        450,
+        127,
+        900,
+        409
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "3d51f921cc2a1a3584e21e9fae7e87e0b7387fc34ea079997ab58b7f49d77a7e"
+  },
+  {
+    "sourceIds": [
+      "N037"
+    ],
+    "sha256": "685f9b7f19f40dd6519e68bf7a86b61fb6c63b0257884a82ba3d7b9b4282aa71",
+    "url": "/reference-boards-v477/685f9b7f19f40dd6519e68bf7a86b61fb6c63b0257884a82ba3d7b9b4282aa71.jpg",
+    "sourceSize": [
+      790,
+      2710
+    ],
+    "crop": [
+      0,
+      415,
+      790,
+      795
+    ],
+    "detailCrops": [
+      [
+        79,
+        106,
+        435,
+        342
+      ],
+      [
+        356,
+        106,
+        711,
+        342
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "d6907152ebdf69ff4959098801aa36722048fbb6ac4f137d1d600b31c9f73fca"
+  },
+  {
+    "sourceIds": [
+      "N016"
+    ],
+    "sha256": "2737aac7fb131f6e6b8848826b528b5f1041bf1750b24aa80ea04ba240542d6c",
+    "url": "/reference-boards-v477/2737aac7fb131f6e6b8848826b528b5f1041bf1750b24aa80ea04ba240542d6c.jpg",
+    "sourceSize": [
+      1024,
+      6144
+    ],
+    "crop": [
+      0,
+      1221,
+      1024,
+      1876
+    ],
+    "detailCrops": [
+      [
+        102,
+        183,
+        563,
+        590
+      ],
+      [
+        461,
+        183,
+        922,
+        590
+      ]
+    ],
+    "frame": 4,
+    "throughFrame": 4,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "b9af6429df1a099b977c5e7189605321bbaf5acf3d433b7abcc47482a2859391"
+  },
+  {
+    "sourceIds": [
+      "N011"
+    ],
+    "sha256": "f78b77afc26c2a7242bffd36235531345ed766e2a8c07bdf328e9872ee7aa08a",
+    "url": "/reference-boards-v477/f78b77afc26c2a7242bffd36235531345ed766e2a8c07bdf328e9872ee7aa08a.jpg",
+    "sourceSize": [
+      790,
+      3304
+    ],
+    "crop": [
+      0,
+      544,
+      790,
+      954
+    ],
+    "detailCrops": [
+      [
+        79,
+        115,
+        435,
+        369
+      ],
+      [
+        356,
+        115,
+        711,
+        369
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "cbb6ebbc20fad5448983210d443426e619daa421786c916133feb5d8e2e8181d"
+  },
+  {
+    "sourceIds": [
+      "N010"
+    ],
+    "sha256": "270b3afb7249e7cf6827b7e73101ec1fc1664802eea1d85d26e530442ecff5a0",
+    "url": "/reference-boards-v477/270b3afb7249e7cf6827b7e73101ec1fc1664802eea1d85d26e530442ecff5a0.jpg",
+    "sourceSize": [
+      790,
+      2208
+    ],
+    "crop": [
+      0,
+      438,
+      790,
+      758
+    ],
+    "detailCrops": [
+      [
+        79,
+        90,
+        435,
+        288
+      ],
+      [
+        356,
+        90,
+        711,
+        288
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "4f0854bd149f19eeabec895003e88ced7b0dfdb60515312e3486a3713fc918b9"
+  },
+  {
+    "sourceIds": [
+      "N014"
+    ],
+    "sha256": "661c7c0118ed07a7e35301559b7470ecf9b46e28093380257865cfa99af57487",
+    "url": "/reference-boards-v477/661c7c0118ed07a7e35301559b7470ecf9b46e28093380257865cfa99af57487.jpg",
+    "sourceSize": [
+      790,
+      1776
+    ],
+    "crop": [
+      0,
+      429,
+      790,
+      763
+    ],
+    "detailCrops": [
+      [
+        79,
+        94,
+        435,
+        301
+      ],
+      [
+        356,
+        94,
+        711,
+        301
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "147696e733f204d182e2af9e431b576f9661417cb829d739e8f9b913c401c127"
+  },
+  {
+    "sourceIds": [
+      "N017"
+    ],
+    "sha256": "714deca251c901893822bde7e049f8041101d675b79cf12e767773873bc44111",
+    "url": "/reference-boards-v477/714deca251c901893822bde7e049f8041101d675b79cf12e767773873bc44111.jpg",
+    "sourceSize": [
+      1647,
+      8233
+    ],
+    "crop": [
+      0,
+      1642,
+      1647,
+      2626
+    ],
+    "detailCrops": [
+      [
+        165,
+        276,
+        906,
+        886
+      ],
+      [
+        741,
+        276,
+        1482,
+        886
+      ]
+    ],
+    "frame": 4,
+    "throughFrame": 4,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "10e1cee59bff0bf7744ba4a181bb0eb0b68bee9588cbd547029b1a582306de1b"
+  },
+  {
+    "sourceIds": [
+      "N015"
+    ],
+    "sha256": "d08b05466ad123c2570df673b642b3d383cc271acdb94bbbedf7d55957ca6f04",
+    "url": "/reference-boards-v477/d08b05466ad123c2570df673b642b3d383cc271acdb94bbbedf7d55957ca6f04.jpg",
+    "sourceSize": [
+      1125,
+      6533
+    ],
+    "crop": [
+      0,
+      1088,
+      1125,
+      1840
+    ],
+    "detailCrops": [
+      [
+        112,
+        211,
+        619,
+        677
+      ],
+      [
+        506,
+        211,
+        1012,
+        677
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "8883a9af2142431f33f0bb699dcf44c48271f8b4457f0f33e39fc2a1023c38fc"
+  },
+  {
+    "sourceIds": [
+      "N001"
+    ],
+    "sha256": "af7faa2ec680172697d157b36a506437bc86b7994b5b7794a8b01e919f367c35",
+    "url": "/reference-boards-v477/af7faa2ec680172697d157b36a506437bc86b7994b5b7794a8b01e919f367c35.jpg",
+    "sourceSize": [
+      790,
+      2291
+    ],
+    "crop": [
+      0,
+      403,
+      790,
+      771
+    ],
+    "detailCrops": [
+      [
+        79,
+        103,
+        435,
+        331
+      ],
+      [
+        356,
+        103,
+        711,
+        331
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "f40151f315c0e8a67ad98859d1038b796d42ffc5c0b7e2697fa5880ce9c69faf"
+  },
+  {
+    "sourceIds": [
+      "N003"
+    ],
+    "sha256": "5f6e365514db4e5e08869736234c7a0f344df8479fa2cf3b5a99bdc7272b9306",
+    "url": "/reference-boards-v477/5f6e365514db4e5e08869736234c7a0f344df8479fa2cf3b5a99bdc7272b9306.jpg",
+    "sourceSize": [
+      983,
+      4318
+    ],
+    "crop": [
+      0,
+      869,
+      983,
+      1493
+    ],
+    "detailCrops": [
+      [
+        98,
+        175,
+        541,
+        562
+      ],
+      [
+        442,
+        175,
+        885,
+        562
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "09d893d3e2379b3162dd37a3aacb11474f1b10de2183c2f1347d1cf9cb3200ca"
+  },
+  {
+    "sourceIds": [
+      "N013"
+    ],
+    "sha256": "f11bb6888465456608f518bf1940c04492ca372c881eaf11937e7c2bb84bbe47",
+    "url": "/reference-boards-v477/f11bb6888465456608f518bf1940c04492ca372c881eaf11937e7c2bb84bbe47.jpg",
+    "sourceSize": [
+      1024,
+      6144
+    ],
+    "crop": [
+      0,
+      1096,
+      1024,
+      1842
+    ],
+    "detailCrops": [
+      [
+        102,
+        209,
+        563,
+        671
+      ],
+      [
+        461,
+        209,
+        922,
+        671
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "940f8e0bd41827da426b95b060822c1e7ec474db5cb7a18295d00dfc049136e1"
+  },
+  {
+    "sourceIds": [
+      "N027"
+    ],
+    "sha256": "faf84be580755dfeb9ef6fb11ea32d02b395fe2ae3b876b1453fbf794899b101",
+    "url": "/reference-boards-v477/faf84be580755dfeb9ef6fb11ea32d02b395fe2ae3b876b1453fbf794899b101.jpg",
+    "sourceSize": [
+      1125,
+      6750
+    ],
+    "crop": [
+      0,
+      1657,
+      1125,
+      2396
+    ],
+    "detailCrops": [
+      [
+        112,
+        207,
+        619,
+        665
+      ],
+      [
+        506,
+        207,
+        1012,
+        665
+      ]
+    ],
+    "frame": 3,
+    "throughFrame": 3,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "66c0ea177a984ec00cd156b984c534e33b80c9f4e23cfd155284a81426818535"
+  },
+  {
+    "sourceIds": [
+      "N025"
+    ],
+    "sha256": "f50a2733484732662afce5f69c965ed77e98e0035a9a46266d1467f7f93370a0",
+    "url": "/reference-boards-v477/f50a2733484732662afce5f69c965ed77e98e0035a9a46266d1467f7f93370a0.jpg",
+    "sourceSize": [
+      844,
+      3697
+    ],
+    "crop": [
+      0,
+      713,
+      844,
+      1043
+    ],
+    "detailCrops": [
+      [
+        84,
+        92,
+        464,
+        297
+      ],
+      [
+        380,
+        92,
+        760,
+        297
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "5027f0918ccbdc29d675a5bcc883893418ccfcee8f135a069f0d3c2a0b94eec1"
+  },
+  {
+    "sourceIds": [
+      "N024"
+    ],
+    "sha256": "32269fbf22509f2a788b6cd411a364569c46632beb7c891d2b314bd6215e4a81",
+    "url": "/reference-boards-v477/32269fbf22509f2a788b6cd411a364569c46632beb7c891d2b314bd6215e4a81.jpg",
+    "sourceSize": [
+      790,
+      2992
+    ],
+    "crop": [
+      0,
+      436,
+      790,
+      838
+    ],
+    "detailCrops": [
+      [
+        79,
+        113,
+        435,
+        362
+      ],
+      [
+        356,
+        113,
+        711,
+        362
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "ecb0441c9ab933fc5739c97e2c8e7097149458ac8cd2f130a940a94a27f9bd14"
+  },
+  {
+    "sourceIds": [
+      "N006"
+    ],
+    "sha256": "06c1a2e3cc0f990b5da9c942cc402ea4c53e2012ac0b176750184e0f53b6a182",
+    "url": "/reference-boards-v477/06c1a2e3cc0f990b5da9c942cc402ea4c53e2012ac0b176750184e0f53b6a182.jpg",
+    "sourceSize": [
+      798,
+      2286
+    ],
+    "crop": [
+      0,
+      373,
+      798,
+      659
+    ],
+    "detailCrops": [
+      [
+        80,
+        80,
+        439,
+        257
+      ],
+      [
+        359,
+        80,
+        718,
+        257
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "f765fc0c1f7dedb8a5e9a10c2d23ebadf9f3ad2fae7cac73bdddc206e34cb59a"
+  },
+  {
+    "sourceIds": [
+      "N008"
+    ],
+    "sha256": "b0cdf5747273cc9182729721c549cc7796fa758d926b17d22bd224e0a89de0c5",
+    "url": "/reference-boards-v477/b0cdf5747273cc9182729721c549cc7796fa758d926b17d22bd224e0a89de0c5.jpg",
+    "sourceSize": [
+      790,
+      2107
+    ],
+    "crop": [
+      0,
+      420,
+      790,
+      750
+    ],
+    "detailCrops": [
+      [
+        79,
+        92,
+        435,
+        297
+      ],
+      [
+        356,
+        92,
+        711,
+        297
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "aebe87196218e56fa428d3fab5e30892d5e823f44687eada2d2d235f1e36ae89"
+  },
+  {
+    "sourceIds": [
+      "N007"
+    ],
+    "sha256": "d5ed25fe19560824ec5ffb89a67ae935f2cf61667cb893c63cfce82f2f53e5f8",
+    "url": "/reference-boards-v477/d5ed25fe19560824ec5ffb89a67ae935f2cf61667cb893c63cfce82f2f53e5f8.jpg",
+    "sourceSize": [
+      790,
+      2680
+    ],
+    "crop": [
+      0,
+      580,
+      790,
+      950
+    ],
+    "detailCrops": [
+      [
+        79,
+        104,
+        435,
+        333
+      ],
+      [
+        356,
+        104,
+        711,
+        333
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "5cd7c09a69303b0947f40dc90940bd42d5d526c02ccc742f22b58dfe58bf1a51"
+  },
+  {
+    "sourceIds": [
+      "N023"
+    ],
+    "sha256": "24563a6bd10546e9d97ca4c04e33bea4274a1b3548c578b4662daf5fa9ad26b0",
+    "url": "/reference-boards-v477/24563a6bd10546e9d97ca4c04e33bea4274a1b3548c578b4662daf5fa9ad26b0.jpg",
+    "sourceSize": [
+      1200,
+      4078
+    ],
+    "crop": [
+      0,
+      704,
+      1200,
+      1274
+    ],
+    "detailCrops": [
+      [
+        120,
+        160,
+        660,
+        513
+      ],
+      [
+        540,
+        160,
+        1080,
+        513
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "ae678013029624f6b991ccffb7ed314e115997d3a7eb9ee1ff430e30848a737e"
+  },
+  {
+    "sourceIds": [
+      "N028"
+    ],
+    "sha256": "7c3133aa2ab5a1dd7cdba1e7e95b26360c924c881a532e48d4ca51b0dfb03bae",
+    "url": "/reference-boards-v477/7c3133aa2ab5a1dd7cdba1e7e95b26360c924c881a532e48d4ca51b0dfb03bae.jpg",
+    "sourceSize": [
+      790,
+      3152
+    ],
+    "crop": [
+      0,
+      453,
+      790,
+      821
+    ],
+    "detailCrops": [
+      [
+        79,
+        103,
+        435,
+        331
+      ],
+      [
+        356,
+        103,
+        711,
+        331
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "8117af4b0ad195495e3193d2fab72bfb84db4eabfb5718233a32fb8bb31c958c"
+  },
+  {
+    "sourceIds": [
+      "N026"
+    ],
+    "sha256": "93878881dd7462a4832d177db823966d84375152ee48e6e48eb9a4169ae679ab",
+    "url": "/reference-boards-v477/93878881dd7462a4832d177db823966d84375152ee48e6e48eb9a4169ae679ab.jpg",
+    "sourceSize": [
+      790,
+      2154
+    ],
+    "crop": [
+      0,
+      415,
+      790,
+      746
+    ],
+    "detailCrops": [
+      [
+        79,
+        93,
+        435,
+        298
+      ],
+      [
+        356,
+        93,
+        711,
+        298
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "bad9dd576efe3f8b76e9c57f8c4c3c0b6724b6cf39bd6570eedbbda789d1d1c9"
+  },
+  {
+    "sourceIds": [
+      "N032"
+    ],
+    "sha256": "07235668b2e5215158066b9250316950f3a12f63d42447195b21e10f16212b89",
+    "url": "/reference-boards-v477/07235668b2e5215158066b9250316950f3a12f63d42447195b21e10f16212b89.jpg",
+    "sourceSize": [
+      790,
+      3141
+    ],
+    "crop": [
+      0,
+      460,
+      790,
+      800
+    ],
+    "detailCrops": [
+      [
+        79,
+        95,
+        435,
+        306
+      ],
+      [
+        356,
+        95,
+        711,
+        306
+      ]
+    ],
+    "frame": 2,
+    "throughFrame": 2,
+    "size": [
+      2400,
+      2000
+    ],
+    "boardSha256": "b27a0c0a7062f8172984541a8f45f5acd64a56b4537e71f1c3b80aa91792ddfa"
+  }
+]

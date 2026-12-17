@@ -1,0 +1,154 @@
+{
+  "baseline": "V4.19 / 95bb184512a9fdb5f677262dd0a9d0b1527368b0",
+  "checkpointBeforeRepair": "V4.21 / 377 tests: 349 pass, 28 inherited failures",
+  "count": 28,
+  "classificationCounts": {
+    "staticTextOrLocation": 16,
+    "supersededRequirement": 8,
+    "mixedMaterialConflict": 3,
+    "legacyReferenceCausalGap": 1
+  },
+  "caveat": "按主要根因归类；单个测试可能含多种断言，静态首错不等于无功能风险。",
+  "failures": [
+    {
+      "id": 1,
+      "originalTestName": "generation fixes structure first and keeps reference, composition and color as independent axes",
+      "primaryCause": "旧需求已被后续明确要求取代"
+    },
+    {
+      "id": 2,
+      "originalTestName": "workflow and library show construction selection and studio craft comparison",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    },
+    {
+      "id": 3,
+      "originalTestName": "active generation uses eligible surfaces without old slot systems or technique-led choices",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    },
+    {
+      "id": 4,
+      "originalTestName": "generation retries only byte-identical images and keeps valid visual diversity",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    },
+    {
+      "id": 5,
+      "originalTestName": "master generation uses one physical boundary table",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    },
+    {
+      "id": 6,
+      "originalTestName": "coverage intensity replaces the contradictory all-surface requirement",
+      "primaryCause": "旧需求已被后续明确要求取代"
+    },
+    {
+      "id": 7,
+      "originalTestName": "master and derived generation keep every existing Logo visibly present",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    },
+    {
+      "id": 8,
+      "originalTestName": "each generation receives only its target canvas and minimum comparison evidence",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    },
+    {
+      "id": 9,
+      "originalTestName": "legacy draft labels remain inner and derived views use the isolated locked contract",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    },
+    {
+      "id": 10,
+      "originalTestName": "left-inner adapts outer toe and heel continuity to supplied multi-view construction",
+      "primaryCause": "旧需求已被后续明确要求取代"
+    },
+    {
+      "id": 11,
+      "originalTestName": "full-panel master prompt permits one independent focus or several complete recolored surfaces",
+      "primaryCause": "旧断言混合真实材质合同冲突"
+    },
+    {
+      "id": 12,
+      "originalTestName": "selected-angle modification is an in-place replacement without independent redesign",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    },
+    {
+      "id": 13,
+      "originalTestName": "left-inner generation ends with a multi-view structure-adapted continuation contract",
+      "primaryCause": "旧需求已被后续明确要求取代"
+    },
+    {
+      "id": 14,
+      "originalTestName": "rear and overhead prompts end with mandatory master-transfer audits",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    },
+    {
+      "id": 15,
+      "originalTestName": "actual route isolates each target canvas from unrelated original angles",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    },
+    {
+      "id": 16,
+      "originalTestName": "explicit independent intent reaches the generation contract without restricting unspecified choices",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    },
+    {
+      "id": 17,
+      "originalTestName": "independent request survives recovery and clears for a newly uploaded shoe set",
+      "primaryCause": "旧需求已被后续明确要求取代"
+    },
+    {
+      "id": 18,
+      "originalTestName": "approved styles lead while reference, color and composition remain independently selectable",
+      "primaryCause": "旧需求已被后续明确要求取代"
+    },
+    {
+      "id": 19,
+      "originalTestName": "finished work must contain an intervention signature beyond color matching",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    },
+    {
+      "id": 20,
+      "originalTestName": "sidewall and Logo roles stay adaptive instead of forcing one treatment on every shoe",
+      "primaryCause": "旧断言混合真实材质合同冲突"
+    },
+    {
+      "id": 21,
+      "originalTestName": "large selected EVA or PU foam creates a structure-adaptive sidewall duty in every draft",
+      "primaryCause": "旧断言混合真实材质合同冲突"
+    },
+    {
+      "id": 22,
+      "originalTestName": "whole-upper recolor is blocked while the closed toe upper remains a complete canvas",
+      "primaryCause": "旧需求已被后续明确要求取代"
+    },
+    {
+      "id": 23,
+      "originalTestName": "multi-style color and mesh participation are executable instead of label-only permissions",
+      "primaryCause": "旧需求已被后续明确要求取代"
+    },
+    {
+      "id": 24,
+      "originalTestName": "generation prompt keeps one design layer and one production boundary layer",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    },
+    {
+      "id": 25,
+      "originalTestName": "physical rules stay in one production boundary and do not choose creativity",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    },
+    {
+      "id": 26,
+      "originalTestName": "old drafts keep their approved combination and expression remains subordinate",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    },
+    {
+      "id": 27,
+      "originalTestName": "generation uses a reference as one transferable possibility instead of locking every design axis",
+      "primaryCause": "旧库来源到实际计划的因果断点，现以安全关系编译与真实请求反事实修复"
+    },
+    {
+      "id": 28,
+      "originalTestName": "generation follows one automatic decision chain and material only defines surface boundaries",
+      "primaryCause": "旧文案／变量／位置静态检查"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "evidenceKind": "human_actual_pixel_inspection",
+  "date": "2026-10-12",
+  "registration": "NOT_REGISTERED; independent manually identified ROIs; no same-coordinate pixel-difference verdict",
+  "automaticImageRecognition": false,
+  "productionProof": false,
+  "images": {
+    "original-heel": {
+      "sha256": "e8730e50b19747dc8c165c48e11d65ded0f1549fbc5e917666d6913932e6400d",
+      "width": 736,
+      "height": 572
+    },
+    "generated-heel": {
+      "sha256": "e2d46b00d7485203cd6763c3b71d071e303707eba75bcbf75e3f66cd5f2f7fc5",
+      "width": 663,
+      "height": 443
+    },
+    "generated-heel-2": {
+      "sha256": "7aff7a6ac413a7713a53183816089267f84b7fc207302c3e652894f2829d9240",
+      "width": 340,
+      "height": 255
+    },
+    "medial-reference": {
+      "sha256": "80a85c71c73665ff67ca8198af7260419216419fabd41eba2439354e8f6c70df",
+      "width": 144,
+      "height": 123
+    },
+    "generated-45-detail": {
+      "sha256": "7afed2e845dfdac01a38e218c04932bf04b8c78dd8b03291aec45767480001fc",
+      "width": 305,
+      "height": 179
+    }
+  },
+  "cases": [
+    {
+      "id": "asymmetric-original-heel-marks-erased",
+      "source": "original-heel",
+      "result": "generated-heel",
+      "target": "pair_heels",
+      "humanVerdict": "failed",
+      "observation": "Source heel photo already shows both shoes. Inward solid panel on image-left shoe carries an outlined X-like mark; opposite inward solid panel carries different small dark text. The generated heel removes these unequal original marks.",
+      "sourceRoi": [
+        265,
+        280,
+        328,
+        340
+      ],
+      "resultRoi": [
+        177,
+        166,
+        241,
+        237
+      ]
+    },
+    {
+      "id": "original-mark-moved-into-mesh",
+      "source": "original-heel",
+      "result": "generated-heel-2",
+      "target": "pair_heels",
+      "humanVerdict": "failed",
+      "observation": "Original outlined mark is on a solid overlay above the lower mesh window. Generated heel places light X-like glyphs into both inward mesh windows, homogenizing originally unequal details.",
+      "sourceRoi": [
+        265,
+        280,
+        328,
+        340
+      ],
+      "resultRoi": [
+        114,
+        131,
+        129,
+        150
+      ]
+    },
+    {
+      "id": "medial-mark-not-visible-in-generated-45",
+      "source": "medial-reference",
+      "result": "generated-45-detail",
+      "target": "pair_45",
+      "humanVerdict": "failed",
+      "observation": "Medial source detail visibly contains XT-6 on solid heel overlay. Corresponding exposed upper heel strip in the generated oblique detail lacks this mark. Opposite shoe hides only the lower edge; full target-original 45 photo is not among these attachments.",
+      "sourceRoi": [
+        32,
+        43,
+        90,
+        80
+      ],
+      "resultRoi": [
+        186,
+        72,
+        263,
+        119
+      ]
+    }
+  ]
+}

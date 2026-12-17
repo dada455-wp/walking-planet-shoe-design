@@ -1,0 +1,57 @@
+[
+  {
+    "options": {
+      "seed": 1,
+      "count": 10
+    },
+    "hash": "a75f92e306f54d9fe0f55965db99c83d89f5a7308efac32db69e2ee3007fde85"
+  },
+  {
+    "options": {
+      "seed": 52,
+      "count": 10,
+      "materials": [
+        "mesh",
+        "film"
+      ],
+      "surfaces": [
+        "forefoot",
+        "midfoot",
+        "quarter"
+      ]
+    },
+    "hash": "f11581639d027ec951395ceb7a3db505766a2390abb14418f696b845958db2f3"
+  },
+  {
+    "options": {
+      "seed": 7,
+      "count": 4,
+      "surfaces": [
+        "sidewall"
+      ],
+      "materials": [
+        "foam"
+      ]
+    },
+    "hash": "e596616f7b137eb0bed9be67c368c1c916864438881cf43fd7876a013e727bb7"
+  },
+  {
+    "options": {
+      "seed": 3,
+      "count": 4,
+      "surfaces": [
+        "logo"
+      ],
+      "intent": "Logo渐变"
+    },
+    "hash": "e484a30971dfd4be26337ab5b5452c3aaac8aa891e3f12fd608073a4fb2d4f87"
+  },
+  {
+    "options": {
+      "seed": 3,
+      "count": 4,
+      "intent": "蓝色为主，局部图形"
+    },
+    "hash": "eb1b02f0c018634169e34130da1d0732d66472f30b5923c601c776af762eafe2"
+  }
+]

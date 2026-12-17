@@ -27,10 +27,10 @@ test('the upgraded reference set restores the previously missing visual directio
   }
 });
 
-test('reference evidence feeds one intervention while palette and craft preserve their roles', () => {
-  assert.match(page, /主设计动作=/);
-  assert.match(color, /综合色彩方向/);
-  assert.match(page, /多风格真实融合/);
+test('reference evidence feeds one intervention with its integrated color relationship', () => {
+  assert.match(page, /单一构图=\$\{compositionIdentity\.name\}/);
+  assert.match(color, /配色只由原鞋底色、认证色种与当前构图决定/);
+  assert.match(page, /辅助风格：/);
   assert.match(page, /制作转译=/);
   const v311 = readFileSync(new URL('../drizzle/0038_v311_intervention_method_randomization.sql', import.meta.url), 'utf8');
   assert.match(v311, /一个主介入方法；一个远看主亮点；一个近看层级/);

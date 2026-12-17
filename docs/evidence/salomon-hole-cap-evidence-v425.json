@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0",
+  "title": "S11/S12新增孔独立计数与N016四站位复核",
+  "reviewed_at_utc": "2026-10-12T14:33:00Z",
+  "scope": "新增穿透孔每鞋每侧最多5个；最多不是默认打满。仅图像与验收数据，不改源码。",
+  "user_constraint": {
+    "new_penetrations_max_per_shoe_per_side": 5,
+    "count_unit": "distinct_new_physical_penetration",
+    "must_not_fill_to_cap": true,
+    "existing_holes_cost": 0,
+    "existing_guides_cost": 0,
+    "mesh_pores_cost": 0,
+    "visible_ring_is_not_automatically_one_penetration": true,
+    "example": "若方案明确一个固定环需两个新增穿透点，该环占2孔，不能按环名只计1。",
+    "hidden_installation_handled_by_user": true,
+    "hidden_installation_unknown_blocks_concept": false,
+    "unseen_limit_policy": "隐藏安装不阻概念，但用户实施仍须遵守总穿透≤5；保留预算要求，不编造背面数量，不声称未知安装已验证符合额度。",
+    "count_across_views": "同一物理孔跨图出现只计一次；按鞋实例与内/外侧分别统计，不把两侧混在一个5孔额度中。"
+  },
+  "images": [
+    {
+      "id": "S11",
+      "path": "/workspace/scratch/25fdce45b031/salomon_user_batch/S11/image(20261012-142750).png",
+      "dimensions": [
+        860,
+        585
+      ],
+      "sha256": "ac4c863e71bba864ac5bede1be55ad1e42dd1cdbd61ea8e1010cbdb6b48bff39",
+      "visible_complete_new_grommet_holes": 7,
+      "visible_partial_new_grommet_holes": 1,
+      "visible_complete_count_alone_exceeds_limit": true,
+      "whole_side_total_unknown_due_to_crop": true,
+      "excluded_from_count": "原有黑色导向点/导向环",
+      "approx_center_pixels_for_evidence_only": [
+        {
+          "x": 171,
+          "y": 376,
+          "visibility": "complete",
+          "label": "前上"
+        },
+        {
+          "x": 340,
+          "y": 485,
+          "visibility": "complete",
+          "label": "前下"
+        },
+        {
+          "x": 300,
+          "y": 297,
+          "visibility": "complete",
+          "label": "第二上"
+        },
+        {
+          "x": 526,
+          "y": 434,
+          "visibility": "complete",
+          "label": "第二下"
+        },
+        {
+          "x": 453,
+          "y": 229,
+          "visibility": "complete",
+          "label": "第三上"
+        },
+        {
+          "x": 720,
+          "y": 369,
+          "visibility": "complete",
+          "label": "第三下"
+        },
+        {
+          "x": 610,
+          "y": 147,
+          "visibility": "complete",
+          "label": "后上"
+        },
+        {
+          "x": 859,
+          "y": 282,
+          "visibility": "partial_at_right_edge",
+          "label": "右边缘后下"
+        }
+      ],
+      "assessment": "明确超过≤5硬限，不依赖右边缘第8个局部，7个完整已足够判定。",
+      "route_observation": "青色绳将骨架上端与低位顶点串成连续同侧Z/M描边，孔成高低双站密集分布。不能仅把8孔删到5而不重排完整路线。",
+      "do_not_infer": [
+        "裁图之外没有更多孔",
+        "背面补强工艺",
+        "每个金属包边的真实材质"
+      ]
+    },
+    {
+      "id": "S12",
+      "path": "/workspace/scratch/25fdce45b031/salomon_user_batch/S12/image(20261012-142751).png",
+      "dimensions": [
+        1175,
+        715
+      ],
+      "sha256": "365863ececaeb976b3b103917af5d3083d4b5b1e743dec0efd6464ca361523aa",
+      "visible_new_penetrating_holes": 0,
+      "visible_additional_metal_eyelets": 0,
+      "visible_side_u_v_loops": 3,
+      "original_guide_locations_used": 3,
+      "assessment": "本裁图未显示新增穿透孔，不应把3个U/V或原黑导向点算作新孔，也不能按S11报告为超孔。",
+      "route_observation": "青色粗绳上端挂绕在原黑导向位置，侧面形成三组大U/V；低位及远侧如何承接在此裁图不明确。",
+      "shape_policy": "V/U本身允许。只核对连续性、与可见承接点的关系和所选路线目标；不因隐藏安装未知阻断概念。",
+      "limit_claim_boundary": "只能说可见新增孔为0，不能据单张裁图保证整鞋真实穿透总数为0。"
+    }
+  ],
+  "n016_recount": {
+    "source_id": "N016",
+    "original_path": "/workspace/scratch/25fdce45b031/space_uploads_fullbatch/工业 做旧 增加绑带.png",
+    "sha256": "2737aac7fb131f6e6b8848826b528b5f1041bf1750b24aa80ea04ba240542d6c",
+    "visible_anchor_stations_lateral": 4,
+    "visible_anchor_stations_medial": 4,
+    "anchor_type_visible": "小白色环/束圈式承接点",
+    "anchor_count_is_not_penetration_count": true,
+    "actual_new_penetration_count": null,
+    "actual_new_penetration_count_reason": "照片未显示小环背面如何安装；不得把4环直接写成4孔，也不得擅自写成8孔。",
+    "inspection_crops": [
+      {
+        "side": "lateral",
+        "path": "/workspace/scratch/25fdce45b031/lacing_reference_analysis/counting_crops/N016_lateral_anchor_detail.png",
+        "original_crop_box": [
+          270,
+          1320,
+          730,
+          1645
+        ],
+        "display_scale": 2,
+        "source_anchor_centers_approx_forefoot_to_collar": [
+          [
+            383,
+            1602
+          ],
+          [
+            483,
+            1519
+          ],
+          [
+            559,
+            1464
+          ],
+          [
+            622,
+            1416
+          ]
+        ]
+      },
+      {
+        "side": "medial",
+        "path": "/workspace/scratch/25fdce45b031/lacing_reference_analysis/counting_crops/N016_medial_anchor_detail.png",
+        "original_crop_box": [
+          290,
+          2360,
+          760,
+          2670
+        ],
+        "display_scale": 2,
+        "source_anchor_centers_approx_forefoot_to_collar": [
+          [
+            642,
+            2611
+          ],
+          [
+            541,
+            2543
+          ],
+          [
+            473,
+            2486
+          ],
+          [
+            406,
+            2439
+          ]
+        ]
+      }
+    ],
+    "crop_policy": "仅裁切原件副本用于放大查看，原件未修改；像素位置仅为证据定位，不作为新鞋施工坐标。",
+    "position_relationship": "每侧4个站位沿连续补强臂附近组成单列，由前掌向鞋口斜升。前站下探较深，后站逐步靠近鞋舌/鞋口。不是每个M顶端和谷底都另打一孔。",
+    "spacing_relationship": "按骨架站位稀疏分布，空间随鞋体与透视变化；不要求画面等间距，不沿所有转角密集增点。",
+    "earlier_wording_refinement": "此前简述‘都在上端/外缘’过粗，应以4站位实际位置关系为准，尤其前站下探较深。",
+    "route_relationship": "原黑细闭合绳仍位于内层原导向路线；灰粗圆绳在4站位间形成较大跨度的起伏，45°图可见独立跨鞋舌路线。侧面U/V正常且存在。",
+    "cross_tongue_evidence_path": "/workspace/scratch/25fdce45b031/space_case_analysis/batch02_review/N016_band3.png"
+  },
+  "engineering_acceptance": [
+    {
+      "id": "HOLE-CAP-01",
+      "rule": "本鞋每侧实际新增穿透孔总数≤5，允许0/1/2/3/4，不自动填满5。",
+      "visible_failure": "单个侧面已看见6个及以上明确新增穿透孔即失败，不得以其他侧未见或安装未知抵消。",
+      "source_example": "S11的7个完整新孔已经足够触发。"
+    },
+    {
+      "id": "HOLE-CAP-02",
+      "rule": "逐个定义新孔/锚点，不只写“锚点组”。分别标记原导向复用、新穿透点、小环、绳路转折，避免模型将一组展开成整排。",
+      "warning": "环、绳U形、金属环圈、绳穿入孔、原孔不是同一个计数对象。"
+    },
+    {
+      "id": "HOLE-CAP-03",
+      "rule": "若一个锚点的新增穿透数已在方案里明确，按真实数量扣额度；未明确背面安装时传递用户的总额上限，不凭空补背面、也不宣称预算已验证。",
+      "nonblocking": "隐藏安装由用户负责；未知安装不阻断照片关系驱动的概念生成。"
+    },
+    {
+      "id": "ROUTE-SPARSE-01",
+      "rule": "参考N016选少数可见站位，重排连续外层路线，而不是在每个M高低顶点同时增孔。",
+      "not_forced": "N016每侧可见4环是参考事实，不是所有稿必须4孔或5孔。"
+    },
+    {
+      "id": "ROUTE-SPARSE-02",
+      "rule": "保留原细闭合路线，新粗绳形成独立外层与可见承接。侧面U/V允许，跨舌只按角度可见部分验收，不要求证明隐藏结头。",
+      "source_example": "S12不能仅因U/V或没有看见新孔判失败。"
+    }
+  ],
+  "integration_note": "主工程自行接入此独立数据文件。本文细化之前salomon-visible-design-acceptance-20261012.json的锚点描述，并新增用户硬限；不修改网站源码。"
+}

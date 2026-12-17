@@ -36,7 +36,7 @@ test('customization DNA remains searchable history but is not another live gener
   assert.doesNotMatch(page, /buildBatchCustomizationPlan|customizationDnaPrompt|customizationPlan\[index\]/);
   assert.doesNotMatch(route, /CUSTOMER-VALUE ACCEPTANCE — FINAL CREATIVE CHECK/);
   assert.match(route, /MASTER DESIGN TASK/);
-  assert.match(route, /Execute the assigned main action at full readable scale/i);
+  assert.match(route, /Execute the task card as one readable composition/i);
 });
 
 test('curated references and customer-value rule are persisted in the DNA library', () => {

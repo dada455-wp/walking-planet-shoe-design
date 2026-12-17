@@ -1,0 +1,781 @@
+[
+  {
+    "id": "style-mint-eye-v4168",
+    "name": "薄荷青异瞳｜几何波普",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "几何波普"
+    ],
+    "palette": [
+      "薄荷青",
+      "深海蓝",
+      "玫粉"
+    ],
+    "cultureElements": [
+      "杏仁眼",
+      "双弧",
+      "竖瞳",
+      "半圆",
+      "圆点"
+    ],
+    "composition": "侧腰大眼避让原标，鞋帮小眼，前后半圆波纹加粉点，孔间双弧，浅青侧墙",
+    "techniques": [
+      "分片薄喷",
+      "字模套色",
+      "圆点拍色",
+      "手绘收边"
+    ],
+    "summary": "几何波普。侧腰大眼避让原标，鞋帮小眼，前后半圆波纹加粉点，孔间双弧，浅青侧墙。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容光面皮革",
+      "相容合成革"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-01",
+    "name": "钴蓝花骷髅｜怪趣涂鸦",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "怪趣涂鸦"
+    ],
+    "palette": [
+      "钴蓝",
+      "白",
+      "玫粉",
+      "黄绿"
+    ],
+    "cultureElements": [
+      "花眼糖骷髅",
+      "皇冠",
+      "豹纹"
+    ],
+    "composition": "侧腰白色糖骷髅，鞋头与后跟呼应粉花，鞋帮局部豹纹",
+    "techniques": [
+      "薄喷",
+      "干刷",
+      "点甩"
+    ],
+    "summary": "怪趣涂鸦。侧腰白色糖骷髅，鞋头与后跟呼应粉花，鞋帮局部豹纹。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容光面皮革",
+      "相容合成革"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-02",
+    "name": "熔橙菌王｜怪趣涂鸦",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "怪趣涂鸦"
+    ],
+    "palette": [
+      "橘红",
+      "亮粉",
+      "青蓝"
+    ],
+    "cultureElements": [
+      "独眼蘑菇",
+      "宝石",
+      "波浪"
+    ],
+    "composition": "侧腰菌盖压低避让标识，前掌青蓝卷浪，后跟单颗钻石，鞋帮圆斑",
+    "techniques": [
+      "分色喷底",
+      "粗笔勾线",
+      "海绵拍色"
+    ],
+    "summary": "怪趣涂鸦。侧腰菌盖压低避让标识，前掌青蓝卷浪，后跟单颗钻石，鞋帮圆斑。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容光面皮革",
+      "相容合成革"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-03",
+    "name": "电紫雷暴｜怪趣涂鸦",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "怪趣涂鸦"
+    ],
+    "palette": [
+      "电紫",
+      "柠檬黄",
+      "酸绿"
+    ],
+    "cultureElements": [
+      "眼球",
+      "闪电",
+      "骷髅"
+    ],
+    "composition": "侧腰三眼簇，闪电引向鞋头，后跟简笔骷髅，鞋帮小电光",
+    "techniques": [
+      "闪电字模",
+      "白色干刷",
+      "局部甩点"
+    ],
+    "summary": "怪趣涂鸦。侧腰三眼簇，闪电引向鞋头，后跟简笔骷髅，鞋帮小电光。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容光面皮革",
+      "相容合成革"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-04",
+    "name": "青碧异瞳｜怪趣涂鸦",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "怪趣涂鸦"
+    ],
+    "palette": [
+      "青蓝",
+      "藏蓝",
+      "桃粉"
+    ],
+    "cultureElements": [
+      "竖瞳",
+      "鳞片",
+      "抓痕"
+    ],
+    "composition": "两枚竖瞳分居侧标上下，前掌鳞片与抓痕，后跟单眼，鞋帮粉色流漆",
+    "techniques": [
+      "分片薄喷",
+      "弧形拍印",
+      "仿流漆手绘"
+    ],
+    "summary": "怪趣涂鸦。两枚竖瞳分居侧标上下，前掌鳞片与抓痕，后跟单眼，鞋帮粉色流漆。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容光面皮革",
+      "相容合成革"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-05",
+    "name": "绯红笑焰｜怪趣涂鸦",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "怪趣涂鸦"
+    ],
+    "palette": [
+      "绯红",
+      "黑",
+      "橙黄"
+    ],
+    "cultureElements": [
+      "尖牙",
+      "笑嘴",
+      "火焰"
+    ],
+    "composition": "侧标下笑嘴，包头尖牙，孔间火舌，后跟旋涡火苗，鞋帮双爪痕",
+    "techniques": [
+      "字模分色",
+      "火焰干刷",
+      "粗线描边"
+    ],
+    "summary": "怪趣涂鸦。侧标下笑嘴，包头尖牙，孔间火舌，后跟旋涡火苗，鞋帮双爪痕。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容光面皮革",
+      "相容合成革"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-06",
+    "name": "蓝花糖骷髅｜简化波普",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "简化波普"
+    ],
+    "palette": [
+      "宝蓝",
+      "奶白",
+      "玫红",
+      "橙"
+    ],
+    "cultureElements": [
+      "花瓣眼",
+      "方牙",
+      "五瓣花"
+    ],
+    "composition": "侧面单颗花眼骷髅，前片橙花与围片三朵花，粗黑轮廓",
+    "techniques": [
+      "平涂",
+      "花形套印"
+    ],
+    "summary": "简化波普。侧面单颗花眼骷髅，前片橙花与围片三朵花，粗黑轮廓。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容光面皮革",
+      "相容合成革"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-07",
+    "name": "落日蘑菇｜简化波普",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "简化波普"
+    ],
+    "palette": [
+      "鲜橙",
+      "珊瑚红",
+      "青绿"
+    ],
+    "cultureElements": [
+      "独眼菌盖",
+      "圆斑",
+      "波浪"
+    ],
+    "composition": "侧面笑脸蘑菇，前片奶油波浪，包头重复菌盖圆斑",
+    "techniques": [
+      "大块平涂",
+      "圆点拍色"
+    ],
+    "summary": "简化波普。侧面笑脸蘑菇，前片奶油波浪，包头重复菌盖圆斑。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容光面皮革",
+      "相容合成革"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-08",
+    "name": "紫电｜简化波普",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "简化波普"
+    ],
+    "palette": [
+      "鲜紫",
+      "黄",
+      "白",
+      "橙"
+    ],
+    "cultureElements": [
+      "单眼",
+      "闪电",
+      "折线"
+    ],
+    "composition": "侧腰单眼配粗闪电，前片斜切，鞋头连续折线",
+    "techniques": [
+      "遮蔽分色",
+      "字模平涂"
+    ],
+    "summary": "简化波普。侧腰单眼配粗闪电，前片斜切，鞋头连续折线。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容光面皮革",
+      "相容合成革"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-09",
+    "name": "红牙｜简化波普",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "简化波普"
+    ],
+    "palette": [
+      "红",
+      "黑",
+      "白"
+    ],
+    "cultureElements": [
+      "笑弧",
+      "三角齿"
+    ],
+    "composition": "原侧标下弧形笑嘴，包头呼应短牙，前片粗弧",
+    "techniques": [
+      "字模套色",
+      "黑色勾边"
+    ],
+    "summary": "简化波普。原侧标下弧形笑嘴，包头呼应短牙，前片粗弧。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容光面皮革",
+      "相容合成革"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-10",
+    "name": "北京金檐｜城市山河",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "城市山河"
+    ],
+    "palette": [
+      "黑",
+      "香槟金"
+    ],
+    "cultureElements": [
+      "天坛",
+      "三层飞檐"
+    ],
+    "composition": "三层檐线舒展，侧墙双金弧由宽至窄",
+    "techniques": [
+      "字模拍色",
+      "金色干刷"
+    ],
+    "summary": "城市山河。三层檐线舒展，侧墙双金弧由宽至窄。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容侧墙",
+      "局部低覆盖织面"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-11",
+    "name": "上海银浦｜城市山河",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "城市山河"
+    ],
+    "palette": [
+      "黑",
+      "银",
+      "冷青蓝"
+    ],
+    "cultureElements": [
+      "双球塔",
+      "天际线",
+      "江岸"
+    ],
+    "composition": "三座建筑剪影连成银色江岸，侧墙冷蓝色带",
+    "techniques": [
+      "剪影套色",
+      "银色短刷"
+    ],
+    "summary": "城市山河。三座建筑剪影连成银色江岸，侧墙冷蓝色带。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容侧墙",
+      "局部低覆盖织面"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-12",
+    "name": "广州珠江｜城市山河",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "城市山河"
+    ],
+    "palette": [
+      "黑",
+      "冷青蓝",
+      "银"
+    ],
+    "cultureElements": [
+      "广州塔",
+      "双曲线",
+      "水波"
+    ],
+    "composition": "塔尖留在侧腰边界内，避开鞋眼，侧墙双弧",
+    "techniques": [
+      "简化字模",
+      "银线收边"
+    ],
+    "summary": "城市山河。塔尖留在侧腰边界内，避开鞋眼，侧墙双弧。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容侧墙",
+      "局部低覆盖织面"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-13",
+    "name": "四川蜀山｜城市山河",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "城市山河"
+    ],
+    "palette": [
+      "黑",
+      "冰青",
+      "香槟金"
+    ],
+    "cultureElements": [
+      "叠峰",
+      "圆日",
+      "云海"
+    ],
+    "composition": "三峰由低至高，金日悬空，侧墙双道云海",
+    "techniques": [
+      "海绵轻拍",
+      "圆日套印"
+    ],
+    "summary": "城市山河。三峰由低至高，金日悬空，侧墙双道云海。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容侧墙",
+      "局部低覆盖织面"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-14",
+    "name": "蓝潮｜金属冷色",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "金属冷色"
+    ],
+    "palette": [
+      "黑",
+      "冷调Tiffany蓝"
+    ],
+    "cultureElements": [
+      "潮汐",
+      "弧线"
+    ],
+    "composition": "前掌稀疏短弧，侧墙蓝色渐强延至后掌",
+    "techniques": [
+      "低覆盖拍色",
+      "侧墙薄喷"
+    ],
+    "summary": "金属冷色。前掌稀疏短弧，侧墙蓝色渐强延至后掌。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容侧墙",
+      "局部低覆盖织面"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-15",
+    "name": "香槟斜光｜金属冷色",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "金属冷色"
+    ],
+    "palette": [
+      "黑",
+      "香槟金"
+    ],
+    "cultureElements": [
+      "斜纹",
+      "金线"
+    ],
+    "composition": "顺原纹理稀疏排列斜线，侧墙一道长金弧",
+    "techniques": [
+      "金属色干刷"
+    ],
+    "summary": "金属冷色。顺原纹理稀疏排列斜线，侧墙一道长金弧。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容侧墙",
+      "局部低覆盖织面"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-16",
+    "name": "银色风纹｜金属冷色",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "金属冷色"
+    ],
+    "palette": [
+      "黑",
+      "银"
+    ],
+    "cultureElements": [
+      "风纹",
+      "短线"
+    ],
+    "composition": "前掌细线聚散，侧墙顺起伏宽窄交替",
+    "techniques": [
+      "银色擦印"
+    ],
+    "summary": "金属冷色。前掌细线聚散，侧墙顺起伏宽窄交替。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容侧墙",
+      "局部低覆盖织面"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-17",
+    "name": "金砂蓝岸｜金属冷色",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "金属冷色"
+    ],
+    "palette": [
+      "黑",
+      "金",
+      "银",
+      "蓝"
+    ],
+    "cultureElements": [
+      "金银砂点",
+      "蓝弧"
+    ],
+    "composition": "前后局部金银点阵，侧墙青蓝长弧",
+    "techniques": [
+      "海绵拍色",
+      "侧墙甩点"
+    ],
+    "summary": "金属冷色。前后局部金银点阵，侧墙青蓝长弧。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容侧墙",
+      "局部低覆盖织面"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-18",
+    "name": "冰银鎏金｜金属冷色",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "金属冷色"
+    ],
+    "palette": [
+      "黑",
+      "银",
+      "冷青蓝",
+      "香槟金"
+    ],
+    "cultureElements": [
+      "渐变",
+      "金边"
+    ],
+    "composition": "侧墙银蓝过渡，薄金线收尾，鞋身少量同色点",
+    "techniques": [
+      "侧墙渐变",
+      "薄金勾边"
+    ],
+    "summary": "金属冷色。侧墙银蓝过渡，薄金线收尾，鞋身少量同色点。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容侧墙",
+      "局部低覆盖织面"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-19",
+    "name": "漫画蓝骨架｜裁片与骨架",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "裁片与骨架"
+    ],
+    "palette": [
+      "黑",
+      "冷青蓝"
+    ],
+    "cultureElements": [
+      "双轮廓",
+      "转折排线"
+    ],
+    "composition": "沿实体支撑片和鞋头原边缘布置双线，侧墙短高光，保留黑网底",
+    "techniques": [
+      "遮蔽薄喷",
+      "漫画勾线"
+    ],
+    "summary": "裁片与骨架。沿实体支撑片和鞋头原边缘布置双线，侧墙短高光，保留黑网底。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容光面皮革",
+      "相容合成革"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-20",
+    "name": "蓝瓷裂纹｜裁片与骨架",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "裁片与骨架"
+    ],
+    "palette": [
+      "浅灰",
+      "冷青蓝",
+      "深蓝"
+    ],
+    "cultureElements": [
+      "不规则裂纹",
+      "手写短笔"
+    ],
+    "composition": "大侧标相容且允许时用稀疏裂纹，灰底不动，侧墙签名式短笔",
+    "techniques": [
+      "分区平涂",
+      "手绘裂纹"
+    ],
+    "summary": "裁片与骨架。大侧标相容且允许时用稀疏裂纹，灰底不动，侧墙签名式短笔。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容光面皮革",
+      "相容合成革"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-21",
+    "name": "霓虹海岸｜裁片与骨架",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "裁片与骨架"
+    ],
+    "palette": [
+      "黑",
+      "紫红",
+      "橙"
+    ],
+    "cultureElements": [
+      "地平线",
+      "棕榈剪影"
+    ],
+    "composition": "实体骨架前橙后紫，低位侧片一棵简化棕榈和水平线",
+    "techniques": [
+      "分片渐变",
+      "剪影字模"
+    ],
+    "summary": "裁片与骨架。实体骨架前橙后紫，低位侧片一棵简化棕榈和水平线。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容光面皮革",
+      "相容合成革"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  },
+  {
+    "id": "style-4168-22",
+    "name": "撞色拼片｜裁片与骨架",
+    "category": "style",
+    "status": "active",
+    "sourceType": "original_style",
+    "emotion": [
+      "裁片与骨架"
+    ],
+    "palette": [
+      "黄",
+      "蓝",
+      "绿",
+      "红"
+    ],
+    "cultureElements": [
+      "跳色",
+      "几何点"
+    ],
+    "composition": "按原裁片分配主辅色，前后冷暖呼应，侧标反差，保持原结构",
+    "techniques": [
+      "遮蔽分色",
+      "圆点拍印"
+    ],
+    "summary": "裁片与骨架。按原裁片分配主辅色，前后冷暖呼应，侧标反差，保持原结构。仅用于相容选区，工艺先试片。",
+    "materialFit": [
+      "相容光面皮革",
+      "相容合成革"
+    ],
+    "creativeRisk": 0.4,
+    "trendScore": 0,
+    "sourceUrl": "",
+    "observedAt": "2026-12-15"
+  }
+]

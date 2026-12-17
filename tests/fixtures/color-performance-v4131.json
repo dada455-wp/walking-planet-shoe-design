@@ -1,0 +1,110 @@
+[
+  {
+    "base": "black",
+    "seed": 1,
+    "preserve": false,
+    "count": 40,
+    "rng": 2822629468,
+    "hash": "4dfac6bd644a8a51cc37161886cd7a702e30bbf327e066f87a2c90cea64eba34",
+    "ms": 296
+  },
+  {
+    "base": "black",
+    "seed": 1,
+    "preserve": true,
+    "count": 40,
+    "rng": 41777464,
+    "hash": "39f9d4b73cb6465cb19fff5ffde2f248da43c8cd524503750d2792f8602682e3",
+    "ms": 59
+  },
+  {
+    "base": "black",
+    "seed": 52,
+    "preserve": false,
+    "count": 40,
+    "rng": 526889378,
+    "hash": "5b1816fd7fc959f02dfe2add6c2f0e13d58d5c537e8ef7c7eebb62535a8d17b3",
+    "ms": 250
+  },
+  {
+    "base": "black",
+    "seed": 52,
+    "preserve": true,
+    "count": 40,
+    "rng": 2236505311,
+    "hash": "2e98f8d2ffe13556a67852a7d55cb0598f71dff318aefe1eda63a41e761442cd",
+    "ms": 52
+  },
+  {
+    "base": "white",
+    "seed": 1,
+    "preserve": false,
+    "count": 40,
+    "rng": 2822629468,
+    "hash": "51562845525f481f912aca7da8272dc7fad55e1d7d3bc65a066427f108356d6a",
+    "ms": 244
+  },
+  {
+    "base": "white",
+    "seed": 1,
+    "preserve": true,
+    "count": 40,
+    "rng": 76067969,
+    "hash": "a1eca9b87e9839f21d6de17462031c447bff12ca9d15d2096bb84b7843b6708f",
+    "ms": 59
+  },
+  {
+    "base": "white",
+    "seed": 52,
+    "preserve": false,
+    "count": 200,
+    "rng": 2258408232,
+    "hash": "d926fcd0bc1c7ca6735ed844451aebba3970ce6aceee62123261fbf1b80f7124",
+    "ms": 6993
+  },
+  {
+    "base": "white",
+    "seed": 52,
+    "preserve": true,
+    "count": 40,
+    "rng": 1688255156,
+    "hash": "5e731c48e5d2c5930632f28102f5f973ab0eb86973b25aa3c54031a5419da4fe",
+    "ms": 61
+  },
+  {
+    "base": "other",
+    "seed": 1,
+    "preserve": false,
+    "count": 40,
+    "rng": 2822629468,
+    "hash": "0bd1da404df037a63a2b08b49db838a4ab5c4f749dcfa0cba61db7f7bd09c927",
+    "ms": 235
+  },
+  {
+    "base": "other",
+    "seed": 1,
+    "preserve": true,
+    "count": 40,
+    "rng": 2510327057,
+    "hash": "a9199bc409cdef835cbb43c072f04969270e1778af9c0389a2778af0ead08387",
+    "ms": 92
+  },
+  {
+    "base": "other",
+    "seed": 52,
+    "preserve": false,
+    "count": 40,
+    "rng": 526889378,
+    "hash": "4d4eeac618cd36f206cdab0cbc33dcdd4c2789eee56f5da469bf58a8ba8b507f",
+    "ms": 230
+  },
+  {
+    "base": "other",
+    "seed": 52,
+    "preserve": true,
+    "count": 40,
+    "rng": 220785668,
+    "hash": "3e9041160f5089ff60167e0a27ae96d60ab841ab7fcf1d54ac065fc35601d50a",
+    "ms": 92
+  }
+]

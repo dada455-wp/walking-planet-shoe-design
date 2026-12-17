@@ -1,0 +1,193 @@
+{
+  "version": "macro-structure-v4142",
+  "date": "2026-11-11",
+  "timezone": "Asia/Shanghai",
+  "model": "slimsam-77-uniform-q8-v1",
+  "runtime": "node-cpu",
+  "paidImageCalls": 0,
+  "newModelDownloads": 0,
+  "process": "Observed non-background silhouette and orientation place overlapping loose search windows; multi-positive/exterior-negative SAM queries, distributed actual-component point refinement, actual returned masks. Search windows are not final geometry or permission. No source-image hashes/coordinates are embedded in the general algorithm.",
+  "sidewallGuard": "Broad sidewall needs model score at least0.85, no actual prior-plane/contact negative inside output, and at most12% overlap of any already proposed plane. Unsupported broad parent is omitted rather than labelled a designable non-ground sidewall.",
+  "tests": {
+    "algorithmAndSharedGeometry": 22,
+    "typecheck": "passed"
+  },
+  "inputs": [
+    {
+      "id": "ecco",
+      "sourceKind": "本轮用户上传原鞋",
+      "sourceSha256": "7d902c0e3ac8e5b5a279daaba810bc9964c04d01613986db4197fd46b9aea0af",
+      "width": 1293,
+      "height": 654,
+      "orientation": "toe-left",
+      "queryCount": 8,
+      "returnedCount": 7,
+      "elapsedMs": 18008,
+      "candidates": [
+        {
+          "hint": "前段完整鞋面候选",
+          "surfaceHint": "forefoot",
+          "score": 0.8962264657020569,
+          "area": 44085,
+          "bounds": {
+            "x": 0.03789636504253674,
+            "y": 0.41284403669724773,
+            "width": 0.3534416086620263,
+            "height": 0.2996941896024465
+          },
+          "material": "unknown",
+          "confirmed": false
+        },
+        {
+          "hint": "中部完整鞋面候选",
+          "surfaceHint": "midfoot",
+          "score": 0.835355281829834,
+          "area": 82666,
+          "bounds": {
+            "x": 0.31322505800464034,
+            "y": 0.21253822629969418,
+            "width": 0.4245939675174014,
+            "height": 0.48623853211009177
+          },
+          "material": "unknown",
+          "confirmed": false
+        },
+        {
+          "hint": "前段独立覆片候选",
+          "surfaceHint": "forefoot",
+          "score": 0.9289604425430298,
+          "area": 18712,
+          "bounds": {
+            "x": 0.16550657385924208,
+            "y": 0.5474006116207951,
+            "width": 0.2397525135344161,
+            "height": 0.16666666666666666
+          },
+          "material": "unknown",
+          "confirmed": false
+        },
+        {
+          "hint": "鞋头独立覆片候选",
+          "surfaceHint": "toe",
+          "score": 0.9656665325164795,
+          "area": 13706,
+          "bounds": {
+            "x": 0.030935808197989172,
+            "y": 0.5749235474006116,
+            "width": 0.18870843000773396,
+            "height": 0.15902140672782875
+          },
+          "material": "unknown",
+          "confirmed": false
+        },
+        {
+          "hint": "后段独立覆片候选",
+          "surfaceHint": "heel",
+          "score": 0.9511477947235107,
+          "area": 14921,
+          "bounds": {
+            "x": 0.7254447022428461,
+            "y": 0.27675840978593275,
+            "width": 0.16705336426914152,
+            "height": 0.3348623853211009
+          },
+          "material": "unknown",
+          "confirmed": false
+        },
+        {
+          "hint": "后段侧墙候选",
+          "surfaceHint": "sidewall",
+          "score": 0.9363221526145935,
+          "area": 38409,
+          "bounds": {
+            "x": 0.6140757927300851,
+            "y": 0.7308868501529052,
+            "width": 0.33410672853828305,
+            "height": 0.22629969418960244
+          },
+          "material": "unknown",
+          "confirmed": false
+        },
+        {
+          "hint": "底侧独立嵌片候选",
+          "surfaceHint": "sidewall",
+          "score": 0.932733416557312,
+          "area": 16262,
+          "bounds": {
+            "x": 0.4385150812064965,
+            "y": 0.6574923547400612,
+            "width": 0.20959010054137664,
+            "height": 0.13149847094801223
+          },
+          "material": "unknown",
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "id": "asics",
+      "sourceKind": "A组成熟案例的定制前真实原鞋裁切",
+      "sourceSha256": "c49fc6b43db346e7de511a6493c5beedc073ecf60f07e2f5bab513c096e890f6",
+      "width": 930,
+      "height": 460,
+      "orientation": "toe-left",
+      "queryCount": 8,
+      "returnedCount": 3,
+      "elapsedMs": 18389,
+      "candidates": [
+        {
+          "hint": "前段完整鞋面候选",
+          "surfaceHint": "forefoot",
+          "score": 0.9116587042808533,
+          "area": 35648,
+          "bounds": {
+            "x": 0.04946236559139785,
+            "y": 0.3391304347826087,
+            "width": 0.3580645161290323,
+            "height": 0.36086956521739133
+          },
+          "material": "unknown",
+          "confirmed": false
+        },
+        {
+          "hint": "前段独立覆片候选",
+          "surfaceHint": "forefoot",
+          "score": 0.8242865800857544,
+          "area": 9769,
+          "bounds": {
+            "x": 0.17634408602150536,
+            "y": 0.5304347826086957,
+            "width": 0.15591397849462366,
+            "height": 0.1956521739130435
+          },
+          "material": "unknown",
+          "confirmed": false
+        },
+        {
+          "hint": "后段独立覆片候选",
+          "surfaceHint": "heel",
+          "score": 0.8410613536834717,
+          "area": 23713,
+          "bounds": {
+            "x": 0.7172043010752688,
+            "y": 0.2608695652173913,
+            "width": 0.2172043010752688,
+            "height": 0.3869565217391304
+          },
+          "material": "unknown",
+          "confirmed": false
+        }
+      ]
+    }
+  ],
+  "observed": [
+    "本轮黑鞋获得7个完整宏观候选，中部完整鞋面82666像素，旧主候选碎片为25608像素。已复核：多处完整前掌/覆片/后侧墙与椭圆嵌片可定位。",
+    "黑色大面积非接地中底的通用自动查询仍未形成足够独立支持，错误混大范围已拒绝；本轮用户确认的该鞋8分区由明确同图已核记录提供，不能据此声称通用算法已自动找到全部8块。",
+    "第二张复杂网面ASICS仅3个大范围有足够支持；中部、鞋头等部分缺失，低score宽侧墙混入网面窗口后已拒绝。不得称完成全鞋部件语义识别。"
+  ],
+  "limitations": [
+    "轮廓提议不具备材料、原标或保护件的可靠语义识别，所有新候选仍需用户确认与必要修边/拆材质。",
+    "宏观候选可有共享边缘或嵌片重叠；确认阶段沿用实际范围冲突处理，不把几何包含当作相同材料。",
+    "本次真实模型运行不是用户浏览器实际WASM验证或成图审美/实物验收。"
+  ]
+}

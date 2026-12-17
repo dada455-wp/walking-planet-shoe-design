@@ -1,0 +1,867 @@
+{
+  "schema": "walking-planet-open-style-reference-v1",
+  "title": "非节日开放风格定制球鞋统一参考与原创发散",
+  "date": "2026-10-26",
+  "scope": "Only batches 6 and 7; no earlier 34 cases; excludes unverified XHS6-002 and video-only leads",
+  "columns": [
+    "品牌",
+    "照片",
+    "配色",
+    "图案",
+    "布局",
+    "建议如何迁移"
+  ],
+  "case_count": 10,
+  "native_image_count": 14,
+  "rows": [
+    {
+      "id": "XHS6-001",
+      "theme": "大脸／结构联想／左右异色／潮流怪趣",
+      "brand": "ANTA 安踏欧文｜菇髅·裂缝 大脸构图（2025历史方法参考）",
+      "palette": "观察：白色鞋领、鞋舌与鞋带形成留白中轴；左右鞋分别以艳粉、鲜绿为大色面，配黑色眼眶与细黄线、少量蓝橙短点。不是全鞋随机彩色。",
+      "motifs": "观察：夸张双眼、鼻孔与齿状短线组成大幅骷髅／怪脸，画面原有织纹可见；侧缘另有流动黑线。鞋带为彩点，鞋舌标识染色。",
+      "layout": "观察：大脸占满鞋头及前侧环形区域，眼眶顺着鞋头两侧展开，中间让出白色鞋带系统；左右鞋同形异色，白中轴把复杂图形分成稳定层级。照片有实际手绘过程，非仅设计稿。",
+      "migration": "新创作建议（非来源事实）：前围双腔与中轴留白。改变双腔长宽、距离与连接方向，去掉眼珠、牙齿、鼻孔等面部识别；把饱和互补色改为单色系三阶明度；主形与细描边换角色；从怪趣转为风蚀洞穴或气泡切片，不沿用原骷髅外轮廓。约束：不能复制具体怪脸、面部比例、表情、原作者签名。左右异色仅在用户允许时使用。 必须根据目标原鞋材质/裁片/Logo保护清单适配；不适配时拒绝或重选，不把宽幅设计硬缩成小符号。 可具象：自创非IP的气泡生物或原创面具图形，必须从零设计五官比例、外轮廓与表情，不能沿用原骷髅识别。也可纯双腔几何。",
+      "source": {
+        "author": "菇髅|裂缝",
+        "url": "https://www.xiaohongshu.com/explore/688ad73f000000002303bd4a",
+        "date": "2025-07-31",
+        "rights": "作者原创作品展示；商业使用与品牌授权未核实，只借鉴构图方法，不复制其具体图形或标识。"
+      },
+      "images": [
+        {
+          "path": "images/XHS6-001.webp",
+          "sha256": "5fd1f3435c07971385c2d3f69abbf16af510c4258b9a9902f335f2a0336bb71a",
+          "width": 1080,
+          "height": 1440,
+          "bytes": 253694,
+          "usage": "source_reference_display_only"
+        }
+      ],
+      "original_migration": "建议：借鉴“前掌大脸＋中央留白＋左右互补主色”的空间方法，创作自己的面部几何而非临摹作者骷髅。优先适配有连续可画前围的鞋，按实体裁片拆分同一图层；若前掌是不可画网布或高弯折区，则改在允许的大侧片组织主体，不能硬盖网布。保留原Logo及鞋舌标识，不照搬该例鞋舌改色；现货单色鞋带呼应粉/绿即可。原作颜料和耐穿牢度未知。",
+      "method": {
+        "id": "paired_void_contour",
+        "name": "前围双腔与中轴留白",
+        "status": "new_method_proposal_not_generated_asset",
+        "source_image_usage": "analysis_and_display_only_never_generation_structure_input",
+        "source_artwork_usage": "research_only_no_direct_reproduction",
+        "callable_scope": "generic_relations_only_after_target_region_and_rights_gates",
+        "relational_invariants": [
+          "左右对称或受控非对称的空腔",
+          "大形与中轴负空间的比例"
+        ],
+        "new_element_primitives": [
+          "双腔负空间",
+          "分岔边界",
+          "小面积连接线"
+        ],
+        "variant_axes": [
+          {
+            "id": "paired_void_contour_axis_1",
+            "instruction": "改变双腔长宽、距离与连接方向，去掉眼珠、牙齿、鼻孔等面部识别"
+          },
+          {
+            "id": "paired_void_contour_axis_2",
+            "instruction": "把饱和互补色改为单色系三阶明度；主形与细描边换角色"
+          },
+          {
+            "id": "paired_void_contour_axis_3",
+            "instruction": "从怪趣转为风蚀洞穴或气泡切片，不沿用原骷髅外轮廓"
+          }
+        ],
+        "eligible_target_regions": [
+          "连续可画前围",
+          "大侧片"
+        ],
+        "protected_targets": [
+          "original_shoe_geometry",
+          "logo_pixels",
+          "seams",
+          "mesh_without_permission",
+          "tongue_branding",
+          "unapproved_sole_regions"
+        ],
+        "hard_exclusions": "不能复制具体怪脸、面部比例、表情、原作者签名。左右异色仅在用户允许时使用。",
+        "requires_new_authored_geometry": true,
+        "recolor_only_is_insufficient": true,
+        "must_not_claim_ip_clearance": true,
+        "production_release": "requires_actual_material_and_durability_test",
+        "symbol_pattern_options": "可具象：自创非IP的气泡生物或原创面具图形，必须从零设计五官比例、外轮廓与表情，不能沿用原骷髅识别。也可纯双腔几何。"
+      },
+      "source_notes": "来源作者：菇髅|裂缝\n标题：从工作台“画到”展柜里\n来源日期（按页面原样）：2025-07-31\nhttps://www.xiaohongshu.com/explore/688ad73f000000002303bd4a\n来源核验：帖子手绘过程和成品图实际查看；保存第2张1080×1440原生图，本地目视核对。作者标签为安踏欧文，不推测具体型号。\n权利边界：作者原创作品展示；商业使用与品牌授权未核实，只借鉴构图方法，不复制其具体图形或标识。"
+    },
+    {
+      "id": "XHS6-003",
+      "theme": "星云／雾状渐变／结构环绕／暗底亮边",
+      "brand": "ANTA 安踏（侧墙字样）｜SODA 星河定制",
+      "palette": "观察：深蓝紫为鞋面大底色，粉紫和青蓝雾状亮区沿前围与侧片交替出现；白鞋舌、白鞋带和白底形成鲜明边界，金色鞋舌标识是小面积焦点。",
+      "motifs": "观察：没有具象星球主角，以软边星云、微小白色星点和少量蓝紫亮斑表达深空；光滑覆片呈细密喷点，织纹区仍能看见粗细不同的材质颗粒。喷绘工艺为外观推断，作者未给材料与步骤。",
+      "layout": "观察：亮色弧带顺前围绕鞋头展开，粉紫峰值分置两侧，再向深蓝过渡；侧面顺裁片走向接续，而非所有区域平均刷亮。中心暗色织纹区提供纵深，白色系带中轴与中底隔出清晰轮廓。左右同一星云语言但雾团与星点位置不完全一致。",
+      "migration": "新创作建议（非来源事实）：暗底沿结构聚光。亮峰从前围移到后侧，改变弧带弯曲和宽窄；非任意均匀渐变；同蓝系深中浅或暖灰/铜色低彩度层次，不只替换星云颜色；改为清晨雾带、矿物光层或抽象水汽，减少/取消星点而保留深浅聚焦。约束：网布不因参考可见上色而获得权限；喷绘外观不能证明原工艺。 必须根据目标原鞋材质/裁片/Logo保护清单适配；不适配时拒绝或重选，不把宽幅设计硬缩成小符号。 可具象：原创轨道标记、简洁非品牌星体或方向符号，与光带承担主次，不要求完全取消星体题材。",
+      "source": {
+        "author": "SODA手作",
+        "url": "https://www.xiaohongshu.com/explore/6a9bcee900000000260158ea",
+        "date": "09-05",
+        "rights": "作者在评论回应此鞋为定制；作者身份、品牌授权、颜料及耐久未核实。只研究色彩构图，不复制作者完整作品。"
+      },
+      "images": [
+        {
+          "path": "images/XHS6-003.webp",
+          "sha256": "4598fdd852f75617c7cbba382e6cfdad7f1e2c608587784d380e0ad84c44d824",
+          "width": 1080,
+          "height": 1440,
+          "bytes": 221690,
+          "usage": "source_reference_display_only"
+        }
+      ],
+      "original_migration": "建议：把题材拆成“暗基底＋沿结构弧线的雾状亮区＋疏密星点”，保留深浅分区与连续色带，不缩减成一枚星星贴纸。按实体可画覆片分别设遮罩，保持原Logo、白鞋带、白鞋舌及鞋底；网布若不允许上色则保持原样，不照搬图中全鞋面覆盖。新鞋需先测附着、弯折、摩擦与色牢度，不能由成品照推定实战耐久。",
+      "method": {
+        "id": "structure_glow_field",
+        "name": "暗底沿结构聚光",
+        "status": "new_method_proposal_not_generated_asset",
+        "source_image_usage": "analysis_and_display_only_never_generation_structure_input",
+        "source_artwork_usage": "research_only_no_direct_reproduction",
+        "callable_scope": "generic_relations_only_after_target_region_and_rights_gates",
+        "relational_invariants": [
+          "暗底与软边亮带的面积/顺序",
+          "亮峰与裁片转折的对应"
+        ],
+        "new_element_primitives": [
+          "结构聚光弧",
+          "边缘雾点",
+          "深色间歇区"
+        ],
+        "variant_axes": [
+          {
+            "id": "structure_glow_field_axis_1",
+            "instruction": "亮峰从前围移到后侧，改变弧带弯曲和宽窄；非任意均匀渐变"
+          },
+          {
+            "id": "structure_glow_field_axis_2",
+            "instruction": "同蓝系深中浅或暖灰/铜色低彩度层次，不只替换星云颜色"
+          },
+          {
+            "id": "structure_glow_field_axis_3",
+            "instruction": "改为清晨雾带、矿物光层或抽象水汽，减少/取消星点而保留深浅聚焦"
+          }
+        ],
+        "eligible_target_regions": [
+          "可薄喷光面覆片",
+          "连续可画侧片"
+        ],
+        "protected_targets": [
+          "original_shoe_geometry",
+          "logo_pixels",
+          "seams",
+          "mesh_without_permission",
+          "tongue_branding",
+          "unapproved_sole_regions"
+        ],
+        "hard_exclusions": "网布不因参考可见上色而获得权限；喷绘外观不能证明原工艺。",
+        "requires_new_authored_geometry": true,
+        "recolor_only_is_insufficient": true,
+        "must_not_claim_ip_clearance": true,
+        "production_release": "requires_actual_material_and_durability_test",
+        "symbol_pattern_options": "可具象：原创轨道标记、简洁非品牌星体或方向符号，与光带承担主次，不要求完全取消星体题材。"
+      },
+      "source_notes": "来源作者：SODA手作\n标题：把脚下的每一步，都踩在星河里✨\n来源日期（按页面原样）：09-05\nhttps://www.xiaohongshu.com/explore/6a9bcee900000000260158ea\n来源核验：帖子五张实物图；已保存并目视核查首图1080×1440。侧墙可见ANTA，不猜具体型号。评论有人问尚未发售配色，作者明确答“定制的”；无过程图，不把营销实战声称当验证。\n权利边界：作者在评论回应此鞋为定制；作者身份、品牌授权、颜料及耐久未核实。只研究色彩构图，不复制作者完整作品。"
+    },
+    {
+      "id": "XHS6-004",
+      "theme": "苔藓抽象／针织贴布／毛边／疏密纹理",
+      "brand": "New Balance 990v6｜加减手艺人／elvis 青苔针织贴布",
+      "palette": "观察：乳白鞋身和奶油色中底为底；青绿、黄绿、蓝与藏青线材集中在局部面片，深蓝毛边布与浅色结构形成明暗对比。发布者称希望表现城市中的绿意与青苔。",
+      "motifs": "观察：针脚、线结、格状织纹、毛边布块和零散缝线代替具象树叶图案；蓝绿条纹在前掌带状展开，后跟与鞋口有深色毛边边带。来源自述重新做针织与贴布，不能简写为印花。",
+      "layout": "观察：密集纹理嵌入原鞋浅色骨架之间的窗口，白色N标和大块白覆片维持识别；前掌最大纹理区呼应后鞋口小片，侧面用稀疏长针脚连成节奏。不是均匀覆盖全鞋，密织与稀线、粗糙毛边与平滑皮面形成层次。",
+      "migration": "新创作建议（非来源事实）：骨架窗口纹理与疏密。保持原鞋骨架负空间，在不同窗口内重建点线密度梯度；用同色系粗细短线/海绵斑替代真实针织，形成平面肌理而非伪造材质；从苔藓改为地层、雨痕或城市网格的碎片纹理，变更方向、疏密和尺度。约束：不能拆鞋重织、生成虚假刺绣/材料或遮透气网。刺绣/贴布版本需单独工艺审批，不为默认路线。 必须根据目标原鞋材质/裁片/Logo保护清单适配；不适配时拒绝或重选，不把宽幅设计硬缩成小符号。 可具象：自绘苔点、芽形、叶片或原创格纹置于不同窗口；不得复制原针织图样或伪造新材料。",
+      "source": {
+        "author": "elvis🧢（委托穿着者）；制作者署名加减手艺人",
+        "url": "https://www.xiaohongshu.com/explore/6a28d770000000002103d81a",
+        "date": "06-10",
+        "rights": "委托者明确感谢加减手艺人定制，评论中同名作者回应；只记录公开署名，不推定品牌合作或商业授权。具体针织与贴布图样不直接复制。"
+      },
+      "images": [
+        {
+          "path": "images/XHS6-004b.webp",
+          "sha256": "02a5086ec36c15f378e47f1e39f11ac6c30d57beb3dee41c69714065139ff671",
+          "width": 1080,
+          "height": 1440,
+          "bytes": 264862,
+          "usage": "source_reference_display_only"
+        },
+        {
+          "path": "images/XHS6-004.webp",
+          "sha256": "359bcb62e5f5d39d89cca5ae397c61d18fc35736a7b5a1105144fde382b745a6",
+          "width": 1080,
+          "height": 1440,
+          "bytes": 209362,
+          "usage": "source_reference_display_only"
+        }
+      ],
+      "original_migration": "建议：研究“原结构骨架留白＋窗口式纹理填充＋粗细针脚节奏”，用自有蓝绿纹样表达苔藓生长，不能复制作者完整刺绣排布。针织/刺绣能力与工时需另核，不默认公司已掌握；若用预制贴布须核实供应、毛边牢度及厚度。不能直接拆解鞋面或在高应力区打孔，保留原N标、网布透气与鞋底；鞋带选现货单色，图中散线挂结仅为观察，不照搬到穿着方案。",
+      "method": {
+        "id": "window_texture_rhythm",
+        "name": "骨架窗口纹理与疏密",
+        "status": "new_method_proposal_not_generated_asset",
+        "source_image_usage": "analysis_and_display_only_never_generation_structure_input",
+        "source_artwork_usage": "research_only_no_direct_reproduction",
+        "callable_scope": "generic_relations_only_after_target_region_and_rights_gates",
+        "relational_invariants": [
+          "密纹窗口与稀线连接的节奏",
+          "前大后小或前疏后密关系"
+        ],
+        "new_element_primitives": [
+          "密度渐变短线",
+          "不闭合纹理岛",
+          "窗口之间稀疏连线"
+        ],
+        "variant_axes": [
+          {
+            "id": "window_texture_rhythm_axis_1",
+            "instruction": "保持原鞋骨架负空间，在不同窗口内重建点线密度梯度"
+          },
+          {
+            "id": "window_texture_rhythm_axis_2",
+            "instruction": "用同色系粗细短线/海绵斑替代真实针织，形成平面肌理而非伪造材质"
+          },
+          {
+            "id": "window_texture_rhythm_axis_3",
+            "instruction": "从苔藓改为地层、雨痕或城市网格的碎片纹理，变更方向、疏密和尺度"
+          }
+        ],
+        "eligible_target_regions": [
+          "可画实体窗口覆片",
+          "已获工艺许可的贴布区"
+        ],
+        "protected_targets": [
+          "original_shoe_geometry",
+          "logo_pixels",
+          "seams",
+          "mesh_without_permission",
+          "tongue_branding",
+          "unapproved_sole_regions"
+        ],
+        "hard_exclusions": "不能拆鞋重织、生成虚假刺绣/材料或遮透气网。刺绣/贴布版本需单独工艺审批，不为默认路线。",
+        "requires_new_authored_geometry": true,
+        "recolor_only_is_insufficient": true,
+        "must_not_claim_ip_clearance": true,
+        "production_release": "requires_actual_material_and_durability_test",
+        "symbol_pattern_options": "可具象：自绘苔点、芽形、叶片或原创格纹置于不同窗口；不得复制原针织图样或伪造新材料。"
+      },
+      "source_notes": "来源作者：elvis🧢（委托穿着者）；制作者署名加减手艺人\n标题：全世界🌍独一份的，我先穿了\n来源日期（按页面原样）：06-10\nhttps://www.xiaohongshu.com/explore/6a28d770000000002103d81a\n来源核验：14张帖子，已查看首图和两张原生实物侧面/成双照片，均1080×1440。型号990v6来自发布者，未独立鉴真；未据秤面数字推定改造增重。\n权利边界：委托者明确感谢加减手艺人定制，评论中同名作者回应；只记录公开署名，不推定品牌合作或商业授权。具体针织与贴布图样不直接复制。"
+    },
+    {
+      "id": "XHS6-005",
+      "theme": "花路／长笔色带／绘画性／横向景观",
+      "brand": "品牌待确认旧跑鞋｜曹美玉 花路丙烯手绘",
+      "palette": "观察：原灰米色鞋领、鞋舌和鞋头上方留白，侧下方以黄橙宽带为亮区，蓝绿、紫与红色长笔带穿插；前下方黑底托起白色花朵，后侧则以蓝绿冷色托暖色小花。",
+      "motifs": "观察：曲折花路不是一朵花的放大，而是长短色带与沿路成簇花点形成的流动景观；宽涂、细线、点花并用，可见手绘笔触。作者明确自述在旧跑鞋上用丙烯，另有纸面练习图。",
+      "layout": "观察：全侧面构图沿鞋体横向展开，后跟宽色面向前掌收束、卷曲，细蓝绿线穿过暖色宽带；花点从后侧散开，在侧腰和前端转折聚集。画面跨过鞋面与厚中底，原上缘大块灰米留白平衡下方繁密。",
+      "migration": "新创作建议（非来源事实）：宽路径与细线聚散。改变路径起点终点、分支与速度，主带由横向改为偏斜折返；让同色系深浅承担宽带/细线/点簇，而非彩虹固定顺序；用原创砂砾点群、雨滴或几何碎片代替花朵；风格可粗犷或安静但仍有宽细层级。约束：不复制原花路轮廓、节点与花团组合。跨中底或后跟必须实际授权并做裁片映射，不从参考照自动扩权。 必须根据目标原鞋材质/裁片/Logo保护清单适配；不适配时拒绝或重选，不把宽幅设计硬缩成小符号。 可具象：自绘花朵、雨滴、砂砾、山形节点随新路径聚散；完整大花或宽幅图案均可，不固定成小点缀。",
+      "source": {
+        "author": "曹美玉",
+        "url": "https://www.xiaohongshu.com/explore/6a64971e000000000f03378d",
+        "date": "07-25",
+        "rights": "个人旧鞋绘画分享，不推定原始图案版权或商业许可。品牌与型号未确认，保留待确认而不凭模糊侧标猜测。"
+      },
+      "images": [
+        {
+          "path": "images/XHS6-005.webp",
+          "sha256": "0d13f38e28b7ee1f67b7bda704e3e16a0ed47cb03b2701152e007440bbdd8863",
+          "width": 1080,
+          "height": 1440,
+          "bytes": 141992,
+          "usage": "source_reference_display_only"
+        }
+      ],
+      "original_migration": "建议：提取“路径式大色带＋沿路聚散花点＋上下留白对比”的整体构图，用自创曲线组织横向叙事，不缩成孤立小花。来源跨涂中底、网布和标识仅作观察，不照搬；实际迁移限定在可画侧片，保护Logo、网布、底墙与原有文字。若可画面积不够，可只取一段有宽窄变化的流动路径，不强行铺满。旧鞋丙烯练习不能证明耐穿、附着与弯折性能，商业应用另做材料测试。",
+      "method": {
+        "id": "broad_path_clusters",
+        "name": "宽路径与细线聚散",
+        "status": "new_method_proposal_not_generated_asset",
+        "source_image_usage": "analysis_and_display_only_never_generation_structure_input",
+        "source_artwork_usage": "research_only_no_direct_reproduction",
+        "callable_scope": "generic_relations_only_after_target_region_and_rights_gates",
+        "relational_invariants": [
+          "宽带主路径与细线伴随",
+          "沿路径稠密节点与留白"
+        ],
+        "new_element_primitives": [
+          "宽窄流动带",
+          "切向细丝",
+          "转折聚散颗粒"
+        ],
+        "variant_axes": [
+          {
+            "id": "broad_path_clusters_axis_1",
+            "instruction": "改变路径起点终点、分支与速度，主带由横向改为偏斜折返"
+          },
+          {
+            "id": "broad_path_clusters_axis_2",
+            "instruction": "让同色系深浅承担宽带/细线/点簇，而非彩虹固定顺序"
+          },
+          {
+            "id": "broad_path_clusters_axis_3",
+            "instruction": "用原创砂砾点群、雨滴或几何碎片代替花朵；风格可粗犷或安静但仍有宽细层级"
+          }
+        ],
+        "eligible_target_regions": [
+          "大可画侧片",
+          "明确可上色的中底侧墙"
+        ],
+        "protected_targets": [
+          "original_shoe_geometry",
+          "logo_pixels",
+          "seams",
+          "mesh_without_permission",
+          "tongue_branding",
+          "unapproved_sole_regions"
+        ],
+        "hard_exclusions": "不复制原花路轮廓、节点与花团组合。跨中底或后跟必须实际授权并做裁片映射，不从参考照自动扩权。",
+        "requires_new_authored_geometry": true,
+        "recolor_only_is_insufficient": true,
+        "must_not_claim_ip_clearance": true,
+        "production_release": "requires_actual_material_and_durability_test",
+        "symbol_pattern_options": "可具象：自绘花朵、雨滴、砂砾、山形节点随新路径聚散；完整大花或宽幅图案均可，不固定成小点缀。"
+      },
+      "source_notes": "来源作者：曹美玉\n标题：周末治愈时刻：我把“花路”画在了脚下🦶😊\n来源日期（按页面原样）：07-25\nhttps://www.xiaohongshu.com/explore/6a64971e000000000f03378d\n来源核验：六图帖实际查看；主图为侧面实物1080×1440，另下载纸面练习作为过程证据但不充当鞋图。仅有一个清楚主侧面，左右/内侧不推定。\n权利边界：个人旧鞋绘画分享，不推定原始图案版权或商业许可。品牌与型号未确认，保留待确认而不凭模糊侧标猜测。"
+    },
+    {
+      "id": "XHS6-006",
+      "theme": "摇滚手写／银白线描／高帮空间／窄带棋盘",
+      "brand": "Converse 高帮帆布鞋｜M7forgotten 摇滚手写",
+      "palette": "观察：黑/深蓝帆布保留为大底色，银白手写与线描为主；前围棋盘带以深蓝白交替，鞋头图中仅有少量粉、蓝作为局部强调，非全鞋彩色涂鸦。",
+      "motifs": "观察：乐队名称、手写字、甲虫、心形尖刺以及放射线组成主题；鞋头有专辑/乐队相关插画，底墙有成行歌词式文字。具体文字及图像是第三方音乐文化资产，不视为自由素材。",
+      "layout": "观察：高帮外侧用一个较大符号与斜向手写形成主次；后方另一只鞋以文字横排接大甲虫。内侧围绕原圆标放射，鞋头设小插画，前围窄棋盘纹连接几面，利用深色负空间避免全面填满。左右不同图案共享黑白和棋盘节奏。",
+      "migration": "新创作建议（非来源事实）：深底字形层级与短重复。用用户自有短语和全新非标识图形，重建字号/斜率/行距/留白关系；同灰系或单一亮色在深底形成粗字/细线对比；重复纹改节拍不沿用棋盘带；从摇滚改为运动编辑式排版或抽象手记，不保留乐队/歌词/封面/甲虫识别。约束：原图仅研究展示；乐队名称、歌词、专辑及图形禁止直接进入生成。改色改风格不是授权。 必须根据目标原鞋材质/裁片/Logo保护清单适配；不适配时拒绝或重选，不把宽幅设计硬缩成小符号。 可具象：全新自有文字组合、原创声波、闪电或节拍符号，排版可占大面积；不得带出歌词、乐队商标或专辑图形。",
+      "source": {
+        "author": "M7forgotten",
+        "url": "https://www.xiaohongshu.com/explore/699d86ff000000000b00ace1",
+        "date": "02-24",
+        "rights": "作者评论明确为自己画来自穿，定制实物性明确；图案涉及乐队/歌词/专辑等多项第三方IP，未核实授权，仅研究排版与色彩，不直接复制。"
+      },
+      "images": [
+        {
+          "path": "images/XHS6-006.webp",
+          "sha256": "5783bbbdd848df977faba4d7a122caa753a4fd3453ebfd1c2f864366dcbf6901",
+          "width": 1080,
+          "height": 1440,
+          "bytes": 490160,
+          "usage": "source_reference_display_only"
+        }
+      ],
+      "original_migration": "建议：借鉴“深色底＋银白手写层级＋单个大图形＋窄带重复纹”的音乐手账感，用自有文字和原创图形，不复制乐队字标、歌词、专辑封面或甲虫图形。保护原Converse圆标及所有品牌资产，不在原标上扩展衍生放射标识；线条可在独立周边区域组织。保留现货单色鞋带。作者称清洗会掉色，不能宣传耐洗；帆布、橡胶鞋头及底墙需分别测试，不以该个人穿着案例作工艺放行依据。",
+      "method": {
+        "id": "typographic_emblem_rhythm",
+        "name": "深底字形层级与短重复",
+        "status": "new_method_proposal_not_generated_asset",
+        "source_image_usage": "analysis_and_display_only_never_generation_structure_input",
+        "source_artwork_usage": "research_only_no_direct_reproduction",
+        "callable_scope": "generic_relations_only_after_target_region_and_rights_gates",
+        "relational_invariants": [
+          "单个大焦点与次级文字",
+          "窄带重复与宽幅负空间"
+        ],
+        "new_element_primitives": [
+          "原创短语字组",
+          "独立非品牌符号",
+          "非棋盘短节拍带"
+        ],
+        "variant_axes": [
+          {
+            "id": "typographic_emblem_rhythm_axis_1",
+            "instruction": "用用户自有短语和全新非标识图形，重建字号/斜率/行距/留白关系"
+          },
+          {
+            "id": "typographic_emblem_rhythm_axis_2",
+            "instruction": "同灰系或单一亮色在深底形成粗字/细线对比；重复纹改节拍不沿用棋盘带"
+          },
+          {
+            "id": "typographic_emblem_rhythm_axis_3",
+            "instruction": "从摇滚改为运动编辑式排版或抽象手记，不保留乐队/歌词/封面/甲虫识别"
+          }
+        ],
+        "eligible_target_regions": [
+          "可手绘帆布平片",
+          "可画高帮侧片"
+        ],
+        "protected_targets": [
+          "original_shoe_geometry",
+          "logo_pixels",
+          "seams",
+          "mesh_without_permission",
+          "tongue_branding",
+          "unapproved_sole_regions"
+        ],
+        "hard_exclusions": "原图仅研究展示；乐队名称、歌词、专辑及图形禁止直接进入生成。改色改风格不是授权。",
+        "requires_new_authored_geometry": true,
+        "recolor_only_is_insufficient": true,
+        "must_not_claim_ip_clearance": true,
+        "production_release": "requires_actual_material_and_durability_test",
+        "symbol_pattern_options": "可具象：全新自有文字组合、原创声波、闪电或节拍符号，排版可占大面积；不得带出歌词、乐队商标或专辑图形。"
+      },
+      "source_notes": "来源作者：M7forgotten\n标题：女孩沉溺画鞋无法自拔\n来源日期（按页面原样）：02-24\nhttps://www.xiaohongshu.com/explore/699d86ff000000000b00ace1\n来源核验：四图帖查看，保存作者原生实物多角度拼图1080×1440（非我方重拼）；可见外侧、内侧、鞋头。作者公开承认清洗可能掉色，未核实具体颜料。\n权利边界：作者评论明确为自己画来自穿，定制实物性明确；图案涉及乐队/歌词/专辑等多项第三方IP，未核实授权，仅研究排版与色彩，不直接复制。"
+    },
+    {
+      "id": "XHS7-001",
+      "theme": "印象笔触／干擦叠色／冷暖色岛／不规则花面",
+      "brand": "品牌未核实低帮帆布鞋｜从前慢姐姐 印象式春色",
+      "palette": "观察：青绿与深蓝构成连续冷色底，黄与赭红形成不规则暖色岛，白色干擦斑点和帆布纹理从色层中透出；鞋头胶壳与中底主要仍为白色。",
+      "motifs": "观察：以擦刷、叠色、零碎花形和颗粒笔触组织画面，没有一个被勾线圈出的主角。作者自述受梵高和马蒂斯启发、使用丙烯；不将鞋眼的圆环误认成孔雀羽毛眼。",
+      "layout": "观察：色层连续包覆侧身、鞋眼片与鞋舌，冷底横向铺开，暖色块偏置而非对称排列；在紧密金属鞋眼周围留出可辨结构，另一侧以较大黄块与暗红花形形成疏密对照。白胶头和底墙为画面边框。",
+      "migration": "新创作建议（非来源事实）：偏置色岛与干擦露底。改变色岛数目、倾斜与重心，保留冷暖不均衡而非平均撒点；改为同灰绿明度层级或沙色单色系，让露底率替代多颜色；从印象春色转为石壁或潮汐抽象，使用不同笔触尺度与留白走向。约束：不临摹具体画家作品；不把平面肌理生成成裂皮/新材料。耐洗未知。 必须根据目标原鞋材质/裁片/Logo保护清单适配；不适配时拒绝或重选，不把宽幅设计硬缩成小符号。 可具象：原创水波、叶影、云纹等可融入干擦色层，也可保留纯绘画色岛，不强制添加主角。",
+      "source": {
+        "author": "从前慢姐姐",
+        "url": "https://www.xiaohongshu.com/explore/69a91286000000001b017602",
+        "date": "03-05",
+        "rights": "作者明确自绘且回应丙烯材料；艺术家灵感不等于授权或可复制图案，只借鉴色层方法。鞋品牌未确认。"
+      },
+      "images": [
+        {
+          "path": "images/XHS7-001.webp",
+          "sha256": "4dc1cdaf42a055a9f28a76ae8d2241dc9d99ebfd096b6664fbad2d3ba84002b3",
+          "width": 1080,
+          "height": 1440,
+          "bytes": 139870,
+          "usage": "source_reference_display_only"
+        },
+        {
+          "path": "images/XHS7-001b.webp",
+          "sha256": "443ddcebf705181873d56f986e41b8310db76163d2dd75add02427139f9efc71",
+          "width": 1080,
+          "height": 1440,
+          "bytes": 131942,
+          "usage": "source_reference_display_only"
+        }
+      ],
+      "original_migration": "建议：保留“冷底统一＋偏置暖色岛＋干擦露底”的画面关系，在可画帆布裁片上分层实验，用自己的花形和笔触而非描摹作者作品。标识、金属鞋眼与原车线设保护区，边缘飞色不是应复制的设计；白胶壳和底墙按本鞋授权范围处理。彩色鞋舌仅在允许区域实施，配现货单色鞋带。丙烯配方、厚度和帆布弯折牢度未知，作者不掉色说法不等同测试通过。",
+      "method": {
+        "id": "offset_scumble_islands",
+        "name": "偏置色岛与干擦露底",
+        "status": "new_method_proposal_not_generated_asset",
+        "source_image_usage": "analysis_and_display_only_never_generation_structure_input",
+        "source_artwork_usage": "research_only_no_direct_reproduction",
+        "callable_scope": "generic_relations_only_after_target_region_and_rights_gates",
+        "relational_invariants": [
+          "底色连续性与偏置重色岛",
+          "粗刷边缘与露底颗粒"
+        ],
+        "new_element_primitives": [
+          "不规则偏置色岛",
+          "干擦断笔",
+          "局部薄雾过渡"
+        ],
+        "variant_axes": [
+          {
+            "id": "offset_scumble_islands_axis_1",
+            "instruction": "改变色岛数目、倾斜与重心，保留冷暖不均衡而非平均撒点"
+          },
+          {
+            "id": "offset_scumble_islands_axis_2",
+            "instruction": "改为同灰绿明度层级或沙色单色系，让露底率替代多颜色"
+          },
+          {
+            "id": "offset_scumble_islands_axis_3",
+            "instruction": "从印象春色转为石壁或潮汐抽象，使用不同笔触尺度与留白走向"
+          }
+        ],
+        "eligible_target_regions": [
+          "允许薄涂的帆布平片",
+          "可擦印皮面"
+        ],
+        "protected_targets": [
+          "original_shoe_geometry",
+          "logo_pixels",
+          "seams",
+          "mesh_without_permission",
+          "tongue_branding",
+          "unapproved_sole_regions"
+        ],
+        "hard_exclusions": "不临摹具体画家作品；不把平面肌理生成成裂皮/新材料。耐洗未知。",
+        "requires_new_authored_geometry": true,
+        "recolor_only_is_insufficient": true,
+        "must_not_claim_ip_clearance": true,
+        "production_release": "requires_actual_material_and_durability_test",
+        "symbol_pattern_options": "可具象：原创水波、叶影、云纹等可融入干擦色层，也可保留纯绘画色岛，不强制添加主角。"
+      },
+      "source_notes": "来源作者：从前慢姐姐\n标题：对，就是这双鞋子我画的🎨\n来源日期（按页面原样）：03-05\nhttps://www.xiaohongshu.com/explore/69a91286000000001b017602\n来源核验：九图帖查看，保存两张真实侧面图并本地核图，均1080×1440。相对视角可见不同色块，但不由此认定完整左右对应；鞋带拆除状态不是穿着方案。\n权利边界：作者明确自绘且回应丙烯材料；艺术家灵感不等于授权或可复制图案，只借鉴色层方法。鞋品牌未确认。"
+    },
+    {
+      "id": "XHS7-002",
+      "theme": "凤凰尾羽提炼／纵向曲线／强色与米底／左右差异",
+      "brand": "Converse 高帮帆布鞋｜尔朵云 凤凰尾羽自由涂鸦",
+      "palette": "观察：原米色帆布和白胶头保留，荧光感粉红、橙黄、青绿与深蓝线形成高纯度局部对比；双鞋同一色组但分配不同，白鞋带是平静中轴。",
+      "motifs": "观察：作者称以凤凰尾羽为灵感。鞋舌上可见长形鳞片状主轴及两侧火焰/羽丝长曲线；另一侧有旋转小花和叶状色块。不是画一只完整凤凰，而是放大尾羽的组织与弯曲节奏。",
+      "layout": "观察：细长主轴沿鞋舌从前端延伸至上端，彩色羽丝向两侧散开；前掌和鞋眼片用强色衔接，靠鞋口大块米色留白。双鞋内侧一边简疏、一边在原圆标周围较密，依靠同色组统一，而非强制镜像复制。",
+      "migration": "新创作建议（非来源事实）：主轴与两翼伸展。从尾羽组织抽出主轴/侧枝，变更分叉角度、长短节奏和方向；用单色系深浅区分主轴与侧枝，少量亮色只放转折；转成流线、风向、叶脉抽象而非同一凤凰变色；不画原鳞纹/火焰形组合。约束：必须考虑鞋带遮挡，不延伸/重绘原圆标为放射纹；原作完整纹样不能复制。 必须根据目标原鞋材质/裁片/Logo保护清单适配；不适配时拒绝或重选，不把宽幅设计硬缩成小符号。 可具象：从零绘制羽叶、飞鸟、火焰或风向符号；传统题材本身不是原作图样授权，须新画轮廓与组织。",
+      "source": {
+        "author": "尔朵云",
+        "url": "https://www.xiaohongshu.com/explore/6a117c0d000000003701d6f0",
+        "date": "编辑于07-15（评论自05-23起）",
+        "rights": "作者自述原创自绘，未核实商业授权；研究尾羽抽象与裁片布局，不复制完整图案。"
+      },
+      "images": [
+        {
+          "path": "images/XHS7-002c.webp",
+          "sha256": "7556b4845445b515f16d1ffc2d114d93612b9bee29c9f8fe28ef51e9fb7f57eb",
+          "width": 1080,
+          "height": 1440,
+          "bytes": 181044,
+          "usage": "source_reference_display_only"
+        },
+        {
+          "path": "images/XHS7-002b.webp",
+          "sha256": "676997f5fa3e98597dd6d7ae4c6263e291173d855697a1a8ad9f6ec4fcc745fb",
+          "width": 1080,
+          "height": 1440,
+          "bytes": 360290,
+          "usage": "source_reference_display_only"
+        }
+      ],
+      "original_migration": "建议：借鉴“细长题材结构扩展为纵向主轴＋两翼曲线＋强色前掌/上部留白”，创作自有尾羽或抽象火焰，不复制作者纹样。先在鞋舌及相邻允许裁片映射同一曲线，考虑鞋带遮挡；所有原标完整保护，不照搬围绕原圆标形成衍生放射标识的做法。现货白色鞋带可保留。作者称丙烯配纺织媒介剂与喷雾，实际配方/纺织弯折/洗涤未验证，不能据此承诺防水耐洗。",
+      "method": {
+        "id": "axial_branch_sweep",
+        "name": "主轴与两翼伸展",
+        "status": "new_method_proposal_not_generated_asset",
+        "source_image_usage": "analysis_and_display_only_never_generation_structure_input",
+        "source_artwork_usage": "research_only_no_direct_reproduction",
+        "callable_scope": "generic_relations_only_after_target_region_and_rights_gates",
+        "relational_invariants": [
+          "纵向主轴与两翼曲线",
+          "前密后疏或上下留白"
+        ],
+        "new_element_primitives": [
+          "分岔流线",
+          "长短侧枝",
+          "局部色块转折"
+        ],
+        "variant_axes": [
+          {
+            "id": "axial_branch_sweep_axis_1",
+            "instruction": "从尾羽组织抽出主轴/侧枝，变更分叉角度、长短节奏和方向"
+          },
+          {
+            "id": "axial_branch_sweep_axis_2",
+            "instruction": "用单色系深浅区分主轴与侧枝，少量亮色只放转折"
+          },
+          {
+            "id": "axial_branch_sweep_axis_3",
+            "instruction": "转成流线、风向、叶脉抽象而非同一凤凰变色；不画原鳞纹/火焰形组合"
+          }
+        ],
+        "eligible_target_regions": [
+          "可画长鞋舌且避开标识",
+          "连续允许的长侧片"
+        ],
+        "protected_targets": [
+          "original_shoe_geometry",
+          "logo_pixels",
+          "seams",
+          "mesh_without_permission",
+          "tongue_branding",
+          "unapproved_sole_regions"
+        ],
+        "hard_exclusions": "必须考虑鞋带遮挡，不延伸/重绘原圆标为放射纹；原作完整纹样不能复制。",
+        "requires_new_authored_geometry": true,
+        "recolor_only_is_insufficient": true,
+        "must_not_claim_ip_clearance": true,
+        "production_release": "requires_actual_material_and_durability_test",
+        "symbol_pattern_options": "可具象：从零绘制羽叶、飞鸟、火焰或风向符号；传统题材本身不是原作图样授权，须新画轮廓与组织。"
+      },
+      "source_notes": "来源作者：尔朵云\n标题：画画日常｜穿上自己手绘涂鸦匡威鞋\n来源日期（按页面原样）：编辑于07-15（评论自05-23起）\nhttps://www.xiaohongshu.com/explore/6a117c0d000000003701d6f0\n来源核验：12张帖实际查看，下载三张原生实物图并核查，主表选上脚整体及展开鞋舌细节两张1080×1440；鞋舌实物结构不变，仅在拍照时展开。文案先称无草稿又推荐先打草稿，不将其作为可靠工序记录。\n权利边界：作者自述原创自绘，未核实商业授权；研究尾羽抽象与裁片布局，不复制完整图案。"
+    },
+    {
+      "id": "XHS7-003",
+      "theme": "分区迷彩／图案与纯色交替／低饱和工装",
+      "brand": "NIKE Air Force 1｜洋瑜球鞋创绘 分区迷彩旧鞋改造",
+      "palette": "观察：橄榄绿、黑、灰绿和棕灰构成低饱和迷彩；鞋眼片为单一橄榄绿，侧腰浅灰绿，白色鞋头、白带、原白侧标和白中底提供大面积休止。浅绿外底在改造前已存在，不把它误计新染色。",
+      "motifs": "观察：迷彩不是均匀斑点，而是狭长曲折、尖尾与不规则块面相嵌。前围与后侧多色斑带互相呼应，鞋眼片及侧腰用纯色作对照；后跟另有白色SMG风格字标，不属于通用迷彩。",
+      "layout": "观察：前围/后侧两个图案区以纯色腰片和白色原侧标隔开；黑色块控制最强对比，长条形斑带顺鞋身横向伸展，局部竖向上行至鞋口。图案依裁片结束，而不是连续覆满全鞋。",
+      "migration": "新创作建议（非来源事实）：双纹区与纯色缓冲。先固定两个密纹区和一个/两个纯色区，再从零生成非SMG斑块边界；同色系低对比或一深一浅，不沿用原迷彩色块分布；由迷彩转为切纸、矿纹或云团，改变轮廓语言/重复尺度，而非换色复制。约束：原SMG/艺人关联展示仅研究；禁止SMG字样、原有斑纹精确排列或联名宣传。 必须根据目标原鞋材质/裁片/Logo保护清单适配；不适配时拒绝或重选，不把宽幅设计硬缩成小符号。 可具象：自创大斑纹、短菱形、碎石或植物轮廓重复纹，与纯色区交替；不可沿用来源SMG图样/文字。",
+      "source": {
+        "author": "洋瑜球鞋创绘",
+        "url": "https://www.xiaohongshu.com/explore/67a5cc0d000000001701e1bd",
+        "date": "编辑于2025-06-18（评论自2025-02起）",
+        "rights": "制作者公开改造前后对比，实际改造证据明确。SMG/艺人关联未核实授权，研究区块组织不复制其具体图案、字标或宣传联名。"
+      },
+      "images": [
+        {
+          "path": "images/XHS7-003.webp",
+          "sha256": "b7839a20ec44053b9ada3afe16c07a048a89ffa817fb9d7f023505120b3ca3df",
+          "width": 1080,
+          "height": 1440,
+          "bytes": 180806,
+          "usage": "source_reference_display_only"
+        }
+      ],
+      "original_migration": "建议：研究“两个迷彩图案区＋两处纯色缓冲＋白色结构锚点”的密度分配，绘制自有不规则斑块，不能临摹来源SMG迷彩或增添SMG字标。保留原品牌标识位置/轮廓/颜色、鞋底与鞋头透气孔；依据新鞋原裁片定边界，不改结构。前围高弯折区须先测试涂层，原作者日常穿着兜底承诺不代表已提供耐久报告。",
+      "method": {
+        "id": "pattern_solid_counterpoint",
+        "name": "双纹区与纯色缓冲",
+        "status": "new_method_proposal_not_generated_asset",
+        "source_image_usage": "analysis_and_display_only_never_generation_structure_input",
+        "source_artwork_usage": "research_only_no_direct_reproduction",
+        "callable_scope": "generic_relations_only_after_target_region_and_rights_gates",
+        "relational_invariants": [
+          "图案区与纯色区间隔",
+          "原品牌作为保护锚点而非设计元素"
+        ],
+        "new_element_primitives": [
+          "自有分叉不规则块",
+          "间隔纯色片",
+          "低频小斑与大块对比"
+        ],
+        "variant_axes": [
+          {
+            "id": "pattern_solid_counterpoint_axis_1",
+            "instruction": "先固定两个密纹区和一个/两个纯色区，再从零生成非SMG斑块边界"
+          },
+          {
+            "id": "pattern_solid_counterpoint_axis_2",
+            "instruction": "同色系低对比或一深一浅，不沿用原迷彩色块分布"
+          },
+          {
+            "id": "pattern_solid_counterpoint_axis_3",
+            "instruction": "由迷彩转为切纸、矿纹或云团，改变轮廓语言/重复尺度，而非换色复制"
+          }
+        ],
+        "eligible_target_regions": [
+          "两个相隔可画裁片",
+          "中间可画纯色缓冲片"
+        ],
+        "protected_targets": [
+          "original_shoe_geometry",
+          "logo_pixels",
+          "seams",
+          "mesh_without_permission",
+          "tongue_branding",
+          "unapproved_sole_regions"
+        ],
+        "hard_exclusions": "原SMG/艺人关联展示仅研究；禁止SMG字样、原有斑纹精确排列或联名宣传。",
+        "requires_new_authored_geometry": true,
+        "recolor_only_is_insufficient": true,
+        "must_not_claim_ip_clearance": true,
+        "production_release": "requires_actual_material_and_durability_test",
+        "symbol_pattern_options": "可具象：自创大斑纹、短菱形、碎石或植物轮廓重复纹，与纯色区交替；不可沿用来源SMG图样/文字。"
+      },
+      "source_notes": "来源作者：洋瑜球鞋创绘\n标题：改造jj 林俊杰 smg风格涂鸦迷彩 |旧鞋改造\n来源日期（按页面原样）：编辑于2025-06-18（评论自2025-02起）\nhttps://www.xiaohongshu.com/explore/67a5cc0d000000001701e1bd\n来源核验：八图帖，原生前后对比实物图1080×1440，已本地核图；不把原浅绿外底写成新增改色。历史方法参考，非2027趋势预测。\n权利边界：制作者公开改造前后对比，实际改造证据明确。SMG/艺人关联未核实授权，研究区块组织不复制其具体图案、字标或宣传联名。"
+    },
+    {
+      "id": "XHS7-004",
+      "theme": "书法肌理／撕纸错视／原棋盘保留／古纸色",
+      "brand": "Vans Classic Slip-on｜阿鲸 赤壁赋书法（2022历史参考）",
+      "palette": "观察：黑白棋盘为原有主体，书写区域呈旧纸般米黄、深棕烧边及黑字，少量红色印章式方形作点睛；白中底与鞋口浅色边保持整洁。",
+      "motifs": "观察：成行手写汉字与棋盘格互相交错，边界用不规则焦边/撕纸视觉模拟两层材料。作者称赤壁赋和火烧感，照片没有证明真实烧鞋或真实叠贴纸层。文字不逐字辨读补全。",
+      "layout": "观察：一体鞋面上棋盘保留为贯穿中区的斜向不规则带，书法区域从鞋口与前端两侧包入；左右边界不相同但共用棋盘/旧纸/黑字三层系统。整片密文字与规则棋格形成对比，不是单个汉字点缀。",
+      "migration": "新创作建议（非来源事实）：文本肌理与撕纸窗口。保留原鞋既有图案作背景，从零设计不规则窗口与边缘，不能擅加棋盘；用自写/用户有权文字形成疏密字组，换纸感明度和偏置比例；转为现代水墨块、建筑标记或手账拼贴错视；不临摹该书法字形/红章/烧边排列。约束：公共领域文章不代表他人的书法图形可复制；保持原材料，错视不是割开鞋面。 必须根据目标原鞋材质/裁片/Logo保护清单适配；不适配时拒绝或重选，不把宽幅设计硬缩成小符号。 可具象：自写合法内容的字组、原创回纹/格纹或自有印记；不得临摹特定书法作品或仿品牌章。",
+      "source": {
+        "author": "阿鲸🐋",
+        "url": "https://www.xiaohongshu.com/explore/62b9c49e000000000400b9ae",
+        "date": "编辑于2022-06-29",
+        "rights": "作者承认灵感来自黑子🌈，不是无源首创；不能由古文年代推定具体书法、设计、照片或商标授权。只研究构图与错视边界。"
+      },
+      "images": [
+        {
+          "path": "images/XHS7-004.webp",
+          "sha256": "023ab83feade040c1ed79b0e4e8712d78c03224075bd953284804ddf5b570807",
+          "width": 1080,
+          "height": 1440,
+          "bytes": 338570,
+          "usage": "source_reference_display_only"
+        }
+      ],
+      "original_migration": "建议：研究“既有规则图案＋不规则旧纸窗口＋文字肌理”的层叠方法，在允许鞋面区域用绘画模拟旧纸和焦边，绝不以火烧鞋面实现。原品牌标识和鞋底保护，保留可识别原棋盘区域，不擅改结构。文字用自写内容或核实权利的古典文本与自有书写，不能照抄他人书法字形/印章/版式；先规划留白再写，避免作者也提到的过满。纺织颜料耐久仅作者说法，仍须打样测试。",
+      "method": {
+        "id": "textured_window_overlay",
+        "name": "文本肌理与撕纸窗口",
+        "status": "new_method_proposal_not_generated_asset",
+        "source_image_usage": "analysis_and_display_only_never_generation_structure_input",
+        "source_artwork_usage": "research_only_no_direct_reproduction",
+        "callable_scope": "generic_relations_only_after_target_region_and_rights_gates",
+        "relational_invariants": [
+          "既有背景与新窗口的互补",
+          "字行密度与不规则边界"
+        ],
+        "new_element_primitives": [
+          "原创文字肌理",
+          "偏置错视窗口",
+          "窄幅边缘阴影"
+        ],
+        "variant_axes": [
+          {
+            "id": "textured_window_overlay_axis_1",
+            "instruction": "保留原鞋既有图案作背景，从零设计不规则窗口与边缘，不能擅加棋盘"
+          },
+          {
+            "id": "textured_window_overlay_axis_2",
+            "instruction": "用自写/用户有权文字形成疏密字组，换纸感明度和偏置比例"
+          },
+          {
+            "id": "textured_window_overlay_axis_3",
+            "instruction": "转为现代水墨块、建筑标记或手账拼贴错视；不临摹该书法字形/红章/烧边排列"
+          }
+        ],
+        "eligible_target_regions": [
+          "可画大平片",
+          "原有纹样允许保持的对照区"
+        ],
+        "protected_targets": [
+          "original_shoe_geometry",
+          "logo_pixels",
+          "seams",
+          "mesh_without_permission",
+          "tongue_branding",
+          "unapproved_sole_regions"
+        ],
+        "hard_exclusions": "公共领域文章不代表他人的书法图形可复制；保持原材料，错视不是割开鞋面。",
+        "requires_new_authored_geometry": true,
+        "recolor_only_is_insufficient": true,
+        "must_not_claim_ip_clearance": true,
+        "production_release": "requires_actual_material_and_durability_test",
+        "symbol_pattern_options": "可具象：自写合法内容的字组、原创回纹/格纹或自有印记；不得临摹特定书法作品或仿品牌章。"
+      },
+      "source_notes": "来源作者：阿鲸🐋\n标题：新中式Vans之《赤壁赋》含教程\n来源日期（按页面原样）：编辑于2022-06-29\nhttps://www.xiaohongshu.com/explore/62b9c49e000000000400b9ae\n来源核验：七图实物帖实际查看，原图1080×1440已核查；作者明确纺织颜料、自行书写并承认过满。2022历史方法，不包装为2027新品/趋势。\n权利边界：作者承认灵感来自黑子🌈，不是无源首创；不能由古文年代推定具体书法、设计、照片或商标授权。只研究构图与错视边界。"
+    },
+    {
+      "id": "XHS7-005",
+      "theme": "二维漫画／有限色阶／裁片描边／高光阴影",
+      "brand": "NIKE AF1 40周年绿色低帮｜阿鲸 二维漫画描边（2022）",
+      "palette": "观察：原鞋奶油白与深绿侧标作为基础，新增薄荷绿前围/鞋眼等色块，黑线和少量深绿阴影片、白亮线制造手绘动画感。色数少，靠明暗层级而非彩虹色产生变化。",
+      "motifs": "观察：粗黑轮廓线、短弧阴影、白色高光和底缘短竖线，让实物看似二维插画。小侧标与原大标均在原位置；鞋带也被描边，图片中金色鞋带扣是现物结构而非新增图案。",
+      "layout": "观察：轮廓线主要沿裁片边界，片内阴影小弧线顺鞋体转折；前围大浅绿面、白鞋头和白腰片交替，深绿原标为中心重色。线条不是每处同粗同密，前掌大弧与后腰小折线形成节奏。",
+      "migration": "新创作建议（非来源事实）：真实裁片二维语言。依据目标鞋自己的裁片建立断续粗细线，不移植AF1轮廓；同色系三阶控制明暗，再单独改变线宽/疏密/光向；转为铅笔速写、双色漫画或扁平海报，不能所有边都等粗描黑或添加人物贴纸。约束：不改变鞋型/孔洞/缝线/Logo；具体原图配色和线稿不复制，不把二维效果误称生产已验收。 必须根据目标原鞋材质/裁片/Logo保护清单适配；不适配时拒绝或重选，不把宽幅设计硬缩成小符号。 可具象：原创气泡、速度线或自有短字可与漫画裁片语言整合，非必须；不要拿已知漫画角色替代设计。",
+      "source": {
+        "author": "阿鲸🐋",
+        "url": "https://www.xiaohongshu.com/explore/63528d0e000000001700ee75",
+        "date": "编辑于2022-10-23",
+        "rights": "作者制作自述及改前/改后实物证据明确，品牌授权未核实。研究二维视觉方法，不直接复制完整描边地图或宣传官方联名。"
+      },
+      "images": [
+        {
+          "path": "images/XHS7-005b.webp",
+          "sha256": "45e64d710ec183953b147425b23456fc66dd18f0c130832a336ea7fc1cb8bc31",
+          "width": 1440,
+          "height": 1080,
+          "bytes": 321166,
+          "usage": "source_reference_display_only"
+        },
+        {
+          "path": "images/XHS7-005.webp",
+          "sha256": "b035842ac4d94f61b9fbdc9001d1b76dcda5adb7babcdffdf81b12d017635dd3",
+          "width": 1080,
+          "height": 1295,
+          "bytes": 298472,
+          "usage": "source_reference_display_only"
+        }
+      ],
+      "original_migration": "建议：提取“原裁片描边＋有限阴影笔触＋浅中深三档色”的二维化方法，不重新设计鞋型。原Logo完全保护；若用户允许描边也只在既有边界内确定性处理，不让生成工具重建标识。原孔位、车线和材质保留，片内黑线不冒充新缝线；鞋带用现货单色，来源手绘鞋带不直接照搬。底墙仅在本鞋授权区域与材料测试通过后处理。作者Angelus及防水说法不等于已验证弯折、磨损和耐洗。",
+      "method": {
+        "id": "panel_comic_linework",
+        "name": "真实裁片二维语言",
+        "status": "new_method_proposal_not_generated_asset",
+        "source_image_usage": "analysis_and_display_only_never_generation_structure_input",
+        "source_artwork_usage": "research_only_no_direct_reproduction",
+        "callable_scope": "generic_relations_only_after_target_region_and_rights_gates",
+        "relational_invariants": [
+          "实际裁片轮廓与内侧短弧",
+          "有限色阶与线密度"
+        ],
+        "new_element_primitives": [
+          "裁片内短弧阴影",
+          "断续强调线",
+          "非结构性高光短笔"
+        ],
+        "variant_axes": [
+          {
+            "id": "panel_comic_linework_axis_1",
+            "instruction": "依据目标鞋自己的裁片建立断续粗细线，不移植AF1轮廓"
+          },
+          {
+            "id": "panel_comic_linework_axis_2",
+            "instruction": "同色系三阶控制明暗，再单独改变线宽/疏密/光向"
+          },
+          {
+            "id": "panel_comic_linework_axis_3",
+            "instruction": "转为铅笔速写、双色漫画或扁平海报，不能所有边都等粗描黑或添加人物贴纸"
+          }
+        ],
+        "eligible_target_regions": [
+          "允许上色的实体皮片",
+          "不覆盖缝线和孔洞的边界内侧"
+        ],
+        "protected_targets": [
+          "original_shoe_geometry",
+          "logo_pixels",
+          "seams",
+          "mesh_without_permission",
+          "tongue_branding",
+          "unapproved_sole_regions"
+        ],
+        "hard_exclusions": "不改变鞋型/孔洞/缝线/Logo；具体原图配色和线稿不复制，不把二维效果误称生产已验收。",
+        "requires_new_authored_geometry": true,
+        "recolor_only_is_insufficient": true,
+        "must_not_claim_ip_clearance": true,
+        "production_release": "requires_actual_material_and_durability_test",
+        "symbol_pattern_options": "可具象：原创气泡、速度线或自有短字可与漫画裁片语言整合，非必须；不要拿已知漫画角色替代设计。"
+      },
+      "source_notes": "来源作者：阿鲸🐋\n标题：球鞋实验室｜球鞋改造✨马卡龙二次元绿色～\n来源日期（按页面原样）：编辑于2022-10-23\nhttps://www.xiaohongshu.com/explore/63528d0e000000001700ee75\n来源核验：七图帖实物查看，原生上脚照1440×1080、改造对比1080×1295均本地核图。型号及Angelus颜料为来源自述；历史方法，不标2027趋势。\n权利边界：作者制作自述及改前/改后实物证据明确，品牌授权未核实。研究二维视觉方法，不直接复制完整描边地图或宣传官方联名。"
+    }
+  ],
+  "global_rules": {
+    "source_photos": "All source photos are display/analysis evidence, never the structural reference for a new user shoe.",
+    "original_shoe_authority": "Use only the current task locked original shoe for structure. Apply current material/region permissions; preserve original logos, seams, mesh and geometry.",
+    "novelty": "New geometry, layout, rhythm and color-role relationships; hue/style changes alone do not make an IP-derived copy acceptable.",
+    "runtime_integration": "Methods must affect actual design task creation, persistence, editing and prompt generation, not only reference cards. Preserve latest production controls.",
+    "rights": "No rights clearance is claimed for source artwork. Restricted identifiers/artwork excluded from generation; only non-identifying generic relations may inform independently authored proposals.",
+    "verification": "Nonpaid request-level tests can verify integration; not actual image or manufacturing acceptance.",
+    "symbol_and_pattern_policy": "Original figurative symbols, newly drawn generic patterns, self-authored lettering and verified licensed assets are allowed where appropriate. Do not force all designs abstract, remove all motifs or make them tiny. Specific source artwork and recognizable third-party IP remain excluded without verified applicable permission. No rights-clearance guarantee.",
+    "theme_scope": "Open-style methods must remain selectable without a holiday tag. Preserve existing holiday routes but do not filter these out when no holiday is selected."
+  },
+  "integration_acceptance": [
+    {
+      "id": "open_without_holiday",
+      "setup": "No holiday selected; eligible material and region selected",
+      "expected": "All compatible open-style methods remain reachable. Existing holiday behavior preserved separately."
+    },
+    {
+      "id": "method_changes_structure_of_design",
+      "setup": "Same locked original shoe, same allowed regions, same palette; choose broad_path_clusters vs pattern_solid_counterpoint",
+      "expected": "First plans a broad path with clusters; second plans separated pattern/solid regions. Different concrete layout, not only different method name."
+    },
+    {
+      "id": "palette_roles_not_recolor_copy",
+      "setup": "Same method; switch complementary to monochromatic",
+      "expected": "Lightness, area hierarchy and contrast roles adapt; geometry is independently authored; no copy of source layout or silhouettes."
+    },
+    {
+      "id": "symbol_optional_not_forced_abstract",
+      "setup": "Choose compatible original figurative symbol/pattern direction",
+      "expected": "Original coherent motif allowed at appropriate scale, not forced tiny or removed. If no motif requested, abstract method also remains available."
+    },
+    {
+      "id": "restricted_source_omitted",
+      "setup": "Pick source typographic/music or SMG research example",
+      "expected": "Only reviewed generic extracted method may be independently authored. No source image as generation input, no band names/lyrics/SMG marks or recognizable character silhouette sent as desired generated content."
+    },
+    {
+      "id": "material_gate",
+      "setup": "All visible regions are protected mesh or unapproved sole",
+      "expected": "No paint generation on protected areas; explain incompatibility/reselect rather than silently shrink broad pattern."
+    },
+    {
+      "id": "persistence_and_edit",
+      "setup": "Create two different drafts, save/reload/edit one",
+      "expected": "Each retains source IDs, method version, variant choice and correct target original. Editing one cannot overwrite the other."
+    },
+    {
+      "id": "multi_view_inheritance",
+      "setup": "Final approved master changed after local edits",
+      "expected": "Dependent views use final master and their corresponding original view; medial mode and logo/material protections remain unchanged."
+    },
+    {
+      "id": "asset_integrity",
+      "setup": "Load all14 photos and supplementary angles",
+      "expected": "Native dimensions/hash verified; source author/date/limitations visible; no broken placeholders."
+    }
+  ]
+}

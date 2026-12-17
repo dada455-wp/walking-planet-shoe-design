@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { workflow } from './helpers/design-workflow-fixture.mjs';
 import { readFileSync } from 'node:fs';
 import { planBatchUploads, originalViews, snapshotOriginals } from '../lib/design-views.ts';
+import {compileLockedLacingRules} from '../lib/sneaker-lacing-rules.ts';
 
 const photos = names => names.map(name => ({ name }));
 const named = ['左外侧.jpg', '左内侧.jpg', '双脚后跟.jpg', '整双鞋45度.jpg', '整双鞋俯视.jpg'];
@@ -31,6 +33,7 @@ test('four or five photos are accepted while invalid counts, duplicate views and
   assert.throws(() => planBatchUploads(photos(named.slice(0, 3))), /4 或 5 张/);
   assert.throws(() => planBatchUploads(photos([...named, 'extra.jpg'])), /4 或 5 张/);
   assert.throws(() => planBatchUploads(photos(named.slice(1))), /必须包含左外侧/);
+  assert.throws(() => planBatchUploads(photos([named[0], ...named.slice(2)])), /必须包含左内侧/);
   assert.throws(() => planBatchUploads(photos([named[0], '左外侧2.jpg', ...named.slice(2)])), /多张照片/);
   assert.throws(() => planBatchUploads(photos(['左外侧_左内侧.jpg', ...named.slice(1)])), /多个角度/);
   for (const name of ['右外侧.jpg', '右内侧.jpg', 'right_inner.jpg']) {
@@ -52,24 +55,43 @@ test('batch mapping does not mutate inputs or an existing draft reference snapsh
 test('manual design-direction controls and recovered direction overrides are removed', () => {
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(page, /DesignDirectionControls|setDirection|saved\.direction/);
-  assert.match(page, /款型方向=AI 根据上传原鞋/);
-  assert.match(page, /证据不足时采用中性表达/);
+  assert.doesNotMatch(page, /款型方向=AI 根据上传原鞋/);
+  assert.match(page, /原鞋证据：\$\{structureBrief\}/);
+  assert.doesNotMatch(page, /证据不足时采用中性表达/);
 });
 
-test('generation follows one automatic decision chain and material only defines surface boundaries', () => {
+test('automatic generation preserves per-shoe evidence and never promotes material choices to facts', async () => {
+  const materials = ['mesh', 'film', 'foam'];
+  const surfaces = ['forefoot', 'sidewall'];
+  const result = await workflow({ count: 2, materials, surfaces, baseEvidence: 'fixture observed dark-blue target', baseTone: 'other' });
+  assert.equal(result.calls.length, 2);
+  for (const [index, draft] of result.drafts.entries()) {
+    const hypothesis = draft.designHypothesis, call = result.calls[index];
+    assert.equal(draft.status, 'ready');
+    assert.equal(hypothesis.resources.find(resource => resource.id === 'base').description, 'fixture observed dark-blue target');
+    assert.deepEqual(hypothesis.resources.filter(resource => resource.kind === 'material-permission').map(resource => resource.id), materials.map(id => `material:${id}`));
+    assert.ok(hypothesis.resources.filter(resource => resource.kind === 'material-permission').every(resource => resource.evidence === 'permission-only'));
+    assert.ok(hypothesis.resources.filter(resource => resource.kind === 'region').every(resource => resource.evidence === 'needs-image-confirmation'));
+    assert.deepEqual(draft.designSurfaceIds, surfaces);
+    assert.equal(hypothesis.selected.composition, draft.compositionKey);
+    assert.equal(hypothesis.selected.visualForm, draft.visualFormKey);
+    assert.equal(hypothesis.consistency.scope, 'plan-only');
+    assert.equal(call.fields.styleDirective, draft.styleDirective);
+    assert.equal(call.prompt, call.outboundPrompt);
+    assert.ok(call.prompt.includes('fixture observed dark-blue target'));
+    assert.match(call.prompt, /材料许可与位置许可取交集，按原图逐层核对/);
+    assert.match(call.prompt, /材料选择不是识别、附着或耐折证明/);
+    assert.equal(call.fields.laceTreatment, 'original');
+    // The current original-action owner preserves every lace/closure system;
+    // it no longer repeats an old enumeration of particular closure types.
+    const originalLaces=JSON.parse(call.fields.laceEntityPlan);
+    assert.ok(originalLaces);
+    assert.ok(call.prompt.includes(compileLockedLacingRules({stage:'master',treatment:'original',plan:originalLaces})),'the complete canonical preserved-closure action must reach the actual request');
+    assert.match(call.prompt,/原速开系统与原导向件/);
+  }
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
-  const colors = readFileSync(new URL('../lib/color-dna.ts', import.meta.url), 'utf8');
-  assert.match(page, /任务顺序=材质边界→风格意义→构图→配色→辅助风格→可选细节→制作转译/);
-  assert.match(page, /主设计动作=/);
-  assert.match(page, /远看有记忆点，中距离有构图与颜色关系，近看细节来自真实结构/);
-  assert.match(page, /主风格=.*意义=/);
-  assert.match(colors, /配色用于表达风格意义/);
-  assert.match(page, /多风格真实融合/);
-  assert.match(page, /制作转译=/);
-  assert.match(page, /设计者确认材质=/);
   assert.doesNotMatch(page, /统一生成流程：1分析原始左外侧鞋型和材料/);
   assert.doesNotMatch(page, /materialCompatibleTechniques|directionPrompt\(direction\)|audienceCandidatesForDirection/);
-  assert.match(readFileSync(new URL('../app/api/design/route.ts', import.meta.url), 'utf8'), /quick-lace, cord lock, elastic speed-lace and dial-cable system exactly as uploaded/);
 });
 
 test('compact upload styles remain after the obsolete direction workspace is deleted', () => {
@@ -79,7 +101,9 @@ test('compact upload styles remain after the obsolete direction workspace is del
   assert.match(css, /article>button\{position:static/);
   assert.doesNotMatch(css, /sf-direction-/);
   assert.doesNotMatch(page, /鞋款设计工作区/);
-  assert.match(page, /AI 自动设计/);
+  assert.match(page, /补传其他角度或批量上传/);
+  assert.match(page, /uploadAngles\.slice\(1\).*renderOriginalSlot\(angle,index\+1\)/);
+  assert.match(page, /aria-label="设计工作流程"/);
   const removeBody = page.slice(page.indexOf('function remove(index:'), page.indexOf('async function loadLibrary'));
   assert.doesNotMatch(removeBody, /setWorkflowState|generationStarted\.current\s*=/);
 });

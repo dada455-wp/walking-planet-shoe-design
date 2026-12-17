@@ -1,0 +1,10 @@
+Browser-local segmentation model
+Model: Xenova/slimsam-77-uniform (quantized ONNX), Apache-2.0
+Official source: https://huggingface.co/Xenova/slimsam-77-uniform
+Original SlimSAM: https://github.com/czg1225/SlimSAM
+Runtime: @huggingface/transformers 3.8.1 and onnxruntime-web; respective license notices preserved in bundled runtime.
+Only image boundary proposals. No shoe anatomical/material classifier and no additional image-generation service.
+vision_encoder_quantized.onnx SHA256 cce23c7b2e5d4f330932738fb67ba518e04b0d99ccdd1cccd22a7da4e01f2971
+prompt_encoder_mask_decoder_quantized.onnx SHA256 cb90b279f549d2cab7fd6e20c38522438c65d84bdcca3d2a764cff7d857fdce2
+Distribution bytes were downloaded via hf-mirror.com after a direct network failure, then checked against official Hugging Face SHA256 values. Runtime fetches same-origin assets only.
+No modifications to the model weights.

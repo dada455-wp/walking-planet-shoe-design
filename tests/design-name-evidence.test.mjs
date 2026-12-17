@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {designNameColours,executedDesignNameMotifs} from '../lib/design-name-evidence.ts';
+test('naming main role outranks a larger retained ground without changing the palette',()=>{const p={structuredColors:[{role:'原底',name:'黑色',percent:70},{role:'主色',name:'蓝色',percent:25},{role:'强调色',name:'黄色',percent:5}]};const before=structuredClone(p);assert.deepEqual(designNameColours(p),['蓝色','黑色','黄色']);assert.deepEqual(p,before);});
+test('naming keeps role-free real colour order without reading a marketing title',()=>{assert.deepEqual(designNameColours({colors:'米白＋青蓝＋暖橙'}),['米白','青蓝','暖橙']);});
+const layer=instruction=>({medium:'surface',role:'primary',instruction});
+test('actual nonpixel named imagery is usable while a source example is not',()=>{assert.deepEqual(executedDesignNameMotifs([layer('主体采用原创纸鹤剪影，顺裁片转折；单源变体关系线索：主体为恐龙图样')]),['纸鹤']);assert.deepEqual(executedDesignNameMotifs([layer('图案为花朵纹样，局部高低密度')]),['花朵']);});
+test('unselected alternatives and bans never become a named concrete motif',()=>{for(const instruction of ['不要花朵图案','主体采用花朵或爱心图样','只从骷髅、刀片或拳套选择一种','参考观察：主体为恐龙图样','主形为完整像素剪影'])assert.deepEqual(executedDesignNameMotifs([layer(instruction)]),[]);});
+test('real pixel subjects remain available and unpainted original assets are not motifs',()=>{assert.deepEqual(executedDesignNameMotifs([{...layer(''),pixelSubject:{motif:'马'}},{medium:'original',role:'retained-anchor',instruction:'主体为狮子图案'}]),['马']);});
+test('negative naming language is not an affirmative manual title',async()=>{const {explicitDesignName}=await import('../lib/design-name-evidence.ts');assert.equal(explicitDesignName('不要取名为恐龙'),undefined);assert.equal(explicitDesignName('不要取名为恐龙，名字叫蓝骏逐风'),'蓝骏逐风');assert.equal(explicitDesignName('取名为“轻步同行”'),'轻步同行');});

@@ -1,0 +1,1278 @@
+{
+  "schemaVersion": "runtime-relationships-v420-1",
+  "sourceRegistry": "docs/reference-source-audit-v420.json",
+  "sourceScope": "N001–N171; 171 upload sources / 152 distinct SHA-256",
+  "representativeSourceCount": 45,
+  "evidenceMeaning": "rechecked-image means the original batch analyst viewed actual image pixels; synthesis checker did not personally re-view every source. observed is concise image description; interpretation and relationship are analysis, not author-intent or market proof.",
+  "usageConstraints": [
+    "Mechanism keys are existing-code retrieval tags, not closed templates or style/coverage quotas.",
+    "Do not weight by duplicate count, source count, number of views, or displayed base options.",
+    "Original materials, geometry, permissions and protection zones remain target-specific.",
+    "Observation does not authorize brand modification, production claims or unsafe physical changes."
+  ],
+  "relationships": [
+    {
+      "id": "N001",
+      "label": "暗底纹样由鞋带串联",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N001",
+      "sha256": "af7faa2ec680172697d157b36a506437bc86b7994b5b7794a8b01e919f367c35",
+      "libraryFileId": "libfile_4e1ed8c551e0819186b0b41115779599",
+      "reviewedViews": [
+        "原鞋单侧",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品后跟",
+        "鞋底"
+      ],
+      "observed": "暗色鞋头、侧片与后跟有分区重复纹样；鞋带参与同色关系。",
+      "interpretation": "分离部位可由色温与重复单元形成整体，不必加贯穿线。",
+      "relationship": "先找真实连续裁片，再定单元尺度与联动点；换鞋要重排。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "motif-field",
+        "carrier-pattern-inlay"
+      ]
+    },
+    {
+      "id": "N002",
+      "label": "线宽分工解释原裁片",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N002",
+      "sha256": "2f3e139c3bdd042ea599cb6105418389eeeb51b0ea58f8eb9a36b5c4e7730af8",
+      "libraryFileId": "libfile_f470f84eb5248191b7cb55067c3be255",
+      "reviewedViews": [
+        "原鞋单侧",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品后跟",
+        "包装与独立挂件"
+      ],
+      "observed": "浅色拼片与黑色原构件上有长轮廓、短排线和面心留白。",
+      "interpretation": "线条承担轮廓、体积及留白分工，数量不作美感判据。",
+      "relationship": "依真实边界分配长线和短笔组，不能全边等粗描线。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "structural-contour"
+      ]
+    },
+    {
+      "id": "N004",
+      "label": "主角与次级语境分层",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N004",
+      "sha256": "66cfae3a5c5021684518735fde6e6be8986fc02901376a1b94b564ca915c85a4",
+      "libraryFileId": "libfile_04fc4d0ef28c8191af97c3ff781f2ddc",
+      "reviewedViews": [
+        "原鞋单侧",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品后跟"
+      ],
+      "observed": "外侧大角色贴布视觉形统领细涂鸦，另一侧用黑形呼应。",
+      "interpretation": "一个主语可统领丰富小信息，另一侧不必照抄外侧。",
+      "relationship": "先核适合大形的非品牌平面，再定主角/语境/另一侧的尺度关系。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "hero-graphic-canvas",
+        "fore-rear-dialogue"
+      ]
+    },
+    {
+      "id": "N005",
+      "label": "立体双闭合与灰米表层",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N005",
+      "sha256": "7dc4563d1787e51f26cc7ffbb017824e462d570daa8c79ccf4026a50c44b5eba",
+      "libraryFileId": "libfile_4fcdbf3e8f208191981cf8ff341c197f",
+      "reviewedViews": [
+        "原鞋单侧",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品后跟",
+        "包装场景"
+      ],
+      "observed": "灰米鞋面、厚黑底和胶黄底缘之间，灰圆绳叠在米白扁带外；局部有磨蚀。",
+      "interpretation": "实体闭合可成为主角，表面色温与粗糙度支撑它。",
+      "relationship": "先确定完整路径、固定前提和遮挡，再用表面层统一，不能随机画几根绳。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "实体附件的采购规格、固定、摩擦、勾挂与穿着安全未验证。"
+      ],
+      "mechanismKeys": [
+        "material-finish-contrast",
+        "patina-layering",
+        "panel-architecture"
+      ]
+    },
+    {
+      "id": "N007",
+      "label": "原巨标不动也能组织周边",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N007",
+      "sha256": "d5ed25fe19560824ec5ffb89a67ae935f2cf61667cb893c63cfce82f2f53e5f8",
+      "libraryFileId": "libfile_e9c5a1a5e8808191957b599d0f8e72cd",
+      "reviewedViews": [
+        "原鞋单侧",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品后跟",
+        "鞋底"
+      ],
+      "observed": "原鞋已有巨大单侧黑标与浅色大面，新增动态小形位于其周边。",
+      "interpretation": "已有视觉重量可以主导新构图，变化少也可能关系明确。",
+      "relationship": "保持原锚，仅重排获准周边的距离、面积与反差，不必改标。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "logo-led-identity",
+        "minimal-precision",
+        "hero-graphic-canvas"
+      ]
+    },
+    {
+      "id": "N019",
+      "label": "原冷暖拼片延续手作故事",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N019",
+      "sha256": "e4efd0c0f6724e75802ebadbae38539c0b7afff915f4fa0fcae56611c723fbeb",
+      "libraryFileId": "libfile_698f92a7606c8191b37572f43ad25cad",
+      "reviewedViews": [
+        "定制前外侧",
+        "定制后外侧"
+      ],
+      "observed": "原有暖冷拼片与不同材质表观保留，新增图形集中在相应色块与边缘。",
+      "interpretation": "原配色和拼接就是叙事资源，不需先抹成白鞋。",
+      "relationship": "按已有裁片分配手作语义，再用共同底色和边缘节奏连接。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "panel-inlay",
+        "panel-architecture",
+        "carrier-pattern-inlay"
+      ]
+    },
+    {
+      "id": "N021",
+      "label": "弱色场包围原强锚",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N021",
+      "sha256": "7c5c5f097eb7170dd98d35cecffd901daa39ed78b1a14da3e2c5fadfaffdaf12",
+      "libraryFileId": "libfile_5a4829671f5c8191a96a6c7f23382f58",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "成品整双前45°",
+        "成品俯视",
+        "成品后跟"
+      ],
+      "observed": "奶油白厚底原有大黑标；淡粉灰雾与两端蝶影围绕它，内侧较疏。",
+      "interpretation": "低反差背景与两端小焦点可以包围强原生资产。",
+      "relationship": "原标保持也能成立；新形需在非品牌区原创并重算距离。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "logo-led-identity",
+        "fore-rear-dialogue",
+        "directional-gradient"
+      ]
+    },
+    {
+      "id": "N025",
+      "label": "低反差叶纹与单处附件",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N025",
+      "sha256": "f50a2733484732662afce5f69c965ed77e98e0035a9a46266d1467f7f93370a0",
+      "libraryFileId": "libfile_8debab93b80c8191b1cf011b14edd971",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "成品整双前45°",
+        "成品俯视",
+        "成品后跟",
+        "成品底面",
+        "独立圆形双面吊牌示意"
+      ],
+      "observed": "黑白原裁片中，浅面有低反差叶纹，橄榄色和小挂件集中成焦点。",
+      "interpretation": "纹理、原黑白骨架与实体小物能分担不同尺度。",
+      "relationship": "以原深浅分区决定纹理载体，将附件集中在有理由且可固定的节点。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "实体附件的采购规格、固定、摩擦、勾挂与穿着安全未验证。"
+      ],
+      "mechanismKeys": [
+        "motif-field",
+        "carrier-pattern-inlay",
+        "material-finish-contrast"
+      ]
+    },
+    {
+      "id": "N027",
+      "label": "丰富涂鸦依原黑白分工",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N027",
+      "sha256": "faf84be580755dfeb9ef6fb11ea32d02b395fe2ae3b876b1453fbf794899b101",
+      "libraryFileId": "libfile_7310ff5ee0448191a870adc77772a7d7",
+      "reviewedViews": [
+        "原鞋外侧两种货号图",
+        "成品外侧",
+        "成品内侧",
+        "成品整双前45°",
+        "成品后跟",
+        "成品底面"
+      ],
+      "observed": "黑白裁片上有多色字形、云状图形、链条与粗带；图形大小及内外密度不同。",
+      "interpretation": "多元素仍可因载体、尺度及观看距离分工而统一。",
+      "relationship": "允许背景/叙事/实体呼应组成依赖层，不把多层等价为无关堆叠。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "hero-graphic-canvas",
+        "panel-architecture",
+        "cross-panel-color-field"
+      ]
+    },
+    {
+      "id": "N029",
+      "label": "黑体量上的软纱与亮饰",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N029",
+      "sha256": "af5f593c99be053762a298d6abdbf53aee523e3169b3972e476a5581b970ec27",
+      "libraryFileId": "libfile_a35fa7f5f5b081919ebb5fbc48e68941",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "成品整双前45°",
+        "成品俯视",
+        "成品后跟",
+        "成品底面"
+      ],
+      "observed": "黑色厚底保留大体量，银亮条形、黑纱结及小饰件产生亮哑和软硬差。",
+      "interpretation": "色相少时，光泽和立体体积仍能提供丰富度。",
+      "relationship": "利用原材质与体量差安排实体主次，不能用多色配额替代触感关系。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "实体附件的采购规格、固定、摩擦、勾挂与穿着安全未验证。"
+      ],
+      "mechanismKeys": [
+        "material-finish-contrast",
+        "minimal-precision"
+      ]
+    },
+    {
+      "id": "N031",
+      "label": "侧墙基线组织上升色形",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N031",
+      "sha256": "b6648941913316a7d6ce3834938c0c2994ba13fb02ec80c4cca4619ab4c00f67",
+      "libraryFileId": "libfile_463b726275c88191906339ff1c159e53",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品双鞋俯视",
+        "成品双鞋后跟",
+        "成品单鞋底面"
+      ],
+      "observed": "奶油色浮雕鞋面和侧墙上，蓝紫形从低位连通带向上分支。",
+      "interpretation": "连续低位基线可组织多个上升形，原浮雕继续参与。",
+      "relationship": "只迁移连通/分支与留白关系，依据新鞋真实侧墙重定尺度。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "sidewall-story",
+        "gesture-spray",
+        "cross-panel-color-field"
+      ]
+    },
+    {
+      "id": "N032",
+      "label": "两鞋角色色场互相回应",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N032",
+      "sha256": "07235668b2e5215158066b9250316950f3a12f63d42447195b21e10f16212b89",
+      "libraryFileId": "libfile_9df8ae8fbde0819197f834444d6492e6",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品黄色鞋外侧",
+        "成品黄色鞋内侧",
+        "成品粉色鞋外侧",
+        "成品粉色鞋内侧",
+        "成品双鞋45°",
+        "成品双鞋后跟",
+        "成品单鞋底面"
+      ],
+      "observed": "一鞋黄、一鞋粉，大色场与微小表情和内侧互换色形成成对关系。",
+      "interpretation": "两鞋差异应由共同规则约束，而非随机分两个颜色。",
+      "relationship": "先定义L/R主辅角色及共同锚点，再按各自结构延续。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "实体附件的采购规格、固定、摩擦、勾挂与穿着安全未验证。"
+      ],
+      "mechanismKeys": [
+        "cross-panel-color-field",
+        "panel-architecture"
+      ]
+    },
+    {
+      "id": "N034",
+      "label": "一色跨平面与立体呼应",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N034",
+      "sha256": "cf8ebace21cc323130661cb4851171a856d4fa31de918545fc95f75b11390c9c",
+      "libraryFileId": "libfile_86e8fa52b3c0819198205a033e17681d",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品双鞋后跟"
+      ],
+      "observed": "绿白低帮上有橙色细圆绳与同色小符号，大片原色保留。",
+      "interpretation": "大尺度实体动作与小平面符号同色连接，可形成明确变化。",
+      "relationship": "现有大面并不排除局部动作；先核绳路与安静裁片的空间关系。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "minimal-precision",
+        "limited-surface-expression",
+        "fore-rear-dialogue"
+      ]
+    },
+    {
+      "id": "N041",
+      "label": "银色平面与白软结对照",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N041",
+      "sha256": "6e21463661317b233ee5fa96142ac6baa9010abf6d9843014a91e80fb0a9b751",
+      "libraryFileId": "libfile_a567fd4df2448191abeaa43f32c91976",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品后跟",
+        "包装场景"
+      ],
+      "observed": "低薄白鞋的部分侧面呈银亮，大白缎感带和蕾丝感带形成鞋背软体积。",
+      "interpretation": "硬亮平面与软透织物可替代鲜色或文字来建立识别。",
+      "relationship": "按原材料分区布置光感，再让单处立体量担任主角或辅助。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "实体附件的采购规格、固定、摩擦、勾挂与穿着安全未验证。"
+      ],
+      "mechanismKeys": [
+        "material-finish-contrast",
+        "minimal-precision"
+      ]
+    },
+    {
+      "id": "N042",
+      "label": "真实骨架转成线稿",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N042",
+      "sha256": "67f3c5a3dee17e27d4fc04be52fa2eacae89728ad427456fb110b3d329c3dd86",
+      "libraryFileId": "libfile_2c2086687f9c8191941b9af1b037ea61",
+      "reviewedViews": [
+        "原鞋候选外侧×5",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品俯视",
+        "成品后跟"
+      ],
+      "observed": "候选图展示多种原鞋；成品一套白覆片、黑网窗及细边线/短排线。",
+      "interpretation": "先分图底，再用线宽解释原骨架体积。",
+      "relationship": "真实构件决定线的位置；多原鞋候选不构成多个已适配结果。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "存在多款候选底鞋，不能确定全部已适配或同一结构基线。"
+      ],
+      "mechanismKeys": [
+        "structural-cage-lead",
+        "structural-contour",
+        "cage-window-underlay"
+      ]
+    },
+    {
+      "id": "N045",
+      "label": "原丰富配色统一漫画语法",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N045",
+      "sha256": "7b23fb846edf96c83af33022b42374dc5aff8862f82866fe5d88835b38a08479",
+      "libraryFileId": "libfile_9518b2bb5ab08191b2ea3640ca855eac",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品后跟"
+      ],
+      "observed": "原有黑交叉结构、酒红领口及黄后跟格保留；蓝红色片与黑轮廓、白短高光协作。",
+      "interpretation": "强底鞋配色可由一致渲染规则统一，无需角色IP。",
+      "relationship": "沿原裁片分配长短线和色块，保留网孔、品牌及内外结构差。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "structural-contour",
+        "panel-architecture"
+      ]
+    },
+    {
+      "id": "N051",
+      "label": "软色序与锐角留白",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N051",
+      "sha256": "b238f37278f5b722a06009fb50b10d66961c5c91389f44610f5fcc0df46ed01a",
+      "libraryFileId": "libfile_7066b67a36b481919c0dc8969bba3a13",
+      "reviewedViews": [
+        "原鞋候选多型号单侧",
+        "成品外侧",
+        "成品内侧",
+        "成对45°",
+        "成品后跟"
+      ],
+      "observed": "浅底厚底上前青蓝、中紫、后粉连续渐变，锐角白隙切开软场，鞋背/底部留白。",
+      "interpretation": "同一空间梯度与软硬边对照能组织跨裁片色彩。",
+      "relationship": "跨面续接一个色序，不让每片各自渐变；多候选基鞋须分别确认。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "存在多款候选底鞋，不能确定全部已适配或同一结构基线。"
+      ],
+      "mechanismKeys": [
+        "directional-gradient",
+        "cross-panel-color-field"
+      ]
+    },
+    {
+      "id": "N054",
+      "label": "单侧具象与低位风化",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N054",
+      "sha256": "84d1e73a23dc9cef88c025f0e849d984f67aae7ea36a070ec561e5f4601f9349",
+      "libraryFileId": "libfile_d04213b9aedc819187f5d3821f1553df",
+      "reviewedViews": [
+        "原鞋候选多型号单侧",
+        "成品外侧",
+        "成品内侧",
+        "成对45°",
+        "成品后跟",
+        "成品俯视"
+      ],
+      "observed": "黑织面外侧有大骨骼图形，褐金风化延至高侧墙；内侧较疏，鞋背仍黑。",
+      "interpretation": "复杂具象可凭主次、外内分工与低位重量成立。",
+      "relationship": "以原创主体和承托纹理重建尺度，不能把主题或品牌骨架照搬。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "hero-graphic-canvas",
+        "sidewall-story",
+        "patina-layering"
+      ]
+    },
+    {
+      "id": "N056",
+      "label": "镂空底孔承接色序",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N056",
+      "sha256": "d893b9a6447d4727bab551fd2509763344f9176ba2bd7f2dba3d6cba990f37a9",
+      "libraryFileId": "libfile_2262453e83a08191820474d50cb88d6e",
+      "reviewedViews": [
+        "原鞋单侧",
+        "成品外侧",
+        "成品内侧",
+        "成对45°",
+        "成品后跟"
+      ],
+      "observed": "白网鞋的原镂空厚底从前红向后紫排色，孔内暗影分开彩色单元。",
+      "interpretation": "原三维重复结构可直接成为主色场。",
+      "relationship": "让色序跟随真实前后方向和底孔节拍，上部只按主次呼应。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "sidewall-story",
+        "directional-gradient"
+      ]
+    },
+    {
+      "id": "N064",
+      "label": "实面到飞点的密度梯度",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N064",
+      "sha256": "9bb073c9355ff550b17271392455caf7d9c3394b309979dcf9241f0f5de3bb9e",
+      "libraryFileId": "libfile_4f15c71a701c8191890f52fc1d0a52ba",
+      "reviewedViews": [
+        "四款原鞋外侧示意",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品后跟",
+        "包装展示"
+      ],
+      "observed": "白鞋前端近实色红，向后变碎斑、细点和留白；两侧共享前密后疏走势。",
+      "interpretation": "方向可由粒度和覆盖梯度产生，不是均匀撒点。",
+      "relationship": "把实块/碎片/微点/空隙作为连续变化，在真实边界上控制包转。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "gesture-spray",
+        "directional-gradient",
+        "fore-rear-dialogue"
+      ]
+    },
+    {
+      "id": "N067",
+      "label": "原土黄连接仿补丁",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N067",
+      "sha256": "7c64a7b17c88ab101c1e828481ad50ccbe5b257905833f0060254df5e9711a6f",
+      "libraryFileId": "libfile_2637dec8d9908191be36ca92af63c72b",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品后跟",
+        "包装展示"
+      ],
+      "observed": "土黄原底上有蓝灰、锈棕、米色不齐块面及短针/叉针表观，鞋头孔区较净。",
+      "interpretation": "原底色能把冷暖碎块连成一个物件的时间层次。",
+      "relationship": "沿真实裁片布置仿补缀语义；图像不能证明真实换料或缝合。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "panel-inlay",
+        "panel-architecture",
+        "carrier-pattern-inlay"
+      ]
+    },
+    {
+      "id": "N070",
+      "label": "原重复骨架以柔色显影",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N070",
+      "sha256": "9df7b71a5f971ff37a701f13e822cf432b32f1e7359088dc7190b7ff58f6dd8d",
+      "libraryFileId": "libfile_e9c16b57d1f0819199b91a9cb87d9334",
+      "reviewedViews": [
+        "原鞋侧面",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品后跟"
+      ],
+      "observed": "全黑技术鞋的锯齿支撑片呈粉白渐变，黑网负形和黑底保持连续。",
+      "interpretation": "气质变化来自已有硬几何与柔色的对照。",
+      "relationship": "选择原重复单元作主形，细小呼应从属，不在别鞋造同款支架。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "structural-cage-lead",
+        "directional-gradient",
+        "minimal-precision"
+      ]
+    },
+    {
+      "id": "N079",
+      "label": "棕覆片与深网面分工",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N079",
+      "sha256": "e8300a21697fd13b4bc57dc55b47561ad6cd411e8f4384a485ef457b4e84c4c9",
+      "libraryFileId": "libfile_03d9f91bc22081918cd8d689c137d991",
+      "reviewedViews": [
+        "定制前侧面",
+        "定制后外侧",
+        "定制后内侧",
+        "双鞋45°",
+        "双鞋俯视",
+        "双鞋后跟",
+        "包装同框"
+      ],
+      "observed": "灰蓝绒感覆片变棕色云斑，深网仍为连续暗窗，细斜线随真实覆片展开。",
+      "interpretation": "材质对照和近明度色场可承载丰富纹理。",
+      "relationship": "按原材料分配粗细与旧化，不能把风格压成删线或全鞋刷脏。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "patina-layering",
+        "material-finish-contrast",
+        "panel-inlay"
+      ]
+    },
+    {
+      "id": "N082",
+      "label": "异色两鞋共用涂鸦语法",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N082",
+      "sha256": "7ec5be08cc7b8b6ca124a89d2f41b9eb58a893eb5cdcf7ccff23a800e8779de0",
+      "libraryFileId": "libfile_75cb7234d2808191a540b95af7e01597",
+      "reviewedViews": [
+        "定制前侧面",
+        "粉色鞋外侧",
+        "蓝色鞋外侧",
+        "粉色鞋内侧",
+        "双鞋45°",
+        "双鞋后跟",
+        "粉色外底",
+        "蓝色外底",
+        "双鞋后跟重复图"
+      ],
+      "observed": "粉与浅蓝两鞋共享手写线、不同尺度图标和白色间隔，左右图形非逐点一致。",
+      "interpretation": "配对来自共同画风与角色色，不要求图案完全相同。",
+      "relationship": "记录L/R色彩角色与共同线宽/密度规则；具体符号和原标外刷痕不复制。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "hero-graphic-canvas",
+        "cross-panel-color-field",
+        "motif-field"
+      ]
+    },
+    {
+      "id": "N083",
+      "label": "底孔节奏组织立体绳路",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N083",
+      "sha256": "6b27b36b5be321b50e47688d9dd393d78b8135892dea3150805a5a206d9cd645",
+      "libraryFileId": "libfile_e0ba990ee4f0819190a8a17e81fde120",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品后跟"
+      ],
+      "observed": "白织面与镂空厚底外有米白粗绳，前部短斜密、后部长斜，灰黑横擦退为背景。",
+      "interpretation": "原有视觉节点可组织3D路径，实体层与2D层承担不同尺度。",
+      "relationship": "在已验证固定条件下建立完整路径；底孔看似落点不等于可承力固定。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "实体附件的采购规格、固定、摩擦、勾挂与穿着安全未验证。"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "material-finish-contrast",
+        "sidewall-story"
+      ]
+    },
+    {
+      "id": "N085",
+      "label": "银亮大场与绒面留区",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N085",
+      "sha256": "2254b4219f7338df49ba84714e6d41593b31ee4ec77b3ced053fec9562dab694",
+      "libraryFileId": "libfile_0f0c5a1026348191b05c3fee7d2f18c3",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品俯视",
+        "成品后跟"
+      ],
+      "observed": "原浅绒包头和后下部仍可辨，平滑侧片连成银亮面，黑带与棕黑底压稳。",
+      "interpretation": "同明度家族以光泽、绒感和磨蚀密度形成层次。",
+      "relationship": "沿原材料边界分配表面处理，不凭银色表观认定换皮或金属工艺。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "material-finish-contrast",
+        "panel-inlay"
+      ]
+    },
+    {
+      "id": "N086",
+      "label": "金银主辅互换的成对秩序",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N086",
+      "sha256": "3c10162414e4b96dbb2b9a9b476bda4d1aaa0f358ab61797718e87a63605940e",
+      "libraryFileId": "libfile_2cba3affb74c819198788fd906aa038f",
+      "reviewedViews": [
+        "原鞋外侧",
+        "银色鞋外侧",
+        "金色鞋外侧",
+        "银色鞋内侧45°",
+        "金银双鞋45°",
+        "成品后跟"
+      ],
+      "observed": "一鞋银、一鞋金，小字/标识反用对方色；共同黑带、黑领口和前中底稳定。",
+      "interpretation": "大色互换与共同锚点可构成整双关系。",
+      "relationship": "将L/R主辅互换和共同保护区写成合同，不能后续自动同色镜像。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "cross-panel-color-field",
+        "material-finish-contrast",
+        "panel-architecture"
+      ]
+    },
+    {
+      "id": "N088",
+      "label": "宽带遮挡统领细结构",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N088",
+      "sha256": "e3131e9f5820dd77d5fd59608a0ae4b14ab908bc426893a05b443f3dfa3e6efc",
+      "libraryFileId": "libfile_1a3fa5c621908191af5144bc5f8e826d",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品后跟"
+      ],
+      "observed": "银黑复杂跑鞋外叠米灰宽带，前掌绕带、长对角线与后跟束带形成软结重心。",
+      "interpretation": "宽带的遮挡和结体体积不同于细绳，不能只归类加鞋带。",
+      "relationship": "完整实体路径先于表层喷点；接地、勾挂、穿脱和固定均须验证。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "实体附件的采购规格、固定、摩擦、勾挂与穿着安全未验证。"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "material-finish-contrast",
+        "patina-layering"
+      ]
+    },
+    {
+      "id": "N092",
+      "label": "环形高包边承担主色",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N092",
+      "sha256": "15a1b3fca7b19251a24767d3fae03d9a1f4341e436cb501d4160deae637a80d0",
+      "libraryFileId": "libfile_4285b406798c8191ad13695b7e0ed032",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "成品双鞋45°",
+        "成品后跟"
+      ],
+      "observed": "黑织面套脚鞋的高包边从鞋头至后跟整圈变粉，窄黑底边和黑鞋面托住轮廓。",
+      "interpretation": "大面积单色也可以是结构角色变化，不必补图案。",
+      "relationship": "真实环带直接作主场，覆盖由几何决定；不能扩大到接地底。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "sidewall-story",
+        "cross-panel-color-field",
+        "minimal-precision"
+      ]
+    },
+    {
+      "id": "N099",
+      "label": "亮骨架与暗网负形",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N099",
+      "sha256": "b3cfaeddcc7b4c2ac7c4d4885362fe48153e4e67dd4eac8ea4ea60c8c2a65039",
+      "libraryFileId": "libfile_60a38d0141f481919abf3e5397d35184",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "成对45°",
+        "成品后跟"
+      ],
+      "observed": "原黑技术鞋的锯齿覆片和部分后帮呈奶油白，网窗、带和底保持暗色。",
+      "interpretation": "隐藏骨架通过明暗换位变成第一读层。",
+      "relationship": "按真实拓扑显影，和N158暗骨架亮窗对照，不把其中一种定成通则。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "structural-cage-lead",
+        "cage-window-underlay"
+      ]
+    },
+    {
+      "id": "N112",
+      "label": "同骨架多方案的变量对照",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N112",
+      "sha256": "6e5aa61e98c5be48b55af88c5696a402a52ea41b0f5b991bb9df5d0e2e8b69b4",
+      "libraryFileId": "libfile_02b682a5570881918434cda1bd5b5326",
+      "reviewedViews": [
+        "六个侧面方案总览",
+        "左上角色粉白局部",
+        "右上粉白擦色局部",
+        "左中蓝白涂写局部",
+        "右中蓝黑橙分区局部",
+        "左下灰黑喷点局部",
+        "右下黑白动物主题局部"
+      ],
+      "observed": "六格侧面方案共用相近白面黑底骨架；粉白两格分别含小角色/文字与擦色双带。",
+      "interpretation": "同色组可由叙事、边缘和闭合关系产生不同方法。",
+      "relationship": "锁定共同骨架/色组比较关系；此拼图无前图，不是六次市场验证或控制实验。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "只有成品侧面拼图，无原鞋前图及完整多视角。"
+      ],
+      "mechanismKeys": [
+        "panel-architecture",
+        "hero-graphic-canvas",
+        "patina-layering"
+      ]
+    },
+    {
+      "id": "N114",
+      "label": "密集两侧与素色中轴",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N114",
+      "sha256": "d5bbe7c2e4f777c328b1d1622397d7eb1da15e53bd48bf7324d5d82b09360c73",
+      "libraryFileId": "libfile_d1855918d4348191917f3729484e39f2",
+      "reviewedViews": [
+        "定制前侧面",
+        "成品外侧",
+        "成品内侧",
+        "双鞋45°",
+        "双鞋俯视",
+        "双鞋后跟"
+      ],
+      "observed": "粉色套脚鞋两侧为深红小花群，俯视中轴留宽粉通道，后跟与大部底墙仍素色。",
+      "interpretation": "高密度单元可由位置、间距和留空通道建立秩序。",
+      "relationship": "决定群落边界与尺度后生成原创单元，不能用密度高直接判差。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "motif-field",
+        "carrier-pattern-inlay"
+      ]
+    },
+    {
+      "id": "N120",
+      "label": "原橙点连接彩色侧墙",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N120",
+      "sha256": "ed7603743d605f97bd87442a44f259ee485e78df24872de25d27532df0ba2c94",
+      "libraryFileId": "libfile_26c22a7808d88191ab787035eacffad4",
+      "reviewedViews": [
+        "定制前侧面",
+        "成品外侧",
+        "成品内侧",
+        "双鞋45°",
+        "双鞋俯视",
+        "双鞋后跟"
+      ],
+      "observed": "黑鞋原有橙色底部凸点，改后厚侧墙沿前后红橙黄绿蓝紫排色，上部仍黑。",
+      "interpretation": "原点色可成为新色场的衔接节点。",
+      "relationship": "连续色序限定在真实带面，孔与接地面保护；不是全鞋彩虹。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "sidewall-story",
+        "directional-gradient"
+      ]
+    },
+    {
+      "id": "N125",
+      "label": "色场、粗字与原高频纹理",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N125",
+      "sha256": "394dad2d95529ed4e9786562b15d82e7e61f7efbce3921fa79c17c8aedc43ac3",
+      "libraryFileId": "libfile_0a899ff2a64c81918eee6c555d9605f8",
+      "reviewedViews": [
+        "定制前外侧",
+        "定制后左右脚外侧",
+        "定制后内侧",
+        "双鞋45°",
+        "双鞋俯视",
+        "双鞋后跟"
+      ],
+      "observed": "原青绿浮雕网面保有密棱纹；改后前黄绿至后粉渐变，白粗字、星形和笔块分层。",
+      "interpretation": "丰富设计可由远观色场、中层图形和近看原纹理共存。",
+      "relationship": "允许有依赖的多层语法，不因原结构复杂就删掉叙事，也不平均强化每层。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "directional-gradient",
+        "hero-graphic-canvas",
+        "cross-panel-color-field"
+      ]
+    },
+    {
+      "id": "N128",
+      "label": "实体旧化与原银骨架",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N128",
+      "sha256": "a828e45c54c68c29ba79c1df22f4e71e631a471d7df8e5166f186764bf6c374a",
+      "libraryFileId": "libfile_1dc2182b51bc8191ab5ef0c0ecaa293c",
+      "reviewedViews": [
+        "定制前侧面",
+        "定制后外侧",
+        "定制后内侧",
+        "双鞋45°",
+        "双鞋俯视",
+        "双鞋后跟",
+        "包装同框"
+      ],
+      "observed": "粉灰表层贯穿复杂跑鞋，原银弧片仍可辨，前掌宽带结与网状底墙层形成实体量。",
+      "interpretation": "甜色、粗粝触感、银骨架和软结可以各担不同层次。",
+      "relationship": "实体层和表层要互相解释；图中网层固定及带子是否触地未确认。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "实体附件的采购规格、固定、摩擦、勾挂与穿着安全未验证。"
+      ],
+      "mechanismKeys": [
+        "patina-layering",
+        "material-finish-contrast",
+        "panel-architecture"
+      ]
+    },
+    {
+      "id": "N139",
+      "label": "原黄黑条间负形容纳信息",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N139",
+      "sha256": "5ac84a64f53a3b60639dd8c534e1096c4a50fcc87f7fa7bc2daac5f2b875c18a",
+      "libraryFileId": "libfile_64dbfdfcae4c8191bdbdef62f516f01e",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "双鞋45°",
+        "双鞋俯视",
+        "双鞋后跟"
+      ],
+      "observed": "黄色薄底原鞋已有黑交叉条带；灰银擦痕、编号和小字落在其间，原闭合保持。",
+      "interpretation": "既有色彩/标识切出的空隙可容纳信息，机能感不要求新绑带。",
+      "relationship": "先计算原图形与负形，再安排字级和密度，不凭风格添加附件。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "logo-led-identity",
+        "hero-graphic-canvas",
+        "structural-contour"
+      ]
+    },
+    {
+      "id": "N144",
+      "label": "花线随背景明度反色",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N144",
+      "sha256": "e399a5c947c7d7c5f74f162a79e3fec0c915059256273a31923b4dd5e796f1f9",
+      "libraryFileId": "libfile_eda0e97a65f881918d3f725095cfdda3",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "双鞋45°",
+        "双鞋后跟",
+        "外底"
+      ],
+      "observed": "奶白鞋前浅后酒红，前段红花线、后段浅粉花线沿侧面展开，鞋眼有亮饰件。",
+      "interpretation": "同一线描语法可随背景反色，并与实体同题元素呼应。",
+      "relationship": "保留关系、原创图形；固定色组可改变花线聚簇与渐变方向。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "实体附件的采购规格、固定、摩擦、勾挂与穿着安全未验证。"
+      ],
+      "mechanismKeys": [
+        "directional-gradient",
+        "motif-field",
+        "material-finish-contrast"
+      ]
+    },
+    {
+      "id": "N145",
+      "label": "前掌U形密度包转",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N145",
+      "sha256": "53f7bbd8d26bda43ac001cfc0987cbe65e96e66488c08dd5ba9da9b4d23c4c96",
+      "libraryFileId": "libfile_61413fca3ab481918562bf164dae69af",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "双鞋45°",
+        "双鞋俯视",
+        "双鞋后跟",
+        "外底",
+        "包装同框展示"
+      ],
+      "observed": "白套脚鞋前端青绿最密，向两侧后方碎化；俯视前掌环绕、中央留白，底面有疏点。",
+      "interpretation": "密度、颗粒尺度与三维包转联合产生动势。",
+      "relationship": "和N146只作色型变量对照；不把底面上色事实当作可照做的授权。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "gesture-spray",
+        "fore-rear-dialogue"
+      ]
+    },
+    {
+      "id": "N146",
+      "label": "少色仍有多级颗粒语法",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N146",
+      "sha256": "441e8baa199cd6a1f8e9a2a8adc4d98885ab7639ff78e9044103ffcc533dede6",
+      "libraryFileId": "libfile_adc0fc87fd9881918a9da27d384295d1",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "双鞋45°",
+        "双鞋俯视",
+        "双鞋后跟",
+        "外底",
+        "包装同框展示"
+      ],
+      "observed": "同类白套脚前端黑实块转长碎片和微点；上部/后跟大片白，构图与N145高度一致。",
+      "interpretation": "色数少不等于只有一种简单形式，黑白也有四级尺度。",
+      "relationship": "只改变色角色时不虚增机制数量；迁移包转/衰减，不复制斑点图。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "gesture-spray",
+        "fore-rear-dialogue",
+        "minimal-precision"
+      ]
+    },
+    {
+      "id": "N153",
+      "label": "浅织纹底场托黑字",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N153",
+      "sha256": "41e989933fecbfcae6cbf6b342573e0793c6ceca408e53903cd7e9dbc038a9d1",
+      "libraryFileId": "libfile_e010e48a8e5c8191b91a01163815d812",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "双鞋45°",
+        "双鞋后跟",
+        "底面"
+      ],
+      "observed": "灰针织上有淡粉青黄场、黑手写字与底壳散点；黑圆带和黄小件可见，无可确认独立新绑带。",
+      "interpretation": "淡彩背景、黑字形与小亮点有不同阅读层级。",
+      "relationship": "先匹配明度分工，针织表观不证明涂层透气/伸展安全。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "织物/网孔通透、伸展及涂层安全不能由画面证明。"
+      ],
+      "mechanismKeys": [
+        "cross-panel-color-field",
+        "hero-graphic-canvas",
+        "gesture-spray"
+      ]
+    },
+    {
+      "id": "N155",
+      "label": "暗针织承载多色字级",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N155",
+      "sha256": "f9271644a72a6b94d5db959a490b1d054d2ecb15586759eeccd365b9eb8bf698",
+      "libraryFileId": "libfile_b02f241b395c8191a45221c184570591",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "双鞋45°",
+        "双鞋后跟",
+        "包装合照"
+      ],
+      "observed": "黑针织大底上多色手写与符号有字号/疏密差，低纯度底壳色段承托，两侧非镜像。",
+      "interpretation": "多色多点可以凭字级与区域分工成立，不必强制减色删线。",
+      "relationship": "让原暗底、主字、细字与底壳各担角色；具体文本与组合不可照抄。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "织物/网孔通透、伸展及涂层安全不能由画面证明。"
+      ],
+      "mechanismKeys": [
+        "hero-graphic-canvas",
+        "motif-field",
+        "panel-architecture"
+      ]
+    },
+    {
+      "id": "N158",
+      "label": "黑支架中的亮网窗",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N158",
+      "sha256": "364485d5ff0ecd9d57dd2c2a9f3862bd86434d0f9e18ab2cf0b40045e0f9879b",
+      "libraryFileId": "libfile_26b7db59e5188191aae448b1ee615cd3",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "双鞋45°",
+        "双鞋后跟",
+        "包装合照"
+      ],
+      "observed": "原支架保持黑，银白集中窗口，黑底墙有大小白颗粒；形态来自真实支架间隙。",
+      "interpretation": "与亮支架暗窗相反，结构也能通过负形显影。",
+      "relationship": "可研究图底交换，但不能从照片断言可涂网或放宽堵孔/附着门禁。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "织物/网孔通透、伸展及涂层安全不能由画面证明。"
+      ],
+      "mechanismKeys": [
+        "cage-window-underlay",
+        "structural-cage-lead",
+        "gesture-spray"
+      ]
+    },
+    {
+      "id": "N165",
+      "label": "点径与密度形成连续场",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N165",
+      "sha256": "3552d09a8151811ffc14b629fa9d61ea85a8ff27b2e982c2a6654787ce9995a5",
+      "libraryFileId": "libfile_ce4f2dd330f88191a66e80791cf360ec",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "双鞋后跟",
+        "底面",
+        "包装双鞋45°合照"
+      ],
+      "observed": "黑织物上白蓝紫点在侧中带较密，底墙较疏，原肋纹和黑体量仍连续。",
+      "interpretation": "密度场本身可以主导，不必添加大符号或焦点线。",
+      "relationship": "组织点径、聚散和跨材质衰减，亮点不等于夜光、反光或闪粉。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。",
+        "织物/网孔通透、伸展及涂层安全不能由画面证明。"
+      ],
+      "mechanismKeys": [
+        "motif-field",
+        "gesture-spray",
+        "material-finish-contrast"
+      ]
+    },
+    {
+      "id": "N169",
+      "label": "支撑笼分段承载纹样",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N169",
+      "sha256": "949a16f669673ee96a688d0d06f89224cfb2deeaf003485cff04c275f953f46a",
+      "libraryFileId": "libfile_2f60b2c9e0cc81919fa86bcf7a49a827",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "双鞋45°",
+        "双鞋后跟"
+      ],
+      "observed": "原锯齿笼片变绿并有浅深纹，暗褐网面和奶黄底墙承托，细字与小布章居次。",
+      "interpretation": "既有结构可把纹样切成节拍，近色统一复杂画面。",
+      "relationship": "依真实支架分段原创肌理，不能把模板骨架或叶纹复制到别鞋。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "carrier-pattern-inlay",
+        "structural-cage-lead",
+        "panel-architecture"
+      ]
+    },
+    {
+      "id": "N170",
+      "label": "统一裁片后重组上下体量",
+      "evidence": "rechecked-image",
+      "canonicalImageId": "N170",
+      "sha256": "cc7be5052f73336740f755975e9a81c3361169d4f1db6d334f7da826aa6998b6",
+      "libraryFileId": "libfile_435614854d6881918c0550caee58a120",
+      "reviewedViews": [
+        "原鞋外侧",
+        "成品外侧",
+        "成品内侧",
+        "双鞋45°",
+        "双鞋俯视",
+        "双鞋后跟",
+        "底面"
+      ],
+      "observed": "原白覆片与橄榄织面统一为棕，纹理/车线仍可辨；底墙黑、带和舌白，原底面未全涂棕。",
+      "interpretation": "降低裁片色差也可利用结构；再用上下明度差重分重量。",
+      "relationship": "不能把结构主导定成逐片显色；统一色场仍须保留材质与未授权面。 仅迁移关系，不许可原样本的商标改造或图稿复制。",
+      "unknowns": [
+        "具体材质成分、真实工法、涂层附着/耐折与商业权利未独立验证。",
+        "没有独立销量、转化或实物耐久证据。"
+      ],
+      "mechanismKeys": [
+        "cross-panel-color-field",
+        "material-finish-contrast",
+        "patina-layering"
+      ]
+    }
+  ]
+}

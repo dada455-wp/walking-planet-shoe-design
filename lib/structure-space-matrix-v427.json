@@ -1,0 +1,2938 @@
+{
+  "version": 1,
+  "provenance": {
+    "reviewedSources": 60,
+    "uniqueImages": 54,
+    "families": 11,
+    "indexedCorpus": 171,
+    "sourceScope": "60 个来源实际像素审阅，54 个独立 SHA；不声称逐张复核全部171来源。",
+    "interpretationScope": "服装设计资料仅公开书介/目录、馆藏教学与策展文字；空间判断为跨品类综合推论，不是书中球鞋定论。"
+  },
+  "families": [
+    {
+      "id": "ordinary_eyelet_panel",
+      "label": "普通原鞋眼系统",
+      "compatibleActions": [
+        "original",
+        "recolor",
+        "replace-gauge",
+        "front-back",
+        "double-existing",
+        "forefoot-wrap"
+      ],
+      "routeConstraint": "原鞋眼路径；换规格及前后分区不新增鞋面孔。",
+      "targetCheck": "目标鞋确有相应原孔/原导向、带体与图中路径可容纳；不凭品牌或大侧面判断。",
+      "capabilityGaps": [],
+      "designUse": "可用换粗与结的位置补足背量感或改变节奏；N001说明单色轻呼应也可足够。",
+      "notAutomatic": "不需要先新增侧孔才能提高饱满感；也不因有两色就认为两条完整带成立。",
+      "explicitConflicts": {}
+    },
+    {
+      "id": "ordinary_with_outer_panel_stations",
+      "label": "普通内带＋眼区外侧离散承接",
+      "compatibleActions": [
+        "original",
+        "recolor",
+        "replace-gauge",
+        "front-back",
+        "double-existing",
+        "forefoot-wrap",
+        "external-loops",
+        "external-hangers",
+        "new-eyelets"
+      ],
+      "routeConstraint": "按目标前掌、眼片外缘与上侧片建立独立跨舌路线，不复制参考环数。",
+      "targetCheck": "锚点和路径适配目标真实分区、与原带区及主图空间不冲突；‘实体片大’本身不足。",
+      "capabilityGaps": [],
+      "designUse": "从平面色块中增加柔软立体量和较慢的大节拍；有强侧标/主图时可缩减或不加。",
+      "notAutomatic": "只能迁移位置关系，不能把某例4个环复制成4个孔或给所有转角打孔。",
+      "explicitConflicts": {}
+    },
+    {
+      "id": "mesh_with_discrete_overlays_or_guides",
+      "label": "网面与覆条混合的普通系带跑鞋",
+      "compatibleActions": [
+        "original",
+        "recolor",
+        "replace-gauge",
+        "front-back",
+        "double-existing",
+        "forefoot-wrap",
+        "external-loops",
+        "external-hangers",
+        "new-eyelets"
+      ],
+      "routeConstraint": "区分裸网、覆片和原孔；外层须使用真实可见承接关系。",
+      "targetCheck": "按照片区分网面、覆片与可见承接关系；不假设所有点都落在厚皮片，隐藏固定由用户负责。",
+      "capabilityGaps": [
+        "参考中裸网邻近的小环不能冒充本 API 已支持的裸网承接；只可复用目标实际存在且获准的覆片/补强，不能凭空新增承载片。"
+      ],
+      "designUse": "可补前喉口与前掌的立体量，但原网纹/弧片已密时要控制叠层。",
+      "notAutomatic": "网面不是一票否决，覆片也不自动提供已验证承载；不能把环座直接当已知铆钉/孔数。",
+      "explicitConflicts": {}
+    },
+    {
+      "id": "fine_cord_cage",
+      "label": "原细索导向＋骨架网窗",
+      "compatibleActions": [
+        "original",
+        "external-loops",
+        "external-hangers",
+        "new-eyelets"
+      ],
+      "routeConstraint": "若采用独立外层，原细索与粗外层分开，不借原细索导向当外层锚点。家族本身不证明有锁扣；已声明普通且获准替换时仅沿真实原路线。",
+      "targetCheck": "要加外层时，细/粗两层可区分、锚点按目标骨架站位、跨舌按视角可见关系成立。",
+      "capabilityGaps": [],
+      "designUse": "大跨距粗绳可补细系统上方量感和节奏；保留细系统可维持轻、透和鞋身主导。",
+      "notAutomatic": "N016各侧4可见小环不代表4孔；N169同骨架却不能确认独立双路；N104证明可不加。",
+      "explicitConflicts": {}
+    },
+    {
+      "id": "knit_integrated_lacing",
+      "label": "针织/袜套感鞋面内原穿带区",
+      "compatibleActions": [
+        "original",
+        "recolor",
+        "replace-gauge",
+        "front-back",
+        "double-existing",
+        "forefoot-wrap"
+      ],
+      "routeConstraint": "只沿真实原针织穿带区调整，保留连续针织与原孔；不造宽眼片。",
+      "targetCheck": "先确认原孔位与绳路，不把针织条纹或阴影当新眼片/新增孔。",
+      "capabilityGaps": [
+        "针织没有独立实体鞋眼板的证据；本 API 不支持凭空新眼片或以裸针织作为新金属眼承载。"
+      ],
+      "designUse": "原绳/结已有体积时可保留；换粗或饰件是否需要取决于顶部重量与全鞋轮廓。",
+      "notAutomatic": "没有独立外层锚点图证时不套实体片金属眼模板；也不因柔软针织就宣称所有加带都不可行。",
+      "explicitConflicts": {
+        "new-eyelets": "已确认只有原针织穿带区，没有本动作所需的既有实体承载片；不能新增假眼片或直接套裸针织打孔模板。"
+      }
+    },
+    {
+      "id": "existing_forefoot_strap_plus_lacing",
+      "label": "原生前掌宽带＋普通鞋带",
+      "compatibleActions": [
+        "original",
+        "recolor",
+        "replace-gauge",
+        "front-back",
+        "double-existing",
+        "external-loops",
+        "external-hangers",
+        "new-eyelets"
+      ],
+      "routeConstraint": "原前掌宽带始终保留；原普通闭合路径不重造。独立新增外层时保留主带，只在宽带后上方至鞋口前端，不再次填前掌。",
+      "targetCheck": "识别哪个宽带原本存在，新增路线不能把原件抹掉或误计为新增。",
+      "capabilityGaps": [],
+      "designUse": "若前掌已被原宽带占据，增量应针对其上方空区，而不是重复把前掌填满。",
+      "notAutomatic": "不把N038的原宽带列入此次新增带/新孔预算。",
+      "explicitConflicts": {
+        "forefoot-wrap": "已确认原前掌宽带占据本动作区域；本 API 的前掌覆带会重复覆盖原宽带，应在其后上方另选相容动作。"
+      }
+    },
+    {
+      "id": "existing_midsole_voids",
+      "label": "具有原生可见底部开放空腔的鞋",
+      "compatibleActions": [
+        "original",
+        "recolor",
+        "replace-gauge",
+        "front-back",
+        "double-existing"
+      ],
+      "routeConstraint": "原底腔只记录为事实资源；本版继续鞋身及原带区设计，不假称完成底腔绳路。",
+      "targetCheck": "目标必须有真实对应空腔，不能用深色贴图冒充；不向无腔鞋迁移为新钻鞋底。",
+      "capabilityGaps": [
+        "利用中底原空腔的上下穿绕暂无独立实体路线合同；不能转成新增鞋面孔、钻底或暗色假洞。"
+      ],
+      "designUse": "绳架把大侧面与孔底接成整体并增三维包覆，是否需要由表达决定。",
+      "notAutomatic": "不要求新眼孔配对模板；照片不证明接地磨耗或运动安全。",
+      "explicitConflicts": {}
+    },
+    {
+      "id": "wrap_geometry",
+      "label": "前掌/足弓/后跟外形支持包绕的路线",
+      "compatibleActions": [
+        "original",
+        "recolor",
+        "replace-gauge",
+        "front-back",
+        "double-existing"
+      ],
+      "routeConstraint": "记录真实外形与包绕空间，不虚构新槽或绕底承接。",
+      "targetCheck": "路线遵循目标真实外形，不虚构新槽/新孔；原闭合与包绕的分工清楚。",
+      "capabilityGaps": [
+        "完整前掌—足弓—后跟或经过底面的包绕暂无路线合同；forefoot-wrap 仅是复用原孔的上部覆带，不能代表此机制。"
+      ],
+      "designUse": "直接增加前掌量感、包裹感与上下面的联系，可以成为主角；也可能压短或过满。",
+      "notAutomatic": "无新穿透方案不强套成对新孔；N010有底面穿绕证据，其他例隐藏底面不推定。",
+      "explicitConflicts": {}
+    },
+    {
+      "id": "collar_perimeter_and_hanging_accessory",
+      "label": "领口环绕与原带区挂饰",
+      "compatibleActions": [
+        "original",
+        "recolor",
+        "replace-gauge",
+        "front-back",
+        "double-existing"
+      ],
+      "routeConstraint": "原带区与饰物分开；不把链环当鞋身穿透孔，不把悬挂装饰当闭合。",
+      "targetCheck": "区分绳路、饰件连接和真正鞋眼；不能把链的连接环当新增鞋身孔。",
+      "capabilityGaps": [
+        "领口周圈、后跟结、薄纱/链/吊饰暂无独立实体合同；external-hangers 是跨舌独立承接，不等于装饰挂件。"
+      ],
+      "designUse": "可把视觉重心抬高、补前上方体积或连接前后；金属/大结可主角，但要和全鞋重量平衡。",
+      "notAutomatic": "装饰不必伪装为功能结构；被遮挡不等于原闭合必然删除。",
+      "explicitConflicts": {}
+    },
+    {
+      "id": "eyelets_empty_no_lace_visible",
+      "label": "有鞋眼但原图与改后均未穿带",
+      "compatibleActions": [
+        "original"
+      ],
+      "routeConstraint": "保留空眼可见状态；无带可见不等于已证实无带闭合或内部松紧。",
+      "targetCheck": "无带可见与无带结构是两件事；未见内部松紧不能断言一脚蹬机构。",
+      "capabilityGaps": [
+        "当前照片为空眼无带；现有换色/换粗动作要求既有带体，不能把重新穿入新带伪装成替换。若明确要新增原孔带，需独立说明原孔复用路线。"
+      ],
+      "designUse": "安静鞋背能保留狭长轮廓与侧条重点，留白本身可成立。",
+      "notAutomatic": "不自动补鞋带，不假设原孔失效，也不编造新的闭合。",
+      "explicitConflicts": {
+        "recolor": "目标已确认空眼无带；不能把不存在的原带当作整条替换或双层底带。现有动作未表达重新穿入原孔的独立合同。",
+        "replace-gauge": "目标已确认空眼无带；不能把不存在的原带当作整条替换或双层底带。现有动作未表达重新穿入原孔的独立合同。",
+        "front-back": "目标已确认空眼无带；不能把不存在的原带当作整条替换或双层底带。现有动作未表达重新穿入原孔的独立合同。",
+        "double-existing": "目标已确认空眼无带；不能把不存在的原带当作整条替换或双层底带。现有动作未表达重新穿入原孔的独立合同。",
+        "new-eyelets": "目标已确认空眼无带；不能把不存在的原带当作整条替换或双层底带。现有动作未表达重新穿入原孔的独立合同。",
+        "external-loops": "目标已确认空眼无带；不能把不存在的原带当作整条替换或双层底带。现有动作未表达重新穿入原孔的独立合同。",
+        "external-hangers": "目标已确认空眼无带；不能把不存在的原带当作整条替换或双层底带。现有动作未表达重新穿入原孔的独立合同。",
+        "forefoot-wrap": "目标已确认空眼无带；不能把不存在的原带当作整条替换或双层底带。现有动作未表达重新穿入原孔的独立合同。"
+      }
+    },
+    {
+      "id": "extended_side_lattice",
+      "label": "跨大侧面与足背的外置三角绳架",
+      "compatibleActions": [
+        "original",
+        "recolor",
+        "replace-gauge",
+        "front-back",
+        "double-existing"
+      ],
+      "routeConstraint": "侧面低位与上方跨舌是不同空间关系；只继续已支持的原带及鞋身设计。",
+      "targetCheck": "按真实鞋面边界与可见连接建立完整空间路线，不能把长侧面画线当作悬空固定。",
+      "capabilityGaps": [
+        "跨大侧面低—高—低三角绳架暂无独立空间路线合同；不能缩写成贴眼排小交叉或 new-eyelets 冒称同机制。"
+      ],
+      "designUse": "可扩大上部视觉体量并将大侧面纳入同一空间组织，但大侧标/主图已强时更容易遮挡和争焦。",
+      "notAutomatic": "不与贴近眼排的普通副绳混成一个孔位模板；隐藏安装不推定。",
+      "explicitConflicts": {}
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "N001",
+      "sha256": "af7faa2ec680172697d157b36a506437bc86b7994b5b7794a8b01e919f367c35",
+      "familyIds": [
+        "ordinary_eyelet_panel"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通低帮实体鞋眼片和扁带，宽鞋头与侧身",
+        "visible_anchors": "原有眼孔，无新增独立锚点",
+        "route": "棕带整条走原穿法，无外层带",
+        "original_system_preservation": "原孔路径保留，原黑带换棕带"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "原鞋身大块黑色；暗花色区位于头、侧标与后跟",
+        "possible_visual_role": "单色带串联分区色温，不必增体积；若粗覆层反而可能抢暗花"
+      },
+      "supportedActions": [
+        "recolor"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [
+          "recolor"
+        ],
+        "shift-weight": [
+          "recolor"
+        ],
+        "rhythm-contrast": [
+          "recolor"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N004",
+      "sha256": "66cfae3a5c5021684518735fde6e6be8986fc02901376a1b94b564ca915c85a4",
+      "familyIds": [
+        "ordinary_eyelet_panel"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通低帮眼片，原白带",
+        "visible_anchors": "原孔位置",
+        "route": "黑带原路径，未见额外带",
+        "original_system_preservation": "普通闭合保留为换色"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "侧身恐龙图案与符号占据视觉重点",
+        "possible_visual_role": "黑带是图形色彩呼应，无须继续填满前掌"
+      },
+      "supportedActions": [
+        "recolor"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [
+          "recolor"
+        ],
+        "shift-weight": [
+          "recolor"
+        ],
+        "rhythm-contrast": [
+          "recolor"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N005",
+      "sha256": "7dc4563d1787e51f26cc7ffbb017824e462d570daa8c79ccf4026a50c44b5eba",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通扁带在原鞋眼片内；侧身由多个实体覆片组成",
+        "visible_anchors": "外排银色环孔落在原眼片外下缘相邻的实体覆片部位",
+        "route": "米白扁带内层，灰圆绳外层跨舌并连至鞋口",
+        "original_system_preservation": "两套路线均可见"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "原鞋前掌和鞋眼下方较平，侧鞋标横向延伸",
+        "possible_visual_role": "外层绳添立体层与大跨度节奏，联系鞋头到领口"
+      },
+      "supportedActions": [
+        "new-eyelets"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "new-eyelets"
+        ],
+        "connect-motion": [
+          "new-eyelets"
+        ],
+        "shift-weight": [
+          "new-eyelets"
+        ],
+        "rhythm-contrast": [
+          "new-eyelets"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N006",
+      "sha256": "06c1a2e3cc0f990b5da9c942cc402ea4c53e2012ac0b176750184e0f53b6a182",
+      "familyIds": [
+        "eyelets_empty_no_lace_visible"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "低帮鞋有完整金属眼孔但原图未穿鞋带",
+        "visible_anchors": "原金属眼孔可见，未增",
+        "route": "前后多个视角均无带",
+        "original_system_preservation": "保持照片的空眼状态；不能据此断言天生一脚蹬机构"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "狭长鞋背净面和侧交叉条带已构成图形",
+        "possible_visual_role": "不补带能保留简洁轻薄感；若要加，应先有设计理由"
+      },
+      "supportedActions": [],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [],
+        "shift-weight": [],
+        "rhythm-contrast": []
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N008",
+      "sha256": "b0cdf5747273cc9182729721c549cc7796fa758d926b17d22bd224e0a89de0c5",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "常规鞋眼片打孔穿带；独立鞋舌，无细索锁扣或整体笼架。",
+        "visible_anchors": "鞋眼区下方的鞋面上可辨黑色短环；前点靠近前掌裁片转折，后点到鞋口前部，部分接近大侧标边缘。黑环怎样与鞋面连接不可见。",
+        "route": "跨鞋舌宽幅交叉，侧面呈四段起伏弧线；未见绳绕到接地面。",
+        "original_system_preservation": "原鞋眼与内层白带仍可见，外绳没有直接替代整个闭合路径。",
+        "visible_count_not_penetration_count": "改后单侧近景可辨4个黑色导向环位置；不是4个已验证新增穿透孔。"
+      },
+      "interpretation": "设计解读：原鞋侧标与厚底的重量在中后部，前掌和低矮的原鞋带显得较空。外绳增加前掌上方到鞋舌的起伏与饱满度，把视线从前到后接起来，但未填满最前端包头；适度保留鞋头空白能避免与大侧标同时拥挤。",
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "原图没有外绳只说明改造前状态；不代表原结构不适合外加。不得由平滑鞋面推断可直接打孔。"
+    },
+    {
+      "sourceId": "N010",
+      "sha256": "270b3afb7249e7cf6827b7e73101ec1fc1664802eea1d85d26e530442ecff5a0",
+      "familyIds": [
+        "wrap_geometry"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通鞋舌穿带；前中段导向处为条带/织带样桥位，上方鞋眼片有圆孔。没有细索锁扣笼架证据。",
+        "visible_anchors": "额外带的可确认定位来自绕前掌与鞋底的整圈走向及前部打结，而非可见新孔。局部是否还有辅助固定不可知。",
+        "route": "跨前脚背、沿前掌两侧下走，并明确经过外底；前掌形成平行带段和前上方大结。",
+        "original_system_preservation": "后半喉口原穿带可见；前半被缠带叠压，不能确认每个原孔均未动。",
+        "visible_count_not_penetration_count": "外底前掌可辨3条大致纵向经过接地面的带段；圈数和新孔数不据此推定。"
+      },
+      "interpretation": "设计解读：原鞋前掌网面开阔、薄平，与后跟较厚的底块有量感落差。缠带和前掌大结直接给前脚背、两侧甚至底缘增加包裹体积，是本组“填补前掌空、让前部饱满”的强证据案例；鞋头通风纹理因此更少露出，是否值得要看想要粗重还是轻薄。",
+      "supportedActions": [],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [],
+        "shift-weight": [],
+        "rhythm-contrast": []
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "这是缠绕案例，不应改写为“每侧新增孔成对跨舌”；未见新孔也不是零孔的制造证明。"
+    },
+    {
+      "sourceId": "N012",
+      "sha256": "7d52701387574a69200c47b2f7ab70db5352d56409d5cc95754ebd75e10343e5",
+      "familyIds": [
+        "ordinary_eyelet_panel"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "厚底较高体量鞋，普通眼孔与细花纹带，大片连续侧身",
+        "visible_anchors": "原眼孔",
+        "route": "鞋带大体保持，新增是鞋身漫画线",
+        "original_system_preservation": "原普通系带保留"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "大体量鞋底和侧字标很强，带区窄",
+        "possible_visual_role": "用鞋身线条组织体量，不必用更多带量来填满"
+      },
+      "supportedActions": [],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [],
+        "shift-weight": [],
+        "rhythm-contrast": []
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N013",
+      "sha256": "f11bb6888465456608f518bf1940c04492ca372c881eaf11937e7c2bb84bbe47",
+      "familyIds": [
+        "ordinary_eyelet_panel"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通低帮原眼片",
+        "visible_anchors": "原眼孔，无新增可见锚点",
+        "route": "米白粗拧绳取代原黑带，尾部垂落",
+        "original_system_preservation": "闭合位置保留；未见原黑带另存"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "原黑色鞋背较窄平，黑带弱存在",
+        "possible_visual_role": "粗绳集中填充足背中线，产生柔软量感与黑白对比"
+      },
+      "supportedActions": [
+        "replace-gauge"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "replace-gauge"
+        ],
+        "connect-motion": [],
+        "shift-weight": [
+          "replace-gauge"
+        ],
+        "rhythm-contrast": [
+          "replace-gauge"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N014",
+      "sha256": "661c7c0118ed07a7e35301559b7470ecf9b46e28093380257865cfa99af57487",
+      "familyIds": [
+        "ordinary_eyelet_panel"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "常规鞋眼片圆孔＋普通交叉鞋带；多片跑鞋覆片在侧面，不等于独立闭合笼架。",
+        "visible_anchors": "可见绳进入原鞋眼列；未见独立侧面新导环。",
+        "route": "仅沿原鞋舌中心与鞋眼列交叉，两个结沿前后分布，带尾垂到侧面。",
+        "original_system_preservation": "原鞋眼位置与主闭合路径保留；原白鞋带材料/颜色已改变，不能说原鞋带本体未换。",
+        "visible_count_not_penetration_count": "可辨2个色组/结组，不据照片计新孔。"
+      },
+      "interpretation": "设计解读：原喉口的浅色普通带较贴面，前部量感低；前黑后白的两个结形成沿前后轴的两个凸起，将视觉重心拉至鞋面顶部。前结能填前掌喉口的空，不等于需要填满红色鞋头，留出前端面能保持速度感。",
+      "supportedActions": [
+        "front-back"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "front-back"
+        ],
+        "connect-motion": [
+          "front-back"
+        ],
+        "shift-weight": [
+          "front-back"
+        ],
+        "rhythm-contrast": [
+          "front-back"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "未见新增侧锚点，不等于不可外加；本案例提供的是原孔重穿证据。"
+    },
+    {
+      "sourceId": "N015",
+      "sha256": "d08b05466ad123c2570df673b642b3d383cc271acdb94bbbedf7d55957ca6f04",
+      "familyIds": [
+        "ordinary_eyelet_panel"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "常规金属圆鞋眼列＋普通鞋带，无外置导环笼架。",
+        "visible_anchors": "进入原圆眼，改后原金属孔圈仍清楚；没有可确认的另加侧面锚点。",
+        "route": "沿原喉口前后分段交叉与打结；不覆盖侧墙或外底。",
+        "original_system_preservation": "孔列和鞋舌保留，原黑扁带被不同圆带组合替换；应区分系统保留和带本体保留。",
+        "visible_count_not_penetration_count": "可见2个结组；无可验证新增穿透孔数。"
+      },
+      "interpretation": "设计解读：原鞋通体黑、前掌和鞋舌低平，平底视觉上较整块。前部白结形成显著凸起与亮点，后部黑结继续体积而不争光，既补前段饱满度也连接前后。若需要极简黑鞋，原来的空白本身也成立。",
+      "supportedActions": [
+        "front-back"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "front-back"
+        ],
+        "connect-motion": [
+          "front-back"
+        ],
+        "shift-weight": [
+          "front-back"
+        ],
+        "rhythm-contrast": [
+          "front-back"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "这是双带重穿，不是证明任何同品牌鞋都适合额外外圈。"
+    },
+    {
+      "sourceId": "N016",
+      "sha256": "2737aac7fb131f6e6b8848826b528b5f1041bf1750b24aa80ea04ba240542d6c",
+      "familyIds": [
+        "fine_cord_cage"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "细黑系绳沿原导向点；锯齿补强臂与网窗并列",
+        "visible_anchors": "内外侧各4个可见小白环/束圈站位；从前掌到鞋口斜升，前站更低",
+        "route": "灰粗绳独立外层，跨鞋舌；侧面V/U大跨度连接",
+        "original_system_preservation": "原黑细绳清楚在下层保留"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "浅色大网窗和细原绳留下较多通透足背空间；骨架细长",
+        "possible_visual_role": "粗绳补前中掌立体量与有序节奏，同时仍让网窗透出"
+      },
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N017",
+      "sha256": "714deca251c901893822bde7e049f8041101d675b79cf12e767773873bc44111",
+      "familyIds": [
+        "ordinary_eyelet_panel"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "沿鞋舌两边的普通穿带通道；黑色遮蔽使部分孔/小环形态不能完全分清，没有可见细索锁扣系统。",
+        "visible_anchors": "位于原喉口边缘；黑色与大结遮住部分入口，不能声称每个眼孔细节已证实。",
+        "route": "两色组沿原喉口分前后占位，长尾下垂；未见单独绕鞋侧或底面的带。",
+        "original_system_preservation": "原喉口路径仍在；新宽带是否完全沿用每一处原孔待确认。",
+        "visible_count_not_penetration_count": "可辨前白后黑2个结区；不推新孔数。"
+      },
+      "interpretation": "设计解读：原鞋厚底体量很重，上部全黑且普通带贴伏。宽白前结补前脚背的体积，宽黑后结延续上部重量，使上面不被厚底压低；这是量感均衡的解读，不说明厚底鞋都必须加粗带。",
+      "supportedActions": [
+        "front-back"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "front-back"
+        ],
+        "connect-motion": [
+          "front-back"
+        ],
+        "shift-weight": [
+          "front-back"
+        ],
+        "rhythm-contrast": [
+          "front-back"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "未知孔口细节应保留为未知，不能因看不到而登记为“无孔”或“不能加带”。"
+    },
+    {
+      "sourceId": "N018",
+      "sha256": "4d58f818acbb8735351435db469915b1dac8dafb1db7f03e28b9ac26a46fe1b1",
+      "familyIds": [
+        "mesh_with_discrete_overlays_or_guides"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "常规孔列穿白带，鞋舌独立；侧面为网面与细条覆片，无原生快速细索锁扣笼架。",
+        "visible_anchors": "前导环落在鞋眼列外侧的网面邻近区，后续导环接近覆片/网面相交区域；不是全都落在宽厚皮片。导环背面安装不可见。",
+        "route": "外绳以比内带更宽的跨舌X形排列，前端有横向弧段，后段到鞋口前方；不经外底。",
+        "original_system_preservation": "俯视可直接确认普通白色交叉鞋带仍在，外绳没有消除原主闭合。",
+        "visible_count_not_penetration_count": "清晰外侧图可辨4个黑色导环位置；这不能换算为4个已证实新穿透孔。"
+      },
+      "interpretation": "设计解读：原鞋长网面前掌与细窄穿带偏薄、偏空，灰粗绳将横向弧线抬离鞋面，补前脚背到舌面的体积并把前后组织成连续节奏。最前端网面仍保留，既有了饱满度，也保留跑鞋原有的轻薄区域。",
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "网面处可见外绳导点，不证明裸网面可直接承载；也不能把它排除为不可能。背衬和固定由用户决定。"
+    },
+    {
+      "sourceId": "N019",
+      "sha256": "e4efd0c0f6724e75802ebadbae38539c0b7afff915f4fa0fcae56611c723fbeb",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "常规普通圆眼列，顶部有空余孔；原棕色绳沿喉口穿入眼片。",
+        "visible_anchors": "外侧前掌眼片下端、眼片外缘中段与靠鞋口处有黑色环状点；只有同侧可核对，隐藏面及每处固定结构未知。",
+        "route": "粗绳在喉口外层作大幅起伏，跨舌的背面段被角度遮挡；不得仅从单侧给出全套穿法。",
+        "original_system_preservation": "原棕色内层穿带部分可见；所有原孔是否照旧不具全视图证据。",
+        "visible_count_not_penetration_count": "不强行计数；小图遮挡不适合把绳段或黑点登记成实际孔数。"
+      },
+      "interpretation": "设计解读：原鞋已有材质拼接，但前掌喉口中的棕细带视觉重量较低；外扩米绳填了这一区域的空并增加柔软、玩具样立体感，和侧面贴布形成呼应。单侧图不能量化补了多少体积，也不能确定这就是原作者动机。",
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "单侧图不能证明左右对称、内侧路线或新增孔数量；图中出现了加绳，不等于隐藏工法已确认。"
+    },
+    {
+      "sourceId": "N020",
+      "sha256": "51867acbf86ad3bd098a72e5b2f3599efc226fac0694ef57ad12c6f62250125a",
+      "familyIds": [
+        "ordinary_eyelet_panel"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通鞋眼分布在喉口两侧及宽条片上端，独立鞋舌；鞋眼片视觉上与侧条一体。",
+        "visible_anchors": "沿原白带入孔位置的孔口，未见独立外置小环。",
+        "route": "正常跨舌交叉，覆盖范围与原闭合区接近；不绕侧标或鞋底。",
+        "original_system_preservation": "孔位结构保留可辨；原白带已不见，是替换带本体。",
+        "visible_count_not_penetration_count": "不需要新增孔计数；照片不足以证明原孔完全未扩过。"
+      },
+      "interpretation": "设计解读：原白扁带已有清楚的横向节奏；橙粗绳主要在原闭合区增加厚度和色彩焦点，未明显扩展到空着的鞋头。说明“增加饱满感”可通过换粗带实现，保留前端黑色空白也能让涂鸦和橙绳更清楚，无需必然加外圈。",
+      "supportedActions": [
+        "replace-gauge"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "replace-gauge"
+        ],
+        "connect-motion": [],
+        "shift-weight": [
+          "replace-gauge"
+        ],
+        "rhythm-contrast": [
+          "replace-gauge"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "“未见副绳”仅是当前设计取舍，不能当作不适合副绳的结构结论。"
+    },
+    {
+      "sourceId": "N021",
+      "sha256": "7c5c5f097eb7170dd98d35cecffd901daa39ed78b1a14da3e2c5fadfaffdaf12",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通鞋眼片圆孔穿浅色鞋带，独立鞋舌，无原生笼式细索系统。",
+        "visible_anchors": "粉色小环在鞋眼外侧较低一圈，从前掌裁片转折到鞋口前部；固定背面不可见。",
+        "route": "比原孔列更宽的跨舌起伏，覆盖喉口并稍向侧面下移；未见绕底。",
+        "original_system_preservation": "俯视可见原鞋眼内的主穿帶；不能把所有浅色交叉都算新增外绳。",
+        "visible_count_not_penetration_count": "侧面能辨多个粉色导环，未逐孔确认实际穿透数。"
+      },
+      "interpretation": "设计解读：原鞋中侧大标和厚底视觉重，前掌上部相对安静。浅色副绳的小幅立体起伏补足前脚背至鞋口的饱满感，粉色导点又连接了前后淡粉块面；低对比使它增加体积而不完全夺取侧标重心。",
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "粉色小环是导向构件的可见表象，不等于已知打孔/缝合工艺。"
+    },
+    {
+      "sourceId": "N023",
+      "sha256": "24563a6bd10546e9d97ca4c04e33bea4274a1b3548c578b4662daf5fa9ad26b0",
+      "familyIds": [
+        "extended_side_lattice"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通穿带鞋舌，前中段孔列和顶部较大的包边孔/导向口；不是原生快速细索闭合笼。",
+        "visible_anchors": "前掌眼片靠底墙的下缘及后侧靠底墙处各有红色导点；灰绳另经喉口/鞋口较高点，部分上端安装被裁片和绳遮住。",
+        "route": "同一侧从低位到高位形成长斜线/三角轮廓，穿越侧面大标区域；45°显示绳也跨过喉口。不应简写为仅舌两侧小交叉。",
+        "original_system_preservation": "红色主闭合带仍沿原喉口，原系统结构可见；原白带颜色已变。",
+        "visible_count_not_penetration_count": "单侧可辨前、后2个靠底墙的红色导点；高位点和真实孔数不完整。"
+      },
+      "interpretation": "设计解读：原鞋前掌与侧面是大块浅色区域，后跟与底部结构更厚。新灰绳把前部低点、鞋舌高点和后部低点接成宽三角，用斜线填充原侧面较空的空间，并给前脚背增加包裹量感；鞋头最前端仍保留空白。它不是仅为把孔穿满。",
+      "supportedActions": [],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [],
+        "shift-weight": [],
+        "rhythm-contrast": []
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "侧面大面积存在并不等于可以任意打孔；可见红环不能证明是贯穿孔还是附着环。"
+    },
+    {
+      "sourceId": "N024",
+      "sha256": "32269fbf22509f2a788b6cd411a364569c46632beb7c891d2b314bd6215e4a81",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通孔列、鞋舌、分片鞋眼片；顶部原孔列在成品仍可见。",
+        "visible_anchors": "前部鞋眼片下外缘、喉口两侧与靠鞋口前缘的深色小导点；部分被白扭绳挡住，不能判定孔型。",
+        "route": "外绳宽幅跨舌，顶部转到鞋口外侧形成大环；后跟图能看到两侧上缘绳段，底面没有绳穿过。",
+        "original_system_preservation": "原鞋眼中较细主带可见；外层没有完全代替主路径。",
+        "visible_count_not_penetration_count": "不将可見小导点计为实际新孔，遮挡下也不强行计导环数。"
+      },
+      "interpretation": "设计解读：原鞋前掌白色打孔面与平贴鞋带较空，白粗绳让前喉口和鞋口都有凸起，并将涂鸦区域上方连接为连续节奏。主要填的是前脚背边缘和上方体积，最前端鞋头依旧留白；若继续往侧面加绳可能挤掉图案呼吸感。",
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "粗绳经过下外缘不证明该处可无补强打孔；未见隐藏固定不阻止概念采用。"
+    },
+    {
+      "sourceId": "N025",
+      "sha256": "f50a2733484732662afce5f69c965ed77e98e0035a9a46266d1467f7f93370a0",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通低帮原眼片与原扁带",
+        "visible_anchors": "眼片外的银色环孔/小环，落在近前掌、鞋腰与领口的离散站位",
+        "route": "黑外层绳跨鞋舌，侧面大斜段",
+        "original_system_preservation": "原内层普通带可见；同色使局部区分较弱"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "侧面暗花和短字较多，带区集中",
+        "possible_visual_role": "外层黑绳强化工业/层叠感，但会增加已繁复表面的密度"
+      },
+      "supportedActions": [
+        "external-hangers"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-hangers"
+        ],
+        "connect-motion": [
+          "external-hangers"
+        ],
+        "shift-weight": [
+          "external-hangers"
+        ],
+        "rhythm-contrast": [
+          "external-hangers"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N026",
+      "sha256": "93878881dd7462a4832d177db823966d84375152ee48e6e48eb9a4169ae679ab",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通圆孔鞋眼片＋黑色鞋带，独立鞋舌。",
+        "visible_anchors": "黑细环位于原鞋眼区外缘及鞋口前侧；粗绳遮蔽中前段入口，具体固定位置无法全数确认。",
+        "route": "从前掌喉口一直延伸到鞋口，两侧有外扩粗弧；图中外底无粗绳经过。",
+        "original_system_preservation": "鞋眼片和鞋舌还在，但原黑鞋带是否完整保留被粗绳遮住，不能断言保留或拆除。",
+        "visible_count_not_penetration_count": "不计原孔或新增孔；粗绳下隐藏部分过多。"
+      },
+      "interpretation": "设计解读：原鞋黑色鞋面与普通黑带贴在一起，厚底大而上部相对扁。超粗米绳明显把前掌喉口堆得饱满，并一路延伸到鞋口，形成最强视觉重心；代价是遮掉舌面与细节。是否要这一夸张量感属于设计选择，不是有锚点就应如此粗。",
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "原内带“看不清”不是“无原内带”；黑环数量也不能由巨绳弯折数倒推。"
+    },
+    {
+      "sourceId": "N027",
+      "sha256": "faf84be580755dfeb9ef6fb11ea32d02b395fe2ae3b876b1453fbf794899b101",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通低帮原孔闭合，近眼片有粉色原带",
+        "visible_anchors": "眼片外下缘黑色小环状锚点",
+        "route": "奶白圆绳跨舌并延至鞋口两侧；侧面折线较疏",
+        "original_system_preservation": "粉色主系带与奶白外层分开可见"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "鞋身高密度彩绘，与净浅色片相间",
+        "possible_visual_role": "浅色绳提亮足背、把前后串联；不宜再叠同强度杂色带"
+      },
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N029",
+      "sha256": "af5f593c99be053762a298d6abdbf53aee523e3169b3972e476a5581b970ec27",
+      "familyIds": [
+        "collar_perimeter_and_hanging_accessory"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "厚底网面/覆片鞋，原普通鞋带穿在眼区；原图黑带。",
+        "visible_anchors": "沿原鞋眼区的黑色薄纱大结与银色链/心形挂件；未见独立整排新侧孔。",
+        "route": "鞋舌上方大薄纱蝴蝶结，银链在前掌交叉/垂落；不能把装饰链直接等同承力闭合。",
+        "original_system_preservation": "原喉口闭合位置未重造；黑色带区被装饰遮挡，原带与薄纱的全部关系不能逐段核实。"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "厚黑底视觉质量大，原上方带区低对比、较平。",
+        "possible_visual_role": "薄纱大结补上部体积，银链与心形把前掌重心抬起，饰件可以成为设计主角。"
+      },
+      "supportedActions": [],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [],
+        "shift-weight": [],
+        "rhythm-contrast": []
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "隐藏安装不推定，不阻概念；可见结构与设计理由分别判断。"
+    },
+    {
+      "sourceId": "N030",
+      "sha256": "f42017b1429cb58b39fd9966740321c3391710c9a10b14394c0d81497bc58f47",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "厚底鞋，普通原鞋带位于宽足背开口",
+        "visible_anchors": "鞋眼区外侧数个黑色小环/细连接点",
+        "route": "巨型米白拧绳在原细带上交叉成较密粗层",
+        "original_system_preservation": "俯视能看见内层浅色细带与外层大绳"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "鞋底与侧身本来厚大，原细带量感弱",
+        "possible_visual_role": "粗绳令前掌/足背更饱满，与厚鞋底平衡，能够成为主要设计元素"
+      },
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N033",
+      "sha256": "4d54f0dd241c3cde33b67a7e5d4279ccba14ed5394a792a381951814733ac373",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通鞋眼列，顶部带金属孔圈及空余孔，原白色鞋带。",
+        "visible_anchors": "粗绳前部在包头/前掌覆片边缘的深色入口或小环转向，中部在眼片外侧，后部有鞋口侧面浅色环状导点；类型有遮挡，安装未知。",
+        "route": "前端比原喉口更靠鞋头，中段跨舌，末端绕到鞋口两侧；后跟能见两侧绳，未见完整后跟横绕或绕底。",
+        "original_system_preservation": "白色主带与原孔列明确可见；副绳不是用完所有原空孔后继续延长的唯一解释。",
+        "visible_count_not_penetration_count": "不把上方原金属孔或吊牌孔计成新增孔；实际新穿透数未知。"
+      },
+      "interpretation": "设计解读：原鞋前部白色打孔面较开阔，白带集中于较后方的眼片。副绳的前点伸向包头边，并在前掌形成宽弧与V形，相比只换带更直接填前部的空、扩大立体覆盖；后段延至鞋口把前后连起来，同时侧标周围仍留较大空白。",
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "可见绳进入前掌区域不证明原鞋原本已有这些孔；也不证明一定采用穿透固定。"
+    },
+    {
+      "sourceId": "N034",
+      "sha256": "cf8ebace21cc323130661cb4851171a856d4fa31de918545fc95f75b11390c9c",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "实体覆片低帮，原绿色普通鞋带",
+        "visible_anchors": "前掌覆片、眼片邻侧与领口位置的离散穿带站位",
+        "route": "橙圆绳大跨度Z形跨鞋舌，领口两侧连通",
+        "original_system_preservation": "原绿帶仍在"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "大块绿白鞋身较平，原绿带融入主体",
+        "possible_visual_role": "橙绳带来色彩焦点和前后动势，补上平面鞋身的立体节奏"
+      },
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N035",
+      "sha256": "35950652ce6d1e7577b02c823f88794178fcd2e7234c50b5ced11000a24b10ba",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通鞋眼孔列与鞋舌，无原生细索锁扣笼架。",
+        "visible_anchors": "喉口外缘较低的小黑环/入口，后段靠鞋口侧翼下方；黑色细节重叠，具体环件和安装不全可见。",
+        "route": "大跨度跨舌，顶部向鞋口后侧形成长段；后跟两侧可见外绳，底面无绳通过。",
+        "original_system_preservation": "成品白色主穿带可见，沿普通原孔路径；原黑带本体已经变换。",
+        "visible_count_not_penetration_count": "不强行数黑色导点；无法验证实际新孔数。"
+      },
+      "interpretation": "设计解读：原鞋前掌白面干净、黑带平贴；改后白内带与黑外绳形成双层起伏，增加前喉口厚度，把量感向前上方拉回。最前端鞋头仍有白色空白，说明饱满不必意味着全部覆盖；黑白做旧若已密集，留白更重要。",
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "“保留原闭合系统”不应误写成“原色原鞋带未变”；黑点不自动是新打的孔。"
+    },
+    {
+      "sourceId": "N036",
+      "sha256": "4e56988dbddc7db74cdb519ae76ed231d7537053b1ba3975ec359accc17a311a",
+      "familyIds": [
+        "mesh_with_discrete_overlays_or_guides"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "网窗跑鞋，实体弧片包围网面，普通白带",
+        "visible_anchors": "新增灰绳的小型承接处靠眼区/覆片交界，完整背面不可见",
+        "route": "灰圆绳沿眼区外侧形成较大起伏，跨足背",
+        "original_system_preservation": "原白带可见保留"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "网窗/弧片和厚底本已细节多，原白带相对低对比",
+        "possible_visual_role": "灰外绳增强上部体量，与重做旧底形成重量平衡"
+      },
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N037",
+      "sha256": "685f9b7f19f40dd6519e68bf7a86b61fb6c63b0257884a82ba3d7b9b4282aa71",
+      "familyIds": [
+        "mesh_with_discrete_overlays_or_guides"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通白鞋带/鞋眼列，独立鞋舌，网面和条形覆片混合鞋面；无原生快速锁扣笼架。",
+        "visible_anchors": "黑短环位于普通眼列外侧，前点在网面邻近位置，随后沿网面与覆片过渡上升；隐藏背衬和连接方式未知。",
+        "route": "外圈前端弧段＋连续宽X形跨舌，顶部接近鞋口；侧标主体下方留空，不绕底。",
+        "original_system_preservation": "俯视清楚保留主带系统；不是把全部普通白带换红。",
+        "visible_count_not_penetration_count": "清晰单侧图能辨4处黑导环；不能据此宣布每侧新穿透孔为4。"
+      },
+      "interpretation": "设计解读：原鞋细窄白带与长浅色网面让前脚背显薄。酒红副绳增加弧线体积，填充前喉口上方，并用同色把红包头、红后跟接到一起；最前端网面仍可读。结构上容纳得下不表示还要更多圈，当前节奏已能连接前后。",
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "前点处看似网面不等于已有补强，也不等于不可实现。这个案例不能转写成“只能在鞋眼皮片上加”。"
+    },
+    {
+      "sourceId": "N038",
+      "sha256": "4fb4e601f1962bb49004b7a6945fd142cef795f4159fe0f76bbfb20d25a9c9ea",
+      "familyIds": [
+        "existing_forefoot_strap_plus_lacing"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "低帮拼片鞋，前掌有宽横向带，鞋舌上部仍留普通鞋带区；鞋眼两侧有可见覆片，鞋口织物较高。",
+        "original_structure": {
+          "type": "普通鞋眼穿带 + 原生前掌横向宽绑带",
+          "facts": "定制前白色鞋带位于鞋舌两侧常规鞋眼，淡绿色宽带已跨过前掌/下鞋舌；宽带不是定制后新增。",
+          "original_anchor_locations": "鞋舌两侧鞋眼排及前掌原宽带两端结构。"
+        },
+        "visible_anchors": [
+          "每侧可见 3 个黑色小环：最低在原宽带后上方的前鞋眼片边，居中在上部鞋眼片/侧片交界，最高在鞋口前端下方的上侧片。",
+          "绳只绕过小环，可见小环端部没入鞋面；无法确认其背面是何种固定。"
+        ],
+        "route": "范围从原宽带后方到鞋口前端，跨鞋舌上半部；没有把绳拉到整个鞋头，也没有绕后跟或鞋底。",
+        "original_system_preservation": "原鞋眼中的白鞋带清晰保留；原前掌宽带也保留，外层绳叠在上部而非取代宽带。",
+        "visible_count_not_penetration_count": {
+          "lateral": 3,
+          "medial": 3,
+          "confidence": "确认，可见锚点，不是孔数"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "原前掌已有宽带带来横向重量，真正较空的是宽带与鞋口间较长的白带/鞋舌区。",
+        "added_or_replaced_lace_effect": "粗圆绳把上半鞋舌补成更厚的绳圈层，接上原宽带的体量；侧面三个递升弧点让上方不显单薄。",
+        "when_design_worth_adding": "需要加厚上部鞋舌、呼应前掌原宽带时值得；如果目的是填补鞋头，当前这种短上部路线并不直接解决。",
+        "blank_space_to_preserve": "打孔鞋头仍大面积裸露，原宽带保持独立轮廓。"
+      },
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "无拆解图，不能证明环座穿孔数量或承载力；图片没有证明新增绳改善包裹性能。"
+      ]
+    },
+    {
+      "sourceId": "N039",
+      "sha256": "7f509c336f1fa3c080053b2d197de13f72d4203187d370dcb32193dbc5886d36",
+      "familyIds": [
+        "ordinary_eyelet_panel"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通眼片/网面混合跑鞋，原白色喉口系带。",
+        "visible_anchors": "原前后眼排，未见独立侧面新增孔。",
+        "route": "前部白色印字扁带与后部黑色印字扁带各自系结；前白带有很长延伸垂尾，是否底部固定未展示。",
+        "original_system_preservation": "原眼区结构可见保留；原白带由分区两种带替换。"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "原前掌平/较开阔，后底部厚且突出。",
+        "possible_visual_role": "前白后黑两组结和长带尾把前掌加量，拉开前后层次，对应底墙的强体量。"
+      },
+      "supportedActions": [
+        "front-back"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "front-back"
+        ],
+        "connect-motion": [
+          "front-back"
+        ],
+        "shift-weight": [
+          "front-back"
+        ],
+        "rhythm-contrast": [
+          "front-back"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "隐藏安装不推定，不阻概念；可见结构与设计理由分别判断。"
+    },
+    {
+      "sourceId": "N048",
+      "sha256": "7dc4563d1787e51f26cc7ffbb017824e462d570daa8c79ccf4026a50c44b5eba",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通扁带在原鞋眼片内；侧身由多个实体覆片组成",
+        "visible_anchors": "外排银色环孔落在原眼片外下缘相邻的实体覆片部位",
+        "route": "米白扁带内层，灰圆绳外层跨舌并连至鞋口",
+        "original_system_preservation": "两套路线均可见"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "原鞋前掌和鞋眼下方较平，侧鞋标横向延伸",
+        "possible_visual_role": "外层绳添立体层与大跨度节奏，联系鞋头到领口"
+      },
+      "supportedActions": [
+        "new-eyelets"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "new-eyelets"
+        ],
+        "connect-motion": [
+          "new-eyelets"
+        ],
+        "shift-weight": [
+          "new-eyelets"
+        ],
+        "rhythm-contrast": [
+          "new-eyelets"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N069",
+      "sha256": "f0eae99b0ffc3f3d279f6ee94ae09a57e5d7930ea52aaff7c07498406238ad20",
+      "familyIds": [
+        "ordinary_eyelet_panel"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "薄底较低体量鞋，连续原眼排和普通鞋舌",
+        "visible_anchors": "原眼孔，未见新增侧锚",
+        "route": "前粉后黑两副各有结头，按前后分区穿原孔",
+        "original_system_preservation": "闭合结构仍为原普通孔，原白带替换为两副"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "原鞋整体简洁且银色鞋身横向低平",
+        "possible_visual_role": "前后两结把色彩重心从前掌延到鞋口，增加顶部饱满度和对照节奏"
+      },
+      "supportedActions": [
+        "front-back"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "front-back"
+        ],
+        "connect-motion": [
+          "front-back"
+        ],
+        "shift-weight": [
+          "front-back"
+        ],
+        "rhythm-contrast": [
+          "front-back"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N073",
+      "sha256": "6859c0efbeaf1a1650b1b4f0b3bb467351196771a20fe135480de828254743dd",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "低帮板鞋，连续常规鞋眼排，打孔鞋头、包头/前掌围片及大侧片分区清楚。",
+        "original_structure": {
+          "type": "普通鞋眼交叉穿带",
+          "facts": "定制前只有白色常规鞋带位于鞋舌两侧，无宽外置小环绳路。",
+          "original_anchor_locations": "鞋舌两侧的长鞋眼片。"
+        },
+        "visible_anchors": [
+          "两侧均可辨 4 个小环：前掌包头围片上缘 1 个、鞋眼片下方侧片 2 个、鞋口前下方侧片 1 个。",
+          "最前端已低于原第一排鞋眼，最低侧向下探到前掌围片。"
+        ],
+        "route": "从前掌包头围片的低位起，到鞋口前端，横跨鞋舌与原带；侧面出现深浅渐变的 U/V 形落点；未绕底或包后跟。",
+        "original_system_preservation": "定制后米色较粗基础鞋带仍走原鞋眼排；另加白绳在它的外侧/上方。",
+        "visible_count_not_penetration_count": {
+          "lateral": 4,
+          "medial": 4,
+          "confidence": "确认"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "原鞋白色打孔前掌较宽、常规鞋带较窄集中在中轴，侧视前掌与鞋舌之间的过渡区较空。",
+        "added_or_replaced_lace_effect": "前端小环把绳拉低，增加前掌上方的立体量感；连续大弧把前掌、鞋舌和鞋口串起来。",
+        "when_design_worth_adding": "需要把视觉体量向前推、让鞋头后方更饱满时有明确作用；若只需颜色变化，原带替换即可。",
+        "blank_space_to_preserve": "鞋头最前端与侧标主体仍应有可读留白，不必让绳包满所有侧片。"
+      },
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "原带颜色改变不证明是否同一根实物；背面固定和真实穿孔数未知。"
+      ]
+    },
+    {
+      "sourceId": "N083",
+      "sha256": "6b27b36b5be321b50e47688d9dd393d78b8135892dea3150805a5a206d9cd645",
+      "familyIds": [
+        "existing_midsole_voids"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通上方鞋带与已有贯通样开放中底腔格",
+        "visible_anchors": "下侧锚点利用原有底部空腔；非新增鞋面孔证据",
+        "route": "新增浅绳自足背绕向原底腔，跨侧身、前后跟形成网架",
+        "original_system_preservation": "上方原黑白带仍可见"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "大侧面文字/平网身和孔洞底构成较空的连续侧面",
+        "possible_visual_role": "绳架将鞋身与孔底连接，增加三维包覆与节奏"
+      },
+      "supportedActions": [],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [],
+        "shift-weight": [],
+        "rhythm-contrast": []
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N088",
+      "sha256": "e3131e9f5820dd77d5fd59608a0ae4b14ab908bc426893a05b443f3dfa3e6efc",
+      "familyIds": [
+        "wrap_geometry"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通原带；厚底有明显足弓/腰部收束和后跟外形",
+        "visible_anchors": "绕前掌、足弓与后跟表面；无新增金属眼证据",
+        "route": "灰宽带大范围包绕，外侧大结",
+        "original_system_preservation": "黑白原带保留"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "原上部细节密但厚底质量更重",
+        "possible_visual_role": "宽带连接上下体量并在前侧形成主焦点，包裹式视觉有存在感"
+      },
+      "supportedActions": [],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [],
+        "shift-weight": [],
+        "rhythm-contrast": []
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N089",
+      "sha256": "1b1a389c5801a39bd13ebb928c8be2b6a9bce0141e91d9ada378923dc1732899",
+      "familyIds": [
+        "ordinary_eyelet_panel"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "低帮普通原眼排，原黑带",
+        "visible_anchors": "原眼孔",
+        "route": "前奶白后卡其两组分别可见结头",
+        "original_system_preservation": "原孔结构保留，主带颜色/条数变化"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "深色鞋面和鞋底低平，原鞋背顶部量感轻",
+        "possible_visual_role": "前后结补顶部柔软体积，双浅色呼应奶油底，不需要侧面新孔"
+      },
+      "supportedActions": [
+        "front-back"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "front-back"
+        ],
+        "connect-motion": [
+          "front-back"
+        ],
+        "shift-weight": [
+          "front-back"
+        ],
+        "rhythm-contrast": [
+          "front-back"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N091",
+      "sha256": "5fea2acf7f098fe4fc09c0b374524fd919859374916398a5b1b363074806276e",
+      "familyIds": [
+        "ordinary_eyelet_panel"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "低帮硬质包头板鞋，常规窄鞋眼片与侧面纵向条带分开。",
+        "original_structure": {
+          "type": "普通鞋眼交叉穿带",
+          "facts": "定制前黑色鞋带集中在原鞋眼排。",
+          "original_anchor_locations": "鞋舌两侧鞋眼片。"
+        },
+        "visible_anchors": [
+          "可见固定/转折仍局限于原鞋眼排与鞋带互相系结处。",
+          "未见前掌围片、侧片或鞋口下部另增的小环/环座。"
+        ],
+        "route": "路径沿原鞋眼通道，体量主要在鞋舌上方和上口处；米色结的垂端可下垂到鞋眼片外侧。",
+        "original_system_preservation": "原鞋眼布局保留，黑色基础穿带段仍可见；是否原物未能确认。",
+        "visible_count_not_penetration_count": {
+          "lateral": 0,
+          "medial": 0,
+          "confidence": "未见独立新增鞋身锚点；不能据此证明实物绝无改孔"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "硬质包头本身已有完整轮廓和较强体量，原带区的黑色较连续、变化少。",
+        "added_or_replaced_lace_effect": "黑米小结把原有带区切成短节奏，顶部大结抬高重心；饱满感来自结的层次，而非向前掌外围扩张。",
+        "when_design_worth_adding": "想增加细节、黑白呼应或柔软体量时原孔混带即可；没有证据必须再增加外层。",
+        "blank_space_to_preserve": "包头和大侧片保持清楚，不需要用外绳填满。"
+      },
+      "supportedActions": [
+        "double-existing"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "double-existing"
+        ],
+        "connect-motion": [],
+        "shift-weight": [
+          "double-existing"
+        ],
+        "rhythm-contrast": [
+          "double-existing"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "小结的完整一根/多根拓扑被角度遮挡，不能仅靠照片确定完整穿法或总用带数。"
+      ]
+    },
+    {
+      "sourceId": "N095",
+      "sha256": "7dc4563d1787e51f26cc7ffbb017824e462d570daa8c79ccf4026a50c44b5eba",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通扁带在原鞋眼片内；侧身由多个实体覆片组成",
+        "visible_anchors": "外排银色环孔落在原眼片外下缘相邻的实体覆片部位",
+        "route": "米白扁带内层，灰圆绳外层跨舌并连至鞋口",
+        "original_system_preservation": "两套路线均可见"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "原鞋前掌和鞋眼下方较平，侧鞋标横向延伸",
+        "possible_visual_role": "外层绳添立体层与大跨度节奏，联系鞋头到领口"
+      },
+      "supportedActions": [
+        "new-eyelets"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "new-eyelets"
+        ],
+        "connect-motion": [
+          "new-eyelets"
+        ],
+        "shift-weight": [
+          "new-eyelets"
+        ],
+        "rhythm-contrast": [
+          "new-eyelets"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N098",
+      "sha256": "d2f04800f3bd2d49821be5ffa3e63f91930248a4de81dbd262ab5fdcf9a684f6",
+      "familyIds": [
+        "mesh_with_discrete_overlays_or_guides"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "网布跑鞋，鞋眼结构、窄覆条、前掌围片及侧标叠在网面上；前掌较长。",
+        "original_structure": {
+          "type": "普通鞋眼穿带",
+          "facts": "定制前白色常规鞋带，未见抽绳锁扣、旋钮或快系系统。",
+          "original_anchor_locations": "鞋舌两侧鞋眼条。"
+        },
+        "visible_anchors": [
+          "每侧可辨约 4 个附加导向/连接位：最前在前掌网面下缘/围片附近，其后沿鞋眼外侧的网面或覆片区域上升，最后在鞋口前下方。",
+          "暗色处理与黑绳遮挡让个别环脚边界不如浅色图清晰。"
+        ],
+        "route": "跨原带/鞋舌并向前延长，最低一段绳落到前掌外缘，明显比原穿带区宽；没有绕鞋底。",
+        "original_system_preservation": "米白基础带仍在鞋眼中可见；黑粗绳是外加一层。",
+        "visible_count_not_penetration_count": {
+          "lateral": 4,
+          "medial": 4,
+          "confidence": "较可能；黑色覆盖影响局部边界辨识"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "原网布前掌较长、低平，窄白带位于较高的中轴，侧面显得前低后高。",
+        "added_or_replaced_lace_effect": "黑绳前端的大下探与隆起把前掌后部填厚，再把视线递升引向鞋口；黑绳也在浅色网面上形成清楚的节奏。",
+        "when_design_worth_adding": "若目标是前掌饱满、机能层次与前后连接，这类宽绳网有作用；单纯沿原眼排换黑带会更轻但不会产生同样外扩量感。",
+        "blank_space_to_preserve": "前端鞋头仍露出原围片/网面形状；侧标不需要被绳压满。"
+      },
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "没有俯视详图完整核验同一根绳的每次交叉；新增环与真实孔数不可互换。"
+      ]
+    },
+    {
+      "sourceId": "N104",
+      "sha256": "67f3c5a3dee17e27d4fc04be52fa2eacae89728ad427456fb110b3d329c3dd86",
+      "familyIds": [
+        "fine_cord_cage"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "细绳导向系统与锯齿骨架/网窗",
+        "visible_anchors": "仅原有闭合导向",
+        "route": "无额外粗绳；改的是骨架与底墙白笔触",
+        "original_system_preservation": "原细绳保持，俯视可见"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "黑鞋体与窄骨架轮廓具有清楚方向，网面/足背保留暗面",
+        "possible_visual_role": "不加可保持轻与通透，把注意力留给鞋身黑白线和底墙"
+      },
+      "supportedActions": [],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [],
+        "shift-weight": [],
+        "rhythm-contrast": []
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N108",
+      "sha256": "a0be8627a9694670a70584c83e969da66b32364dd8807dcbb9e413f4ede6bea4",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "低帮板鞋，打孔前掌、长鞋眼片和完整大侧片。",
+        "original_structure": {
+          "type": "普通鞋眼穿带",
+          "facts": "上方原鞋图为白色常规鞋带；下方修改图仍有原鞋眼排。",
+          "original_anchor_locations": "鞋舌两侧鞋眼片。"
+        },
+        "visible_anchors": [
+          "可见这一侧有 4 个黑色环/连接位，最低在前鞋眼片的下前端，往后沿鞋眼片外侧与上侧片排列，最高接近鞋口前端。",
+          "对侧没有单独展示，不能把可见侧的 4 个当成对侧已经拍照验证。"
+        ],
+        "route": "白色外层从第一鞋眼附近向后跨鞋舌，宽于原排；最低点比原孔低，但没有像 N073 那样明显下探到更低的包头围片。",
+        "original_system_preservation": "修改图可见深蓝基础穿带段位于原眼排，白色粗带另处在外侧；原白带是否换成蓝带/图上改色不可判断。",
+        "visible_count_not_penetration_count": {
+          "visible_side": 4,
+          "opposite_side": null,
+          "confidence": "可见侧确认；对侧待确认"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "原鞋常规鞋带细、鞋舌通道长；前掌仍有较宽白色打孔区域。",
+        "added_or_replaced_lace_effect": "白色大弧强化鞋眼下沿节奏，稍微加厚前掌靠近带区的位置；主要填的是带区外围，并未覆盖整个鞋头空面。",
+        "when_design_worth_adding": "需要让带区更立体、更连接侧面时值得；若目标是非常前端的鞋头量感，还要调整最前落点，而非照搬这张图。",
+        "blank_space_to_preserve": "保留打孔鞋头主体及侧标的完整可读性。"
+      },
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "只有单侧前后对比，缺内侧、俯视和实物细节；这是路线概念证据，非生产验证。"
+      ]
+    },
+    {
+      "sourceId": "N111",
+      "sha256": "d0dc2e6b744e1c315cb71af9cbaa0dfeb8d958edc0be334f46eadc4abfb0752f",
+      "familyIds": [
+        "ordinary_eyelet_panel"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "低帮薄底鞋，鞋面低矮，窄长鞋眼区与完整侧片。",
+        "original_structure": {
+          "type": "普通鞋眼穿带",
+          "facts": "定制前黑扁带沿原孔交叉。",
+          "original_anchor_locations": "鞋舌两侧低矮鞋眼片。"
+        },
+        "visible_anchors": [
+          "可见落点仍是原鞋眼排，顶端靠系結固定。",
+          "侧标上的宽条属于原鞋侧面结构，不能当新增绑带。"
+        ],
+        "route": "覆盖鞋舌中轴，结和尾部向鞋口附近两侧伸出；不围绕鞋头、后跟或鞋底。",
+        "original_system_preservation": "鞋眼位置/闭合通道保留；定制后可见黑色及银灰宽带，未见新增独立侧面环座。",
+        "visible_count_not_penetration_count": {
+          "lateral": 0,
+          "medial": 0,
+          "confidence": "未见独立新增鞋身锚点"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "原鞋低矮轻薄、鞋带窄，轮廓重心很低。",
+        "added_or_replaced_lace_effect": "宽带和大结把高度与柔软量感集中在鞋口前方，产生与低薄鞋身的对比；它不负责填满前端鞋头。",
+        "when_design_worth_adding": "需要柔软、夸张的上方焦点时原孔换带就足够；若追求前掌厚实，单独在高位加结可能会把重心推得更后。",
+        "blank_space_to_preserve": "低矮鞋头和侧面条带可保持简洁，避免全鞋都堆带。"
+      },
+      "supportedActions": [
+        "double-existing"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "double-existing"
+        ],
+        "connect-motion": [],
+        "shift-weight": [
+          "double-existing"
+        ],
+        "rhythm-contrast": [
+          "double-existing"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "单根双面带、两根混穿还是多个带段，照片不能完全拆解；不可把亮面材质成分写死。"
+      ]
+    },
+    {
+      "sourceId": "N121",
+      "sha256": "e1f4711e67036e8b61435da0300c9b534ab6c9abdb13682d6eb72a14ebb20a02",
+      "familyIds": [
+        "collar_perimeter_and_hanging_accessory"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通系带的网面/条状鞋眼片运动鞋，后提环可见",
+        "visible_anchors": "前侧较大绳路经鞋眼邻域，另有绳沿鞋口到后跟结；背面具体承接未知",
+        "route": "大黑绳跨前掌，沿领口周圈，并在后跟有黑结",
+        "original_system_preservation": "内层原普通带与外层局部同色混叠，部分主带可辨但不可声称所有路线已追清"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "前侧弧片多，鞋口上方较空；厚底后部重",
+        "possible_visual_role": "绳从前掌引到后跟，补足鞋口水平连接；挂签又是另一层装饰"
+      },
+      "supportedActions": [],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [],
+        "shift-weight": [],
+        "rhythm-contrast": []
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N126",
+      "sha256": "b86e10fa443d7e6f87a943a21a7584f83ef931f092f0eac849399279ad6b0e93",
+      "familyIds": [
+        "mesh_with_discrete_overlays_or_guides"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "细条支架与网面跑鞋，眼区存在织带导向及上方圆孔",
+        "visible_anchors": "原眼区位置；周边浅色轮廓是表面线/细线状元素，不能凭小图认定加带",
+        "route": "浅色黑点鞋带替换原黑带；未见第二独立外层系统",
+        "original_system_preservation": "原位置保留，原黑带未作为第二套可见"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "黑网面和低对比支架本已形成暗整体",
+        "possible_visual_role": "浅带和淡边轻量提亮，无需强加第二层体积"
+      },
+      "supportedActions": [
+        "recolor"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [
+          "recolor"
+        ],
+        "shift-weight": [
+          "recolor"
+        ],
+        "rhythm-contrast": [
+          "recolor"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N128",
+      "sha256": "a828e45c54c68c29ba79c1df22f4e71e631a471d7df8e5166f186764bf6c374a",
+      "familyIds": [
+        "wrap_geometry"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "网面+弧形覆片跑鞋，原普通眼区",
+        "visible_anchors": "灰宽带绕前掌侧面/底边；未见新增金属眼",
+        "route": "前掌灰带成结并下绕，粉色原位鞋带在内",
+        "original_system_preservation": "粉色主系带仍清楚完整"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "原足背前部和鞋頭网区较开阔，前掌视觉量相对轻",
+        "possible_visual_role": "灰宽带专门补前掌饱满度和主焦点，不必将后掌同样堆满"
+      },
+      "supportedActions": [],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [],
+        "shift-weight": [],
+        "rhythm-contrast": []
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N133",
+      "sha256": "10956ab76dd838dbbe534c50fcd319ee7af1e9c5cc0e0b866f111d9c5e450373",
+      "familyIds": [
+        "ordinary_eyelet_panel"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "低帮厚底板鞋，鞋眼排上方较窄；大侧片/侧标、前包头与后跟分区明显。",
+        "original_structure": {
+          "type": "普通鞋眼穿带",
+          "facts": "原白带穿过鞋眼片，顶部有黑色环边鞋眼。",
+          "original_anchor_locations": "鞋舌两侧鞋眼排。"
+        },
+        "visible_anchors": [
+          "锚点仅见原鞋眼排；未见新增侧面柔性环或金属环座。"
+        ],
+        "route": "路线局限于原鞋带区，前掌和侧面图案保持暴露。",
+        "original_system_preservation": "原孔闭合通道保留，白带改为棕色带；没有第二套宽绳路。",
+        "visible_count_not_penetration_count": {
+          "lateral": 0,
+          "medial": 0,
+          "confidence": "未见独立新增鞋身锚点"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "前掌有饱满厚底和完整包头，侧面大标识已有较强视觉重量。",
+        "added_or_replaced_lace_effect": "棕色带给中轴加色彩重量，但没有扩大鞋面绳网；这种较收敛处理避免与厚底/大侧标争抢。",
+        "when_design_worth_adding": "需要中轴颜色呼应时换带有价值；已有厚重鞋型并不自动需要再添前掌绳体积。",
+        "blank_space_to_preserve": "包头色块与大侧面标识周围留白，保持分区。"
+      },
+      "supportedActions": [
+        "recolor"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [
+          "recolor"
+        ],
+        "shift-weight": [
+          "recolor"
+        ],
+        "rhythm-contrast": [
+          "recolor"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "没有证据表明新增孔或额外绑带；不能从标题以外推导隐藏改造。"
+      ]
+    },
+    {
+      "sourceId": "N140",
+      "sha256": "7c5c5f097eb7170dd98d35cecffd901daa39ed78b1a14da3e2c5fadfaffdaf12",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "低帮厚底拼片鞋，长鞋舌、前掌围片和大型侧标占据较多侧面空间。",
+        "original_structure": {
+          "type": "普通鞋眼穿带",
+          "facts": "原奶白常规鞋带在原眼排，鞋舌和后跟有拉环。",
+          "original_anchor_locations": "鞋舌两侧鞋眼排；拉环原为拉穿辅助，图中未见变为绳锚。"
+        },
+        "visible_anchors": [
+          "每侧可见 4 个粉色柔性小环：最低在前鞋眼附近的前掌覆片，其后沿眼排外侧上升，最高在鞋口前侧下方。",
+          "外侧若干环接近大侧标边缘；内侧有相应落点但侧片更空。"
+        ],
+        "route": "底部 U 形跨过低端鞋舌/前掌后缘，向后交叉覆盖原鞋带直到鞋口；并未包绕后跟。",
+        "original_system_preservation": "俯视明确可见内层宽扁鞋带与外层较圆的浅色绳同时存在。",
+        "visible_count_not_penetration_count": {
+          "lateral": 4,
+          "medial": 4,
+          "confidence": "确认，侧视和俯视互证"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "厚底提供下部量感，但鞋面中轴相比大侧标和鞋底显得较轻。",
+        "added_or_replaced_lace_effect": "外绳在上方补出一层柔软圆弧，把鞋面量感拉到能与厚底相呼应；粉色环形成轻巧节奏而非硬件主角。",
+        "when_design_worth_adding": "需要让鞋面更饱满同时保留柔和配色时值得；若继续外扩到大标识区，可能让既有信息更拥挤。",
+        "blank_space_to_preserve": "鞋头前半与鞋口仍留出可见面；大侧标附近避免无目的压覆。"
+      },
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "前后实物承载未验证；俯视可确认两层，不能确认绳的弹性或快拆能力。"
+      ]
+    },
+    {
+      "sourceId": "N142",
+      "sha256": "4d58f818acbb8735351435db469915b1dac8dafb1db7f03e28b9ac26a46fe1b1",
+      "familyIds": [
+        "mesh_with_discrete_overlays_or_guides"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "网布跑鞋，鞋眼条、细覆片与前掌网面交错，鞋舌上有常规鞋带。",
+        "original_structure": {
+          "type": "普通鞋眼穿带",
+          "facts": "原白带在常规眼排；图中无抽绳锁扣。",
+          "original_anchor_locations": "鞋舌两侧鞋眼条。"
+        },
+        "visible_anchors": [
+          "每侧 4 个黑色柔性连接环：最前在原眼排外前方网面，居中沿鞋眼外侧覆片/网面交界附近，最高在鞋口前下方网面。",
+          "至少前端与高端落点表面可见网纹，不能误写成全落于实心皮片。"
+        ],
+        "route": "前端 U 形跨原最低鞋带/鞋舌端，随后交叉逐级上行；没有像 N098 那样把最前点压得很低到围片边缘。",
+        "original_system_preservation": "俯视清楚显示原白扁带仍在、灰圆绳另从外侧小环跨过。",
+        "visible_count_not_penetration_count": {
+          "lateral": 4,
+          "medial": 4,
+          "confidence": "确认，俯视和双侧大图互证"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "原鞋长前掌由细覆条勾勒，白带与浅鞋面同色，鞋面上部体量偏薄。",
+        "added_or_replaced_lace_effect": "灰绳较白带粗，叠成更宽的可见层，补的是前掌后端与鞋舌的中上部量感；克制灰色使层次来自体积和节奏而非强色差。",
+        "when_design_worth_adding": "要加厚鞋舌区并保持单色感时有明确作用；若用户具体觉得最前鞋头空，这条较靠后的路线未必足够。",
+        "blank_space_to_preserve": "长鞋头前段与侧面覆条仍可读，不必让绳覆盖全部网面。"
+      },
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "固定背面和实际孔数未见；不能把实拍外观等同于拉力测试通过。"
+      ]
+    },
+    {
+      "sourceId": "N144",
+      "sha256": "e399a5c947c7d7c5f74f162a79e3fec0c915059256273a31923b4dd5e796f1f9",
+      "familyIds": [
+        "collar_perimeter_and_hanging_accessory"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "实体面厚底鞋，原普通眼孔和白带",
+        "visible_anchors": "鞋眼旁挂金属色链/十字/花形配件，未見新增外层带",
+        "route": "原鞋带保留，挂件在侧缘悬垂",
+        "original_system_preservation": "原普通系带保留"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "大片侧字标和前花后渐变已构成主景，眼区留小焦点",
+        "possible_visual_role": "挂件只增局部亮点，与大图案相配；无需把饰件复制成绕全鞋带"
+      },
+      "supportedActions": [],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [],
+        "shift-weight": [],
+        "rhythm-contrast": []
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N147",
+      "sha256": "039fd4bb0856b6a3ac8a5f59d42daf33e466f7bf24c31f64aff44cb98e5dbf37",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通低帮眼片和米白主带",
+        "visible_anchors": "黑色小环位于眼区外侧前、中、领口四周，附着细节隐藏",
+        "route": "奶白粗圆带跨舌后向侧面离散环点落下",
+        "original_system_preservation": "米白原扁带和奶白粗外绳可分辨"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "鞋身低饱和分区与局部短字，足背初始较平",
+        "possible_visual_role": "同色粗细层增强体积而不过多增加颜色，连接前掌与后跟色块"
+      },
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N149",
+      "sha256": "5c853dd05e21c6ab80b056b6f797b75f9dd606494485c8a5c0fc5238d5c2e273",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "低帮厚底板鞋，与 N133/N161 相近的普通长眼排、大侧片和前包头结构。",
+        "original_structure": {
+          "type": "普通鞋眼穿带",
+          "facts": "原白带在常规鞋眼中。",
+          "original_anchor_locations": "鞋舌两侧眼排。"
+        },
+        "visible_anchors": [
+          "每侧可辨 3 个白色小环：最低在前掌/前眼片外缘，中位在眼排下侧大侧片的上缘，最高在鞋口前端附近。",
+          "布签挂在上部带区，不能将它计作外绳穿透孔。"
+        ],
+        "route": "三排锚位产生前端 U 形与上方交叉，宽于原白带区；大侧标主体仍未被覆盖。",
+        "original_system_preservation": "俯视可见白色基础鞋带仍在；黑色绳是更宽的第二层，不只是替换颜色。",
+        "visible_count_not_penetration_count": {
+          "lateral": 3,
+          "medial": 3,
+          "confidence": "确认/较可能，俯视与两侧共同支持三排，部分白环与白底低对比"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "原鞋底和侧标很重，但白色鞋面及白带区相对安静；前掌上方缺少清楚的立体线。",
+        "added_or_replaced_lace_effect": "黑绳在浅色基底上建立宽轮廓，把白带区及前掌后缘加厚、加节奏；三排较稀，不等于孔少就没有饱满效果。",
+        "when_design_worth_adding": "希望黑白图案与带区连成整体、强化上部存在感时可加；已有密集涂鸦时也应避免再增加无必要交叉。",
+        "blank_space_to_preserve": "白色打孔鞋头和侧标周围保留空隙，使黑绳不成为全鞋遮网。"
+      },
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "白环底部安装及实际孔数不可见；副标题不能推翻像素可见的双层系统。"
+      ]
+    },
+    {
+      "sourceId": "N150",
+      "sha256": "51867acbf86ad3bd098a72e5b2f3599efc226fac0694ef57ad12c6f62250125a",
+      "familyIds": [
+        "ordinary_eyelet_panel"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "低帮鞋，鞋眼落在原有白色条带/眼片区域，织物样鞋面和厚侧墙鞋底。",
+        "original_structure": {
+          "type": "普通鞋眼穿带",
+          "facts": "原白扁带在同一排孔中交叉，未见外置闭合件。",
+          "original_anchor_locations": "鞋舌两侧原眼孔，部分眼孔位于条带上端。"
+        },
+        "visible_anchors": [
+          "可见橙绳通过原眼片/条带上部的孔；未见鞋面外侧独立新增环座。"
+        ],
+        "route": "路径不外扩，但绳自身直径与隆起加大了鞋舌上方体积；前脚掌最前端未被带覆盖。",
+        "original_system_preservation": "原白带不再见，橙色粗扭绳占原穿带路径。",
+        "visible_count_not_penetration_count": {
+          "lateral": 0,
+          "medial": 0,
+          "confidence": "未见独立新增鞋身锚点"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "原鞋鞋面轮廓较平，细白带与白条接近，鞋舌上的立体节奏弱。",
+        "added_or_replaced_lace_effect": "粗扭绳靠自身截面而非扩大路线增加前掌后段饱满感；橙色提供集中焦点，与鞋面图案相连。",
+        "when_design_worth_adding": "空的是带区厚度而不是路线覆盖范围时，粗带替换更直接；没有必要因追求饱满强行增加第二层。",
+        "blank_space_to_preserve": "鞋头与侧面文字图案留白，避免再挂大量件。"
+      },
+      "supportedActions": [
+        "replace-gauge"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "replace-gauge"
+        ],
+        "connect-motion": [],
+        "shift-weight": [
+          "replace-gauge"
+        ],
+        "rhythm-contrast": [
+          "replace-gauge"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "实际绳径、孔径、是否扩孔、绳材质未知，不能把此例写为已证零新孔工艺。"
+      ]
+    },
+    {
+      "sourceId": "N153",
+      "sha256": "41e989933fecbfcae6cbf6b342573e0793c6ceca408e53903cd7e9dbc038a9d1",
+      "familyIds": [
+        "knit_integrated_lacing"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "一体针织/袜套感鞋面，鞋舌由针织前缘隆起形成，原穿带孔位在针织上；无传统宽实心鞋眼片。",
+        "original_structure": {
+          "type": "原针织穿带孔的圆绳闭合",
+          "facts": "定制前灰色圆绳在约四排原穿带位置交叉；不是无带一脚蹬，也没有可见快系锁扣。",
+          "original_anchor_locations": "针织鞋舌/脚背区域两侧的原穿带点。"
+        },
+        "visible_anchors": [
+          "黑绳直接进入原穿带区域，未见另设柔性导环或金属环座。",
+          "原图前后下端点都位于针织条纹交界附近，不足以断言新打孔或独立外加绑带。"
+        ],
+        "route": "只沿原针织闭合区上行，没有独立更宽的包围绳，也没有利用后拉带绕跟。",
+        "original_system_preservation": "灰色原绳不见，黑绳在同一原穿带区；无同时保留灰带再加黑外层的图像证据。",
+        "visible_count_not_penetration_count": {
+          "lateral": 0,
+          "medial": 0,
+          "confidence": "未见独立新增锚点；原孔复用为较可能，不保证未扩孔"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "原鞋一体针织前掌较长、低矮，灰绳与灰面接近，体量主要在肋纹厚底。",
+        "added_or_replaced_lace_effect": "黑绳增强原脚背路径的对比，小挂饰把视线集中到中上部；它没有真正新增大范围绳网来填充前端空面。",
+        "when_design_worth_adding": "只需清楚节奏和色彩呼应时换绳足够；若目标是明显填充前掌空白，应另做路线设计，不能声称本例已经实现。",
+        "blank_space_to_preserve": "柔软的长前掌和连续针织面可以保留，饱满并不要求将所有前掌空面压满。"
+      },
+      "supportedActions": [
+        "recolor"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [
+          "recolor"
+        ],
+        "shift-weight": [
+          "recolor"
+        ],
+        "rhythm-contrast": [
+          "recolor"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "文件名与像素所支持的机制不一致；无独立新增系统的证据必须保留为结论。"
+      ]
+    },
+    {
+      "sourceId": "N157",
+      "sha256": "af5f593c99be053762a298d6abdbf53aee523e3169b3972e476a5581b970ec27",
+      "familyIds": [
+        "collar_perimeter_and_hanging_accessory"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "厚底跑鞋/休闲鞋外形，网布和覆片混合，原常规鞋带集中在鞋舌中轴。",
+        "original_structure": {
+          "type": "常规鞋带闭合",
+          "facts": "原黑鞋黑带，可见常规鞋带行；具体眼孔/织物环的细部被深色遮挡。",
+          "original_anchor_locations": "鞋舌两侧的原鞋带固定区。"
+        },
+        "visible_anchors": [
+          "饰物集中挂在原带/鞋舌附近；俯视可见中央连接小环，但未见侧身另增穿透环座。",
+          "链和心形件向前/向侧悬垂，不等于绕鞋身闭合。"
+        ],
+        "route": "纱结在上鞋舌，链结/心形件落在中下鞋舌与鞋头后缘；不能把悬垂链当主要闭合绳。",
+        "original_system_preservation": "原带区仍承担闭合；黑上黑且被结与链覆盖，无法确认所有原鞋带是否保留或已换成纱带。",
+        "visible_count_not_penetration_count": {
+          "lateral": 0,
+          "medial": 0,
+          "confidence": "未见鞋身独立新增锚点；挂饰连接点存在但用途不同"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "原鞋全黑、鞋底很重，上部窄带视觉较低平。",
+        "added_or_replaced_lace_effect": "纱结向上增加轻盈体积，银链与心形向前带出闪亮焦点；通过不同材质层次补量，不靠宽范围侧锚。",
+        "when_design_worth_adding": "要礼饰感与局部饱满时有价值；需要干练或运动用途时，悬垂饰件未必值得增加。",
+        "blank_space_to_preserve": "黑色鞋头主体仍有空白，亮点集中才不会把全鞋变为同等密度。"
+      },
+      "supportedActions": [],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [],
+        "shift-weight": [],
+        "rhythm-contrast": []
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "黑上黑遮挡较重，无法确认全部原穿带与挂接细节；链材质/强度未知。"
+      ]
+    },
+    {
+      "sourceId": "N160",
+      "sha256": "c5685257b09aec837ee6a5b3290b2b6049cd5d104fd5d15cb4af55d17f15b92c",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "低帮板鞋，长鞋眼片、织物鞋头和颗粒状覆片组合，侧面大面积深色。",
+        "original_structure": {
+          "type": "普通鞋眼穿带",
+          "facts": "原黑色常规带沿鞋眼排。",
+          "original_anchor_locations": "鞋舌两侧鞋眼片。"
+        },
+        "visible_anchors": [
+          "两侧各见 4 个小黑环：最低在前眼片外前端，后续沿眼片下缘/侧片上缘，最高在鞋口前下方。",
+          "黑环在黑鞋上低对比，但局部裁切能看见白绳下方的细连接段。"
+        ],
+        "route": "覆盖从最低原眼排附近到上鞋舌，最低弧略向鞋头后缘外扩；无后跟围绕或鞋底绕行。",
+        "original_system_preservation": "黑色原眼排鞋带段仍可见；白粗绳在其外围，未替代黑色基础穿带层。",
+        "visible_count_not_penetration_count": {
+          "lateral": 4,
+          "medial": 4,
+          "confidence": "确认，双侧局部支持"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "原黑鞋黑带与鞋面融合，带区缺少清楚的高度和节奏，前掌后段显得平。",
+        "added_or_replaced_lace_effect": "白粗绳在黑底上建立清晰的大弧立体边界，让带区和前掌后段更饱满；饱满来自外扩与色差共同作用。",
+        "when_design_worth_adding": "需要把上方线条从黑色整体中分离时有效；如果侧面已有强白图形，绳密度应控制，避免两个焦点都过重。",
+        "blank_space_to_preserve": "前端织物鞋头及鞋口保留，路线不必延长到全部黑色空面。"
+      },
+      "supportedActions": [
+        "external-loops"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-loops"
+        ],
+        "connect-motion": [
+          "external-loops"
+        ],
+        "shift-weight": [
+          "external-loops"
+        ],
+        "rhythm-contrast": [
+          "external-loops"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "只分析绳路；侧面标识改绘不构成可迁移的授权。背面固定与真实穿孔数未知。"
+      ]
+    },
+    {
+      "sourceId": "N161",
+      "sha256": "de724f8929b953c929881eec463bef97cf652c37aa92c87ee50b3172c321bdb3",
+      "familyIds": [
+        "ordinary_eyelet_panel",
+        "collar_perimeter_and_hanging_accessory"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "低帮厚底板鞋，普通眼排，前包头、大侧片和后帮覆条。",
+        "original_structure": {
+          "type": "普通鞋眼穿带",
+          "facts": "原白色常规鞋带位于原孔，顶部有环边孔。",
+          "original_anchor_locations": "鞋舌两侧原鞋眼排。"
+        },
+        "visible_anchors": [
+          "主带只见原眼孔，结饰挂于上部带区；垂带和串饰不等于新穿透锚点。"
+        ],
+        "route": "主路线沿原带区，长端向上侧片垂落，挂饰靠鞋口一侧；不扩大到前掌围片。",
+        "original_system_preservation": "原白带改成暗红色带，原眼排闭合保持；没有另见鞋身独立外绳系统。",
+        "visible_count_not_penetration_count": {
+          "lateral": 0,
+          "medial": 0,
+          "confidence": "未见独立新增鞋身锚点"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "厚底与大侧标已经有量感，原白眼区较轻、上鞋舌较空。",
+        "added_or_replaced_lace_effect": "红带和上部系结把视觉重量集中到中轴和鞋口，接应红后帮；没有改变前掌外围覆盖。",
+        "when_design_worth_adding": "需要文化色彩/结饰焦点时原眼排即可；想填前掌空面不能仅用上端结饰来代替。",
+        "blank_space_to_preserve": "奶白鞋头和内侧大空面保留，使红色集中且可读。"
+      },
+      "supportedActions": [
+        "recolor"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [
+          "recolor"
+        ],
+        "shift-weight": [
+          "recolor"
+        ],
+        "rhythm-contrast": [
+          "recolor"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "结饰的具体结法与挂接背面不可见，不按标题推断“中国结”工艺完整结构。"
+      ]
+    },
+    {
+      "sourceId": "N165",
+      "sha256": "3552d09a8151811ffc14b629fa9d61ea85a8ff27b2e982c2a6654787ce9995a5",
+      "familyIds": [
+        "knit_integrated_lacing"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "针织袜套样鞋面+原黑白编绳，没有大实体鞋眼板",
+        "visible_anchors": "原编织穿带位置",
+        "route": "成品沿原带保持，新增是全鞋细点喷绘",
+        "original_system_preservation": "原带与原结形态保留"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "针织表面连续，原横绳/结已有强顶部量感",
+        "possible_visual_role": "保留原带即可支撑星点主题，无需加大额外结构"
+      },
+      "supportedActions": [],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [],
+        "shift-weight": [],
+        "rhythm-contrast": []
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N166",
+      "sha256": "f1c08ab735ba21b2404b57185ff1f8332f2d4fcd1f890a3b27ca2975aeace3f8",
+      "familyIds": [
+        "ordinary_with_outer_panel_stations"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "普通低帮眼片、奶白内层带",
+        "visible_anchors": "外侧分散银色/黑色环孔，靠眼片外缘至领口",
+        "route": "浅灰外层绳跨舌、侧面U形，向鞋口两侧延续",
+        "original_system_preservation": "奶白原位帶保留"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "骨架/侧标以黑米色块组织，足背较浅",
+        "possible_visual_role": "外层浅绳添加体积节奏，与硬几何黑片形成软硬对照"
+      },
+      "supportedActions": [
+        "external-hangers"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-hangers"
+        ],
+        "connect-motion": [
+          "external-hangers"
+        ],
+        "shift-weight": [
+          "external-hangers"
+        ],
+        "rhythm-contrast": [
+          "external-hangers"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    },
+    {
+      "sourceId": "N167",
+      "sha256": "243280c1ab9cf9b8c3af7d14e6114ec20c4733de95289dc578c1ebdd055d523a",
+      "familyIds": [
+        "mesh_with_discrete_overlays_or_guides"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "body_structure": "网布跑鞋，前包头、鞋眼覆片和侧片框架分区，原网面占比大。",
+        "original_structure": {
+          "type": "普通鞋眼穿带",
+          "facts": "原浅色带走常规鞋眼，未见快系锁扣。",
+          "original_anchor_locations": "鞋舌两侧原鞋眼区。"
+        },
+        "visible_anchors": [
+          "每侧 3 处金属环座：前掌围片靠鞋头后侧、中前侧片/眼片下缘、后排鞋眼外侧且靠鞋口前下方。",
+          "环座在表面覆片/边缘上可见，但座件如何穿透或固定在内侧未知；不能仅凭外观称为已验证铆钉结构。"
+        ],
+        "route": "最低环在原第一鞋眼之前/之外，使绳横跨更多前掌网面；其后宽交叉升到鞋口前，链提供伴随线；未绕鞋底。",
+        "original_system_preservation": "基础常规鞋带仍在但改成黑色；外层灰绳/细链与它同时可见。",
+        "visible_count_not_penetration_count": {
+          "lateral": 3,
+          "medial": 3,
+          "confidence": "确认，双侧与俯视互证"
+        }
+      },
+      "interpretation": {
+        "status": "设计解读，不是作者真实动机或已验证功能",
+        "original_space_and_mass": "原跑鞋前掌网面较长，常规鞋带窄且高，鞋面大部分纹理细碎但体积低平。",
+        "added_or_replaced_lace_effect": "最低锚点前移，把较空的前掌后半部纳入绳网，增加立体饱满感；三枚可见金属节点给前中后节奏，链与绳把机械感加重。",
+        "when_design_worth_adding": "想让前掌更充实并强化可见连接结构时，这例最直接；若只要补量而不想硬件焦点，可保留路线思想而减轻金属/链饰存在感。",
+        "blank_space_to_preserve": "鞋头最前缘、主要侧标与部分网面仍留白，不必所有网面都被链绳覆满。"
+      },
+      "supportedActions": [
+        "external-hangers"
+      ],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [
+          "external-hangers"
+        ],
+        "connect-motion": [
+          "external-hangers"
+        ],
+        "shift-weight": [
+          "external-hangers"
+        ],
+        "rhythm-contrast": [
+          "external-hangers"
+        ]
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": [
+        "金属件名称、背面安装、链的承力用途均未证实；不能把此图直接当实物安全放行。"
+      ]
+    },
+    {
+      "sourceId": "N169",
+      "sha256": "949a16f669673ee96a688d0d06f89224cfb2deeaf003485cff04c275f953f46a",
+      "familyIds": [
+        "fine_cord_cage"
+      ],
+      "review": "actual_view_image_pixels",
+      "visibleFacts": {
+        "original_structure": "原细黑绳与原黑导向点，锯齿骨架网窗",
+        "visible_anchors": "仍在原导向线，未见N016式独立外侧小环",
+        "route": "米色黑点绳沿原眼区；未清晰呈现独立第二层",
+        "original_system_preservation": "原黑细绳是否另存被遮挡，不能确认"
+      },
+      "interpretation": {
+        "status": "分析者设计解读，不代表作者已证实动机",
+        "observed_space_and_mass": "骨架绿叶纹、棕网面和奶油底已经形成丰富层次",
+        "possible_visual_role": "浅绳连接上部与浅底色，但没有依据再自动补一整副外带"
+      },
+      "supportedActions": [],
+      "goalPreferences": {
+        "open": [
+          "original"
+        ],
+        "preserve-air": [
+          "original"
+        ],
+        "add-forefoot-volume": [],
+        "connect-motion": [],
+        "shift-weight": [],
+        "rhythm-contrast": []
+      },
+      "actionEvidence": "关系转译的候选，不是目标鞋事实或穿透数/生产证明；原孔复用不等于原带本体保留。",
+      "unknown": "照片未展示部分不推定；用户负责隐藏安装，不阻概念。"
+    }
+  ]
+}

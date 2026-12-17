@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.0",
+  "title": "本鞋鞋身优先与N016可见双路鞋带验收",
+  "prepared_at_utc": "2026-10-12T13:30:00Z",
+  "status": "independent_review_input_not_integrated",
+  "scope": {
+    "target": "本次用户提供的萨罗蒙鞋及S01–S10对应改造任务",
+    "authority_update": "用户已授权合理修改同步网站；小环背面安装由用户负责。此文件只提供可见设计关系验收，不修改网站。",
+    "design_role": "本鞋鞋身为主角，鞋带和绑带锦上添花。",
+    "not_global": "不得将本鞋的辅助角色规则扩展到所有鞋。其他鞋型或明确方向可以让配件、粗绳或绑带成为主角。",
+    "concept_only": true,
+    "production_release": false,
+    "hidden_installation_is_generation_blocker": false,
+    "do_not_require": [
+      "背面安装图",
+      "孔背面加固材料",
+      "孔径或边距精确数值",
+      "抗拉测试",
+      "锁扣内部拆解",
+      "实物工艺证明",
+      "额外视角用于证明照片中完全隐藏的结构"
+    ],
+    "safety_boundary": "不把未见工艺说成已验证生产；不编造原图没有的工程细节。仅凭隐藏方式未知，不阻止概念设计。"
+  },
+  "reference": {
+    "id": "N016",
+    "library_file_id": "libfile_212a8f9b7ef48191975b27b65412daa5",
+    "original_path": "/workspace/scratch/25fdce45b031/space_uploads_fullbatch/工业 做旧 增加绑带.png",
+    "sha256": "2737aac7fb131f6e6b8848826b528b5f1041bf1750b24aa80ea04ba240542d6c",
+    "reviewed_detail_paths": [
+      "/workspace/scratch/25fdce45b031/space_case_analysis/batch02_review/N016_band1.png",
+      "/workspace/scratch/25fdce45b031/space_case_analysis/batch02_review/N016_band2.png",
+      "/workspace/scratch/25fdce45b031/space_case_analysis/batch02_review/N016_band3.png",
+      "/workspace/scratch/25fdce45b031/space_case_analysis/batch02_review/N016_band4.png"
+    ],
+    "visible_relationships": [
+      "原黑色细闭合绳沿靠鞋舌的原黑色导向点继续存在。",
+      "灰色粗圆绳具有独立体量和路线，位于原细绳外层，45°图可见跨鞋舌斜线。",
+      "侧面实体锯齿补强臂上端/外缘附近的小白环状固定点承接外层绳；可见绳进入或被环抱住的关系。",
+      "侧面V/U形或长斜段本身正常，可属于外层完整路线的一部分。",
+      "没有必须新造一整排大型金属鞋眼或新增常规皮革眼片的证据。",
+      "鞋头、骨架边、侧底墙和后跟有协调的黑白笔触，外侧强、内侧克制，网面保持可辨；不意味着所有方案必须抄这些具体笔触。"
+    ],
+    "unseen_nonblocking": [
+      "环的背面安装",
+      "精确孔位尺寸",
+      "完整隐蔽路径",
+      "看不见的绳端/结头",
+      "锁扣内部功能"
+    ]
+  },
+  "treatment_modes": [
+    {
+      "id": "preserve_primary_closure",
+      "description": "保留原细闭合系统，鞋带不改或只在明确许可范围内协调；不强制增加第二带。"
+    },
+    {
+      "id": "n016_visible_overlay",
+      "description": "保留原细绳与原导向系统，新粗绳由独立可见小固定点形成外层路线；按相机可见程度体现跨鞋舌关系。"
+    },
+    {
+      "id": "decorative_side_thread",
+      "description": "同侧装饰穿线可以单独设计，但必须诚实命名，不能冒充N016完整覆层鞋带；需用户/方向允许此装饰用途。"
+    },
+    {
+      "id": "other_authorized_route",
+      "description": "其他已授权的独立方案按自己的可见计划验收，不强行套N016锚点。原孔换带、前后双结、金属眼覆层、底腔穿绕、宽带包绕不能合并为同一类型。"
+    }
+  ],
+  "evaluation_semantics": {
+    "pass": "可见区域与选定可见关系计划一致，无可见矛盾。",
+    "fail_visible": "可见像素明确违背选定关系、保护区或本鞋角色要求。",
+    "review_visible": "可见设计语义无法辨认或与标签不一致，应检查/修图；不等同于宣称实物不可能。",
+    "not_visible_nonblocking": "相机角度、鞋体或绳本身遮挡导致不可见，不要求补造，不因此拦截概念。",
+    "no_fake_validation": "不得用固定分数或预写通过代替实际图片检查。"
+  },
+  "rules": [
+    {
+      "id": "BODY-01",
+      "applies_when": "本鞋所有方案",
+      "priority": "required_visible",
+      "check": "去掉或忽略鞋带后，鞋身仍能读出主视觉意图，包括主区域、形状/图案、密度或色块关系。",
+      "pass_examples": [
+        "主图案、主体色区或裁片分组本身有清楚组织",
+        "克制方案以留白和少数明确主区域成立，不靠多加装饰"
+      ],
+      "fail_examples": [
+        "只有带色或绑带形态承担方案辨识度，鞋身仍是同一默认模板"
+      ],
+      "not_required": [
+        "所有骨架必须改色",
+        "每个方案必须改鞋底",
+        "每个方案必须增加纹样",
+        "装饰越多越好"
+      ]
+    },
+    {
+      "id": "BODY-02",
+      "applies_when": "同批被标为不同主设计的多个方案",
+      "priority": "required_set_level",
+      "check": "区分主体构图不同与同一构图的色型不同。比较重心位置、裁片分组、图形尺度、前后衔接、留白和覆盖关系，而非只比较色值。",
+      "fail_examples": [
+        "所有方案都整排M骨架和鞋头同样覆盖，仅换色/换做旧纹理，却宣称是多个完全不同主体设计"
+      ],
+      "pass_examples": [
+        "同布局不同色明确归为同方案色型",
+        "不同主设计至少在可见主体组织上真有区别"
+      ],
+      "caution": "S04/S07/S09确有不同视觉语言，不能抹除其差异；问题是布局仍趋同。"
+    },
+    {
+      "id": "BODY-03",
+      "applies_when": "本鞋所有方案",
+      "priority": "required_visible",
+      "check": "鞋带或附加绳的颜色、体量和覆盖服务鞋身主设计，不能用更抢眼的带子遮盖主体构图不足。",
+      "not_global": true,
+      "not_required": [
+        "鞋带必须全黑",
+        "一律禁止粗带",
+        "一律禁止新增孔",
+        "所有鞋都不允许配件成为主角"
+      ]
+    },
+    {
+      "id": "PROTECT-01",
+      "applies_when": "本鞋所有方案",
+      "priority": "required_visible",
+      "check": "原鞋轮廓、骨架实体边界、车线、网面纹理、字标轮廓、鞋底几何按授权范围保护；表面图案不能伪造成新裁片或新闭合结构。",
+      "fail_examples": [
+        "新增整片鞋眼结构改变原鞋型",
+        "原字标被生成式重画/变形",
+        "原网面被改成无依据的实体新面板"
+      ]
+    },
+    {
+      "id": "LACE-01",
+      "applies_when": "n016_visible_overlay",
+      "priority": "required_visible",
+      "check": "在本视角能够观察的区域，原细绳/原导向点与新粗绳可区分为两层。新增绳不应只是把原绳换粗或换色。",
+      "fail_examples": [
+        "可见原细绳路线明确被新粗带替换，但标为原Quicklace保留的覆层双路"
+      ],
+      "review_examples": [
+        "新增绳遮住全部原绳而画面无法读出两层，不能给出原闭合已保留的确定结论"
+      ],
+      "not_visible_policy": "局部被粗绳遮挡正常；不要把不可见段直接判为删除，不要求锁扣内部或背面证明。"
+    },
+    {
+      "id": "LACE-02",
+      "applies_when": "n016_visible_overlay",
+      "priority": "required_visible",
+      "check": "可见新粗绳构成可追踪的同一实体路线：连续段、转折、遮挡顺序、与小环接触互相一致。",
+      "fail_examples": [
+        "绳子在完全可见开放表面无缘无故断开",
+        "一根绳无依据分叉合并",
+        "没有接触或遮挡却穿透实体骨架",
+        "同一根绳按横档任意换色而没有独立实体解释"
+      ],
+      "not_fail_examples": [
+        "绳路进入鞋舌后方后不可见",
+        "结头藏在鞋口或另一侧",
+        "侧面V/U形长斜段"
+      ],
+      "not_required": [
+        "每个视角都展示两端",
+        "强制蝴蝶结",
+        "强制前后各一结",
+        "由照片推定准确长度"
+      ]
+    },
+    {
+      "id": "LACE-03",
+      "applies_when": "n016_visible_overlay且计划采用N016小环",
+      "priority": "required_visible",
+      "check": "新增可见小环在实体补强臂上端/外缘附近，与新粗绳存在清楚的承接/穿过/环抱关系；原细绳导向系统保持独立。",
+      "fail_examples": [
+        "选定小环计划却自动变成沿所有高低顶点排列的金属眼描边系统",
+        "可见环与绳相互离开却声称固定",
+        "无授权新增眼片或把锚点无依据散放到裸网面中央"
+      ],
+      "not_fail_examples": [
+        "小环背面如何安装不可见",
+        "小环被绳遮去部分",
+        "普通侧视角看不到远侧锚点"
+      ],
+      "no_exact_count": "不从参考猜固定孔数、孔径或坐标，不把这些猜测做硬门禁。",
+      "other_routes": "金属眼本身不禁止；若选定的是另一获准金属眼方案，按该方案验收，不套本条。"
+    },
+    {
+      "id": "LACE-04",
+      "applies_when": "n016_visible_overlay",
+      "priority": "view_conditioned",
+      "check": "当鞋舌/足背跨越区域在画面中可见时，新粗绳应呈现独立跨越关系；若它仅在同侧M骨架上描边，不能按N016覆层双路通过。",
+      "side_view_policy": "纯侧视可只看到侧面的V/U/长斜段与朝鞋舌延伸的部分；隐藏跨越本身不可证，但不自动失败，也不要求新增视角才能生成。",
+      "fail_examples": [
+        "在足背清楚可见的45°视图中，新绳始终只沿侧面轮廓循环，却标为独立跨鞋舌鞋带"
+      ],
+      "not_fail_examples": [
+        "S04出现侧面V/U形",
+        "跨鞋舌段被鞋体或前方绳遮挡且可见路线无矛盾"
+      ]
+    },
+    {
+      "id": "LACE-05",
+      "applies_when": "任何新增带方案",
+      "priority": "semantic_consistency",
+      "check": "说明中的带型与实际图一致。原孔换带、前后两条分别系结、同侧装饰线、跨鞋舌覆层、鞋底空腔穿绕、整鞋宽带包绕分别命名。",
+      "fail_examples": [
+        "把同侧装饰穿线标成已实现完整第二鞋带",
+        "把原孔换色标成保留原Quicklace+独立覆层"
+      ],
+      "not_required": [
+        "必须新增带",
+        "所有参考都按同一动作池输出"
+      ]
+    }
+  ],
+  "submitted_examples": [
+    {
+      "id": "S01",
+      "visible_type": "preserve_primary",
+      "assessment": "未见新增带/孔；棕色刷痕为鞋身变化，不判新增孔违规。"
+    },
+    {
+      "id": "S02",
+      "visible_type": "side_contour_thread_with_metal_eyelets",
+      "assessment": "粉细绳沿同侧M骨架银环串行。若目标为N016覆层则语义不匹配；不能由照片断言绝对不可制作。"
+    },
+    {
+      "id": "S03",
+      "visible_type": "primary_position_flat_lace_change",
+      "assessment": "棕扁带在原导向位，原细绳不可独立辨认。不要无证声称原细绳已删除或已保留。"
+    },
+    {
+      "id": "S04",
+      "visible_type": "side_v_u_overlay_at_original_guides",
+      "assessment": "原黑细绳在，橙绳有侧面V/U和长斜段。V/U本身不违规。仅核对选定锚点计划、可见承接和连续性；低位或远侧隐藏安装未知不拦概念。"
+    },
+    {
+      "id": "S05",
+      "visible_type": "alternating_green_brown_lace_segments",
+      "assessment": "须区分每条完整实体；图未证明前后分区双结，也未证明原细闭合保留。"
+    },
+    {
+      "id": "S06",
+      "visible_type": "preserve_primary",
+      "assessment": "无新增带孔，苔绿/橄榄鞋身方案。"
+    },
+    {
+      "id": "S07",
+      "visible_type": "primary_position_blue_round_lace_change",
+      "assessment": "蓝粗带走原导向位，原细绳不可独立辨认；锈红冰蓝鞋身确有不同视觉语言。"
+    },
+    {
+      "id": "S08",
+      "visible_type": "side_contour_thread_with_metal_eyelets",
+      "assessment": "同S02类型，橄榄细绳沿骨架银环描线；不要冒充N016跨足背覆层。"
+    },
+    {
+      "id": "S09",
+      "visible_type": "preserve_primary",
+      "assessment": "无新增带孔，灰米迷彩为真实鞋身纹样差异。"
+    },
+    {
+      "id": "S10",
+      "visible_type": "alternating_brown_cream_flat_lace_segments",
+      "assessment": "双色扁带实体路线未清楚，不能自动当作前后双结；也不能只因双色便判物理不可行。"
+    }
+  ],
+  "handoff": {
+    "integration_owner": "build_structure_led_design_flow",
+    "instructions": "本文件独立保存，主工程自行接入，避免并行修改冲突。内容为验收语义，不是预计算图像通过分数。",
+    "report_paths": [
+      "/workspace/scratch/25fdce45b031/lacing_reference_analysis/salomon-reference-recheck-20261012.md",
+      "/workspace/scratch/25fdce45b031/lacing_reference_analysis/salomon-submitted-lacing-review-20261012.md"
+    ],
+    "supersedes_for_concept_generation": "先前报告中的孔背面、隐藏锁扣功能、隐藏系结未知均只是事实边界，不是本轮概念出图的阻断条件。S04侧面V/U本身不得作为失败理由。"
+  }
+}
